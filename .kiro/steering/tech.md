@@ -2,7 +2,7 @@
 
 ## Stack
 
-- React + TypeScript, strict mode.
+- React 19 and TypeScript 5.9, strict mode. Do not downgrade or upgrade either one.
 - Vite for dev server and builds.
 - Vitest for tests. Use the latest Vitest version. Never downgrade it.
 - npm workspaces.
