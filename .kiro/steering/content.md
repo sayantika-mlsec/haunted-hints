@@ -20,6 +20,7 @@ These rules govern how all learning content is written: problems, hints, misconc
 - Values must be realistic for Class 10 WBBSE problems (e.g. household voltages, small resistances).
 - Every problem states its assumptions, including the ideal battery.
 - Each step has one clear thing to calculate.
+- Unit symbols: write ohm as Ω (Greek capital omega, U+03A9), never the Ohm sign (U+2126). Unit dropdowns must be built from the unit strings in the problem config, never typed by hand.
 
 ## Hint levels
 
