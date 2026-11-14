@@ -51,5 +51,5 @@ These rules govern how all learning content is written: problems, hints, misconc
 
 - Every English string has a Bengali version with the same meaning. No string ships in one language only.
 - Physics terms follow the Bengali used in WBBSE Class 10 textbooks.
-- Unit symbols (V, A, Ω, W) stay the same in both languages. Numbers use Western digits (0-9) in both languages, never Bengali digits. Answer input also accepts Western digits only.
+- Unit symbols (V, A, Ω, W) stay the same in both languages. Catalogue text uses Western digits (0-9) in both languages, never Bengali digits. Answer input accepts Western digits and Bengali digits; Bengali digits are converted to 0-9 before checking.
 - Bengali text is written for review by a fluent speaker. Machine-translated text is marked "needs review" until checked.
