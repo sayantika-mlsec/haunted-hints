@@ -4,7 +4,7 @@
 
 - React + TypeScript, strict mode.
 - Vite for dev server and builds.
-- Vitest for tests.
+- Vitest for tests. Use the latest Vitest version. Never downgrade it.
 - npm workspaces.
 - No backend, no database, no auth.
 - Static hosting only.
