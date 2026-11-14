@@ -29,7 +29,7 @@ Conventions for every task:
     - _Requirements: 1.1, 1.7_
 
 - [ ] 2. Types, constants and fixtures
-  - [ ] 2.1 Create `types.ts`, `constants.ts` and the first `index.ts`
+  - [x] 2.1 Create `types.ts`, `constants.ts` and the first `index.ts`
     - Create `skeleton/src/types.ts` with every type in the design's Data Models: `Language`, `Phase`, `AnswerState`, `Tolerance`, `PhaseContent`, `LessonConfig`, `ProblemConfig`, `GivenValue`, `StepConfig`, `MisconceptionCheck`, `Catalogue`, `Catalogues`, `State`, `Feedback`, `Command`, `CommandResult`, `AnswerOutcome`, `ErrorCode`, `EventCommon`, `EngineEvent`. Also export a `CorrectAnswer` type for `StepConfig["answer"]`, because R2.1 names it.
     - Create `skeleton/src/constants.ts`: `DEMO_BUDGET = 5`, `REAL_BUDGET = 8`, and the five engine-owned message keys `engine.message.<reason>` for `empty-input`, `not-a-number`, `out-of-range`, `unit-missing`, `unit-mismatch` (decision p).
     - Event type and field names use no visual, audio or subject term.

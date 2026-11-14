@@ -31,6 +31,18 @@
         "chatSessionId": "sess_754de28f-0ff8-4280-8e17-728a2799b756",
         "timestamp": 1794666226511
       }
+    ],
+    "2.1 Create `types.ts`, `constants.ts` and the first `index.ts`": [
+      {
+        "executionId": "a9fd6e47-bdb3-43c2-bc83-48df059fdfc8",
+        "chatSessionId": "sess_e39c5d68-aafc-4751-87ea-bf535664944b",
+        "timestamp": 1794667648253
+      },
+      {
+        "executionId": "a9fd6e47-bdb3-43c2-bc83-48df059fdfc8",
+        "chatSessionId": "sess_e39c5d68-aafc-4751-87ea-bf535664944b",
+        "timestamp": 1794667706224
+      }
     ]
   }
 }
