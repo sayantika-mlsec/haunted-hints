@@ -239,6 +239,25 @@
         "chatSessionId": "sess_3f3a7041-c597-422c-97ca-28163bd1f7be",
         "timestamp": 1794747942805
       }
+    ],
+    "6.5 `testing.ts` and `tests/misconception.test.ts`": [
+      {
+        "executionId": "684d82e7-f5ce-4aa6-98f0-6371b40956f6",
+        "chatSessionId": "sess_76975162-c80a-4fa2-b331-8dc49a5f7f2b",
+        "timestamp": 1794748404999
+      },
+      {
+        "executionId": "684d82e7-f5ce-4aa6-98f0-6371b40956f6",
+        "chatSessionId": "sess_76975162-c80a-4fa2-b331-8dc49a5f7f2b",
+        "timestamp": 1794748456572
+      }
+    ],
+    "6. Validation, i18n and catalogue checks": [
+      {
+        "executionId": "684d82e7-f5ce-4aa6-98f0-6371b40956f6",
+        "chatSessionId": "sess_76975162-c80a-4fa2-b331-8dc49a5f7f2b",
+        "timestamp": 1794748456642
+      }
     ]
   }
 }

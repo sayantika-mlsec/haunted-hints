@@ -7,3 +7,4 @@ export * from "./validate";
 export * from "./engine";
 export * from "./i18n";
 export * from "./catalogue-checks";
+export * from "./testing";
