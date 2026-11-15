@@ -143,7 +143,7 @@ Conventions for every task:
     - _Requirements: 10.9_
 
 - [ ] 7. React bindings
-  - [ ] 7.1 `react.ts` part 1: `useLessonEngine` and `tests/react.test.tsx`
+  - [x] 7.1 `react.ts` part 1: `useLessonEngine` and `tests/react.test.tsx`
     - Create `skeleton/src/react.ts` (the only file that imports `react`): `useLessonEngine(engine)` using `useSyncExternalStore(engine.subscribeState, engine.getState)`, returning `{ state, submit, advance, nextPhase, setLanguage }`. Command functions pass arguments and return results unchanged. No rules, no storage (decision g).
     - Create `tests/react.test.tsx` with `// @vitest-environment jsdom` on the first line and `@testing-library/react`: first render equals `getState`; two components on the same engine both re-render after a rejected submit and after `setLanguage`; the snapshot deep-equals `getState`; unmount calls the unsubscribe exactly once and later notifications do not re-render; state changed between render and subscribe causes a re-render with the latest snapshot; a different engine unsubscribes the old one and subscribes the new one; command results (including error codes) come back unchanged.
     - Verify: `npx vitest --run tests/react.test.tsx tests/source-scan.test.ts`, then `npm run typecheck`.

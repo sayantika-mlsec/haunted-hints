@@ -258,6 +258,18 @@
         "chatSessionId": "sess_76975162-c80a-4fa2-b331-8dc49a5f7f2b",
         "timestamp": 1794748456642
       }
+    ],
+    "7.1 `react.ts` part 1: `useLessonEngine` and `tests/react.test.tsx`": [
+      {
+        "executionId": "c7fd96e5-8cab-4cdb-9fe5-1f66930ddb14",
+        "chatSessionId": "sess_b530287d-c43b-4d1d-af56-b91d87c18c84",
+        "timestamp": 1794748637080
+      },
+      {
+        "executionId": "c7fd96e5-8cab-4cdb-9fe5-1f66930ddb14",
+        "chatSessionId": "sess_b530287d-c43b-4d1d-af56-b91d87c18c84",
+        "timestamp": 1794748703851
+      }
     ]
   }
 }
