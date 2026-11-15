@@ -285,4 +285,70 @@ describe("properties", () => {
     expect(sameLanguage).toBeGreaterThan(0);
     expect(others).toBeGreaterThan(0);
   });
+
+  it("Feature: skeleton-engine, Property 6: Snapshots hold only keys, and never the answer early", PROPERTY_TIMEOUT, () => {
+    // Hand-worked (Budget 5, Step s1, answer 7777.25 kg):
+    //   start: answerState "pending", feedback null. JSON round trip is equal.
+    //   wrong value "1" kg -> state answerState "wrong", feedback
+    //     { hintKey: "<hint1 key>", misconception: null | { nameKey, reasonKey }, messageKey: null }.
+    //     Every field is a string or null. The text "7777.25" appears nowhere in
+    //     the snapshot, nor in the events of this node or any earlier node on the path.
+    //   4th wrong try -> step-revealed event holds correctAnswer 7777.25. That is
+    //     allowed: the Step is then "revealed", not pending or wrong.
+    // The answer check applies to s1 (answer 7777.25) only while s1 is current and
+    // pending or wrong. s1 cannot have been revealed earlier on that path, so a
+    // match anywhere in the path's events is a leak. Answers of other Steps
+    // (12, 40) are short and could match by chance, so they are not searched.
+    // eventsAt[d] holds the events of the node at depth d (depth 0 = start, none).
+    // **Validates: Requirements 8.7, 8.8, 12.2, 12.7, 13.7**
+    const ANSWER = "7777.25";
+    let roundTrips = 0;
+    let guarded = 0;
+    let feedbackSeen = 0;
+    for (const f of fixtures()) {
+      const eventsAt: string[] = [""];
+      walkSequences(f.start, alphabet, MAX_DEPTH, (_parent, command, child, events, path) => {
+        const depth = path.length;
+        const ctx = `budget ${f.budget}, path ${JSON.stringify(path)}`;
+        eventsAt.length = depth;
+        eventsAt[depth] = JSON.stringify(events);
+
+        // JSON round trip leaves the snapshot and every event unchanged.
+        roundTrips += 1;
+        expect(JSON.parse(JSON.stringify(child)), `snapshot round trip: ${ctx}`).toEqual(child);
+        for (const event of events) {
+          expect(JSON.parse(JSON.stringify(event)), `event round trip: ${ctx}`).toEqual(event);
+        }
+
+        // feedback holds only strings and null.
+        const fb = child.feedback;
+        if (fb !== null) {
+          feedbackSeen += 1;
+          const leaves = [
+            fb.hintKey,
+            fb.messageKey,
+            ...(fb.misconception === null
+              ? [null]
+              : [fb.misconception.nameKey, fb.misconception.reasonKey]),
+          ];
+          for (const leaf of leaves) {
+            expect(leaf === null || typeof leaf === "string", `feedback leaf type: ${ctx}`).toBe(true);
+          }
+        }
+
+        // No answer value early.
+        if (
+          child.stepId === "s1" &&
+          (child.answerState === "pending" || child.answerState === "wrong")
+        ) {
+          guarded += 1;
+          expect(JSON.stringify(child), `snapshot hides the answer: ${ctx}`).not.toContain(ANSWER);
+          expect(eventsAt.join("|"), `earlier events hide the answer: ${ctx}`).not.toContain(ANSWER);
+        }
+      }, f.lesson);
+    }
+    expect(roundTrips).toBeGreaterThan(0);
+    expect(feedbackSeen).toBeGreaterThan(0);
+    expect(guarded).toBeGreaterThan(0);
+  });
 });

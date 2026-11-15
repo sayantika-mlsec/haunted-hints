@@ -155,7 +155,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/react.test.tsx tests/source-scan.test.ts`, then `npm run typecheck`.
     - _Requirements: 17.5, 17.6_
 
-- [ ] 8. Property tests
+- [x] 8. Property tests
   - [x] 8.1 `walkSequences` and the `properties.test.ts` harness
     - Extend `tests/fixtures/arithmetic.ts` with `walkSequences(start, alphabet, maxDepth, visit)`: depth first, one `update` call per node from its parent state, calling `visit(parent, command, child, events, path)`.
     - Create `tests/properties.test.ts` with the shared harness: the eight-command alphabet (correct answer, wrong value, wrong unit, rejected text, `advance`, `nextPhase`, `setLanguage` `en`, `setLanguage` `bn`), `start` from `practiseStateAt(...)`, depth at most 5, fixture Budgets 3, 4, 5 and 8. Each `test(...)` passes `{ timeout: 120_000 }` as its second argument and is tagged `Feature: skeleton-engine, Property N: <title>`. Include a small walker self-test: with 8 commands and depth 2, 8 + 64 = 72 visits (comment shows the sum).
@@ -192,7 +192,7 @@ Conventions for every task:
     - **Validates: Requirements 12.12, 15.2, 15.3, 15.6**
     - Verify: `npx vitest --run tests/properties.test.ts`.
 
-  - [ ] 8.7 Property 6: Snapshots hold only keys, and never the answer early
+  - [x] 8.7 Property 6: Snapshots hold only keys, and never the answer early
     - Add the test. Every snapshot and event survives `JSON.parse(JSON.stringify(x))` unchanged; `feedback` holds only strings and `null`; while `answerState` is `pending` or `wrong`, the serialised snapshot and all earlier events along the path do not contain the Step's Correct_Answer value (`7777.25`).
     - **Property 6: Snapshots hold only keys, and never the answer early**
     - **Validates: Requirements 8.7, 8.8, 12.2, 12.7, 13.7**

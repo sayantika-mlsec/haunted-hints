@@ -3,6 +3,10 @@
     "8.5 Property 4: `update` is pure": {
       "status": "passed",
       "lastRunTimestamp": 1794755864708
+    },
+    "8.7 Property 6: Snapshots hold only keys, and never the answer early": {
+      "status": "passed",
+      "lastRunTimestamp": 1794756678565
     }
   },
   "executionHistory": {
@@ -363,6 +367,25 @@
         "executionId": "3f0cf26f-3373-4ab3-a23f-5674e83572fd",
         "chatSessionId": "sess_b16b40fe-0989-4fce-8ddd-b95da88d75c4",
         "timestamp": 1794756401947
+      }
+    ],
+    "8.7 Property 6: Snapshots hold only keys, and never the answer early": [
+      {
+        "executionId": "b9d6ee42-e5a3-4b68-8c04-47bfeb98a29d",
+        "chatSessionId": "sess_4aad0dc7-ca9c-4e53-a223-131ef7bf9975",
+        "timestamp": 1794756594869
+      },
+      {
+        "executionId": "b9d6ee42-e5a3-4b68-8c04-47bfeb98a29d",
+        "chatSessionId": "sess_4aad0dc7-ca9c-4e53-a223-131ef7bf9975",
+        "timestamp": 1794756689007
+      }
+    ],
+    "8. Property tests": [
+      {
+        "executionId": "b9d6ee42-e5a3-4b68-8c04-47bfeb98a29d",
+        "chatSessionId": "sess_4aad0dc7-ca9c-4e53-a223-131ef7bf9975",
+        "timestamp": 1794756689243
       }
     ]
   }
