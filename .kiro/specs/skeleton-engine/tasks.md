@@ -60,7 +60,7 @@ Conventions for every task:
     - _Requirements: 6.7, 7.1, 7.2, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 10.1, 10.2, 10.8, 18.2, 18.3, 18.5, 18.12_
 
 - [ ] 4. The pure `update` function
-  - [ ] 4.1 `update.ts` part A: `initialState`, `practiseStateAt`, phase machine, `nextPhase`, `setLanguage`
+  - [x] 4.1 `update.ts` part A: `initialState`, `practiseStateAt`, phase machine, `nextPhase`, `setLanguage`
     - Create `skeleton/src/update.ts` with `UpdateOutput`, `initialState`, `practiseStateAt` (the first Step of the first Problem with Hint_Level 0, full budget, `pending`, all Steps `unresolved`; it equals the state `nextPhase` from `explain` produces), and `update` handling `nextPhase` and `setLanguage`. Build events with the common fields computed from the final state (decision d). Results follow decision c: on `ok: false` the state is the same object and `events` is empty.
     - `submit` and `advance` outside `practise` return `wrong-phase`. In-`practise` handling comes in 4.2 and 4.3.
     - `setLanguage` to the other valid language gives one `language-changed` event. The same language gives `ok: true`, no event and the same state object. Any other value gives `language-unsupported`.

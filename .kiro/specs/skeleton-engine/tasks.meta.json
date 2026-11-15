@@ -93,6 +93,18 @@
         "chatSessionId": "sess_8dfabe0d-c127-4d10-bb9c-f09b84aa65a2",
         "timestamp": 1794736452594
       }
+    ],
+    "4.1 `update.ts` part A: `initialState`, `practiseStateAt`, phase machine, `nextPhase`, `setLanguage`": [
+      {
+        "executionId": "8266a58d-29a9-4399-bc4f-74a82c73b7fd",
+        "chatSessionId": "sess_3c1e8de4-9034-49b3-8b94-a82ca7a52f3e",
+        "timestamp": 1794736671303
+      },
+      {
+        "executionId": "8266a58d-29a9-4399-bc4f-74a82c73b7fd",
+        "chatSessionId": "sess_3c1e8de4-9034-49b3-8b94-a82ca7a52f3e",
+        "timestamp": 1794736824099
+      }
     ]
   }
 }
