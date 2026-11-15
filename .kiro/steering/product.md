@@ -15,7 +15,7 @@ Practise is multi-step problems. Each step has an escalating hint ladder:
 wrong → hint 1 (nudge) → wrong → hint 2 (concept) → wrong → hint 3 (almost the answer) → wrong → step shown with feedback.
 
 Budget rules:
-- Each problem has one budget of wrong tries, shared across all its steps. It is a config value: default 5 for demo, 8 for real use.
+- Each problem has one budget of wrong tries, shared across all its steps. Every problem config must state it: use 5 for the demo, 8 for real use. There is no default.
 - The hint level resets to zero at the start of each new step. The budget does not reset.
 - When the budget runs out, the current step is shown immediately with feedback, even if not all hints were used. Then all remaining steps are shown worked out, and the problem ends.
 - Example with budget 3, on one step: wrong → hint 1, wrong → hint 2, wrong → step shown, then remaining steps shown.
