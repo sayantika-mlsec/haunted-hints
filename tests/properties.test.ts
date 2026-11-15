@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { practiseStateAt } from "skeleton";
+import { practiseStateAt, update } from "skeleton";
 import type { Command, LessonConfig, State } from "skeleton";
 import { makeLesson, walkSequences } from "./fixtures/arithmetic";
 
@@ -184,5 +184,41 @@ describe("properties", () => {
     }
     expect(errors).toBeGreaterThan(0);
     expect(rejected).toBeGreaterThan(0);
+  });
+
+  it("Feature: skeleton-engine, Property 4: update is pure", PROPERTY_TIMEOUT, () => {
+    // Hand-worked (Budget 5, start state S0, command C = wrong value "1" kg):
+    //   before = JSON.stringify(S0), cfgBefore = JSON.stringify(config) (once per fixture)
+    //   out1 = update(S0, C, config)  -> budget 5 -> 4, hint 0 -> 1, events [answer-wrong, hint-shown]
+    //   out2 = update(S0, C, config)  -> the same values, so JSON.stringify(out1) === JSON.stringify(out2)
+    //   JSON.stringify(S0) still equals `before` (no field was changed in place; budget is still 5)
+    //   JSON.stringify(config) still equals `cfgBefore`
+    // The same three string comparisons run at every node of every sequence.
+    // Mismatches are counted per fixture and asserted to be 0 once per fixture.
+    // **Validates: Requirements 2.12, 12.3, 12.4**
+    let checked = 0;
+    for (const f of fixtures()) {
+      const configBefore = JSON.stringify(f.lesson);
+      let mismatches = 0;
+      let firstMismatch = "";
+      walkSequences(f.start, alphabet, MAX_DEPTH, (parent, command) => {
+        const stateBefore = JSON.stringify(parent);
+        const first = update(parent, command, f.lesson);
+        const second = update(parent, command, f.lesson);
+        checked += 1;
+        const bad =
+          JSON.stringify(parent) !== stateBefore ||
+          JSON.stringify(f.lesson) !== configBefore ||
+          JSON.stringify(first) !== JSON.stringify(second);
+        if (bad) {
+          mismatches += 1;
+          if (firstMismatch === "") {
+            firstMismatch = `command ${JSON.stringify(command)}`;
+          }
+        }
+      }, f.lesson);
+      expect(mismatches, `budget ${f.budget}, first mismatch: ${firstMismatch}`).toBe(0);
+    }
+    expect(checked).toBeGreaterThan(0);
   });
 });

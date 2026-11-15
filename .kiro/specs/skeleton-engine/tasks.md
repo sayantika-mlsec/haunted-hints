@@ -180,7 +180,7 @@ Conventions for every task:
     - **Validates: Requirements 4.3, 4.4, 5.4, 5.8, 5.10, 6.9, 9.12, 11.15, 12.6**
     - Verify: `npx vitest --run tests/properties.test.ts`.
 
-  - [ ] 8.5 Property 4: `update` is pure
+  - [x] 8.5 Property 4: `update` is pure
     - Add the test. At each node call `update` twice and require deep-equal outputs; the input state and config are deep-equal to their deep clones taken before the call.
     - **Property 4: `update` is pure**
     - **Validates: Requirements 2.12, 12.3, 12.4**
