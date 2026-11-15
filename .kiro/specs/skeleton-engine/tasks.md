@@ -198,7 +198,7 @@ Conventions for every task:
     - **Validates: Requirements 8.7, 8.8, 12.2, 12.7, 13.7**
     - Verify: `npx vitest --run tests/properties.test.ts`, then `npm run typecheck`.
 
-- [ ] 9. Final checkpoint
+- [x] 9. Final checkpoint
   - Run `npm test` from the repository root (PowerShell). It runs `typecheck` and then `vitest --run`, and must exit with code 0 with 0 failures and 0 skipped tests. Confirm `source-scan.test.ts` passes with `react.ts` present. Ask the user if anything is unclear.
   - _Requirements: 1.6, 1.7, 1.10, 18.1_
 
