@@ -186,7 +186,7 @@ Conventions for every task:
     - **Validates: Requirements 2.12, 12.3, 12.4**
     - Verify: `npx vitest --run tests/properties.test.ts`.
 
-  - [ ] 8.6 Property 5: Language switch changes only the language
+  - [x] 8.6 Property 5: Language switch changes only the language
     - Add the test using the shadow state. The shadow is the state of the sequence with its `setLanguage` commands removed. At every node check: the node state equals the shadow except for `language`; for every other command the node's events equal the shadow's events; a `setLanguage` to the other language gives exactly one `language-changed` event and a state that differs only in `language`.
     - **Property 5: Language switch changes only the language**
     - **Validates: Requirements 12.12, 15.2, 15.3, 15.6**

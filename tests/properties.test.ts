@@ -221,4 +221,68 @@ describe("properties", () => {
     }
     expect(checked).toBeGreaterThan(0);
   });
+
+  it("Feature: skeleton-engine, Property 5: Language switch changes only the language", PROPERTY_TIMEOUT, () => {
+    // Shadow = the same sequence with every setLanguage command removed.
+    //   setLanguage -> shadow unchanged; any other command -> the same update applied to the shadow.
+    // Hand-worked (Budget 5, start language "en", Step s1, budgetRemaining 5):
+    //   path [setLanguage bn, wrong value "1" kg]
+    //   node 1: setLanguage bn  -> state = start with language "bn", events
+    //           [{ language-changed, from "en", to "bn" }], shadow = start.
+    //   node 2: wrong value     -> node: budget 5 -> 4, hint 0 -> 1, language "bn".
+    //           shadow: same command from start -> budget 4, hint 1, language "en".
+    //   The two states are equal once `language` is ignored (budget 4, hint 1),
+    //   and node 2's events [answer-wrong, hint-shown] equal the shadow's events.
+    //   setLanguage "en" while already "en" -> events [], the same state object.
+    // Checked at every node: (1) node = shadow except language; (2) non-setLanguage
+    // events equal the shadow's events; (3) a switch to the other language gives
+    // exactly one language-changed event and a state differing only in language.
+    // **Validates: Requirements 12.12, 15.2, 15.3, 15.6**
+    let switched = 0;
+    let sameLanguage = 0;
+    let others = 0;
+    const withoutLanguage = (s: State) => ({ ...s, language: null });
+    for (const f of fixtures()) {
+      // shadows[d] is the shadow of the node at depth d (depth 0 = start).
+      const shadows: State[] = [f.start];
+      walkSequences(f.start, alphabet, MAX_DEPTH, (parent, command, child, events, path) => {
+        const depth = path.length;
+        const shadowParent = shadows[depth - 1];
+        const ctx = `budget ${f.budget}, path ${JSON.stringify(path)}`;
+        if (command.type === "setLanguage") {
+          shadows[depth] = shadowParent;
+          if (command.language === parent.language) {
+            sameLanguage += 1;
+            expect(child, `same language returns the same object: ${ctx}`).toBe(parent);
+            expect(events, `same language emits no event: ${ctx}`).toEqual([]);
+          } else {
+            switched += 1;
+            // Events also carry common fields (lessonId, phase, ...), so match the
+            // language-specific fields only.
+            expect(events, `one language-changed event: ${ctx}`).toHaveLength(1);
+            expect(events[0], `language-changed fields: ${ctx}`).toMatchObject({
+              type: "language-changed",
+              from: parent.language,
+              to: command.language,
+            });
+            expect(child.language, `language set: ${ctx}`).toBe(command.language);
+            expect(withoutLanguage(child), `only language differs: ${ctx}`).toEqual(
+              withoutLanguage(parent),
+            );
+          }
+        } else {
+          others += 1;
+          const shadow = update(shadowParent, command, f.lesson);
+          shadows[depth] = shadow.state;
+          expect(events, `events equal the shadow's: ${ctx}`).toEqual(shadow.events);
+        }
+        expect(withoutLanguage(child), `node equals shadow except language: ${ctx}`).toEqual(
+          withoutLanguage(shadows[depth]),
+        );
+      }, f.lesson);
+    }
+    expect(switched).toBeGreaterThan(0);
+    expect(sameLanguage).toBeGreaterThan(0);
+    expect(others).toBeGreaterThan(0);
+  });
 });

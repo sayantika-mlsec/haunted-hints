@@ -352,6 +352,18 @@
         "chatSessionId": "sess_65920df3-e91e-4085-a335-fc87a9028e57",
         "timestamp": 1794756018476
       }
+    ],
+    "8.6 Property 5: Language switch changes only the language": [
+      {
+        "executionId": "3f0cf26f-3373-4ab3-a23f-5674e83572fd",
+        "chatSessionId": "sess_b16b40fe-0989-4fce-8ddd-b95da88d75c4",
+        "timestamp": 1794756214435
+      },
+      {
+        "executionId": "3f0cf26f-3373-4ab3-a23f-5674e83572fd",
+        "chatSessionId": "sess_b16b40fe-0989-4fce-8ddd-b95da88d75c4",
+        "timestamp": 1794756401947
+      }
     ]
   }
 }
