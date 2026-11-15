@@ -1,0 +1,7 @@
+{
+  "engine.message.empty-input": "Type a number first.",
+  "engine.message.not-a-number": "That is not a number. Write it like 2.5.",
+  "engine.message.out-of-range": "That number is too big to use.",
+  "engine.message.unit-missing": "Choose a unit.",
+  "engine.message.unit-mismatch": "The unit is not right for this step."
+}

@@ -1,0 +1,7 @@
+{
+  "engine.message.empty-input": { "text": "প্রথমে একটি সংখ্যা লেখো।", "review": "needs-review" },
+  "engine.message.not-a-number": { "text": "এটি সংখ্যা নয়। এভাবে লেখো: 2.5", "review": "needs-review" },
+  "engine.message.out-of-range": { "text": "সংখ্যাটি ব্যবহার করার পক্ষে অনেক বড়।", "review": "needs-review" },
+  "engine.message.unit-missing": { "text": "একটি একক বেছে নাও।", "review": "needs-review" },
+  "engine.message.unit-mismatch": { "text": "এই ধাপের জন্য একক ঠিক নয়।", "review": "needs-review" }
+}

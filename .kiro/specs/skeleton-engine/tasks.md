@@ -123,7 +123,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/validate.test.ts tests/engine.test.ts`, then `npm run typecheck`.
     - _Requirements: 3.2, 3.3, 3.4, 3.12, 3.13, 3.14, 3.16, 3.17, 16.4_
 
-  - [ ] 6.3 Shared i18n files and `i18n.ts`
+  - [x] 6.3 Shared i18n files and `i18n.ts`
     - Create `skeleton/i18n/en.json` and `skeleton/i18n/bn.json` with the five engine-owned keys. English entries are plain strings. Bengali entries are `{ "text": ..., "review": "needs-review" }`. Use short sentences, Western digits only, and no Bengali digits. Do not claim any Bengali text is reviewed.
     - Create `skeleton/src/i18n.ts`: `mergeCatalogues` (`key-collision` errors naming key and Language, no overwrite, no merged set for that Language), `translate` (exact key match, text as stored, `MissingTranslationError` for an absent key, empty or whitespace-only text, or a language other than `en`/`bn`; no fallback), `needsReviewKeys` (sorted by UTF-16 code units, no duplicates, no plain strings), `sharedCatalogues` (imports the two JSON files). Add the exports to `index.ts`.
     - Create `tests/i18n.test.ts`: merge keeps languages apart, collision (including empty text), lookup, case-sensitive keys, missing key, empty text, bad language, no fallback to the key or the other language, text returned unchanged with Western digits and V, A, Ω, W, `needsReviewKeys` ordering and empty result.
