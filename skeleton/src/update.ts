@@ -4,6 +4,7 @@ import {
   MESSAGE_KEY_EMPTY_INPUT,
   MESSAGE_KEY_NOT_A_NUMBER,
   MESSAGE_KEY_OUT_OF_RANGE,
+  MESSAGE_KEY_UNIT_MISMATCH,
   MESSAGE_KEY_UNIT_MISSING,
 } from "./constants";
 import { parseAnswer } from "./parse";
@@ -240,8 +241,112 @@ function submit(
     };
   }
 
-  // TEMPORARY (task 4.3): the Wrong_Try ladder and budget exhaustion.
-  throw new Error("update: wrong answers are not implemented yet (task 4.3)");
+  if (checked === null || checked.kind !== "wrong") {
+    throw new Error("update: unreachable check result");
+  }
+  return wrongTry(state, problem, checked.reason, config);
+}
+
+function revealedBody(step: StepConfig, reason: "budget" | "ladder"): EventBody {
+  return {
+    type: "step-revealed",
+    reason,
+    revealedStepId: step.id,
+    solutionKey: step.solutionKey,
+    correctAnswer: step.answer,
+  };
+}
+
+function endedBody(
+  state: State,
+  endReason: "completed" | "budget-exhausted",
+): EventBody {
+  return {
+    type: "problem-ended",
+    endReason,
+    stepsSolved: state.stepStatus.filter((s) => s === "solved").length,
+    stepsRevealed: state.stepStatus.filter((s) => s === "revealed").length,
+    wrongTries: (state.budget as number) - (state.budgetRemaining as number),
+  };
+}
+
+/** Rules 1, 3, 4, 5, 6 of the design rule table. Misconceptions: task 4.4. */
+function wrongTry(
+  state: State,
+  problem: ProblemConfig,
+  reason: "incorrect-value" | "unit-mismatch",
+  config: LessonConfig,
+): UpdateOutput {
+  const index = state.stepIndex as number;
+  const step = problem.steps[index];
+  const budgetRemaining = (state.budgetRemaining as number) - 1; // rule 1
+  const hintLevel = state.hintLevel as number;
+  const messageKey = reason === "unit-mismatch" ? MESSAGE_KEY_UNIT_MISMATCH : null;
+  const bodies: EventBody[] = [{ type: "answer-wrong", reason }];
+  const outcome = {
+    kind: "wrong" as const,
+    reason,
+    messageKey,
+    misconception: null,
+  };
+
+  if (budgetRemaining === 0) {
+    // Rule 3 (decision e): current Step, then every later Step, in one call.
+    const stepStatus = state.stepStatus.map((s, i) => (i >= index ? ("revealed" as const) : s));
+    for (let i = index; i < problem.steps.length; i++) {
+      bodies.push(revealedBody(problem.steps[i], "budget"));
+    }
+    bodies.push({ type: "budget-exhausted" });
+    const next: State = {
+      ...state,
+      budgetRemaining,
+      answerState: "revealed",
+      feedback: { hintKey: null, misconception: null, messageKey },
+      stepStatus,
+    };
+    bodies.push(endedBody(next, "budget-exhausted"));
+    return {
+      state: next,
+      events: withCommon(config, next, bodies),
+      result: { ok: true, answer: outcome },
+    };
+  }
+
+  if (hintLevel < 3) {
+    // Rule 4.
+    const level = hintLevel + 1;
+    const hintKey = hintKeyFor(step, level) as string;
+    bodies.push({ type: "hint-shown", hintKey });
+    const next: State = {
+      ...state,
+      budgetRemaining,
+      hintLevel: level,
+      answerState: "wrong",
+      feedback: { hintKey, misconception: null, messageKey },
+    };
+    return {
+      state: next,
+      events: withCommon(config, next, bodies),
+      result: { ok: true, answer: outcome },
+    };
+  }
+
+  // Rule 5: ladder reveal. Rule 6: Phase stays practise.
+  const stepStatus = state.stepStatus.map((s, i) => (i === index ? ("revealed" as const) : s));
+  bodies.push(revealedBody(step, "ladder"));
+  const next: State = {
+    ...state,
+    budgetRemaining,
+    answerState: "revealed",
+    feedback: { hintKey: null, misconception: null, messageKey },
+    stepStatus,
+  };
+  if (!stepStatus.includes("unresolved")) bodies.push(endedBody(next, "completed"));
+  return {
+    state: next,
+    events: withCommon(config, next, bodies),
+    result: { ok: true, answer: outcome },
+  };
 }
 
 function advance(state: State, config: LessonConfig): UpdateOutput {

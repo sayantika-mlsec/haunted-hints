@@ -75,7 +75,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/update.phases.test.ts tests/update.feedback.test.ts`, then `npm run typecheck`.
     - _Requirements: 4.5, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.10, 6.9, 7.3, 7.4, 8.1, 9.1, 9.3, 9.10, 9.12, 11.7, 12.9, 12.11, 12.12, 16.2_
 
-  - [ ] 4.3 `update.ts` part C: Wrong_Try ladder and budget exhaustion
+  - [x] 4.3 `update.ts` part C: Wrong_Try ladder and budget exhaustion
     - Replace the temporary throw with the rule table, rules 1, 3, 4, 5 and 6: budget decrement, `hint-shown`, ladder reveal, budget exhaustion in one call (reveal the current Step, then every later Step, then `budget-exhausted`, then `problem-ended`; decision e), budget beating ladder on the same try, `step-revealed` with `revealedStepId` (decision j), `unit-mismatch` as a wrong try with its `messageKey`, feedback `hintKey` for the new level (`null` when revealed), `advance` after a ladder reveal. Misconception handling is left for 4.4.
     - Create `tests/update.ladder-budget.test.ts` with the hand-worked cases: Budget 3 (try 1: B 2, hint 1; try 2: B 1, hint 2; try 3: B 0, reveal `budget`, later Steps revealed); Budget 4 (tries 1 to 3 give hints 1 to 3, try 4 gives B 0 and reveal `budget`, not `ladder`); Budget 5 and Budget 8 as in the Worked Examples (Budget 8: try 4 gives B 4 and reveal `ladder`). Assert `DEMO_BUDGET === 5` and `REAL_BUDGET === 8`. Each test comment shows the inputs, each arithmetic step and the expected result.
     - Extend `update.phases.test.ts` (`advance` after a reveal, budget not reset, `problem-ended` after budget exhaustion, no `hint-shown` after correct or revealed) and `update.feedback.test.ts` (`hintKey` per level, `messageKey` for `unit-mismatch`).

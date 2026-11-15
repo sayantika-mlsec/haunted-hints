@@ -117,6 +117,18 @@
         "chatSessionId": "sess_36c05d9a-b33c-4947-89d1-84cab81247a4",
         "timestamp": 1794737412639
       }
+    ],
+    "4.3 `update.ts` part C: Wrong_Try ladder and budget exhaustion": [
+      {
+        "executionId": "fe0bb809-9ca3-4f84-b622-617bb13b0768",
+        "chatSessionId": "sess_0081a5b8-d692-46c8-a7fb-1aaf3015ad78",
+        "timestamp": 1794737647326
+      },
+      {
+        "executionId": "fe0bb809-9ca3-4f84-b622-617bb13b0768",
+        "chatSessionId": "sess_0081a5b8-d692-46c8-a7fb-1aaf3015ad78",
+        "timestamp": 1794737939470
+      }
     ]
   }
 }

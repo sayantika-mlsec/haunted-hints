@@ -445,3 +445,99 @@ describe("multi-Problem flow", () => {
     expect(out.events.map((e) => e.type)).toEqual(["phase-changed"]);
   });
 });
+
+// ---------------------------------------------------------------------------
+// Wrong_Try ladder and budget exhaustion (task 4.3). Budget 5 fixture.
+// ---------------------------------------------------------------------------
+
+function wrongTry(state: State, cfg = lesson) {
+  return update(state, { type: "submit", text: "1", unit: "kg" }, cfg);
+}
+
+describe("advance after a ladder reveal", () => {
+  // s1: three wrong tries (B 5 -> 4 -> 3 -> 2, level 3), fourth: B 1, revealed by ladder.
+  // advance -> s2, level 0, pending, budget stays 1 (not reset).
+  it("moves to the next Step, resets the level, keeps the budget", () => {
+    let state = practiseStateAt(lesson, "en");
+    for (let i = 0; i < 4; i++) state = wrongTry(state).state;
+    expect(state).toMatchObject({ answerState: "revealed", budgetRemaining: 1, hintLevel: 3 });
+    const out = update(state, { type: "advance" }, lesson);
+    expect(out.result).toEqual({ ok: true });
+    expect(out.state).toMatchObject({
+      stepId: "s2",
+      stepIndex: 1,
+      hintLevel: 0,
+      budgetRemaining: 1,
+      budget: 5,
+      answerState: "pending",
+      feedback: null,
+      stepStatus: ["revealed", "unresolved", "unresolved"],
+    });
+    expect(out.events.map((e) => e.type)).toEqual(["step-advanced"]);
+  });
+});
+
+describe("problem ended by budget exhaustion", () => {
+  // Budget 5 on one Step: 5 wrong tries -> B 0 on try 5 (levels 1, 2, 3, then try 4 is a
+  // ladder reveal, so use a Budget 5 across two Steps: s1 ladder reveal at try 4 (B 1),
+  // advance, try 5 on s2: B 0).
+  function exhausted(): State {
+    let state = practiseStateAt(lesson, "en");
+    for (let i = 0; i < 4; i++) state = wrongTry(state).state;
+    state = update(state, { type: "advance" }, lesson).state;
+    return update(state, { type: "submit", text: "1", unit: null }, lesson).state;
+  }
+
+  it("submit is problem-ended; advance completes the Lesson with one phase-changed", () => {
+    const state = exhausted();
+    expect(state).toMatchObject({ budgetRemaining: 0, phase: "practise", answerState: "revealed" });
+    const sub = update(state, { type: "submit", text: "1", unit: "kg" }, lesson);
+    expect(sub.state).toBe(state);
+    expect(sub.result).toMatchObject({ ok: false, code: "problem-ended" });
+    const adv = update(state, { type: "advance" }, lesson);
+    expect(adv.state.phase).toBe("completed");
+    expect(adv.events.map((e) => e.type)).toEqual(["phase-changed"]);
+  });
+
+  it("budget does not reset on advance to the next Problem; the next Problem gets its own", () => {
+    const base = makeLesson();
+    const [first] = base.problems;
+    const multi = makeLesson({
+      problems: [
+        { ...first, id: "a1", budget: 5 },
+        { ...first, id: "a2", budget: 3, steps: first.steps.map((s, i) => ({ ...s, id: `t${i + 1}` })) },
+      ],
+    });
+    let state = practiseStateAt(multi, "en");
+    for (let i = 0; i < 4; i++) state = wrongTry(state, multi).state;
+    state = update(state, { type: "advance" }, multi).state;
+    expect(state.budgetRemaining).toBe(1); // 5 - 4, not reset between Steps
+    state = update(state, { type: "submit", text: "1", unit: null }, multi).state;
+    expect(state.budgetRemaining).toBe(0);
+    const next = update(state, { type: "advance" }, multi);
+    expect(next.state).toMatchObject({ problemId: "a2", budgetRemaining: 3, budget: 3 });
+  });
+});
+
+describe("no hint-shown after correct or revealed", () => {
+  it("submit after correct or revealed is step-resolved with no events", () => {
+    // Reveal s1 by ladder (4 wrong tries); then s1 is revealed, submitting is step-resolved.
+    let revealed = practiseStateAt(lesson, "en");
+    for (let i = 0; i < 4; i++) revealed = wrongTry(revealed).state;
+    const solved = correct(practiseStateAt(lesson, "en"), 0).state;
+    for (const state of [revealed, solved]) {
+      const out = wrongTry(state);
+      expect(out.state).toBe(state);
+      expect(out.events).toEqual([]);
+      expect(out.result).toMatchObject({ ok: false, code: "step-resolved" });
+    }
+  });
+
+  it("a correct answer after wrong tries emits no hint-shown and keeps hintLevel", () => {
+    // wrong (B 4, level 1) then correct: events [answer-correct] only, level stays 1, B 4.
+    const w = wrongTry(practiseStateAt(lesson, "en")).state;
+    const out = correct(w, 0);
+    expect(out.events.map((e) => e.type)).toEqual(["answer-correct"]);
+    expect(out.state).toMatchObject({ hintLevel: 1, budgetRemaining: 4, answerState: "correct" });
+  });
+});

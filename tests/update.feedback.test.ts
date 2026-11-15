@@ -4,6 +4,7 @@ import {
   MESSAGE_KEY_EMPTY_INPUT,
   MESSAGE_KEY_NOT_A_NUMBER,
   MESSAGE_KEY_OUT_OF_RANGE,
+  MESSAGE_KEY_UNIT_MISMATCH,
   MESSAGE_KEY_UNIT_MISSING,
   practiseStateAt,
   update,
@@ -136,5 +137,58 @@ describe("feedback reset", () => {
     };
     const out = update(withFeedback, { type: "advance" }, lesson);
     expect(out.state.feedback).toBeNull();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Wrong_Try feedback (task 4.3)
+// ---------------------------------------------------------------------------
+
+describe("Wrong_Try feedback hintKey per level", () => {
+  // Input: "1" kg on s1, Budget 5, repeated.
+  // Try 1: level 1 -> hint1Key. Try 2: level 2 -> hint2Key. Try 3: level 3 -> hint3Key.
+  // Try 4: revealed -> hintKey null. messageKey null for incorrect-value.
+  it("shows the key of the new level and null once revealed", () => {
+    const steps = makeSteps();
+    const expected = [steps[0].hint1Key, steps[0].hint2Key, steps[0].hint3Key, null];
+    let state = start;
+    for (const hintKey of expected) {
+      state = update(state, { type: "submit", text: "1", unit: "kg" }, lesson).state;
+      expect(state.feedback).toEqual({ hintKey, misconception: null, messageKey: null });
+    }
+    expect(state.answerState).toBe("revealed");
+  });
+
+  it("hintKey is null on budget exhaustion even below level 3", () => {
+    // Budget 1: first wrong try -> B 0, revealed, hintKey null.
+    const one = makeLesson({ budget: 1 });
+    const out = update(
+      practiseStateAt(one, "en"),
+      { type: "submit", text: "1", unit: "kg" },
+      one,
+    );
+    expect(out.state.budgetRemaining).toBe(0);
+    expect(out.state.hintLevel).toBe(0);
+    expect(out.state.feedback).toEqual({ hintKey: null, misconception: null, messageKey: null });
+  });
+});
+
+describe("unit-mismatch feedback", () => {
+  // Input: 7777.25 with "g" (expected kg). Expected feedback.messageKey = unit-mismatch key,
+  // hintKey = hint 1, outcome.messageKey the same key; a later incorrect-value try clears it.
+  it("carries the unit-mismatch key, and the next wrong value replaces it with null", () => {
+    const first = update(start, { type: "submit", text: "7777.25", unit: "g" }, lesson);
+    expect(first.state.feedback).toEqual({
+      hintKey: "fx.s1.hint1",
+      misconception: null,
+      messageKey: MESSAGE_KEY_UNIT_MISMATCH,
+    });
+    expect(ENGINE_MESSAGE_KEYS).toContain(MESSAGE_KEY_UNIT_MISMATCH);
+    const second = update(first.state, { type: "submit", text: "1", unit: "kg" }, lesson);
+    expect(second.state.feedback).toEqual({
+      hintKey: "fx.s1.hint2",
+      misconception: null,
+      messageKey: null,
+    });
   });
 });
