@@ -45,7 +45,7 @@ Conventions for every task:
     - _Requirements: 1.9, 18.11_
 
 - [ ] 3. Answer parsing and checking
-  - [ ] 3.1 Create `parse.ts` and `tests/parse.test.ts`
+  - [x] 3.1 Create `parse.ts` and `tests/parse.test.ts`
     - Create `skeleton/src/parse.ts`: `trimWs` (space, tab, CR, LF only, decision n), `parseAnswer` (Bengali digits converted first, then trim, then the form check, max 64 characters, rejections `empty-input` / `not-a-number` / `out-of-range`, no rounding), `displayNumber` (decision m). Add the exports to `index.ts`.
     - `parse.test.ts` covers: sign, decimal point, exponent, trimmed whitespace; Bengali digits and mixed digits (the Bengali-digit text for 2.5 gives 2.5); empty and whitespace-only; `,`, `NaN`, `Infinity`, a lone `.`, a bare exponent, 65 characters; `1e999`; no rounding. For `displayNumber`: half away from zero, a decimal that is not a binary tie (1.005 gives "1.00"), `-0.00` becomes `0.00`, magnitude ≥ 1e21, `RangeError` for bad `decimals` or non-finite input.
     - Each test comment shows the inputs, each arithmetic step and the expected result (for example 2.5 at 0 decimals: tie, away from zero, "3").

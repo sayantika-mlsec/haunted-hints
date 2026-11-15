@@ -1,6 +1,7 @@
 {
   "name": "haunted-hints",
   "private": true,
+  "type": "module",
   "workspaces": [
     "skeleton",
     "apps/*"
