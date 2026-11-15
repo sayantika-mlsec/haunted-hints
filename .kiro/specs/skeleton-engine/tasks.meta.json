@@ -129,6 +129,25 @@
         "chatSessionId": "sess_0081a5b8-d692-46c8-a7fb-1aaf3015ad78",
         "timestamp": 1794737939470
       }
+    ],
+    "4.4 `update.ts` part D: misconceptions and event order": [
+      {
+        "executionId": "783d5950-acfe-4c75-90f0-d107a72e4b26",
+        "chatSessionId": "sess_fb8f3786-9b28-44aa-8793-b664d838dc07",
+        "timestamp": 1794741773789
+      },
+      {
+        "executionId": "783d5950-acfe-4c75-90f0-d107a72e4b26",
+        "chatSessionId": "sess_fb8f3786-9b28-44aa-8793-b664d838dc07",
+        "timestamp": 1794741938675
+      }
+    ],
+    "4. The pure `update` function": [
+      {
+        "executionId": "783d5950-acfe-4c75-90f0-d107a72e4b26",
+        "chatSessionId": "sess_fb8f3786-9b28-44aa-8793-b664d838dc07",
+        "timestamp": 1794741938870
+      }
     ]
   }
 }

@@ -59,7 +59,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/check.test.ts`, then `npm run typecheck`.
     - _Requirements: 6.7, 7.1, 7.2, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 10.1, 10.2, 10.8, 18.2, 18.3, 18.5, 18.12_
 
-- [ ] 4. The pure `update` function
+- [x] 4. The pure `update` function
   - [x] 4.1 `update.ts` part A: `initialState`, `practiseStateAt`, phase machine, `nextPhase`, `setLanguage`
     - Create `skeleton/src/update.ts` with `UpdateOutput`, `initialState`, `practiseStateAt` (the first Step of the first Problem with Hint_Level 0, full budget, `pending`, all Steps `unresolved`; it equals the state `nextPhase` from `explain` produces), and `update` handling `nextPhase` and `setLanguage`. Build events with the common fields computed from the final state (decision d). Results follow decision c: on `ok: false` the state is the same object and `events` is empty.
     - `submit` and `advance` outside `practise` return `wrong-phase`. In-`practise` handling comes in 4.2 and 4.3.
@@ -82,7 +82,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/update.ladder-budget.test.ts tests/update.phases.test.ts tests/update.feedback.test.ts`, then `npm run typecheck`.
     - _Requirements: 2.10, 5.5, 5.7, 5.9, 7.5, 7.6, 7.8, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.9, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.12, 11.5, 12.10, 18.4, 18.12_
 
-  - [ ] 4.4 `update.ts` part D: misconceptions and event order
+  - [x] 4.4 `update.ts` part D: misconceptions and event order
     - Add rule 2 of the table: a matched check (never for `unit-mismatch`) sets `feedback.misconception`, adds the `misconception` field to the result, emits `misconception-matched` after `answer-wrong` and before `hint-shown` or `step-revealed`. A match is an ordinary Wrong_Try: it never skips or adds a hint level.
     - Create `tests/update.events.test.ts`: event order on the ladder-reveal path and on the budget-reveal path, each with a matching check (`answer-wrong`, `misconception-matched`, `step-revealed`) and without (`answer-wrong`, `step-revealed`, no `misconception-matched`); the worked example (Budget 8, try 2 matches `m1`: B 7 to 6, H 1 to 2, events `answer-wrong`, `misconception-matched`, `hint-shown` level 2); one `misconception-matched` per try; the R11.14 full order across a command; all events of one command share the same common fields; the ten event type names and no forbidden visual or subject term in event type or field names. Comments show inputs, each step and the expected result.
     - Extend `update.feedback.test.ts` for `misconception` `{ nameKey, reasonKey }` and `null`.

@@ -244,7 +244,7 @@ function submit(
   if (checked === null || checked.kind !== "wrong") {
     throw new Error("update: unreachable check result");
   }
-  return wrongTry(state, problem, checked.reason, config);
+  return wrongTry(state, problem, checked.reason, checked.misconception, config);
 }
 
 function revealedBody(step: StepConfig, reason: "budget" | "ladder"): EventBody {
@@ -270,11 +270,12 @@ function endedBody(
   };
 }
 
-/** Rules 1, 3, 4, 5, 6 of the design rule table. Misconceptions: task 4.4. */
+/** Rules 1 to 6 of the design rule table. */
 function wrongTry(
   state: State,
   problem: ProblemConfig,
   reason: "incorrect-value" | "unit-mismatch",
+  matched: { id: string; nameKey: string; reasonKey: string } | null,
   config: LessonConfig,
 ): UpdateOutput {
   const index = state.stepIndex as number;
@@ -283,11 +284,25 @@ function wrongTry(
   const hintLevel = state.hintLevel as number;
   const messageKey = reason === "unit-mismatch" ? MESSAGE_KEY_UNIT_MISMATCH : null;
   const bodies: EventBody[] = [{ type: "answer-wrong", reason }];
+  // Rule 2: never for unit-mismatch (checkAnswer already returns null there).
+  const misconception = reason === "unit-mismatch" ? null : matched;
+  const fbMisconception =
+    misconception === null
+      ? null
+      : { nameKey: misconception.nameKey, reasonKey: misconception.reasonKey };
+  if (misconception !== null) {
+    bodies.push({
+      type: "misconception-matched",
+      id: misconception.id,
+      nameKey: misconception.nameKey,
+      reasonKey: misconception.reasonKey,
+    });
+  }
   const outcome = {
     kind: "wrong" as const,
     reason,
     messageKey,
-    misconception: null,
+    misconception,
   };
 
   if (budgetRemaining === 0) {
@@ -301,7 +316,7 @@ function wrongTry(
       ...state,
       budgetRemaining,
       answerState: "revealed",
-      feedback: { hintKey: null, misconception: null, messageKey },
+      feedback: { hintKey: null, misconception: fbMisconception, messageKey },
       stepStatus,
     };
     bodies.push(endedBody(next, "budget-exhausted"));
@@ -322,7 +337,7 @@ function wrongTry(
       budgetRemaining,
       hintLevel: level,
       answerState: "wrong",
-      feedback: { hintKey, misconception: null, messageKey },
+      feedback: { hintKey, misconception: fbMisconception, messageKey },
     };
     return {
       state: next,
@@ -338,7 +353,7 @@ function wrongTry(
     ...state,
     budgetRemaining,
     answerState: "revealed",
-    feedback: { hintKey: null, misconception: null, messageKey },
+    feedback: { hintKey: null, misconception: fbMisconception, messageKey },
     stepStatus,
   };
   if (!stepStatus.includes("unresolved")) bodies.push(endedBody(next, "completed"));

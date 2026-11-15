@@ -192,3 +192,57 @@ describe("unit-mismatch feedback", () => {
     });
   });
 });
+
+// ---------------------------------------------------------------------------
+// Misconception feedback (task 4.4)
+// ---------------------------------------------------------------------------
+
+describe("misconception feedback", () => {
+  it("a matched check sets { nameKey, reasonKey } only (no id)", () => {
+    // Input: "100" kg matches s1-m1 (wrongAnswer 100). Budget 5: B 4, level 1.
+    // Expected feedback: hint 1 key, misconception { nameKey, reasonKey }, messageKey null.
+    const out = update(start, { type: "submit", text: "100", unit: "kg" }, lesson);
+    expect(out.state.feedback).toEqual({
+      hintKey: "fx.s1.hint1",
+      misconception: { nameKey: "fx.s1.m1.name", reasonKey: "fx.s1.m1.reason" },
+      messageKey: null,
+    });
+  });
+
+  it("the next wrong try with no match resets misconception to null", () => {
+    // Try 1 "100" matches m1. Try 2 "1" matches nothing. Expected misconception null.
+    const first = update(start, { type: "submit", text: "100", unit: "kg" }, lesson).state;
+    expect(first.feedback?.misconception).not.toBeNull();
+    const second = update(first, { type: "submit", text: "1", unit: "kg" }, lesson).state;
+    expect(second.feedback).toEqual({
+      hintKey: "fx.s1.hint2",
+      misconception: null,
+      messageKey: null,
+    });
+  });
+
+  it("a matched check on a reveal keeps misconception with hintKey null", () => {
+    // Budget 1, "200" matches m2: B 0, revealed. Expected hintKey null, misconception m2 keys.
+    const one = makeLesson({ budget: 1 });
+    const out = update(
+      practiseStateAt(one, "en"),
+      { type: "submit", text: "200", unit: "kg" },
+      one,
+    );
+    expect(out.state.feedback).toEqual({
+      hintKey: null,
+      misconception: { nameKey: "fx.s1.m2.name", reasonKey: "fx.s1.m2.reason" },
+      messageKey: null,
+    });
+  });
+
+  it("unit-mismatch gives misconception null even when the value matches a check", () => {
+    // 100 with "g": unit-mismatch, so checks are skipped.
+    const out = update(start, { type: "submit", text: "100", unit: "g" }, lesson);
+    expect(out.state.feedback).toEqual({
+      hintKey: "fx.s1.hint1",
+      misconception: null,
+      messageKey: MESSAGE_KEY_UNIT_MISMATCH,
+    });
+  });
+});
