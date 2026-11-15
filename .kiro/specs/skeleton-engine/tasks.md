@@ -89,7 +89,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/update.events.test.ts tests/update.feedback.test.ts tests/update.ladder-budget.test.ts`, then `npm run typecheck`.
     - _Requirements: 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.12, 11.13, 11.14, 12.10, 18.7, 18.12_
 
-- [ ] 5. Engine wrapper
+- [x] 5. Engine wrapper
   - [x] 5.1 `engine.ts`: state holding, commit, freeze, commands, `getPhaseContent`
     - Because validation is built in 6.1 and 6.2, create `skeleton/src/validate.ts` now with the full `ValidationCode` union and `ValidationError` type and a temporary `validateLesson(config: unknown, catalogues)` that returns `[]`. It is replaced in 6.1.
     - Create `skeleton/src/engine.ts`: `createLessonEngine` (language check first, then validation, then create), `CreateResult`, `LessonEngine`. It holds the state, calls `update`, deep-freezes each committed state (decision a), commits only when `result.state` differs from the current one, returns the same object from `getState` until the state changes, passes command results through unchanged, and exposes `getPhaseContent()` (null in `practise` and `completed`; decision b). `subscribe` and `subscribeState` come in 5.2. Add the exports to `index.ts`.
@@ -103,7 +103,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/engine.test.ts`, then `npm run typecheck`.
     - _Requirements: 11.8, 11.9, 11.10, 11.11, 11.15, 15.2, 15.4, 15.5_
 
-  - [ ] 5.3 `tests/source-scan.test.ts`
+  - [x] 5.3 `tests/source-scan.test.ts`
     - Placed here, right after the wrapper, so every module added later (validate, i18n, catalogue-checks, testing, react) is scanned as soon as it exists. The scan is cheap, and it is re-run in 7.1 and in the final checkpoint.
     - Define `scanSource(path, text)` inside the test file. It reports each offending file path and name for: any import, dynamic import or `require` of a path under `/apps`; `react` or `react-dom` imports outside `src/react.ts`; the globals `window`, `document`, `navigator`, `localStorage`, `sessionStorage`; the network names `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`; `index.ts` importing `react.ts`. Test it on in-memory bad strings (each case must fail and name the file and the name), then run it over every file in `skeleton/src`.
     - Verify: `npx vitest --run tests/source-scan.test.ts`, then `npm run typecheck`.
