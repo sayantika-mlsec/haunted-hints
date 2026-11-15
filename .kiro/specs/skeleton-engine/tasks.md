@@ -158,11 +158,11 @@ Conventions for every task:
 - [ ] 8. Property tests
   - [x] 8.1 `walkSequences` and the `properties.test.ts` harness
     - Extend `tests/fixtures/arithmetic.ts` with `walkSequences(start, alphabet, maxDepth, visit)`: depth first, one `update` call per node from its parent state, calling `visit(parent, command, child, events, path)`.
-    - Create `tests/properties.test.ts` with the shared harness: the eight-command alphabet (correct answer, wrong value, wrong unit, rejected text, `advance`, `nextPhase`, `setLanguage` `en`, `setLanguage` `bn`), `start` from `practiseStateAt(...)`, depth at most 6, fixture Budgets 3, 4, 5 and 8. Each `test(...)` passes `{ timeout: 120_000 }` as its third argument and is tagged `Feature: skeleton-engine, Property N: <title>`. Include a small walker self-test: with 8 commands and depth 2, 8 + 64 = 72 visits (comment shows the sum).
+    - Create `tests/properties.test.ts` with the shared harness: the eight-command alphabet (correct answer, wrong value, wrong unit, rejected text, `advance`, `nextPhase`, `setLanguage` `en`, `setLanguage` `bn`), `start` from `practiseStateAt(...)`, depth at most 6, fixture Budgets 3, 4, 5 and 8. Each `test(...)` passes `{ timeout: 120_000 }` as its second argument and is tagged `Feature: skeleton-engine, Property N: <title>`. Include a small walker self-test: with 8 commands and depth 2, 8 + 64 = 72 visits (comment shows the sum).
     - Verify: `npx vitest --run tests/properties.test.ts`, then `npm run typecheck`.
     - _Requirements: 18.1, 18.11_
 
-  - [ ] 8.2 Property 1: Budget is bounded and never rises within a Problem
+  - [x] 8.2 Property 1: Budget is bounded and never rises within a Problem
     - Add the test to `tests/properties.test.ts`. Compare only when `problemId` is unchanged. Check: never rises, stays from 0 to `budget`, drops by exactly 1 on each Wrong_Try, unchanged by correct answers, rejected input, `advance`, and language changes.
     - **Property 1: Budget is bounded and never rises within a Problem**
     - **Validates: Requirements 9.1, 9.2, 9.3, 9.10, 9.11**

@@ -86,3 +86,32 @@ describe("walkSequences harness", () => {
     }
   });
 });
+
+describe("properties", () => {
+  it("Feature: skeleton-engine, Property 1: Budget is bounded and never rises within a Problem", PROPERTY_TIMEOUT, () => {
+    // Hand-worked (Budget 3, start budgetRemaining 3):
+    //   wrong value: answer-wrong event -> 3 - 1 = 2
+    //   wrong value again               -> 2 - 1 = 1
+    //   correct answer / rejected text / advance / setLanguage -> unchanged
+    // Every node is compared with its parent only when problemId is the same.
+    // **Validates: Requirements 9.1, 9.2, 9.3, 9.10, 9.11**
+    let compared = 0;
+    for (const f of fixtures()) {
+      walkSequences(f.start, alphabet, MAX_DEPTH, (parent, command, child, events) => {
+        if (parent.problemId !== child.problemId) return;
+        const before = parent.budgetRemaining;
+        const after = child.budgetRemaining;
+        if (before === null || after === null) return;
+        compared += 1;
+        const wrongs = events.filter((e) => e.type === "answer-wrong").length;
+        const ctx = `budget ${f.budget}, command ${JSON.stringify(command)}`;
+        expect(after, `never rises: ${ctx}`).toBeLessThanOrEqual(before);
+        expect(after, `lower bound: ${ctx}`).toBeGreaterThanOrEqual(0);
+        expect(after, `upper bound: ${ctx}`).toBeLessThanOrEqual(f.budget);
+        expect(wrongs, `at most one Wrong_Try per command: ${ctx}`).toBeLessThanOrEqual(1);
+        expect(before - after, `drop equals Wrong_Try count: ${ctx}`).toBe(wrongs);
+      }, f.lesson);
+    }
+    expect(compared).toBeGreaterThan(0);
+  });
+});

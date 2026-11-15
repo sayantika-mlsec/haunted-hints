@@ -84,7 +84,7 @@ The wrapper does only five things: hold state, call `update`, commit, deliver ev
 | `update.events.test.ts` | event order on the ladder-reveal and budget-reveal paths, with and without a misconception; common fields; event names (R18.7) |
 | `update.phases.test.ts` | phase machine, Practise flow, `advance`, multi-Problem, Phase stays `practise` when the last Problem ends and the next `advance` completes the Lesson, error codes (R4, R5) |
 | `update.feedback.test.ts` | R12 feedback rules, rejected input, unit-missing, engine-owned message keys |
-| `properties.test.ts` | the six properties below, checked at every node of the depth-first command tree (depth at most 6) walked from `practiseStateAt(...)`, on fixture Budgets 3, 4, 5, and 8. Each `test(...)` passes `{ timeout: 120_000 }` as its third argument, because the Vitest default of 5 seconds is too short for about 1.2 million `update` calls |
+| `properties.test.ts` | the six properties below, checked at every node of the depth-first command tree (depth at most 6) walked from `practiseStateAt(...)`, on fixture Budgets 3, 4, 5, and 8. Each `test(...)` passes `{ timeout: 120_000 }` as its second argument, because the Vitest default of 5 seconds is too short for about 1.2 million `update` calls |
 | `engine.test.ts` | wrapper: factory results, subscribe, `subscribeState` (order, once per commit, after events, throwing state subscriber), rejected input notifies once and publishes no event, same-language switch notifies nobody, order, throwing listener, snapshot immutability, `getPhaseContent`, language switch mid-problem (R18.10) |
 | `i18n.test.ts` | merge, collision, `translate`, `needsReviewKeys` |
 | `catalogue-parity.test.ts` | `checkParity` on the shared catalogues (R18.8), `checkMisconceptionKeys`, crafted failing catalogues |
@@ -307,7 +307,7 @@ Each property is one plain Vitest test in `properties.test.ts`. The tests walk t
 
 The alphabet has 8 commands, so the tree has about 8 + 8^2 + ... + 8^6 = 299,592 nodes per Budget. That is about 1.2 million `update` calls over four Budgets, which is the cost of the walk. Replaying each sequence from the start would cost about six times more. If the run is too slow, the walk may skip repeated states, as long as the bounds above stay.
 
-The Vitest default timeout of 5 seconds is too short for about 1.2 million `update` calls. Every property test therefore passes an explicit timeout as the third argument of `test(...)`: `{ timeout: 120_000 }` (120 seconds, a chosen value that can be changed).
+The Vitest default timeout of 5 seconds is too short for about 1.2 million `update` calls. Every property test therefore passes an explicit timeout as the second argument of `test(...)`: `{ timeout: 120_000 }` (120 seconds, a chosen value that can be changed).
 
 ### Property 1: Budget is bounded and never rises within a Problem
 
