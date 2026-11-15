@@ -301,6 +301,18 @@
         "chatSessionId": "sess_8d15ab38-c924-4f5b-8ed1-1dc9016bb542",
         "timestamp": 1794753578422
       }
+    ],
+    "8.3 Property 2: Hint level only rises within a Step and resets on advance": [
+      {
+        "executionId": "987f6da0-9f2f-4400-97b8-9bda9952afec",
+        "chatSessionId": "sess_4a2f2383-8832-4c15-a89b-99aa151dda67",
+        "timestamp": 1794754067407
+      },
+      {
+        "executionId": "987f6da0-9f2f-4400-97b8-9bda9952afec",
+        "chatSessionId": "sess_4a2f2383-8832-4c15-a89b-99aa151dda67",
+        "timestamp": 1794754207060
+      }
     ]
   }
 }

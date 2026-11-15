@@ -168,7 +168,7 @@ Conventions for every task:
     - **Validates: Requirements 9.1, 9.2, 9.3, 9.10, 9.11**
     - Verify: `npx vitest --run tests/properties.test.ts`.
 
-  - [ ] 8.3 Property 2: Hint level only rises within a Step and resets on advance
+  - [x] 8.3 Property 2: Hint level only rises within a Step and resets on advance
     - Add the test. Within one Step the level never falls, never exceeds 3, rises by 1 only with a `hint-shown` event, and is 0 on the first state of every Step after `advance`.
     - **Property 2: Hint level only rises within a Step and resets on advance**
     - **Validates: Requirements 8.1, 8.2, 8.4, 8.6, 9.4**

@@ -114,4 +114,43 @@ describe("properties", () => {
     }
     expect(compared).toBeGreaterThan(0);
   });
+
+  it("Feature: skeleton-engine, Property 2: Hint level only rises within a Step and resets on advance", PROPERTY_TIMEOUT, () => {
+    // Hand-worked (Budget 5, Step s1, hintLevel 0):
+    //   wrong value -> answer-wrong + hint-shown, level 0 -> 1 (rises by 1)
+    //   wrong value -> level 1 -> 2; wrong value -> level 2 -> 3
+    //   correct answer / rejected text / setLanguage -> level unchanged
+    //   a 4th wrong try reveals the Step; the level stays at 3 (cap, never 4)
+    //   advance to s2 -> new Step, so its first state has hintLevel 0
+    // Same Step = same problemId and stepId; then 0 <= delta <= 1 and
+    // delta = 1 exactly when a hint-shown event was emitted.
+    let sameStep = 0;
+    let advanced = 0;
+    for (const f of fixtures()) {
+      walkSequences(f.start, alphabet, MAX_DEPTH, (parent, command, child, events) => {
+        const ctx = `budget ${f.budget}, command ${JSON.stringify(command)}`;
+        const before = parent.hintLevel;
+        const after = child.hintLevel;
+        if (after !== null) {
+          expect(after, `never exceeds 3: ${ctx}`).toBeLessThanOrEqual(3);
+          expect(after, `never negative: ${ctx}`).toBeGreaterThanOrEqual(0);
+        }
+        const isSameStep =
+          parent.problemId === child.problemId && parent.stepId === child.stepId;
+        if (isSameStep) {
+          if (before === null || after === null) return;
+          sameStep += 1;
+          const hints = events.filter((e) => e.type === "hint-shown").length;
+          expect(after, `never falls: ${ctx}`).toBeGreaterThanOrEqual(before);
+          expect(after - before, `rises by at most 1: ${ctx}`).toBeLessThanOrEqual(1);
+          expect(after - before, `rise equals hint-shown count: ${ctx}`).toBe(hints);
+        } else if (command.type === "advance" && child.stepId !== null && after !== null) {
+          advanced += 1;
+          expect(after, `first state of a new Step is 0: ${ctx}`).toBe(0);
+        }
+      }, f.lesson);
+    }
+    expect(sameStep).toBeGreaterThan(0);
+    expect(advanced).toBeGreaterThan(0);
+  });
 });
