@@ -28,7 +28,7 @@ Conventions for every task:
     - Verify: `npm ls skeleton` shows the workspace link. `tsc` may report "no inputs" until 2.1 and 2.2 add files. That is expected here.
     - _Requirements: 1.1, 1.7_
 
-- [ ] 2. Types, constants and fixtures
+- [x] 2. Types, constants and fixtures
   - [x] 2.1 Create `types.ts`, `constants.ts` and the first `index.ts`
     - Create `skeleton/src/types.ts` with every type in the design's Data Models: `Language`, `Phase`, `AnswerState`, `Tolerance`, `PhaseContent`, `LessonConfig`, `ProblemConfig`, `GivenValue`, `StepConfig`, `MisconceptionCheck`, `Catalogue`, `Catalogues`, `State`, `Feedback`, `Command`, `CommandResult`, `AnswerOutcome`, `ErrorCode`, `EventCommon`, `EngineEvent`. Also export a `CorrectAnswer` type for `StepConfig["answer"]`, because R2.1 names it.
     - Create `skeleton/src/constants.ts`: `DEMO_BUDGET = 5`, `REAL_BUDGET = 8`, and the five engine-owned message keys `engine.message.<reason>` for `empty-input`, `not-a-number`, `out-of-range`, `unit-missing`, `unit-mismatch` (decision p).
@@ -37,7 +37,7 @@ Conventions for every task:
     - Verify: `npx tsc --noEmit -p skeleton`. The constant values are asserted in 4.3.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 11.1, 11.2, 11.13, 12.1, 12.2, 16.1_
 
-  - [ ] 2.2 Create the arithmetic fixtures `tests/fixtures/arithmetic.ts`
+  - [x] 2.2 Create the arithmetic fixtures `tests/fixtures/arithmetic.ts`
     - Export `makeLesson({ budget, steps, problems })` (every field optional) returning a valid `LessonConfig` with neutral arithmetic content only. The default has at least three Steps. The first Step's answer is the distinctive number `7777.25` (used by Property 6). One Step has a `null` unit and one a unit symbol. The first Step has two Misconception_Checks.
     - Export `testCatalogues(lesson)`: `en` and `bn` entries for every key the lesson uses, plus the five engine-owned keys (taken from `constants.ts`). `bn` entries are `{ text, review: "needs-review" }`. It is a complete merged set and is never merged with the shared catalogues.
     - No `walkSequences` yet (added in 8.1). No fixture content lives in `/skeleton`.

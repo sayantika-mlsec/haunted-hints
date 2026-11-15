@@ -43,6 +43,25 @@
         "chatSessionId": "sess_e39c5d68-aafc-4751-87ea-bf535664944b",
         "timestamp": 1794667706224
       }
+    ],
+    "2.2 Create the arithmetic fixtures `tests/fixtures/arithmetic.ts`": [
+      {
+        "executionId": "6e7c0344-6b7a-4fab-b4e8-22b72a9abafa",
+        "chatSessionId": "sess_e779a736-759a-4758-abcf-266f6d3951bd",
+        "timestamp": 1794734797284
+      },
+      {
+        "executionId": "6e7c0344-6b7a-4fab-b4e8-22b72a9abafa",
+        "chatSessionId": "sess_e779a736-759a-4758-abcf-266f6d3951bd",
+        "timestamp": 1794734843108
+      }
+    ],
+    "2. Types, constants and fixtures": [
+      {
+        "executionId": "6e7c0344-6b7a-4fab-b4e8-22b72a9abafa",
+        "chatSessionId": "sess_e779a736-759a-4758-abcf-266f6d3951bd",
+        "timestamp": 1794734843267
+      }
     ]
   }
 }
