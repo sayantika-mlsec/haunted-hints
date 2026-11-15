@@ -74,6 +74,25 @@
         "chatSessionId": "sess_f05f846a-3902-4dfd-a969-1b61f318d898",
         "timestamp": 1794735502615
       }
+    ],
+    "3.2 Create `check.ts` and `tests/check.test.ts`": [
+      {
+        "executionId": "3231bcbe-717a-4749-af28-521592923f2e",
+        "chatSessionId": "sess_8dfabe0d-c127-4d10-bb9c-f09b84aa65a2",
+        "timestamp": 1794736352770
+      },
+      {
+        "executionId": "3231bcbe-717a-4749-af28-521592923f2e",
+        "chatSessionId": "sess_8dfabe0d-c127-4d10-bb9c-f09b84aa65a2",
+        "timestamp": 1794736452486
+      }
+    ],
+    "3. Answer parsing and checking": [
+      {
+        "executionId": "3231bcbe-717a-4749-af28-521592923f2e",
+        "chatSessionId": "sess_8dfabe0d-c127-4d10-bb9c-f09b84aa65a2",
+        "timestamp": 1794736452594
+      }
     ]
   }
 }

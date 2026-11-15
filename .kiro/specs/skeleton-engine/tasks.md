@@ -44,7 +44,7 @@ Conventions for every task:
     - Verify: `npm run typecheck`.
     - _Requirements: 1.9, 18.11_
 
-- [ ] 3. Answer parsing and checking
+- [x] 3. Answer parsing and checking
   - [x] 3.1 Create `parse.ts` and `tests/parse.test.ts`
     - Create `skeleton/src/parse.ts`: `trimWs` (space, tab, CR, LF only, decision n), `parseAnswer` (Bengali digits converted first, then trim, then the form check, max 64 characters, rejections `empty-input` / `not-a-number` / `out-of-range`, no rounding), `displayNumber` (decision m). Add the exports to `index.ts`.
     - `parse.test.ts` covers: sign, decimal point, exponent, trimmed whitespace; Bengali digits and mixed digits (the Bengali-digit text for 2.5 gives 2.5); empty and whitespace-only; `,`, `NaN`, `Infinity`, a lone `.`, a bare exponent, 65 characters; `1e999`; no rounding. For `displayNumber`: half away from zero, a decimal that is not a binary tie (1.005 gives "1.00"), `-0.00` becomes `0.00`, magnitude ≥ 1e21, `RangeError` for bad `decimals` or non-finite input.
@@ -52,7 +52,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/parse.test.ts`, then `npm run typecheck`.
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.8, 18.6, 18.12_
 
-  - [ ] 3.2 Create `check.ts` and `tests/check.test.ts`
+  - [x] 3.2 Create `check.ts` and `tests/check.test.ts`
     - Create `skeleton/src/check.ts`: `withinTolerance` and `checkAnswer` (unit-missing rejection, unit-mismatch as a wrong try, exact case-sensitive unit comparison after `trimWs` with no normalisation, tolerance on unrounded doubles, first-match misconception, misconceptions skipped on `unit-mismatch`). Add the exports to `index.ts`.
     - `check.test.ts` covers: absolute tolerance, expected 4, ±0.5 (4.5 and 3.5 correct, 4.75 wrong); relative, expected 8, fraction 0.25, bound 2 (10 and 6 correct, 10.5 wrong); relative with expected 0 accepts only 0; 4.5004 against 4 with ±0.5 is `incorrect-value` although display-rounded 4.50 would pass; unit rules (missing, mismatch, `V` vs `v`, U+2126 vs U+03A9 are different, `null` configured unit with a unit submitted, no conversion); first matching misconception wins, tolerance applies around `wrongAnswer`, skipped on `unit-mismatch`.
     - Each tolerance and rounding test comment shows the inputs, each arithmetic step and the expected result.
