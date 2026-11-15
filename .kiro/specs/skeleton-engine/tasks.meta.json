@@ -148,6 +148,18 @@
         "chatSessionId": "sess_fb8f3786-9b28-44aa-8793-b664d838dc07",
         "timestamp": 1794741938870
       }
+    ],
+    "5.1 `engine.ts`: state holding, commit, freeze, commands, `getPhaseContent`": [
+      {
+        "executionId": "f6fc7938-5b25-480e-bbfb-a797d7e2aed9",
+        "chatSessionId": "sess_8270ca44-cc38-4768-83a2-fb0bbdc3de8c",
+        "timestamp": 1794742310202
+      },
+      {
+        "executionId": "f6fc7938-5b25-480e-bbfb-a797d7e2aed9",
+        "chatSessionId": "sess_8270ca44-cc38-4768-83a2-fb0bbdc3de8c",
+        "timestamp": 1794742398506
+      }
     ]
   }
 }
