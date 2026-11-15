@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { act, cleanup, render } from "@testing-library/react";
-import { createLessonEngine } from "skeleton";
-import type { CommandResult, LessonEngine, State } from "skeleton";
-import { useLessonEngine } from "skeleton/react";
+import { MissingTranslationError, createLessonEngine } from "skeleton";
+import type { Catalogues, CommandResult, LessonEngine, State } from "skeleton";
+import { useLessonEngine, useTranslate } from "skeleton/react";
 import { makeLesson, testCatalogues } from "./fixtures/arithmetic";
 
 afterEach(cleanup);
@@ -228,5 +228,42 @@ describe("useLessonEngine", () => {
     expect(probe.last?.submit).toBe(first?.submit);
     expect(probe.last?.setLanguage).toBe(first?.setLanguage);
     vi.restoreAllMocks();
+  });
+});
+
+describe("useTranslate", () => {
+  const cats: Catalogues = {
+    en: { unit: "V A \u03A9 W 220 5", only_en: "english only" },
+    bn: { unit: "V A \u03A9 W 220 5 \u09AC\u09BE\u0982\u09B2\u09BE", only_en: "  " },
+  };
+
+  function View({ engine, k }: { engine: LessonEngine; k: string }) {
+    const t = useTranslate(engine, cats);
+    return <p data-testid="t">{t(k)}</p>;
+  }
+
+  test("renders text exactly as stored, then re-renders on language switch", () => {
+    const engine = makeEngine("en");
+    const view = render(<View engine={engine} k="unit" />);
+    const el = view.getByTestId("t");
+    expect(el.textContent).toBe("V A \u03A9 W 220 5");
+    act(() => {
+      engine.setLanguage("bn");
+    });
+    expect(view.getByTestId("t").textContent).toBe("V A \u03A9 W 220 5 \u09AC\u09BE\u0982\u09B2\u09BE");
+  });
+
+  test("a missing key throws MissingTranslationError naming key and language, with no fallback", () => {
+    const engine = makeEngine("bn");
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    let caught: unknown;
+    try {
+      render(<View engine={engine} k="only_en" />);
+    } catch (e) {
+      caught = e;
+    }
+    spy.mockRestore();
+    expect(caught).toBeInstanceOf(MissingTranslationError);
+    expect(caught).toMatchObject({ key: "only_en", language: "bn" });
   });
 });

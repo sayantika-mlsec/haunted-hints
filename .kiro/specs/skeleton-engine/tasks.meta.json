@@ -270,6 +270,25 @@
         "chatSessionId": "sess_b530287d-c43b-4d1d-af56-b91d87c18c84",
         "timestamp": 1794748703851
       }
+    ],
+    "7.2 `react.ts` part 2: `useTranslate`": [
+      {
+        "executionId": "4fb66541-f90e-47a1-afb7-28841c0cbe64",
+        "chatSessionId": "sess_3a28476c-7a86-4c7a-842a-975d1541c3f5",
+        "timestamp": 1794752139464
+      },
+      {
+        "executionId": "4fb66541-f90e-47a1-afb7-28841c0cbe64",
+        "chatSessionId": "sess_3a28476c-7a86-4c7a-842a-975d1541c3f5",
+        "timestamp": 1794752353456
+      }
+    ],
+    "7. React bindings": [
+      {
+        "executionId": "4fb66541-f90e-47a1-afb7-28841c0cbe64",
+        "chatSessionId": "sess_3a28476c-7a86-4c7a-842a-975d1541c3f5",
+        "timestamp": 1794752353639
+      }
     ]
   }
 }

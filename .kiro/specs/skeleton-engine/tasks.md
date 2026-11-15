@@ -142,14 +142,14 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/misconception.test.ts`, then `npm run typecheck`.
     - _Requirements: 10.9_
 
-- [ ] 7. React bindings
+- [x] 7. React bindings
   - [x] 7.1 `react.ts` part 1: `useLessonEngine` and `tests/react.test.tsx`
     - Create `skeleton/src/react.ts` (the only file that imports `react`): `useLessonEngine(engine)` using `useSyncExternalStore(engine.subscribeState, engine.getState)`, returning `{ state, submit, advance, nextPhase, setLanguage }`. Command functions pass arguments and return results unchanged. No rules, no storage (decision g).
     - Create `tests/react.test.tsx` with `// @vitest-environment jsdom` on the first line and `@testing-library/react`: first render equals `getState`; two components on the same engine both re-render after a rejected submit and after `setLanguage`; the snapshot deep-equals `getState`; unmount calls the unsubscribe exactly once and later notifications do not re-render; state changed between render and subscribe causes a re-render with the latest snapshot; a different engine unsubscribes the old one and subscribes the new one; command results (including error codes) come back unchanged.
     - Verify: `npx vitest --run tests/react.test.tsx tests/source-scan.test.ts`, then `npm run typecheck`.
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.6, 17.7, 17.8, 17.9_
 
-  - [ ] 7.2 `react.ts` part 2: `useTranslate`
+  - [x] 7.2 `react.ts` part 2: `useTranslate`
     - Add `useTranslate(engine, catalogues)` returning a translate function bound to `state.language` from the same store. It calls `translate` with no fallback and lets `MissingTranslationError` propagate.
     - Extend `tests/react.test.tsx`: text in the current language exactly as stored (including V, A, Ω, W and Western digits); a language switch re-renders with the other language; a missing key throws `MissingTranslationError` naming key and Language; no fallback.
     - Verify: `npx vitest --run tests/react.test.tsx tests/source-scan.test.ts`, then `npm run typecheck`.
