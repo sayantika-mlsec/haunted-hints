@@ -110,7 +110,7 @@ Conventions for every task:
     - _Requirements: 1.2, 1.3, 1.4, 1.5, 1.8, 1.10, 17.1, 18.9_
 
 - [ ] 6. Validation, i18n and catalogue checks
-  - [ ] 6.1 `validate.ts` part 1: structure, ids, numbers, units
+  - [x] 6.1 `validate.ts` part 1: structure, ids, numbers, units
     - Replace the 5.1 stub with a real `validateLesson(config: unknown, catalogues)` that never throws on malformed input, collects every error in one pass, walks depth first in the declared field order (`predict`, `observe`, `explain`, then each Problem and its Steps), and leaves the config unmodified. Codes in this task: `problems-missing`, `phase-content-empty`, `steps-missing`, `assumptions-missing`, `budget-invalid`, `id-duplicate` (second and later occurrence only; the same id under different parents is allowed), `value-not-finite`, `unit-empty` (via `trimWs`; `null` is valid).
     - Create `tests/validate.test.ts`: one broken config per code above (with the exact path), the codes and paths are stable across runs, several faults give all errors in one pass, the config is deep-equal to its clone afterwards, empty and whitespace-only `unit` on a Correct_Answer and on a Given_Value, `null` accepted. Add `@ts-expect-error` cases showing the compiler rejects a missing or mistyped config property.
     - Verify: `npx vitest --run tests/validate.test.ts`, then `npm run typecheck`.

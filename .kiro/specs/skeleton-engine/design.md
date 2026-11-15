@@ -273,7 +273,7 @@ type EngineEvent = EventCommon & (
 
 `ValidationCode` is the R3 code set: `hint-missing`, `hint-key-reused`, `budget-invalid`, `steps-missing`, `assumptions-missing`, `problems-missing`, `phase-content-empty`, `value-not-finite`, `unit-empty`, `tolerance-invalid`, `misconception-overlaps-correct`, `id-duplicate`, `key-missing`.
 
-`validateLesson` walks the config depth-first in the declared field order of the types above (`predict`, `observe`, `explain`, then each Problem and its Steps). It pushes errors as it finds them, and `key-missing` for the five engine-owned keys comes last, with the key as its path. `key-missing` is checked for `en` then `bn` per key. A Correct_Answer `unit` or Given_Value `unit` that is a string empty after trimming (space, tab, CR, LF, via `trimWs`) gives `unit-empty` with the path of that unit. `null` is valid.
+`validateLesson` walks the config depth-first in the declared field order of the types above (`predict`, `observe`, `explain`, then each Problem and its Steps). It pushes errors as it finds them, and `key-missing` for the five engine-owned keys comes last, with the key as its path. `key-missing` is checked for `en` then `bn` per key. A Correct_Answer `unit` or Given_Value `unit` that is a string empty after trimming (space, tab, CR, LF, via `trimWs`) gives `unit-empty` with the path of that unit. `null` is valid. Paths start at `$`, e.g. `$.problems[0].steps[1].answer.value`. Lesson-level errors use `$`, Problem-level errors use `$.problems[i]`. The one exception is `key-missing`, whose path is the key itself.
 
 ### Rule table: one Wrong_Try in `update` (A1, A2)
 
