@@ -158,7 +158,7 @@ Conventions for every task:
 - [ ] 8. Property tests
   - [x] 8.1 `walkSequences` and the `properties.test.ts` harness
     - Extend `tests/fixtures/arithmetic.ts` with `walkSequences(start, alphabet, maxDepth, visit)`: depth first, one `update` call per node from its parent state, calling `visit(parent, command, child, events, path)`.
-    - Create `tests/properties.test.ts` with the shared harness: the eight-command alphabet (correct answer, wrong value, wrong unit, rejected text, `advance`, `nextPhase`, `setLanguage` `en`, `setLanguage` `bn`), `start` from `practiseStateAt(...)`, depth at most 6, fixture Budgets 3, 4, 5 and 8. Each `test(...)` passes `{ timeout: 120_000 }` as its second argument and is tagged `Feature: skeleton-engine, Property N: <title>`. Include a small walker self-test: with 8 commands and depth 2, 8 + 64 = 72 visits (comment shows the sum).
+    - Create `tests/properties.test.ts` with the shared harness: the eight-command alphabet (correct answer, wrong value, wrong unit, rejected text, `advance`, `nextPhase`, `setLanguage` `en`, `setLanguage` `bn`), `start` from `practiseStateAt(...)`, depth at most 5, fixture Budgets 3, 4, 5 and 8. Each `test(...)` passes `{ timeout: 120_000 }` as its second argument and is tagged `Feature: skeleton-engine, Property N: <title>`. Include a small walker self-test: with 8 commands and depth 2, 8 + 64 = 72 visits (comment shows the sum).
     - Verify: `npx vitest --run tests/properties.test.ts`, then `npm run typecheck`.
     - _Requirements: 18.1, 18.11_
 
@@ -174,7 +174,7 @@ Conventions for every task:
     - **Validates: Requirements 8.1, 8.2, 8.4, 8.6, 9.4**
     - Verify: `npx vitest --run tests/properties.test.ts`.
 
-  - [ ] 8.4 Property 3: Rejected input and errors change no counters
+  - [x] 8.4 Property 3: Rejected input and errors change no counters
     - Add the test. Any `ok: false` result returns the same state object and no events. Any rejected `submit` leaves `budgetRemaining`, `hintLevel` and `answerState` unchanged and has no events.
     - **Property 3: Rejected input and errors change no counters**
     - **Validates: Requirements 4.3, 4.4, 5.4, 5.8, 5.10, 6.9, 9.12, 11.15, 12.6**

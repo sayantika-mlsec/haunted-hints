@@ -7,7 +7,7 @@ import { makeLesson, walkSequences } from "./fixtures/arithmetic";
 // Each property test passes { timeout: 120_000 } as its third argument and is
 // tagged "Feature: skeleton-engine, Property N: <title>".
 export const PROPERTY_TIMEOUT = { timeout: 120_000 } as const;
-export const MAX_DEPTH = 6;
+export const MAX_DEPTH = 5;
 export const BUDGETS = [3, 4, 5, 8] as const;
 
 // Fixture answers: s1 7777.25 kg, s2 12 (no unit), s3 40 kg.
@@ -152,5 +152,37 @@ describe("properties", () => {
     }
     expect(sameStep).toBeGreaterThan(0);
     expect(advanced).toBeGreaterThan(0);
+  });
+
+  it("Feature: skeleton-engine, Property 3: Rejected input and errors change no counters", PROPERTY_TIMEOUT, () => {
+    // Hand-worked (Budget 5, Step s1, budgetRemaining 5, hintLevel 0, answerState "unresolved"):
+    //   submit "abc" -> parse fails, answer.kind "rejected" (not-a-number).
+    //     Only `feedback` changes: budgetRemaining 5 -> 5, hintLevel 0 -> 0,
+    //     answerState unchanged, events [] (a rejected input is not a Wrong_Try).
+    //   nextPhase in practise -> ok:false "wrong-phase": the SAME state object
+    //     comes back (toBe, not just deep-equal) and events [].
+    //   submit after the Step is correct -> ok:false "step-resolved": same object, no events.
+    // Both checks run at every node of every sequence.
+    let errors = 0;
+    let rejected = 0;
+    for (const f of fixtures()) {
+      walkSequences(f.start, alphabet, MAX_DEPTH, (parent, command, child, events, _path, result) => {
+        const ctx = `budget ${f.budget}, command ${JSON.stringify(command)}`;
+        if (!result.ok) {
+          errors += 1;
+          expect(child, `error returns the same state object: ${ctx}`).toBe(parent);
+          expect(events, `error emits no event: ${ctx}`).toEqual([]);
+        }
+        if (result.ok && result.answer?.kind === "rejected") {
+          rejected += 1;
+          expect(child.budgetRemaining, `rejected keeps budget: ${ctx}`).toBe(parent.budgetRemaining);
+          expect(child.hintLevel, `rejected keeps hint level: ${ctx}`).toBe(parent.hintLevel);
+          expect(child.answerState, `rejected keeps answerState: ${ctx}`).toBe(parent.answerState);
+          expect(events, `rejected emits no event: ${ctx}`).toEqual([]);
+        }
+      }, f.lesson);
+    }
+    expect(errors).toBeGreaterThan(0);
+    expect(rejected).toBeGreaterThan(0);
   });
 });

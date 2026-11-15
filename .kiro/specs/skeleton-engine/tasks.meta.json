@@ -313,6 +313,18 @@
         "chatSessionId": "sess_4a2f2383-8832-4c15-a89b-99aa151dda67",
         "timestamp": 1794754207060
       }
+    ],
+    "8.4 Property 3: Rejected input and errors change no counters": [
+      {
+        "executionId": "a2ddb1d1-9a46-402e-95ee-96423145b512",
+        "chatSessionId": "sess_6e6dfc86-2c21-4715-a126-28501ad4e79b",
+        "timestamp": 1794754859985
+      },
+      {
+        "executionId": "a2ddb1d1-9a46-402e-95ee-96423145b512",
+        "chatSessionId": "sess_6e6dfc86-2c21-4715-a126-28501ad4e79b",
+        "timestamp": 1794755045627
+      }
     ]
   }
 }
