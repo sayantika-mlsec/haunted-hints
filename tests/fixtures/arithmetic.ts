@@ -1,9 +1,13 @@
-import { ENGINE_MESSAGE_KEYS } from "skeleton";
+import { ENGINE_MESSAGE_KEYS, update } from "skeleton";
 import type {
   Catalogue,
   Catalogues,
+  Command,
+  CommandResult,
+  EngineEvent,
   LessonConfig,
   ProblemConfig,
+  State,
   StepConfig,
 } from "skeleton";
 
@@ -124,4 +128,39 @@ export function testCatalogues(lesson: LessonConfig): Catalogues {
     bn[key] = { text: `Bengali text for ${key}`, review: "needs-review" };
   }
   return { en, bn };
+}
+
+// Depth-first walk of every command sequence up to maxDepth. One `update` call
+// per node, made from the parent's state (sequences are never replayed).
+// `alphabet` is a fixed list, or a function of the parent state (the correct
+// answer differs per Step). `path` holds the commands from `start` to the child.
+export type Alphabet = Command[] | ((state: State) => Command[]);
+export type Visit = (
+  parent: State,
+  command: Command,
+  child: State,
+  events: EngineEvent[],
+  path: readonly Command[],
+  result: CommandResult,
+) => void;
+export function walkSequences(
+  start: State,
+  alphabet: Alphabet,
+  maxDepth: number,
+  visit: Visit,
+  config: LessonConfig,
+): void {
+  const path: Command[] = [];
+  const walk = (parent: State, depth: number): void => {
+    if (depth >= maxDepth) return;
+    const commands = typeof alphabet === "function" ? alphabet(parent) : alphabet;
+    for (const command of commands) {
+      const out = update(parent, command, config);
+      path.push(command);
+      visit(parent, command, out.state, out.events, path, out.result);
+      walk(out.state, depth + 1);
+      path.pop();
+    }
+  };
+  walk(start, 0);
 }

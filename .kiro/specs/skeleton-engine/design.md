@@ -76,7 +76,7 @@ The wrapper does only five things: hold state, call `update`, commit, deliver ev
 
 | File | Holds |
 | --- | --- |
-| `fixtures/arithmetic.ts` | neutral arithmetic lesson builder `makeLesson({ budget, steps, problems })`, `testCatalogues(lesson)` (en and bn entries for every key it uses), `walkSequences(start, alphabet, maxDepth, visit)` (a depth-first walker over the command tree; it calls `visit(parent, command, child, events, path)` once per node, computing each child state with one `update` call from its parent; the property tests call it with `start` from `practiseStateAt(...)` and `maxDepth` at most 6) |
+| `fixtures/arithmetic.ts` | neutral arithmetic lesson builder `makeLesson({ budget, steps, problems })`, `testCatalogues(lesson)` (en and bn entries for every key it uses), `walkSequences(start, config, alphabet, maxDepth, visit)` (a depth-first walker over the command tree; it calls `visit(parent, command, child, events, path, result)` once per node, computing each child state with one `update` call from its parent; `alphabet` may be a function of the parent state, because each Step has its own correct answer and unit; the property tests call it with `start` from `practiseStateAt(...)` and `maxDepth` at most 6) |
 | `parse.test.ts` | `parseAnswer` cases and `displayNumber` (R6, R18.6) |
 | `check.test.ts` | tolerance, units, misconception matching. Worked examples in comments: absolute 4±0.5, relative 8 with 0.25, 4.5004 vs 4.50 (R18.2, R18.3, R18.5) |
 | `validate.test.ts` | one broken config per error code, order, one pass, config unmodified, `unit-empty` (empty and whitespace-only unit on a Correct_Answer and on a Given_Value, and `null` accepted), `@ts-expect-error` type cases |

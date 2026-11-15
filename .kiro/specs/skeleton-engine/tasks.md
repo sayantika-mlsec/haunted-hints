@@ -156,7 +156,7 @@ Conventions for every task:
     - _Requirements: 17.5, 17.6_
 
 - [ ] 8. Property tests
-  - [ ] 8.1 `walkSequences` and the `properties.test.ts` harness
+  - [x] 8.1 `walkSequences` and the `properties.test.ts` harness
     - Extend `tests/fixtures/arithmetic.ts` with `walkSequences(start, alphabet, maxDepth, visit)`: depth first, one `update` call per node from its parent state, calling `visit(parent, command, child, events, path)`.
     - Create `tests/properties.test.ts` with the shared harness: the eight-command alphabet (correct answer, wrong value, wrong unit, rejected text, `advance`, `nextPhase`, `setLanguage` `en`, `setLanguage` `bn`), `start` from `practiseStateAt(...)`, depth at most 6, fixture Budgets 3, 4, 5 and 8. Each `test(...)` passes `{ timeout: 120_000 }` as its third argument and is tagged `Feature: skeleton-engine, Property N: <title>`. Include a small walker self-test: with 8 commands and depth 2, 8 + 64 = 72 visits (comment shows the sum).
     - Verify: `npx vitest --run tests/properties.test.ts`, then `npm run typecheck`.
