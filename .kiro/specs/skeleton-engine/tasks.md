@@ -97,7 +97,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/engine.test.ts`, then `npm run typecheck`.
     - _Requirements: 2.3, 3.18, 4.7, 12.1, 12.3, 12.4, 12.6, 15.1, 15.2, 15.3, 15.4, 15.5, 15.7, 18.10_
 
-  - [ ] 5.2 `engine.ts`: `subscribe` and `subscribeState` delivery
+  - [x] 5.2 `engine.ts`: `subscribe` and `subscribeState` delivery
     - Add `subscribe` (events only, stable function, not `this`-bound) and `subscribeState` (same, once per committed state, after all events). Both iterate over a copy of their list. A throwing Listener or state subscriber is logged with `console.error`, skipped, and does not stop delivery or throw from the command.
     - Extend `tests/engine.test.ts`: events delivered synchronously in subscription order and in the R11.14 order; a Listener reading `getState` during `language-changed` sees the new language; state subscribers run once per commit, in order, after all events; rejected input gives one state notification and no event; error results and same-language switches notify nobody; throwing Listener and throwing state subscriber (spy on `console.error`; the remaining ones still run; the state stays committed); unsubscribe during delivery is safe; destructured `subscribe` and `subscribeState` still work.
     - Verify: `npx vitest --run tests/engine.test.ts`, then `npm run typecheck`.

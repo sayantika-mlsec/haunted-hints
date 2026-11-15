@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createLessonEngine, practiseStateAt } from "skeleton";
-import type { LessonEngine, State } from "skeleton";
+import type { EngineEvent, LessonEngine, State } from "skeleton";
 import { makeLesson, testCatalogues } from "./fixtures/arithmetic";
 
 const lesson = makeLesson({ budget: 3 });
@@ -177,5 +177,167 @@ describe("commits", () => {
     const after = e.getState();
     expect(after.language).toBe("bn");
     expect({ ...after, language: "en" }).toEqual(before);
+  });
+});
+
+describe("subscribe and subscribeState", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("delivers events synchronously in subscription order and in R11.14 order", () => {
+    // Budget 3, practise, s1. Submit "100" kg (matches check s1-m1, wrong).
+    // Try 1: budget 3 -> 2, hint 0 -> 1.
+    // Expected events: answer-wrong, misconception-matched, hint-shown.
+    // Two listeners A, B: delivery is event by event, A before B:
+    //   A:answer-wrong, B:answer-wrong, A:misconception-matched, B:..., A:hint-shown, B:...
+    const e = make();
+    toPractise(e);
+    const log: string[] = [];
+    e.subscribe((ev) => log.push(`A:${ev.type}`));
+    e.subscribe((ev) => log.push(`B:${ev.type}`));
+    e.submit("100", "kg");
+    // Synchronous: the log is already filled when submit returns.
+    expect(log).toEqual([
+      "A:answer-wrong",
+      "B:answer-wrong",
+      "A:misconception-matched",
+      "B:misconception-matched",
+      "A:hint-shown",
+      "B:hint-shown",
+    ]);
+  });
+
+  it("a Listener reading getState during language-changed sees the new language", () => {
+    // Input: setLanguage("bn") while "en". Expected: the Listener reads "bn".
+    const e = make("en");
+    const seen: string[] = [];
+    e.subscribe((ev) => {
+      if (ev.type === "language-changed") seen.push(e.getState().language);
+    });
+    e.setLanguage("bn");
+    expect(seen).toEqual(["bn"]);
+  });
+
+  it("state subscribers run once per commit, in order, after all events", () => {
+    // Submit "100" kg gives 3 events and one commit.
+    // Expected log: 3 events, then S1, then S2 (once each).
+    const e = make();
+    toPractise(e);
+    const log: string[] = [];
+    e.subscribeState(() => log.push("S1"));
+    e.subscribe((ev) => log.push(ev.type));
+    e.subscribeState(() => log.push("S2"));
+    e.submit("100", "kg");
+    expect(log).toEqual(["answer-wrong", "misconception-matched", "hint-shown", "S1", "S2"]);
+  });
+
+  it("rejected input gives one state notification and no event", () => {
+    // Input: "abc" in practise. Expected: 0 events, 1 state notification.
+    const e = make();
+    toPractise(e);
+    const events: EngineEvent[] = [];
+    let notified = 0;
+    e.subscribe((ev) => events.push(ev));
+    e.subscribeState(() => notified++);
+    e.submit("abc", "kg");
+    expect(events).toEqual([]);
+    expect(notified).toBe(1);
+  });
+
+  it("error results and same-language switches notify nobody", () => {
+    // Inputs: submit in predict (wrong-phase), setLanguage("fr"), setLanguage("en") while en.
+    const e = make("en");
+    const events: EngineEvent[] = [];
+    let notified = 0;
+    e.subscribe((ev) => events.push(ev));
+    e.subscribeState(() => notified++);
+    expect(e.submit("1", "kg").ok).toBe(false);
+    expect(e.setLanguage("fr").ok).toBe(false);
+    expect(e.setLanguage("en")).toEqual({ ok: true });
+    expect(events).toEqual([]);
+    expect(notified).toBe(0);
+  });
+
+  it("a throwing Listener is logged and skipped; the rest run and the state stays committed", () => {
+    // Listener 1 throws, listener 2 records. Input: setLanguage("bn").
+    // Expected: console.error called once (one event, one throw), listener 2 sees the event,
+    // a state subscriber still runs, no throw from the command, state language "bn".
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const e = make("en");
+    const seen: string[] = [];
+    let notified = 0;
+    e.subscribe(() => {
+      throw new Error("boom");
+    });
+    e.subscribe((ev) => seen.push(ev.type));
+    e.subscribeState(() => notified++);
+    expect(e.setLanguage("bn")).toEqual({ ok: true });
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(seen).toEqual(["language-changed"]);
+    expect(notified).toBe(1);
+    expect(e.getState().language).toBe("bn");
+  });
+
+  it("a throwing state subscriber is logged and skipped; the rest run and the state stays committed", () => {
+    // Subscriber 1 throws, subscriber 2 counts. Input: setLanguage("bn").
+    // Expected: console.error once, subscriber 2 runs once, state "bn", no throw.
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const e = make("en");
+    let count = 0;
+    e.subscribeState(() => {
+      throw new Error("boom");
+    });
+    e.subscribeState(() => count++);
+    expect(e.setLanguage("bn")).toEqual({ ok: true });
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(count).toBe(1);
+    expect(e.getState().language).toBe("bn");
+  });
+
+  it("unsubscribing during delivery is safe, and the unsubscribed function is not called later", () => {
+    // Listener A unsubscribes itself and B on the first event.
+    // Command 1 (setLanguage bn) must not throw; command 2 (setLanguage en) reaches neither.
+    const e = make("en");
+    let a = 0;
+    let b = 0;
+    let sa = 0;
+    const unsubs: Array<() => void> = [];
+    unsubs.push(
+      e.subscribe(() => {
+        a++;
+        unsubs.forEach((u) => u());
+      }),
+    );
+    unsubs.push(e.subscribe(() => b++));
+    unsubs.push(
+      e.subscribeState(() => {
+        sa++;
+        unsubs.forEach((u) => u());
+      }),
+    );
+    expect(() => e.setLanguage("bn")).not.toThrow();
+    const [aAfter, bAfter, saAfter] = [a, b, sa];
+    expect(aAfter).toBe(1);
+    expect(saAfter).toBe(0); // removed by A before the state notification started
+    e.setLanguage("en");
+    expect([a, b, sa]).toEqual([aAfter, bAfter, saAfter]);
+  });
+
+  it("destructured subscribe and subscribeState still work", () => {
+    // Input: pull both functions off the engine and call them with no `this`.
+    const { subscribe, subscribeState, setLanguage } = make("en");
+    const events: string[] = [];
+    let notified = 0;
+    const off1 = subscribe((ev) => events.push(ev.type));
+    const off2 = subscribeState(() => notified++);
+    setLanguage("bn");
+    expect(events).toEqual(["language-changed"]);
+    expect(notified).toBe(1);
+    off1();
+    off2();
+    setLanguage("en");
+    expect(events).toEqual(["language-changed"]);
+    expect(notified).toBe(1);
   });
 });

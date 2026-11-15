@@ -10,6 +10,9 @@ import type {
   State,
 } from "./types";
 
+// The package targets ES2022 only (no DOM lib), so declare the one global it uses.
+declare const console: { error(...args: unknown[]): void };
+
 export type Listener = (event: EngineEvent) => void;
 
 export type CreateResult =
@@ -24,6 +27,10 @@ export interface LessonEngine {
   advance(): CommandResult;
   nextPhase(): CommandResult;
   setLanguage(language: string): CommandResult;
+  /** Engine_Events only. Stable function, not `this`-bound. */
+  subscribe(listener: Listener): () => void;
+  /** Once per committed state, after all events. Stable function, not `this`-bound. */
+  subscribeState(subscriber: () => void): () => void;
 }
 
 /** Decision (a): deep-freeze each committed state. */
@@ -48,9 +55,34 @@ export function createLessonEngine(
 
   let current: State = deepFreeze(initialState(config, language));
 
+  const listeners: Listener[] = [];
+  const stateSubscribers: Array<() => void> = [];
+
+  function remove<T>(list: T[], item: T): void {
+    const i = list.indexOf(item);
+    if (i >= 0) list.splice(i, 1);
+  }
+
   function run(command: Parameters<typeof update>[1]): CommandResult {
     const out = update(current, command, config);
-    if (out.state !== current) current = deepFreeze(out.state);
+    if (out.state === current) return out.result;
+    current = deepFreeze(out.state);
+    for (const event of out.events) {
+      for (const listener of [...listeners]) {
+        try {
+          listener(event);
+        } catch (error) {
+          console.error("Listener threw:", error);
+        }
+      }
+    }
+    for (const subscriber of [...stateSubscribers]) {
+      try {
+        subscriber();
+      } catch (error) {
+        console.error("State subscriber threw:", error);
+      }
+    }
     return out.result;
   }
 
@@ -72,6 +104,14 @@ export function createLessonEngine(
     advance: () => run({ type: "advance" }),
     nextPhase: () => run({ type: "nextPhase" }),
     setLanguage: (lang) => run({ type: "setLanguage", language: lang }),
+    subscribe: (listener) => {
+      listeners.push(listener);
+      return () => remove(listeners, listener);
+    },
+    subscribeState: (subscriber) => {
+      stateSubscribers.push(subscriber);
+      return () => remove(stateSubscribers, subscriber);
+    },
   };
   return { ok: true, engine };
 }

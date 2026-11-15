@@ -160,6 +160,18 @@
         "chatSessionId": "sess_8270ca44-cc38-4768-83a2-fb0bbdc3de8c",
         "timestamp": 1794742398506
       }
+    ],
+    "5.2 `engine.ts`: `subscribe` and `subscribeState` delivery": [
+      {
+        "executionId": "31724325-1168-4af6-be17-280f2a7c3214",
+        "chatSessionId": "sess_859b1c3c-ce6b-4501-8b55-0ec2ec4a56f1",
+        "timestamp": 1794742643582
+      },
+      {
+        "executionId": "31724325-1168-4af6-be17-280f2a7c3214",
+        "chatSessionId": "sess_859b1c3c-ce6b-4501-8b55-0ec2ec4a56f1",
+        "timestamp": 1794742773354
+      }
     ]
   }
 }
