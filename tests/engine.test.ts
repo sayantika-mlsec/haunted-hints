@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createLessonEngine, practiseStateAt } from "skeleton";
-import type { EngineEvent, LessonEngine, State } from "skeleton";
+import { createLessonEngine, practiseStateAt, validateLesson } from "skeleton";
+import type { EngineEvent, LessonConfig, LessonEngine, State } from "skeleton";
 import { makeLesson, testCatalogues } from "./fixtures/arithmetic";
 
 const lesson = makeLesson({ budget: 3 });
@@ -34,6 +34,32 @@ describe("createLessonEngine", () => {
     const e = make(lang);
     expect(e.getState().language).toBe(lang);
     expect(e.getState().phase).toBe("predict");
+  });
+});
+
+describe("createLessonEngine: invalid config", () => {
+  it("returns config-invalid with the validator errors unchanged and no engine", () => {
+    // Input: fixture lesson with budget 0 (fault 1) and no hint3Key on s1 (fault 2).
+    // Expected: errors deep-equal to validateLesson on the same inputs:
+    //   [budget-invalid at $.problems[0].budget, hint-missing at ...steps[0].hint3Key].
+    const bad = structuredClone(makeLesson()) as unknown as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+    bad["problems"][0].budget = 0;
+    delete bad["problems"][0].steps[0].hint3Key;
+    const direct = validateLesson(bad, catalogues);
+    expect(direct).toEqual([
+      { code: "budget-invalid", path: "$.problems[0].budget" },
+      { code: "hint-missing", path: "$.problems[0].steps[0].hint3Key" },
+    ]);
+    const r = createLessonEngine(bad as unknown as LessonConfig, catalogues, "en");
+    expect(r).toEqual({ ok: false, code: "config-invalid", errors: direct });
+    expect("engine" in r).toBe(false);
+  });
+
+  it("checks the language before validation", () => {
+    // Input: an invalid config AND an unsupported language "fr".
+    // Expected: language-unsupported, not config-invalid.
+    const r = createLessonEngine({} as unknown as LessonConfig, catalogues, "fr");
+    expect(r).toEqual({ ok: false, code: "language-unsupported" });
   });
 });
 

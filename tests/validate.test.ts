@@ -182,7 +182,7 @@ describe("validateLesson: one pass, order, stability, no mutation", () => {
     p.budget = 0;
     p.steps[1].id = "s1";
     p.steps[2].answer.value = Number.NaN;
-    lesson["problems"].push({ id: "p1", problemType: "x", givens: [], assumptionKeys: ["k"], budget: 5, steps: [] });
+    lesson["problems"].push({ id: "p1", problemType: "x", givens: [], assumptionKeys: ["fx.p1.assumption"], budget: 5, steps: [] });
     return lesson;
   }
 
@@ -236,6 +236,315 @@ describe("validateLesson: one pass, order, stability, no mutation", () => {
       "problems-missing",
     ]);
     expect(errors[3]?.path).toBe("$");
+  });
+});
+
+// Helper for key-missing: one error per Language, "en" then "bn".
+function keyMissing(path: string, key: string, languages: ("en" | "bn")[] = ["en", "bn"]) {
+  return languages.map((language) => ({ code: "key-missing", path, key, language }));
+}
+
+describe("validateLesson: hint-missing and hint-key-reused", () => {
+  const S1 = "$.problems[0].steps[0]";
+
+  test("hint-missing: absent, empty and non-string hint keys, one error per key", () => {
+    // hint1Key deleted, hint2Key "" (empty), hint3Key 5 (not a string):
+    // three errors, one per hint key, in order hint1, hint2, hint3.
+    const errors = broken((l) => {
+      const s = l["problems"][0].steps[0];
+      delete s.hint1Key;
+      s.hint2Key = "";
+      s.hint3Key = 5;
+    });
+    expect(errors).toEqual([
+      { code: "hint-missing", path: `${S1}.hint1Key` },
+      { code: "hint-missing", path: `${S1}.hint2Key` },
+      { code: "hint-missing", path: `${S1}.hint3Key` },
+    ]);
+  });
+
+  test("hint-key-reused: repeat of an earlier hint key", () => {
+    // hint1 = "fx.s1.hint1". hint2 := hint1 repeats an earlier key -> error on hint2.
+    // hint3 := hint1 also repeats -> error on hint3. hint1 itself is never flagged.
+    const errors = broken((l) => {
+      const s = l["problems"][0].steps[0];
+      s.hint2Key = s.hint1Key;
+      s.hint3Key = s.hint1Key;
+    });
+    expect(errors).toEqual([
+      { code: "hint-key-reused", path: `${S1}.hint2Key` },
+      { code: "hint-key-reused", path: `${S1}.hint3Key` },
+    ]);
+  });
+
+  test("hint-key-reused: a hint key equal to the solution key", () => {
+    // solutionKey = "fx.s1.solution". hint3 := solutionKey -> error on hint3 only.
+    expect(
+      broken((l) => {
+        const s = l["problems"][0].steps[0];
+        s.hint3Key = s.solutionKey;
+      }),
+    ).toEqual([{ code: "hint-key-reused", path: `${S1}.hint3Key` }]);
+  });
+
+  test("a missing hint key gives hint-missing only, not key-missing", () => {
+    // hint2Key deleted: hint-missing only. hint3 stays distinct, so nothing else.
+    expect(broken((l) => delete l["problems"][0].steps[0].hint2Key)).toEqual([
+      { code: "hint-missing", path: `${S1}.hint2Key` },
+    ]);
+  });
+
+  test("three distinct hint keys that differ from the solution key are valid", () => {
+    expect(run(makeLesson())).toEqual([]);
+  });
+});
+
+describe("validateLesson: tolerance-invalid", () => {
+  const T1 = "$.problems[0].steps[0].tolerance";
+  const T3 = "$.problems[0].steps[2].tolerance";
+
+  test("negative, NaN, infinite and non-number values on an absolute Tolerance", () => {
+    // Fixture s1 tolerance is absolute 0.5. Each bad value gives one error on .value.
+    for (const bad of [-1, -0.0001, Number.NaN, Infinity, -Infinity, "0.5", null]) {
+      expect(broken((l) => (l["problems"][0].steps[0].tolerance.value = bad))).toEqual([
+        { code: "tolerance-invalid", path: `${T1}.value` },
+      ]);
+    }
+  });
+
+  test("bad fraction on a relative Tolerance names .fraction", () => {
+    // Fixture s3 tolerance is relative 0.05.
+    for (const bad of [-0.5, Number.NaN, Infinity, "0.05"]) {
+      expect(broken((l) => (l["problems"][0].steps[2].tolerance.fraction = bad))).toEqual([
+        { code: "tolerance-invalid", path: `${T3}.fraction` },
+      ]);
+    }
+  });
+
+  test("boundary: a Tolerance of exactly 0 is valid, absolute and relative", () => {
+    // Absolute 0: s1 accepts only 7777.25; wrong answers 100 and 200 do not overlap.
+    expect(broken((l) => (l["problems"][0].steps[0].tolerance.value = 0))).toEqual([]);
+    // Relative 0 with answer 40: bound 0 * 40 = 0, valid.
+    expect(broken((l) => (l["problems"][0].steps[2].tolerance.fraction = 0))).toEqual([]);
+  });
+
+  test("a relative Tolerance with a Correct_Answer of 0 is invalid at the Tolerance path", () => {
+    // s3 answer value := 0, tolerance stays relative 0.05: bound 0.05 * 0 = 0 is useless.
+    expect(broken((l) => (l["problems"][0].steps[2].answer.value = 0))).toEqual([
+      { code: "tolerance-invalid", path: T3 },
+    ]);
+    // An absolute Tolerance with an answer of 0 is fine.
+    expect(broken((l) => (l["problems"][0].steps[0].answer.value = 0))).toEqual([]);
+  });
+
+  test("a missing or unknown-kind Tolerance is reported at the Tolerance path", () => {
+    expect(broken((l) => delete l["problems"][0].steps[0].tolerance)).toEqual([
+      { code: "tolerance-invalid", path: T1 },
+    ]);
+    expect(broken((l) => (l["problems"][0].steps[0].tolerance = { kind: "other", value: 1 }))).toEqual([
+      { code: "tolerance-invalid", path: T1 },
+    ]);
+  });
+});
+
+describe("validateLesson: misconception-overlaps-correct", () => {
+  const M = "$.problems[0].steps[0].misconceptions[0].wrongAnswer";
+  // s1: answer 7777.25, absolute 0.5, so the correct band is [7776.75, 7777.75].
+  // All of 7776.75, 7777.25 and 7777.75 are exact in binary, so the bounds are exact.
+  const withWrong = (w: number) =>
+    broken((l) => (l["problems"][0].steps[0].misconceptions[0].wrongAnswer = w));
+
+  test("inside the band is an overlap", () => {
+    // |7777.25 - 7777.25| = 0 <= 0.5.
+    expect(withWrong(7777.25)).toEqual([{ code: "misconception-overlaps-correct", path: M }]);
+  });
+
+  test("boundary: exactly at the bound overlaps (inclusive)", () => {
+    // |7777.75 - 7777.25| = 0.5 <= 0.5 -> overlap. |7776.75 - 7777.25| = 0.5 -> overlap.
+    expect(withWrong(7777.75)).toEqual([{ code: "misconception-overlaps-correct", path: M }]);
+    expect(withWrong(7776.75)).toEqual([{ code: "misconception-overlaps-correct", path: M }]);
+  });
+
+  test("boundary: just outside the bound is fine", () => {
+    // |7777.76 - 7777.25| = 0.51 > 0.5 and |7776.74 - 7777.25| = 0.51 > 0.5.
+    expect(withWrong(7777.76)).toEqual([]);
+    expect(withWrong(7776.74)).toEqual([]);
+  });
+
+  test("relative Tolerance: wrongAnswer inside 40 +/- 2 overlaps", () => {
+    // s3 answer 40, fraction 0.05, bound 0.05 * 40 = 2. wrongAnswer 41: |41 - 40| = 1 <= 2.
+    const errors = broken((l) => {
+      l["problems"][0].steps[2].misconceptions = [
+        { id: "s3-m1", wrongAnswer: 41, nameKey: "fx.s1.m1.name", reasonKey: "fx.s1.m1.reason" },
+      ];
+    });
+    expect(errors).toEqual([
+      { code: "misconception-overlaps-correct", path: "$.problems[0].steps[2].misconceptions[0].wrongAnswer" },
+    ]);
+  });
+
+  test("an invalid Tolerance does not also report an overlap", () => {
+    // s1 tolerance.value := -1 gives tolerance-invalid only. wrongAnswer 100 is far away anyway,
+    // and wrongAnswer 7777.25 is skipped because the band is undefined.
+    const errors = broken((l) => {
+      const s = l["problems"][0].steps[0];
+      s.tolerance.value = -1;
+      s.misconceptions[0].wrongAnswer = 7777.25;
+    });
+    expect(errors).toEqual([
+      { code: "tolerance-invalid", path: "$.problems[0].steps[0].tolerance.value" },
+    ]);
+  });
+});
+
+describe("validateLesson: key-missing", () => {
+  function catalogueMinus(edit: (c: Loose) => void) {
+    const c = structuredClone(testCatalogues(makeLesson())) as unknown as Loose;
+    edit(c);
+    return validateLesson(makeLesson(), c as never);
+  }
+
+  test("a key absent from one Language gives one error for that Language", () => {
+    // "fx.s1.hint2" removed from bn only: one error, language bn, at the referencing field.
+    const errors = catalogueMinus((c) => delete c["bn"]["fx.s1.hint2"]);
+    expect(errors).toEqual(
+      keyMissing("$.problems[0].steps[0].hint2Key", "fx.s1.hint2", ["bn"]),
+    );
+  });
+
+  test("a key absent from both Languages gives en then bn", () => {
+    const errors = catalogueMinus((c) => {
+      delete c["en"]["fx.predict.1"];
+      delete c["bn"]["fx.predict.1"];
+    });
+    expect(errors).toEqual(keyMissing("$.predict.keys[0]", "fx.predict.1"));
+  });
+
+  test("empty and whitespace-only text count as missing, plain and { text, review }", () => {
+    // en "" (plain string) -> missing en. bn { text: " \t\n ", review } -> missing bn.
+    // A non-breaking-space-only text also has no /\S/ ... it is whitespace to \S, so missing too.
+    const errors = catalogueMinus((c) => {
+      c["en"]["fx.s1.prompt"] = "";
+      c["bn"]["fx.s1.prompt"] = { text: " \t\n ", review: "needs-review" };
+    });
+    expect(errors).toEqual(keyMissing("$.problems[0].steps[0].promptKey", "fx.s1.prompt"));
+  });
+
+  test("a { text, review } entry with empty text is missing", () => {
+    const errors = catalogueMinus((c) => {
+      c["bn"]["fx.p1.g1.label"] = { text: "", review: "reviewed" };
+    });
+    expect(errors).toEqual(
+      keyMissing("$.problems[0].givens[0].labelKey", "fx.p1.g1.label", ["bn"]),
+    );
+  });
+
+  test("text with a visible character is present (boundary)", () => {
+    // " x " contains one non-whitespace character, so it is not missing.
+    expect(
+      catalogueMinus((c) => (c["en"]["fx.s1.prompt"] = " x ")),
+    ).toEqual([]);
+  });
+
+  test("engine-owned keys missing in one Language use the key as the path", () => {
+    // empty-input removed from bn, unit-mismatch removed from en. Engine keys are checked
+    // in the order of ENGINE_MESSAGE_KEYS, so empty-input (bn) comes before unit-mismatch (en).
+    const errors = catalogueMinus((c) => {
+      delete c["bn"]["engine.message.empty-input"];
+      delete c["en"]["engine.message.unit-mismatch"];
+    });
+    expect(errors).toEqual([
+      ...keyMissing("engine.message.empty-input", "engine.message.empty-input", ["bn"]),
+      ...keyMissing("engine.message.unit-mismatch", "engine.message.unit-mismatch", ["en"]),
+    ]);
+  });
+
+  test("every referenced key is checked: givens, assumptions, misconceptions, solution", () => {
+    // Empty catalogues: every distinct reference gives en and bn errors. The fixture lesson
+    // references 1 + 1 + 1 (phase keys) + 2 (given labels) + 1 (assumption)
+    // + 3 steps * 5 (prompt, 3 hints, solution) + 2 misconceptions * 2 = 25 key positions,
+    // plus 5 engine keys = 30 keys, times 2 Languages = 60 errors.
+    const errors = validateLesson(makeLesson(), { en: {}, bn: {} });
+    expect(errors).toHaveLength(60);
+    expect(errors.every((e) => e.code === "key-missing")).toBe(true);
+    // Own-property check: "constructor" is not a key just because Object has it.
+    const other = validateLesson(makeLesson(), { en: {}, bn: {} });
+    expect(other[0]).toEqual({
+      code: "key-missing",
+      path: "$.predict.keys[0]",
+      key: "fx.predict.1",
+      language: "en",
+    });
+  });
+});
+
+describe("validateLesson: all codes in one pass, in declared field order", () => {
+  test("one fault per code gives one list in depth-first order", () => {
+    const lesson = structuredClone(makeLesson()) as unknown as Loose;
+    lesson["predict"].keys = ["missing.predict"]; // key-missing en, bn
+    lesson["observe"].keys = []; // phase-content-empty
+    const p = lesson["problems"][0];
+    p.givens[0].labelKey = "missing.label"; // key-missing en, bn
+    p.givens[0].value = Number.NaN; // value-not-finite
+    p.givens[0].unit = ""; // unit-empty
+    p.assumptionKeys = []; // assumptions-missing
+    p.budget = 0; // budget-invalid
+    p.steps[0].tolerance.value = -1; // tolerance-invalid
+    p.steps[0].hint2Key = p.steps[0].hint1Key; // hint-key-reused
+    delete p.steps[0].hint3Key; // hint-missing
+    p.steps[1].id = "s1"; // id-duplicate
+    p.steps[1].misconceptions = [
+      { id: "s2-m1", wrongAnswer: 12.5, nameKey: "missing.name", reasonKey: "fx.s1.m1.reason" },
+    ]; // overlap (|12.5 - 12| = 0.5 <= 0.5), key-missing en, bn
+    p.steps[2].solutionKey = "missing.solution"; // key-missing en, bn
+    lesson["problems"].push({
+      id: "p1", // id-duplicate
+      problemType: "x",
+      givens: [],
+      assumptionKeys: ["fx.p1.assumption"],
+      budget: 5,
+      steps: [], // steps-missing
+    });
+    const cat = structuredClone(testCatalogues(makeLesson())) as unknown as Loose;
+    delete cat["bn"]["engine.message.empty-input"]; // key-missing bn, path = key
+    delete cat["en"]["engine.message.unit-missing"]; // key-missing en, path = key
+
+    const P = "$.problems[0]";
+    const expected = [
+      ...keyMissing("$.predict.keys[0]", "missing.predict"),
+      { code: "phase-content-empty", path: "$.observe" },
+      ...keyMissing(`${P}.givens[0].labelKey`, "missing.label"),
+      { code: "value-not-finite", path: `${P}.givens[0].value` },
+      { code: "unit-empty", path: `${P}.givens[0].unit` },
+      { code: "assumptions-missing", path: P },
+      { code: "budget-invalid", path: `${P}.budget` },
+      { code: "tolerance-invalid", path: `${P}.steps[0].tolerance.value` },
+      { code: "hint-key-reused", path: `${P}.steps[0].hint2Key` },
+      { code: "hint-missing", path: `${P}.steps[0].hint3Key` },
+      { code: "id-duplicate", path: `${P}.steps[1].id` },
+      { code: "misconception-overlaps-correct", path: `${P}.steps[1].misconceptions[0].wrongAnswer` },
+      ...keyMissing(`${P}.steps[1].misconceptions[0].nameKey`, "missing.name"),
+      ...keyMissing(`${P}.steps[2].solutionKey`, "missing.solution"),
+      { code: "id-duplicate", path: "$.problems[1].id" },
+      { code: "steps-missing", path: "$.problems[1]" },
+      ...keyMissing("engine.message.empty-input", "engine.message.empty-input", ["bn"]),
+      ...keyMissing("engine.message.unit-missing", "engine.message.unit-missing", ["en"]),
+    ];
+    const clone = structuredClone(lesson);
+    expect(validateLesson(lesson, cat as never)).toEqual(expected);
+    expect(lesson).toEqual(clone);
+  });
+
+  test("with no problems, engine-owned key errors are still reported last", () => {
+    // problems = [] gives problems-missing at "$", then the engine key error.
+    const cat = structuredClone(testCatalogues(makeLesson())) as unknown as Loose;
+    delete cat["en"]["engine.message.not-a-number"];
+    const lesson = structuredClone(makeLesson()) as unknown as Loose;
+    lesson["problems"] = [];
+    expect(validateLesson(lesson, cat as never)).toEqual([
+      { code: "problems-missing", path: "$" },
+      ...keyMissing("engine.message.not-a-number", "engine.message.not-a-number", ["en"]),
+    ]);
   });
 });
 

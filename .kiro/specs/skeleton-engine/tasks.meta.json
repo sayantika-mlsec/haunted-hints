@@ -203,6 +203,18 @@
         "chatSessionId": "sess_a3f59fe3-2102-408c-b172-892e1d930a9a",
         "timestamp": 1794743716948
       }
+    ],
+    "6.2 `validate.ts` part 2: hints, tolerance, overlap, missing keys, and the factory error path": [
+      {
+        "executionId": "d307549b-89f9-490e-8924-88fb854b586a",
+        "chatSessionId": "sess_bb18a6f4-3cbe-4cc4-a2e0-1816333e8ac5",
+        "timestamp": 1794745930748
+      },
+      {
+        "executionId": "d307549b-89f9-490e-8924-88fb854b586a",
+        "chatSessionId": "sess_bb18a6f4-3cbe-4cc4-a2e0-1816333e8ac5",
+        "timestamp": 1794746164256
+      }
     ]
   }
 }

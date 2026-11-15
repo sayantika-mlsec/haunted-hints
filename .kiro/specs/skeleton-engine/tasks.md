@@ -116,7 +116,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/validate.test.ts`, then `npm run typecheck`.
     - _Requirements: 2.2, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.11, 2.12, 3.1, 3.2, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.15_
 
-  - [ ] 6.2 `validate.ts` part 2: hints, tolerance, overlap, missing keys, and the factory error path
+  - [x] 6.2 `validate.ts` part 2: hints, tolerance, overlap, missing keys, and the factory error path
     - Add `hint-missing`, `hint-key-reused` (repeats an earlier hint key or equals the solution key), `tolerance-invalid` (negative, NaN, infinite, non-number; relative with a Correct_Answer of 0; 0 itself is valid), `misconception-overlaps-correct` (uses `withinTolerance`), and `key-missing` (every referenced key, `en` then `bn` per key; empty or whitespace-only text counts as missing, via `/\S/`, decision n; the five engine-owned keys come last with the key as the path).
     - Extend `tests/validate.test.ts`: one broken config per code, a boundary case for each (tolerance 0 valid, overlap exactly at the bound), the full-order case across all codes, engine-owned keys missing in one language, a `{ text, review }` entry with empty text.
     - Extend `tests/engine.test.ts`: an invalid config gives `config-invalid` with the validator's errors unchanged and no engine; the language check happens before validation.
