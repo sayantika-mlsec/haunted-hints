@@ -227,6 +227,18 @@
         "chatSessionId": "sess_f15c0434-2663-47a1-8ec2-a9a2d0a61c25",
         "timestamp": 1794746617969
       }
+    ],
+    "6.4 `catalogue-checks.ts` and `tests/catalogue-parity.test.ts`": [
+      {
+        "executionId": "8c9befe6-50bd-48f6-8e40-67d0649ffed5",
+        "chatSessionId": "sess_3f3a7041-c597-422c-97ca-28163bd1f7be",
+        "timestamp": 1794747847374
+      },
+      {
+        "executionId": "8c9befe6-50bd-48f6-8e40-67d0649ffed5",
+        "chatSessionId": "sess_3f3a7041-c597-422c-97ca-28163bd1f7be",
+        "timestamp": 1794747942805
+      }
     ]
   }
 }

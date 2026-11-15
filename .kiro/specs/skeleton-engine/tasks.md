@@ -130,7 +130,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/i18n.test.ts`, then `npm run typecheck`.
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.8, 14.8, 16.1, 16.3_
 
-  - [ ] 6.4 `catalogue-checks.ts` and `tests/catalogue-parity.test.ts`
+  - [x] 6.4 `catalogue-checks.ts` and `tests/catalogue-parity.test.ts`
     - Create `skeleton/src/catalogue-checks.ts`: `checkParity` (the two sorted lists of keys, each key once; `review-status-missing` for Bengali plain strings or objects with no `review`; `non-western-digit` once per key and Language; a status and an error list; English is exempt from the review rule) and `checkMisconceptionKeys` (name and reason key missing, empty or whitespace-only in either Language; the failure reports key and Language). Add the exports to `index.ts`.
     - Create `tests/catalogue-parity.test.ts`: the shared catalogues pass with an empty error list (the failing run reports every key and code); the five engine keys are present and the Bengali entries are `needs-review`; crafted failing catalogues for each error code; a key only in `en`, a key only in `bn`, sort order; `checkMisconceptionKeys` on the fixture and on broken copies.
     - Verify: `npx vitest --run tests/catalogue-parity.test.ts`, then `npm run typecheck`.
