@@ -105,6 +105,18 @@
         "chatSessionId": "sess_3c1e8de4-9034-49b3-8b94-a82ca7a52f3e",
         "timestamp": 1794736824099
       }
+    ],
+    "4.2 `update.ts` part B: `submit` (correct and rejected), `advance`, Step and Problem flow, feedback": [
+      {
+        "executionId": "7b89436b-feaa-449b-9e4b-0358ec470980",
+        "chatSessionId": "sess_36c05d9a-b33c-4947-89d1-84cab81247a4",
+        "timestamp": 1794737258049
+      },
+      {
+        "executionId": "7b89436b-feaa-449b-9e4b-0358ec470980",
+        "chatSessionId": "sess_36c05d9a-b33c-4947-89d1-84cab81247a4",
+        "timestamp": 1794737412639
+      }
     ]
   }
 }

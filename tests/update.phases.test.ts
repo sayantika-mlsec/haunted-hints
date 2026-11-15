@@ -196,3 +196,252 @@ describe("purity", () => {
     }
   });
 });
+
+// ---------------------------------------------------------------------------
+// Practise flow (task 4.2). Fixture answers: s1 = 7777.25 kg, s2 = 12 (no unit),
+// s3 = 40 kg. Budget 5.
+// ---------------------------------------------------------------------------
+
+const ANSWERS: [string, string | null][] = [
+  ["7777.25", "kg"],
+  ["12", null],
+  ["40", "kg"],
+];
+
+function correct(state: State, i: number, cfg = lesson) {
+  const [text, unit] = ANSWERS[i];
+  return update(state, { type: "submit", text, unit }, cfg);
+}
+
+describe("Practise flow", () => {
+  it("correct answer on a non-last Step: correct, solved, no problem-ended", () => {
+    // Input: s1 at level 0, submit "7777.25" kg. |7777.25 - 7777.25| = 0 <= 0.5, correct.
+    // Expected: answerState correct, stepStatus [solved, unresolved, unresolved],
+    // feedback null, budget 5 unchanged, one answer-correct event.
+    const start = practiseStateAt(lesson, "en");
+    const out = correct(start, 0);
+    expect(out.result).toEqual({ ok: true, answer: { kind: "correct" } });
+    expect(out.state).toEqual({
+      ...start,
+      answerState: "correct",
+      stepStatus: ["solved", "unresolved", "unresolved"],
+    });
+    expect(out.state).not.toBe(start);
+    expect(out.events).toHaveLength(1);
+    expect(out.events[0]).toMatchObject({
+      type: "answer-correct",
+      phase: "practise",
+      stepId: "s1",
+      answerState: "correct",
+      budgetRemaining: 5,
+    });
+  });
+
+  it("advance after a correct answer: next Step, level 0, pending, budget unchanged", () => {
+    // s1 solved, advance -> s2. Expected: stepIndex 1, hintLevel 0, pending,
+    // feedback null, budgetRemaining 5, one step-advanced s1 -> s2.
+    const solved = correct(practiseStateAt(lesson, "en"), 0).state;
+    const out = update(solved, { type: "advance" }, lesson);
+    expect(out.result).toEqual({ ok: true });
+    expect(out.state).toEqual({
+      ...solved,
+      stepId: "s2",
+      stepIndex: 1,
+      hintLevel: 0,
+      answerState: "pending",
+      feedback: null,
+    });
+    expect(out.events).toHaveLength(1);
+    expect(out.events[0]).toMatchObject({
+      type: "step-advanced",
+      previousStepId: "s1",
+      newStepId: "s2",
+      stepId: "s2",
+      hintLevel: 0,
+      budgetRemaining: 5,
+    });
+  });
+
+  it("advance on pending or wrong is not-allowed, same state, no events", () => {
+    // Input: pending (start) and wrong (hand-built) states + advance.
+    const pending = practiseStateAt(lesson, "en");
+    const wrong: State = { ...pending, answerState: "wrong", hintLevel: 1 };
+    for (const state of [pending, wrong]) {
+      const out = update(state, { type: "advance" }, lesson);
+      expect(out.state).toBe(state);
+      expect(out.events).toEqual([]);
+      expect(out.result).toEqual({
+        ok: false,
+        code: "not-allowed",
+        command: "advance",
+        phase: "practise",
+      });
+    }
+  });
+
+  it("submit after a correct answer on a non-last Step is step-resolved", () => {
+    const solved = correct(practiseStateAt(lesson, "en"), 0).state;
+    const out = update(solved, { type: "submit", text: "1", unit: null }, lesson);
+    expect(out.state).toBe(solved);
+    expect(out.events).toEqual([]);
+    expect(out.result).toEqual({
+      ok: false,
+      code: "step-resolved",
+      command: "submit",
+      phase: "practise",
+    });
+  });
+
+  it("last Step correct: problem-ended (completed, 3 solved, 0 tries), Phase stays practise", () => {
+    // Solve s1, s2, s3 with advance between. Budget 5, no wrong tries.
+    // Expected on s3: events [answer-correct, problem-ended{completed, 3, 0, 0}],
+    // phase practise, answerState correct, stepStatus all solved.
+    let state = practiseStateAt(lesson, "en");
+    state = correct(state, 0).state;
+    state = update(state, { type: "advance" }, lesson).state;
+    state = correct(state, 1).state;
+    state = update(state, { type: "advance" }, lesson).state;
+    const out = correct(state, 2);
+    expect(out.state.phase).toBe("practise");
+    expect(out.state.answerState).toBe("correct");
+    expect(out.state.stepStatus).toEqual(["solved", "solved", "solved"]);
+    expect(out.events.map((e) => e.type)).toEqual(["answer-correct", "problem-ended"]);
+    expect(out.events[1]).toMatchObject({
+      type: "problem-ended",
+      endReason: "completed",
+      stepsSolved: 3,
+      stepsRevealed: 0,
+      wrongTries: 0,
+      phase: "practise",
+      stepId: "s3",
+    });
+  });
+
+  it("after the last Problem ends: submit is problem-ended, snapshot keeps the final state", () => {
+    let state = practiseStateAt(lesson, "en");
+    for (let i = 0; i < 3; i++) {
+      state = correct(state, i).state;
+      if (i < 2) state = update(state, { type: "advance" }, lesson).state;
+    }
+    // Snapshot still holds the final Step (decision l).
+    expect(state).toMatchObject({
+      phase: "practise",
+      problemId: "p1",
+      stepId: "s3",
+      stepIndex: 2,
+      hintLevel: 0,
+      budgetRemaining: 5,
+      budget: 5,
+      answerState: "correct",
+      feedback: null,
+    });
+    const out = update(state, { type: "submit", text: "40", unit: "kg" }, lesson);
+    expect(out.state).toBe(state);
+    expect(out.events).toEqual([]);
+    expect(out.result).toEqual({
+      ok: false,
+      code: "problem-ended",
+      command: "submit",
+      phase: "practise",
+    });
+  });
+
+  it("advance after the last Problem: completed, snapshot nulled, one phase-changed", () => {
+    // Problem ended on the only Problem; advance -> completed.
+    // Expected: phase completed, all nulls, stepStatus [], language kept, 1 event
+    // phase-changed practise -> completed with null common fields except phase.
+    let state = practiseStateAt(lesson, "bn");
+    for (let i = 0; i < 3; i++) {
+      state = correct(state, i).state;
+      if (i < 2) state = update(state, { type: "advance" }, lesson).state;
+    }
+    const out = update(state, { type: "advance" }, lesson);
+    expect(out.result).toEqual({ ok: true });
+    expect(out.state).toEqual({ language: "bn", phase: "completed", ...NULLS });
+    expect(out.events).toHaveLength(1);
+    expect(out.events[0]).toMatchObject({
+      type: "phase-changed",
+      from: "practise",
+      to: "completed",
+      phase: "completed",
+      problemId: null,
+      stepId: null,
+      stepIndex: null,
+      hintLevel: null,
+      budgetRemaining: null,
+      budget: null,
+      answerState: null,
+    });
+    // Further commands are wrong-phase.
+    const again = update(out.state, { type: "advance" }, lesson);
+    expect(again.result).toMatchObject({ ok: false, code: "wrong-phase", phase: "completed" });
+  });
+});
+
+describe("multi-Problem flow", () => {
+  // Problem a1: budget 5, Steps s1..s3. Problem a2: budget 3, Steps t1..t3 (same answers).
+  const base = makeLesson();
+  const [first] = base.problems;
+  const multi = makeLesson({
+    problems: [
+      { ...first, id: "a1", budget: 5 },
+      {
+        ...first,
+        id: "a2",
+        budget: 3,
+        steps: first.steps.map((s, i) => ({ ...s, id: `t${i + 1}` })),
+      },
+    ],
+  });
+
+  function solveProblem(start: State): State {
+    let state = start;
+    for (let i = 0; i < 3; i++) {
+      state = correct(state, i, multi).state;
+      if (i < 2) state = update(state, { type: "advance" }, multi).state;
+    }
+    return state;
+  }
+
+  it("advance to the next Problem: fresh budget, previous Step id carried", () => {
+    // a1 solved (Step s3 last). advance -> a2 first Step t1, budget 3 / 3,
+    // hint 0, pending, all unresolved. Event: step-advanced s3 -> t1.
+    const ended = solveProblem(practiseStateAt(multi, "en"));
+    expect(ended.problemId).toBe("a1");
+    const out = update(ended, { type: "advance" }, multi);
+    expect(out.result).toEqual({ ok: true });
+    expect(out.state).toEqual({
+      language: "en",
+      phase: "practise",
+      problemId: "a2",
+      stepId: "t1",
+      stepIndex: 0,
+      hintLevel: 0,
+      budgetRemaining: 3,
+      budget: 3,
+      answerState: "pending",
+      feedback: null,
+      stepStatus: ["unresolved", "unresolved", "unresolved"],
+    });
+    expect(out.events).toHaveLength(1);
+    expect(out.events[0]).toMatchObject({
+      type: "step-advanced",
+      previousStepId: "s3",
+      newStepId: "t1",
+      problemId: "a2",
+      budgetRemaining: 3,
+      budget: 3,
+    });
+  });
+
+  it("completes only after the last Problem: phase stays practise, then completed", () => {
+    let state = solveProblem(practiseStateAt(multi, "en"));
+    state = update(state, { type: "advance" }, multi).state;
+    state = solveProblem(state);
+    expect(state.phase).toBe("practise");
+    expect(state.problemId).toBe("a2");
+    const out = update(state, { type: "advance" }, multi);
+    expect(out.state.phase).toBe("completed");
+    expect(out.events.map((e) => e.type)).toEqual(["phase-changed"]);
+  });
+});
