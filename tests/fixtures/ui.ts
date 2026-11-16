@@ -119,3 +119,61 @@ export function makeUnitLesson(): LessonConfig {
   ];
   return lesson;
 }
+
+// Unit-sequence problems for Property 3 (unit options).
+export const UNIT_ALPHABET: readonly (string | null)[] = ["kg", "m", "s", "\u03A9", null];
+
+// Every sequence of units over the alphabet with length min..max, in a fixed order.
+export function unitSequences(min: number, max: number): (string | null)[][] {
+  let level: (string | null)[][] = [[]];
+  const out: (string | null)[][] = min === 0 ? [[]] : [];
+  for (let length = 1; length <= max; length++) {
+    level = level.flatMap((seq) => UNIT_ALPHABET.map((u) => [...seq, u]));
+    if (length >= min) out.push(...level);
+  }
+  return out;
+}
+
+// A Problem whose Step answers and Given_Values carry exactly the given units.
+// Step ids are s1..sN and Given ids g1..gM; every key is "fx.<id>...".
+export function makeUnitSequenceLesson(
+  answerUnits: readonly (string | null)[],
+  givenUnits: readonly (string | null)[],
+  opts: { reversed?: boolean } = {},
+): LessonConfig {
+  const base = makeSteps()[0];
+  if (base === undefined) throw new Error("fixture step missing");
+  const steps = answerUnits.map((unit, i) => ({
+    ...base,
+    id: `s${i + 1}`,
+    promptKey: `fx.s${i + 1}.prompt`,
+    hint1Key: `fx.s${i + 1}.hint1`,
+    hint2Key: `fx.s${i + 1}.hint2`,
+    hint3Key: `fx.s${i + 1}.hint3`,
+    solutionKey: `fx.s${i + 1}.solution`,
+    misconceptions: [],
+    answer: { value: base.answer.value, unit },
+  }));
+  const givens = givenUnits.map((unit, i) => ({
+    id: `g${i + 1}`,
+    labelKey: `fx.p1.g${i + 1}.label`,
+    value: i + 1,
+    unit,
+  }));
+  if (opts.reversed === true) {
+    steps.reverse();
+    givens.reverse();
+  }
+  return makeLesson({
+    problems: [
+      {
+        id: "p1",
+        problemType: "arithmetic",
+        givens,
+        assumptionKeys: ["fx.p1.assumption"],
+        budget: 5,
+        steps,
+      },
+    ],
+  });
+}

@@ -127,3 +127,55 @@ describe("Forbidden terms and subject words (R17.2, R17.3)", () => {
     }
   });
 });
+
+// Property 1 is checked by enumerating every key. The key set is finite (30 keys, 2 languages),
+// so the enumeration covers the whole input space.
+describe("Property 1", () => {
+  test(
+    "Feature: shared-ui, Property 1: UI keys are complete, consistent, and collision-free",
+    { timeout: 120_000 },
+    () => {
+      // Validates: Requirements 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 17.2, 17.3, 18.19
+      const keySet = new Set<string>(UI_KEYS);
+
+      // Forward direction: each UI key is a ui. key, not an engine. key, and complete in both languages.
+      for (const key of UI_KEYS) {
+        expect(key.startsWith("ui."), key).toBe(true);
+        expect(key.startsWith("engine."), key).toBe(false);
+        for (const language of ["en", "bn"] as const) {
+          const entry = sharedCatalogues[language][key];
+          expect(entry, `${language}:${key}`).toBeDefined();
+          const text = textOf(entry).trim();
+          expect(text, `${language}:${key}`).not.toBe("");
+          expect(/(?![0-9])\p{Nd}/u.test(text), `${language}:${key}`).toBe(false);
+        }
+        const bn = sharedCatalogues.bn[key];
+        expect(typeof bn === "string" ? null : bn?.review, key).toBe("needs-review");
+      }
+
+      // Reverse direction: every ui. key in either shared catalogue is in UI_KEYS.
+      for (const language of ["en", "bn"] as const) {
+        for (const key of Object.keys(sharedCatalogues[language]).filter((k) => k.startsWith("ui."))) {
+          expect(keySet.has(key), `${language}:${key}`).toBe(true);
+        }
+      }
+      for (const key of Object.keys(sharedCatalogues.bn).filter((k) => k.startsWith("ui."))) {
+        const entry = sharedCatalogues.bn[key];
+        expect(typeof entry === "string" ? null : entry?.review, key).toBe("needs-review");
+      }
+
+      // Parity, collision-free merge, and Forbidden_Terms.
+      expect(checkParity(sharedCatalogues).errors).toEqual([]);
+      const merged = uiCatalogues(makeLesson());
+      for (const language of ["en", "bn"] as const) {
+        for (const key of UI_KEYS) expect(merged[language][key], `${language}:${key}`).toBeDefined();
+      }
+      for (const key of UI_KEYS) {
+        expect(FORBIDDEN.test(key), key).toBe(false);
+        for (const language of ["en", "bn"] as const) {
+          expect(FORBIDDEN.test(textOf(sharedCatalogues[language][key])), `${language}:${key}`).toBe(false);
+        }
+      }
+    },
+  );
+});

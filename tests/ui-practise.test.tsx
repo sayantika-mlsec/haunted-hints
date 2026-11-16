@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { PractisePanel } from "skeleton/react";
+import { AppRoot, PractisePanel } from "skeleton/react";
 import type { Catalogues, LessonConfig } from "skeleton";
 import { makeLesson, makeSteps } from "./fixtures/arithmetic";
-import { decimalsFor, makeUiEngine, makeUnitLesson, toPractise } from "./fixtures/ui";
+import { decimalsFor, makeUiEngine, makeUnitLesson, toPractise, uiAlphabet } from "./fixtures/ui";
 
 afterEach(cleanup);
 
@@ -676,5 +676,262 @@ describe("Revealed steps, result and Advance", () => {
     expect(screen.getAllByText(p.t("ui.practise.answer-is", "bn")).length).toBeGreaterThan(0);
     expect(screen.queryByText(p.t("fx.s1.solution", "en"))).toBeNull();
     expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+describe("Feature: shared-ui, Property 4: Submit receives the text exactly as typed", () => {
+  // Hand-worked: 8 typed texts x 5 unit choices (empty option, A, kg, m, Ω) = 40 pairs.
+  // Each pair gets a fresh render and engine, so the spy count is exactly 1.
+  // Expected call: (typed text unchanged, option string, or null for the empty option).
+  // Example: "1e3" with "kg" -> submit("1e3", "kg"); "  7  " with "" -> submit("  7  ", null).
+  const typedTexts = [
+    "",
+    "  7  ",
+    BN_FORTY,
+    `1${BN_FORTY}2`,
+    "1e3",
+    "-",
+    "7".repeat(200),
+    " \u09E7 ",
+  ];
+  const choices = ["", "A", "kg", "m", OMEGA];
+
+  test("every typed text and unit option reaches submit once, unchanged", () => {
+    // Validates: Requirements 4.3, 10.6, 10.10, 10.11, 16.4, 18.10
+    for (const typed of typedTexts) {
+      for (const choice of choices) {
+        cleanup();
+        const f = formSetup({ unit: true });
+        const options = Array.from(f.select().options).map((o) => o.value);
+        expect(options).toContain(choice);
+        f.type(typed);
+        f.pick(choice);
+        fireEvent.submit(f.form());
+        expect(f.spy).toHaveBeenCalledTimes(1);
+        const call = f.spy.mock.calls[0]!;
+        expect(call[0] === typed).toBe(true);
+        expect(call[1]).toBe(choice === "" ? null : choice);
+      }
+    }
+  });
+});
+
+describe("Feature: shared-ui, Property 5: The Practise_Panel mirrors the snapshot", () => {
+  // Hand-worked, Budget 3, sequence [submit wrong value, submit wrong value]:
+  //   after 1: budget 3 - 1 = 2 -> "<label> 2 <of> 3", hint level 1, no message.
+  //   after 2: budget 1 -> "<label> 1 <of> 3", hint level 2.
+  // Sequence [submit "", submit correct] on Budget 5:
+  //   after 1: rejected (empty-input): budget "5 / 5", hint level 0 (no hint element), message shown.
+  //   after 2: correct: budget still "5 / 5", input, unit and submit disabled, Advance present.
+  // Sequence [advance, setLanguage bn]: advance on a pending Step is an error and changes
+  // nothing; then root lang is "bn" and the budget label is the Bengali text.
+  // Each of the 7 x 7 = 49 sequences runs on Budget 3 and Budget 5 -> 98 sequences.
+  const BENGALI_DIGITS = /[\u09E6-\u09EF]/;
+
+  function checkPanel(
+    made: ReturnType<typeof makeUiEngine>,
+    root: HTMLElement,
+    label: string,
+  ): void {
+    const state = made.engine.getState();
+    const lang = state.language;
+    const tt = (key: string) => text(made.catalogues, key, lang);
+    expect(state.phase, label).toBe("practise");
+    expect(root.querySelector(".hh-root")?.getAttribute("lang"), label).toBe(lang);
+    const body = root.textContent ?? "";
+    expect(BENGALI_DIGITS.test(body), `${label}: Western digits only`).toBe(false);
+
+    const budget = `${tt("ui.budget.label")} ${state.budgetRemaining} ${tt("ui.budget.of")} ${state.budget}`;
+    expect(root.querySelector(".hh-budget")?.textContent, label).toBe(budget);
+
+    const position = `${tt("ui.practise.step-label")} ${(state.stepIndex ?? -1) + 1} ${tt("ui.practise.step-of")} ${state.stepStatus.length}`;
+    expect(root.querySelector(".hh-step-position")?.textContent, label).toBe(position);
+
+    const level = root.querySelector(".hh-feedback__level");
+    if (state.feedback?.hintKey) {
+      expect(level?.textContent, label).toBe(`${tt("ui.feedback.hint-level-label")} ${state.hintLevel}`);
+    } else {
+      expect(level, label).toBeNull();
+    }
+
+    const message = root.querySelector(".hh-feedback__message");
+    if (state.feedback?.messageKey) {
+      expect(message?.querySelector(".hh-feedback__text")?.textContent, label).toBe(
+        tt(state.feedback.messageKey),
+      );
+    } else {
+      expect(message, label).toBeNull();
+    }
+
+    const locked = state.answerState === "correct" || state.answerState === "revealed";
+    const input = root.querySelector("input.hh-input") as HTMLInputElement;
+    const select = root.querySelector("select.hh-select") as HTMLSelectElement;
+    const submit = root.querySelector('button[type="submit"]') as HTMLButtonElement;
+    expect(input.disabled, label).toBe(locked);
+    expect(select.disabled, label).toBe(locked);
+    expect(submit.disabled, label).toBe(locked);
+    const advance = Array.from(root.querySelectorAll("button")).filter(
+      (b) => b.textContent === tt("ui.practise.advance"),
+    );
+    expect(advance.length, label).toBe(locked ? 1 : 0);
+  }
+
+  test("all 98 two-command sequences keep the panel equal to the snapshot", () => {
+    // Validates: Requirements 4.4, 9.6, 10.12, 11.2, 11.3, 11.8, 12.1, 12.2, 12.3, 13.4, 13.5, 16.2, 16.3
+    let sequences = 0;
+    for (const budget of [3, 5]) {
+      const probe = makeUiEngine({ budget });
+      toPractise(probe.engine);
+      const size = uiAlphabet(probe.engine.getState(), probe.lesson).length;
+      expect(size).toBe(7);
+      for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size; j++) {
+          cleanup();
+          const made = makeUiEngine({ budget });
+          toPractise(made.engine);
+          const view = render(
+            <AppRoot engine={made.engine}>
+              <PractisePanel
+                engine={made.engine}
+                catalogues={made.catalogues}
+                lesson={made.lesson}
+                decimalsFor={decimalsFor}
+              />
+            </AppRoot>,
+          );
+          sequences++;
+          const picks = [i, j];
+          for (let n = 0; n < 2; n++) {
+            const alphabet = uiAlphabet(made.engine.getState(), made.lesson);
+            const command = alphabet[picks[n]!]!;
+            const beforeBudget = view.container.querySelector(".hh-budget")?.textContent;
+            const beforeLevel = view.container.querySelector(".hh-feedback__level")?.textContent ?? null;
+            const beforeState = made.engine.getState();
+            let rejected = false;
+            act(() => {
+              if (command.type === "submit") {
+                const r = made.engine.submit(command.text, command.unit);
+                rejected = r.ok && "answer" in r && r.answer?.kind === "rejected";
+              } else if (command.type === "advance") {
+                made.engine.advance();
+              } else if (command.type === "setLanguage") {
+                made.engine.setLanguage(command.language);
+              }
+            });
+            const label = `budget ${budget} seq [${i},${j}] after command ${n + 1} (${JSON.stringify(command)})`;
+            checkPanel(made, view.container, label);
+            if (rejected) {
+              const after = made.engine.getState();
+              expect(after.budgetRemaining, label).toBe(beforeState.budgetRemaining);
+              expect(after.hintLevel, label).toBe(beforeState.hintLevel);
+              if (command.type === "submit" && beforeState.language === after.language) {
+                expect(view.container.querySelector(".hh-budget")?.textContent, label).toBe(beforeBudget);
+                // A rejected input shows the current hint again, so the level text is unchanged.
+                const level = view.container.querySelector(".hh-feedback__level")?.textContent ?? null;
+                if ((beforeState.hintLevel ?? 0) > 0) expect(level, label).toBe(beforeLevel);
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(sequences).toBe(98);
+  });
+});
+
+describe("Feature: shared-ui, Property 6: Solution text is shown exactly when its Step is revealed", () => {
+  // Hand-worked, Budgets 1, 2, 3 and 5, 7 x 7 = 49 sequences each -> 196 sequences.
+  // Budget 1: one wrong try reveals the Step (and the rest), so reveals are reached in 2 commands.
+  // Step ids are s1, s2, s3, so stepStatus[i] maps to the keys fx.s<i+1>.prompt and fx.s<i+1>.solution.
+  // Example, state stepStatus = [pending, pending, pending], answerState pending:
+  //   every solution count is 0 and "7777.25" is absent (Step 1 is not revealed).
+  // Example, stepStatus = [revealed, revealed, revealed], current Step 1 revealed:
+  //   each solution appears 1 time, s1 prompt 1 time (heading), s2 and s3 prompts in worked items
+  //   before their solutions, and "7777.25" is present.
+  function count(haystack: string, needle: string): number {
+    return haystack.split(needle).length - 1;
+  }
+
+  const ran = { revealedSolution: 0, workedList: 0, answerPresent: 0 };
+
+  function checkSolutions(made: ReturnType<typeof makeUiEngine>, root: HTMLElement, label: string): void {
+    const state = made.engine.getState();
+    const tt = (key: string) => text(made.catalogues, key, state.language);
+    const body = root.textContent ?? "";
+    const items = Array.from(root.querySelectorAll(".hh-worked > *"));
+    state.stepStatus.forEach((status, i) => {
+      const id = `s${i + 1}`;
+      const solution = tt(`fx.${id}.solution`);
+      const prompt = tt(`fx.${id}.prompt`);
+      expect(count(body, solution), `${label}: solution ${id}`).toBe(status === "revealed" ? 1 : 0);
+      if (status === "revealed") ran.revealedSolution++;
+      if (i === state.stepIndex) {
+        expect(count(body, prompt), `${label}: current prompt ${id}`).toBe(1);
+      } else if (status === "revealed") {
+        const item = items.find((el) => (el.textContent ?? "").includes(solution));
+        expect(item, `${label}: worked item ${id}`).toBeTruthy();
+        const itemText = item!.textContent ?? "";
+        expect(count(itemText, prompt), `${label}: worked prompt ${id}`).toBe(1);
+        expect(itemText.indexOf(prompt), label).toBeLessThan(itemText.indexOf(solution));
+        ran.workedList++;
+      }
+    });
+    expect(body.includes("7777.25"), `${label}: answer number`).toBe(state.stepStatus[0] === "revealed");
+    if (state.stepStatus[0] === "revealed") ran.answerPresent++;
+    if (state.answerState === "pending" || state.answerState === "wrong") {
+      const current = `s${(state.stepIndex ?? 0) + 1}`;
+      expect(body.includes(tt(`fx.${current}.solution`)), `${label}: current solution hidden`).toBe(false);
+    }
+  }
+
+  test("all 196 two-command sequences show solutions exactly for revealed Steps", () => {
+    // Validates: Requirements 9.7, 11.10, 13.2, 13.3, 13.6, 18.12
+    let sequences = 0;
+    ran.revealedSolution = 0;
+    ran.workedList = 0;
+    ran.answerPresent = 0;
+    for (const budget of [1, 2, 3, 5]) {
+      const probe = makeUiEngine({ budget });
+      toPractise(probe.engine);
+      const size = uiAlphabet(probe.engine.getState(), probe.lesson).length;
+      expect(size).toBe(7);
+      for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size; j++) {
+          cleanup();
+          const made = makeUiEngine({ budget });
+          toPractise(made.engine);
+          const view = render(
+            <AppRoot engine={made.engine}>
+              <PractisePanel
+                engine={made.engine}
+                catalogues={made.catalogues}
+                lesson={made.lesson}
+                decimalsFor={decimalsFor}
+              />
+            </AppRoot>,
+          );
+          sequences++;
+          const picks = [i, j];
+          for (let n = 0; n < 2; n++) {
+            const command = uiAlphabet(made.engine.getState(), made.lesson)[picks[n]!]!;
+            act(() => {
+              if (command.type === "submit") made.engine.submit(command.text, command.unit);
+              else if (command.type === "advance") made.engine.advance();
+              else if (command.type === "setLanguage") made.engine.setLanguage(command.language);
+            });
+            checkSolutions(
+              made,
+              view.container,
+              `budget ${budget} seq [${i},${j}] after command ${n + 1} (${JSON.stringify(command)})`,
+            );
+          }
+        }
+      }
+    }
+    expect(sequences).toBe(196);
+    // The property must not pass without testing reveals.
+    expect(ran.revealedSolution).toBeGreaterThan(0);
+    expect(ran.workedList).toBeGreaterThan(0);
+    expect(ran.answerPresent).toBeGreaterThan(0);
   });
 });

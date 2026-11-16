@@ -149,51 +149,51 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/ui-source-rules.test.ts tests/source-scan.test.ts`, then `npm run typecheck`.
     - _Requirements: 4.5, 4.7, 5.1, 5.7, 15.1, 17.1, 17.4, 18.18_
 
-- [ ] 9. UI property tests
-  - [ ] 9.1 Property 1: UI keys are complete, consistent, and collision-free
+- [x] 9. UI property tests
+  - [x] 9.1 Property 1: UI keys are complete, consistent, and collision-free
     - Add the test to `tests/ui-keys.test.ts` (and its literal-set check to `tests/ui-source-rules.test.ts`), tagged `Feature: shared-ui, Property 1: UI keys are complete, consistent, and collision-free`, with `{ timeout: 120_000 }`. Enumerate every key in `UI_KEYS` and every `ui.` key in both shared catalogues, as in the design statement.
     - **Property 1: UI keys are complete, consistent, and collision-free**
     - **Validates: Requirements 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 17.2, 17.3, 18.19**
     - Verify: `npx vitest --run tests/ui-keys.test.ts tests/ui-source-rules.test.ts`.
 
-  - [ ] 9.2 Property 2: Every source file follows its zone's rules
+  - [x] 9.2 Property 2: Every source file follows its zone's rules
     - Add the test to `tests/ui-source-rules.test.ts`, tagged `Feature: shared-ui, Property 2: Every source file follows its zone's rules`. For every `.ts` and `.tsx` file under `skeleton/src/` run `scanSource`, and for every UI file `scanBannedCalls` and `scanForbiddenTerms`; all reports must be empty, and a failure lists every `<path>: <name>`.
     - **Property 2: Every source file follows its zone's rules**
     - **Validates: Requirements 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 4.5, 4.7, 16.1, 17.1, 17.4, 18.18**
     - Verify: `npx vitest --run tests/ui-source-rules.test.ts`.
 
-  - [ ] 9.3 Property 3: Unit options equal the config strings
+  - [x] 9.3 Property 3: Unit options equal the config strings
     - Add the test to `tests/ui-config.test.ts`, tagged `Feature: shared-ui, Property 3: Unit options equal the config strings`. Enumerate every unit sequence over `kg`, `m`, `s`, `\u03A9`, `null` with 1 to 3 Step answers and 0 to 3 Given_Values, 24,180 problems (comment shows (5 + 25 + 125) × (1 + 5 + 25 + 125)), each also with Steps and Given_Values reversed. Compare with the reference `[...new Set(allNonNullUnits)].sort()`; no duplicates, no `null`, equal for the reversed Problem. For a sample of the problems also render the panel and compare the `<select>` options (empty option first) with the list.
     - **Property 3: Unit options equal the config strings**
     - **Validates: Requirements 10.4, 10.5, 18.11**
     - Verify: `npx vitest --run tests/ui-config.test.ts`.
 
-  - [ ] 9.4 Property 4: Submit receives the text exactly as typed
+  - [x] 9.4 Property 4: Submit receives the text exactly as typed
     - Add the test to `tests/ui-practise.test.tsx`, tagged `Feature: shared-ui, Property 4: Submit receives the text exactly as typed`. Cross a fixed list of typed texts (empty string, leading and trailing spaces, Bengali digits, mixed Bengali and Western digits, `1e3`, a lone minus sign, a 200-digit string) with the empty unit option and every option of the fixture. For each pair, submit the form and assert the `submit` spy was called once with a first argument `===` the typed text and a second argument equal to the option string or `null`.
     - **Property 4: Submit receives the text exactly as typed**
     - **Validates: Requirements 4.3, 10.6, 10.10, 10.11, 16.4, 18.10**
     - Verify: `npx vitest --run tests/ui-practise.test.tsx`.
 
-  - [ ] 9.5 Property 5: The Practise_Panel mirrors the snapshot
+  - [x] 9.5 Property 5: The Practise_Panel mirrors the snapshot
     - Add the test to `tests/ui-practise.test.tsx`, tagged `Feature: shared-ui, Property 5: The Practise_Panel mirrors the snapshot`. Walk every sequence of exactly 2 commands from `uiAlphabet` (7 × 7 = 49 sequences) on fixtures with Budgets 3 and 5 (98 sequences), each with a fresh engine and one render inside `AppRoot`, applying commands through the engine in `act()` and checking the DOM after each command. Check the listed items of the design: budget text, step position text, hint level text iff `hintKey` is not `null`, message element iff `messageKey` is not `null`, disabled state and Advance button iff `correct` or `revealed`, `lang` equal to `language`, Western digits only in both languages, and budget and hint level unchanged after a rejected input.
     - **Property 5: The Practise_Panel mirrors the snapshot**
     - **Validates: Requirements 4.4, 9.6, 10.12, 11.2, 11.3, 11.8, 12.1, 12.2, 12.3, 13.4, 13.5, 16.2, 16.3**
     - Verify: `npx vitest --run tests/ui-practise.test.tsx`.
 
-  - [ ] 9.6 Property 6: Solution text is shown exactly when its Step is revealed
-    - Add the test to `tests/ui-practise.test.tsx`, tagged `Feature: shared-ui, Property 6: Solution text is shown exactly when its Step is revealed`, over the same 98 sequences. For each Step `i`: the translated solution text appears exactly once iff `stepStatus[i]` is `revealed`; for a revealed Step that is not the current one, its prompt appears in the same worked-list item before its solution; the current Step's prompt appears once in the whole panel; `7777.25` appears iff Step 1 is `revealed`; while `answerState` is `pending` or `wrong` no solution text of the current Step appears.
+  - [x] 9.6 Property 6: Solution text is shown exactly when its Step is revealed
+    - Add the test to `tests/ui-practise.test.tsx`, tagged `Feature: shared-ui, Property 6: Solution text is shown exactly when its Step is revealed`, over 2-command sequences (7 � 7) on Budgets 1, 2, 3 and 5 (196 sequences), counting the revealed-Step checks that run and asserting the count is above 0. For each Step `i`: the translated solution text appears exactly once iff `stepStatus[i]` is `revealed`; for a revealed Step that is not the current one, its prompt appears in the same worked-list item before its solution; the current Step's prompt appears once in the whole panel; `7777.25` appears iff Step 1 is `revealed`; while `answerState` is `pending` or `wrong` no solution text of the current Step appears.
     - **Property 6: Solution text is shown exactly when its Step is revealed**
     - **Validates: Requirements 9.7, 11.10, 13.2, 13.3, 13.6, 18.12**
     - Verify: `npx vitest --run tests/ui-practise.test.tsx`.
 
-  - [ ] 9.7 Property 7: The Slot receives the data value unchanged
+  - [x] 9.7 Property 7: The Slot receives the data value unchanged
     - Add the test to `tests/ui-screens.test.tsx`, tagged `Feature: shared-ui, Property 7: The Slot receives the data value unchanged`. Enumerate `data` values: `undefined`, `null`, `0`, `""`, `false`, a number, a string, an array, a plain object, a frozen object, a class instance, an object with a cyclic reference. For each, the render-function Slot is called with a context whose `data` is `Object.is`-equal, whose `keys` equal the Phase_Content keys and whose `state` is the current snapshot. Also check that a node Slot renders inside the region and the other content is unchanged.
     - **Property 7: The Slot receives the data value unchanged**
     - **Validates: Requirements 8.4, 8.5**
     - Verify: `npx vitest --run tests/ui-screens.test.tsx`.
 
-  - [ ] 9.8 Property 8: A Language switch changes text only
-    - Add the test to `tests/ui-language.test.tsx`, tagged `Feature: shared-ui, Property 8: A Language switch changes text only`, over the same 98 sequences. At each point with Phase `practise`, take a DOM snapshot, call `setLanguage` with the other Language inside `act()`, and assert: every digit run in the text is the same, the element tag structure and the `disabled` and `aria-pressed` attributes are the same, `.hh-root` `lang` is the new Language, the `submit` spy was called 0 times by the switch, and the shown Feedback_Panel and Revealed_Step_Display parts are the translations of the same keys.
+  - [x] 9.8 Property 8: A Language switch changes text only
+    - Add the test to `tests/ui-language.test.tsx`, tagged `Feature: shared-ui, Property 8: A Language switch changes text only`, over 2-command sequences on Budgets 1, 2, 3 and 5 (196 sequences, asserted in the test). At each point with Phase `practise`, take a DOM snapshot, call `setLanguage` with the other Language inside `act()`, and assert: every digit run in the text is the same, the element tag structure and the `disabled` and `aria-pressed` attributes are the same, `.hh-root` `lang` is the new Language, the `submit` spy was called 0 times by the switch, and the shown Feedback_Panel and Revealed_Step_Display parts are the translations of the same keys. Count the revealed-Step translation checks that run after a switch and assert the count is above 0.
     - **Property 8: A Language switch changes text only**
     - **Validates: Requirements 7.6, 11.9, 18.13**
     - Verify: `npx vitest --run tests/ui-language.test.tsx`.

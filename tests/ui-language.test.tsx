@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { AppRoot, LanguageToggle } from "skeleton/react";
-import { makeUiEngine } from "./fixtures/ui";
+import { AppRoot, LanguageToggle, PractisePanel } from "skeleton/react";
+import { decimalsFor, makeUiEngine, toPractise, uiAlphabet } from "./fixtures/ui";
 
 afterEach(cleanup);
 
@@ -127,5 +127,118 @@ describe("LanguageToggle", () => {
       entryText(catalogues.bn["ui.language.en"]),
       entryText(catalogues.bn["ui.language.bn"]),
     ]);
+  });
+});
+
+describe("Feature: shared-ui, Property 8: A Language switch changes text only", () => {
+  // Hand-worked, Budget 3, sequence [submit wrong value, advance], language en:
+  //   after 1: budget 2 -> "Budget 2 of 3" (en) and "Budget 2 of 3" in bn labels: digit runs ["2","3"] both ways.
+  //   Hint 1 is shown; the hint text is "English text for <hintKey>" and becomes
+  //   "Bengali text for <hintKey>". Only letters change, so digit runs, tags,
+  //   disabled and aria-pressed are the same, except aria-pressed on the two toggle
+  //   buttons, which swap together with the language and so are compared by position
+  //   after mapping (en pressed <-> bn pressed): see pressedFor below.
+  // Each of the 7 x 7 = 49 sequences runs on Budgets 1, 2, 3 and 5 -> 196 sequences.
+  // Budget 1 reveals a Step after one wrong submit, so the revealed-Step check runs.
+  function digitRuns(root: HTMLElement): string[] {
+    return (root.textContent ?? "").match(/[0-9]+/g) ?? [];
+  }
+
+  function structure(root: HTMLElement): string[] {
+    // The toggle's own check icon moves to the newly active button, so only its buttons are compared.
+    const all = Array.from(root.querySelectorAll("*")).filter((el) => el.closest(".hh-language") === null || el.tagName === "BUTTON");
+    return all.map((el) => {
+      const toggle = el.closest(".hh-language") !== null && el.hasAttribute("aria-pressed");
+      return [
+        el.tagName,
+        el.hasAttribute("disabled") ? "disabled" : "-",
+        // The toggle's pressed state follows the Language by design (R7.6); the
+        // other aria-pressed attributes must not change.
+        toggle ? "toggle" : (el.getAttribute("aria-pressed") ?? "-"),
+      ].join("|");
+    });
+  }
+
+  function pressed(root: HTMLElement): (string | null)[] {
+    return Array.from(root.querySelectorAll(".hh-language button")).map((b) => b.getAttribute("aria-pressed"));
+  }
+
+  test("all 196 two-command sequences: a switch changes text only", () => {
+    // Validates: Requirements 7.6, 11.9, 18.13
+    let sequences = 0;
+    let switches = 0;
+    let revealedChecks = 0;
+    for (const budget of [1, 2, 3, 5]) {
+      const probe = makeUiEngine({ budget });
+      toPractise(probe.engine);
+      const size = uiAlphabet(probe.engine.getState(), probe.lesson).length;
+      expect(size).toBe(7);
+      for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size; j++) {
+          cleanup();
+          const made = makeUiEngine({ budget });
+          toPractise(made.engine);
+          const view = render(
+            <AppRoot engine={made.engine}>
+              <LanguageToggle engine={made.engine} catalogues={made.catalogues} />
+              <PractisePanel
+                engine={made.engine}
+                catalogues={made.catalogues}
+                lesson={made.lesson}
+                decimalsFor={decimalsFor}
+              />
+            </AppRoot>,
+          );
+          sequences++;
+          const picks = [i, j];
+          for (let n = 0; n < 2; n++) {
+            const command = uiAlphabet(made.engine.getState(), made.lesson)[picks[n]!]!;
+            act(() => {
+              if (command.type === "submit") made.engine.submit(command.text, command.unit);
+              else if (command.type === "advance") made.engine.advance();
+              else if (command.type === "setLanguage") made.engine.setLanguage(command.language);
+            });
+            const label = `budget ${budget} seq [${i},${j}] after command ${n + 1} (${JSON.stringify(command)})`;
+            const before = made.engine.getState();
+            if (before.phase !== "practise") continue;
+            const root = view.container;
+            const digitsBefore = digitRuns(root);
+            const structureBefore = structure(root);
+            const pressedBefore = pressed(root);
+            const other = before.language === "en" ? "bn" : "en";
+            const submitSpy = vi.spyOn(made.engine, "submit");
+            act(() => {
+              made.engine.setLanguage(other);
+            });
+            switches++;
+            expect(submitSpy, label).toHaveBeenCalledTimes(0);
+            submitSpy.mockRestore();
+            expect(root.querySelector(".hh-root")?.getAttribute("lang"), label).toBe(other);
+            expect(digitRuns(root), label).toEqual(digitsBefore);
+            expect(structure(root), label).toEqual(structureBefore);
+            // The toggle's pressed values swap: en/bn -> bn/en.
+            expect(pressed(root), label).toEqual([...pressedBefore].reverse());
+
+            const after = made.engine.getState();
+            const tt = (key: string) => entryText(made.catalogues[other][key]);
+            const feedback = root.querySelector(".hh-feedback")?.textContent ?? "";
+            const fb = after.feedback;
+            for (const key of [fb?.messageKey, fb?.hintKey, fb?.misconception?.nameKey, fb?.misconception?.reasonKey]) {
+              if (key) expect(feedback.includes(tt(key)), `${label}: feedback ${key}`).toBe(true);
+            }
+            const body = root.textContent ?? "";
+            after.stepStatus.forEach((status, k) => {
+              const solution = tt(`fx.s${k + 1}.solution`);
+              const count = body.split(solution).length - 1;
+              expect(count, `${label}: solution s${k + 1}`).toBe(status === "revealed" ? 1 : 0);
+              if (status === "revealed") revealedChecks++;
+            });
+          }
+        }
+      }
+    }
+    expect(sequences).toBe(196);
+    expect(switches).toBeGreaterThan(0);
+    expect(revealedChecks).toBeGreaterThan(0);
   });
 });

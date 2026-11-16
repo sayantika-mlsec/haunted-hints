@@ -304,6 +304,149 @@
         "chatSessionId": "sess_fd9a91e4-f036-490e-8083-40d197429e91",
         "timestamp": 1794833189480
       }
+    ],
+    "9.1 Property 1: UI keys are complete, consistent, and collision-free": [
+      {
+        "executionId": "64336eae-6878-4279-9966-83148e884d72",
+        "chatSessionId": "sess_f5f19ee4-e57a-4f2a-b39f-8f746ce9f17b",
+        "timestamp": 1794834032941
+      },
+      {
+        "executionId": "64336eae-6878-4279-9966-83148e884d72",
+        "chatSessionId": "sess_f5f19ee4-e57a-4f2a-b39f-8f746ce9f17b",
+        "timestamp": 1794834114174
+      }
+    ],
+    "9.2 Property 2: Every source file follows its zone's rules": [
+      {
+        "executionId": "6b7d6443-8069-4855-8431-6a3755774aae",
+        "chatSessionId": "sess_5a0f29c1-7fd6-46ac-a409-4de55c82d158",
+        "timestamp": 1794834177324
+      },
+      {
+        "executionId": "6b7d6443-8069-4855-8431-6a3755774aae",
+        "chatSessionId": "sess_5a0f29c1-7fd6-46ac-a409-4de55c82d158",
+        "timestamp": 1794834228301
+      },
+      {
+        "executionId": "dc3c3434-efe5-416a-9bbb-5b7cb1c8ba3a",
+        "chatSessionId": "sess_5a0f29c1-7fd6-46ac-a409-4de55c82d158",
+        "timestamp": 1794834324532
+      },
+      {
+        "executionId": "dc3c3434-efe5-416a-9bbb-5b7cb1c8ba3a",
+        "chatSessionId": "sess_5a0f29c1-7fd6-46ac-a409-4de55c82d158",
+        "timestamp": 1794834385570
+      }
+    ],
+    "9.3 Property 3: Unit options equal the config strings": [
+      {
+        "executionId": "a9b89270-0c35-4769-9359-e6110136ce68",
+        "chatSessionId": "sess_d69a8411-5ce7-4944-8117-0fef83942224",
+        "timestamp": 1794834432559
+      },
+      {
+        "executionId": "a9b89270-0c35-4769-9359-e6110136ce68",
+        "chatSessionId": "sess_d69a8411-5ce7-4944-8117-0fef83942224",
+        "timestamp": 1794834528670
+      }
+    ],
+    "9.4 Property 4: Submit receives the text exactly as typed": [
+      {
+        "executionId": "4bfa61db-990f-4f32-a399-d2104388de4d",
+        "chatSessionId": "sess_53e1999c-70ce-4001-aa72-8d43b9f9611d",
+        "timestamp": 1794834690254
+      },
+      {
+        "executionId": "4bfa61db-990f-4f32-a399-d2104388de4d",
+        "chatSessionId": "sess_53e1999c-70ce-4001-aa72-8d43b9f9611d",
+        "timestamp": 1794834739603
+      }
+    ],
+    "9.5 Property 5: The Practise_Panel mirrors the snapshot": [
+      {
+        "executionId": "6c6b34a2-e3a1-4d00-ad67-de64953f6dda",
+        "chatSessionId": "sess_b629372e-199c-4776-973b-61d77aaec875",
+        "timestamp": 1794834795765
+      },
+      {
+        "executionId": "6c6b34a2-e3a1-4d00-ad67-de64953f6dda",
+        "chatSessionId": "sess_b629372e-199c-4776-973b-61d77aaec875",
+        "timestamp": 1794834915183
+      }
+    ],
+    "9.6 Property 6: Solution text is shown exactly when its Step is revealed": [
+      {
+        "executionId": "f2bb6046-fec9-481e-bb2f-19323b8f038f",
+        "chatSessionId": "sess_2fa5083f-194a-41a0-8f48-e4ec597872cc",
+        "timestamp": 1794834990457
+      },
+      {
+        "executionId": "f2bb6046-fec9-481e-bb2f-19323b8f038f",
+        "chatSessionId": "sess_2fa5083f-194a-41a0-8f48-e4ec597872cc",
+        "timestamp": 1794835047091
+      },
+      {
+        "executionId": "bee5c703-3f79-401b-ad05-bad72788a6d3",
+        "chatSessionId": "sess_2fa5083f-194a-41a0-8f48-e4ec597872cc",
+        "timestamp": 1794835109774
+      },
+      {
+        "executionId": "bee5c703-3f79-401b-ad05-bad72788a6d3",
+        "chatSessionId": "sess_2fa5083f-194a-41a0-8f48-e4ec597872cc",
+        "timestamp": 1794835233179
+      }
+    ],
+    "9.7 Property 7: The Slot receives the data value unchanged": [
+      {
+        "executionId": "ed7c6497-24ac-4cdf-8d51-e3faaf16b8ac",
+        "chatSessionId": "sess_4987d80d-e5d9-43d9-b754-b4c8724c103d",
+        "timestamp": 1794835295056
+      },
+      {
+        "executionId": "ed7c6497-24ac-4cdf-8d51-e3faaf16b8ac",
+        "chatSessionId": "sess_4987d80d-e5d9-43d9-b754-b4c8724c103d",
+        "timestamp": 1794835354387
+      }
+    ],
+    "9.8 Property 8: A Language switch changes text only": [
+      {
+        "executionId": "26aaee39-c9a7-4e50-8bf3-6cd5da8c81d8",
+        "chatSessionId": "sess_dbf79b9a-2aaa-4ebc-8046-262c4112f3af",
+        "timestamp": 1794835521648
+      },
+      {
+        "executionId": "26aaee39-c9a7-4e50-8bf3-6cd5da8c81d8",
+        "chatSessionId": "sess_dbf79b9a-2aaa-4ebc-8046-262c4112f3af",
+        "timestamp": 1794835700194
+      },
+      {
+        "executionId": "c41f60de-c440-4282-a0fb-4423e70fbae9",
+        "chatSessionId": "sess_dbf79b9a-2aaa-4ebc-8046-262c4112f3af",
+        "timestamp": 1794835822361
+      },
+      {
+        "executionId": "c41f60de-c440-4282-a0fb-4423e70fbae9",
+        "chatSessionId": "sess_dbf79b9a-2aaa-4ebc-8046-262c4112f3af",
+        "timestamp": 1794835917260
+      },
+      {
+        "executionId": "b5e26fde-d399-44a1-ba33-038bf675ec3b",
+        "chatSessionId": "sess_dbf79b9a-2aaa-4ebc-8046-262c4112f3af",
+        "timestamp": 1794835989394
+      },
+      {
+        "executionId": "b5e26fde-d399-44a1-ba33-038bf675ec3b",
+        "chatSessionId": "sess_dbf79b9a-2aaa-4ebc-8046-262c4112f3af",
+        "timestamp": 1794836039990
+      }
+    ],
+    "9. UI property tests": [
+      {
+        "executionId": "26aaee39-c9a7-4e50-8bf3-6cd5da8c81d8",
+        "chatSessionId": "sess_dbf79b9a-2aaa-4ebc-8046-262c4112f3af",
+        "timestamp": 1794835700340
+      }
     ]
   }
 }

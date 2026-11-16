@@ -8,6 +8,7 @@ import {
   scanSource,
   uiKeyLiterals,
   walkFiles,
+  zoneOf,
 } from "./helpers/scan";
 
 // ---------------------------------------------------------------------------
@@ -91,12 +92,52 @@ describe("skeleton/src/ui obeys the UI source rules", () => {
     expect(/\bstyle\s*=/.test(read(file))).toBe(false);
   });
 
-  test("ui. literals outside ui-keys.ts are exactly UI_KEYS", () => {
-    const used = new Set<string>();
-    for (const file of files) {
-      if (file === "ui-keys.ts") continue;
-      for (const key of uiKeyLiterals(read(file))) used.add(key);
-    }
-    expect(used).toEqual(new Set(UI_KEYS));
-  });
+  test(
+    "Feature: shared-ui, Property 1: UI keys are complete, consistent, and collision-free (literal set)",
+    { timeout: 120_000 },
+    () => {
+      // Validates: Requirements 5.6, 5.7
+      // ui. string literals outside ui-keys.ts are exactly UI_KEYS.
+      const used = new Set<string>();
+      for (const file of files) {
+        if (file === "ui-keys.ts") continue;
+        for (const key of uiKeyLiterals(read(file))) used.add(key);
+      }
+      expect(used).toEqual(new Set(UI_KEYS));
+    },
+  );
+});
+
+// ---------------------------------------------------------------------------
+// Property 2: every source file follows its zone's rules
+// ---------------------------------------------------------------------------
+
+const srcDir = fileURLToPath(new URL("../skeleton/src/", import.meta.url));
+const srcFiles = walkFiles(srcDir);
+
+describe("skeleton/src zone rules", () => {
+  test(
+    "Feature: shared-ui, Property 2: Every source file follows its zone's rules",
+    { timeout: 120_000 },
+    () => {
+      // Validates: Requirements 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 4.5, 4.7, 16.1, 17.1, 17.4, 18.18
+      expect(srcFiles.length).toBeGreaterThan(0);
+      // An empty zone must not pass. Zones come from zoneOf in helpers/scan.ts.
+      const uiCount = srcFiles.filter((f) => zoneOf(`skeleton/src/${f}`) === "ui").length;
+      const coreCount = srcFiles.filter((f) => zoneOf(`skeleton/src/${f}`) === "core").length;
+      expect(uiCount, "zone walk found no files under skeleton/src/ui/ (UI zone is empty)").toBeGreaterThan(0);
+      expect(coreCount, "zone walk found no Engine_Core files in skeleton/src/ (Engine_Core zone is empty)").toBeGreaterThan(0);
+      const offences: string[] = [];
+      for (const file of srcFiles) {
+        const path = `skeleton/src/${file}`;
+        const text = readFileSync(srcDir + file, "utf8");
+        offences.push(...scanSource(path, text));
+        if (file.startsWith("ui/")) {
+          offences.push(...scanBannedCalls(path, text));
+          offences.push(...scanForbiddenTerms(path, text));
+        }
+      }
+      expect(offences).toEqual([]);
+    },
+  );
 });

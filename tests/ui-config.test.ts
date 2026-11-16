@@ -7,7 +7,7 @@ import {
   unitOptions,
 } from "../skeleton/src/ui/practise-config";
 import { makeLesson } from "./fixtures/arithmetic";
-import { makeUnitLesson } from "./fixtures/ui";
+import { makeUnitLesson, makeUnitSequenceLesson, unitSequences } from "./fixtures/ui";
 
 function unitProblem() {
   const problem = makeUnitLesson().problems[0];
@@ -112,5 +112,41 @@ describe("readPractise", () => {
     expect(attempt).toThrow(/stepStatus/);
     expect(attempt).toThrow(/\b3\b/);
     expect(attempt).toThrow(/\b2\b/);
+  });
+});
+
+describe("Feature: shared-ui, Property 3: Unit options equal the config strings", () => {
+  // Hand-worked count over the alphabet kg, m, s, Ω, null (5 symbols):
+  //   Step answer sequences, length 1..3: 5 + 25 + 125 = 155.
+  //   Given_Value sequences, length 0..3: 1 + 5 + 25 + 125 = 156.
+  //   Problems: 155 × 156 = 24,180.
+  // Example: answers [Ω, null], givens [m, Ω] -> non-null units Ω, m, Ω
+  //   -> distinct {Ω, m} -> default sort (UTF-16, m 0x6D < Ω 0x3A9) -> ["m", "Ω"].
+  test("every unit sequence gives the sorted distinct non-null units, also reversed", { timeout: 120_000 }, () => {
+    const answerSeqs = unitSequences(1, 3);
+    const givenSeqs = unitSequences(0, 3);
+    expect(answerSeqs).toHaveLength(5 + 25 + 125);
+    expect(givenSeqs).toHaveLength(1 + 5 + 25 + 125);
+
+    const failures: string[] = [];
+    let count = 0;
+    for (const answers of answerSeqs) {
+      for (const givens of givenSeqs) {
+        count++;
+        const forward = makeUnitSequenceLesson(answers, givens).problems[0]!;
+        const reversed = makeUnitSequenceLesson(answers, givens, { reversed: true }).problems[0]!;
+        const all = [...answers, ...givens].filter((u): u is string => u !== null);
+        const reference = [...new Set(all)].sort();
+        const label = JSON.stringify([answers, givens]);
+        const got = unitOptions(forward);
+        const gotReversed = unitOptions(reversed);
+        if (JSON.stringify(got) !== JSON.stringify(reference)) failures.push(`${label}: ${JSON.stringify(got)}`);
+        if (JSON.stringify(gotReversed) !== JSON.stringify(reference)) failures.push(`${label} reversed`);
+        if (new Set(got).size !== got.length) failures.push(`${label}: duplicates`);
+        if (got.some((u) => u === null || typeof u !== "string")) failures.push(`${label}: null or non-string`);
+      }
+    }
+    expect(count).toBe(24_180);
+    expect(failures.slice(0, 10)).toEqual([]);
   });
 });

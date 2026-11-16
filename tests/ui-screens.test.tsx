@@ -178,6 +178,86 @@ describe("paragraphs and Slot", () => {
   });
 });
 
+// Feature: shared-ui, Property 7: The Slot receives the data value unchanged
+// Validates: Requirements 8.4, 8.5
+describe("Feature: shared-ui, Property 7: The Slot receives the data value unchanged", () => {
+  class Payload {
+    constructor(public readonly id: number) {}
+  }
+  const cyclic: { name: string; self?: unknown } = { name: "loop" };
+  cyclic.self = cyclic;
+
+  const VALUES: { label: string; value: unknown }[] = [
+    { label: "undefined", value: undefined },
+    { label: "null", value: null },
+    { label: "0", value: 0 },
+    { label: "empty string", value: "" },
+    { label: "false", value: false },
+    { label: "number", value: 42.5 },
+    { label: "string", value: "payload" },
+    { label: "array", value: [1, "two", { three: 3 }] },
+    { label: "plain object", value: { a: 1, b: [2] } },
+    { label: "frozen object", value: Object.freeze({ a: 1 }) },
+    { label: "class instance", value: new Payload(7) },
+    { label: "cyclic object", value: cyclic },
+  ];
+
+  function renderWith(value: unknown) {
+    const lesson = makeLesson();
+    const keys = ["fx.predict.1", "fx.observe.1"];
+    lesson.predict = { keys, data: value };
+    const { engine, catalogues } = makeUiEngine({ lesson });
+    const seen: SlotContext[] = [];
+    const view = render(
+      <PredictScreen engine={engine} catalogues={catalogues}>
+        {(context) => {
+          seen.push(context);
+          return <span data-testid="slot-fn">fn</span>;
+        }}
+      </PredictScreen>,
+    );
+    return { engine, catalogues, keys, seen, view };
+  }
+
+  test.each(VALUES)("render-function Slot gets the $label value unchanged", ({ value }) => {
+    const { engine, keys, seen } = renderWith(value);
+    // Config data X in -> context.data is Object.is-equal to X out (no copy, no coercion).
+    // Keys are the two configured Phase_Content keys; state is the current snapshot.
+    expect(seen.length).toBeGreaterThan(0);
+    for (const context of seen) {
+      expect(Object.is(context.data, value)).toBe(true);
+      expect(context.keys).toEqual(keys);
+      expect(context.state).toBe(engine.getState());
+    }
+    expect(screen.getByTestId("slot-fn")).toBeTruthy();
+  });
+
+  test.each(VALUES)("node Slot renders inside the region and other content is unchanged ($label)", ({ value }) => {
+    const { catalogues, view } = renderWith(value);
+    const plain = view.container.querySelector("section") as HTMLElement;
+    const baseline = {
+      heading: plain.querySelector("h2")?.textContent,
+      paragraphs: Array.from(plain.querySelectorAll("p")).map((p) => p.textContent),
+      button: plain.querySelector("button")?.textContent,
+    };
+    cleanup();
+
+    const lesson = makeLesson();
+    lesson.predict = { keys: ["fx.predict.1", "fx.observe.1"], data: value };
+    const { engine } = makeUiEngine({ lesson });
+    render(
+      <PredictScreen engine={engine} catalogues={catalogues}>
+        <span data-testid="slot-node">slot</span>
+      </PredictScreen>,
+    );
+    const region = screen.getByRole("region");
+    expect(region.contains(screen.getByTestId("slot-node"))).toBe(true);
+    expect(region.querySelector("h2")?.textContent).toBe(baseline.heading);
+    expect(Array.from(region.querySelectorAll("p")).map((p) => p.textContent)).toEqual(baseline.paragraphs);
+    expect(region.querySelector("button")?.textContent).toBe(baseline.button);
+  });
+});
+
 describe("CompletedScreen", () => {
   test("has the heading, the message and no button, and sends no command", () => {
     const { engine, catalogues } = makeUiEngine();
