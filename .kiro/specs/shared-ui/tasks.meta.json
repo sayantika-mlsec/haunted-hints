@@ -127,6 +127,25 @@
         "chatSessionId": "sess_766cdf70-b222-4462-b389-5ae394154062",
         "timestamp": 1794823175930
       }
+    ],
+    "4.1 `language-toggle.tsx`, `app-root.tsx` and `tests/ui-language.test.tsx`": [
+      {
+        "executionId": "e303ab94-bd6d-4095-89c8-14753a89e38a",
+        "chatSessionId": "sess_751e7bc9-9bf0-4e3e-8839-6e6a260538a7",
+        "timestamp": 1794823433515
+      },
+      {
+        "executionId": "e303ab94-bd6d-4095-89c8-14753a89e38a",
+        "chatSessionId": "sess_751e7bc9-9bf0-4e3e-8839-6e6a260538a7",
+        "timestamp": 1794823514219
+      }
+    ],
+    "4. Language toggle and App root": [
+      {
+        "executionId": "e303ab94-bd6d-4095-89c8-14753a89e38a",
+        "chatSessionId": "sess_751e7bc9-9bf0-4e3e-8839-6e6a260538a7",
+        "timestamp": 1794823514841
+      }
     ]
   }
 }

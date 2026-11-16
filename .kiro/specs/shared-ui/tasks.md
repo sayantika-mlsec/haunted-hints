@@ -76,8 +76,8 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/ui-button.test.tsx`, then `npm run typecheck`.
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 14.4, 14.5, 18.3_
 
-- [ ] 4. Language toggle and App root
-  - [ ] 4.1 `language-toggle.tsx`, `app-root.tsx` and `tests/ui-language.test.tsx`
+- [x] 4. Language toggle and App root
+  - [x] 4.1 `language-toggle.tsx`, `app-root.tsx` and `tests/ui-language.test.tsx`
     - Create `skeleton/src/ui/language-toggle.tsx` as in the design: a `role="group"` labelled with `t("ui.language.group")` holding two Buttons for `en` and `bn`, each with its own `lang`, `aria-pressed={active}`, variant `primary` when active, a check `Icon` and the `--active` class when active, and `onClick={() => setLanguage(code)}` with the literal `"en"` or `"bn"` (row 4). No guard on the active button.
     - Create `skeleton/src/ui/app-root.tsx`: `<div className="hh-root" lang={state.language}>` around the children, no read or write of `document`. Export both from `ui/index.ts`.
     - Create `tests/ui-language.test.tsx` with the jsdom docblock, using `makeUiEngine`: group label; exactly two buttons with `lang` `en` and `bn`; one `setLanguage("bn")` call and one `setLanguage("en")` call (spy with `vi.spyOn(engine, "setLanguage")`); the `aria-pressed` pairs `true`/`false` and the swap; the check icon is `aria-hidden` and sits next to text; `lang` on `.hh-root` changes in the same render as the labels; the other State fields are unchanged after the switch (comment shows the state before and after); every label comes from the catalogue.
