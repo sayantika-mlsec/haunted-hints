@@ -1,115 +1,7 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
-
-// ---------------------------------------------------------------------------
-// scanSource: a small static check of skeleton source text.
-// It reports "<path>: <name>" for each offence (one line per file and name).
-// ---------------------------------------------------------------------------
-
-const FORBIDDEN_GLOBALS = [
-  "window",
-  "document",
-  "navigator",
-  "localStorage",
-  "sessionStorage",
-  "fetch",
-  "XMLHttpRequest",
-  "WebSocket",
-  "EventSource",
-];
-
-interface Stripped {
-  /** Source with comments removed and every string body replaced by a marker. */
-  code: string;
-  /** The string bodies, indexed by the marker number. */
-  strings: string[];
-}
-
-/**
- * Removes comments and replaces each string or template literal with
- * `"§<n>"`, so words in comments or strings are never scanned as code
- * while import specifiers stay recoverable from `strings[n]`.
- * Template `${...}` parts are treated as part of the string (not scanned).
- */
-function strip(text: string): Stripped {
-  const strings: string[] = [];
-  let code = "";
-  let i = 0;
-  while (i < text.length) {
-    const c = text[i];
-    const next = text[i + 1];
-    if (c === "/" && next === "/") {
-      while (i < text.length && text[i] !== "\n") i++;
-    } else if (c === "/" && next === "*") {
-      const end = text.indexOf("*/", i + 2);
-      const stop = end === -1 ? text.length : end + 2;
-      // Keep newlines so the layout stays similar.
-      code += text.slice(i, stop).replace(/[^\n]/g, " ");
-      i = stop;
-    } else if (c === '"' || c === "'" || c === "`") {
-      let j = i + 1;
-      let body = "";
-      while (j < text.length && text[j] !== c) {
-        if (text[j] === "\\") {
-          body += text[j + 1] ?? "";
-          j += 2;
-        } else {
-          body += text[j];
-          j++;
-        }
-      }
-      strings.push(body);
-      code += `"§${strings.length - 1}"`;
-      i = j + 1;
-    } else {
-      code += c;
-      i++;
-    }
-  }
-  return { code, strings };
-}
-
-/** Every module specifier used by import, export-from, dynamic import or require. */
-function specifiers({ code, strings }: Stripped): string[] {
-  const found: string[] = [];
-  const patterns = [
-    /\bfrom\s*"§(\d+)"/g, // import x from "m"; export * from "m"
-    /\bimport\s*"§(\d+)"/g, // import "m"
-    /\bimport\s*\(\s*"§(\d+)"/g, // import("m")
-    /\brequire\s*\(\s*"§(\d+)"/g, // require("m")
-  ];
-  for (const re of patterns) {
-    for (const m of code.matchAll(re)) found.push(strings[Number(m[1])] ?? "");
-  }
-  return found;
-}
-
-export function scanSource(path: string, text: string): string[] {
-  const file = path.replace(/\\/g, "/");
-  const stripped = strip(text);
-  const names = new Set<string>();
-
-  for (const spec of specifiers(stripped)) {
-    if (/(^|\/)apps(\/|$)/.test(spec)) names.add(spec);
-    const isReact = /^react(-dom)?(\/|$)/.test(spec);
-    if (isReact && !file.endsWith("src/react.ts")) names.add(spec);
-    if (file.endsWith("src/index.ts") && /^\.{1,2}\/(.*\/)?react(\.ts)?$/.test(spec)) {
-      names.add("react.ts");
-    }
-  }
-
-  for (const g of FORBIDDEN_GLOBALS) {
-    // Word boundary, and not a property access such as obj.window.
-    const bare = new RegExp(`(?<![.\\w$])${g}(?![\\w$])`);
-    if (bare.test(stripped.code)) names.add(g);
-    // Explicit global-object access, such as globalThis.fetch.
-    const viaGlobal = new RegExp(`\\b(?:globalThis|self|global)\\s*\\??\\.\\s*${g}(?![\\w$])`);
-    if (viaGlobal.test(stripped.code)) names.add(g);
-  }
-
-  return [...names].map((n) => `${file}: ${n}`);
-}
+import { scanSource, walkFiles } from "./helpers/scan";
 
 // ---------------------------------------------------------------------------
 // scanSource on in-memory strings
@@ -138,6 +30,12 @@ describe("scanSource: bad sources are reported with file and name", () => {
     ["globalThis.fetch", "skeleton/src/d.ts", `globalThis.fetch("/x");`, "fetch"],
     ["index.ts importing react.ts", "skeleton/src/index.ts", `export * from "./react";`, "react.ts"],
     ["index.ts importing react.ts with extension", "skeleton/src/index.ts", `export { useLessonEngine } from "./react.ts";`, "react.ts"],
+    ["window in a UI file", "skeleton/src/ui/a.tsx", `const w = window;`, "window"],
+    ["core file importing ui", "skeleton/src/x.ts", `import { Panel } from "./ui/index";`, "ui/index"],
+    ["core file importing react.ts", "skeleton/src/x.ts", `import { useLessonEngine } from "./react";`, "react.ts"],
+    ["UI file importing an engine value", "skeleton/src/ui/a.tsx", `import { createLessonEngine } from "../engine";`, "createLessonEngine"],
+    ["UI file importing a namespace of the engine", "skeleton/src/ui/a.tsx", `import * as e from "../engine";`, "*"],
+    ["UI file with /apps import", "skeleton/src/ui/a.tsx", `import { p } from "../../../apps/physics/p";`, "../../../apps/physics/p"],
   ];
 
   test.each(badCases)("%s", (_label, path, text, name) => {
@@ -184,6 +82,18 @@ describe("scanSource: clean sources are not flagged", () => {
   test("index.ts is only flagged for react.ts, not for other modules", () => {
     expect(scanSource("skeleton/src/index.ts", `export * from "./update";`)).toEqual([]);
   });
+
+  test("a UI file may import react", () => {
+    expect(scanSource("skeleton/src/ui/a.tsx", `import { useState } from "react";`)).toEqual([]);
+  });
+
+  test("a UI file may import displayNumber from the engine", () => {
+    expect(scanSource("skeleton/src/ui/a.tsx", `import { displayNumber } from "../index";`)).toEqual([]);
+  });
+
+  test("a UI file may import types from the engine", () => {
+    expect(scanSource("skeleton/src/ui/a.tsx", `import type { State } from "../types";`)).toEqual([]);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -191,7 +101,7 @@ describe("scanSource: clean sources are not flagged", () => {
 // ---------------------------------------------------------------------------
 
 const srcDir = fileURLToPath(new URL("../skeleton/src/", import.meta.url));
-const files = readdirSync(srcDir).filter((f) => /\.tsx?$/.test(f));
+const files = walkFiles(srcDir);
 
 describe("skeleton/src obeys the source rules", () => {
   test("there are source files to scan", () => {

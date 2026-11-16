@@ -9,5 +9,6 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "i18n/*.json"]
+  "include": ["src", "i18n/*.json"],
+  "exclude": ["src/ui"]
 }
