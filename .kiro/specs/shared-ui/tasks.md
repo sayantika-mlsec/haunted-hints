@@ -198,30 +198,30 @@ Conventions for every task:
     - **Validates: Requirements 7.6, 11.9, 18.13**
     - Verify: `npx vitest --run tests/ui-language.test.tsx`.
 
-- [ ] 10. Run-time check
-  - [ ] 10.1 Run `npm test` and report the total time
+- [x] 10. Run-time check
+  - [x] 10.1 Run `npm test` and report the total time
     - In PowerShell from the repository root run `Measure-Command { npm test | Out-Default }` and report the total time in seconds, the number of test files and the number of tests.
     - If the total time is more than 25 seconds, STOP. Do not continue to any later task. Tell the user the measured time and the slowest test files (`npx vitest --run --reporter=verbose`), and wait for a decision.
     - If it is 25 seconds or less, report the time and continue.
     - _Requirements: 18.1, 18.20_
 
-- [ ] 11. Checkpoint - Ensure all tests pass
+- [x] 11. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 12. Update steering files and the engine design
-  - [ ] 12.1 Update `.kiro/steering/tech.md`
+- [x] 12. Update steering files and the engine design
+  - [x] 12.1 Update `.kiro/steering/tech.md`
     - Add the section after "Stack" exactly as in the design's Steering and design-document updates, item 1: "Source rules for `/skeleton`" with the four bullets (Engine_Core has no React or DOM types and no browser globals; React and DOM types only in `skeleton/src/react.ts` and `skeleton/src/ui/`; plain CSS with `--hh-*` custom properties, no UI framework, no CSS-in-JS, no inline styles; the Engine_Core is type-checked without the DOM lib, the UI folder has its own `tsconfig.json` with the DOM lib, root `typecheck` runs both). Change nothing else in the file.
     - _Requirements: 3.1, 3.2_
 
-  - [ ] 12.2 Update `.kiro/steering/structure.md`
+  - [x] 12.2 Update `.kiro/steering/structure.md`
     - Replace the `/skeleton` bullet with the five-line block of the design, item 2 (`skeleton/src/`, `skeleton/src/react.ts`, `skeleton/src/ui/` exported as `skeleton/react` with `ui.css` as `skeleton/ui.css`, `skeleton/i18n/`, and the reserved prefixes `engine.` and `ui.`). Change nothing else. Leave `product.md` and `content.md` untouched.
     - _Requirements: 3.1, 3.3, 3.4_
 
-  - [ ] 12.3 Update `.kiro/specs/skeleton-engine/design.md`
+  - [x] 12.3 Update `.kiro/specs/skeleton-engine/design.md`
     - Apply the edits of the design, item 3, locating each line by its text because line numbers may have moved: the sentence "Only `react.ts` does, and it is reached only through `skeleton/react`." becomes the rule that only `react.ts` and files under `skeleton/src/ui/` import `react`, with `skeleton/react` as the UI entry; the `package.json` file-table row maps `"./react"` to `src/ui/index.ts` and adds `"./ui.css"`; the `tsconfig.json` row adds `exclude: ["src/ui"]`; the `src/react.ts` row drops "The only file that imports `react`" and a new row lists `src/ui/` and `src/ui/ui.css`; the `source-scan.test.ts` row says the scan covers `skeleton/src/` recursively with three zones; "Only `react.test.tsx` switches to `jsdom`" becomes "Only test files that render React switch to `jsdom`"; the Requirement 17 map row says "only `react.ts` and `skeleton/src/ui/` import `react`; no Engine_Core file imports `react.ts` or `ui/`". The devDependencies line does not change.
     - _Requirements: 3.1, 3.5_
 
-  - [ ] 12.4 Final run
+  - [x] 12.4 Final run
     - Run `npm test` from the repository root (PowerShell). It must exit with code 0, with 0 failures and 0 skipped tests. Confirm `tests/source-scan.test.ts` and `tests/ui-source-rules.test.ts` pass.
     - _Requirements: 1.10, 18.1, 18.18, 18.20_
 

@@ -1,7 +1,12 @@
 # Structure
 
 - `/package.json`: root, defines npm workspaces (`skeleton`, `apps/*`). Runs the tests in `/tests`.
-- `/skeleton`: workspace package with the shared engine, i18n, and shared React UI components. Both apps import it by package name, not by relative path.
+- `/skeleton`: workspace package. Both apps import it by package name.
+  - `skeleton/src/`: the engine (Engine_Core), i18n helpers, and checks. No React.
+  - `skeleton/src/react.ts`: the two React hooks.
+  - `skeleton/src/ui/`: shared React UI, exported as `skeleton/react`. `ui.css` is exported as `skeleton/ui.css`.
+  - `skeleton/i18n/`: shared strings, including the `ui.` keys.
+  - The key prefixes `engine.` and `ui.` are reserved for `/skeleton`.
 - `/apps/physics` and `/apps/trade-checker`: each self-contained, with its own `package.json` and Vite config, importing from `skeleton`.
 - `/tests`: tests, run from the root.
 - `/.kiro` at the root: specs, hooks, steering.

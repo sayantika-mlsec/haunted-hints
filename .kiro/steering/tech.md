@@ -9,6 +9,13 @@
 - No backend, no database, no auth.
 - Static hosting only.
 
+## Source rules for `/skeleton`
+
+- The Engine_Core (`skeleton/src` except `react.ts` and `ui/`) has no React and no DOM types, and does not use browser globals.
+- React and DOM types are allowed only in `skeleton/src/react.ts` and `skeleton/src/ui/`.
+- The shared UI uses plain CSS with `--hh-*` custom properties. No UI framework, no CSS-in-JS, no inline styles.
+- The Engine_Core is type-checked without the DOM lib. The UI folder has its own `tsconfig.json` with the DOM lib. Root `typecheck` runs both.
+
 ## Numbers and correctness
 
 - Round money and cost values only for display. Never round in the middle of a calculation.

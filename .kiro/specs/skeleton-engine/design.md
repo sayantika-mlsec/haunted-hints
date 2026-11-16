@@ -47,7 +47,7 @@ flowchart LR
 
 The wrapper does only five things: hold state, call `update`, commit, deliver events to Listeners, notify state subscribers. If `result.state` is the same object as before, it commits nothing and notifies nobody. Otherwise it commits, delivers the events to Listeners (none for rejected input), then notifies the state subscribers once.
 
-`skeleton` (Engine_Core) never imports `react`. Only `react.ts` does, and it is reached only through `skeleton/react`.
+`skeleton` (Engine_Core) never imports `react`. Only `react.ts` and files under `skeleton/src/ui/` import `react`, and `skeleton/react` is the UI entry.
 
 ## Components and Interfaces
 
@@ -55,8 +55,8 @@ The wrapper does only five things: hold state, call `update`, commit, deliver ev
 
 | File | Holds |
 | --- | --- |
-| `package.json` | name `skeleton`, `type: module`, `exports` `"."` → `src/index.ts` and `"./react"` → `src/react.ts`, `react` peer dependency (optional, used only by `skeleton/react`) |
-| `tsconfig.json` | `strict`, ES2022, `moduleResolution: Bundler`, `resolveJsonModule`, includes `src` and `i18n/*.json` |
+| `package.json` | name `skeleton`, `type: module`, `exports` `"."` → `src/index.ts` and `"./react"` → `src/ui/index.ts` and `"./ui.css"` → `src/ui/ui.css`, `react` peer dependency (optional, used only by `skeleton/react`) |
+| `tsconfig.json` | `strict`, ES2022, `moduleResolution: Bundler`, `resolveJsonModule`, includes `src` and `i18n/*.json`, `exclude: ["src/ui"]` |
 | `i18n/en.json` | five engine-owned messages, English plain strings |
 | `i18n/bn.json` | same five keys in Bengali, each `{ text, review: "needs-review" }` |
 | `src/types.ts` | config types, `Tolerance`, `Catalogue`, `Language`, `Phase`, `AnswerState`, `State`, `Feedback`, `Command`, `CommandResult`, `ErrorCode`, `EngineEvent` union |
@@ -70,7 +70,8 @@ The wrapper does only five things: hold state, call `update`, commit, deliver ev
 | `src/engine.ts` | `createLessonEngine` wrapper |
 | `src/testing.ts` | `assertMisconceptionsMatch` helper (R10.9). No test-framework import; it throws `Error`. |
 | `src/index.ts` | Engine_Core exports (everything above except `react.ts`) |
-| `src/react.ts` | `useLessonEngine`, `useTranslate`. The only file that imports `react`. |
+| `src/react.ts` | `useLessonEngine`, `useTranslate`. |
+| `src/ui/`, `src/ui/ui.css` | shared React UI (entry `src/ui/index.ts`, exported as `skeleton/react`) and its plain CSS (exported as `skeleton/ui.css`) |
 
 ### Files in `/tests` (and root)
 
@@ -89,7 +90,7 @@ The wrapper does only five things: hold state, call `update`, commit, deliver ev
 | `i18n.test.ts` | merge, collision, `translate`, `needsReviewKeys` |
 | `catalogue-parity.test.ts` | `checkParity` on the shared catalogues (R18.8), `checkMisconceptionKeys`, crafted failing catalogues |
 | `misconception.test.ts` | `assertMisconceptionsMatch` on the fixture, and on a broken copy that must fail |
-| `source-scan.test.ts` | forbidden imports and globals in `/skeleton/src` (R18.9). A `scanSource(path, text)` function is tested on in-memory bad strings. |
+| `source-scan.test.ts` | forbidden imports and globals in `/skeleton/src`, scanned recursively with three zones (R18.9). A `scanSource(path, text)` function is tested on in-memory bad strings. |
 | `react.test.tsx` | first line `// @vitest-environment jsdom`. `@testing-library/react`. Covers R17, including: two components on the same engine both re-render after a rejected submit. |
 | `tsconfig.json` | extends `/skeleton/tsconfig.json`, adds `jsx: react-jsx`, includes the tests |
 
@@ -368,7 +369,7 @@ For any sequence, every snapshot and event survives `JSON.parse(JSON.stringify(x
 
 Property-based testing applies to the pure `update` function, but only as enumerated sequences, not as a library (see Correctness Properties). Parsing, checking, validation, i18n, and the wrapper use example tests with hand-worked comments (R18.12). React and the source scan use example tests.
 
-- Runner: `npm test` from the root. Environment `node`. Only `react.test.tsx` switches to `jsdom` with a per-file docblock.
+- Runner: `npm test` from the root. Environment `node`. Only test files that render React switch to `jsdom` with a per-file docblock.
 - Fixtures are neutral arithmetic only, all under `/tests` (R1.9, R18.11).
 - The file list above and the map below are the coverage plan.
 
@@ -392,7 +393,7 @@ Property-based testing applies to the pure `update` function, but only as enumer
 | 14 | `catalogue-checks.ts`, `i18n.ts` | `catalogue-parity.test.ts` (14.1 to 14.9); `i18n.test.ts` (14.8) |
 | 15 | `update.ts`, `engine.ts` | `engine.test.ts` (15.1, 15.2, 15.4, 15.5, 15.7); Property 5 (15.2, 15.3, 15.6) |
 | 16 | `constants.ts`, `i18n/en.json`, `i18n/bn.json`, `update.ts` | `catalogue-parity.test.ts` (16.1, 16.3: five keys present, bn is `needs-review`); `validate.test.ts` (16.4); `update.feedback.test.ts` (16.2) |
-| 17 | `react.ts`, `package.json` exports | `react.test.tsx` (17.2 to 17.9, including two components on the same engine both re-rendering after a rejected submit); `source-scan.test.ts` (17.1: only `react.ts` imports `react`, `index.ts` does not import `react.ts`) |
+| 17 | `react.ts`, `package.json` exports | `react.test.tsx` (17.2 to 17.9, including two components on the same engine both re-rendering after a rejected submit); `source-scan.test.ts` (17.1: only `react.ts` and `skeleton/src/ui/` import `react`; no Engine_Core file imports `react.ts` or `ui/`) |
 | 18 | root scripts, all test files | `npm test` (18.1); `check.test.ts` (18.2, 18.3, 18.5); `update.ladder-budget.test.ts` (18.4); `parse.test.ts` (18.6); `update.events.test.ts` (18.7); `catalogue-parity.test.ts` (18.8); `source-scan.test.ts` (18.9); `engine.test.ts` (18.10); `fixtures/arithmetic.ts` (18.11); comment convention in every test (18.12) |
 
 ## Steering notes
