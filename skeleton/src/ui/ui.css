@@ -1,1 +1,242 @@
 /* Shared UI styles for the skeleton package. */
+/* The .hh-root block is the only place with a literal value for a theme property. */
+
+.hh-root {
+  --hh-color-background: #ffffff;
+  --hh-color-surface: #f4f1fa;
+  --hh-color-text: #1b1b1f;
+  --hh-color-muted-text: #4a4a55;
+  --hh-color-primary: #4b2e83;
+  --hh-color-on-primary: #ffffff;
+  --hh-color-secondary: #e6e0f2;
+  --hh-color-on-secondary: #1b1b1f;
+  --hh-color-border: #5c5c6b;
+  --hh-color-focus-ring: #0b57d0;
+  --hh-font-family: system-ui, sans-serif;
+  --hh-font-size-base: 1rem;
+  --hh-space-unit: 0.5rem;
+  --hh-radius: 0.375rem;
+  --hh-border-width: 2px;
+  background: var(--hh-color-background);
+  color: var(--hh-color-text);
+  font-family: var(--hh-font-family);
+  font-size: var(--hh-font-size-base);
+}
+
+/* Focus ring: a fixed minimum size for keyboard users. */
+.hh-root :is(button, input, select, [tabindex="-1"]):focus-visible {
+  outline: 3px solid var(--hh-color-focus-ring);
+  outline-offset: 3px;
+}
+
+/* Buttons */
+.hh-button {
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
+  font: inherit;
+  cursor: pointer;
+}
+.hh-button--primary {
+  background: var(--hh-color-primary);
+  color: var(--hh-color-on-primary);
+}
+.hh-button--secondary {
+  background: var(--hh-color-secondary);
+  color: var(--hh-color-on-secondary);
+}
+.hh-button:disabled {
+  border-style: dashed;
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--hh-color-surface);
+  color: var(--hh-color-muted-text);
+}
+
+/* Language switch */
+.hh-language {
+  display: flex;
+  gap: var(--hh-space-unit);
+  margin: var(--hh-space-unit) 0;
+}
+.hh-language__button {
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: var(--hh-space-unit);
+  background: var(--hh-color-secondary);
+  color: var(--hh-color-on-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.hh-language__button--active {
+  background: var(--hh-color-primary);
+  color: var(--hh-color-on-primary);
+  font-weight: bold;
+  border-width: calc(var(--hh-border-width) * 2);
+}
+
+/* Phase screens */
+.hh-screen {
+  display: block;
+  padding: calc(var(--hh-space-unit) * 2);
+  background: var(--hh-color-surface);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  margin: var(--hh-space-unit) 0;
+}
+.hh-screen__heading {
+  margin: 0 0 var(--hh-space-unit);
+  font-size: calc(var(--hh-font-size-base) * 1.5);
+  color: var(--hh-color-text);
+}
+.hh-screen__text {
+  margin: 0 0 var(--hh-space-unit);
+  color: var(--hh-color-text);
+}
+.hh-slot {
+  display: block;
+  margin: var(--hh-space-unit) 0;
+}
+
+/* Practise panel */
+.hh-practise {
+  display: block;
+  padding: calc(var(--hh-space-unit) * 2);
+  background: var(--hh-color-surface);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  margin: var(--hh-space-unit) 0;
+}
+.hh-subheading {
+  margin: var(--hh-space-unit) 0;
+  font-size: calc(var(--hh-font-size-base) * 1.25);
+  color: var(--hh-color-text);
+}
+.hh-given__label {
+  font-weight: bold;
+  color: var(--hh-color-text);
+}
+.hh-given__value {
+  color: var(--hh-color-text);
+}
+.hh-given__unit {
+  color: var(--hh-color-muted-text);
+}
+.hh-step-position {
+  margin: var(--hh-space-unit) 0;
+  color: var(--hh-color-muted-text);
+}
+.hh-prompt {
+  margin: var(--hh-space-unit) 0;
+  color: var(--hh-color-text);
+}
+.hh-budget {
+  margin: var(--hh-space-unit) 0;
+  color: var(--hh-color-muted-text);
+}
+.hh-budget--empty {
+  font-weight: bold;
+  text-decoration: underline;
+  color: var(--hh-color-text);
+}
+
+/* Answer form */
+.hh-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hh-space-unit);
+  margin: var(--hh-space-unit) 0;
+}
+.hh-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hh-space-unit);
+}
+.hh-input,
+.hh-select {
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: var(--hh-space-unit);
+  background: var(--hh-color-background);
+  color: var(--hh-color-text);
+  font: inherit;
+}
+
+/* Feedback */
+.hh-feedback {
+  display: block;
+  margin: var(--hh-space-unit) 0;
+  padding: var(--hh-space-unit);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  background: var(--hh-color-background);
+  color: var(--hh-color-text);
+}
+.hh-feedback__part {
+  margin: var(--hh-space-unit) 0;
+  padding-left: var(--hh-space-unit);
+  border-left: calc(var(--hh-border-width) * 2) solid var(--hh-color-border);
+}
+.hh-feedback__message {
+  font-weight: bold;
+}
+.hh-feedback__hint {
+  font-style: italic;
+}
+.hh-feedback__misconception {
+  border-left-style: dashed;
+}
+.hh-feedback__label {
+  font-weight: bold;
+  margin-right: var(--hh-space-unit);
+}
+.hh-feedback__text {
+  color: var(--hh-color-text);
+}
+.hh-feedback__level {
+  color: var(--hh-color-muted-text);
+}
+.hh-feedback__name {
+  font-weight: bold;
+}
+.hh-feedback__reason {
+  color: var(--hh-color-text);
+}
+
+/* Result and revealed steps */
+.hh-result {
+  margin: var(--hh-space-unit) 0;
+  padding: var(--hh-space-unit);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  background: var(--hh-color-surface);
+}
+.hh-result__status {
+  font-weight: bold;
+  color: var(--hh-color-text);
+}
+.hh-revealed {
+  margin: var(--hh-space-unit) 0;
+  padding: var(--hh-space-unit);
+  border: var(--hh-border-width) dashed var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  background: var(--hh-color-surface);
+}
+.hh-revealed__prompt {
+  color: var(--hh-color-text);
+}
+.hh-revealed__solution {
+  margin: var(--hh-space-unit) 0;
+  color: var(--hh-color-text);
+}
+.hh-revealed__answer {
+  font-weight: bold;
+  color: var(--hh-color-text);
+}
+
+/* Icons are decorative. */
+.hh-icon {
+  display: inline-block;
+  margin-right: var(--hh-space-unit);
+}

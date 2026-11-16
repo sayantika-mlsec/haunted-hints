@@ -55,6 +55,59 @@
         "chatSessionId": "sess_bee5ff26-621e-418a-b670-8052156d01fa",
         "timestamp": 1794820659922
       }
+    ],
+    "2.1 Create `tests/fixtures/ui.ts`": [
+      {
+        "executionId": "59b90f25-d4d9-4a1b-b1fe-5859627ce2fc",
+        "chatSessionId": "sess_9a6a3ea8-2ac2-40cf-b9dd-506a52f0287b",
+        "timestamp": 1794820971867
+      },
+      {
+        "executionId": "59b90f25-d4d9-4a1b-b1fe-5859627ce2fc",
+        "chatSessionId": "sess_9a6a3ea8-2ac2-40cf-b9dd-506a52f0287b",
+        "timestamp": 1794821052734
+      },
+      {
+        "executionId": "84c3da04-36e7-42e4-9cbd-b75bb03185b1",
+        "chatSessionId": "sess_9a6a3ea8-2ac2-40cf-b9dd-506a52f0287b",
+        "timestamp": 1794821149715
+      },
+      {
+        "executionId": "84c3da04-36e7-42e4-9cbd-b75bb03185b1",
+        "chatSessionId": "sess_9a6a3ea8-2ac2-40cf-b9dd-506a52f0287b",
+        "timestamp": 1794821186168
+      }
+    ],
+    "2.2 UI keys, catalogue entries and `tests/ui-keys.test.ts`": [
+      {
+        "executionId": "2bc3b982-e139-41e5-88c0-8ab0a23a1bed",
+        "chatSessionId": "sess_f8578480-25c1-471a-9604-3dd443242473",
+        "timestamp": 1794821405439
+      },
+      {
+        "executionId": "2bc3b982-e139-41e5-88c0-8ab0a23a1bed",
+        "chatSessionId": "sess_f8578480-25c1-471a-9604-3dd443242473",
+        "timestamp": 1794821607347
+      }
+    ],
+    "2.3 `ui.css` and `tests/ui-css.test.ts`": [
+      {
+        "executionId": "249c4714-7f71-4858-b120-01ed6196fce5",
+        "chatSessionId": "sess_42fed6d9-49d2-4206-a597-10c515423f28",
+        "timestamp": 1794822613773
+      },
+      {
+        "executionId": "249c4714-7f71-4858-b120-01ed6196fce5",
+        "chatSessionId": "sess_42fed6d9-49d2-4206-a597-10c515423f28",
+        "timestamp": 1794822741051
+      }
+    ],
+    "2. Fixtures, UI keys and CSS": [
+      {
+        "executionId": "249c4714-7f71-4858-b120-01ed6196fce5",
+        "chatSessionId": "sess_42fed6d9-49d2-4206-a597-10c515423f28",
+        "timestamp": 1794822741166
+      }
     ]
   }
 }

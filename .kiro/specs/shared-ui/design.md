@@ -143,7 +143,7 @@ export type { UiKey } from "./ui-keys";
 | `source-scan.test.ts` (changed) | Imports the helpers. Keeps its current in-memory cases. Adds the four cases of R2.10 and the zone rules. Scans `skeleton/src/` recursively. |
 | `ui-source-rules.test.ts` (new, node) | Banned calls (R4.5), Forbidden_Terms (R17), `UI_KEYS` literal check (R5.7), real-file scan of the UI_Folder. Properties 1 and 2. |
 | `ui-keys.test.ts` (new, node) | Catalogue checks of R5 on `sharedCatalogues`, `mergeCatalogues` without collision (R18.19). Property 1. |
-| `ui-css.test.ts` (new, node) | Two `ui.css` text checks (R18.15): the fifteen Theme_Properties are defined in the `.hh-root` block, and a `:focus-visible` rule has outline width and `outline-offset` of at least 2px (R14.6). |
+| `ui-css.test.ts` (new, node) | Four `ui.css` text checks: the fifteen Theme_Properties are defined in the `.hh-root` block (R18.15), a `:focus-visible` rule has outline width and `outline-offset` of at least 2px (R14.6, R18.15), no literal colour appears outside `.hh-root` (R15), and the file has no outline removal, `animation`, `transition`, `@keyframes` or inline style (R15, R14.6). |
 | `ui-entry.test.ts` (new, node) | `skeleton/package.json` exports, Core_Entry has no UI export, engine test files stay on Node (R2.1, R2.3, R18.20, R18.21). |
 | `ui-config.test.ts` (new, node) | `unitOptions`, `findProblem`, `findStep`, `readPractise`. Property 3. |
 | `ui-button.test.tsx` (new, jsdom) | Button (R6, R18.3). |
@@ -626,7 +626,7 @@ export function makeUiEngine(opts?: { budget?: number; language?: string; lesson
   { engine: LessonEngine; lesson: LessonConfig; catalogues: Catalogues };
 export function toPractise(engine: LessonEngine): void;           // three nextPhase calls
 export const decimalsFor: (id: string) => number;                 // "s1" and "g1" -> 2, others -> 0
-export function uiAlphabet(state: State): Command[];              // correct, wrong value, wrong unit, rejected text, advance, setLanguage en, setLanguage bn
+export function uiAlphabet(state: State, lesson: LessonConfig): Command[];  // correct, wrong value, wrong unit, rejected text, advance, setLanguage en, setLanguage bn
 export function makeUnitLesson(): LessonConfig;                   // step answer units "\u03A9", "m", "kg"; given units "A", "m"
 ```
 
@@ -649,7 +649,7 @@ As in the engine design, no property-testing library is added. Each property is 
 
 ### Property 1: UI keys are complete, consistent, and collision-free
 
-For any key `k` in `UI_KEYS`, `k` starts with `ui.`, does not start with `engine.`, exists in both `sharedCatalogues.en` and `sharedCatalogues.bn`, and has a non-empty trimmed text with Western digits only in both. For any `ui.` key in either shared catalogue, the key is in `UI_KEYS`. For any Bengali `ui.` entry, the entry is an object with `review` equal to `needs-review`. The set of string literals starting with `ui.` in the UI files (outside `ui-keys.ts`) equals `UI_KEYS`. `checkParity(sharedCatalogues)` has no errors. `mergeCatalogues` of `sharedCatalogues` and `uiCatalogues(lesson)` reports no `key-collision`. No `UI_KEYS` name or text matches the Forbidden_Terms.
+For any key `k` in `UI_KEYS`, `k` starts with `ui.`, does not start with `engine.`, exists in both `sharedCatalogues.en` and `sharedCatalogues.bn`, and has a non-empty trimmed text with Western digits only in both. For any `ui.` key in either shared catalogue, the key is in `UI_KEYS`. For any Bengali `ui.` entry, the entry is an object with `review` equal to `needs-review`. The set of string literals starting with `ui.` in the UI files (outside `ui-keys.ts`) equals `UI_KEYS`. `checkParity(sharedCatalogues)` has no errors. `uiCatalogues(lesson)` succeeds (it throws on any `key-collision`) and contains every `UI_KEYS` key. No `UI_KEYS` name or text matches the Forbidden_Terms.
 
 **Validates: Requirements 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 17.2, 17.3, 18.19**
 
@@ -767,7 +767,7 @@ Worked list: s1 (revealed earlier), s3, each with its prompt above its solution.
 | 12 | `practise-parts.tsx` (`BudgetDisplay`) | Property 5 (12.1 to 12.3, 12.5); `ui-practise.test.tsx` (12.3 new Problem, 12.4 one text node) |
 | 13 | `practise-panel.tsx`, `practise-parts.tsx` (`RevealedStepDisplay`) | `ui-practise.test.tsx` (13.1, 13.7 to 13.10); Property 6 (13.2, 13.3, 13.6); Property 5 (13.4, 13.5); focus tests (13.10, 18.17) |
 | 14 | all components, `ui.css` | `ui-a11y.test.tsx` (14.1 to 14.5, 14.7, 14.8); `ui-css.test.ts` (14.6) |
-| 15 | `ui.css` | `ui-css.test.ts` (the Theme_Properties defined on `.hh-root`, as in R18.15); the other criteria of R15 are checked by review of `ui.css`, with no CSS test |
+| 15 | `ui.css` | `ui-css.test.ts` (the Theme_Properties defined on `.hh-root`, as in R18.15; no literal colour outside `.hh-root`; no `animation`, `transition` or `@keyframes`); the other criteria of R15 are checked by review of `ui.css`, with no CSS test |
 | 16 | all components that show a number | Property 5 (16.2, 16.3); Property 4 (16.4); Property 2 (16.1) |
 | 17 | `ui-keys.ts`, all `src/ui` files | Properties 1 and 2 (17.1 to 17.4) |
 | 18 | `/tests` | this list; `ui-entry.test.ts` (18.20, 18.21); each file named above |
@@ -777,7 +777,7 @@ Worked list: s1 (revealed earlier), s3, each with its prompt above its solution.
 - **`source-scan.test.ts`**: keeps its existing cases. New in-memory cases: React import in `skeleton/src/ui/a.tsx` (clean), in `skeleton/src/b.ts` (offence), `window` in `skeleton/src/ui/a.tsx` (offence), `skeleton/src/x.ts` importing `./ui/index` (offence `ui/index`), `skeleton/src/x.ts` importing `./react` (offence `react.ts`), a UI file with `import { createLessonEngine } from "../engine"` (offence `createLessonEngine`), with `import { displayNumber } from "../index"` (clean), and with `import type { State } from "../types"` (clean). The "real files" block uses `readdirSync(srcDir, { recursive: true })`, filters `.ts` and `.tsx`, and keeps the path with its sub-folder.
 - **`ui-source-rules.test.ts`**: Property 2 for banned calls and terms on real files, and on in-memory strings for the scanners (`parseFloat(x)` offence, `Number(x)` offence, `Number.isFinite` offence through `isFinite`, `displayNumber(x, 2)` clean, `highlight` in a comment offence with the line number, `--hh-color-text` in a string clean). Property 1 literal check.
 - **`ui-keys.test.ts`**: Property 1, the R5.6 list as a subset check, `checkParity`, `needsReviewKeys`.
-- **`ui-css.test.ts`**: reads `ui.css`. Splits it into blocks by `}`. Two checks only (R18.15): (a) the fifteen Theme_Properties are defined in the `.hh-root` block; (b) a block with `:focus-visible` exists and has `outline` width of at least 2px and `outline-offset` of at least 2px.
+- **`ui-css.test.ts`**: reads `ui.css`. Splits it into blocks by `}`. Four checks: (a) the fifteen Theme_Properties are defined in the `.hh-root` block (R18.15); (b) a block with `:focus-visible` exists and has `outline` width of at least 2px and `outline-offset` of at least 2px (R14.6, R18.15); (c) outside `.hh-root` no declaration holds a hex colour, `rgb(`, `hsl(` or a named colour from a fixed list of 38 names (`transparent` and `currentColor` are allowed); (d) the file has no `outline: none`, `outline: 0`, `animation`, `transition`, `@keyframes` or inline `style=`.
 - **`ui-entry.test.ts`**: `skeleton/package.json` `exports` has exactly the three mappings of R2.1. `Object.keys(await import("skeleton"))` shares no name with `Object.keys(await import("skeleton/react"))` except none (the two sets are disjoint). `vitest.config.ts` text has `environment: "node"`. Every test file without a rendering test has no `@vitest-environment` docblock, and every `ui-*.test.tsx` has `// @vitest-environment jsdom` as its first line. Under `node`, `typeof globalThis.document` is `"undefined"`, which shows the engine tests run with no DOM.
 - **`ui-config.test.ts`**: Property 3; `unitOptions` on the `makeUnitLesson` Problem returns `["A", "kg", "m", "\u03A9"]` while first-appearance order is `["\u03A9", "m", "kg", "A"]`, and `unitOptions` of the reversed Problem is equal; a `null` unit is never listed; `"\u03A9"` (U+03A9) is kept exactly and sorts after `"m"`; `findProblem` and `findStep` throw with the id in the message; `readPractise` throws on a `null` field.
 - **`ui-button.test.tsx`**: both variants and their classes; default variant; `type` default and `type="submit"`; disabled does not call `onClick`; `fireEvent.click` on an enabled Button calls it once; no `style` attribute.

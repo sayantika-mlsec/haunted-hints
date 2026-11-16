@@ -45,23 +45,23 @@ Conventions for every task:
     - Run `npm run typecheck` and then `npm test` from the repository root (PowerShell). Both must exit with code 0, 0 failures and 0 skipped tests. Fix any fault from 1.1 to 1.3 before moving on. Do not continue to task 2 while either command fails.
     - _Requirements: 1.10, 1.12, 18.20_
 
-- [ ] 2. Fixtures, UI keys and CSS
-  - [ ] 2.1 Create `tests/fixtures/ui.ts`
+- [x] 2. Fixtures, UI keys and CSS
+  - [x] 2.1 Create `tests/fixtures/ui.ts`
     - Export `uiCatalogues(lesson)`: take `testCatalogues(lesson)`, drop every `engine.` key from both languages, merge the rest with `sharedCatalogues` through `mergeCatalogues`, and throw if it reports a `key-collision` (row 6). Do not edit `arithmetic.ts`.
     - Export `makeUiEngine({ budget, language, lesson })` returning `{ engine, lesson, catalogues }`, `toPractise(engine)` (three `nextPhase` calls), `decimalsFor` (`"s1"` and `"g1"` give 2, others 0), `uiAlphabet(state)` (correct answer, wrong value, wrong unit, rejected text, `advance`, `setLanguage` `en`, `setLanguage` `bn`; a function of the current state, because each Step has its own answer and unit) and `makeUnitLesson()` (Step answer units `"\u03A9"`, `"m"`, `"kg"` and Given_Value units `"A"`, `"m"`, so first-appearance order `Ω`, `m`, `kg`, `A` differs from sorted order `A`, `kg`, `m`, `Ω`).
     - Each fixture Step has a distinct prompt text and a distinct solution text in the fixture catalogue, so later tests can find each by text. Use the existing `makeLesson` and `testCatalogues`.
     - Verify: `npm run typecheck`.
     - _Requirements: 18.2, 18.19_
 
-  - [ ] 2.2 UI keys, catalogue entries and `tests/ui-keys.test.ts`
+  - [x] 2.2 UI keys, catalogue entries and `tests/ui-keys.test.ts`
     - Create `skeleton/src/ui/ui-keys.ts`: `UI_KEYS` (a readonly tuple of the thirty keys of R5.6, no others) and `type UiKey`. No other code.
     - Add the thirty entries to `skeleton/i18n/en.json` (plain strings) and `skeleton/i18n/bn.json` (`{ "text", "review": "needs-review" }` objects) after the five `engine.message.*` keys, with the texts of the design's Data Models table. `ui.practise.step-of` and `ui.budget.of` are `/` in both languages. Western digits only, no Forbidden_Term, no subject word.
     - Export `UI_KEYS` and `UiKey` from `skeleton/src/ui/index.ts`.
-    - Create `tests/ui-keys.test.ts` (node): the R5.6 list is a subset of `UI_KEYS`; every `UI_KEYS` entry exists in both languages with non-empty trimmed text and no digit other than 0-9; every Bengali `ui.` entry is `needs-review`; `checkParity(sharedCatalogues)` has no errors; `needsReviewKeys` returns the five engine keys plus all thirty `ui.` keys, sorted; `mergeCatalogues(sharedCatalogues, uiCatalogues(makeLesson()))` reports no `key-collision`; no `UI_KEYS` name or text matches the Forbidden_Terms regex.
+    - Create `tests/ui-keys.test.ts` (node): the R5.6 list is a subset of `UI_KEYS`; every `UI_KEYS` entry exists in both languages with non-empty trimmed text and no digit other than 0-9; every Bengali `ui.` entry is `needs-review`; `checkParity(sharedCatalogues)` has no errors; `needsReviewKeys` returns the five engine keys plus all thirty `ui.` keys, sorted; `uiCatalogues(makeLesson())` succeeds (it throws on any `key-collision`) and contains every `UI_KEYS` key; no `UI_KEYS` name or text matches the Forbidden_Terms regex.
     - Verify: `npx vitest --run tests/ui-keys.test.ts tests/i18n.test.ts tests/catalogue-parity.test.ts`, then `npm run typecheck`.
     - _Requirements: 5.2, 5.3, 5.4, 5.5, 5.6, 5.8, 17.2, 17.3, 18.19_
 
-  - [ ] 2.3 `ui.css` and `tests/ui-css.test.ts`
+  - [x] 2.3 `ui.css` and `tests/ui-css.test.ts`
     - Replace the placeholder `skeleton/src/ui/ui.css` with the full stylesheet. One `.hh-root` block defines the fifteen Theme_Properties with the defaults from the design and sets base `background`, `color`, `font-family` and `font-size` from them. It is the only place with a literal colour. All other rules read `var(--hh-...)` and use class names that start with `hh-`: `hh-button`, `hh-button--primary`, `hh-button--secondary`, `hh-language`, `hh-language__button`, `hh-language__button--active`, `hh-screen`, `hh-screen__heading`, `hh-screen__text`, `hh-slot`, `hh-practise`, `hh-subheading`, `hh-given__label`, `hh-given__value`, `hh-given__unit`, `hh-step-position`, `hh-prompt`, `hh-budget`, `hh-budget--empty`, `hh-form`, `hh-field`, `hh-input`, `hh-select`, `hh-feedback`, `hh-feedback__part`, `hh-feedback__message`, `hh-feedback__hint`, `hh-feedback__misconception`, `hh-feedback__label`, `hh-feedback__text`, `hh-feedback__level`, `hh-feedback__name`, `hh-feedback__reason`, `hh-result`, `hh-result__status`, `hh-revealed`, `hh-revealed__prompt`, `hh-revealed__solution`, `hh-revealed__answer`, `hh-icon`.
     - Include the `:focus-visible` rule for `button`, `input`, `select` and `[tabindex="-1"]` with literal `outline: 3px solid var(--hh-color-focus-ring)` and `outline-offset: 3px` (row 15). Disabled buttons get a dashed border and `opacity: 0.6` in addition to the colour change. `hh-budget--empty` gets bold weight and an underline. No `animation`, `transition`, `@keyframes`, `outline: none` or `outline: 0`, and no inline style anywhere.
     - Create `tests/ui-css.test.ts` (node, reads `ui.css` with `node:fs`): split into blocks by `}`; (a) all fifteen Theme_Properties are defined in the `.hh-root` block; (b) a `:focus-visible` block exists with `outline` width of at least 2px and `outline-offset` of at least 2px. Add a test that outside `.hh-root` there is no hex, `rgb(`, `hsl(` or named colour other than `transparent` and `currentColor`, and that the file has no `outline: none`, `outline: 0`, `animation`, `transition` or `@keyframes`.
