@@ -54,7 +54,9 @@ function ActivePanel({ binding, t, lesson, decimalsFor }: ActivePanelProps) {
     (_, i) => i !== s.stepIndex && s.stepStatus[i] === "revealed",
   );
 
-  const position = `${t("ui.practise.step-label")} ${displayNumber(s.stepIndex + 1, 0)} ${t("ui.practise.step-of")} ${displayNumber(s.stepStatus.length, 0)}`;
+  const stepLabel = t("ui.practise.step-label");
+  const stepOf = t("ui.practise.step-of");
+  const position = `${stepLabel} ${displayNumber(s.stepIndex + 1, 0)} ${stepOf} ${displayNumber(s.stepStatus.length, 0)}`;
 
   return (
     <section aria-labelledby={titleId} className="hh-practise">

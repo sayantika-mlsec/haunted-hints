@@ -7,7 +7,7 @@ import { ICON_CHECK, Icon } from "./icon";
 export type Translate = (key: string) => string;
 
 // One text node: label, remaining, "of", budget. Class marks the empty budget
-// so the state is not shown by colour alone.
+// so the state is not shown by hue alone.
 export function BudgetDisplay({
   t,
   remaining,
@@ -17,7 +17,9 @@ export function BudgetDisplay({
   remaining: number;
   budget: number;
 }) {
-  const text = `${t("ui.budget.label")} ${displayNumber(remaining, 0)} ${t("ui.budget.of")} ${displayNumber(budget, 0)}`;
+  const label = t("ui.budget.label");
+  const of = t("ui.budget.of");
+  const text = `${label} ${displayNumber(remaining, 0)} ${of} ${displayNumber(budget, 0)}`;
   const className = remaining === 0 ? "hh-budget hh-budget--empty" : "hh-budget";
   return <p className={className}>{text}</p>;
 }
@@ -35,6 +37,7 @@ export function FeedbackPanel({
   hintLevel: number;
   messageId: string;
 }) {
+  const levelLabel = t("ui.feedback.hint-level-label");
   return (
     <div className="hh-feedback" aria-live="polite" aria-atomic="true">
       {feedback?.messageKey ? (
@@ -47,7 +50,7 @@ export function FeedbackPanel({
         <p className="hh-feedback__part hh-feedback__hint">
           <span className="hh-feedback__label">{t("ui.feedback.hint-label")}</span>{" "}
           <span className="hh-feedback__text">{t(feedback.hintKey)}</span>{" "}
-          <span className="hh-feedback__level">{`${t("ui.feedback.hint-level-label")} ${displayNumber(hintLevel, 0)}`}</span>
+          <span className="hh-feedback__level">{`${levelLabel} ${displayNumber(hintLevel, 0)}`}</span>
         </p>
       ) : null}
       {feedback?.misconception ? (

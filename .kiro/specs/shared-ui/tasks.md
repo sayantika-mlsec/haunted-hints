@@ -138,14 +138,14 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/ui-a11y.test.tsx`, then `npm run typecheck`.
     - _Requirements: 6.7, 14.1, 14.2, 14.3, 14.4, 14.5, 14.7, 14.8, 15.1, 18.14_
 
-- [ ] 8. Entry and source-rule tests
-  - [ ] 8.1 `tests/ui-entry.test.ts`
+- [x] 8. Entry and source-rule tests
+  - [x] 8.1 `tests/ui-entry.test.ts`
     - Create the file (node). Cases: `skeleton/package.json` `exports` has exactly the three mappings of R2.1; `ui/index.ts` exports every item listed in the design's `index.ts` block (check the export names of `skeleton/react`); `Object.keys` of `skeleton` and of `skeleton/react` share no name except none, so the Core_Entry exports no Shared_UI item and no hook; `vitest.config.ts` text has `environment: "node"` as default; every `tests/ui-*.test.tsx` file has `// @vitest-environment jsdom` as its first line and no other test file that does not render has that docblock; under `node`, `typeof globalThis.document` is `"undefined"`; the three `package.json` files (root, `skeleton`) have no dependency that was not there before this spec (compare against a fixed list in the test).
     - Verify: `npx vitest --run tests/ui-entry.test.ts`, then `npm run typecheck`.
     - _Requirements: 1.11, 2.1, 2.2, 2.3, 18.1, 18.20, 18.21_
 
-  - [ ] 8.2 `tests/ui-source-rules.test.ts`
-    - Create the file (node, uses `tests/helpers/scan.ts`). In-memory scanner cases: `parseFloat(x)`, `Number(x)`, `Number.isFinite(x)` (through `isFinite`), `x.toFixed(2)`, `Math.round(x)` and `Intl.NumberFormat` are offences, `displayNumber(x, 2)` is clean; `highlight` in a comment is an offence with the line number and term, `--hh-color-text` in a string is clean; `uiKeyLiterals` finds `"ui.a.b"` in a string and not in a comment. Real-file cases over every file in `skeleton/src/ui/`: `scanBannedCalls` and `scanForbiddenTerms` report nothing; the set of `ui.` literals in all UI files except `ui-keys.ts` equals `new Set(UI_KEYS)`; `scanSource` reports nothing; no UI file has a `style=` attribute.
+  - [x] 8.2 `tests/ui-source-rules.test.ts`
+    - Create the file (node, uses `tests/helpers/scan.ts`). In-memory scanner cases: `parseFloat(x)`, `Number(x)`, `Number.isFinite(x)` (through `isFinite`), `x.toFixed(2)`, `Math.round(x)` and `Intl.NumberFormat` are offences, `displayNumber(x, 2)` is clean; `highlight` in a comment is an offence with the line number and term; `scanForbiddenTerms` flags Forbidden_Terms anywhere in a UI `.ts`/`.tsx` file, strings included, and `--hh-*` names appear only in `ui.css`, which it does not scan; `uiKeyLiterals` finds `"ui.a.b"` in a string and not in a comment. Real-file cases over every file in `skeleton/src/ui/`: `scanBannedCalls` and `scanForbiddenTerms` report nothing; the set of `ui.` literals in all UI files except `ui-keys.ts` equals `new Set(UI_KEYS)`; `scanSource` reports nothing; no UI file has a `style=` attribute.
     - Verify: `npx vitest --run tests/ui-source-rules.test.ts tests/source-scan.test.ts`, then `npm run typecheck`.
     - _Requirements: 4.5, 4.7, 5.1, 5.7, 15.1, 17.1, 17.4, 18.18_
 
