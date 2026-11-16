@@ -84,8 +84,8 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/ui-language.test.tsx`, then `npm run typecheck`.
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 14.3, 14.4, 14.7, 18.4_
 
-- [ ] 5. Phase screens
-  - [ ] 5.1 `slot.ts`, `phase-screen.tsx`, `screens.tsx` and render tests
+- [x] 5. Phase screens
+  - [x] 5.1 `slot.ts`, `phase-screen.tsx`, `screens.tsx` and render tests
     - Create `skeleton/src/ui/slot.ts`: `SlotContext` (`state`, `keys`, `data: unknown`), `SlotContent`, `resolveSlot(slot, context)` (`typeof slot === "function" ? slot(context) : slot`).
     - Create `skeleton/src/ui/phase-screen.tsx`: internal two-layer `PhaseScreen` (outer layer calls `useLessonEngine`, returns `null` in the wrong Phase, and keeps the `seenPhase` ref and focus effect added in 5.2; inner `ActiveScreen` calls `useTranslate`, `useId`, renders the `<section aria-labelledby>` with an `<h2 tabIndex={-1} ref>` using the literal title key table, one `<p>` per Phase_Content key from `engine.getPhaseContent()`, the `hh-slot` div through `resolveSlot`, and the next Button). Next label: `ui.phase.next` for predict and observe, `ui.phase.start-practise` for explain. The next Button calls `nextPhase()` and drops the result and takes `nextDisabled` (default false). The Completed_Screen has the heading, a `ui.phase.completed.message` paragraph, a Slot with `{ state, keys: [], data: undefined }` and no button (row 3). Titles come from a literal table, never a built key string (design, Phase screens).
     - Create `skeleton/src/ui/screens.tsx`: `PredictScreen`, `ObserveScreen`, `ExplainScreen`, `CompletedScreen`, `PhaseScreenProps`, `CompletedScreenProps`. Export them and the `SlotContext` and `SlotContent` types from `ui/index.ts`.
@@ -93,7 +93,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/ui-screens.test.tsx`, then `npm run typecheck`.
     - _Requirements: 4.2, 4.8, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.11, 18.5_
 
-  - [ ] 5.2 Phase focus effect and focus tests
+  - [x] 5.2 Phase focus effect and focus tests
     - Add the focus effect to the outer `PhaseScreen` layer: `seenPhase = useRef(state.phase)`; the effect on `[state.phase, props.phase]` returns when `seenPhase.current === state.phase`, otherwise stores the new Phase and focuses the heading only when `state.phase === props.phase`. No "first render" flag set inside the effect, no cleanup (StrictMode safe).
     - Extend `tests/ui-screens.test.tsx`, each case run twice, plainly and inside `<StrictMode>`: after the first render in `predict` the heading is not the active element; with all four screens mounted, `nextPhase()` inside `act()` puts focus on the Observe_Screen heading; the next call moves it to the Explain_Screen heading; a screen first rendered when the engine is already in its own Phase moves no focus; under StrictMode a spy on `HTMLElement.prototype.focus` is called 0 times on mount and exactly once per Phase change (comment lists the calls expected for predict → observe → explain).
     - Verify: `npx vitest --run tests/ui-screens.test.tsx`, then `npm run typecheck`.

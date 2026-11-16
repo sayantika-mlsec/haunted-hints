@@ -146,6 +146,37 @@
         "chatSessionId": "sess_751e7bc9-9bf0-4e3e-8839-6e6a260538a7",
         "timestamp": 1794823514841
       }
+    ],
+    "5.1 `slot.ts`, `phase-screen.tsx`, `screens.tsx` and render tests": [
+      {
+        "executionId": "aa07252d-c16d-4822-a69e-8e88ac8f4ea5",
+        "chatSessionId": "sess_93ebcd9c-ca95-4021-98a4-833ae0c4418d",
+        "timestamp": 1794823767195
+      },
+      {
+        "executionId": "aa07252d-c16d-4822-a69e-8e88ac8f4ea5",
+        "chatSessionId": "sess_93ebcd9c-ca95-4021-98a4-833ae0c4418d",
+        "timestamp": 1794823865183
+      }
+    ],
+    "5.2 Phase focus effect and focus tests": [
+      {
+        "executionId": "67a241a3-09d6-43b6-ad06-4f9f89891a9e",
+        "chatSessionId": "sess_8b8df6a4-4776-442f-97b7-94584a1ab064",
+        "timestamp": 1794823980967
+      },
+      {
+        "executionId": "67a241a3-09d6-43b6-ad06-4f9f89891a9e",
+        "chatSessionId": "sess_8b8df6a4-4776-442f-97b7-94584a1ab064",
+        "timestamp": 1794824039213
+      }
+    ],
+    "5. Phase screens": [
+      {
+        "executionId": "67a241a3-09d6-43b6-ad06-4f9f89891a9e",
+        "chatSessionId": "sess_8b8df6a4-4776-442f-97b7-94584a1ab064",
+        "timestamp": 1794824039331
+      }
     ]
   }
 }
