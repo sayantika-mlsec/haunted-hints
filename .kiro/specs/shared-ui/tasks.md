@@ -68,8 +68,8 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/ui-css.test.ts`, then `npm run typecheck`.
     - _Requirements: 6.5, 6.8, 14.6, 15.1, 15.2, 15.3, 15.5, 15.6, 18.15_
 
-- [ ] 3. Button
-  - [ ] 3.1 `icon.tsx`, `button.tsx` and `tests/ui-button.test.tsx`
+- [x] 3. Button
+  - [x] 3.1 `icon.tsx`, `button.tsx` and `tests/ui-button.test.tsx`
     - Create `skeleton/src/ui/icon.tsx`: internal `Icon` (a `<span className="hh-icon" aria-hidden="true">` holding a glyph) and the glyph constants `ICON_CHECK` and `ICON_CORRECT`. Glyphs are the only characters written in UI source.
     - Create `skeleton/src/ui/button.tsx` as in the design: `ButtonVariant`, `ButtonProps` (extends `ComponentPropsWithRef<"button">` without `type` and `style`), `Button` with defaults `variant="primary"` and `type="button"`, classes `hh-button hh-button--<variant>` plus any `className`. No key handler, no `tabIndex`, no inline style. Export `Button`, `ButtonProps`, `ButtonVariant` from `ui/index.ts`.
     - Create `tests/ui-button.test.tsx` with the jsdom docblock: both variants and their classes; default variant is `primary`; `type` defaults to `button` and `type="submit"` is kept; a disabled Button has the `disabled` attribute and `fireEvent.click` does not call `onClick`; an enabled Button calls it once; no `style` attribute; a `ref` passed in props reaches the `<button>` (React 19 ref prop).
