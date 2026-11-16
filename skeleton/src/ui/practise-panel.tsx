@@ -1,0 +1,156 @@
+import { useEffect, useId, useRef } from "react";
+import type { LessonEngine } from "../engine";
+import type { Catalogues, LessonConfig } from "../types";
+import { displayNumber } from "../index";
+import { useLessonEngine, useTranslate } from "../react";
+import type { LessonEngineBinding } from "../react";
+import { findProblem, findStep, readPractise, unitOptions } from "./practise-config";
+import { Button } from "./button";
+import { ICON_CHECK, Icon } from "./icon";
+import { AnswerForm, BudgetDisplay, FeedbackPanel, RevealedStepDisplay } from "./practise-parts";
+import type { Translate } from "./practise-parts";
+
+// Integer 0..20. No default: the App decides per id.
+export type DecimalsFor = (id: string) => number;
+
+export interface PractisePanelProps {
+  engine: LessonEngine;
+  catalogues: Catalogues;
+  lesson: LessonConfig;
+  decimalsFor: DecimalsFor;
+}
+
+interface ActivePanelProps {
+  binding: LessonEngineBinding;
+  t: Translate;
+  lesson: LessonConfig;
+  decimalsFor: DecimalsFor;
+}
+
+function ActivePanel({ binding, t, lesson, decimalsFor }: ActivePanelProps) {
+  // The step-count check runs here and is never skipped (R9.3).
+  const problem = findProblem(lesson, readPractise(binding.state).problemId);
+  const s = readPractise(binding.state, problem.steps.length);
+  const step = findStep(problem, s.stepId);
+  const stepKey = `${s.problemId}/${s.stepId}`;
+  const locked = s.answerState === "correct" || s.answerState === "revealed";
+  const titleId = useId();
+  const messageId = useId();
+  const messageShown = Boolean(binding.state.feedback?.messageKey);
+  const promptRef = useRef<HTMLHeadingElement | null>(null);
+
+  const advanceRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    promptRef.current?.focus();
+  }, [stepKey]);
+
+  // Runs after the prompt effect, so a locked Step moves focus to Advance.
+  useEffect(() => {
+    if (locked) advanceRef.current?.focus();
+  }, [locked, stepKey]);
+
+  const workedSteps = problem.steps.filter(
+    (_, i) => i !== s.stepIndex && s.stepStatus[i] === "revealed",
+  );
+
+  const position = `${t("ui.practise.step-label")} ${displayNumber(s.stepIndex + 1, 0)} ${t("ui.practise.step-of")} ${displayNumber(s.stepStatus.length, 0)}`;
+
+  return (
+    <section aria-labelledby={titleId} className="hh-practise">
+      <h2 id={titleId}>{t("ui.phase.practise.title")}</h2>
+      <BudgetDisplay t={t} remaining={s.budgetRemaining} budget={s.budget} />
+      <h3 className="hh-subheading">{t("ui.practise.assumptions")}</h3>
+      <ul>
+        {problem.assumptionKeys.map((key) => (
+          <li key={key}>{t(key)}</li>
+        ))}
+      </ul>
+      <h3 className="hh-subheading">{t("ui.practise.givens")}</h3>
+      <ul>
+        {problem.givens.map((g) => (
+          <li key={g.id}>
+            <span className="hh-given__label">{t(g.labelKey)}</span>{" "}
+            <span className="hh-given__value">{displayNumber(g.value, decimalsFor(g.id))}</span>
+            {g.unit === null ? null : (
+              <>
+                {" "}
+                <span className="hh-given__unit">{g.unit}</span>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="hh-step-position">{position}</p>
+      <h3 ref={promptRef} tabIndex={-1} className="hh-prompt">
+        {t(step.promptKey)}
+      </h3>
+      <AnswerForm
+        key={stepKey}
+        t={t}
+        units={unitOptions(problem)}
+        locked={locked}
+        describedBy={messageShown ? messageId : undefined}
+        onSubmit={(text, unit) => {
+          binding.submit(text, unit);
+        }}
+      />
+      <FeedbackPanel
+        t={t}
+        feedback={binding.state.feedback}
+        hintLevel={s.hintLevel}
+        messageId={messageId}
+      />
+      <div className="hh-result" aria-live="polite" aria-atomic="true">
+        {s.answerState === "correct" ? (
+          <p className="hh-result__correct">
+            <Icon glyph={ICON_CHECK} />
+            <span>{t("ui.practise.step-correct")}</span>
+          </p>
+        ) : s.answerState === "revealed" ? (
+          <RevealedStepDisplay
+            t={t}
+            step={step}
+            decimals={decimalsFor(step.id)}
+            showPrompt={false}
+          />
+        ) : null}
+      </div>
+      {workedSteps.length > 0 ? (
+        <div className="hh-worked">
+          <h3 className="hh-subheading">{t("ui.practise.worked-steps")}</h3>
+          <ul>
+            {workedSteps.map((w) => (
+              <li key={w.id}>
+                <RevealedStepDisplay
+                  t={t}
+                  step={w}
+                  decimals={decimalsFor(w.id)}
+                  showPrompt={true}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {locked ? (
+        <Button
+          ref={advanceRef}
+          variant="primary"
+          onClick={() => {
+            void binding.advance();
+          }}
+        >
+          {t("ui.practise.advance")}
+        </Button>
+      ) : null}
+    </section>
+  );
+}
+
+export function PractisePanel({ engine, catalogues, lesson, decimalsFor }: PractisePanelProps) {
+  const binding = useLessonEngine(engine);
+  const t = useTranslate(engine, catalogues);
+  if (binding.state.phase !== "practise") return null;
+  return <ActivePanel binding={binding} t={t} lesson={lesson} decimalsFor={decimalsFor} />;
+}

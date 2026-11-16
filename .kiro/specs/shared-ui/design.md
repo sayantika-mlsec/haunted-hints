@@ -210,7 +210,9 @@ export interface PractiseState extends State {
   problemId: string; stepId: string; stepIndex: number; hintLevel: number;
   budgetRemaining: number; budget: number; answerState: AnswerState;
 }
-export function readPractise(state: State): PractiseState;          // throws Error if a field is null
+export function readPractise(state: State, expectedStepCount?: number): PractiseState;
+// throws Error if a field is null, or if expectedStepCount is given and differs from stepStatus.length
+// (the message names both counts)
 export function findProblem(lesson: LessonConfig, id: string): ProblemConfig; // throws Error naming id
 export function findStep(problem: ProblemConfig, id: string): StepConfig;     // throws Error naming id
 export function unitOptions(problem: ProblemConfig): string[];
@@ -340,7 +342,7 @@ export function PractisePanel({ engine, catalogues, lesson, decimalsFor }: Pract
 
 `ActivePanel`:
 
-1. `const s = readPractise(binding.state)`; `const problem = findProblem(lesson, s.problemId)`; `const step = findStep(problem, s.stepId)`. Missing id throws `Error` naming the id (R9.3). `readPractise` also throws if `s.stepStatus.length !== problem.steps.length`.
+1. `const problem = findProblem(lesson, readPractise(binding.state).problemId)`; `const s = readPractise(binding.state, problem.steps.length)`; `const step = findStep(problem, s.stepId)`. Missing id throws `Error` naming the id (R9.3). The second `readPractise` call is the step-count check and is never skipped: it throws an `Error` naming both counts when `s.stepStatus.length !== problem.steps.length` (R9.3).
 2. `const locked = s.answerState === "correct" || s.answerState === "revealed"`.
 3. `const stepKey = s.problemId + "/" + s.stepId`.
 4. Focus effects:

@@ -177,6 +177,73 @@
         "chatSessionId": "sess_8b8df6a4-4776-442f-97b7-94584a1ab064",
         "timestamp": 1794824039331
       }
+    ],
+    "6.1 `practise-config.ts` and `tests/ui-config.test.ts`": [
+      {
+        "executionId": "a69844b6-c59f-45f4-8c24-c1026cf4ea70",
+        "chatSessionId": "sess_98363d5d-408f-4c0c-aa21-3602d6bc90f5",
+        "timestamp": 1794824337466
+      },
+      {
+        "executionId": "a69844b6-c59f-45f4-8c24-c1026cf4ea70",
+        "chatSessionId": "sess_98363d5d-408f-4c0c-aa21-3602d6bc90f5",
+        "timestamp": 1794824394304
+      }
+    ],
+    "6.2 `practise-panel.tsx` shell, `BudgetDisplay`, content and prompt focus": [
+      {
+        "executionId": "e5e5ec59-65dc-4c29-a439-8a34beee55d1",
+        "chatSessionId": "sess_98363d5d-408f-4c0c-aa21-3602d6bc90f5",
+        "timestamp": 1794824581427
+      },
+      {
+        "executionId": "e5e5ec59-65dc-4c29-a439-8a34beee55d1",
+        "chatSessionId": "sess_98363d5d-408f-4c0c-aa21-3602d6bc90f5",
+        "timestamp": 1794824754124
+      }
+    ],
+    "6.3 `AnswerForm` and form tests": [
+      {
+        "executionId": "6693481d-82ef-4e87-b17b-1c9157c3dd4a",
+        "chatSessionId": "sess_8a58904d-7732-4472-b5b1-911a7a38bca0",
+        "timestamp": 1794824810542
+      },
+      {
+        "executionId": "6693481d-82ef-4e87-b17b-1c9157c3dd4a",
+        "chatSessionId": "sess_8a58904d-7732-4472-b5b1-911a7a38bca0",
+        "timestamp": 1794824956521
+      }
+    ],
+    "6.4 `FeedbackPanel` and feedback tests": [
+      {
+        "executionId": "4638912b-a9d5-4c5c-ac76-2882492e7ca7",
+        "chatSessionId": "sess_07d622c4-5caf-421c-bb5b-1ae9680fc122",
+        "timestamp": 1794825013776
+      },
+      {
+        "executionId": "4638912b-a9d5-4c5c-ac76-2882492e7ca7",
+        "chatSessionId": "sess_07d622c4-5caf-421c-bb5b-1ae9680fc122",
+        "timestamp": 1794825175804
+      }
+    ],
+    "6.5 Step result, `RevealedStepDisplay`, worked list and Advance button": [
+      {
+        "executionId": "ea911a91-3325-4a6c-8159-168d2167b0d7",
+        "chatSessionId": "sess_66e088a1-2025-45d1-b79f-a28f328163b7",
+        "timestamp": 1794825278224
+      },
+      {
+        "executionId": "ea911a91-3325-4a6c-8159-168d2167b0d7",
+        "chatSessionId": "sess_66e088a1-2025-45d1-b79f-a28f328163b7",
+        "timestamp": 1794825541301
+      }
+    ],
+    "6. Practise panel": [
+      {
+        "executionId": "ea911a91-3325-4a6c-8159-168d2167b0d7",
+        "chatSessionId": "sess_66e088a1-2025-45d1-b79f-a28f328163b7",
+        "timestamp": 1794825541513
+      }
     ]
   }
 }
