@@ -132,8 +132,8 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/ui-practise.test.tsx`, then `npm run typecheck`.
     - _Requirements: 4.6, 9.7, 9.9, 11.10, 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 13.10, 14.1, 14.8, 18.6, 18.7, 18.12, 18.13, 18.17_
 
-- [ ] 7. Accessibility tests
-  - [ ] 7.1 `tests/ui-a11y.test.tsx`
+- [x] 7. Accessibility tests
+  - [x] 7.1 `tests/ui-a11y.test.tsx`
     - Create the file with the jsdom docblock and render an `AppRoot` holding the Language_Toggle, all four screens and the Practise_Panel. Cases: the feedback Live_Region has `aria-live="polite"` before and after feedback, and so does the result region; the answer input and the unit select have visible labels linked by `htmlFor` and `id`; the Language_Toggle group has an accessible name; every icon (`.hh-icon`) has `aria-hidden="true"` and a text sibling with the same meaning; no element has `tabIndex` above 0; native elements only (`button`, `input`, `select`, `label`, `form`, `section`, `h2`, `h3`, `ul`, `li`) for controls and structure; no inline `style` attribute anywhere in the rendered DOM; the full keyboard flow is covered by native element types (`type="submit"`, `disabled`) and `fireEvent.submit`, as noted in the design.
     - Verify: `npx vitest --run tests/ui-a11y.test.tsx`, then `npm run typecheck`.
     - _Requirements: 6.7, 14.1, 14.2, 14.3, 14.4, 14.5, 14.7, 14.8, 15.1, 18.14_
