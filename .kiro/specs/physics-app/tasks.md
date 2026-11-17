@@ -148,7 +148,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/lights-out.test.ts`, then `npm run typecheck`.
     - _Requirements: 3.9, 6.10, 6.11, 6.13, 7.2, 7.3, 7.4, 7.5, 7.16, 8.9_
 
-  - [ ] 4.4 Explore circuit builder and tests
+  - [x] 4.4 Explore circuit builder and tests
     - Create `apps/physics/src/explore/circuits.ts`: `exploreCircuitModel({ data, values, side, decimalsFor })`. Bulb labels and the ammeter text use `displayNumber` with `decimalsFor(<id>)` and the unit of the quantity or output. The `replayToken` is the constant `"static"`. The model has 1 to 3 bulbs and all bulbs are `lit`.
     - Extend `tests/physics/explore-model.test.ts` [fixture]: Lesson_1 shows 1 bulb at `normal` before and the same bulb at `bright` after, with the ammeter text equal to `displayNumber(2, d)` plus `A` before and `displayNumber(4, d)` plus `A` after (hand-worked from 6 V and 3 Ω); Lesson_2 shows 1 bulb before and 2 bulbs after, all `lit` at `normal`, and no ammeter (`ammeterText` is `null`); no model has more than 3 bulbs; the model does not depend on any Answer_State.
     - Verify: `npx vitest --run tests/physics/explore-model.test.ts`, then `npm run typecheck`.

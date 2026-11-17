@@ -5,6 +5,8 @@ import { exploreKeys, readExploreData, validateExploreData } from "../../apps/ph
 import type { LessonId } from "../../apps/physics/src/start-hash";
 import { VOLTAGE_FACTOR, computeExplore, expectedOutputIds } from "../../apps/physics/src/explore/compute";
 import { selectOutcome } from "../../apps/physics/src/explore/outcome";
+import { exploreCircuitModel } from "../../apps/physics/src/explore/circuits";
+import { displayNumber } from "skeleton";
 
 const SLOTS: LessonId[] = ["l1", "l2"];
 
@@ -301,6 +303,73 @@ describe("selectOutcome", () => {
     const data = makeExploreFixture("l2");
     data.options[1].expect = { kind: "compare", relation: "greater" };
     expect(() => selectOutcome("l2", data, computeExplore("l2", data))).toThrowError(/l2.*0/);
+  });
+});
+
+describe("exploreCircuitModel", () => {
+  const decimalsFor = (id: string): number => (id.length > 0 ? 1 : 0);
+
+  it("Lesson 1 shows one bulb, brighter after, with the ammeter text", () => {
+    // Inputs: V = 6 V, R = 3 Ω. Current before 6 ÷ 3 = 2 A, after 12 ÷ 3 = 4 A.
+    // Bulb label is the resistance, 3 Ω. The bulb is normal before and bright after.
+    const data = makeExploreFixture("l1");
+    const values = computeExplore("l1", data);
+    const before = exploreCircuitModel({ data, values, side: "before", decimalsFor });
+    const after = exploreCircuitModel({ data, values, side: "after", decimalsFor });
+    expect(before.bulbs).toHaveLength(1);
+    expect(after.bulbs).toHaveLength(1);
+    expect(before.bulbs[0].state).toBe("lit");
+    expect(before.bulbs[0].brightness).toBe("normal");
+    expect(after.bulbs[0].state).toBe("lit");
+    expect(after.bulbs[0].brightness).toBe("bright");
+    expect(before.bulbs[0].id).toBe(after.bulbs[0].id);
+    expect(before.bulbs[0].label).toEqual({ kind: "text", text: `${displayNumber(3, decimalsFor("l1-q-resistance"))} \u03A9` });
+    const d = decimalsFor("l1-out-current");
+    expect(before.ammeterText).toBe(`${displayNumber(2, d)} A`);
+    expect(after.ammeterText).toBe(`${displayNumber(4, d)} A`);
+    expect(before.replayToken).toBe("static");
+    expect(after.replayToken).toBe("static");
+  });
+
+  it("Lesson 2 shows one bulb before and two after, with no ammeter", () => {
+    // Inputs: V = 6 V, two 6 Ω bulbs. One bulb before, two in parallel after, each at normal.
+    const data = makeExploreFixture("l2");
+    const values = computeExplore("l2", data);
+    const before = exploreCircuitModel({ data, values, side: "before", decimalsFor });
+    const after = exploreCircuitModel({ data, values, side: "after", decimalsFor });
+    expect(before.bulbs).toHaveLength(1);
+    expect(after.bulbs).toHaveLength(2);
+    expect(after.arrangement).toBe("parallel");
+    for (const bulb of [...before.bulbs, ...after.bulbs]) {
+      expect(bulb.state).toBe("lit");
+      expect(bulb.brightness).toBe("normal");
+    }
+    expect(new Set(after.bulbs.map((bulb) => bulb.id)).size).toBe(2);
+    expect(before.ammeterText).toBeNull();
+    expect(after.ammeterText).toBeNull();
+  });
+
+  it("never has more than 3 bulbs and throws for 4", () => {
+    for (const slot of SLOTS) {
+      const data = makeExploreFixture(slot);
+      const values = computeExplore(slot, data);
+      for (const side of ["before", "after"] as const) {
+        expect(exploreCircuitModel({ data, values, side, decimalsFor }).bulbs.length).toBeLessThanOrEqual(3);
+      }
+    }
+    const data = makeExploreFixture("l2");
+    const bulb = data.circuits.after.bulbs[0];
+    data.circuits.after.bulbs = [bulb, bulb, bulb, bulb];
+    expect(() => exploreCircuitModel({ data, values: computeExplore("l2", data), side: "after", decimalsFor })).toThrowError(Error);
+  });
+
+  it("does not depend on any Answer_State", () => {
+    // The input has no Answer_State field, so the same input always gives the same model.
+    const data = makeExploreFixture("l1");
+    const values = computeExplore("l1", data);
+    const first = exploreCircuitModel({ data, values, side: "after", decimalsFor });
+    const second = exploreCircuitModel({ data, values, side: "after", decimalsFor });
+    expect(second).toEqual(first);
   });
 });
 
