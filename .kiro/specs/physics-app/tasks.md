@@ -24,7 +24,7 @@ Conventions for every task:
 
 ## Tasks
 
-- [ ] 1. Package wiring and typecheck
+- [x] 1. Package wiring and typecheck
   - [x] 1.1 Create the `apps/physics` package files and the start-hash parser
     - Create `apps/physics/package.json`: `name` `physics`, `private` true, `type` `module`, scripts `dev`, `build`, `preview` (plain `vite` commands), `dependencies` `skeleton` (`*`), `react` and `react-dom` with the same ranges as the root, `devDependencies` `vite` with a caret range on the installed major (read `node_modules/vite/package.json`). No other entry (row 12).
     - Create `apps/physics/vite.config.ts` with `defineConfig({ base: "./" })` and nothing else (no plugin, no `server.proxy`, no SSR option) (decision r).
@@ -35,7 +35,7 @@ Conventions for every task:
     - Verify: `npx tsc --noEmit -p apps/physics`.
     - _Requirements: 1.1, 1.2, 1.5, 1.9, 1.10, 1.12, 1.13, 4.16, 12.6_
 
-  - [ ] 1.2 Root `typecheck` script and `tests/physics/package-wiring.test.ts` [static]
+  - [x] 1.2 Root `typecheck` script and `tests/physics/package-wiring.test.ts` [static]
     - Edit the root `package.json` `typecheck` script to `tsc --noEmit -p skeleton && tsc --noEmit -p skeleton/src/ui && tsc --noEmit -p apps/physics && tsc --noEmit -p tests`. Change no version of React, TypeScript or Vitest.
     - Create `tests/physics/package-wiring.test.ts` (node), first part: `apps/physics/package.json` keys (`name`, `private`, `type`, scripts) and the exact `dependencies` and `devDependencies` key sets; the `vite` range major equals the major in `node_modules/vite/package.json`; `react` and `react-dom` ranges equal the root ranges; `tsconfig.json` extends the skeleton config, sets `jsx` and `DOM`, and includes only App folders; `vite.config.ts` text has no `server.proxy` and no SSR option and sets `base: "./"`; `index.html` has exactly one root element, one module script that loads `src/main.tsx`, no external `src` or `href`, and a `<title>` equal to the product name; the root `typecheck` script text includes `-p apps/physics`; no file in `tests/physics/` writes to a path under `skeleton/` (scan for `writeFileSync`, `appendFileSync`, `rmSync`, `mkdirSync`, `renameSync`, `copyFileSync` together with a `skeleton` path); every `tests/physics/*.test.tsx` file starts with the jsdom line.
     - Use only `readFileSync`, `readdirSync` and `fileURLToPath`, because `tests/node-shims.d.ts` declares only those (and `posix`).

@@ -12,6 +12,25 @@
         "chatSessionId": "sess_64f991aa-7ce3-4035-b4cd-908f47799f0b",
         "timestamp": 1794899180921
       }
+    ],
+    "1.2 Root `typecheck` script and `tests/physics/package-wiring.test.ts` [static]": [
+      {
+        "executionId": "a7c7986f-e0e5-49a0-bbfa-0ecb5c345aae",
+        "chatSessionId": "sess_13e18fc6-133d-41fc-9266-c7785546e5e7",
+        "timestamp": 1794899910035
+      },
+      {
+        "executionId": "a7c7986f-e0e5-49a0-bbfa-0ecb5c345aae",
+        "chatSessionId": "sess_13e18fc6-133d-41fc-9266-c7785546e5e7",
+        "timestamp": 1794900156210
+      }
+    ],
+    "1. Package wiring and typecheck": [
+      {
+        "executionId": "a7c7986f-e0e5-49a0-bbfa-0ecb5c345aae",
+        "chatSessionId": "sess_13e18fc6-133d-41fc-9266-c7785546e5e7",
+        "timestamp": 1794900156285
+      }
     ]
   }
 }

@@ -1,0 +1,156 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+const thisFile = fileURLToPath(new URL(import.meta.url)).replace(/\\/g, "/");
+const repoRoot = thisFile.slice(0, thisFile.lastIndexOf("/tests/") + 1);
+const appDir = `${repoRoot}apps/physics/`;
+const testsDir = `${repoRoot}tests/physics/`;
+
+function readText(path: string): string {
+  return readFileSync(path, "utf8");
+}
+
+function readJson(path: string): Record<string, unknown> {
+  return JSON.parse(readText(path)) as Record<string, unknown>;
+}
+
+function keysOf(value: unknown): string[] {
+  return Object.keys(value as Record<string, string>).sort();
+}
+
+function major(range: string): string {
+  return range.replace(/^[^0-9]*/, "").split(".")[0] ?? "";
+}
+
+const appPackage = readJson(`${appDir}package.json`);
+const rootPackage = readJson(`${repoRoot}package.json`);
+const appDeps = appPackage["dependencies"] as Record<string, string>;
+const appDevDeps = appPackage["devDependencies"] as Record<string, string>;
+const rootDevDeps = rootPackage["devDependencies"] as Record<string, string>;
+
+describe("apps/physics/package.json", () => {
+  it("has the expected name, private flag and module type", () => {
+    expect(appPackage["name"]).toBe("physics");
+    expect(appPackage["private"]).toBe(true);
+    expect(appPackage["type"]).toBe("module");
+  });
+
+  it("has plain vite scripts", () => {
+    expect(appPackage["scripts"]).toEqual({
+      dev: "vite",
+      build: "vite build",
+      preview: "vite preview",
+    });
+  });
+
+  it("has exactly the allowed dependency key sets", () => {
+    expect(keysOf(appDeps)).toEqual(["react", "react-dom", "skeleton"]);
+    expect(keysOf(appDevDeps)).toEqual(["vite"]);
+  });
+
+  it("uses the installed vite major", () => {
+    const installed = readJson(`${repoRoot}node_modules/vite/package.json`)["version"] as string;
+    expect(major(appDevDeps["vite"] as string)).toBe(major(installed));
+  });
+
+  it("uses the same react ranges as the root", () => {
+    expect(appDeps["react"]).toBe(rootDevDeps["react"]);
+    expect(appDeps["react-dom"]).toBe(rootDevDeps["react-dom"]);
+  });
+});
+
+describe("apps/physics/tsconfig.json", () => {
+  const tsconfig = readJson(`${appDir}tsconfig.json`);
+  const options = tsconfig["compilerOptions"] as Record<string, unknown>;
+
+  it("extends the skeleton config", () => {
+    expect(tsconfig["extends"]).toBe("../../skeleton/tsconfig.json");
+  });
+
+  it("sets jsx and the DOM lib", () => {
+    expect(options["jsx"]).toBe("react-jsx");
+    expect(options["lib"]).toContain("DOM");
+  });
+
+  it("includes only App folders", () => {
+    const include = tsconfig["include"] as string[];
+    expect(include.length).toBeGreaterThan(0);
+    for (const entry of include) {
+      expect(entry).toMatch(/^(src|problems|i18n)(\/|$)/);
+    }
+  });
+});
+
+describe("apps/physics/vite.config.ts", () => {
+  const text = readText(`${appDir}vite.config.ts`);
+
+  it("sets a relative base", () => {
+    expect(text).toContain('base: "./"');
+  });
+
+  it("has no dev proxy and no SSR option", () => {
+    expect(text).not.toMatch(/proxy/i);
+    expect(text).not.toMatch(/\bssr\b/i);
+  });
+});
+
+describe("apps/physics/index.html", () => {
+  const html = readText(`${appDir}index.html`);
+
+  it("has exactly one root element", () => {
+    expect(html.match(/id="root"/g)?.length).toBe(1);
+  });
+
+  it("has exactly one script, a module that loads src/main.tsx", () => {
+    expect(html.match(/<script\b/g)?.length).toBe(1);
+    const modules = html.match(/<script\b[^>]*type="module"[^>]*>/g) ?? [];
+    expect(modules.length).toBe(1);
+    expect(modules[0]).toMatch(/src="\/?src\/main\.tsx"/);
+  });
+
+  it("has no external src or href", () => {
+    const urls = [...html.matchAll(/\b(?:src|href)="([^"]*)"/g)].map((m) => m[1] ?? "");
+    for (const url of urls) {
+      expect(url).not.toMatch(/^(?:[a-z][a-z0-9+.-]*:)?\/\//i);
+    }
+  });
+
+  it("has the product name as its title", () => {
+    expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).toBe("Haunted Hints");
+  });
+});
+
+describe("root package.json", () => {
+  it("type-checks the physics app", () => {
+    const scripts = rootPackage["scripts"] as Record<string, string>;
+    expect(scripts["typecheck"]).toContain("-p apps/physics");
+  });
+});
+
+describe("tests/physics files", () => {
+  const files = readdirSync(testsDir);
+
+  it("none writes to a path under skeleton", () => {
+    const stems = ["writeFile", "appendFile", "rm", "mkdir", "rename", "copyFile"];
+    const forbidden = stems.map((stem) => `${stem}Sync`);
+    expect(forbidden).toHaveLength(6);
+    let checked = 0;
+    for (const file of files) {
+      if (!/\.tsx?$/.test(file)) continue;
+      const text = readText(`${testsDir}${file}`);
+      checked += 1;
+      const usesWrite = forbidden.some((name) => text.includes(name));
+      const mentionsSkeleton = /skeleton\//.test(text) && usesWrite;
+      expect(mentionsSkeleton, file).toBe(false);
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it("every tsx test file starts with the jsdom line", () => {
+    for (const file of files.filter((f) => f.endsWith(".test.tsx"))) {
+      const firstLine = readText(`${testsDir}${file}`).split(/\r?\n/)[0];
+      expect(firstLine, file).toBe("// @vitest-environment jsdom");
+    }
+  });
+});
