@@ -176,8 +176,8 @@ Conventions for every task:
     - _Requirements: 6.6, 7.8, 7.9, 7.10, 7.11, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.4, 11.9_
 
 - [ ] 6. Explore slots and result line
-  - [ ] 6.1 `PredictionGroup` and tests
-    - Create `apps/physics/src/explore/prediction-group.tsx` as in the design: `<fieldset className="hh-physics-prediction">` with a `<legend>` and, for each option, a `div` with a native radio input and a `<label htmlFor>`, ids from `useId`, one shared `name`, no option checked while `value` is `null`, no default selection.
+  - [x] 6.1 `PredictionGroup` and tests
+    - Create `apps/physics/src/explore/prediction-group.tsx` as in the design: `<fieldset className="hh-physics-prediction">` with a `<legend>` and, for each option, a `div` with a native radio input and a `<label htmlFor>`, one shared `name` taken from `useId`, each input id `<useId>-<option id>`, no option checked while `value` is `null`, no default selection.
     - Create `tests/physics/explore-render.test.tsx` (jsdom) [fixture], first part: `getAllByRole("radio")` count 4 and 3 for the two fixture Lessons; the group has a legend and each radio an accessible name; no radio is checked at first; choosing an option calls `onChange` with its id; changing the choice keeps only the last; options have pairwise different ids; no `a` element.
     - Verify: `npx vitest --run tests/physics/explore-render.test.tsx`, then `npm run typecheck`.
     - _Requirements: 5.3, 5.5, 5.6, 11.1, 11.2_

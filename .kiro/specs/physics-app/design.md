@@ -419,7 +419,7 @@ The inputs are read from `data.quantities` by the fixed ids of `EXPLORE_IDS`. `c
 
 `ObserveSlot` renders, in this order: the explore `Circuit` for `side = pressed ? "after" : "before"`, the Explore_Action `Button`, and the Observe_Region. Inside the region, only while `pressed`, it renders `ResultTable` and `ResultLine`. A `null` Prediction while `pressed` throws an `Error` (the Next button of the predict step stays disabled until a choice, so this is a build defect). `PredictSlot` renders the `before` circuit and the `PredictionGroup`.
 
-`PredictionGroup` renders `<fieldset className="hh-physics-prediction"><legend>…</legend>` and, for each option, `<div className="hh-physics-prediction__option"><input type="radio" name={groupId} id={…} checked={value === id} onChange={…}/><label htmlFor={…}>…</label></div>`. `groupId` and the option ids come from `useId`. No option is checked while `value` is `null`.
+`PredictionGroup` renders `<fieldset className="hh-physics-prediction"><legend>…</legend>` and, for each option, `<div className="hh-physics-prediction__option"><input type="radio" name={groupId} id={…} checked={value === id} onChange={…}/><label htmlFor={…}>…</label></div>`. `groupId` comes from `useId` and is the shared radio `name`. Each input `id` is `groupId` + `"-"` + the option id. No option is checked while `value` is `null`.
 
 `ResultTable` renders a `<table>` with a header row (keys `result.column-quantity`, `result.column-before`, `result.column-after`) and one row per entry of `data.outputs`. Each value cell is `displayNumber(value, decimalsFor(output.id))`, a space, and the output unit.
 
