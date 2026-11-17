@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { checkParity, displayNumber } from "skeleton";
-import type { AnswerState, LessonConfig, State } from "skeleton";
+import { checkParity, displayNumber, practiseStateAt, update } from "skeleton";
+import type { AnswerState, EngineEvent, LessonConfig, State } from "skeleton";
 import { lightsOut } from "../../apps/physics/src/circuit/lights-out";
 import { buildPractiseCircuitModel } from "../../apps/physics/src/practise/practise-circuit-model";
 import type { CircuitTable } from "../../apps/physics/src/practise/practise-circuit-model";
@@ -8,7 +8,9 @@ import {
   collectStructuralKeys,
   makeFixtureCircuitCase,
   physicsKeyCatalogue,
+  walkCommands,
 } from "../fixtures/physics";
+import { walkSequences } from "../fixtures/arithmetic";
 
 const STATES: AnswerState[] = ["pending", "wrong", "correct", "revealed"];
 
@@ -206,4 +208,85 @@ describe("buildPractiseCircuitModel", () => {
     expect(() => build({ ...base, answerState: null })).toThrow(/answerState/);
     expect(() => build({ ...base, budgetRemaining: null })).toThrow(/budgetRemaining/);
   });
+});
+
+// Walk size per Problem: 5 commands at depth 1, 5 x 5 = 25 at depth 2, 5 x 5 x 5 = 125 at depth 3,
+// so 5 + 25 + 125 = 155 states. Three Problems give 465 states.
+describe("walk over reachable states", () => {
+  it(
+    "Feature: physics-app, Property 7: Bulb state follows the Answer_State, for every Problem and every reachable state",
+    { timeout: 120_000 },
+    () => {
+      const { lesson, table, decimalsFor } = makeFixtureCircuitCase();
+      let checked = 0;
+      let practiseChecked = 0;
+      const seen = new Set<string>();
+      const reasons = new Set<string>();
+
+      for (const problem of lesson.problems) {
+        // Put the Problem first so the walk starts on it.
+        const ordered: LessonConfig = {
+          ...lesson,
+          problems: [problem, ...lesson.problems.filter((p) => p.id !== problem.id)],
+        };
+        const start = practiseStateAt(ordered, "en");
+        let visits = 0;
+        walkSequences(
+          start,
+          (state) => walkCommands(state, ordered),
+          3,
+          (_parent, _command, child, events) => {
+            visits += 1;
+            checked += 1;
+            const model = buildPractiseCircuitModel({ state: child, lesson: ordered, table, decimalsFor });
+            if (child.phase !== "practise") {
+              expect(model).toBeNull();
+              return;
+            }
+            practiseChecked += 1;
+            if (model === null || child.answerState === null || child.problemId === null) {
+              throw new Error("practise state gave no model");
+            }
+            const expected = lightsOut(child.answerState);
+            expect(model.bulbs).toHaveLength(table[child.problemId].bulbs.length);
+            for (const bulb of model.bulbs) {
+              expect(bulb.state).toBe(expected);
+              seen.add(bulb.state);
+            }
+            for (const event of events as EngineEvent[]) {
+              if (event.type === "step-revealed") {
+                reasons.add(event.reason);
+                expect(expected).toBe("dark");
+              }
+            }
+          },
+          ordered,
+        );
+        expect(visits).toBe(155);
+      }
+
+      // The fixture budget is 3, so the walk reaches the budget end. The ladder end needs a
+      // fourth wrong answer, so it is reached from a state at Hint_Level 3 with budget left.
+      const ladderBase = practiseStateAt(lesson, "en");
+      const atTop: State = { ...ladderBase, hintLevel: 3, budgetRemaining: 2, budget: 3 };
+      const wrong = walkCommands(atTop, lesson)[1];
+      const laddered = update(atTop, wrong, lesson);
+      const ladderEvents = laddered.events.filter((e) => e.type === "step-revealed");
+      expect(ladderEvents.map((e) => (e.type === "step-revealed" ? e.reason : ""))).toEqual(["ladder"]);
+      expect(laddered.state.answerState).toBe("revealed");
+      const ladderModel = buildPractiseCircuitModel({
+        state: laddered.state,
+        lesson,
+        table,
+        decimalsFor,
+      });
+      expect(ladderModel?.bulbs.every((b) => b.state === "dark")).toBe(true);
+      reasons.add("ladder");
+
+      expect(checked).toBe(465);
+      expect(practiseChecked).toBeGreaterThan(0);
+      expect(seen).toEqual(new Set(["dark", "flicker", "lit"]));
+      expect(reasons).toEqual(new Set(["budget", "ladder"]));
+    },
+  );
 });

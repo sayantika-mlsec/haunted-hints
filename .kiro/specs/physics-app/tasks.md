@@ -126,7 +126,7 @@ Conventions for every task:
     - **Validates: Requirements 5.11, 5.12, 15.2, 15.3**
     - Verify: `npx vitest --run tests/physics/explore-model.test.ts`.
 
-- [ ] 4. Circuit model and lights-out
+- [x] 4. Circuit model and lights-out
   - [x] 4.1 `keys.ts`, circuit types and the lights-out map
     - Create `apps/physics/src/keys.ts`: one `as const` object `KEYS` holding the literal key names of the design's groups 1 (app), 5 (result), 6 (circuit, including `bulb-first`, `bulb-second`, `bulb-third` as a tuple `ordinal`, the state and brightness keys indexed by literal tables) and 10 (completed). Names only. No wording is written anywhere in this task. Every key is a string literal that starts with `physics.` (decision v).
     - Create `apps/physics/src/circuit/types.ts` (`BulbState`, `Brightness`, `Arrangement`, `BulbLabel`, `BulbModel`, `CircuitModel`; type imports from `skeleton` only) and `lights-out.ts` with `lightsOut(answerState)` as a `switch` over the four values with no default branch (`pending` → `dark`, `wrong` → `flicker`, `correct` → `lit`, `revealed` → `dark`).
@@ -154,7 +154,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/explore-model.test.ts`, then `npm run typecheck`.
     - _Requirements: 3.9, 5.11, 5.12, 5.13, 5.15, 6.2, 6.10_
 
-  - [ ] 4.5 Property 7: Bulb state follows the Answer_State for every Problem and reachable state
+  - [x] 4.5 Property 7: Bulb state follows the Answer_State for every Problem and reachable state
     - Add the test to `tests/physics/lights-out.test.ts` [fixture] using `walkSequences` from `tests/fixtures/arithmetic.ts` and `walkCommands`: for each Problem of the fixture case, every state reached by up to 3 commands from the five-command alphabet (5 + 25 + 125 = 155 states per Problem). In `practise` the model's bulbs all have `lightsOut(state.answerState)` and the count equals the table entry. Outside `practise` the builder returns `null`. All three Bulb_States each occur at least once over the walk, and both reveal reasons (ladder and budget end) give `dark`.
     - **Property 7: Bulb state follows the Answer_State, for every Problem and every reachable state**
     - **Validates: Requirements 6.10, 6.11, 7.1, 7.3, 7.5, 7.7, 7.12, 7.13**
