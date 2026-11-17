@@ -1,11 +1,15 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render } from "@testing-library/react";
+import { act, cleanup, render } from "@testing-library/react";
+import { createLessonEngine, displayNumber } from "skeleton";
+import type { LessonConfig, LessonEngine } from "skeleton";
+import { PractiseCircuit } from "../../apps/physics/src/practise/practise-circuit";
+import { buildPractiseCircuitModel } from "../../apps/physics/src/practise/practise-circuit-model";
 import { Circuit } from "../../apps/physics/src/circuit/circuit";
 import { circuitAccessibleName } from "../../apps/physics/src/circuit/circuit-name";
 import type { Arrangement, BulbModel, BulbState, Brightness, CircuitModel } from "../../apps/physics/src/circuit/types";
 import { KEYS } from "../../apps/physics/src/keys";
-import { markerT } from "../fixtures/physics";
+import { makeFixtureCircuitCase, markerT } from "../fixtures/physics";
 
 afterEach(cleanup);
 
@@ -149,5 +153,247 @@ describe("Circuit render", () => {
 
   test("Circuit renders with no engine in scope", () => {
     expect(() => renderSvg(single("dark", "normal"))).not.toThrow();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// PractiseCircuit with a real engine
+// ---------------------------------------------------------------------------
+
+const OMEGA = "\u03A9";
+const fixture = makeFixtureCircuitCase();
+
+/** A lesson with only the named Problem first, at the given budget. */
+function lessonFor(problemId: string, budget: number): LessonConfig {
+  const problem = fixture.lesson.problems.find((p) => p.id === problemId);
+  if (problem === undefined) throw new Error(`no fixture problem ${problemId}`);
+  return { ...fixture.lesson, problems: [{ ...problem, budget }] };
+}
+
+interface Rig {
+  engine: LessonEngine;
+  lesson: LessonConfig;
+  container: HTMLElement;
+}
+
+function mount(problemId: string, budget: number, toPractise = true): Rig {
+  const lesson = lessonFor(problemId, budget);
+  const created = createLessonEngine(lesson, fixture.catalogues, "en");
+  if (!created.ok) throw new Error(`engine failed: ${created.code}`);
+  const engine = created.engine;
+  if (toPractise) {
+    engine.nextPhase();
+    engine.nextPhase();
+    engine.nextPhase();
+  }
+  const { container } = render(
+    <PractiseCircuit
+      engine={engine}
+      catalogues={fixture.catalogues}
+      lesson={lesson}
+      table={fixture.table}
+      decimalsFor={fixture.decimalsFor}
+    />,
+  );
+  return { engine, lesson, container };
+}
+
+function run(fn: () => void): void {
+  act(fn);
+}
+
+function svgOf(rig: Rig): SVGSVGElement {
+  const svg = rig.container.querySelector("svg");
+  if (svg === null) throw new Error("circuit is not in the document");
+  return svg;
+}
+
+function bulbOf(rig: Rig): Element {
+  return bulbElement(svgOf(rig));
+}
+
+function bulbClass(rig: Rig): string {
+  return bulbOf(rig).getAttribute("class") ?? "";
+}
+
+/** The accessible name must equal the name of the model built from the same State. */
+function expectNameMatchesState(rig: Rig): void {
+  const model = buildPractiseCircuitModel({
+    state: rig.engine.getState(),
+    lesson: rig.lesson,
+    table: fixture.table,
+    decimalsFor: fixture.decimalsFor,
+  });
+  if (model === null) throw new Error("no model in practise");
+  expect(svgOf(rig).getAttribute("aria-label")).toBe(circuitAccessibleName(model, markerT));
+}
+
+function wrongTry(rig: Rig): void {
+  run(() => rig.engine.submit("1000", OMEGA));
+}
+
+describe("PractiseCircuit", () => {
+  test("renders nothing outside practise", () => {
+    const rig = mount("fx-single", 3, false);
+    expect(rig.container.innerHTML).toBe("");
+    run(() => rig.engine.nextPhase());
+    expect(rig.container.innerHTML).toBe("");
+    run(() => rig.engine.nextPhase());
+    expect(rig.container.innerHTML).toBe("");
+    run(() => rig.engine.nextPhase());
+    expect(rig.container.querySelector("svg")).not.toBeNull();
+  });
+
+  test("pending is dark, wrong is flicker, correct is lit, each with its own name", () => {
+    const rig = mount("fx-series", 5);
+    expect(bulbClass(rig)).toBe("hh-bulb hh-bulb--dark");
+    expectNameMatchesState(rig);
+    const pendingName = svgOf(rig).getAttribute("aria-label");
+    wrongTry(rig);
+    expect(bulbClass(rig)).toBe("hh-bulb hh-bulb--flicker");
+    expectNameMatchesState(rig);
+    const wrongName = svgOf(rig).getAttribute("aria-label");
+    run(() => rig.engine.submit("10", OMEGA));
+    expect(bulbClass(rig)).toBe("hh-bulb hh-bulb--lit");
+    expectNameMatchesState(rig);
+    const correctName = svgOf(rig).getAttribute("aria-label");
+    expect(new Set([pendingName, wrongName, correctName]).size).toBe(3);
+  });
+
+  test("a revealed Step is dark after the ladder end and after the budget end", () => {
+    // Ladder end: budget 5, four wrong tries (three hints, then the reveal) leave one try.
+    const ladder = mount("fx-series", 5);
+    for (let i = 0; i < 4; i++) wrongTry(ladder);
+    expect(ladder.engine.getState().answerState).toBe("revealed");
+    expect(ladder.engine.getState().budgetRemaining).toBe(1);
+    expect(bulbClass(ladder)).toBe("hh-bulb hh-bulb--dark");
+    expectNameMatchesState(ladder);
+    cleanup();
+    // Budget end: budget 3, three wrong tries.
+    const budget = mount("fx-single", 3);
+    for (let i = 0; i < 3; i++) wrongTry(budget);
+    expect(budget.engine.getState().budgetRemaining).toBe(0);
+    expect(budget.engine.getState().answerState).toBe("revealed");
+    expect(bulbClass(budget)).toBe("hh-bulb hh-bulb--dark");
+    expectNameMatchesState(budget);
+  });
+
+  test("a new Step starts dark and a correct answer gives lit", () => {
+    const rig = mount("fx-series", 5);
+    run(() => rig.engine.submit("10", OMEGA));
+    expect(bulbClass(rig)).toBe("hh-bulb hh-bulb--lit");
+    run(() => rig.engine.advance());
+    expect(rig.engine.getState().stepIndex).toBe(1);
+    expect(bulbClass(rig)).toBe("hh-bulb hh-bulb--dark");
+    run(() => rig.engine.submit("0.6", "A"));
+    expect(bulbClass(rig)).toBe("hh-bulb hh-bulb--lit");
+  });
+
+  test("a rejected input keeps dark in pending and flicker in wrong, on the same node", () => {
+    const rig = mount("fx-series", 5);
+    const first = bulbOf(rig);
+    run(() => rig.engine.submit("", OMEGA));
+    expect(bulbOf(rig)).toBe(first);
+    expect(bulbClass(rig)).toBe("hh-bulb hh-bulb--dark");
+    wrongTry(rig);
+    const afterWrong = bulbOf(rig);
+    run(() => rig.engine.submit("abc", OMEGA));
+    expect(bulbOf(rig)).toBe(afterWrong);
+    expect(bulbClass(rig)).toBe("hh-bulb hh-bulb--flicker");
+  });
+
+  test("each wrong try replaces the bulb node, two in a row", () => {
+    const rig = mount("fx-series", 5);
+    const n0 = bulbOf(rig);
+    wrongTry(rig);
+    const n1 = bulbOf(rig);
+    expect(n1).not.toBe(n0);
+    wrongTry(rig);
+    const n2 = bulbOf(rig);
+    expect(n2).not.toBe(n1);
+  });
+
+  test("a language switch keeps the same node and changes the name", () => {
+    const rig = mount("fx-series", 5);
+    wrongTry(rig);
+    const node = bulbOf(rig);
+    const before = svgOf(rig).getAttribute("aria-label");
+    run(() => rig.engine.setLanguage("bn"));
+    expect(bulbOf(rig)).toBe(node);
+    expect(bulbClass(rig)).toBe("hh-bulb hh-bulb--flicker");
+    expect(svgOf(rig).getAttribute("aria-label")).not.toBe(before);
+  });
+
+  // Hand-worked: fx-series has 4 and 6 with 0 decimals, so "4 Ω" and "6 Ω".
+  // fx-parallel has 60 with 1 decimal ("60.0 W") and 3 with 0 decimals ("3 Ω").
+  test("given bulb labels are displayNumber(value, decimals) plus the unit", () => {
+    for (const problemId of ["fx-series", "fx-parallel"]) {
+      const rig = mount(problemId, 5);
+      const problem = rig.lesson.problems[0];
+      const entry = fixture.table[problemId];
+      const labels = Array.from(svgOf(rig).querySelectorAll(".hh-bulb__label")).map((l) => l.textContent);
+      const expected = entry.bulbs.map((b) => {
+        if (b.kind !== "given") throw new Error("fixture bulb is not given");
+        const given = problem.givens.find((g) => g.id === b.givenId);
+        if (given === undefined) throw new Error("no given");
+        return `${displayNumber(given.value, fixture.decimalsFor(given.id))} ${given.unit}`;
+      });
+      expect(labels).toEqual(expected);
+      cleanup();
+    }
+    const rig = mount("fx-parallel", 5);
+    const labels = Array.from(svgOf(rig).querySelectorAll(".hh-bulb__label")).map((l) => l.textContent);
+    expect(labels).toEqual(["60.0 W", `3 ${OMEGA}`]);
+  });
+
+  test("the circuit stays in the document through every state of practise", () => {
+    const rig = mount("fx-series", 5);
+    expect(rig.container.querySelector("svg")).not.toBeNull();
+    const steps: (() => void)[] = [
+      () => rig.engine.submit("", OMEGA),
+      () => rig.engine.submit("1000", OMEGA),
+      () => rig.engine.setLanguage("bn"),
+      () => rig.engine.submit("10", OMEGA),
+      () => rig.engine.advance(),
+      () => rig.engine.submit("0.6", "A"),
+    ];
+    for (const step of steps) {
+      run(step);
+      expect(rig.engine.getState().phase).toBe("practise");
+      expect(rig.container.querySelectorAll("svg")).toHaveLength(1);
+    }
+  });
+
+  test("no svg or role img element has an aria-live ancestor", () => {
+    const rig = mount("fx-series", 5);
+    const check = (): void => {
+      for (const el of Array.from(rig.container.querySelectorAll('svg, [role="img"]'))) {
+        expect(el.closest("[aria-live]")).toBeNull();
+      }
+    };
+    check();
+    wrongTry(rig);
+    check();
+    run(() => rig.engine.submit("10", OMEGA));
+    check();
+  });
+
+  // Hand-worked: while pending in fx-series, the text is the battery label, the given
+  // labels "4 Ω" and "6 Ω" and keys with no digits. The answers are 10 Ω and 0.6 A.
+  test("while pending, the only numbers are given labels and no Step answer appears", () => {
+    const rig = mount("fx-series", 5);
+    const svg = svgOf(rig);
+    const labels = Array.from(svg.querySelectorAll(".hh-bulb__label")).map((l) => l.textContent ?? "");
+    let text = svg.textContent ?? "";
+    for (const label of labels) text = text.replace(label, "");
+    expect(text).not.toMatch(/[0-9]/);
+    const name = (svg.getAttribute("aria-label") ?? "").replace(labels[0], "").replace(labels[1], "");
+    expect(name).not.toMatch(/[0-9]/);
+    const all = (svg.textContent ?? "") + (svg.getAttribute("aria-label") ?? "");
+    for (const step of rig.lesson.problems[0].steps) {
+      const pair = `${displayNumber(step.answer.value, 1)} ${step.answer.unit}`;
+      expect(all).not.toContain(pair);
+      expect(all).not.toContain(`${displayNumber(step.answer.value, 0)} ${step.answer.unit}`);
+    }
   });
 });

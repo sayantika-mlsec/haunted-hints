@@ -357,6 +357,18 @@
         "chatSessionId": "sess_9a66f860-761c-4b8f-9e52-92fd14f13c24",
         "timestamp": 1794918359612
       }
+    ],
+    "7.1 `PractiseCircuit` and its render tests": [
+      {
+        "executionId": "82613837-3712-4016-be53-f7bd5d0c8949",
+        "chatSessionId": "sess_d03591a0-f3cb-445d-9dff-29db57dcdb5d",
+        "timestamp": 1794918606189
+      },
+      {
+        "executionId": "82613837-3712-4016-be53-f7bd5d0c8949",
+        "chatSessionId": "sess_d03591a0-f3cb-445d-9dff-29db57dcdb5d",
+        "timestamp": 1794918731761
+      }
     ]
   }
 }

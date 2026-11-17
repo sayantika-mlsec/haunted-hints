@@ -195,7 +195,7 @@ Conventions for every task:
     - _Requirements: 5.7, 5.8, 5.9, 5.10, 5.13, 5.14, 5.15, 5.16, 7.15, 11.3, 15.1, 15.5, 15.6, 15.7, 15.8_
 
 - [ ] 7. Practise circuit
-  - [ ] 7.1 `PractiseCircuit` and its render tests
+  - [x] 7.1 `PractiseCircuit` and its render tests
     - Create `apps/physics/src/practise/practise-circuit.tsx`: calls `useLessonEngine` and `useTranslate` from `skeleton/react`, builds the model with `buildPractiseCircuitModel`, returns `<Circuit>` or `null`. It reads no `feedback` or `hintLevel` and keeps no copy of the Answer_State or the Budget_Remaining.
     - Extend `tests/physics/circuit-render.test.tsx` [fixture] using `makeFixtureCircuitCase` and a real engine: renders nothing outside `practise`; for each of `pending`, `wrong`, `correct`, `revealed` (both reveal reasons, ladder and budget end) the bulb class and the accessible name; a new Step starts `dark` and a correct answer gives `lit`; a rejected input in `pending` keeps `dark` and in `wrong` keeps `flicker` on the same DOM node; a wrong try replaces the bulb node (two wrong tries in a row both replace it); a language switch keeps the same node; the given bulb labels equal `displayNumber(value, decimals)` plus unit; the circuit is always in the document while the phase is `practise`; no `svg` or `role="img"` element has an `aria-live` ancestor; the practise circuit holds no numeric text other than given labels and no Step answer pair while `pending`.
     - Verify: `npx vitest --run tests/physics/circuit-render.test.tsx`, then `npm run typecheck`.
