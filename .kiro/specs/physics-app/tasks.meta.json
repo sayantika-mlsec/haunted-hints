@@ -151,6 +151,28 @@
         "chatSessionId": "sess_324fb881-bf08-4e74-aebe-ea2aae833ce3",
         "timestamp": 1794904116689
       }
+    ],
+    "3.1 Explore types, plain-JSON check and `validateExploreData`": [
+      {
+        "executionId": "5b0b16f7-274a-45bf-aaad-f31341ab3191",
+        "chatSessionId": "sess_de0a2d0b-2796-4c1b-b718-199f3a124173",
+        "timestamp": 1794910235035
+      },
+      {
+        "executionId": "5b0b16f7-274a-45bf-aaad-f31341ab3191",
+        "chatSessionId": "sess_de0a2d0b-2796-4c1b-b718-199f3a124173",
+        "timestamp": 1794910387743
+      },
+      {
+        "executionId": "662d6bb7-24c3-4196-8bb1-7729346df72e",
+        "chatSessionId": "sess_de0a2d0b-2796-4c1b-b718-199f3a124173",
+        "timestamp": 1794910630046
+      },
+      {
+        "executionId": "662d6bb7-24c3-4196-8bb1-7729346df72e",
+        "chatSessionId": "sess_de0a2d0b-2796-4c1b-b718-199f3a124173",
+        "timestamp": 1794910684884
+      }
     ]
   }
 }

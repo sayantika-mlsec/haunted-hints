@@ -1,0 +1,201 @@
+import { describe, expect, it } from "vitest";
+import { makeExploreFixture } from "../fixtures/physics";
+import { isPlainJson } from "../../apps/physics/src/explore/plain-json";
+import { exploreKeys, readExploreData, validateExploreData } from "../../apps/physics/src/explore/read-data";
+import type { LessonId } from "../../apps/physics/src/start-hash";
+
+const SLOTS: LessonId[] = ["l1", "l2"];
+
+type Loose = Record<string, any>;
+
+function mutated(slot: LessonId, change: (data: Loose) => void): Loose {
+  const data = makeExploreFixture(slot) as unknown as Loose;
+  change(data);
+  return data;
+}
+
+describe("validateExploreData", () => {
+  it("accepts the fixture of each slot", () => {
+    for (const slot of SLOTS) {
+      expect(validateExploreData(makeExploreFixture(slot), slot)).toEqual([]);
+    }
+  });
+
+  it("reports a function value at its path", () => {
+    const data = mutated("l1", (d) => {
+      d.options[1].labelKey = () => "x";
+    });
+    expect(validateExploreData(data, "l1")).toEqual(["$.options[1].labelKey"]);
+  });
+
+  it("reports a missing field", () => {
+    const data = mutated("l1", (d) => {
+      delete d.actionKey;
+    });
+    expect(validateExploreData(data, "l1")).toEqual(["$.actionKey"]);
+  });
+
+  it("reports a wrong id set", () => {
+    const data = mutated("l2", (d) => {
+      d.quantities[2].id = "l2-q-bulb-3";
+    });
+    const errors = validateExploreData(data, "l2");
+    expect(errors).toContain("$.quantities");
+  });
+
+  it("reports a duplicate id", () => {
+    const data = mutated("l1", (d) => {
+      d.outputs[1].id = "l1-out-voltage";
+    });
+    const errors = validateExploreData(data, "l1");
+    expect(errors).toContain("$.outputs[1].id");
+    expect(errors).toContain("$.outputs");
+  });
+
+  it("reports a bad option id", () => {
+    const data = mutated("l1", (d) => {
+      d.options[0].id = "l1-opt-0";
+    });
+    expect(validateExploreData(data, "l1")).toEqual(["$.options[0].id"]);
+  });
+
+  it("reports a wrong option count", () => {
+    const l1 = mutated("l1", (d) => {
+      d.options.pop();
+    });
+    const l2 = mutated("l2", (d) => {
+      d.options.push({ id: "l2-opt-4", labelKey: "k", expect: { kind: "compare", relation: "same" } });
+    });
+    expect(validateExploreData(l1, "l1")).toEqual(["$.options"]);
+    expect(validateExploreData(l2, "l2")).toEqual(["$.options"]);
+  });
+
+  it("reports a wrong expect.kind", () => {
+    const data = mutated("l2", (d) => {
+      d.options[1].expect = { kind: "ratio", value: 1 };
+    });
+    expect(validateExploreData(data, "l2")).toEqual(["$.options[1].expect.kind"]);
+  });
+
+  it("reports 4 bulbs", () => {
+    const data = mutated("l2", (d) => {
+      d.circuits.after.bulbs = [0, 1, 2, 3].map(() => ({ quantityId: "l2-q-bulb-1", brightness: "normal" }));
+    });
+    expect(validateExploreData(data, "l2")).toEqual(["$.circuits.after.bulbs"]);
+  });
+
+  it("reports a wrong bulb count for the slot", () => {
+    const data = mutated("l1", (d) => {
+      d.circuits.after.bulbs.push({ quantityId: "l1-q-resistance", brightness: "normal" });
+    });
+    expect(validateExploreData(data, "l1")).toEqual(["$.circuits.after.bulbs"]);
+  });
+
+  it("reports a wrong ammeter id", () => {
+    const l1 = mutated("l1", (d) => {
+      d.circuits.before.ammeterOutputId = "l1-out-voltage";
+    });
+    const l2 = mutated("l2", (d) => {
+      d.circuits.after.ammeterOutputId = "l2-out-bulb-current";
+    });
+    expect(validateExploreData(l1, "l1")).toEqual(["$.circuits.before.ammeterOutputId"]);
+    expect(validateExploreData(l2, "l2")).toEqual(["$.circuits.after.ammeterOutputId"]);
+  });
+
+  it("reports an unknown bulb quantity and a wrong summary id", () => {
+    const data = mutated("l1", (d) => {
+      d.circuits.before.bulbs[0].quantityId = "nope";
+      d.summaryOutputId = "l1-out-voltage";
+    });
+    expect(validateExploreData(data, "l1")).toEqual(["$.summaryOutputId", "$.circuits.before.bulbs[0].quantityId"]);
+  });
+
+  it("reports a unit with the Ohm sign U+2126 and an empty unit", () => {
+    const data = mutated("l1", (d) => {
+      d.quantities[1].unit = String.fromCharCode(0x2126);
+      d.outputs[0].unit = "";
+    });
+    expect(validateExploreData(data, "l1")).toEqual(["$.quantities[1].unit", "$.outputs[0].unit"]);
+  });
+
+  it("reports the root when the value is not an object", () => {
+    expect(validateExploreData(null, "l1")).toEqual(["$"]);
+    expect(validateExploreData([], "l2")).toEqual(["$"]);
+  });
+
+  it("uses the option id pattern <slot>-opt-<n> with n from 1", () => {
+    const pattern = /^l2-opt-[1-9][0-9]*$/;
+    for (const id of ["l2-opt-1", "l2-opt-10"]) expect(pattern.test(id)).toBe(true);
+    for (const id of ["l2-opt-0", "l2-opt-01", "l1-opt-1", "l2-opt-"]) expect(pattern.test(id)).toBe(false);
+    const wrongSlot = mutated("l2", (d) => {
+      d.options[0].id = "l1-opt-1";
+    });
+    expect(validateExploreData(wrongSlot, "l2")).toEqual(["$.options[0].id"]);
+  });
+});
+
+describe("readExploreData", () => {
+  it("returns the same data when valid", () => {
+    const data = makeExploreFixture("l1");
+    expect(readExploreData(data, "l1")).toBe(data);
+  });
+
+  it("throws an Error that lists every failing path", () => {
+    const data = mutated("l1", (d) => {
+      delete d.actionKey;
+      d.options[0].id = "bad";
+    });
+    expect(() => readExploreData(data, "l1")).toThrowError(/\$\.actionKey.*\$\.options\[0\]\.id/);
+  });
+});
+
+describe("exploreKeys", () => {
+  it("lists the legend, action, option and output keys", () => {
+    expect(exploreKeys(makeExploreFixture("l2"))).toEqual([
+      "fixture.explore.l2.legend",
+      "fixture.explore.l2.action",
+      "fixture.explore.l2.option.1",
+      "fixture.explore.l2.option.2",
+      "fixture.explore.l2.option.3",
+      "fixture.explore.l2.output.bulb-voltage",
+      "fixture.explore.l2.output.bulb-current",
+      "fixture.explore.l2.output.bulb-power",
+      "fixture.explore.l2.output.total-current",
+    ]);
+  });
+});
+
+describe("isPlainJson", () => {
+  class Box {
+    value = 1;
+  }
+
+  it("accepts plain values", () => {
+    for (const value of [1, "a", true, null, [], {}, [1, { a: [null, "b"] }], { a: { b: 0 } }]) {
+      expect(isPlainJson(value)).toBe(true);
+    }
+  });
+
+  it("accepts a value shared in two places", () => {
+    const shared = { a: 1 };
+    expect(isPlainJson({ x: shared, y: shared })).toBe(true);
+  });
+
+  it("rejects function, undefined, class instance, symbol, bigint and non-finite numbers", () => {
+    for (const value of [() => 1, undefined, new Box(), Symbol("s"), BigInt(1), NaN, Infinity, new Date(0)]) {
+      expect(isPlainJson(value)).toBe(false);
+    }
+    expect(isPlainJson({ a: undefined })).toBe(false);
+    expect(isPlainJson([1, () => 2])).toBe(false);
+    expect(isPlainJson({ a: [new Box()] })).toBe(false);
+  });
+
+  it("rejects a cycle", () => {
+    const loop: Record<string, unknown> = {};
+    loop.self = loop;
+    expect(isPlainJson(loop)).toBe(false);
+    const list: unknown[] = [];
+    list.push(list);
+    expect(isPlainJson(list)).toBe(false);
+  });
+});

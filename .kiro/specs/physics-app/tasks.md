@@ -100,7 +100,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/start-hash.test.ts`, then `npm run typecheck`.
 
 - [ ] 3. Explore data, validators and formulas
-  - [ ] 3.1 Explore types, plain-JSON check and `validateExploreData`
+  - [x] 3.1 Explore types, plain-JSON check and `validateExploreData`
     - Create `apps/physics/src/explore/types.ts` with the Explore_Data types of the design (`ExpectRelation`, `ExploreQuantity`, `ExploreOption`, `ExploreOutput`, `ExploreBulb`, `ExploreCircuit`, `ExploreData`) and the `EXPLORE_IDS` constant of fixed quantity and output ids per slot.
     - Create `plain-json.ts` (`isPlainJson`: numbers, strings, booleans, `null`, arrays, plain objects; no function, no `undefined`, no class instance, no cycle) and `read-data.ts` (`validateExploreData(data, slot)` returning error paths, `readExploreData` throwing an `Error` that lists every path, `exploreKeys(data)`), with every check listed in the design's Explore_Data section: plain JSON, field shapes, id sets equal to the fixed sets with no duplicate, bulb quantity and ammeter references, option id pattern, option counts 4 and 3, `expect.kind` per slot, `summaryOutputId`, bulb counts per circuit (1 and 1, 1 and 2), at most 3 bulbs, `ammeterOutputId` equal to `l1-out-current` for `l1` and `null` for `l2`, non-empty unit strings without U+2126.
     - Add `makeExploreFixture(slot)` to `tests/fixtures/physics.ts` (required parameter): `l1` with 6 V and 3 Ω, `l2` with 6 V, 6 Ω and 6 Ω, with fixture key strings and the option layouts of the design.

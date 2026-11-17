@@ -3,6 +3,9 @@
 // default value and no optional marker.
 // ---------------------------------------------------------------------------
 
+import type { LessonId } from "../../apps/physics/src/start-hash";
+import type { ExploreData } from "../../apps/physics/src/explore/types";
+
 /** Fixed values used to enumerate inputs: ohm, volt and watt scale numbers. */
 export const GRID: readonly number[] = [0.5, 1, 2, 3.3, 10, 47, 220, 1000];
 
@@ -57,4 +60,81 @@ export function seededStrings(seed: number, count: number, alphabet: string): st
     out.push(text);
   }
   return out;
+}
+
+/**
+ * Valid explore data for one slot. Lesson 1: 6 V and 3 Ω, four ratio options.
+ * Lesson 2: 6 V and two 6 Ω bulbs, three compare options. Each call returns a fresh object.
+ */
+export function makeExploreFixture(slot: LessonId): ExploreData {
+  const OMEGA = "\u03A9";
+  if (slot === "l1") {
+    return {
+      quantities: [
+        { id: "l1-q-voltage", value: 6, unit: "V" },
+        { id: "l1-q-resistance", value: 3, unit: OMEGA },
+      ],
+      options: [
+        { id: "l1-opt-1", labelKey: "fixture.explore.l1.option.1", expect: { kind: "ratio", value: 0.5 } },
+        { id: "l1-opt-2", labelKey: "fixture.explore.l1.option.2", expect: { kind: "ratio", value: 1 } },
+        { id: "l1-opt-3", labelKey: "fixture.explore.l1.option.3", expect: { kind: "ratio", value: 2 } },
+        { id: "l1-opt-4", labelKey: "fixture.explore.l1.option.4", expect: { kind: "ratio", value: 4 } },
+      ],
+      legendKey: "fixture.explore.l1.legend",
+      actionKey: "fixture.explore.l1.action",
+      outputs: [
+        { id: "l1-out-voltage", labelKey: "fixture.explore.l1.output.voltage", unit: "V" },
+        { id: "l1-out-current", labelKey: "fixture.explore.l1.output.current", unit: "A" },
+      ],
+      summaryOutputId: "l1-out-current",
+      circuits: {
+        before: {
+          arrangement: "single",
+          bulbs: [{ quantityId: "l1-q-resistance", brightness: "normal" }],
+          ammeterOutputId: "l1-out-current",
+        },
+        after: {
+          arrangement: "single",
+          bulbs: [{ quantityId: "l1-q-resistance", brightness: "bright" }],
+          ammeterOutputId: "l1-out-current",
+        },
+      },
+    };
+  }
+  return {
+    quantities: [
+      { id: "l2-q-voltage", value: 6, unit: "V" },
+      { id: "l2-q-bulb-1", value: 6, unit: OMEGA },
+      { id: "l2-q-bulb-2", value: 6, unit: OMEGA },
+    ],
+    options: [
+      { id: "l2-opt-1", labelKey: "fixture.explore.l2.option.1", expect: { kind: "compare", relation: "less" } },
+      { id: "l2-opt-2", labelKey: "fixture.explore.l2.option.2", expect: { kind: "compare", relation: "same" } },
+      { id: "l2-opt-3", labelKey: "fixture.explore.l2.option.3", expect: { kind: "compare", relation: "greater" } },
+    ],
+    legendKey: "fixture.explore.l2.legend",
+    actionKey: "fixture.explore.l2.action",
+    outputs: [
+      { id: "l2-out-bulb-voltage", labelKey: "fixture.explore.l2.output.bulb-voltage", unit: "V" },
+      { id: "l2-out-bulb-current", labelKey: "fixture.explore.l2.output.bulb-current", unit: "A" },
+      { id: "l2-out-bulb-power", labelKey: "fixture.explore.l2.output.bulb-power", unit: "W" },
+      { id: "l2-out-total-current", labelKey: "fixture.explore.l2.output.total-current", unit: "A" },
+    ],
+    summaryOutputId: "l2-out-bulb-power",
+    circuits: {
+      before: {
+        arrangement: "single",
+        bulbs: [{ quantityId: "l2-q-bulb-1", brightness: "normal" }],
+        ammeterOutputId: null,
+      },
+      after: {
+        arrangement: "parallel",
+        bulbs: [
+          { quantityId: "l2-q-bulb-1", brightness: "normal" },
+          { quantityId: "l2-q-bulb-2", brightness: "normal" },
+        ],
+        ammeterOutputId: null,
+      },
+    },
+  };
 }
