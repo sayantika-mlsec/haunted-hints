@@ -25,7 +25,7 @@ Conventions for every task:
 ## Tasks
 
 - [ ] 1. Package wiring and typecheck
-  - [ ] 1.1 Create the `apps/physics` package files and the start-hash parser
+  - [x] 1.1 Create the `apps/physics` package files and the start-hash parser
     - Create `apps/physics/package.json`: `name` `physics`, `private` true, `type` `module`, scripts `dev`, `build`, `preview` (plain `vite` commands), `dependencies` `skeleton` (`*`), `react` and `react-dom` with the same ranges as the root, `devDependencies` `vite` with a caret range on the installed major (read `node_modules/vite/package.json`). No other entry (row 12).
     - Create `apps/physics/vite.config.ts` with `defineConfig({ base: "./" })` and nothing else (no plugin, no `server.proxy`, no SSR option) (decision r).
     - Create `apps/physics/tsconfig.json`: `extends` `../../skeleton/tsconfig.json`, `compilerOptions` `jsx: react-jsx` and `lib: ["ES2022", "DOM"]`, `include` `["src", "problems", "i18n/*.json"]` (row 5). `vite.config.ts` is not included.
