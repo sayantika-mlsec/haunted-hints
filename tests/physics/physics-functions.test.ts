@@ -68,6 +68,25 @@ describe("series and parallel bounds", () => {
       expect(checked).toBe(584);
     },
   );
+
+  // Hand-worked: list [6, 3]. Parallel = 18 ÷ 9 = 2 Ω, series = 6 + 3 = 9 Ω, and 2 <= 9.
+  // A one-item list gives parallel = series, so the bound allows a relative tolerance of 1e-12.
+  it(
+    "Feature: physics-app, Property 2: Parallel is at most series",
+    { timeout: 120_000 },
+    () => {
+      // Validates: Requirements 3.2, 3.7
+      const tol = 1e-12;
+      let checked = 0;
+      for (const list of lists(1, 3, GRID)) {
+        const series = seriesResistance(list);
+        expect(parallelResistance(list)).toBeLessThanOrEqual(series * (1 + tol));
+        checked += 1;
+      }
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBe(584);
+    },
+  );
 });
 
 describe("RangeError cases", () => {

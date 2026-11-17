@@ -63,7 +63,7 @@ Conventions for every task:
     - **Validates: Requirements 3.2, 3.7**
     - Verify: `npx vitest --run tests/physics/physics-functions.test.ts`.
 
-  - [ ] 2.4 Property 2: Parallel is at most series
+  - [x] 2.4 Property 2: Parallel is at most series
     - Add the test over the 584 lists, with a relative tolerance of 1e-12.
     - **Property 2: Parallel is at most series**
     - **Validates: Requirements 3.2, 3.7**
