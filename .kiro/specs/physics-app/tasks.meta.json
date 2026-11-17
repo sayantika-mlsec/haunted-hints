@@ -173,6 +173,18 @@
         "chatSessionId": "sess_de0a2d0b-2796-4c1b-b718-199f3a124173",
         "timestamp": 1794910684884
       }
+    ],
+    "3.2 `compute.ts` and explore formula tests": [
+      {
+        "executionId": "8d27fb13-fac2-48e3-a5c0-1fb389c7ae18",
+        "chatSessionId": "sess_adf250d3-ace5-4484-b8aa-d2fe6c4843ae",
+        "timestamp": 1794910959585
+      },
+      {
+        "executionId": "8d27fb13-fac2-48e3-a5c0-1fb389c7ae18",
+        "chatSessionId": "sess_adf250d3-ace5-4484-b8aa-d2fe6c4843ae",
+        "timestamp": 1794911056890
+      }
     ]
   }
 }

@@ -108,7 +108,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/explore-model.test.ts`, then `npm run typecheck`.
     - _Requirements: 2.11, 5.1, 5.3, 5.15, 6.10, 6.11, 10.1_
 
-  - [ ] 3.2 `compute.ts` and explore formula tests
+  - [x] 3.2 `compute.ts` and explore formula tests
     - Create `apps/physics/src/explore/compute.ts`: `VOLTAGE_FACTOR` (2, decision i), `expectedOutputIds(slot)`, `computeExplore(slot, data)` with the before and after formulas of the design's table (`ohmCurrent`, `powerFromVoltageResistance`, `parallelResistance`). Values are never rounded.
     - Extend `tests/physics/explore-model.test.ts` [fixture] with hand-worked cases in comments: Lesson_1 with 6 V and 3 Ω gives 6 ÷ 3 = 2 A before and 12 ÷ 3 = 4 A after; Lesson_2 with two 6 Ω bulbs on 6 V gives 1 A and 6² ÷ 6 = 6 W for the first bulb before and after, and a total of 1 A before and 1 + 1 = 2 A after (the total uses `parallelResistance([6, 6])` = 3 and 6 ÷ 3 = 2). One entry per id of `expectedOutputIds`. Lesson_1 has no power output and no element of the Lesson_1 outputs uses the unit `W`.
     - Verify: `npx vitest --run tests/physics/explore-model.test.ts`, then `npm run typecheck`.

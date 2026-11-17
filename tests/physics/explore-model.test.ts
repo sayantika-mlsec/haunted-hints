@@ -3,6 +3,7 @@ import { makeExploreFixture } from "../fixtures/physics";
 import { isPlainJson } from "../../apps/physics/src/explore/plain-json";
 import { exploreKeys, readExploreData, validateExploreData } from "../../apps/physics/src/explore/read-data";
 import type { LessonId } from "../../apps/physics/src/start-hash";
+import { VOLTAGE_FACTOR, computeExplore, expectedOutputIds } from "../../apps/physics/src/explore/compute";
 
 const SLOTS: LessonId[] = ["l1", "l2"];
 
@@ -197,5 +198,63 @@ describe("isPlainJson", () => {
     const list: unknown[] = [];
     list.push(list);
     expect(isPlainJson(list)).toBe(false);
+  });
+});
+
+describe("computeExplore", () => {
+  it("uses a voltage factor of 2", () => {
+    expect(VOLTAGE_FACTOR).toBe(2);
+  });
+
+  it("lists the output ids of each slot, and none of Lesson 1 has power or the unit W", () => {
+    expect(expectedOutputIds("l1")).toEqual(["l1-out-voltage", "l1-out-current"]);
+    expect(expectedOutputIds("l2")).toEqual([
+      "l2-out-bulb-voltage",
+      "l2-out-bulb-current",
+      "l2-out-bulb-power",
+      "l2-out-total-current",
+    ]);
+    const l1 = makeExploreFixture("l1");
+    expect(expectedOutputIds("l1").some((id) => id.includes("power"))).toBe(false);
+    expect(l1.outputs.some((output) => output.unit === "W")).toBe(false);
+  });
+
+  it("Lesson 1 doubles the voltage and the current", () => {
+    // Inputs: V = 6 V, R = 3 Ω.
+    // Voltage: before 6, after 2 × 6 = 12.
+    // Current: before 6 ÷ 3 = 2 A, after 12 ÷ 3 = 4 A.
+    const values = computeExplore("l1", makeExploreFixture("l1"));
+    expect(Object.keys(values)).toEqual(expectedOutputIds("l1"));
+    expect(values["l1-out-voltage"]).toEqual({ before: 6, after: 12 });
+    expect(values["l1-out-current"]).toEqual({ before: 2, after: 4 });
+  });
+
+  it("Lesson 2 keeps the first bulb unchanged and doubles the total current", () => {
+    // Inputs: V = 6 V, R1 = 6 Ω, R2 = 6 Ω.
+    // Bulb voltage: 6 before and after (ideal battery).
+    // Bulb current: 6 ÷ 6 = 1 A before and after.
+    // Bulb power: 6² ÷ 6 = 36 ÷ 6 = 6 W before and after.
+    // Total current before: 6 ÷ 6 = 1 A.
+    // Total current after: parallel resistance = 6 × 6 ÷ (6 + 6) = 3 Ω, so 6 ÷ 3 = 2 A (1 + 1).
+    const values = computeExplore("l2", makeExploreFixture("l2"));
+    expect(Object.keys(values)).toEqual(expectedOutputIds("l2"));
+    expect(values["l2-out-bulb-voltage"]).toEqual({ before: 6, after: 6 });
+    expect(values["l2-out-bulb-current"]).toEqual({ before: 1, after: 1 });
+    expect(values["l2-out-bulb-power"]).toEqual({ before: 6, after: 6 });
+    expect(values["l2-out-total-current"]).toEqual({ before: 1, after: 2 });
+  });
+
+  it("does not round", () => {
+    // Inputs: V = 1 V, R = 3 Ω. Current before 1 ÷ 3, after 2 ÷ 3, with all digits kept.
+    const data = makeExploreFixture("l1");
+    data.quantities[0].value = 1;
+    const values = computeExplore("l1", data);
+    expect(values["l1-out-current"]).toEqual({ before: 1 / 3, after: 2 / 3 });
+  });
+
+  it("throws when a quantity is missing", () => {
+    const data = makeExploreFixture("l1");
+    data.quantities.pop();
+    expect(() => computeExplore("l1", data)).toThrowError(/l1-q-resistance/);
   });
 });
