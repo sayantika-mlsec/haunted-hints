@@ -127,7 +127,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/explore-model.test.ts`.
 
 - [ ] 4. Circuit model and lights-out
-  - [ ] 4.1 `keys.ts`, circuit types and the lights-out map
+  - [x] 4.1 `keys.ts`, circuit types and the lights-out map
     - Create `apps/physics/src/keys.ts`: one `as const` object `KEYS` holding the literal key names of the design's groups 1 (app), 5 (result), 6 (circuit, including `bulb-first`, `bulb-second`, `bulb-third` as a tuple `ordinal`, the state and brightness keys indexed by literal tables) and 10 (completed). Names only. No wording is written anywhere in this task. Every key is a string literal that starts with `physics.` (decision v).
     - Create `apps/physics/src/circuit/types.ts` (`BulbState`, `Brightness`, `Arrangement`, `BulbLabel`, `BulbModel`, `CircuitModel`; type imports from `skeleton` only) and `lights-out.ts` with `lightsOut(answerState)` as a `switch` over the four values with no default branch (`pending` → `dark`, `wrong` → `flicker`, `correct` → `lit`, `revealed` → `dark`).
     - Add to `tests/fixtures/physics.ts`: `collectStructuralKeys()` (every leaf of `KEYS`, the three ordinals included), `markerT(key)` (returns `"[" + key + "]"`), `physicsKeyCatalogue(keys)` (a two-language catalogue with a marker text for each key and `needs-review` Bengali entries, test text only).

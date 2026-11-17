@@ -216,6 +216,18 @@
         "chatSessionId": "sess_706e436a-954d-42c0-8306-e2684a8d6e61",
         "timestamp": 1794913954872
       }
+    ],
+    "4.1 `keys.ts`, circuit types and the lights-out map": [
+      {
+        "executionId": "884daf8c-26f3-4c7d-b3a4-ed37215a479c",
+        "chatSessionId": "sess_e7093a1b-41dd-40c5-bfeb-b930acb94f9f",
+        "timestamp": 1794914327272
+      },
+      {
+        "executionId": "884daf8c-26f3-4c7d-b3a4-ed37215a479c",
+        "chatSessionId": "sess_e7093a1b-41dd-40c5-bfeb-b930acb94f9f",
+        "timestamp": 1794914417132
+      }
     ]
   }
 }

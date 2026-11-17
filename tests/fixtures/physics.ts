@@ -3,6 +3,8 @@
 // default value and no optional marker.
 // ---------------------------------------------------------------------------
 
+import type { Catalogues } from "skeleton";
+import { KEYS } from "../../apps/physics/src/keys";
 import type { LessonId } from "../../apps/physics/src/start-hash";
 import type { ExploreData } from "../../apps/physics/src/explore/types";
 
@@ -137,4 +139,32 @@ export function makeExploreFixture(slot: LessonId): ExploreData {
       },
     },
   };
+}
+
+/** Every string leaf of `KEYS`, the three ordinals included, in declaration order. */
+export function collectStructuralKeys(): string[] {
+  const out: string[] = [];
+  const walk = (node: unknown): void => {
+    if (typeof node === "string") out.push(node);
+    else if (Array.isArray(node)) node.forEach(walk);
+    else if (node !== null && typeof node === "object") Object.values(node).forEach(walk);
+  };
+  walk(KEYS);
+  return out;
+}
+
+/** Test text for a key: the key in square brackets. */
+export function markerT(key: string): string {
+  return "[" + key + "]";
+}
+
+/** A two-language catalogue with a marker text for each key. Bengali entries are `needs-review`. */
+export function physicsKeyCatalogue(keys: readonly string[]): Catalogues {
+  const en: Catalogues["en"] = {};
+  const bn: Catalogues["bn"] = {};
+  for (const key of keys) {
+    en[key] = markerT(key);
+    bn[key] = { text: "(bn) " + markerT(key), review: "needs-review" };
+  }
+  return { en, bn };
 }
