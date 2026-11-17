@@ -81,7 +81,7 @@ Conventions for every task:
     - **Validates: Requirements 3.2, 3.7**
     - Verify: `npx vitest --run tests/physics/physics-functions.test.ts`.
 
-  - [ ] 2.7 Property 5: Cost equals the product and is zero when a factor is zero
+  - [x] 2.7 Property 5: Cost equals the product and is zero when a factor is zero
     - Add the test over the 512 triples and the 3 × 64 zero cases. Comment shows 100 W for 2 h at a tariff of 4 gives 100 × 2 ÷ 1000 = 0.2 kWh and 0.2 × 4 = 0.8 as the style of working (inputs chosen by the test author).
     - **Property 5: Cost equals the product and is zero when a factor is zero**
     - **Validates: Requirements 3.2, 3.7**

@@ -140,6 +140,44 @@ describe("Power formulas", () => {
   );
 });
 
+describe("Cost of energy", () => {
+  // Hand-worked: 100 W for 2 h at a tariff of 4.
+  // Energy = 100 × 2 ÷ 1000 = 0.2 kWh. Cost = 0.2 × 4 = 0.8, which equals 100 × 2 × 4 ÷ 1000.
+  // Count: 8 × 8 × 8 = 512 triples, plus 3 × 64 = 192 cases with one factor zero.
+  it(
+    "Feature: physics-app, Property 5: Cost equals the product and is zero when a factor is zero",
+    { timeout: 120_000 },
+    () => {
+      // Validates: Requirements 3.2, 3.7
+      const tol = 1e-12;
+      let checked = 0;
+      for (const p of GRID) {
+        for (const h of GRID) {
+          for (const tariff of GRID) {
+            const expected = (p * h * tariff) / 1000;
+            const cost = costOfEnergy(energyKwh(p, h), tariff);
+            expect(Math.abs(cost - expected) / expected).toBeLessThanOrEqual(tol);
+            checked += 1;
+          }
+        }
+      }
+      expect(checked).toBe(512);
+
+      let zeroChecked = 0;
+      for (const a of GRID) {
+        for (const b of GRID) {
+          expect(costOfEnergy(energyKwh(0, a), b)).toBe(0);
+          expect(costOfEnergy(energyKwh(a, 0), b)).toBe(0);
+          expect(costOfEnergy(energyKwh(a, b), 0)).toBe(0);
+          zeroChecked += 3;
+        }
+      }
+      expect(zeroChecked).toBeGreaterThan(0);
+      expect(zeroChecked).toBe(192);
+    },
+  );
+});
+
 describe("RangeError cases", () => {
   const bad = [NaN, Infinity, -Infinity];
   const twoArg: [string, (a: number, b: number) => number][] = [
