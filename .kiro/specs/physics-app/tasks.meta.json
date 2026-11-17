@@ -120,6 +120,18 @@
         "chatSessionId": "sess_18e7480f-abbb-44cb-aa5d-d675eee5bbe2",
         "timestamp": 1794903448993
       }
+    ],
+    "2.8 Property 6: Equal pair is half, and order does not matter": [
+      {
+        "executionId": "2a9a2e99-c359-45ab-8adc-fa4ab63180fa",
+        "chatSessionId": "sess_04250a72-b5f8-4b03-a76b-ae47ee2bd571",
+        "timestamp": 1794903724719
+      },
+      {
+        "executionId": "2a9a2e99-c359-45ab-8adc-fa4ab63180fa",
+        "chatSessionId": "sess_04250a72-b5f8-4b03-a76b-ae47ee2bd571",
+        "timestamp": 1794903786338
+      }
     ]
   }
 }

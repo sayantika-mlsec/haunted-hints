@@ -87,7 +87,7 @@ Conventions for every task:
     - **Validates: Requirements 3.2, 3.7**
     - Verify: `npx vitest --run tests/physics/physics-functions.test.ts`.
 
-  - [ ] 2.8 Property 6: Equal pair is half, and order does not matter
+  - [x] 2.8 Property 6: Equal pair is half, and order does not matter
     - Add the test over the 8 equal pairs and the 584 lists with their permutations (3,208 in total).
     - **Property 6: Equal pair is half, and order does not matter**
     - **Validates: Requirements 3.7**

@@ -13,7 +13,7 @@ import {
   powerFromVoltageResistance,
   seriesResistance,
 } from "../../apps/physics/src/physics/index";
-import { GRID, lists } from "../fixtures/physics";
+import { GRID, lists, permutations } from "../fixtures/physics";
 
 describe("hand-worked examples", () => {
   it("ohmCurrent: 12 V across 4 Ω -> 12 ÷ 4 = 3 A", () => {
@@ -174,6 +174,41 @@ describe("Cost of energy", () => {
       }
       expect(zeroChecked).toBeGreaterThan(0);
       expect(zeroChecked).toBe(192);
+    },
+  );
+});
+
+describe("Equal pair and order", () => {
+  // Hand-worked: 6 Ω and 6 Ω in parallel: 6 × 6 ÷ (6 + 6) = 36 ÷ 12 = 3 = 6 ÷ 2.
+  // Order: [6, 3] and [3, 6] both give series 6 + 3 = 9 and parallel 18 ÷ 9 = 2.
+  // Count: 8 equal pairs. Permutations: 8 × 1 + 64 × 2 + 512 × 6 = 8 + 128 + 3,072 = 3,208.
+  it(
+    "Feature: physics-app, Property 6: Equal pair is half, and order does not matter",
+    { timeout: 120_000 },
+    () => {
+      // Validates: Requirements 3.7
+      const tol = 1e-12;
+      let pairChecked = 0;
+      for (const r of GRID) {
+        const half = r / 2;
+        expect(Math.abs(parallelResistance([r, r]) - half) / half).toBeLessThanOrEqual(tol);
+        pairChecked += 1;
+      }
+      expect(pairChecked).toBeGreaterThan(0);
+      expect(pairChecked).toBe(8);
+
+      let checked = 0;
+      for (const list of lists(1, 3, GRID)) {
+        const series = seriesResistance(list);
+        const parallel = parallelResistance(list);
+        for (const order of permutations(list)) {
+          expect(Math.abs(seriesResistance(order) - series) / series).toBeLessThanOrEqual(tol);
+          expect(Math.abs(parallelResistance(order) - parallel) / parallel).toBeLessThanOrEqual(tol);
+          checked += 1;
+        }
+      }
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBe(3208);
     },
   );
 });
