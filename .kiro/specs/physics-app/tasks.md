@@ -207,7 +207,7 @@ Conventions for every task:
     - **Validates: Requirements 7.6, 7.16**
     - Verify: `npx vitest --run tests/physics/circuit-render.test.tsx`.
 
-- [ ] 8. Checkpoint before the app shell
+- [x] 8. Checkpoint before the app shell
   - Run `npm test` from the repository root (PowerShell). It must exit with code 0, with 0 failures and 0 skipped tests. Ask the user if questions arise.
 
 - [ ] 9. App shell

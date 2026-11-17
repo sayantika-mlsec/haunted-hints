@@ -388,6 +388,18 @@
         "chatSessionId": "sess_bfeb4273-b837-4362-ad07-7365033626cd",
         "timestamp": 1794918997167
       }
+    ],
+    "8. Checkpoint before the app shell": [
+      {
+        "executionId": "ac31258f-fbaa-495f-9812-ec99e7a8bee7",
+        "chatSessionId": "sess_33f73668-1294-4ac1-af91-75a4fe506f74",
+        "timestamp": 1794919464948
+      },
+      {
+        "executionId": "ac31258f-fbaa-495f-9812-ec99e7a8bee7",
+        "chatSessionId": "sess_33f73668-1294-4ac1-af91-75a4fe506f74",
+        "timestamp": 1794919504312
+      }
     ]
   }
 }
