@@ -135,7 +135,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/lights-out.test.ts`, then `npm run typecheck`.
     - _Requirements: 7.1, 7.13, 9.7, 9.11_
 
-  - [ ] 4.2 `circuit-name.ts` and `tests/physics/circuit-name.test.ts` [static]
+  - [x] 4.2 `circuit-name.ts` and `tests/physics/circuit-name.test.ts` [static]
     - Create `apps/physics/src/circuit/circuit-name.ts`: `circuitAccessibleName(model, t)` joined with single spaces in the order of R6.3 (circuit name key, then for each bulb the bulb word or its ordinal, the label text or the unknown-value key, the state key, and for a `lit` bulb the brightness key; then the ammeter key and text when present). One bulb uses `KEYS.circuit.bulb`; two or three bulbs use the ordinal keys by list position; a model with more than three bulbs throws an `Error`. An unknown bulb never contributes the marker text or a number.
     - Create `tests/physics/circuit-name.test.ts` using `markerT`: one bulb has `[physics.circuit.bulb]` and no ordinal; two bulbs have the first then the second ordinal in list order; three add the third; with two or three bulbs the plain bulb key (with its closing bracket) is absent; two bulbs with equal labels give different names; the four looks of one bulb (`dark`, `flicker`, `lit` at `normal`, `lit` at `bright`) give pairwise different names in `en` and `bn` with `physicsKeyCatalogue`; an unknown bulb's name holds the unknown-value key and no marker text; the ammeter part appears only when the text is not `null`; four bulbs throw.
     - Verify: `npx vitest --run tests/physics/circuit-name.test.ts`, then `npm run typecheck`.
