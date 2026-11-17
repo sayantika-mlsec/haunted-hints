@@ -185,6 +185,18 @@
         "chatSessionId": "sess_adf250d3-ace5-4484-b8aa-d2fe6c4843ae",
         "timestamp": 1794911056890
       }
+    ],
+    "3.3 `outcome.ts` and outcome tests": [
+      {
+        "executionId": "eb169321-cc86-4e92-958e-17785d239e75",
+        "chatSessionId": "sess_12f67227-1c39-401e-9eab-5928ec6fcaf8",
+        "timestamp": 1794911760169
+      },
+      {
+        "executionId": "eb169321-cc86-4e92-958e-17785d239e75",
+        "chatSessionId": "sess_12f67227-1c39-401e-9eab-5928ec6fcaf8",
+        "timestamp": 1794911844592
+      }
     ]
   }
 }

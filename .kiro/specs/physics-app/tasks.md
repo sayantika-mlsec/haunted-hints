@@ -114,7 +114,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/explore-model.test.ts`, then `npm run typecheck`.
     - _Requirements: 3.9, 5.11, 5.12_
 
-  - [ ] 3.3 `outcome.ts` and outcome tests
+  - [x] 3.3 `outcome.ts` and outcome tests
     - Create `apps/physics/src/explore/outcome.ts`: `selectOutcome(slot, data, values)` as in decision h. `ratio` options match when after ÷ before equals `value` within a relative 1e-12. `compare` options match `same`, `less` or `greater` with a tolerance of 1e-12 × |before|. It throws an `Error` naming the slot and the count when the number of matching options is not exactly 1. It reads no hard-coded option id.
     - Extend `tests/physics/explore-model.test.ts` [fixture]: with 6 V and 3 Ω the ratio is 4 ÷ 2 = 2 and the `ratio` 2 option is selected; with two 6 Ω bulbs the first bulb's power is 6 W before and 6 W after, so the `same` option is selected; a list in which two options match throws, a list in which none match throws, in both Lessons (4 broken lists).
     - Verify: `npx vitest --run tests/physics/explore-model.test.ts`, then `npm run typecheck`.

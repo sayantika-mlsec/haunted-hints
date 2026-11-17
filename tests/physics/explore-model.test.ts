@@ -4,6 +4,7 @@ import { isPlainJson } from "../../apps/physics/src/explore/plain-json";
 import { exploreKeys, readExploreData, validateExploreData } from "../../apps/physics/src/explore/read-data";
 import type { LessonId } from "../../apps/physics/src/start-hash";
 import { VOLTAGE_FACTOR, computeExplore, expectedOutputIds } from "../../apps/physics/src/explore/compute";
+import { selectOutcome } from "../../apps/physics/src/explore/outcome";
 
 const SLOTS: LessonId[] = ["l1", "l2"];
 
@@ -256,5 +257,49 @@ describe("computeExplore", () => {
     const data = makeExploreFixture("l1");
     data.quantities.pop();
     expect(() => computeExplore("l1", data)).toThrowError(/l1-q-resistance/);
+  });
+});
+
+describe("selectOutcome", () => {
+  it("Lesson 1 selects the ratio 2 option", () => {
+    // Inputs: V = 6 V, R = 3 Ω. Current before 6 ÷ 3 = 2 A, after 12 ÷ 3 = 4 A.
+    // Ratio = 4 ÷ 2 = 2, so only the option with value 2 matches (0.5, 1 and 4 do not).
+    const data = makeExploreFixture("l1");
+    expect(selectOutcome("l1", data, computeExplore("l1", data))).toBe("l1-opt-3");
+  });
+
+  it("Lesson 2 selects the same option", () => {
+    // Inputs: V = 6 V, R1 = R2 = 6 Ω. First bulb power: 6² ÷ 6 = 6 W before and 6 W after.
+    // |6 − 6| = 0 is within 1e-12 × 6, so only `same` matches.
+    const data = makeExploreFixture("l2");
+    expect(selectOutcome("l2", data, computeExplore("l2", data))).toBe("l2-opt-2");
+  });
+
+  it("Lesson 1 throws when two options match", () => {
+    // Ratio is 2. Two options with value 2 give a count of 2.
+    const data = makeExploreFixture("l1");
+    data.options[3].expect = { kind: "ratio", value: 2 };
+    expect(() => selectOutcome("l1", data, computeExplore("l1", data))).toThrowError(/l1.*2/);
+  });
+
+  it("Lesson 1 throws when no option matches", () => {
+    // Ratio is 2. Options with values 0.5, 1, 3 and 4 give a count of 0.
+    const data = makeExploreFixture("l1");
+    data.options[2].expect = { kind: "ratio", value: 3 };
+    expect(() => selectOutcome("l1", data, computeExplore("l1", data))).toThrowError(/l1.*0/);
+  });
+
+  it("Lesson 2 throws when two options match", () => {
+    // Power is 6 W before and after. Two `same` options give a count of 2.
+    const data = makeExploreFixture("l2");
+    data.options[0].expect = { kind: "compare", relation: "same" };
+    expect(() => selectOutcome("l2", data, computeExplore("l2", data))).toThrowError(/l2.*2/);
+  });
+
+  it("Lesson 2 throws when no option matches", () => {
+    // Power is 6 W before and after. Options `less` and `greater` only give a count of 0.
+    const data = makeExploreFixture("l2");
+    data.options[1].expect = { kind: "compare", relation: "greater" };
+    expect(() => selectOutcome("l2", data, computeExplore("l2", data))).toThrowError(/l2.*0/);
   });
 });
