@@ -26,6 +26,7 @@ Mistake checks name the specific misconception, not just "wrong".
 
 - English/Bengali language switch.
 - No login, no server. Runs fully in the browser.
+- Deep link: opening the app with #lesson-2 starts Lesson 2 directly. There is no other navigation feature.
 
 ## App 1: Physics
 
