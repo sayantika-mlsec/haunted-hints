@@ -112,6 +112,34 @@ describe("Ohm round trip", () => {
   );
 });
 
+describe("Power formulas", () => {
+  // Hand-worked: v = 6, r = 3. Current = 6 ÷ 3 = 2.
+  // V × I = 6 × 2 = 12, I²R = 2² × 3 = 4 × 3 = 12, V²/R = 36 ÷ 3 = 12. All three equal 12 W.
+  // Count: 8 voltages × 8 resistances = 64 pairs.
+  it(
+    "Feature: physics-app, Property 4: The three power formulas agree",
+    { timeout: 120_000 },
+    () => {
+      // Validates: Requirements 3.2, 3.7
+      const tol = 1e-12;
+      let checked = 0;
+      for (const v of GRID) {
+        for (const r of GRID) {
+          const i = ohmCurrent(v, r);
+          const vi = powerFromVoltageCurrent(v, i);
+          const ir = powerFromCurrentResistance(i, r);
+          const vr = powerFromVoltageResistance(v, r);
+          expect(Math.abs(vi - vr) / Math.abs(vr)).toBeLessThanOrEqual(tol);
+          expect(Math.abs(ir - vr) / Math.abs(vr)).toBeLessThanOrEqual(tol);
+          checked += 1;
+        }
+      }
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBe(64);
+    },
+  );
+});
+
 describe("RangeError cases", () => {
   const bad = [NaN, Infinity, -Infinity];
   const twoArg: [string, (a: number, b: number) => number][] = [

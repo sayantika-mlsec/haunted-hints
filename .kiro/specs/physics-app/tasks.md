@@ -75,7 +75,7 @@ Conventions for every task:
     - **Validates: Requirements 3.2, 3.7**
     - Verify: `npx vitest --run tests/physics/physics-functions.test.ts`.
 
-  - [ ] 2.6 Property 4: The three power formulas agree
+  - [x] 2.6 Property 4: The three power formulas agree
     - Add the test over the 64 pairs, with `i = ohmCurrent(v, r)`; the three formulas agree within a relative error of 1e-12.
     - **Property 4: The three power formulas agree**
     - **Validates: Requirements 3.2, 3.7**
