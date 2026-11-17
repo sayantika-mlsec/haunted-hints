@@ -3,7 +3,11 @@
 // default value and no optional marker.
 // ---------------------------------------------------------------------------
 
-import type { Catalogues } from "skeleton";
+import { mergeCatalogues } from "skeleton";
+import type { Catalogues, Command, GivenValue, LessonConfig, ProblemConfig, State, StepConfig } from "skeleton";
+import type { DecimalsFor } from "skeleton/react";
+import type { CircuitTable } from "../../apps/physics/src/practise/practise-circuit-model";
+import { uiCatalogues } from "./ui";
 import { KEYS } from "../../apps/physics/src/keys";
 import type { LessonId } from "../../apps/physics/src/start-hash";
 import type { ExploreData } from "../../apps/physics/src/explore/types";
@@ -167,4 +171,131 @@ export function physicsKeyCatalogue(keys: readonly string[]): Catalogues {
     bn[key] = { text: "(bn) " + markerT(key), review: "needs-review" };
   }
   return { en, bn };
+}
+
+// ---------------------------------------------------------------------------
+// Practise circuit fixtures. Test values only.
+// ---------------------------------------------------------------------------
+
+export interface FixtureCircuitCase {
+  lesson: LessonConfig;
+  table: CircuitTable;
+  decimalsFor: DecimalsFor;
+  catalogues: Catalogues;
+}
+
+function fixtureStep(id: string, value: number, unit: string): StepConfig {
+  return {
+    id,
+    promptKey: `fixture.${id}.prompt`,
+    answer: { value, unit },
+    tolerance: { kind: "absolute", value: 0.01 },
+    hint1Key: `fixture.${id}.hint1`,
+    hint2Key: `fixture.${id}.hint2`,
+    hint3Key: `fixture.${id}.hint3`,
+    misconceptions: [],
+    solutionKey: `fixture.${id}.solution`,
+  };
+}
+
+function fixtureProblem(id: string, givens: GivenValue[], steps: StepConfig[]): ProblemConfig {
+  return {
+    id,
+    problemType: "fixture",
+    givens,
+    assumptionKeys: [`fixture.${id}.assumption`],
+    budget: 3,
+    steps,
+  };
+}
+
+function fixtureGiven(id: string, value: number, unit: string | null): GivenValue {
+  return { id, labelKey: `fixture.${id}.label`, value, unit };
+}
+
+/**
+ * A fixture lesson with three Problems: `fx-single` (one unknown bulb),
+ * `fx-series` (two given bulbs: 4 Ω and 6 Ω) and `fx-parallel` (two given bulbs:
+ * a power of 60 W shown with 1 decimal, and 3 Ω). The decimals table is
+ * `fx-parallel-p1` 1, every other id 0.
+ */
+export function makeFixtureCircuitCase(): FixtureCircuitCase {
+  const OMEGA = "\u03A9";
+  const lesson: LessonConfig = {
+    id: "fixture-circuit-lesson",
+    predict: { keys: ["fixture.predict.1"] },
+    observe: { keys: ["fixture.observe.1"] },
+    explain: { keys: ["fixture.explain.1"] },
+    problems: [
+      fixtureProblem(
+        "fx-single",
+        [fixtureGiven("fx-single-v", 6, "V"), fixtureGiven("fx-single-i", 2, "A")],
+        [fixtureStep("fx-single-s1", 3, OMEGA)],
+      ),
+      fixtureProblem(
+        "fx-series",
+        [fixtureGiven("fx-series-r1", 4, OMEGA), fixtureGiven("fx-series-r2", 6, OMEGA)],
+        [fixtureStep("fx-series-s1", 10, OMEGA), fixtureStep("fx-series-s2", 0.6, "A")],
+      ),
+      fixtureProblem(
+        "fx-parallel",
+        [fixtureGiven("fx-parallel-p1", 60, "W"), fixtureGiven("fx-parallel-r2", 3, OMEGA)],
+        [fixtureStep("fx-parallel-s1", 2, "A")],
+      ),
+    ],
+  };
+  const table: CircuitTable = {
+    "fx-single": { arrangement: "single", bulbs: [{ kind: "unknown" }] },
+    "fx-series": {
+      arrangement: "series",
+      bulbs: [
+        { kind: "given", givenId: "fx-series-r1" },
+        { kind: "given", givenId: "fx-series-r2" },
+      ],
+    },
+    "fx-parallel": {
+      arrangement: "parallel",
+      bulbs: [
+        { kind: "given", givenId: "fx-parallel-p1" },
+        { kind: "given", givenId: "fx-parallel-r2" },
+      ],
+    },
+  };
+  const decimalsTable: Readonly<Record<string, number>> = { "fx-parallel-p1": 1 };
+  const decimalsFor: DecimalsFor = (id) => decimalsTable[id] ?? 0;
+  const merged = mergeCatalogues([
+    uiCatalogues(lesson),
+    physicsKeyCatalogue(collectStructuralKeys()),
+  ]);
+  if (!merged.ok) throw new Error("key collision in the circuit fixture catalogues");
+  return { lesson, table, decimalsFor, catalogues: merged.catalogues };
+}
+
+/**
+ * The five commands of one state: the correct answer, a wrong answer, a rejected
+ * text, `advance` and `setLanguage` to `otherLanguage`. Outside `practise` there
+ * is no Step, so the answers use a fixed value and no unit.
+ */
+export function circuitCommands(
+  state: State,
+  lesson: LessonConfig,
+  otherLanguage: string,
+): Command[] {
+  const problem = lesson.problems.find((p) => p.id === state.problemId);
+  const step =
+    problem !== undefined && state.stepIndex !== null ? problem.steps[state.stepIndex] : undefined;
+  const correct = step === undefined ? 1 : step.answer.value;
+  const unit = step === undefined ? null : step.answer.unit;
+  return [
+    { type: "submit", text: String(correct), unit },
+    { type: "submit", text: String(correct + 1000), unit },
+    { type: "submit", text: "", unit },
+    { type: "advance" },
+    { type: "setLanguage", language: otherLanguage },
+  ];
+}
+
+/** The five commands of one state, with `setLanguage` switching to the language not in use. */
+export function walkCommands(state: State, lesson: LessonConfig): Command[] {
+  return circuitCommands(state, lesson, state.language === "en" ? "bn" : "en");
 }

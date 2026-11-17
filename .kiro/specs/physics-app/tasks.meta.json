@@ -240,6 +240,18 @@
         "chatSessionId": "sess_a52a838a-d82a-4539-ab02-50bfccd94906",
         "timestamp": 1794915061059
       }
+    ],
+    "4.3 Practise circuit model and its tests": [
+      {
+        "executionId": "c0355f7d-ca68-43f9-a276-501e944d5b87",
+        "chatSessionId": "sess_59b75cf8-4434-4043-bc98-a1b3c5528fc9",
+        "timestamp": 1794915592871
+      },
+      {
+        "executionId": "c0355f7d-ca68-43f9-a276-501e944d5b87",
+        "chatSessionId": "sess_59b75cf8-4434-4043-bc98-a1b3c5528fc9",
+        "timestamp": 1794915728716
+      }
     ]
   }
 }
