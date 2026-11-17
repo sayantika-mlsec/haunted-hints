@@ -338,6 +338,25 @@
         "chatSessionId": "sess_ee63093d-6ca0-487e-9b62-82eb0910128b",
         "timestamp": 1794917924480
       }
+    ],
+    "6.3 `PredictSlot` and `ObserveSlot` and tests": [
+      {
+        "executionId": "33401bd2-600a-43e1-8700-5a41f3dfb97b",
+        "chatSessionId": "sess_9a66f860-761c-4b8f-9e52-92fd14f13c24",
+        "timestamp": 1794918231824
+      },
+      {
+        "executionId": "33401bd2-600a-43e1-8700-5a41f3dfb97b",
+        "chatSessionId": "sess_9a66f860-761c-4b8f-9e52-92fd14f13c24",
+        "timestamp": 1794918359460
+      }
+    ],
+    "6. Explore slots and result line": [
+      {
+        "executionId": "33401bd2-600a-43e1-8700-5a41f3dfb97b",
+        "chatSessionId": "sess_9a66f860-761c-4b8f-9e52-92fd14f13c24",
+        "timestamp": 1794918359612
+      }
     ]
   }
 }

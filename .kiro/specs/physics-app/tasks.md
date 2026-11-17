@@ -175,7 +175,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/theme-css.test.ts`, then `npm run typecheck`.
     - _Requirements: 6.6, 7.8, 7.9, 7.10, 7.11, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 11.4, 11.9_
 
-- [ ] 6. Explore slots and result line
+- [x] 6. Explore slots and result line
   - [x] 6.1 `PredictionGroup` and tests
     - Create `apps/physics/src/explore/prediction-group.tsx` as in the design: `<fieldset className="hh-physics-prediction">` with a `<legend>` and, for each option, a `div` with a native radio input and a `<label htmlFor>`, one shared `name` taken from `useId`, each input id `<useId>-<option id>`, no option checked while `value` is `null`, no default selection.
     - Create `tests/physics/explore-render.test.tsx` (jsdom) [fixture], first part: `getAllByRole("radio")` count 4 and 3 for the two fixture Lessons; the group has a legend and each radio an accessible name; no radio is checked at first; choosing an option calls `onChange` with its id; changing the choice keeps only the last; options have pairwise different ids; no `a` element.
@@ -188,7 +188,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/explore-render.test.tsx`, then `npm run typecheck`.
     - _Requirements: 5.13, 5.14, 15.1, 15.4, 15.9_
 
-  - [ ] 6.3 `PredictSlot` and `ObserveSlot` and tests
+  - [x] 6.3 `PredictSlot` and `ObserveSlot` and tests
     - Create `predict-slot.tsx` (the `before` circuit and the `PredictionGroup`, reading data through `readExploreData`) and `observe-slot.tsx` (in this order: the explore `Circuit` for `pressed ? "after" : "before"`, the Explore_Action `Button` from `skeleton/react`, and the Observe_Region: a `div` with `aria-live="polite"` and `aria-atomic="true"` always rendered, empty until pressed, then `ResultTable` and `ResultLine`). The circuit sits outside the Observe_Region. A `null` Prediction while pressed throws an `Error`. The press handler only calls `onPress`, so a second press changes nothing. No timer, no effect, no focus change.
     - Extend `tests/physics/explore-render.test.tsx` [fixture]: before the press the Observe_Region exists, has `aria-live="polite"` and no text, and no Result_Line exists; after one press it holds the table and one Result_Line, is the same DOM node, and `document.activeElement` is still the action button; a second press gives the same text and the same element count; with fake timers and 10 seconds advanced without a press the region stays empty and the circuit is unchanged; each option of both Lessons in turn (4 and 3) shows its own label in the Result_Line after the press; the explore circuit has no `aria-live` ancestor and no `role="img"` element is inside the region; the Lesson_1 ammeter shows `displayNumber(ohmCurrent(v, r), d)` before the press; Lesson_1 shows no `W` token and Lesson_2 shows no ammeter; a language switch keeps the Prediction, the pressed flag and the numbers and changes the text only; the pressed-with-no-Prediction case throws.
     - Verify: `npx vitest --run tests/physics/explore-render.test.tsx`, then `npm run typecheck`.

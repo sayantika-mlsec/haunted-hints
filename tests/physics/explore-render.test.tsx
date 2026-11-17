@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { ObserveSlot } from "../../apps/physics/src/explore/observe-slot";
+import { PredictSlot } from "../../apps/physics/src/explore/predict-slot";
+import { ohmCurrent } from "../../apps/physics/src/physics/index";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PredictionGroup } from "../../apps/physics/src/explore/prediction-group";
 import { displayNumber, translate } from "skeleton";
@@ -95,6 +98,8 @@ function fixtureCatalogues(slot: LessonId) {
     ...collectStructuralKeys(),
     ...data.options.map((o) => o.labelKey),
     ...data.outputs.map((o) => o.labelKey),
+    data.legendKey,
+    data.actionKey,
   ];
   return physicsKeyCatalogue(keys);
 }
@@ -221,5 +226,206 @@ describe("ResultLine [fixture]", () => {
     // 6 V across 6 Ω gives 6 x 6 / 6 = 6 W before and after.
     expect(parts[4]).toBe(displayNumber(6, 1) + " W");
     expect(parts[6]).toBe(displayNumber(6, 1) + " W");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// PredictSlot and ObserveSlot
+// ---------------------------------------------------------------------------
+
+type Language = "en" | "bn";
+
+function PredictHarness(props: { slot: LessonId; language: Language }): ReactNode {
+  const [prediction, setPrediction] = useState<string | null>(null);
+  return (
+    <PredictSlot
+      slot={props.slot}
+      data={makeExploreFixture(props.slot)}
+      t={translator(props.slot, props.language)}
+      decimalsFor={decimalsFor}
+      prediction={prediction}
+      onPredict={setPrediction}
+    />
+  );
+}
+
+function ObserveHarness(props: { slot: LessonId; language: Language; prediction: string | null }): ReactNode {
+  const [pressed, setPressed] = useState(false);
+  return (
+    <ObserveSlot
+      slot={props.slot}
+      data={makeExploreFixture(props.slot)}
+      t={translator(props.slot, props.language)}
+      decimalsFor={decimalsFor}
+      prediction={props.prediction}
+      pressed={pressed}
+      onPress={() => setPressed(true)}
+    />
+  );
+}
+
+function actionButton(slot: LessonId, language: Language): HTMLElement {
+  return screen.getByRole("button", { name: translator(slot, language)(makeExploreFixture(slot).actionKey) });
+}
+
+function regionOf(container: HTMLElement): HTMLElement {
+  const region = container.querySelector('[aria-live="polite"]');
+  expect(region).not.toBeNull();
+  return region as HTMLElement;
+}
+
+describe("PredictSlot [fixture]", () => {
+  it("shows the before circuit and the prediction group", () => {
+    // Lesson 1 before: 6 V across 3 Ω gives 6 / 3 = 2 A on the ammeter.
+    const { container } = render(<PredictHarness slot="l1" language="en" />);
+    expect(container.querySelectorAll("svg")).toHaveLength(1);
+    expect(container.querySelector(".hh-circuit__ammeter-text")?.textContent).toBe(
+      displayNumber(ohmCurrent(6, 3), 1) + " A",
+    );
+    expect(screen.getAllByRole("radio")).toHaveLength(4);
+    expect(container.querySelector("[aria-live]")).toBeNull();
+  });
+
+  it("keeps the choice and changes only the text on a language switch", () => {
+    const { container, rerender } = render(<PredictHarness slot="l2" language="en" />);
+    const radios = screen.getAllByRole("radio") as HTMLInputElement[];
+    fireEvent.click(radios[1]);
+    const before = container.textContent;
+    rerender(<PredictHarness slot="l2" language="bn" />);
+    const after = screen.getAllByRole("radio") as HTMLInputElement[];
+    expect(after.map((r) => r.checked)).toEqual([false, true, false]);
+    expect(container.textContent).not.toBe(before);
+  });
+});
+
+describe("ObserveSlot [fixture]", () => {
+  it("has the region before the press, empty, with no Result_Line", () => {
+    const { container } = render(<ObserveHarness slot="l1" language="en" prediction={makeExploreFixture("l1").options[2].id} />);
+    const region = regionOf(container);
+    expect(region.getAttribute("aria-live")).toBe("polite");
+    expect(region.getAttribute("aria-atomic")).toBe("true");
+    expect(region.textContent).toBe("");
+    expect(container.querySelector(".hh-physics-result-line")).toBeNull();
+  });
+
+  it("orders circuit, action button and region, with the circuit outside the region", () => {
+    const { container } = render(<ObserveHarness slot="l1" language="en" prediction={makeExploreFixture("l1").options[2].id} />);
+    const svg = container.querySelector("svg") as Element;
+    const button = actionButton("l1", "en");
+    const region = regionOf(container);
+    expect(svg.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(button.compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(svg.closest("[aria-live]")).toBeNull();
+    expect(region.contains(svg)).toBe(false);
+  });
+
+  it("fills the same region once on the press and keeps focus on the button", () => {
+    const { container } = render(<ObserveHarness slot="l1" language="en" prediction={makeExploreFixture("l1").options[2].id} />);
+    const region = regionOf(container);
+    const button = actionButton("l1", "en");
+    button.focus();
+    fireEvent.click(button);
+    expect(regionOf(container)).toBe(region);
+    expect(region.querySelectorAll("table")).toHaveLength(1);
+    expect(container.querySelectorAll(".hh-physics-result-line")).toHaveLength(1);
+    expect(region.querySelector(".hh-physics-result-line")).not.toBeNull();
+    expect(region.querySelector('[role="img"]')).toBeNull();
+    expect(document.activeElement).toBe(button);
+  });
+
+  it("changes nothing on a second press", () => {
+    const { container } = render(<ObserveHarness slot="l2" language="en" prediction={makeExploreFixture("l2").options[1].id} />);
+    const button = actionButton("l2", "en");
+    fireEvent.click(button);
+    const region = regionOf(container);
+    const text = region.textContent;
+    const count = container.querySelectorAll("*").length;
+    fireEvent.click(button);
+    expect(regionOf(container)).toBe(region);
+    expect(region.textContent).toBe(text);
+    expect(container.querySelectorAll("*").length).toBe(count);
+  });
+
+  it("changes nothing by itself with fake timers", () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<ObserveHarness slot="l1" language="en" prediction={makeExploreFixture("l1").options[2].id} />);
+      const circuitHtml = (container.querySelector("svg") as Element).outerHTML;
+      act(() => {
+        vi.advanceTimersByTime(10_000);
+      });
+      expect(regionOf(container).textContent).toBe("");
+      expect((container.querySelector("svg") as Element).outerHTML).toBe(circuitHtml);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("shows the label of each option in the Result_Line after the press", () => {
+    let checked = 0;
+    for (const slot of ["l1", "l2"] as const) {
+      const data = makeExploreFixture(slot);
+      for (const option of data.options) {
+        const { container, unmount } = render(<ObserveHarness slot={slot} language="en" prediction={option.id} />);
+        fireEvent.click(actionButton(slot, "en"));
+        const spans = container.querySelectorAll(".hh-physics-result-line span");
+        expect((spans[1].textContent ?? "").trim()).toBe(translator(slot, "en")(option.labelKey));
+        unmount();
+        checked += 1;
+      }
+    }
+    // 4 options in Lesson 1 and 3 in Lesson 2.
+    expect(checked).toBe(7);
+  });
+
+  it("shows the Lesson 1 ammeter before the press and no W token", () => {
+    // 6 V across 3 Ω gives 6 / 3 = 2 A.
+    const data = makeExploreFixture("l1");
+    const { container } = render(<ObserveHarness slot="l1" language="en" prediction={data.options[2].id} />);
+    expect(container.querySelector(".hh-circuit__ammeter-text")?.textContent).toBe(displayNumber(ohmCurrent(6, 3), 1) + " A");
+    fireEvent.click(actionButton("l1", "en"));
+    expect(/\bW\b/.test(container.textContent ?? "")).toBe(false);
+  });
+
+  it("shows no ammeter in Lesson 2", () => {
+    const data = makeExploreFixture("l2");
+    const { container } = render(<ObserveHarness slot="l2" language="en" prediction={data.options[1].id} />);
+    expect(container.querySelector(".hh-circuit__ammeter")).toBeNull();
+    fireEvent.click(actionButton("l2", "en"));
+    expect(container.querySelector(".hh-circuit__ammeter")).toBeNull();
+  });
+
+  it("keeps the pressed flag and the numbers on a language switch and changes the text", () => {
+    const data = makeExploreFixture("l1");
+    const { container, rerender } = render(<ObserveHarness slot="l1" language="en" prediction={data.options[2].id} />);
+    fireEvent.click(actionButton("l1", "en"));
+    const cells = (): (string | null)[] => Array.from(container.querySelectorAll("td")).map((c) => c.textContent);
+    const numbers = cells();
+    const text = regionOf(container).textContent;
+    rerender(<ObserveHarness slot="l1" language="bn" prediction={data.options[2].id} />);
+    expect(container.querySelectorAll(".hh-physics-result-line")).toHaveLength(1);
+    expect(cells()).toEqual(numbers);
+    expect(regionOf(container).textContent).not.toBe(text);
+  });
+
+  it("throws when pressed with no Prediction", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      expect(() =>
+        render(
+          <ObserveSlot
+            slot="l1"
+            data={makeExploreFixture("l1")}
+            t={translator("l1", "en")}
+            decimalsFor={decimalsFor}
+            prediction={null}
+            pressed={true}
+            onPress={() => undefined}
+          />,
+        ),
+      ).toThrow();
+    } finally {
+      spy.mockRestore();
+    }
   });
 });
