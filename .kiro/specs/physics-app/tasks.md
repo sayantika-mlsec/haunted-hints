@@ -50,7 +50,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/fixtures.test.ts tests/physics/package-wiring.test.ts`, then `npm run typecheck`.
     - _Requirements: 14.3, 14.4, 14.5_
 
-  - [ ] 2.2 Physics functions and `tests/physics/physics-functions.test.ts` [static]
+  - [x] 2.2 Physics functions and `tests/physics/physics-functions.test.ts` [static]
     - Create `apps/physics/src/physics/guards.ts` with `isFiniteNumber(x)` as `typeof x === "number" && Math.abs(x) < Infinity` (decision o) and two helpers that throw a `RangeError` naming the function and the argument.
     - Create `ohm.ts` (`ohmCurrent`, `ohmVoltage`, `ohmResistance`), `resistance.ts` (`seriesResistance`, `parallelResistance`), `power.ts` (`powerFromVoltageCurrent`, `powerFromCurrentResistance`, `powerFromVoltageResistance`), `energy.ts` (`energyKwh`, `costOfEnergy`) and `index.ts` re-exporting all ten. Formulas and the `RangeError` conditions are in the design's table. No rounding, no formatting, no import from `skeleton`, React or the DOM.
     - Create `tests/physics/physics-functions.test.ts`: one hand-worked example per function in a comment (for example 6 Ω and 3 Ω in parallel give 6 × 3 ÷ (6 + 3) = 18 ÷ 9 = 2 and in series 6 + 3 = 9); each function throws `RangeError` with the function name in the message for `NaN`, `Infinity`, a resistance of 0 or less, a zero divisor and an empty list as it applies; a source-text check that the files in `src/physics/` contain none of `toFixed`, `Math.round`, `Math.floor`, `Math.ceil`, and import nothing from `skeleton`, `react` or `react-dom`.

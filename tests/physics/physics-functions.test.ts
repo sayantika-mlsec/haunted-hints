@@ -1,0 +1,131 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import {
+  costOfEnergy,
+  energyKwh,
+  ohmCurrent,
+  ohmResistance,
+  ohmVoltage,
+  parallelResistance,
+  powerFromCurrentResistance,
+  powerFromVoltageCurrent,
+  powerFromVoltageResistance,
+  seriesResistance,
+} from "../../apps/physics/src/physics/index";
+
+describe("hand-worked examples", () => {
+  it("ohmCurrent: 12 V across 4 Ω -> 12 ÷ 4 = 3 A", () => {
+    expect(ohmCurrent(12, 4)).toBe(3);
+  });
+  it("ohmVoltage: 2 A through 5 Ω -> 2 × 5 = 10 V", () => {
+    expect(ohmVoltage(2, 5)).toBe(10);
+  });
+  it("ohmResistance: 20 V, 4 A -> 20 ÷ 4 = 5 Ω", () => {
+    expect(ohmResistance(20, 4)).toBe(5);
+  });
+  it("seriesResistance: 6 Ω and 3 Ω -> 6 + 3 = 9 Ω", () => {
+    expect(seriesResistance([6, 3])).toBe(9);
+  });
+  it("parallelResistance: 6 Ω and 3 Ω -> 1/(1/6 + 1/3) = 6×3÷(6+3) = 18÷9 = 2 Ω", () => {
+    expect(parallelResistance([6, 3])).toBeCloseTo(2, 12);
+  });
+  it("powerFromVoltageCurrent: 10 V, 2 A -> 10 × 2 = 20 W", () => {
+    expect(powerFromVoltageCurrent(10, 2)).toBe(20);
+  });
+  it("powerFromCurrentResistance: 3 A, 4 Ω -> 3² × 4 = 9 × 4 = 36 W", () => {
+    expect(powerFromCurrentResistance(3, 4)).toBe(36);
+  });
+  it("powerFromVoltageResistance: 12 V, 6 Ω -> 12² ÷ 6 = 144 ÷ 6 = 24 W", () => {
+    expect(powerFromVoltageResistance(12, 6)).toBe(24);
+  });
+  it("energyKwh: 500 W for 4 h -> 500 × 4 ÷ 1000 = 2 kWh", () => {
+    expect(energyKwh(500, 4)).toBe(2);
+  });
+  it("costOfEnergy: 2 kWh at 6 per kWh -> 2 × 6 = 12", () => {
+    expect(costOfEnergy(2, 6)).toBe(12);
+  });
+});
+
+describe("RangeError cases", () => {
+  const bad = [NaN, Infinity, -Infinity];
+  const twoArg: [string, (a: number, b: number) => number][] = [
+    ["ohmCurrent", ohmCurrent],
+    ["ohmVoltage", ohmVoltage],
+    ["ohmResistance", ohmResistance],
+    ["powerFromVoltageCurrent", powerFromVoltageCurrent],
+    ["powerFromCurrentResistance", powerFromCurrentResistance],
+    ["powerFromVoltageResistance", powerFromVoltageResistance],
+    ["energyKwh", energyKwh],
+    ["costOfEnergy", costOfEnergy],
+  ];
+
+  for (const [name, fn] of twoArg) {
+    it(`${name} rejects non-finite arguments`, () => {
+      for (const x of bad) {
+        expect(() => fn(x, 2)).toThrow(RangeError);
+        expect(() => fn(2, x)).toThrow(RangeError);
+        expect(() => fn(x, 2)).toThrow(name);
+      }
+    });
+  }
+
+  const positiveSecond: [string, (a: number, b: number) => number][] = [
+    ["ohmCurrent", ohmCurrent],
+    ["ohmVoltage", ohmVoltage],
+    ["powerFromCurrentResistance", powerFromCurrentResistance],
+    ["powerFromVoltageResistance", powerFromVoltageResistance],
+  ];
+  for (const [name, fn] of positiveSecond) {
+    it(`${name} rejects resistance <= 0`, () => {
+      expect(() => fn(2, 0)).toThrow(RangeError);
+      expect(() => fn(2, -1)).toThrow(name);
+      expect(() => fn(2, 0)).toThrow("resistance");
+    });
+  }
+
+  it("ohmResistance rejects zero current", () => {
+    expect(() => ohmResistance(5, 0)).toThrow(RangeError);
+    expect(() => ohmResistance(5, 0)).toThrow("ohmResistance");
+    expect(() => ohmResistance(5, 0)).toThrow("current");
+  });
+
+  const lists: [string, (r: number[]) => number][] = [
+    ["seriesResistance", seriesResistance],
+    ["parallelResistance", parallelResistance],
+  ];
+  for (const [name, fn] of lists) {
+    it(`${name} rejects empty, non-finite and non-positive items`, () => {
+      expect(() => fn([])).toThrow(RangeError);
+      expect(() => fn([])).toThrow(name);
+      for (const x of [NaN, Infinity, 0, -2]) {
+        expect(() => fn([4, x])).toThrow(RangeError);
+        expect(() => fn([4, x])).toThrow(name);
+      }
+    });
+  }
+});
+
+describe("physics source text", () => {
+  const dir = fileURLToPath(new URL("../../apps/physics/src/physics/", import.meta.url)).replace(/\\/g, "/");
+  const files = readdirSync(dir).filter((f) => f.endsWith(".ts"));
+
+  it("has the expected files", () => {
+    expect(files.sort()).toEqual(
+      ["energy.ts", "guards.ts", "index.ts", "ohm.ts", "power.ts", "resistance.ts"],
+    );
+  });
+
+  for (const file of files) {
+    it(`${file} has no rounding and no skeleton, react or react-dom import`, () => {
+      const text = readFileSync(`${dir}${file}`, "utf8");
+      for (const banned of ["toFixed", "Math.round", "Math.floor", "Math.ceil"]) {
+        expect(text.includes(banned)).toBe(false);
+      }
+      const specifiers = [...text.matchAll(/from\s+["']([^"']+)["']/g)].map((m) => m[1] ?? "");
+      for (const s of specifiers) {
+        expect(/^(skeleton|react|react-dom)(\/|$)/.test(s)).toBe(false);
+      }
+    });
+  }
+});
