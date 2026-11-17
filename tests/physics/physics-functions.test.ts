@@ -89,6 +89,29 @@ describe("series and parallel bounds", () => {
   );
 });
 
+describe("Ohm round trip", () => {
+  // Hand-worked: v = 6, r = 3. Current = 6 ÷ 3 = 2, voltage = 2 × 3 = 6, which equals v.
+  // Count: 8 voltages × 8 resistances = 64 pairs.
+  it(
+    "Feature: physics-app, Property 3: Ohm round trip",
+    { timeout: 120_000 },
+    () => {
+      // Validates: Requirements 3.2, 3.7
+      const tol = 1e-12;
+      let checked = 0;
+      for (const v of GRID) {
+        for (const r of GRID) {
+          const back = ohmVoltage(ohmCurrent(v, r), r);
+          expect(Math.abs(back - v) / Math.abs(v)).toBeLessThanOrEqual(tol);
+          checked += 1;
+        }
+      }
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBe(64);
+    },
+  );
+});
+
 describe("RangeError cases", () => {
   const bad = [NaN, Infinity, -Infinity];
   const twoArg: [string, (a: number, b: number) => number][] = [

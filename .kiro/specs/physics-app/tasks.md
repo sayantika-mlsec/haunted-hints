@@ -69,7 +69,7 @@ Conventions for every task:
     - **Validates: Requirements 3.2, 3.7**
     - Verify: `npx vitest --run tests/physics/physics-functions.test.ts`.
 
-  - [ ] 2.5 Property 3: Ohm round trip
+  - [x] 2.5 Property 3: Ohm round trip
     - Add the test over the 64 pairs of `GRID`: `ohmVoltage(ohmCurrent(v, r), r)` equals `v` within a relative error of 1e-12.
     - **Property 3: Ohm round trip**
     - **Validates: Requirements 3.2, 3.7**

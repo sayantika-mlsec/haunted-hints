@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "2.5 Property 3: Ohm round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1794902664835
+    }
+  },
   "executionHistory": {
     "1.1 Create the `apps/physics` package files and the start-hash parser": [
       {
@@ -78,6 +83,18 @@
         "executionId": "08dcaec6-4b58-4bae-8ccd-838157ec19a2",
         "chatSessionId": "sess_2bcc6888-172c-49f2-a83f-a984f63bfeb8",
         "timestamp": 1794902457954
+      }
+    ],
+    "2.5 Property 3: Ohm round trip": [
+      {
+        "executionId": "83343142-79c2-4252-8338-aa0c9cd68b0f",
+        "chatSessionId": "sess_f5042364-a3b7-42ff-977e-86e13373e615",
+        "timestamp": 1794902622362
+      },
+      {
+        "executionId": "83343142-79c2-4252-8338-aa0c9cd68b0f",
+        "chatSessionId": "sess_f5042364-a3b7-42ff-977e-86e13373e615",
+        "timestamp": 1794902679826
       }
     ]
   }
