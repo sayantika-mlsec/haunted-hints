@@ -13,6 +13,7 @@ import {
   powerFromVoltageResistance,
   seriesResistance,
 } from "../../apps/physics/src/physics/index";
+import { GRID, lists } from "../fixtures/physics";
 
 describe("hand-worked examples", () => {
   it("ohmCurrent: 12 V across 4 Ω -> 12 ÷ 4 = 3 A", () => {
@@ -45,6 +46,28 @@ describe("hand-worked examples", () => {
   it("costOfEnergy: 2 kWh at 6 per kWh -> 2 × 6 = 12", () => {
     expect(costOfEnergy(2, 6)).toBe(12);
   });
+});
+
+describe("series and parallel bounds", () => {
+  // Hand-worked: list [6, 3]. Series = 9 >= max 6. Parallel = 18 ÷ 9 = 2 <= min 3.
+  // Count: 8 + 64 + 512 = 584 lists of length 1 to 3.
+  it(
+    "Feature: physics-app, Property 1: Series is at least the largest, parallel is at most the smallest",
+    { timeout: 120_000 },
+    () => {
+      // Validates: Requirements 3.2, 3.7
+      const tol = 1e-12;
+      let checked = 0;
+      for (const list of lists(1, 3, GRID)) {
+        const max = Math.max(...list);
+        const min = Math.min(...list);
+        expect(seriesResistance(list)).toBeGreaterThanOrEqual(max * (1 - tol));
+        expect(parallelResistance(list)).toBeLessThanOrEqual(min * (1 + tol));
+        checked += 1;
+      }
+      expect(checked).toBe(584);
+    },
+  );
 });
 
 describe("RangeError cases", () => {

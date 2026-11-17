@@ -57,7 +57,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/physics-functions.test.ts`, then `npm run typecheck`.
     - _Requirements: 3.1, 3.2, 3.3, 3.6, 3.8_
 
-  - [ ] 2.3 Property 1: Series is at least the largest, parallel is at most the smallest
+  - [x] 2.3 Property 1: Series is at least the largest, parallel is at most the smallest
     - Add the test to `tests/physics/physics-functions.test.ts` over the 584 lists of `GRID`, with a relative tolerance of 1e-12.
     - **Property 1: Series is at least the largest, parallel is at most the smallest**
     - **Validates: Requirements 3.2, 3.7**

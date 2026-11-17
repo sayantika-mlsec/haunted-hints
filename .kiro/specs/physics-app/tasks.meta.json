@@ -55,6 +55,18 @@
         "chatSessionId": "sess_1494230e-01bb-4403-9ed6-61573731f257",
         "timestamp": 1794901046009
       }
+    ],
+    "2.3 Property 1: Series is at least the largest, parallel is at most the smallest": [
+      {
+        "executionId": "bc98e32a-9cc0-4cfd-a0a3-5d7e71972256",
+        "chatSessionId": "sess_ba23d8e8-482d-4bca-8d8b-83d7d86c7db4",
+        "timestamp": 1794901857300
+      },
+      {
+        "executionId": "bc98e32a-9cc0-4cfd-a0a3-5d7e71972256",
+        "chatSessionId": "sess_ba23d8e8-482d-4bca-8d8b-83d7d86c7db4",
+        "timestamp": 1794902009929
+      }
     ]
   }
 }
