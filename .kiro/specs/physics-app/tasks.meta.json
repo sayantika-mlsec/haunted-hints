@@ -424,6 +424,25 @@
         "chatSessionId": "sess_c5ec5cac-5915-4da2-9af0-3abbe80c2547",
         "timestamp": 1794920683424
       }
+    ],
+    "9.3 Accessibility tests: `tests/physics/a11y.test.tsx`": [
+      {
+        "executionId": "95610cd6-5f34-4c3b-bfa3-432ab5cae14a",
+        "chatSessionId": "sess_fba80940-0e54-413f-ac53-2e5027c4a721",
+        "timestamp": 1794922355989
+      },
+      {
+        "executionId": "95610cd6-5f34-4c3b-bfa3-432ab5cae14a",
+        "chatSessionId": "sess_fba80940-0e54-413f-ac53-2e5027c4a721",
+        "timestamp": 1794922507821
+      }
+    ],
+    "9. App shell": [
+      {
+        "executionId": "95610cd6-5f34-4c3b-bfa3-432ab5cae14a",
+        "chatSessionId": "sess_fba80940-0e54-413f-ac53-2e5027c4a721",
+        "timestamp": 1794922508076
+      }
     ]
   }
 }

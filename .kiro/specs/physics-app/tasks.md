@@ -210,7 +210,7 @@ Conventions for every task:
 - [x] 8. Checkpoint before the app shell
   - Run `npm test` from the repository root (PowerShell). It must exit with code 0, with 0 failures and 0 skipped tests. Ask the user if questions arise.
 
-- [ ] 9. App shell
+- [x] 9. App shell
   - [x] 9.1 Content types, catalogues, decimals, browser file and `tests/physics/app-wiring.test.ts`
     - Create `apps/physics/i18n/en.json` and `apps/physics/i18n/bn.json`, each holding an empty object (`{}`). No text is added here.
     - Create `apps/physics/src/content-types.ts` (`PhysicsContent`, `Session`), `catalogues.ts` (`PHYSICS_CATALOGUES` through static JSON imports cast as in `skeleton/src/i18n.ts`, `mergeOrThrow(parts)` naming each colliding key and Language, `createEngineOrThrow(lesson, catalogues, language)` throwing with the result `code` and, for `config-invalid`, each error path), `decimals.ts` (`DecimalsTable`, `makeDecimalsFor(table)` throwing an `Error` that names an unknown id) and `browser.ts` (the only file in `src/` that names `window`, `location` or `document`: `readStartHash`, `applyDocumentTitle`, `getRootElement` throwing when `#root` is absent).
@@ -226,7 +226,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/app-flow.test.tsx`, then `npm run typecheck`.
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.13, 4.14, 4.15, 4.17, 4.18, 4.19, 5.4, 5.6, 5.16, 8.1, 8.7, 9.8, 9.9, 9.10, 9.12, 11.5, 11.10_
 
-  - [ ] 9.3 Accessibility tests: `tests/physics/a11y.test.tsx`
+  - [x] 9.3 Accessibility tests: `tests/physics/a11y.test.tsx`
     - Create the file (jsdom) [fixture] rendering the fixture App: every control is a native `button`, `input`, `select` or `a` and no element has a `tabindex` above 0; the App adds no `onKeyDown`, `onKeyUp` or `onKeyPress` (source text check on `apps/physics/src`); the Prediction_Group is a `fieldset` with a `legend` and radios with names; the Explore_Action is a native button with an accessible name; heading order in each Phase starts with one `h1` and never skips a level; no `autofocus` and focus does not move on the Explore_Action press; every `svg` has `role="img"` and an accessible name and every child is `aria-hidden`; no `svg` or `role="img"` element has an `aria-live` ancestor in the observe step or in practise; the Observe_Region is the only live region the App adds; `getRootElement` returns the root element of a jsdom document and throws when it is absent; no information is carried by colour alone (the four bulb looks differ by shape and name); the keyboard route uses native element types, `disabled` and `fireEvent` on forms and buttons only.
     - Verify: `npx vitest --run tests/physics/a11y.test.tsx`, then `npm run typecheck`.
     - _Requirements: 5.7, 6.7, 7.15, 11.1, 11.2, 11.3, 11.5, 11.6, 11.7, 11.8, 12.4_
