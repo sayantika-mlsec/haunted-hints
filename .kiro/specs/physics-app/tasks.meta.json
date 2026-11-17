@@ -132,6 +132,25 @@
         "chatSessionId": "sess_04250a72-b5f8-4b03-a76b-ae47ee2bd571",
         "timestamp": 1794903786338
       }
+    ],
+    "2.9 Property 12: Only the exact hash `#lesson-2` starts Lesson_2": [
+      {
+        "executionId": "5679af53-d1f1-46c3-b606-a146ddcc3f40",
+        "chatSessionId": "sess_324fb881-bf08-4e74-aebe-ea2aae833ce3",
+        "timestamp": 1794904030783
+      },
+      {
+        "executionId": "5679af53-d1f1-46c3-b606-a146ddcc3f40",
+        "chatSessionId": "sess_324fb881-bf08-4e74-aebe-ea2aae833ce3",
+        "timestamp": 1794904116474
+      }
+    ],
+    "2. Physics functions": [
+      {
+        "executionId": "5679af53-d1f1-46c3-b606-a146ddcc3f40",
+        "chatSessionId": "sess_324fb881-bf08-4e74-aebe-ea2aae833ce3",
+        "timestamp": 1794904116689
+      }
     ]
   }
 }

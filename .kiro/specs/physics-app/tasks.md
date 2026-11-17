@@ -42,7 +42,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/package-wiring.test.ts`, then `npm run typecheck`, then `npm test` from the root. All must pass with 0 failures and 0 skipped tests.
     - _Requirements: 1.6, 1.7, 1.8, 1.9, 1.10, 1.12, 1.13, 1.14, 14.1, 14.2, 14.3_
 
-- [ ] 2. Physics functions
+- [x] 2. Physics functions
   - [x] 2.1 Grid fixtures in `tests/fixtures/physics.ts`
     - Create the file with required-argument helpers: `GRID` (`[0.5, 1, 2, 3.3, 10, 47, 220, 1000]`), `lists(minLength, maxLength, values)`, `permutations(list)`, `seededStrings(seed, count, alphabet)` (a small deterministic generator, no library).
     - Add a test to `tests/physics/package-wiring.test.ts` that scans `tests/fixtures/physics.ts` and `tests/helpers/*.ts*` for optional parameters (`?:`) and default values in function signatures (a simple text check with in-memory bad and clean sources).
@@ -93,7 +93,7 @@ Conventions for every task:
     - **Validates: Requirements 3.7**
     - Verify: `npx vitest --run tests/physics/physics-functions.test.ts`.
 
-  - [ ] 2.9 Property 12: Only the exact hash `#lesson-2` starts Lesson_2
+  - [x] 2.9 Property 12: Only the exact hash `#lesson-2` starts Lesson_2
     - Create `tests/physics/start-hash.test.ts` [static] with the fixed grid of the design (empty, `#`, `#lesson-1`, `#Lesson-2`, `#lesson-2 `, `lesson-2`, `#lesson-2/`, `#lesson-22`, `#lesson-2?x=1`, `##lesson-2`, `#l2`, `#lesson-2`) plus 200 strings from `seededStrings` with a fixed seed over the alphabet `#lesson-2/?x= LESON`. Only the exact string `#lesson-2` gives `"l2"`. Also assert that `start-hash.ts` has no import.
     - **Property 12: Only the exact hash `#lesson-2` starts Lesson_2**
     - **Validates: Requirements 4.14, 4.15, 4.16**
