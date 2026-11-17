@@ -31,6 +31,18 @@
         "chatSessionId": "sess_13e18fc6-133d-41fc-9266-c7785546e5e7",
         "timestamp": 1794900156285
       }
+    ],
+    "2.1 Grid fixtures in `tests/fixtures/physics.ts`": [
+      {
+        "executionId": "29acf72f-3c68-41ca-a708-e63e4357ea11",
+        "chatSessionId": "sess_11f892b8-3632-4b6d-ac80-78f880433aab",
+        "timestamp": 1794900477453
+      },
+      {
+        "executionId": "29acf72f-3c68-41ca-a708-e63e4357ea11",
+        "chatSessionId": "sess_11f892b8-3632-4b6d-ac80-78f880433aab",
+        "timestamp": 1794900540227
+      }
     ]
   }
 }

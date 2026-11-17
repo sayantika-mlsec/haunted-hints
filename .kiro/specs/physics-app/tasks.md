@@ -43,7 +43,7 @@ Conventions for every task:
     - _Requirements: 1.6, 1.7, 1.8, 1.9, 1.10, 1.12, 1.13, 1.14, 14.1, 14.2, 14.3_
 
 - [ ] 2. Physics functions
-  - [ ] 2.1 Grid fixtures in `tests/fixtures/physics.ts`
+  - [x] 2.1 Grid fixtures in `tests/fixtures/physics.ts`
     - Create the file with required-argument helpers: `GRID` (`[0.5, 1, 2, 3.3, 10, 47, 220, 1000]`), `lists(minLength, maxLength, values)`, `permutations(list)`, `seededStrings(seed, count, alphabet)` (a small deterministic generator, no library).
     - Add a test to `tests/physics/package-wiring.test.ts` that scans `tests/fixtures/physics.ts` and `tests/helpers/*.ts*` for optional parameters (`?:`) and default values in function signatures (a simple text check with in-memory bad and clean sources).
     - Create `tests/physics/fixtures.test.ts` [static]: `lists(1, 3, GRID)` has 8 + 64 + 512 = 584 entries (comment shows the sum); `permutations` of three distinct items has 6 entries; `seededStrings` gives the same output for the same seed and a different output for a different seed.

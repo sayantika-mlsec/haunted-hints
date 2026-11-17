@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { strip } from "../helpers/scan";
 
 const thisFile = fileURLToPath(new URL(import.meta.url)).replace(/\\/g, "/");
 const repoRoot = thisFile.slice(0, thisFile.lastIndexOf("/tests/") + 1);
@@ -151,6 +152,61 @@ describe("tests/physics files", () => {
     for (const file of files.filter((f) => f.endsWith(".test.tsx"))) {
       const firstLine = readText(`${testsDir}${file}`).split(/\r?\n/)[0];
       expect(firstLine, file).toBe("// @vitest-environment jsdom");
+    }
+  });
+});
+
+// Text check for optional parameters and default values in function
+// signatures. A parameter list is a bracket pair followed by an optional
+// return type and then `=>` or `{`, and not led by a control keyword.
+function optionalParameterOffences(text: string): string[] {
+  const { code } = strip(text);
+  const found: string[] = [];
+  for (let open = code.indexOf("("); open !== -1; open = code.indexOf("(", open + 1)) {
+    let depth = 0;
+    let close = open;
+    for (; close < code.length; close++) {
+      if (code[close] === "(") depth++;
+      else if (code[close] === ")" && --depth === 0) break;
+    }
+    if (close >= code.length) continue;
+    const before = code.slice(0, open).match(/([\w$]+)\s*$/)?.[1] ?? "";
+    if (["if", "for", "while", "switch", "catch", "with"].includes(before)) continue;
+    const after = code.slice(close + 1);
+    if (!/^\s*(?::[^={};]*)?\s*(=>|\{)/.test(after)) continue;
+    const params = code.slice(open + 1, close);
+    if (/\?\s*:/.test(params)) found.push(`optional parameter in (${params.trim()})`);
+    if (/(?<![=!<>])=(?![=>])/.test(params)) found.push(`default value in (${params.trim()})`);
+  }
+  return found;
+}
+
+describe("fixture and helper signatures", () => {
+  it("flags optional parameters and default values in bad sources", () => {
+    expect(optionalParameterOffences("export function f(a: number, b?: string): void {}")).toHaveLength(1);
+    expect(optionalParameterOffences("export const g = (a: number, b = 2) => a + b;")).toHaveLength(1);
+  });
+
+  it("accepts clean sources", () => {
+    const clean = [
+      "export function f(a: number, b: string): void { if (a > 1) { return; } }",
+      "export const g = (a: number, cb: (x: number) => number): number => cb(a);",
+      "export const h = (list: number[]) => list.map((v) => v === 1);",
+    ].join("\n");
+    expect(optionalParameterOffences(clean)).toEqual([]);
+  });
+
+  it("has none in tests/physics fixtures or tests/helpers", () => {
+    const helpersDir = `${repoRoot}tests/helpers/`;
+    const paths = [
+      `${repoRoot}tests/fixtures/physics.ts`,
+      ...readdirSync(helpersDir)
+        .filter((f) => /\.tsx?$/.test(f))
+        .map((f) => `${helpersDir}${f}`),
+    ];
+    expect(paths.length).toBeGreaterThan(1);
+    for (const path of paths) {
+      expect(optionalParameterOffences(readText(path)), path).toEqual([]);
     }
   });
 });
