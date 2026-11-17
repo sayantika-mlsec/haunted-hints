@@ -397,3 +397,50 @@ describe("PractiseCircuit", () => {
     }
   });
 });
+
+// Feature: physics-app, Property 14: The bulb node is replaced exactly when the Budget_Remaining changes
+// Validates: Requirements 7.6, 7.16
+describe("PractiseCircuit bulb node replacement", () => {
+  const COMMANDS = ["correct", "wrong", "rejected", "language"] as const;
+
+  // Hand-worked: 4 commands, length 3, so 4^3 = 64 sequences. Each is run from a fresh
+  // engine in the first Step of fx-series (answer 10 Ω, budget 5, so no sequence ends it
+  // by budget). Each of the 3 commands is checked, so 64 x 3 = 192 checks.
+  test(
+    "Feature: physics-app, Property 14: The bulb node is replaced exactly when the Budget_Remaining changes",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+      let replaced = 0;
+      let kept = 0;
+      for (let code = 0; code < 64; code++) {
+        const sequence = [code >> 4, (code >> 2) & 3, code & 3].map((i) => COMMANDS[i]);
+        const rig = mount("fx-series", 5);
+        let language: "en" | "bn" = "en";
+        for (const command of sequence) {
+          const nodeBefore = bulbOf(rig);
+          const budgetBefore = rig.engine.getState().budgetRemaining;
+          run(() => {
+            if (command === "correct") rig.engine.submit("10", OMEGA);
+            else if (command === "wrong") rig.engine.submit("1000", OMEGA);
+            else if (command === "rejected") rig.engine.submit("", OMEGA);
+            else {
+              language = language === "en" ? "bn" : "en";
+              rig.engine.setLanguage(language);
+            }
+          });
+          const budgetChanged = rig.engine.getState().budgetRemaining !== budgetBefore;
+          expect(bulbOf(rig) !== nodeBefore).toBe(budgetChanged);
+          if (budgetChanged) replaced++;
+          else kept++;
+          checked++;
+        }
+        cleanup();
+      }
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBe(192);
+      expect(replaced).toBeGreaterThan(0);
+      expect(kept).toBeGreaterThan(0);
+    },
+  );
+});
