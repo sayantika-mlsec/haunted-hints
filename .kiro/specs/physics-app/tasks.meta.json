@@ -326,6 +326,18 @@
         "chatSessionId": "sess_867de198-e8c9-492f-85e7-a76bbff5dea3",
         "timestamp": 1794917563256
       }
+    ],
+    "6.2 `ResultTable` and `ResultLine` and tests": [
+      {
+        "executionId": "3789a448-c3bf-4ca8-8575-313f3f9da140",
+        "chatSessionId": "sess_ee63093d-6ca0-487e-9b62-82eb0910128b",
+        "timestamp": 1794917820490
+      },
+      {
+        "executionId": "3789a448-c3bf-4ca8-8575-313f3f9da140",
+        "chatSessionId": "sess_ee63093d-6ca0-487e-9b62-82eb0910128b",
+        "timestamp": 1794917924480
+      }
     ]
   }
 }

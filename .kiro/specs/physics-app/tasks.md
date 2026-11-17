@@ -182,7 +182,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/explore-render.test.tsx`, then `npm run typecheck`.
     - _Requirements: 5.3, 5.5, 5.6, 11.1, 11.2_
 
-  - [ ] 6.2 `ResultTable` and `ResultLine` and tests
+  - [x] 6.2 `ResultTable` and `ResultLine` and tests
     - Create `result-table.tsx` (`<table>` with the three column header keys and one row per `data.outputs` entry; each value cell is `displayNumber(value, decimalsFor(output.id))`, a space and the unit) and `result-line.tsx` (one `<p className="hh-physics-result-line">` with the spans in the design's order: predicted key, option label key, observed key, the summary output's label key (decision ae), before value and unit, the "to" key, after value and unit, the match or no-match key). The sentence is a row of parts built from keys and `displayNumber` only. `matched` is `option.id === selectOutcome(...)`.
     - Extend `tests/physics/explore-render.test.tsx` [fixture]: table rows and cells equal `displayNumber(value, decimals)` plus unit (hand-worked from 6 V and 3 Ω: 6 V and 12 V, 2 A and 4 A); the Result_Line has the parts in the design's order in `en` and `bn`, and holds the translated summary label between the observed part and the first number; the match part is chosen by the Outcome_Function (match for the `ratio` 2 option, no-match for another); the keys used by the line contain no word of the English scoring-word list (`wrong`, `incorrect`, `mistake`, `fail`, whole word, case-insensitive) in the fixture catalogue; the Bengali list is added with the content pack; every number comes from `displayNumber`.
     - Verify: `npx vitest --run tests/physics/explore-render.test.tsx`, then `npm run typecheck`.
