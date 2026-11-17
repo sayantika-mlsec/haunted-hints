@@ -99,7 +99,7 @@ Conventions for every task:
     - **Validates: Requirements 4.14, 4.15, 4.16**
     - Verify: `npx vitest --run tests/physics/start-hash.test.ts`, then `npm run typecheck`.
 
-- [ ] 3. Explore data, validators and formulas
+- [x] 3. Explore data, validators and formulas
   - [x] 3.1 Explore types, plain-JSON check and `validateExploreData`
     - Create `apps/physics/src/explore/types.ts` with the Explore_Data types of the design (`ExpectRelation`, `ExploreQuantity`, `ExploreOption`, `ExploreOutput`, `ExploreBulb`, `ExploreCircuit`, `ExploreData`) and the `EXPLORE_IDS` constant of fixed quantity and output ids per slot.
     - Create `plain-json.ts` (`isPlainJson`: numbers, strings, booleans, `null`, arrays, plain objects; no function, no `undefined`, no class instance, no cycle) and `read-data.ts` (`validateExploreData(data, slot)` returning error paths, `readExploreData` throwing an `Error` that lists every path, `exploreKeys(data)`), with every check listed in the design's Explore_Data section: plain JSON, field shapes, id sets equal to the fixed sets with no duplicate, bulb quantity and ammeter references, option id pattern, option counts 4 and 3, `expect.kind` per slot, `summaryOutputId`, bulb counts per circuit (1 and 1, 1 and 2), at most 3 bulbs, `ammeterOutputId` equal to `l1-out-current` for `l1` and `null` for `l2`, non-empty unit strings without U+2126.
@@ -120,7 +120,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/explore-model.test.ts`, then `npm run typecheck`.
     - _Requirements: 15.2, 15.3_
 
-  - [ ] 3.4 Property 13: The Outcome_Function picks exactly one option
+  - [x] 3.4 Property 13: The Outcome_Function picks exactly one option
     - Add the test to `tests/physics/explore-model.test.ts` [fixture]: Lesson_1 over 6 voltages (1, 3, 6, 9, 12, 230) × 6 resistances (1, 2, 3, 10, 100, 470) = 36 inputs, Lesson_2 over 4 voltages (3, 6, 12, 230) × 4 × 4 resistances (1, 6, 10, 100) = 64 inputs. Each input selects exactly one option, the `ratio` 2 option for Lesson_1 and the `same` option for Lesson_2. Plus the 2 broken option lists per Lesson, which must throw an `Error` naming the slot.
     - **Property 13: The Outcome_Function picks exactly one option**
     - **Validates: Requirements 5.11, 5.12, 15.2, 15.3**

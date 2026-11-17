@@ -303,3 +303,72 @@ describe("selectOutcome", () => {
     expect(() => selectOutcome("l2", data, computeExplore("l2", data))).toThrowError(/l2.*0/);
   });
 });
+
+function withInputs(slot: LessonId, inputs: readonly number[]): ReturnType<typeof makeExploreFixture> {
+  const data = makeExploreFixture(slot);
+  inputs.forEach((value, index) => {
+    data.quantities[index].value = value;
+  });
+  return data;
+}
+
+describe("selectOutcome picks exactly one option", () => {
+  it("Feature: physics-app, Property 13: The Outcome_Function picks exactly one option", { timeout: 120_000 }, () => {
+    // Hand-worked example, Lesson 1 with V = 12 V and R = 10 Ω:
+    //   current before = 12 ÷ 10 = 1.2 A, after = (2 × 12) ÷ 10 = 2.4 A, ratio = 2.4 ÷ 1.2 = 2.
+    //   Only the option with `ratio` 2 (l1-opt-3) matches; 0.5, 1 and 4 do not.
+    // Lesson 2 with V = 6 V and bulbs of 6 Ω and 10 Ω:
+    //   first bulb power before = 6² ÷ 6 = 6 W, after = 6² ÷ 6 = 6 W (ideal battery, branch unchanged).
+    //   Only `same` (l2-opt-2) matches.
+    // Grid sizes: Lesson 1 has 6 × 6 = 36 inputs, Lesson 2 has 4 × 4 × 4 = 64 inputs.
+    const l1Voltages = [1, 3, 6, 9, 12, 230];
+    const l1Resistances = [1, 2, 3, 10, 100, 470];
+    const l2Voltages = [3, 6, 12, 230];
+    const l2Resistances = [1, 6, 10, 100];
+
+    let checked = 0;
+    for (const v of l1Voltages) {
+      for (const r of l1Resistances) {
+        const data = withInputs("l1", [v, r]);
+        expect(selectOutcome("l1", data, computeExplore("l1", data))).toBe("l1-opt-3");
+        checked += 1;
+      }
+    }
+    expect(checked).toBe(36);
+
+    for (const v of l2Voltages) {
+      for (const r1 of l2Resistances) {
+        for (const r2 of l2Resistances) {
+          const data = withInputs("l2", [v, r1, r2]);
+          expect(selectOutcome("l2", data, computeExplore("l2", data))).toBe("l2-opt-2");
+          checked += 1;
+        }
+      }
+    }
+    expect(checked).toBe(100);
+
+    // Broken option lists: two matches and no match, in each Lesson. Each throws an Error naming the slot.
+    const twoL1 = makeExploreFixture("l1");
+    twoL1.options[3].expect = { kind: "ratio", value: 2 };
+    const noneL1 = makeExploreFixture("l1");
+    noneL1.options[2].expect = { kind: "ratio", value: 3 };
+    const twoL2 = makeExploreFixture("l2");
+    twoL2.options[0].expect = { kind: "compare", relation: "same" };
+    const noneL2 = makeExploreFixture("l2");
+    noneL2.options[1].expect = { kind: "compare", relation: "greater" };
+    const broken: [LessonId, ReturnType<typeof makeExploreFixture>][] = [
+      ["l1", twoL1],
+      ["l1", noneL1],
+      ["l2", twoL2],
+      ["l2", noneL2],
+    ];
+    for (const [slot, data] of broken) {
+      const values = computeExplore(slot, data);
+      expect(() => selectOutcome(slot, data, values)).toThrowError(Error);
+      expect(() => selectOutcome(slot, data, values)).toThrowError(new RegExp(slot));
+      checked += 1;
+    }
+    expect(checked).toBe(104);
+    expect(checked).toBeGreaterThan(0);
+  });
+});
