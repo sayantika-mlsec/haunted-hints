@@ -3,7 +3,9 @@
 // default value and no optional marker.
 // ---------------------------------------------------------------------------
 
-import { mergeCatalogues } from "skeleton";
+import { mergeCatalogues, sharedCatalogues } from "skeleton";
+import type { PhysicsContent } from "../../apps/physics/src/content-types";
+import { exploreKeys } from "../../apps/physics/src/explore/read-data";
 import type { Catalogues, Command, GivenValue, LessonConfig, ProblemConfig, State, StepConfig } from "skeleton";
 import type { DecimalsFor } from "skeleton/react";
 import type { CircuitTable } from "../../apps/physics/src/practise/practise-circuit-model";
@@ -269,6 +271,108 @@ export function makeFixtureCircuitCase(): FixtureCircuitCase {
   ]);
   if (!merged.ok) throw new Error("key collision in the circuit fixture catalogues");
   return { lesson, table, decimalsFor, catalogues: merged.catalogues };
+}
+
+// ---------------------------------------------------------------------------
+// App fixtures. Test values and marker text only.
+// ---------------------------------------------------------------------------
+
+/** Every catalogue key a Lesson_Config names (engine message keys excluded), without repeats. */
+export function collectLessonKeys(lesson: LessonConfig): string[] {
+  const keys = new Set<string>();
+  for (const phase of [lesson.predict, lesson.observe, lesson.explain]) {
+    phase.keys.forEach((k) => keys.add(k));
+  }
+  for (const p of lesson.problems) {
+    p.assumptionKeys.forEach((k) => keys.add(k));
+    p.givens.forEach((g) => keys.add(g.labelKey));
+    for (const s of p.steps) {
+      keys.add(s.promptKey);
+      keys.add(s.hint1Key);
+      keys.add(s.hint2Key);
+      keys.add(s.hint3Key);
+      keys.add(s.solutionKey);
+      for (const m of s.misconceptions) {
+        keys.add(m.nameKey);
+        keys.add(m.reasonKey);
+      }
+    }
+  }
+  return [...keys];
+}
+
+/**
+ * Two fixture Lessons (`l1` with two Problems, `l2` with three), their merged
+ * catalogues, the circuit table and a decimals function that returns 0.
+ * Hand-worked answers: 4 Ω + 6 Ω in series is 10 Ω; 6 Ω and 3 Ω in parallel is
+ * 6 × 3 ÷ (6 + 3) = 2 Ω; 6 V across 3 Ω is 6 ÷ 3 = 2 A.
+ */
+export function makeFixtureContent(): PhysicsContent {
+  const OMEGA = "\u03A9";
+  const singleProblem = (id: string): ProblemConfig =>
+    fixtureProblem(id, [fixtureGiven(`${id}-g1`, 6, "V")], [fixtureStep(`${id}-s1`, 2, "A")]);
+  const seriesProblem = (id: string): ProblemConfig =>
+    fixtureProblem(
+      id,
+      [fixtureGiven(`${id}-g1`, 4, OMEGA), fixtureGiven(`${id}-g2`, 6, OMEGA)],
+      [fixtureStep(`${id}-s1`, 10, OMEGA)],
+    );
+  const parallelProblem = (id: string): ProblemConfig =>
+    fixtureProblem(
+      id,
+      [fixtureGiven(`${id}-g1`, 6, OMEGA), fixtureGiven(`${id}-g2`, 3, OMEGA)],
+      [fixtureStep(`${id}-s1`, 2, OMEGA)],
+    );
+  const lesson1: LessonConfig = {
+    id: "l1",
+    predict: { keys: ["fixture.l1.predict.1"], data: makeExploreFixture("l1") },
+    observe: { keys: ["fixture.l1.observe.1"], data: makeExploreFixture("l1") },
+    explain: { keys: ["fixture.l1.explain.1"] },
+    problems: [singleProblem("fx1-single"), seriesProblem("fx1-series")],
+  };
+  const lesson2: LessonConfig = {
+    id: "l2",
+    predict: { keys: ["fixture.l2.predict.1"], data: makeExploreFixture("l2") },
+    observe: { keys: ["fixture.l2.observe.1"], data: makeExploreFixture("l2") },
+    explain: { keys: ["fixture.l2.explain.1"] },
+    problems: [singleProblem("fx2-single"), seriesProblem("fx2-series"), parallelProblem("fx2-parallel")],
+  };
+  const table: Record<string, CircuitTable[string]> = {};
+  const addTo = (id: string, entry: CircuitTable[string]): void => {
+    table[id] = entry;
+  };
+  for (const prefix of ["fx1", "fx2"]) {
+    addTo(`${prefix}-single`, { arrangement: "single", bulbs: [{ kind: "unknown" }] });
+    addTo(`${prefix}-series`, {
+      arrangement: "series",
+      bulbs: [
+        { kind: "given", givenId: `${prefix}-series-g1` },
+        { kind: "given", givenId: `${prefix}-series-g2` },
+      ],
+    });
+  }
+  addTo("fx2-parallel", {
+    arrangement: "parallel",
+    bulbs: [
+      { kind: "given", givenId: "fx2-parallel-g1" },
+      { kind: "given", givenId: "fx2-parallel-g2" },
+    ],
+  });
+  const keys = new Set<string>(collectStructuralKeys());
+  for (const lesson of [lesson1, lesson2]) {
+    collectLessonKeys(lesson).forEach((k) => keys.add(k));
+  }
+  for (const slot of ["l1", "l2"] as const) {
+    exploreKeys(makeExploreFixture(slot)).forEach((k) => keys.add(k));
+  }
+  const merged = mergeCatalogues([physicsKeyCatalogue([...keys]), sharedCatalogues]);
+  if (!merged.ok) throw new Error("key collision in the app fixture catalogues");
+  return {
+    lessons: { l1: lesson1, l2: lesson2 },
+    catalogues: merged.catalogues,
+    circuitTable: table,
+    decimalsFor: () => 0,
+  };
 }
 
 /**

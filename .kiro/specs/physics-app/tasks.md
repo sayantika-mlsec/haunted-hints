@@ -218,7 +218,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/app-wiring.test.ts`, then `npm run typecheck`.
     - _Requirements: 4.10, 4.11, 8.2, 8.4, 9.1, 9.2, 9.5, 12.4, 12.5_
 
-  - [ ] 9.2 `PhysicsApp`, app fixtures and `tests/physics/app-flow.test.tsx`
+  - [x] 9.2 `PhysicsApp`, app fixtures and `tests/physics/app-flow.test.tsx`
     - Add to `tests/fixtures/physics.ts`: `makeFixtureContent()` (two fixture Lessons whose ids are `l1` and `l2`, fixture catalogues merged with `sharedCatalogues`, the circuit table, `decimalsFor`; with Lesson_1 holding two Problems and Lesson_2 three, using test values and marker text only) and `collectLessonKeys(lesson)`.
     - Create `tests/helpers/physics-app.tsx` with required-argument `renderPhysicsApp({ content, startHash, strict })` (returns spies for `applyTitle` and `readStartHash`), `answerStep(lesson, problemId, stepId, language)` and `driveLesson(content, slot)`.
     - Create `apps/physics/src/app.tsx` as in the design: `PhysicsApp({ content, readStartHash, applyTitle })` holding `Session`, Prediction and pressed flag in React state; `createSession(content, slot, language)`; lazy initialisers (decision c); the `useLayoutEffect` title effect (decision d); the same mounted `AppRoot`, `LanguageToggle`, the four screens and `PractisePanel` for every engine; `nextDisabled` for the predict and observe screens; `h1` with the title key; the `div.hh-physics-practise` wrapper (decision t) with `PractiseCircuit` before `PractisePanel`; the Lesson_2 `Button` in the Completed_Screen slot in Lesson_1 only. No effect moves focus, no `hashchange` listener, no storage. It imports no CSS (decision q).

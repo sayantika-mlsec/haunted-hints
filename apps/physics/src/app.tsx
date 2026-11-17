@@ -1,0 +1,102 @@
+import { useLayoutEffect, useState } from "react";
+import type { ReactNode } from "react";
+import type { Language } from "skeleton";
+import {
+  AppRoot,
+  Button,
+  CompletedScreen,
+  ExplainScreen,
+  LanguageToggle,
+  ObserveScreen,
+  PredictScreen,
+  PractisePanel,
+  useTranslate,
+} from "skeleton/react";
+import { createEngineOrThrow } from "./catalogues";
+import type { PhysicsContent, Session } from "./content-types";
+import { ObserveSlot } from "./explore/observe-slot";
+import { PredictSlot } from "./explore/predict-slot";
+import { KEYS } from "./keys";
+import { PractiseCircuit } from "./practise/practise-circuit";
+import { startLessonId } from "./start-hash";
+import type { LessonId } from "./start-hash";
+
+export interface PhysicsAppProps {
+  content: PhysicsContent;
+  readStartHash: () => string;
+  applyTitle: (title: string) => void;
+}
+
+function createSession(content: PhysicsContent, slot: LessonId, language: Language): Session {
+  const lesson = content.lessons[slot];
+  return { slot, lesson, engine: createEngineOrThrow(lesson, content.catalogues, language) };
+}
+
+export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppProps): ReactNode {
+  const [session, setSession] = useState<Session>(() =>
+    createSession(content, startLessonId(readStartHash()), "en"),
+  );
+  const [prediction, setPrediction] = useState<string | null>(null);
+  const [pressed, setPressed] = useState(false);
+  const { slot, lesson, engine } = session;
+  const t = useTranslate(engine, content.catalogues);
+  const title = t(KEYS.app.title);
+  useLayoutEffect(() => {
+    applyTitle(title);
+  }, [applyTitle, title]);
+  const startLesson2 = (): void => {
+    setSession(createSession(content, "l2", engine.getState().language));
+    setPrediction(null);
+    setPressed(false);
+  };
+  return (
+    <AppRoot engine={engine}>
+      <h1>{title}</h1>
+      <LanguageToggle engine={engine} catalogues={content.catalogues} />
+      <PredictScreen engine={engine} catalogues={content.catalogues} nextDisabled={prediction === null}>
+        {(ctx) => (
+          <PredictSlot
+            slot={slot}
+            data={ctx.data}
+            t={t}
+            decimalsFor={content.decimalsFor}
+            prediction={prediction}
+            onPredict={setPrediction}
+          />
+        )}
+      </PredictScreen>
+      <ObserveScreen engine={engine} catalogues={content.catalogues} nextDisabled={!pressed}>
+        {(ctx) => (
+          <ObserveSlot
+            slot={slot}
+            data={ctx.data}
+            t={t}
+            decimalsFor={content.decimalsFor}
+            prediction={prediction}
+            pressed={pressed}
+            onPress={() => setPressed(true)}
+          />
+        )}
+      </ObserveScreen>
+      <ExplainScreen engine={engine} catalogues={content.catalogues} />
+      <div className="hh-physics-practise">
+        <PractiseCircuit
+          engine={engine}
+          catalogues={content.catalogues}
+          lesson={lesson}
+          table={content.circuitTable}
+          decimalsFor={content.decimalsFor}
+        />
+        <PractisePanel
+          engine={engine}
+          catalogues={content.catalogues}
+          lesson={lesson}
+          decimalsFor={content.decimalsFor}
+        />
+      </div>
+      <CompletedScreen engine={engine} catalogues={content.catalogues}>
+        {slot === "l1" ? <Button onClick={startLesson2}>{t(KEYS.completed.startLesson2)}</Button> : null}
+      </CompletedScreen>
+    </AppRoot>
+  );
+}
