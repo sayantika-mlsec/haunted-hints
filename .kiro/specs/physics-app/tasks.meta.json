@@ -443,6 +443,18 @@
         "chatSessionId": "sess_fba80940-0e54-413f-ac53-2e5027c4a721",
         "timestamp": 1794922508076
       }
+    ],
+    "10.1 App scan: `tests/helpers/app-scan.ts` and `tests/physics/app-source.test.ts` [static]": [
+      {
+        "executionId": "c3bba63e-9276-481c-8bd3-6896457ae06f",
+        "chatSessionId": "sess_e304a55c-2034-48b8-96e7-a8015d02eb50",
+        "timestamp": 1794923058865
+      },
+      {
+        "executionId": "c3bba63e-9276-481c-8bd3-6896457ae06f",
+        "chatSessionId": "sess_e304a55c-2034-48b8-96e7-a8015d02eb50",
+        "timestamp": 1794923292503
+      }
     ]
   }
 }
