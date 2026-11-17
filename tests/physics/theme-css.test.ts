@@ -1,0 +1,288 @@
+import { describe, expect, test } from "vitest";
+import { contrastRatio, cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
+
+// Text checks on apps/physics/src/physics.css (R6.6, R7.8-R7.11, R10, R11.4, R11.9).
+
+const css = readTextFile("../../apps/physics/src/physics.css", import.meta.url);
+const stripped = css.replace(/\/\*[\s\S]*?\*\//g, "");
+const blocks = cssBlocks(css);
+const rootBlocks = blocks.filter((b) => b.selector === ".hh-root");
+const rootDecls = new Map(declarationsOf(rootBlocks[0].body));
+
+const THEME_PROPERTIES = [
+  "--hh-color-background",
+  "--hh-color-surface",
+  "--hh-color-text",
+  "--hh-color-muted-text",
+  "--hh-color-primary",
+  "--hh-color-on-primary",
+  "--hh-color-secondary",
+  "--hh-color-on-secondary",
+  "--hh-color-border",
+  "--hh-color-focus-ring",
+  "--hh-font-family",
+  "--hh-font-size-base",
+  "--hh-space-unit",
+  "--hh-radius",
+  "--hh-border-width",
+];
+
+const EXTRA_PROPERTIES = [
+  "--hh-physics-circuit-background",
+  "--hh-physics-bulb-outline",
+  "--hh-physics-bulb-glass-dark",
+  "--hh-physics-bulb-glass-lit",
+  "--hh-physics-bulb-glow",
+];
+
+const NAMED_COLOURS = [
+  "black", "white", "red", "green", "blue", "yellow", "orange", "purple", "pink", "brown",
+  "gray", "grey", "silver", "gold", "navy", "teal", "aqua", "cyan", "magenta", "lime",
+  "maroon", "olive", "fuchsia", "indigo", "violet", "crimson", "coral", "salmon", "tan",
+  "beige", "ivory", "khaki", "lavender", "turquoise", "tomato", "orchid", "plum", "azure",
+];
+
+const BENGALI_FAMILIES = ["Nirmala UI", "Noto Sans Bengali", "Vrinda", "Shonar Bangla", "Lohit Bengali"];
+const GENERIC_FAMILIES = ["sans-serif", "serif", "system-ui", "monospace"];
+
+const SHARED_CLASSES = [
+  "hh-result",
+  "hh-result__correct",
+  "hh-revealed",
+  "hh-revealed__marker",
+  "hh-revealed__label",
+  "hh-revealed__prompt",
+  "hh-revealed__solution",
+  "hh-revealed__answer",
+  "hh-revealed__answer-label",
+  "hh-revealed__answer-value",
+  "hh-revealed__answer-unit",
+  "hh-worked",
+];
+
+const APP_CLASSES = [
+  "hh-circuit",
+  "hh-circuit__wire",
+  "hh-circuit__battery",
+  "hh-circuit__battery-label",
+  "hh-circuit__ammeter",
+  "hh-bulb__glass",
+  "hh-bulb__glow",
+  "hh-bulb__filament",
+  "hh-bulb__filament-half",
+  "hh-bulb__ray",
+  "hh-bulb__ray--outer",
+  "hh-bulb__base",
+  "hh-bulb__label",
+  "hh-bulb--lit",
+  "hh-bulb--bright",
+  "hh-physics-title",
+  "hh-physics-practise",
+  "hh-physics-prediction",
+  "hh-physics-prediction__option",
+  "hh-physics-observe",
+  "hh-physics-observe__region",
+  "hh-physics-results",
+  "hh-physics-result-line",
+  "hh-physics-circuit-wrap",
+];
+
+function value(name: string): string {
+  const v = rootDecls.get(name);
+  if (v === undefined) throw new Error("missing " + name);
+  return v;
+}
+
+function hasRule(className: string): boolean {
+  const pattern = new RegExp("\\." + className + "(?![\\w-])");
+  return blocks.some((b) => pattern.test(b.selector));
+}
+
+const FLICKER = "hh-bulb--flicker";
+
+describe("physics.css theme", () => {
+  test("one .hh-root block defines the fifteen shared and five extra properties", () => {
+    expect(rootBlocks).toHaveLength(1);
+    for (const name of [...THEME_PROPERTIES, ...EXTRA_PROPERTIES]) {
+      expect(rootDecls.has(name), name).toBe(true);
+    }
+  });
+
+  test("colour properties are six-digit hex", () => {
+    const colours = THEME_PROPERTIES.filter((n) => n.startsWith("--hh-color-")).concat(EXTRA_PROPERTIES);
+    for (const name of colours) {
+      expect(value(name), name).toMatch(/^#[0-9a-f]{6}$/i);
+    }
+  });
+
+  test("contrast: text pairs at least 4.5, border, focus ring and outline at least 3", () => {
+    const bg = value("--hh-color-background");
+    const surface = value("--hh-color-surface");
+    const text = value("--hh-color-text");
+    const muted = value("--hh-color-muted-text");
+    // Black on white is (1 + 0.05) ÷ (0 + 0.05) = 21.
+    expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 10);
+    const atLeast45: Array<[string, string, string]> = [
+      ["text on background", text, bg],
+      ["on-primary on primary", value("--hh-color-on-primary"), value("--hh-color-primary")],
+      ["on-secondary on secondary", value("--hh-color-on-secondary"), value("--hh-color-secondary")],
+      ["muted text on background", muted, bg],
+      ["text on surface", text, surface],
+      ["muted text on surface", muted, surface],
+    ];
+    for (const [label, fg, back] of atLeast45) {
+      expect(contrastRatio(fg, back), label).toBeGreaterThanOrEqual(4.5);
+    }
+    const atLeast3: Array<[string, string, string]> = [
+      ["border on background", value("--hh-color-border"), bg],
+      ["border on surface", value("--hh-color-border"), surface],
+      ["focus ring on background", value("--hh-color-focus-ring"), bg],
+      ["focus ring on surface", value("--hh-color-focus-ring"), surface],
+      ["bulb outline on circuit background", value("--hh-physics-bulb-outline"), value("--hh-physics-circuit-background")],
+    ];
+    for (const [label, fg, back] of atLeast3) {
+      expect(contrastRatio(fg, back), label).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  test("no literal colour outside .hh-root", () => {
+    const others = blocks.filter((b) => b.selector !== ".hh-root" && !b.selector.startsWith("@keyframes"));
+    expect(others.length).toBeGreaterThan(0);
+    for (const b of others) {
+      for (const [prop, val] of declarationsOf(b.body)) {
+        const rest = val.replace(/var\([^)]*\)/g, "");
+        expect(rest, `${b.selector}: ${prop}`).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
+        for (const word of rest.toLowerCase().match(/[a-z]+/g) ?? []) {
+          expect(NAMED_COLOURS, `${b.selector}: ${prop}`).not.toContain(word);
+        }
+      }
+    }
+  });
+
+  test("font stack has a Bengali-capable family and ends in a generic family", () => {
+    const families = value("--hh-font-family")
+      .split(",")
+      .map((f) => f.trim().replace(/^"|"$/g, ""));
+    expect(families.some((f) => BENGALI_FAMILIES.includes(f))).toBe(true);
+    expect(GENERIC_FAMILIES).toContain(families[families.length - 1]);
+  });
+
+  test("no @font-face, @import, url( or web address", () => {
+    expect(stripped).not.toMatch(/@font-face|@import|url\(/i);
+    expect(css).not.toMatch(/https?:\/\//i);
+  });
+
+  test("border width is at least 2px", () => {
+    const m = /^(\d+(?:\.\d+)?)px$/.exec(value("--hh-border-width"));
+    expect(m).not.toBeNull();
+    expect(Number(m?.[1])).toBeGreaterThanOrEqual(2);
+  });
+
+  test("no px in any font-size", () => {
+    for (const b of blocks) {
+      for (const [prop, val] of declarationsOf(b.body)) {
+        if (prop === "font-size") expect(val, b.selector).not.toMatch(/px/);
+      }
+    }
+  });
+
+  test("sizes outside .hh-root use rem, em or the space unit", () => {
+    // Allowed exceptions: the focus ring (3px) and the dasharray, which is unitless.
+    for (const b of blocks.filter((x) => x.selector !== ".hh-root" && !x.selector.includes(":focus-visible"))) {
+      for (const [prop, val] of declarationsOf(b.body)) {
+        const rest = val.replace(/var\([^)]*\)/g, "");
+        expect(rest, `${b.selector}: ${prop}`).not.toMatch(/\d\s*px\b/);
+      }
+    }
+  });
+});
+
+describe("physics.css focus", () => {
+  test("no outline removal without a replacement", () => {
+    expect(stripped).not.toMatch(/outline\s*:\s*(none|0)\b/);
+  });
+
+  test("radio inputs have a focus ring of at least 2px with an offset of at least 2px", () => {
+    const rule = blocks.filter((b) => b.selector === '.hh-root input[type="radio"]:focus-visible');
+    expect(rule).toHaveLength(1);
+    const d = new Map(declarationsOf(rule[0].body));
+    const outline = /^(\d+(?:\.\d+)?)px solid var\(--hh-color-focus-ring\)$/.exec(d.get("outline") ?? "");
+    const offset = /^(\d+(?:\.\d+)?)px$/.exec(d.get("outline-offset") ?? "");
+    expect(outline).not.toBeNull();
+    expect(offset).not.toBeNull();
+    expect(Number(outline?.[1])).toBeGreaterThanOrEqual(2);
+    expect(Number(offset?.[1])).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe("physics.css flicker", () => {
+  const flickerBlocks = blocks.filter((b) => b.selector.includes(FLICKER) && b.media === null);
+  const animated = flickerBlocks.find((b) => declarationsOf(b.body).some(([p]) => p === "animation-name"));
+
+  test("duration, count and delay stay within the limits", () => {
+    expect(animated).toBeDefined();
+    const d = new Map(declarationsOf(animated?.body ?? ""));
+    const duration = /^(\d+(?:\.\d+)?)s$/.exec(d.get("animation-duration") ?? "");
+    const delay = /^(\d+(?:\.\d+)?)s$/.exec(d.get("animation-delay") ?? "");
+    const count = d.get("animation-iteration-count") ?? "";
+    expect(count).not.toMatch(/infinite/);
+    expect(count).toMatch(/^\d+$/);
+    expect(duration).not.toBeNull();
+    expect(delay).not.toBeNull();
+    const seconds = Number(duration?.[1]);
+    const total = seconds * Number(count) + Number(delay?.[1]);
+    expect(seconds).toBeGreaterThanOrEqual(0.34);
+    // 0.4 × 6 + 0 = 2.4, at most 3.
+    expect(total).toBeLessThanOrEqual(3);
+    expect(total).toBeCloseTo(2.4, 10);
+    expect(stripped).not.toMatch(/infinite/);
+  });
+
+  test("the reduced-motion block turns the flicker animation off", () => {
+    const reduced = blocks.filter((b) => b.media !== null && /prefers-reduced-motion\s*:\s*reduce/.test(b.media));
+    const rule = reduced.find((b) => b.selector.includes(FLICKER));
+    expect(rule).toBeDefined();
+    const d = new Map(declarationsOf(rule?.body ?? ""));
+    expect(d.get("animation")).toBe("none");
+  });
+
+  test("animation only on flicker selectors, no transition, one @keyframes", () => {
+    for (const b of blocks.filter((x) => !x.selector.startsWith("@keyframes"))) {
+      const hasAnimation = declarationsOf(b.body).some(([p]) => p.startsWith("animation"));
+      if (hasAnimation) expect(b.selector).toContain(FLICKER);
+    }
+    expect(stripped).not.toMatch(/transition/);
+    expect(stripped.match(/@keyframes/g) ?? []).toHaveLength(1);
+    expect(stripped).toMatch(/@keyframes hh-flicker/);
+  });
+
+  test("the glow has base opacity 0, and the flicker glass is dashed", () => {
+    const glow = blocks.find((b) => b.selector === ".hh-bulb__glow");
+    expect(new Map(declarationsOf(glow?.body ?? "")).get("opacity")).toBe("0");
+    const glass = blocks.find((b) => b.selector === ".hh-bulb--flicker .hh-bulb__glass");
+    expect(new Map(declarationsOf(glass?.body ?? "")).has("stroke-dasharray")).toBe(true);
+  });
+});
+
+describe("physics.css classes", () => {
+  test("every shared and app class has a rule", () => {
+    for (const name of [...SHARED_CLASSES, ...APP_CLASSES]) {
+      expect(hasRule(name), name).toBe(true);
+    }
+    expect(hasRule("hh-bulb--flicker")).toBe(true);
+  });
+
+  test("text classes are never hidden and add no generated content", () => {
+    const text = SHARED_CLASSES.concat(["hh-physics-result-line", "hh-bulb__label", "hh-circuit__battery-label"]);
+    for (const name of text) {
+      const pattern = new RegExp("\\." + name + "(?![\\w-])");
+      for (const b of blocks.filter((x) => pattern.test(x.selector))) {
+        for (const [prop, val] of declarationsOf(b.body)) {
+          expect(prop, `${name}`).not.toBe("content");
+          if (prop === "display") expect(val, name).not.toBe("none");
+          if (prop === "visibility") expect(val, name).not.toBe("hidden");
+        }
+      }
+    }
+  });
+});

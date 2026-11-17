@@ -1,0 +1,251 @@
+/* Theme and layout for the physics app. */
+/* The .hh-root block is the only place with a literal colour. */
+
+.hh-root {
+  --hh-color-background: #1a1423;
+  --hh-color-surface: #2a2036;
+  --hh-color-text: #f5f0e8;
+  --hh-color-muted-text: #c9bfd6;
+  --hh-color-primary: #ff9a3c;
+  --hh-color-on-primary: #1a1423;
+  --hh-color-secondary: #3d2f52;
+  --hh-color-on-secondary: #f5f0e8;
+  --hh-color-border: #9b8bb4;
+  --hh-color-focus-ring: #ffd23f;
+  --hh-font-family: system-ui, "Segoe UI", "Nirmala UI", "Noto Sans Bengali", "Vrinda", sans-serif;
+  --hh-font-size-base: 1rem;
+  --hh-space-unit: 0.5rem;
+  --hh-radius: 0.375rem;
+  --hh-border-width: 2px;
+  --hh-physics-circuit-background: #0f0b16;
+  --hh-physics-bulb-outline: #f5f0e8;
+  --hh-physics-bulb-glass-dark: #3d2f52;
+  --hh-physics-bulb-glass-lit: #ffe9a8;
+  --hh-physics-bulb-glow: #ffd23f;
+  background: var(--hh-color-background);
+  color: var(--hh-color-text);
+  font-family: var(--hh-font-family);
+  font-size: var(--hh-font-size-base);
+}
+
+/* Focus ring for the prediction radio buttons. */
+.hh-root input[type="radio"]:focus-visible {
+  outline: 3px solid var(--hh-color-focus-ring);
+  outline-offset: 3px;
+}
+
+/* App layout */
+.hh-physics-title {
+  margin: var(--hh-space-unit) 0;
+  font-size: 2em;
+  color: var(--hh-color-primary);
+}
+.hh-physics-practise {
+  display: block;
+  margin: var(--hh-space-unit) 0;
+}
+.hh-physics-prediction {
+  margin: var(--hh-space-unit) 0;
+  padding: var(--hh-space-unit);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  color: var(--hh-color-text);
+}
+.hh-physics-prediction__option {
+  display: flex;
+  align-items: center;
+  gap: var(--hh-space-unit);
+  margin: var(--hh-space-unit) 0;
+}
+.hh-physics-observe {
+  display: block;
+  margin: var(--hh-space-unit) 0;
+}
+.hh-physics-observe__region {
+  margin: var(--hh-space-unit) 0;
+  padding: var(--hh-space-unit);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  background: var(--hh-color-surface);
+  color: var(--hh-color-text);
+}
+.hh-physics-results {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--hh-color-text);
+}
+.hh-physics-results th,
+.hh-physics-results td {
+  padding: var(--hh-space-unit);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  text-align: left;
+}
+.hh-physics-result-line {
+  margin: var(--hh-space-unit) 0;
+  font-weight: bold;
+  color: var(--hh-color-text);
+}
+.hh-physics-circuit-wrap {
+  display: block;
+  margin: var(--hh-space-unit) 0;
+}
+
+/* Circuit */
+.hh-circuit {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  background: var(--hh-physics-circuit-background);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+}
+.hh-circuit__wires,
+.hh-circuit__wire {
+  fill: none;
+  stroke: var(--hh-physics-bulb-outline);
+  stroke-width: 0.125rem;
+}
+.hh-circuit__battery,
+.hh-circuit__ammeter {
+  fill: none;
+  stroke: var(--hh-physics-bulb-outline);
+  stroke-width: 0.125rem;
+}
+.hh-circuit__battery-body,
+.hh-circuit__ammeter-body {
+  fill: var(--hh-physics-circuit-background);
+  stroke: var(--hh-physics-bulb-outline);
+  stroke-width: 0.125rem;
+}
+.hh-circuit__battery-label,
+.hh-circuit__ammeter-text {
+  fill: var(--hh-physics-bulb-outline);
+  stroke: none;
+  font-size: 0.75rem;
+}
+
+/* Bulb */
+.hh-bulb__glass {
+  fill: var(--hh-physics-bulb-glass-dark);
+  stroke: var(--hh-physics-bulb-outline);
+  stroke-width: 0.125rem;
+}
+.hh-bulb--lit .hh-bulb__glass {
+  fill: var(--hh-physics-bulb-glass-lit);
+}
+.hh-bulb--flicker .hh-bulb__glass {
+  stroke-dasharray: 4 3;
+}
+.hh-bulb__glow {
+  fill: var(--hh-physics-bulb-glow);
+  opacity: 0;
+}
+.hh-bulb__filament,
+.hh-bulb__filament-half {
+  fill: none;
+  stroke: var(--hh-physics-bulb-outline);
+  stroke-width: 0.125rem;
+}
+.hh-bulb__ray {
+  stroke: var(--hh-physics-bulb-outline);
+  stroke-width: 0.125rem;
+}
+.hh-bulb__ray--outer {
+  stroke-dasharray: 2 2;
+}
+.hh-bulb--bright .hh-bulb__glass {
+  stroke-width: 0.25rem;
+}
+.hh-bulb__base {
+  fill: var(--hh-physics-bulb-glass-dark);
+  stroke: var(--hh-physics-bulb-outline);
+  stroke-width: 0.125rem;
+}
+.hh-bulb__label {
+  fill: var(--hh-physics-bulb-outline);
+  stroke: none;
+  font-size: 0.75rem;
+}
+
+/* Flicker: 0.4 s per cycle, 6 cycles, no delay. */
+.hh-bulb--flicker .hh-bulb__glow {
+  animation-name: hh-flicker;
+  animation-duration: 0.4s;
+  animation-timing-function: steps(1, end);
+  animation-delay: 0s;
+  animation-iteration-count: 6;
+}
+
+@keyframes hh-flicker {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-bulb--flicker .hh-bulb__glow {
+    animation: none;
+  }
+}
+
+/* Shared classes that ui.css leaves unstyled */
+.hh-result {
+  color: var(--hh-color-text);
+}
+.hh-result__correct {
+  font-weight: bold;
+  color: var(--hh-color-text);
+}
+.hh-revealed {
+  color: var(--hh-color-text);
+}
+.hh-revealed__marker {
+  font-weight: bold;
+  margin-right: var(--hh-space-unit);
+  color: var(--hh-color-muted-text);
+}
+.hh-revealed__label {
+  font-weight: bold;
+  color: var(--hh-color-text);
+}
+.hh-revealed__prompt {
+  margin: var(--hh-space-unit) 0;
+  color: var(--hh-color-text);
+}
+.hh-revealed__solution {
+  margin: var(--hh-space-unit) 0;
+  padding-left: var(--hh-space-unit);
+  border-left: var(--hh-border-width) solid var(--hh-color-border);
+  color: var(--hh-color-text);
+}
+.hh-revealed__answer {
+  margin: var(--hh-space-unit) 0;
+  color: var(--hh-color-text);
+}
+.hh-revealed__answer-label {
+  margin-right: var(--hh-space-unit);
+  color: var(--hh-color-muted-text);
+}
+.hh-revealed__answer-value {
+  font-weight: bold;
+  color: var(--hh-color-text);
+}
+.hh-revealed__answer-unit {
+  margin-left: 0.25em;
+  color: var(--hh-color-muted-text);
+}
+.hh-worked {
+  margin: var(--hh-space-unit) 0;
+  padding: var(--hh-space-unit);
+  border: var(--hh-border-width) dashed var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  background: var(--hh-color-surface);
+  color: var(--hh-color-text);
+}
