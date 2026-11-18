@@ -15,8 +15,8 @@ Rules that apply to every task:
 
 ## Tasks
 
-- [ ] 1. Core theme (npm test stays green)
-  - [ ] 1.1 Create `skeleton/theme.css` base and wire it into the Physics app
+- [x] 1. Core theme (npm test stays green)
+  - [x] 1.1 Create `skeleton/theme.css` base and wire it into the Physics app
     - Create `skeleton/theme.css` with: `html`/`body` background and zero body margin; `.hh-root` column (`min-height: 100vh` then `100dvh`, `max-width: 48rem`, centred, side padding of twice `--hh-space-unit`, `box-sizing: border-box`, `isolation: isolate`); orange `accent-color` on radios and checkboxes; checkbox `:focus-visible` outline of at least 3px with offset of at least 3px.
     - Add the `.hh-root::before` rule (`position: fixed`, `inset: 0`, `z-index: -1`, `pointer-events: none`) with the moon, two cobwebs and mist as `data:image/svg+xml` backgrounds. Use flat `fill`/`stroke` with `fill-opacity`/`stroke-opacity` only: moon 0.2, cobwebs 0.2, mist 0.2. No gradient, `opacity=` or `style=` in any image.
     - Add the `hh-pumpkin` class: `::before` with empty `content`, `em` sizing, `pointer-events: none`, original pumpkin SVG.
@@ -28,13 +28,13 @@ Rules that apply to every task:
     - Stop rule: if any of these would have to change, or the alias fails, or `npm run build` fails, stop and report the test, the assertion and the reason here. Change nothing in the test.
     - _Requirements: 1.1-1.11, 2.1-2.8, 3.1-3.5, 4.1-4.3, 7.1-7.4, 8.1-8.3_
 
-  - [ ] 1.2 Write the static theme test
+  - [x] 1.2 Write the static theme test
     - Create `tests/theme-static.test.tsx` (first line `// @vitest-environment jsdom`). Read `skeleton/theme.css` and check: no `@import`; no `@font-face`; no `outline: none` or `outline: 0`; every `url()` starts with `data:image/svg+xml`; every class selector starts with `hh-`; every `content` value is the empty string; after percent-decoding, no `<text`, `<title`, `<desc`, `href`, `xlink:href`, `<script`, `<foreignObject`.
     - Tests added: `tests/theme-static.test.tsx`. Existing_Tests that must keep passing: the whole existing suite, unchanged.
     - Stop rule: if any existing test would have to change, stop and say so here.
     - _Requirements: 9.1, 9.7, 9.8_
 
-  - [ ] 1.3 Write the contrast test
+  - [x] 1.3 Write the contrast test
     - Create `tests/theme-contrast.test.ts`. Read `skeleton/theme.css` with `readTextFile` from `tests/helpers/css.ts`. Extract the `.hh-root::before` rule, decode each image, and fail on a gradient, `opacity=` or `style=`. For every shape read `fill` with `fill-opacity` and `stroke` with `stroke-opacity`, skipping `none` (a missing opacity counts as 1). Assert every opacity is at most 0.4, and that the blend over `#1a1423` keeps a contrast of at least 4.5 to 1 for both `#f5f0e8` and `#ff9a3c`.
     - Put the hand-worked example in a comment: moon `#f3e9c6` at 0.2 gives blend (69.4, 62.6, 67.6), L 0.05203, text 9.07 and orange 4.87.
     - If reading fills from the file proves too fragile, remove the automatic check of every decoration and both text colours, add the hand-check line "Decoration contrast" to task 5.1, and record that choice in this task.

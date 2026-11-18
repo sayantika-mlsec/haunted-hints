@@ -1,0 +1,78 @@
+// @vitest-environment jsdom
+import { describe, expect, it } from "vitest";
+import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
+
+// Text checks on skeleton/theme.css. jsdom has no layout, so the file text is read.
+
+const raw = readTextFile("../skeleton/theme.css", import.meta.url);
+const css = raw.replace(/\/\*[\s\S]*?\*\//g, "");
+const blocks = cssBlocks(raw);
+
+// Every url("...") argument in the file.
+function urlArguments(): string[] {
+  const out: string[] = [];
+  for (const m of css.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)"']*))\s*\)/g)) {
+    out.push((m[1] ?? m[2] ?? m[3] ?? "").trim());
+  }
+  return out;
+}
+
+describe("theme.css static rules", () => {
+  it("has no @import", () => {
+    expect(css).not.toMatch(/@import/i);
+  });
+
+  it("has no @font-face", () => {
+    expect(css).not.toMatch(/@font-face/i);
+  });
+
+  it("never removes the focus outline", () => {
+    // "outline: none" and "outline: 0" (with optional space, !important or a unit) are both failures.
+    expect(css).not.toMatch(/outline\s*:\s*(none|0(?![.\d]))/i);
+    expect(css).not.toMatch(/outline-style\s*:\s*none/i);
+  });
+
+  it("uses only inline SVG data URLs in url()", () => {
+    const urls = urlArguments();
+    // The file has images, so an empty list would mean the scan found nothing.
+    expect(urls.length).toBeGreaterThan(0);
+    for (const u of urls) {
+      expect(u.startsWith("data:image/svg+xml")).toBe(true);
+    }
+  });
+
+  it("starts every class selector with hh-", () => {
+    const classes: string[] = [];
+    for (const block of blocks) {
+      // Only the selector text is scanned, so dots inside values are not read as classes.
+      for (const m of block.selector.matchAll(/\.(-?[A-Za-z_][\w-]*)/g)) classes.push(m[1]);
+    }
+    expect(classes.length).toBeGreaterThan(0);
+    for (const name of classes) {
+      expect(name.startsWith("hh-")).toBe(true);
+    }
+  });
+
+  it("sets every content value to the empty string", () => {
+    const values: string[] = [];
+    for (const block of blocks) {
+      for (const [property, value] of declarationsOf(block.body)) {
+        if (property === "content") values.push(value);
+      }
+    }
+    expect(values.length).toBeGreaterThan(0);
+    for (const value of values) {
+      expect(value).toMatch(/^(""|'')$/);
+    }
+  });
+
+  it("has no text, links or scripts inside the decoded images", () => {
+    const forbidden = ["<text", "<title", "<desc", "href", "xlink:href", "<script", "<foreignobject"];
+    for (const u of urlArguments()) {
+      const decoded = decodeURIComponent(u).toLowerCase();
+      for (const word of forbidden) {
+        expect(decoded.includes(word), word + " in " + decoded).toBe(false);
+      }
+    }
+  });
+});

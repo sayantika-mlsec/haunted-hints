@@ -1,0 +1,58 @@
+/* Shared Halloween look: page background, centred column, backdrop art and the pumpkin icon. */
+
+html,
+body {
+  margin: 0;
+  background: var(--hh-color-background, #1a1423);
+}
+
+/* The content column. */
+.hh-root {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-inline: calc(var(--hh-space-unit, 0.5rem) * 2);
+  isolation: isolate;
+}
+
+/* Form controls. */
+.hh-root input[type="radio"],
+.hh-root input[type="checkbox"] {
+  accent-color: var(--hh-color-primary, #ff9a3c);
+}
+
+.hh-root input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--hh-color-focus-ring, #ffd23f);
+  outline-offset: 3px;
+}
+
+/* Backdrop art: moon, two cobwebs and mist. It sits above the root background and below the content. */
+.hh-root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M62 8A42 42 0 1 0 92 70A34 34 0 0 1 62 8Z' fill='%23f3e9c6' fill-opacity='0.2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23d8cce8' stroke-opacity='0.2' stroke-width='1'%3E%3Cpath d='M0 0L100 0M0 0L90 40M0 0L65 65M0 0L40 90M0 0L0 100'/%3E%3Cpath d='M28 0Q22 14 10 28M52 0Q42 28 20 52M76 0Q62 42 30 76M100 0Q80 60 40 100'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23d8cce8' stroke-opacity='0.2' stroke-width='1'%3E%3Cpath d='M100 0L0 0M100 0L10 40M100 0L35 65M100 0L60 90M100 0L100 100'/%3E%3Cpath d='M72 0Q78 14 90 28M48 0Q58 28 80 52M24 0Q38 42 70 76M0 0Q20 60 60 100'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80'%3E%3Cpath d='M0 80L0 50Q30 30 60 48T120 46T180 48T240 50L240 80Z' fill='%238a63c7' fill-opacity='0.2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat-x;
+  background-position: right 8% top 5%, left top, right top, left bottom;
+  background-size: 6rem 6rem, 9rem 9rem, 9rem 9rem, 24rem 8rem;
+}
+
+/* Pumpkin icon: add the class to a title to put a small pumpkin before it. */
+.hh-pumpkin::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.15em;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M46 22Q46 10 56 6L60 12Q54 16 54 22Z' fill='%23558b2f'/%3E%3Cellipse cx='30' cy='58' rx='24' ry='32' fill='%23e8791a'/%3E%3Cellipse cx='70' cy='58' rx='24' ry='32' fill='%23e8791a'/%3E%3Cellipse cx='50' cy='58' rx='20' ry='34' fill='%23ff9a3c'/%3E%3Cpath d='M36 48L44 58L28 58ZM64 48L72 58L56 58ZM34 72Q50 86 66 72L60 68L50 76L40 68Z' fill='%231a1423'/%3E%3C/svg%3E") no-repeat center / contain;
+}
