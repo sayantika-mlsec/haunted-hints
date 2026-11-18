@@ -261,7 +261,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/content-structure.test.ts tests/physics/content-formulas.test.ts`, then `npm run typecheck`.
     - _Requirements: 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.10, 2.11, 2.12, 2.13, 3.4, 3.5_
 
-  - [ ] 11.3 Problem `energy-1`
+  - [x] 11.3 Problem `energy-1`
     - Add `energy-1` (ids, units `W`, `kWh`, `₹` U+20B9 and `₹/kWh`, Steps, checks) to the Problem list, with `assumptionKeys` equal to exactly `["physics.assumption.energy-1.1"]` (neither shared key), and its entries to the formula tables.
     - Extend the tests of the previous task: the list now holds exactly the five (id, `problemType`) pairs `ohm-1`/`ohm`, `series-1`/`series`, `parallel-1`/`parallel`, `power-1`/`power`, `energy-1`/`energy` in that order; the energy, cost and tariff unit strings of `energy-1` equal exactly `kWh`, `\u20B9` and `\u20B9/kWh`; for the four other Problems both shared keys are in `assumptionKeys`, and for `energy-1` the list equals exactly `["physics.assumption.energy-1.1"]`; rendering Practise for each Problem shows the assumption texts of its own `assumptionKeys` (both shared texts for the four, only its own text and neither shared text for `energy-1`); formula-table entries for every Step and check of `energy-1`.
     - Verify: `npx vitest --run tests/physics/content-structure.test.ts tests/physics/content-formulas.test.ts`, then `npm run typecheck`.

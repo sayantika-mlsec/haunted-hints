@@ -286,5 +286,85 @@ export const POWER_1: ProblemConfig = {
   ],
 };
 
-/** The Problem list, in Lesson order. */
-export const PROBLEMS: ProblemConfig[] = [OHM_1, SERIES_1, PARALLEL_1, POWER_1];
+/** Energy and cost: a house bulb on mains. */
+export const ENERGY_1: ProblemConfig = {
+  id: "energy-1",
+  problemType: "energy",
+  givens: [
+    { id: "energy-1-g1", labelKey: "physics.energy-1-g1.label", value: 100, unit: "W" },
+    { id: "energy-1-g2", labelKey: "physics.energy-1-g2.label", value: 5, unit: "h" },
+    { id: "energy-1-g3", labelKey: "physics.energy-1-g3.label", value: 30, unit: null },
+    { id: "energy-1-g4", labelKey: "physics.energy-1-g4.label", value: 8, unit: "\u20B9/kWh" },
+  ],
+  assumptionKeys: [ASSUMPTION_KEYS.energy1],
+  budget: DEMO_BUDGET,
+  steps: [
+    {
+      id: "energy-1-s1",
+      promptKey: "physics.energy-1-s1.prompt",
+      answer: { value: 0.5, unit: "kWh" },
+      tolerance: { kind: "absolute", value: 0.01 },
+      hint1Key: "physics.energy-1-s1.hint1",
+      hint2Key: "physics.energy-1-s1.hint2",
+      hint3Key: "physics.energy-1-s1.hint3",
+      misconceptions: [
+        {
+          id: "energy-1-s1-m1",
+          wrongAnswer: 500,
+          nameKey: "physics.energy-1-s1-m1.name",
+          reasonKey: "physics.energy-1-s1-m1.reason",
+        },
+        {
+          id: "energy-1-s1-m2",
+          wrongAnswer: 20,
+          nameKey: "physics.energy-1-s1-m2.name",
+          reasonKey: "physics.energy-1-s1-m2.reason",
+        },
+      ],
+      solutionKey: "physics.energy-1-s1.solution",
+    },
+    {
+      id: "energy-1-s2",
+      promptKey: "physics.energy-1-s2.prompt",
+      answer: { value: 15, unit: "kWh" },
+      tolerance: { kind: "absolute", value: 0.01 },
+      hint1Key: "physics.energy-1-s2.hint1",
+      hint2Key: "physics.energy-1-s2.hint2",
+      hint3Key: "physics.energy-1-s2.hint3",
+      misconceptions: [
+        {
+          id: "energy-1-s2-m1",
+          wrongAnswer: 30.5,
+          nameKey: "physics.energy-1-s2-m1.name",
+          reasonKey: "physics.energy-1-s2-m1.reason",
+        },
+      ],
+      solutionKey: "physics.energy-1-s2.solution",
+    },
+    {
+      id: "energy-1-s3",
+      promptKey: "physics.energy-1-s3.prompt",
+      answer: { value: 120, unit: "\u20B9" },
+      tolerance: { kind: "absolute", value: 0.01 },
+      hint1Key: "physics.energy-1-s3.hint1",
+      hint2Key: "physics.energy-1-s3.hint2",
+      hint3Key: "physics.energy-1-s3.hint3",
+      misconceptions: [
+        {
+          id: "energy-1-s3-m1",
+          wrongAnswer: 23,
+          nameKey: "physics.energy-1-s3-m1.name",
+          reasonKey: "physics.energy-1-s3-m1.reason",
+        },
+        {
+          id: "energy-1-s3-m2",
+          wrongAnswer: 1.875,
+          nameKey: "physics.energy-1-s3-m2.name",
+          reasonKey: "physics.energy-1-s3-m2.reason",
+        },
+      ],
+      solutionKey: "physics.energy-1-s3.solution",
+    },
+  ],
+};/** The Problem list, in Lesson order. */
+export const PROBLEMS: ProblemConfig[] = [OHM_1, SERIES_1, PARALLEL_1, POWER_1, ENERGY_1];

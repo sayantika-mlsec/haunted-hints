@@ -10,6 +10,7 @@ const EXPECTED_TYPES: Record<string, string> = {
   "series-1": "series",
   "parallel-1": "parallel",
   "power-1": "power",
+  "energy-1": "energy",
 };
 
 const PROBLEM_SOURCE = readFileSync(
@@ -20,12 +21,13 @@ const PROBLEM_SOURCE = readFileSync(
 const OHM_SIGN = "\u2126";
 
 describe("problem content structure", () => {
-  it("lists the four problems in order with their problem types", () => {
+  it("lists the five problems in order with their problem types", () => {
     expect(PROBLEMS.map((p) => [p.id, p.problemType])).toEqual([
       ["ohm-1", "ohm"],
       ["series-1", "series"],
       ["parallel-1", "parallel"],
       ["power-1", "power"],
+      ["energy-1", "energy"],
     ]);
     for (const p of PROBLEMS) expect(p.problemType).toBe(EXPECTED_TYPES[p.id]);
   });
@@ -36,7 +38,9 @@ describe("problem content structure", () => {
       expect(p.givens.length).toBeGreaterThan(0);
       for (const g of p.givens) {
         expect(Math.abs(g.value) < Infinity).toBe(true);
-        expect(typeof g.unit).toBe("string");
+        // Only the count of lamps (energy-1-g3) has no unit.
+        if (g.id === "energy-1-g3") expect(g.unit).toBeNull();
+        else expect(typeof g.unit).toBe("string");
         expect(g.labelKey.startsWith("physics.")).toBe(true);
       }
       expect(p.steps.length).toBeGreaterThan(0);
@@ -105,8 +109,8 @@ describe("problem content structure", () => {
     expect(new Set(seen).size).toBe(seen.length);
   });
 
-  it("lists both shared assumption keys", () => {
-    for (const p of PROBLEMS) {
+  it("lists both shared assumption keys on the four circuit problems", () => {
+    for (const p of PROBLEMS.filter((x) => x.id !== "energy-1")) {
       expect(p.assumptionKeys).toContain(ASSUMPTION_KEYS.idealBattery);
       expect(p.assumptionKeys).toContain(ASSUMPTION_KEYS.constantResistance);
       expect(p.assumptionKeys).toEqual([
@@ -116,6 +120,20 @@ describe("problem content structure", () => {
     }
   });
 
+  it("lists only its own assumption key on energy-1", () => {
+    const energy = PROBLEMS.find((x) => x.id === "energy-1");
+    expect(energy?.assumptionKeys).toEqual(["physics.assumption.energy-1.1"]);
+    expect(energy?.assumptionKeys).not.toContain(ASSUMPTION_KEYS.idealBattery);
+    expect(energy?.assumptionKeys).not.toContain(ASSUMPTION_KEYS.constantResistance);
+  });
+  it("gives energy-1 the exact energy, cost and tariff unit strings", () => {
+    const energy = PROBLEMS.find((x) => x.id === "energy-1");
+    expect(energy?.steps[0]?.answer.unit).toBe("kWh");
+    expect(energy?.steps[1]?.answer.unit).toBe("kWh");
+    expect(energy?.steps[2]?.answer.unit).toBe("\u20B9");
+    expect(energy?.givens[3]?.unit).toBe("\u20B9/kWh");
+    expect(energy?.givens[2]?.unit).toBeNull();
+  });
   it("gives every step an absolute tolerance of 0.01", () => {
     for (const p of PROBLEMS) {
       for (const s of p.steps) expect(s.tolerance).toEqual({ kind: "absolute", value: 0.01 });
@@ -171,6 +189,20 @@ describe("problem content structure", () => {
           ["power-1-s1", 6, "W", [["power-1-s1-m1", 24]]],
           ["power-1-s2", 24, "\u03A9", [["power-1-s2-m1", 6]]],
           ["power-1-s3", 1.5, "W", [["power-1-s3-m1", 3], ["power-1-s3-m2", 6]]],
+        ],
+      },
+      {
+        id: "energy-1",
+        givens: [
+          ["energy-1-g1", 100, "W"],
+          ["energy-1-g2", 5, "h"],
+          ["energy-1-g3", 30, null],
+          ["energy-1-g4", 8, "\u20B9/kWh"],
+        ],
+        steps: [
+          ["energy-1-s1", 0.5, "kWh", [["energy-1-s1-m1", 500], ["energy-1-s1-m2", 20]]],
+          ["energy-1-s2", 15, "kWh", [["energy-1-s2-m1", 30.5]]],
+          ["energy-1-s3", 120, "\u20B9", [["energy-1-s3-m1", 23], ["energy-1-s3-m2", 1.875]]],
         ],
       },
     ]);

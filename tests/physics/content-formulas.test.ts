@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { ProblemConfig } from "skeleton";
 import {
+  costOfEnergy,
+  energyKwh,
   ohmCurrent,
   ohmResistance,
   ohmVoltage,
@@ -60,6 +62,12 @@ const STEP_FORMULAS: Record<string, Formula> = {
   "power-1/power-1-s2": (g) => ohmResistance(g("power-1-g1"), g("power-1-g2")),
   // powerFromVoltageResistance(6 V, 24 Ω) = 6² ÷ 24 = 36 ÷ 24 = 1.5 W
   "power-1/power-1-s3": (g, s) => powerFromVoltageResistance(g("power-1-g3"), s("power-1-s2")),
+  // energyKwh(100 W, 5 h) = 100 × 5 ÷ 1000 = 500 ÷ 1000 = 0.5 kWh
+  "energy-1/energy-1-s1": (g) => energyKwh(g("energy-1-g1"), g("energy-1-g2")),
+  // Plain multiplication, s1 × g3: 0.5 × 30 = 15 kWh
+  "energy-1/energy-1-s2": (g, s) => s("energy-1-s1") * g("energy-1-g3"),
+  // costOfEnergy(15 kWh, 8 ₹/kWh) = 15 × 8 = 120 ₹
+  "energy-1/energy-1-s3": (g, s) => costOfEnergy(s("energy-1-s2"), g("energy-1-g4")),
 };
 
 // Wrong answer of each check: the value the named mistake produces.
@@ -99,6 +107,16 @@ const CHECK_FORMULAS: Record<string, Formula> = {
   // Uses the battery voltage: 12² ÷ 24 = 144 ÷ 24 = 6
   "power-1/power-1-s3/power-1-s3-m2": (g, s) =>
     powerFromVoltageResistance(g("power-1-g1"), s("power-1-s2")),
+  // Does not divide by 1000: 100 × 5 = 500
+  "energy-1/energy-1-s1/energy-1-s1-m1": (g) => g("energy-1-g1") * g("energy-1-g2"),
+  // Divides W by h: 100 ÷ 5 = 20
+  "energy-1/energy-1-s1/energy-1-s1-m2": (g) => g("energy-1-g1") / g("energy-1-g2"),
+  // Adds 30 instead of multiplying: 0.5 + 30 = 30.5
+  "energy-1/energy-1-s2/energy-1-s2-m1": (g, s) => s("energy-1-s1") + g("energy-1-g3"),
+  // Adds energy and tariff: 15 + 8 = 23
+  "energy-1/energy-1-s3/energy-1-s3-m1": (g, s) => s("energy-1-s2") + g("energy-1-g4"),
+  // Divides energy by tariff: 15 ÷ 8 = 1.875
+  "energy-1/energy-1-s3/energy-1-s3-m2": (g, s) => s("energy-1-s2") / g("energy-1-g4"),
 };
 
 describe("problem formulas", () => {
