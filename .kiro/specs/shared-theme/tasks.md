@@ -102,8 +102,8 @@ Rules that apply to every task:
     - Stop rule: if any existing test would have to change, stop and say so here.
     - _Requirements: 2.8-2.12, 3.6-3.8, 9.1, 9.10_
 
-- [ ] 5. Hand check in the running preview
-  - [ ] 5.1 Developer hand check (carried out by the developer, not by an automated test)
+- [x] 5. Hand check in the running preview
+  - [x] 5.1 Developer hand check (carried out by the developer, not by an automated test)
     - Start the preview yourself in PowerShell, in `apps/physics`: run `npm run build`, then `npm run preview`. Check each line below on its own:
     - No white area shows at any window size.
     - The content column is centred with side padding.
