@@ -544,6 +544,25 @@
         "chatSessionId": "sess_75bf154c-6da8-4673-9529-c4cd7cced593",
         "timestamp": 1795005305333
       }
+    ],
+    "11.9 Wiring completion in `tests/physics/package-wiring.test.ts` [static]": [
+      {
+        "executionId": "e2e78f16-5a63-4b60-ab32-c24aee63c33a",
+        "chatSessionId": "sess_5e00b1a3-6048-48b3-88fe-a19eb8be6edc",
+        "timestamp": 1795005771009
+      },
+      {
+        "executionId": "e2e78f16-5a63-4b60-ab32-c24aee63c33a",
+        "chatSessionId": "sess_5e00b1a3-6048-48b3-88fe-a19eb8be6edc",
+        "timestamp": 1795005835278
+      }
+    ],
+    "11. Content pack": [
+      {
+        "executionId": "e2e78f16-5a63-4b60-ab32-c24aee63c33a",
+        "chatSessionId": "sess_5e00b1a3-6048-48b3-88fe-a19eb8be6edc",
+        "timestamp": 1795005835526
+      }
     ]
   }
 }

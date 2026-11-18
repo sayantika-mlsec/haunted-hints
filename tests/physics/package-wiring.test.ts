@@ -178,6 +178,25 @@ describe("tests/physics files", () => {
     expect(checked).toBeGreaterThan(0);
   });
 
+  it("Properties 1 to 14 each appear as a test title with a 120_000 timeout", () => {
+    const texts = files
+      .filter((f) => /\.test\.tsx?$/.test(f))
+      .map((f) => readText(`${testsDir}${f}`));
+    for (let n = 1; n <= 14; n++) {
+      const tag = `"Feature: physics-app, Property ${n}:`;
+      let found = 0;
+      for (const text of texts) {
+        for (let at = text.indexOf(tag); at !== -1; at = text.indexOf(tag, at + 1)) {
+          found += 1;
+          // The timeout option follows the title within the same call.
+          const tail = text.slice(at, at + 300);
+          expect(tail, `Property ${n}`).toMatch(/timeout:\s*120_000/);
+        }
+      }
+      expect(found, `Property ${n}`).toBeGreaterThan(0);
+    }
+  });
+
   it("every tsx test file starts with the jsdom line", () => {
     for (const file of files.filter((f) => f.endsWith(".test.tsx"))) {
       const firstLine = readText(`${testsDir}${file}`).split(/\r?\n/)[0];
@@ -228,8 +247,12 @@ describe("fixture and helper signatures", () => {
 
   it("has none in tests/physics fixtures or tests/helpers", () => {
     const helpersDir = `${repoRoot}tests/helpers/`;
+    const fixturesDir = `${repoRoot}tests/fixtures/`;
+    const oldFixtures = ["arithmetic.ts", "ui.ts"];
     const paths = [
-      `${repoRoot}tests/fixtures/physics.ts`,
+      ...readdirSync(fixturesDir)
+        .filter((f) => /\.tsx?$/.test(f) && !oldFixtures.includes(f))
+        .map((f) => `${fixturesDir}${f}`),
       ...readdirSync(helpersDir)
         .filter((f) => /\.tsx?$/.test(f))
         .map((f) => `${helpersDir}${f}`),

@@ -245,7 +245,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/planning-words.test.ts`.
     - _Requirements: 14.10_
 
-- [ ] 11. Content pack
+- [x] 11. Content pack
   - The whole group is supplied by the developer: Problem values, answers, tolerances, wrong answers, hints, misconception messages, prediction option wording, result-line phrases, decimals, and all English and Bengali text. No task here invents a value or a wording. Each task below starts only when the developer has supplied its content. The tests in each task are added together with the content that completes the set, so the suite is green after each one.
   - `energy-1` is a house bulb on mains, so the battery assumption does not apply there. Its `assumptionKeys` lists only `physics.assumption.energy-1.1`. The other four Problems list both shared keys (R2.12, Decision ag).
 
@@ -303,7 +303,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/practise-wiring.test.tsx tests/physics/demo-moment.test.tsx`, then `npm run typecheck`.
     - _Requirements: 2.12, 7.6, 7.7, 8.1, 8.7, 8.8, 8.9, 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 14.7_
 
-  - [ ] 11.9 Wiring completion in `tests/physics/package-wiring.test.ts` [static]
+  - [x] 11.9 Wiring completion in `tests/physics/package-wiring.test.ts` [static]
     - Add: the property tags `Feature: physics-app, Property 1` to `Property 14` each appear in the test files, each with `120_000` as the timeout; the required-argument scan covers every new fixture and helper file; all `tests/physics/*.test.tsx` files start with the jsdom line; the existing Engine_Core and Shared_UI test files are unchanged in the working tree (`git diff --name-only` is not used in the test; the check is that no physics test imports a path that writes under `skeleton/`).
     - Verify: `npx vitest --run tests/physics/package-wiring.test.ts`, then `npm run typecheck`.
     - _Requirements: 14.4, 14.5, 14.11_
