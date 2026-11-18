@@ -249,7 +249,7 @@ Conventions for every task:
   - The whole group is supplied by the developer: Problem values, answers, tolerances, wrong answers, hints, misconception messages, prediction option wording, result-line phrases, decimals, and all English and Bengali text. No task here invents a value or a wording. Each task below starts only when the developer has supplied its content. The tests in each task are added together with the content that completes the set, so the suite is green after each one.
   - `energy-1` is a house bulb on mains, so the battery assumption does not apply there. Its `assumptionKeys` lists only `physics.assumption.energy-1.1`. The other four Problems list both shared keys (R2.12, Decision ag).
 
-  - [ ] 11.1 Explore data: `problems/explore-data.ts`
+  - [x] 11.1 Explore data: `problems/explore-data.ts`
     - Create `EXPLORE_L1` and `EXPLORE_L2` as plain JSON (shapes in the design's Explore_Data section, values and key names supplied by the developer, fixed ids from `EXPLORE_IDS`): 4 `ratio` options for Lesson_1 and 3 `compare` options for Lesson_2, `summaryOutputId` `l1-out-current` and `l2-out-bulb-power`, Lesson_1 ammeter `l1-out-current`, Lesson_2 ammeter `null`.
     - Extend `tests/physics/explore-model.test.ts` [content]: `validateExploreData` returns no error for both; option counts and id patterns; every circuit has at most 3 bulbs; `selectOutcome` selects exactly one option for the real quantities; extend Property 13 to also run on the real data.
     - Verify: `npx vitest --run tests/physics/explore-model.test.ts`, then `npm run typecheck`.

@@ -8,7 +8,11 @@ import { selectOutcome } from "../../apps/physics/src/explore/outcome";
 import { exploreCircuitModel } from "../../apps/physics/src/explore/circuits";
 import { displayNumber } from "skeleton";
 
+import { EXPLORE_L1, EXPLORE_L2 } from "../../apps/physics/problems/explore-data";
+import type { ExploreData } from "../../apps/physics/src/explore/types";
+
 const SLOTS: LessonId[] = ["l1", "l2"];
+const REAL: Record<LessonId, ExploreData> = { l1: EXPLORE_L1, l2: EXPLORE_L2 };
 
 type Loose = Record<string, any>;
 
@@ -439,5 +443,86 @@ describe("selectOutcome picks exactly one option", () => {
     }
     expect(checked).toBe(104);
     expect(checked).toBeGreaterThan(0);
+
+    // The same grids on the real data: its options and ids, with the grid values as quantities.
+    let realChecked = 0;
+    for (const v of l1Voltages) {
+      for (const r of l1Resistances) {
+        const data = realWithInputs("l1", [v, r]);
+        expect(selectOutcome("l1", data, computeExplore("l1", data))).toBe("l1-opt-3");
+        realChecked += 1;
+      }
+    }
+    for (const v of l2Voltages) {
+      for (const r1 of l2Resistances) {
+        for (const r2 of l2Resistances) {
+          const data = realWithInputs("l2", [v, r1, r2]);
+          expect(selectOutcome("l2", data, computeExplore("l2", data))).toBe("l2-opt-2");
+          realChecked += 1;
+        }
+      }
+    }
+    expect(realChecked).toBe(100);
+  });
+});
+
+function realWithInputs(slot: LessonId, inputs: readonly number[]): ExploreData {
+  const data = structuredClone(REAL[slot]);
+  inputs.forEach((value, index) => {
+    data.quantities[index].value = value;
+  });
+  return data;
+}
+
+describe("real Explore_Data (EXPLORE_L1, EXPLORE_L2)", () => {
+  it("passes validateExploreData for both slots", () => {
+    expect(validateExploreData(EXPLORE_L1, "l1")).toEqual([]);
+    expect(validateExploreData(EXPLORE_L2, "l2")).toEqual([]);
+  });
+
+  it("has 4 ratio options in Lesson 1 and 3 compare options in Lesson 2, with fixed id patterns", () => {
+    expect(EXPLORE_L1.options.map((o) => o.id)).toEqual(["l1-opt-1", "l1-opt-2", "l1-opt-3", "l1-opt-4"]);
+    expect(EXPLORE_L1.options.every((o) => o.expect.kind === "ratio")).toBe(true);
+    expect(EXPLORE_L2.options.map((o) => o.id)).toEqual(["l2-opt-1", "l2-opt-2", "l2-opt-3"]);
+    expect(EXPLORE_L2.options.every((o) => o.expect.kind === "compare")).toBe(true);
+    for (const o of EXPLORE_L1.options) expect(o.id).toMatch(/^l1-opt-[1-4]$/);
+    for (const o of EXPLORE_L2.options) expect(o.id).toMatch(/^l2-opt-[1-3]$/);
+  });
+
+  it("has at most 3 bulbs in every circuit and uses U+03A9 for ohm", () => {
+    for (const data of [EXPLORE_L1, EXPLORE_L2]) {
+      expect(data.circuits.before.bulbs.length).toBeLessThanOrEqual(3);
+      expect(data.circuits.after.bulbs.length).toBeLessThanOrEqual(3);
+      for (const q of data.quantities) expect(q.unit).not.toContain("\u2126");
+    }
+    expect(EXPLORE_L1.quantities[1].unit).toBe("\u03A9");
+  });
+
+  it("Lesson 1 selects l1-opt-3", () => {
+    // V = 3 V, R = 5 Ω. Current before 3 ÷ 5 = 0.6 A, after (2 × 3) ÷ 5 = 6 ÷ 5 = 1.2 A.
+    // Ratio = 1.2 ÷ 0.6 = 2, so only the option with ratio 2 (l1-opt-3) matches.
+    const values = computeExplore("l1", EXPLORE_L1);
+    expect(values["l1-out-voltage"].before).toBeCloseTo(3, 12);
+    expect(values["l1-out-voltage"].after).toBeCloseTo(6, 12);
+    expect(values["l1-out-current"].before).toBeCloseTo(0.6, 12);
+    expect(values["l1-out-current"].after).toBeCloseTo(1.2, 12);
+    expect(selectOutcome("l1", EXPLORE_L1, values)).toBe("l1-opt-3");
+  });
+
+  it("Lesson 2 selects l2-opt-2", () => {
+    // V = 6 V, bulbs 15 Ω and 15 Ω. First bulb: voltage 6 V before and after (ideal battery),
+    // current 6 ÷ 15 = 0.4 A before and after, power 6² ÷ 15 = 36 ÷ 15 = 2.4 W before and after.
+    // Total current: 0.4 A before; after 0.4 + 0.4 = 0.8 A (parallel 15 Ω ∥ 15 Ω = 7.5 Ω, 6 ÷ 7.5 = 0.8 A).
+    // Power is the same, so only `same` (l2-opt-2) matches.
+    const values = computeExplore("l2", EXPLORE_L2);
+    expect(values["l2-out-bulb-voltage"].before).toBeCloseTo(6, 12);
+    expect(values["l2-out-bulb-voltage"].after).toBeCloseTo(6, 12);
+    expect(values["l2-out-bulb-current"].before).toBeCloseTo(0.4, 12);
+    expect(values["l2-out-bulb-current"].after).toBeCloseTo(0.4, 12);
+    expect(values["l2-out-bulb-power"].before).toBeCloseTo(2.4, 12);
+    expect(values["l2-out-bulb-power"].after).toBeCloseTo(2.4, 12);
+    expect(values["l2-out-total-current"].before).toBeCloseTo(0.4, 12);
+    expect(values["l2-out-total-current"].after).toBeCloseTo(0.8, 12);
+    expect(selectOutcome("l2", EXPLORE_L2, values)).toBe("l2-opt-2");
   });
 });

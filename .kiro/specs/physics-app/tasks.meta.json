@@ -474,6 +474,18 @@
         "chatSessionId": "sess_c70d0518-58c7-4955-9f55-934d2590342d",
         "timestamp": 1794996810966
       }
+    ],
+    "11.1 Explore data: `problems/explore-data.ts`": [
+      {
+        "executionId": "36401a63-65c2-470e-bf45-e290bc5d3e28",
+        "chatSessionId": "sess_c868bbc9-515d-4171-a9a0-48e385557a25",
+        "timestamp": 1794997332936
+      },
+      {
+        "executionId": "72e7b37f-9a5e-4d93-8df4-61fc5ddc1b6c",
+        "chatSessionId": "sess_c868bbc9-515d-4171-a9a0-48e385557a25",
+        "timestamp": 1794997749169
+      }
     ]
   }
 }
