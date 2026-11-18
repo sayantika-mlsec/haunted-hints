@@ -455,6 +455,25 @@
         "chatSessionId": "sess_e304a55c-2034-48b8-96e7-a8015d02eb50",
         "timestamp": 1794923292503
       }
+    ],
+    "10.2 Planning-word scan: `tests/physics/planning-words.test.ts` [static]": [
+      {
+        "executionId": "b7848ccf-9247-410c-a349-c7a4f7990206",
+        "chatSessionId": "sess_c70d0518-58c7-4955-9f55-934d2590342d",
+        "timestamp": 1794996737955
+      },
+      {
+        "executionId": "b7848ccf-9247-410c-a349-c7a4f7990206",
+        "chatSessionId": "sess_c70d0518-58c7-4955-9f55-934d2590342d",
+        "timestamp": 1794996810819
+      }
+    ],
+    "10. Source scans": [
+      {
+        "executionId": "b7848ccf-9247-410c-a349-c7a4f7990206",
+        "chatSessionId": "sess_c70d0518-58c7-4955-9f55-934d2590342d",
+        "timestamp": 1794996810966
+      }
     ]
   }
 }
