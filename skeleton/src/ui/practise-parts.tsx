@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { displayNumber } from "../index";
 import type { Feedback, StepConfig } from "../types";
 import { Button } from "./button";
+import { HintGhost } from "./hint-ghost";
 import { ICON_CHECK, Icon } from "./icon";
 
 export type Translate = (key: string) => string;
@@ -48,6 +49,7 @@ export function FeedbackPanel({
       ) : null}
       {feedback?.hintKey ? (
         <p className="hh-feedback__part hh-feedback__hint">
+          <HintGhost hintLevel={hintLevel} />
           <span className="hh-feedback__label">{t("ui.feedback.hint-label")}</span>{" "}
           <span className="hh-feedback__text">{t(feedback.hintKey)}</span>{" "}
           <span className="hh-feedback__level">{`${levelLabel} ${displayNumber(hintLevel, 0)}`}</span>

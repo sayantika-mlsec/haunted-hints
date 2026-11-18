@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { render } from "@testing-library/react";
+import { act, render } from "@testing-library/react";
 import { PractisePanel } from "skeleton/react";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
 import { decimalsFor, makeUiEngine, toPractise } from "./fixtures/ui";
@@ -102,6 +102,54 @@ describe("theme.css static rules", () => {
     expect(lit).not.toBe(out);
   });
 
+  it("renders a ghost with no text and no svg element", () => {
+    const made = makeUiEngine({ budget: 5 });
+    toPractise(made.engine);
+    const { container } = render(
+      <PractisePanel
+        engine={made.engine}
+        catalogues={made.catalogues}
+        lesson={made.lesson}
+        decimalsFor={decimalsFor}
+      />,
+    );
+    // One wrong answer (1000 away from the right value) gives hint level 1 and shows the ghost.
+    const state = made.engine.getState();
+    const step = made.lesson.problems
+      .find((p) => p.id === state.problemId)
+      ?.steps.find((s) => s.id === state.stepId);
+    if (step === undefined) throw new Error("no current step");
+    act(() => {
+      made.engine.submit(String(step.answer.value + 1000), step.answer.unit);
+    });
+    const ghost = container.querySelector(".hh-ghost");
+    expect(ghost).not.toBeNull();
+    expect(ghost?.textContent).toBe("");
+    expect(ghost?.querySelector("svg")).toBeNull();
+  });
+
+  it("draws three different ghost images that get more opaque from level 1 to 3", () => {
+    const imageOf = (selector: string): string => {
+      const block = blocks.find((b) => b.selector === selector);
+      expect(block, selector).toBeDefined();
+      const found = declarationsOf(block?.body ?? "").find(([p]) => p === "background-image");
+      expect(found, selector).toBeDefined();
+      return found?.[1] ?? "";
+    };
+    const images = [1, 2, 3].map((n) => imageOf(`.hh-ghost--${n}`));
+    for (const image of images) expect(image.startsWith("url(")).toBe(true);
+    expect(new Set(images).size).toBe(3);
+    // Highest fill-opacity in each decoded image. Levels 1, 2, 3 hold 0.33, 0.66, 1.
+    const opacityOf = (image: string): number => {
+      const decoded = decodeURIComponent(image);
+      const values = Array.from(decoded.matchAll(/fill-opacity=['"]([\d.]+)['"]/g)).map((m) => Number(m[1]));
+      expect(values.length).toBeGreaterThan(0);
+      return Math.max(...values);
+    };
+    const [o1, o2, o3] = images.map(opacityOf);
+    expect(o1).toBeLessThan(o2);
+    expect(o2).toBeLessThan(o3);
+  });
   it("has no text, links or scripts inside the decoded images", () => {
     const forbidden = ["<text", "<title", "<desc", "href", "xlink:href", "<script", "<foreignobject"];
     for (const u of urlArguments()) {

@@ -65,8 +65,8 @@ Rules that apply to every task:
     - Stop rule: if any existing test would have to change, stop and say so here.
     - _Requirements: 5.10, 9.6, 9.7_
 
-- [ ] 3. Ghost
-  - [ ] 3.1 Add the Hint_Ghost component, wire it, and style it
+- [x] 3. Ghost
+  - [x] 3.1 Add the Hint_Ghost component, wire it, and style it
     - Create `skeleton/src/ui/hint-ghost.tsx` with an exported `boundGhostLevel(hintLevel)` (result 1 to 3) and `HintGhost({ hintLevel })`: an empty `span` with `aria-hidden="true"` and classes `hh-ghost hh-ghost--N`. No text, no `<svg>`.
     - In `FeedbackPanel` in `skeleton/src/ui/practise-parts.tsx` render `<HintGhost hintLevel={hintLevel} />` as the first child of `p.hh-feedback__hint`, before the label. Add no prop and no state. The paragraph text stays identical.
     - Do not re-export from `skeleton/src/ui/index.ts`. Do not change `skeleton/package.json`.
@@ -75,13 +75,13 @@ Rules that apply to every task:
     - Stop rule: if any existing test would have to change, stop and report the test, the assertion and the reason here. Change nothing in it.
     - _Requirements: 6.1-6.10, 1.7, 1.8, 1.10_
 
-  - [ ] 3.2 Write the ghost test
+  - [x] 3.2 Write the ghost test
     - Create `tests/theme-ghost.test.tsx`. Import from `skeleton/react` and `skeleton`, and use the helpers in `tests/fixtures/ui.ts` without editing them. Budget 5, wrong answers 1, 2, 3: the Ghost has `hh-ghost--1`, `hh-ghost--2`, `hh-ghost--3` in turn, exactly one level class, `aria-hidden="true"`, empty text, no `svg`, and it is the first child of the hint paragraph. The hint paragraph text equals the label, hint text and level text joined by single spaces. Hand-worked example per step in a comment.
     - Tests added: `tests/theme-ghost.test.tsx`. Existing_Tests that must keep passing: the whole existing suite, unchanged.
     - Stop rule: if any existing test would have to change, stop and say so here.
     - _Requirements: 6.2-6.7, 9.5, 9.7-9.9_
 
-  - [ ] 3.3 Add the ghost bound cases and extend the static test
+  - [x] 3.3 Add the ghost bound cases and extend the static test
     - In `tests/theme-bounds.test.ts` add the ghost cases, importing `../skeleton/src/ui/hint-ghost` by relative path: hint level 0 gives 1, 2 gives 2, 4 gives 3. Hand-worked example per case in a comment. Also cover levels 1, 3 and -2.
     - In `tests/theme-static.test.tsx` add: a rendered Ghost has empty text content and no `svg` element; the three `theme.css` ghost images are distinct and their `fill-opacity` rises from level 1 to level 3.
     - Tests added: new cases in `tests/theme-bounds.test.ts` and `tests/theme-static.test.tsx`. Existing_Tests that must keep passing: the whole existing suite, unchanged.

@@ -86,6 +86,49 @@
         "chatSessionId": "sess_7b001490-40fa-4ae8-a9b1-010903d7cfc6",
         "timestamp": 1795013543826
       }
+    ],
+    "3.1 Add the Hint_Ghost component, wire it, and style it": [
+      {
+        "executionId": "50dfb064-3ac7-4c5e-b8f4-d99be6e1d887",
+        "chatSessionId": "sess_35fa3f28-8652-4c74-85b5-6315b8c09340",
+        "timestamp": 1795013738863
+      },
+      {
+        "executionId": "50dfb064-3ac7-4c5e-b8f4-d99be6e1d887",
+        "chatSessionId": "sess_35fa3f28-8652-4c74-85b5-6315b8c09340",
+        "timestamp": 1795013819682
+      }
+    ],
+    "3.2 Write the ghost test": [
+      {
+        "executionId": "16577def-d2fb-47b1-a689-6e68ffa5e735",
+        "chatSessionId": "sess_bf9e3e91-d9db-4a0a-8dde-05d794f12b03",
+        "timestamp": 1795013860497
+      },
+      {
+        "executionId": "16577def-d2fb-47b1-a689-6e68ffa5e735",
+        "chatSessionId": "sess_bf9e3e91-d9db-4a0a-8dde-05d794f12b03",
+        "timestamp": 1795013943180
+      }
+    ],
+    "3.3 Add the ghost bound cases and extend the static test": [
+      {
+        "executionId": "cc3c2b6d-e8de-4de8-b86a-f067ba320413",
+        "chatSessionId": "sess_9f4464af-e136-4548-90d8-ef0fbb1f3e8d",
+        "timestamp": 1795013980139
+      },
+      {
+        "executionId": "cc3c2b6d-e8de-4de8-b86a-f067ba320413",
+        "chatSessionId": "sess_9f4464af-e136-4548-90d8-ef0fbb1f3e8d",
+        "timestamp": 1795014119900
+      }
+    ],
+    "3. Ghost": [
+      {
+        "executionId": "cc3c2b6d-e8de-4de8-b86a-f067ba320413",
+        "chatSessionId": "sess_9f4464af-e136-4548-90d8-ef0fbb1f3e8d",
+        "timestamp": 1795014120000
+      }
     ]
   }
 }
