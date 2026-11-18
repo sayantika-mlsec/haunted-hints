@@ -1,9 +1,15 @@
-import { readFileSync } from "node:fs";
+﻿import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { DEMO_BUDGET, assertMisconceptionsMatch, withinTolerance } from "skeleton";
 import { ASSUMPTION_KEYS } from "../../apps/physics/problems/keys";
 import { PROBLEMS } from "../../apps/physics/problems/problems";
+import { LESSON_1 } from "../../apps/physics/problems/lesson-1";
+import { LESSON_2 } from "../../apps/physics/problems/lesson-2";
+import { EXPLORE_L1, EXPLORE_L2 } from "../../apps/physics/problems/explore-data";
+import { CIRCUIT_TABLE } from "../../apps/physics/problems/circuit-table";
+import { DECIMALS_TABLE } from "../../apps/physics/problems/decimals-table";
+import { DEMO_MISCONCEPTION } from "../../apps/physics/problems/demo-reference";
 
 const EXPECTED_TYPES: Record<string, string> = {
   "ohm-1": "ohm",
@@ -206,5 +212,133 @@ describe("problem content structure", () => {
         ],
       },
     ]);
+  });
+});
+
+const LESSONS = [LESSON_1, LESSON_2];
+const EXPLORES = [EXPLORE_L1, EXPLORE_L2];
+
+describe("lessons, circuit table, decimals table and demo reference", () => {
+  it("holds the problems of each lesson in order", () => {
+    expect(LESSON_1.id).toBe("l1");
+    expect(LESSON_2.id).toBe("l2");
+    expect(LESSON_1.problems.map((p) => p.id)).toEqual(["ohm-1", "series-1"]);
+    expect(LESSON_2.problems.map((p) => p.id)).toEqual(["parallel-1", "power-1", "energy-1"]);
+  });
+
+  it("gives every id of the whole app once", () => {
+    const ids: string[] = [];
+    for (const lesson of LESSONS) {
+      ids.push(lesson.id);
+      for (const p of lesson.problems) {
+        ids.push(p.id, ...p.givens.map((g) => g.id));
+        for (const s of p.steps) ids.push(s.id, ...s.misconceptions.map((m) => m.id));
+      }
+    }
+    for (const data of EXPLORES) {
+      ids.push(...data.options.map((o) => o.id));
+      ids.push(...data.quantities.map((q) => q.id));
+      ids.push(...data.outputs.map((o) => o.id));
+    }
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("has circuit table keys equal to the five problem ids", () => {
+    expect(Object.keys(CIRCUIT_TABLE).sort()).toEqual(PROBLEMS.map((p) => p.id).sort());
+  });
+
+  it("has bulb counts 1, 2, 2, 1, 1", () => {
+    expect(PROBLEMS.map((p) => CIRCUIT_TABLE[p.id]?.bulbs.length)).toEqual([1, 2, 2, 1, 1]);
+  });
+
+  it("has the kind and givenId of every bulb of the design table", () => {
+    expect(CIRCUIT_TABLE).toEqual({
+      "ohm-1": { arrangement: "single", bulbs: [{ kind: "unknown" }] },
+      "series-1": {
+        arrangement: "series",
+        bulbs: [
+          { kind: "given", givenId: "series-1-g2" },
+          { kind: "given", givenId: "series-1-g3" },
+        ],
+      },
+      "parallel-1": {
+        arrangement: "parallel",
+        bulbs: [
+          { kind: "given", givenId: "parallel-1-g2" },
+          { kind: "given", givenId: "parallel-1-g3" },
+        ],
+      },
+      "power-1": { arrangement: "single", bulbs: [{ kind: "unknown" }] },
+      "energy-1": { arrangement: "single", bulbs: [{ kind: "given", givenId: "energy-1-g1" }] },
+    });
+  });
+
+  it("puts unknown markers on ohm-1 and power-1 only", () => {
+    const withUnknown = Object.entries(CIRCUIT_TABLE)
+      .filter(([, e]) => e.bulbs.some((b) => b.kind === "unknown"))
+      .map(([id]) => id)
+      .sort();
+    expect(withUnknown).toEqual(["ohm-1", "power-1"]);
+  });
+
+  it("points each givenId at a given value of its own problem", () => {
+    for (const p of PROBLEMS) {
+      for (const b of CIRCUIT_TABLE[p.id]?.bulbs ?? []) {
+        if (b.kind === "given") expect(p.givens.map((g) => g.id)).toContain(b.givenId);
+      }
+    }
+  });
+
+  it("gives energy-1-g1 the unit W", () => {
+    const energy = PROBLEMS.find((p) => p.id === "energy-1");
+    expect(energy?.givens.find((g) => g.id === "energy-1-g1")?.unit).toBe("W");
+  });
+
+  it("has decimals table keys equal to the given value, step and explore ids", () => {
+    const expected: string[] = [];
+    for (const p of PROBLEMS) {
+      expected.push(...p.givens.map((g) => g.id), ...p.steps.map((s) => s.id));
+    }
+    for (const data of EXPLORES) {
+      expected.push(...data.quantities.map((q) => q.id), ...data.outputs.map((o) => o.id));
+    }
+    const actual = Object.keys(DECIMALS_TABLE);
+    expect(actual.filter((k) => !expected.includes(k))).toEqual([]);
+    expect(expected.filter((k) => !actual.includes(k))).toEqual([]);
+    expect(actual.length).toBe(expected.length);
+  });
+
+  it("has an integer from 0 to 20 for every decimals table value", () => {
+    for (const v of Object.values(DECIMALS_TABLE)) {
+      expect(Number.isInteger(v)).toBe(true);
+      expect(v).toBeGreaterThanOrEqual(0);
+      expect(v).toBeLessThanOrEqual(20);
+    }
+  });
+
+  it("points the demo reference at an existing problem, step and check", () => {
+    const problem = PROBLEMS.find((p) => p.id === DEMO_MISCONCEPTION.problemId);
+    expect(problem).toBeDefined();
+    const step = problem?.steps.find((s) => s.id === DEMO_MISCONCEPTION.stepId);
+    expect(step).toBeDefined();
+    expect(step?.misconceptions.map((m) => m.id)).toContain(DEMO_MISCONCEPTION.checkId);
+    expect(DEMO_MISCONCEPTION.problemId).toBe("parallel-1");
+  });
+
+  it("makes the demo resistance ids given values of the demo problem", () => {
+    const problem = PROBLEMS.find((p) => p.id === DEMO_MISCONCEPTION.problemId);
+    expect(DEMO_MISCONCEPTION.resistanceGivenIds.length).toBeGreaterThan(0);
+    for (const id of DEMO_MISCONCEPTION.resistanceGivenIds) {
+      expect(problem?.givens.map((g) => g.id)).toContain(id);
+    }
+  });
+
+  it("lists both shared assumption keys in predict and observe of each lesson", () => {
+    for (const lesson of LESSONS) {
+      for (const phase of [lesson.predict, lesson.observe]) {
+        expect(phase.keys).toContain(ASSUMPTION_KEYS.idealBattery);
+        expect(phase.keys).toContain(ASSUMPTION_KEYS.constantResistance);
+      }
+    }
   });
 });
