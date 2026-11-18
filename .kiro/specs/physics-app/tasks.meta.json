@@ -532,6 +532,18 @@
         "chatSessionId": "sess_5df2c316-c639-45c7-b8bb-9cb789bae31a",
         "timestamp": 1795004596690
       }
+    ],
+    "11.8 Practise wiring and demo moment: `tests/physics/practise-wiring.test.tsx` and `tests/physics/demo-moment.test.tsx` [content]": [
+      {
+        "executionId": "be5e6519-8885-489e-b7bd-9b6a4cd9f15e",
+        "chatSessionId": "sess_75bf154c-6da8-4673-9529-c4cd7cced593",
+        "timestamp": 1795004980870
+      },
+      {
+        "executionId": "be5e6519-8885-489e-b7bd-9b6a4cd9f15e",
+        "chatSessionId": "sess_75bf154c-6da8-4673-9529-c4cd7cced593",
+        "timestamp": 1795005305333
+      }
     ]
   }
 }
