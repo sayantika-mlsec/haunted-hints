@@ -88,14 +88,14 @@ Rules that apply to every task:
     - Stop rule: if any existing test would have to change, stop and say so here.
     - _Requirements: 6.3, 6.5, 6.8, 9.2, 9.6, 9.7_
 
-- [ ] 4. Bats
-  - [ ] 4.1 Add the bats to `skeleton/theme.css`
+- [x] 4. Bats
+  - [x] 4.1 Add the bats to `skeleton/theme.css`
     - Add `.hh-root::after` (`position: fixed`, `z-index: -1`, `pointer-events: none`) with three bat images, each a flat `fill` of `#8a63c7` at `fill-opacity` 0.4, positioned inside a 14rem by 3rem box. Add the `hh-bats-drift` keyframes (`transform` only, 60 seconds, linear, infinite). Add one `@media (prefers-reduced-motion: reduce)` block that sets `animation: none` and parks the bats with a fixed `transform`. This is the only animation in the file.
     - Existing_Tests that must keep passing: the whole existing suite, unchanged. Run `npm test` and confirm it is green.
     - Stop rule: if any existing test would have to change, stop and report the test, the assertion and the reason here.
     - _Requirements: 3.1-3.8, 2.10_
 
-  - [ ] 4.2 Extend the static and contrast tests for the bats
+  - [x] 4.2 Extend the static and contrast tests for the bats
     - In `tests/theme-static.test.tsx` add: a `prefers-reduced-motion` block exists; exactly one `@keyframes` rule exists.
     - In `tests/theme-contrast.test.ts` extend the rule check to `.hh-root::after`, with the same gradient, `opacity=` and `style=` failures and the same 4.5 to 1 checks. Add the bat visibility check: read the bat fills and `fill-opacity` values from the `.hh-root::after` rule and assert each blend over `#1a1423` is at least 1.5 to 1 against `#1a1423`. Use no hard-coded constant for the fill or opacity values; only the 1.5 threshold and the `#1a1423` background are written in the test. Hand-worked example in a comment, for the current CSS values (`#8a63c7` at 0.4): blend (70.8, 51.6, 100.6), L 0.04684, text 9.56, orange 5.13, against the page (0.04684 + 0.05) / (0.008413 + 0.05) = 1.66. If the automatic check was replaced in task 1.3, apply the same replacement here.
     - Tests added: new cases in `tests/theme-static.test.tsx` and `tests/theme-contrast.test.ts`. Existing_Tests that must keep passing: the whole existing suite, unchanged. Run `npm test` and confirm it is green.

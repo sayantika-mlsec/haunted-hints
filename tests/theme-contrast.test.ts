@@ -132,3 +132,84 @@ describe("backdrop images contrast", () => {
     expect(contrast(toRgb(ORANGE), mixed)).toBeCloseTo(4.87, 2);
   });
 });
+
+// Bats: the .hh-root::after rule.
+//
+// Hand-worked example, bat #8a63c7 (138, 99, 199) at 0.4 over #1a1423 (26, 20, 35):
+//   blend R = 26 * 0.6 + 138 * 0.4 = 70.8
+//   blend G = 20 * 0.6 + 99 * 0.4 = 51.6
+//   blend B = 35 * 0.6 + 199 * 0.4 = 100.6
+//   L = 0.04684
+//   text   #f5f0e8: (0.87559 + 0.05) / (0.04684 + 0.05) = 9.56
+//   orange #ff9a3c: (0.44697 + 0.05) / (0.04684 + 0.05) = 5.13
+//   against the page: (0.04684 + 0.05) / (0.008413 + 0.05) = 1.66, which is above 1.5
+const MIN_VISIBLE = 1.5;
+
+const batRule = cssBlocks(raw).find((b) => b.selector === ".hh-root::after");
+
+function batImages(): string[] {
+  if (batRule === undefined) return [];
+  const images: string[] = [];
+  for (const m of batRule.body.matchAll(/url\(\s*"data:image\/svg\+xml,([^"]*)"\s*\)/g)) {
+    images.push(decodeURIComponent(m[1]));
+  }
+  return images;
+}
+
+describe("bat images contrast", () => {
+  const images = batImages();
+
+  it("finds the .hh-root::after rule and its images", () => {
+    expect(batRule).toBeDefined();
+    expect(images.length).toBeGreaterThan(0);
+  });
+
+  it("uses no gradient, opacity= or style= in any image", () => {
+    for (const svg of images) {
+      expect(svg).not.toMatch(/gradient/i);
+      expect(svg).not.toMatch(/(?:^|[\s'"<])opacity\s*=/i);
+      expect(svg).not.toMatch(/style\s*=/i);
+    }
+  });
+
+  it("reads at least one paint from every image", () => {
+    for (const svg of images) {
+      expect(paintsOf(svg).length).toBeGreaterThan(0);
+    }
+  });
+
+  it("keeps every opacity at most 0.4 and both text colours at 4.5 to 1 or more", () => {
+    const bg = toRgb(BACKGROUND);
+    for (const svg of images) {
+      for (const paint of paintsOf(svg)) {
+        expect(paint.opacity).toBeGreaterThan(0);
+        expect(paint.opacity).toBeLessThanOrEqual(MAX_OPACITY);
+        const mixed = blend(toRgb(paint.colour), paint.opacity, bg);
+        expect(contrast(toRgb(TEXT), mixed)).toBeGreaterThanOrEqual(MIN_CONTRAST);
+        expect(contrast(toRgb(ORANGE), mixed)).toBeGreaterThanOrEqual(MIN_CONTRAST);
+      }
+    }
+  });
+
+  it("keeps every bat at least 1.5 to 1 against the page", () => {
+    const bg = toRgb(BACKGROUND);
+    for (const svg of images) {
+      for (const paint of paintsOf(svg)) {
+        const mixed = blend(toRgb(paint.colour), paint.opacity, bg);
+        expect(contrast(mixed, bg)).toBeGreaterThanOrEqual(MIN_VISIBLE);
+      }
+    }
+  });
+
+  it("gives the worked bat figures: blend (70.8, 51.6, 100.6), L 0.04684, text 9.56, orange 5.13, page 1.66", () => {
+    const bg = toRgb(BACKGROUND);
+    const mixed = blend(toRgb("#8a63c7"), 0.4, bg);
+    expect(mixed[0]).toBeCloseTo(70.8, 5);
+    expect(mixed[1]).toBeCloseTo(51.6, 5);
+    expect(mixed[2]).toBeCloseTo(100.6, 5);
+    expect(luminanceOf(mixed)).toBeCloseTo(0.04684, 4);
+    expect(contrast(toRgb(TEXT), mixed)).toBeCloseTo(9.56, 2);
+    expect(contrast(toRgb(ORANGE), mixed)).toBeCloseTo(5.13, 2);
+    expect(contrast(mixed, bg)).toBeCloseTo(1.66, 2);
+  });
+});
