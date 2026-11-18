@@ -42,8 +42,8 @@ Rules that apply to every task:
     - Stop rule: if any existing test would have to change, stop and say so here.
     - _Requirements: 2.8-2.11, 9.9, 9.10_
 
-- [ ] 2. Candles
-  - [ ] 2.1 Add the Candle_Row component, wire it, and style it
+- [x] 2. Candles
+  - [x] 2.1 Add the Candle_Row component, wire it, and style it
     - Create `skeleton/src/ui/candle-row.tsx` with an exported `boundBlownOut(used, budget)` (result between 0 and the budget) and `CandleRow({ budget, used })`: a `div.hh-candles` with `aria-hidden="true"` holding empty `span.hh-candle` elements, each with exactly one of `hh-candle--lit` or `hh-candle--out`. Blown-out candles are last. No number literal for the count, no text, no `<svg>`.
     - In `skeleton/src/ui/practise-panel.tsx` render `<CandleRow budget={s.budget} used={s.budget - s.budgetRemaining} />` directly after `BudgetDisplay`, as its sibling. The `.hh-budget` paragraph stays untouched.
     - Do not re-export from `skeleton/src/ui/index.ts`. Do not change `skeleton/package.json`.
@@ -52,14 +52,14 @@ Rules that apply to every task:
     - Stop rule: if any existing test, for example one that counts children of `section.hh-practise`, would have to change, stop and report the test, the assertion and the reason here. Change nothing in it.
     - _Requirements: 5.1-5.10, 1.7, 1.8, 1.10_
 
-  - [ ] 2.2 Write the candle test and extend the static test
+  - [x] 2.2 Write the candle test and extend the static test
     - Create `tests/theme-candles.test.tsx`. Import from `skeleton/react` and `skeleton`, and use the helpers in `tests/fixtures/ui.ts` without editing them. Budgets 3 and 5 with 0, 1 and 2 wrong answers: the count of `hh-candle` equals the budget and the count of `hh-candle--out` equals the wrong tries used. Check every out candle comes after every lit candle, `aria-hidden="true"` on the row, the row is the next sibling of `.hh-budget`, and `.hh-budget` text and its single child node are unchanged. A new problem shows all candles lit. Hand-worked example per case, such as budget 5 with 2 wrong: 5 candles, 2 out, 3 lit.
     - In `tests/theme-static.test.tsx` add: a rendered Candle_Row has empty text content and no `svg` element; the `theme.css` images for lit and out candles differ.
     - Tests added: `tests/theme-candles.test.tsx`, and new cases in `tests/theme-static.test.tsx`. Existing_Tests that must keep passing: the whole existing suite, unchanged.
     - Stop rule: if any existing test would have to change, stop and say so here.
     - _Requirements: 5.2-5.9, 9.2-9.4, 9.7-9.9_
 
-  - [ ] 2.3 Write the bound unit test for candles
+  - [x] 2.3 Write the bound unit test for candles
     - Create `tests/theme-bounds.test.ts`. It is the only test that imports the internal files by relative path (`../skeleton/src/ui/candle-row`). With a budget of 5: used -2 gives 0, 3 gives 3, 7 gives 5. Hand-worked example in a comment per case. Also cover budget 0 and a used count equal to the budget.
     - Tests added: `tests/theme-bounds.test.ts`. Existing_Tests that must keep passing: the whole existing suite, unchanged.
     - Stop rule: if any existing test would have to change, stop and say so here.

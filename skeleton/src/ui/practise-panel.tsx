@@ -6,6 +6,7 @@ import { useLessonEngine, useTranslate } from "../react";
 import type { LessonEngineBinding } from "../react";
 import { findProblem, findStep, readPractise, unitOptions } from "./practise-config";
 import { Button } from "./button";
+import { CandleRow } from "./candle-row";
 import { ICON_CHECK, Icon } from "./icon";
 import { AnswerForm, BudgetDisplay, FeedbackPanel, RevealedStepDisplay } from "./practise-parts";
 import type { Translate } from "./practise-parts";
@@ -62,6 +63,7 @@ function ActivePanel({ binding, t, lesson, decimalsFor }: ActivePanelProps) {
     <section aria-labelledby={titleId} className="hh-practise">
       <h2 id={titleId}>{t("ui.phase.practise.title")}</h2>
       <BudgetDisplay t={t} remaining={s.budgetRemaining} budget={s.budget} />
+      <CandleRow budget={s.budget} used={s.budget - s.budgetRemaining} />
       <h3 className="hh-subheading">{t("ui.practise.assumptions")}</h3>
       <ul>
         {problem.assumptionKeys.map((key) => (

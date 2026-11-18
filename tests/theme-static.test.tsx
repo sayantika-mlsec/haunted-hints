@@ -1,6 +1,9 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
+import { render } from "@testing-library/react";
+import { PractisePanel } from "skeleton/react";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
+import { decimalsFor, makeUiEngine, toPractise } from "./fixtures/ui";
 
 // Text checks on skeleton/theme.css. jsdom has no layout, so the file text is read.
 
@@ -64,6 +67,39 @@ describe("theme.css static rules", () => {
     for (const value of values) {
       expect(value).toMatch(/^(""|'')$/);
     }
+  });
+
+  it("renders a candle row with no text and no svg element", () => {
+    const made = makeUiEngine({ budget: 3 });
+    toPractise(made.engine);
+    const { container } = render(
+      <PractisePanel
+        engine={made.engine}
+        catalogues={made.catalogues}
+        lesson={made.lesson}
+        decimalsFor={decimalsFor}
+      />,
+    );
+    const row = container.querySelector(".hh-candles");
+    expect(row).not.toBeNull();
+    expect(row?.textContent).toBe("");
+    expect(row?.querySelector("svg")).toBeNull();
+    expect(row?.querySelectorAll(".hh-candle").length).toBe(3);
+  });
+
+  it("draws lit and out candles with different images", () => {
+    const imageOf = (selector: string): string => {
+      const block = blocks.find((b) => b.selector === selector);
+      expect(block, selector).toBeDefined();
+      const found = declarationsOf(block?.body ?? "").find(([p]) => p === "background-image");
+      expect(found, selector).toBeDefined();
+      return found?.[1] ?? "";
+    };
+    const lit = imageOf(".hh-candle--lit");
+    const out = imageOf(".hh-candle--out");
+    expect(lit.startsWith("url(")).toBe(true);
+    expect(out.startsWith("url(")).toBe(true);
+    expect(lit).not.toBe(out);
   });
 
   it("has no text, links or scripts inside the decoded images", () => {

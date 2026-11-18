@@ -43,6 +43,49 @@
         "chatSessionId": "sess_7762fdb5-9dee-4f95-a287-12da1294980c",
         "timestamp": 1795012744467
       }
+    ],
+    "2.1 Add the Candle_Row component, wire it, and style it": [
+      {
+        "executionId": "772141d4-07b6-4322-91fc-057acebaa46a",
+        "chatSessionId": "sess_056b34b9-c4a1-4611-9db1-5ae8e4625af3",
+        "timestamp": 1795013085891
+      },
+      {
+        "executionId": "772141d4-07b6-4322-91fc-057acebaa46a",
+        "chatSessionId": "sess_056b34b9-c4a1-4611-9db1-5ae8e4625af3",
+        "timestamp": 1795013172307
+      }
+    ],
+    "2.2 Write the candle test and extend the static test": [
+      {
+        "executionId": "bd5ae4f3-59eb-451d-ab6f-5423e8da8fd8",
+        "chatSessionId": "sess_4fbb390c-19fc-45de-bbdb-e0818f214893",
+        "timestamp": 1795013283254
+      },
+      {
+        "executionId": "bd5ae4f3-59eb-451d-ab6f-5423e8da8fd8",
+        "chatSessionId": "sess_4fbb390c-19fc-45de-bbdb-e0818f214893",
+        "timestamp": 1795013364608
+      }
+    ],
+    "2.3 Write the bound unit test for candles": [
+      {
+        "executionId": "33aaa4f7-50ed-4963-81b9-091036f0be39",
+        "chatSessionId": "sess_7b001490-40fa-4ae8-a9b1-010903d7cfc6",
+        "timestamp": 1795013423289
+      },
+      {
+        "executionId": "33aaa4f7-50ed-4963-81b9-091036f0be39",
+        "chatSessionId": "sess_7b001490-40fa-4ae8-a9b1-010903d7cfc6",
+        "timestamp": 1795013543737
+      }
+    ],
+    "2. Candles": [
+      {
+        "executionId": "33aaa4f7-50ed-4963-81b9-091036f0be39",
+        "chatSessionId": "sess_7b001490-40fa-4ae8-a9b1-010903d7cfc6",
+        "timestamp": 1795013543826
+      }
     ]
   }
 }

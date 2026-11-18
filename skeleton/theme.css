@@ -56,3 +56,27 @@ body {
   pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M46 22Q46 10 56 6L60 12Q54 16 54 22Z' fill='%23558b2f'/%3E%3Cellipse cx='30' cy='58' rx='24' ry='32' fill='%23e8791a'/%3E%3Cellipse cx='70' cy='58' rx='24' ry='32' fill='%23e8791a'/%3E%3Cellipse cx='50' cy='58' rx='20' ry='34' fill='%23ff9a3c'/%3E%3Cpath d='M36 48L44 58L28 58ZM64 48L72 58L56 58ZM34 72Q50 86 66 72L60 68L50 76L40 68Z' fill='%231a1423'/%3E%3C/svg%3E") no-repeat center / contain;
 }
+
+/* Try candles: one per allowed wrong try. A lit candle has a flame, a blown-out candle has a smoke wisp. */
+.hh-candles {
+  display: flex;
+  gap: var(--hh-space-unit, 0.5rem);
+  margin: var(--hh-space-unit, 0.5rem) 0;
+}
+
+.hh-candle {
+  display: block;
+  width: 1.25rem;
+  height: 2.25rem;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.hh-candle--lit {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 36'%3E%3Cpath d='M10 2Q16 10 14 15Q12 19 10 19Q8 19 6 15Q4 10 10 2Z' fill='%23ffd23f' fill-opacity='1'/%3E%3Crect x='5' y='20' width='10' height='14' rx='1' fill='%23f5f0e8' fill-opacity='1'/%3E%3Cpath d='M10 18L10 20' fill='none' stroke='%231a1423' stroke-opacity='1' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+.hh-candle--out {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 36'%3E%3Cpath d='M10 19Q6 15 10 11Q14 7 10 3' fill='none' stroke='%23d8cce8' stroke-opacity='0.6' stroke-width='1.5'/%3E%3Crect x='5' y='20' width='10' height='14' rx='1' fill='%23f5f0e8' fill-opacity='0.6'/%3E%3Cpath d='M10 18L10 20' fill='none' stroke='%231a1423' stroke-opacity='1' stroke-width='1.5'/%3E%3C/svg%3E");
+}
