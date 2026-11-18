@@ -461,7 +461,11 @@ describe("FeedbackPanel", () => {
         `${text(f.catalogues, "ui.feedback.hint-level-label")} ${n}`,
       );
       if (n > 1) {
-        expect(screen.queryByText(text(f.catalogues, `fx.s1.hint${n - 1}`))).toBeNull();
+        // Hints 1..n are all shown, in order.
+        const shown = [1, 2, 3].slice(0, n).map((k) => screen.getByText(text(f.catalogues, `fx.s1.hint${k}`)));
+        for (let k = 1; k < shown.length; k++) {
+          expect(shown[k - 1]!.compareDocumentPosition(shown[k]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        }
       }
     }
   });

@@ -32,13 +32,23 @@ export function FeedbackPanel({
   feedback,
   hintLevel,
   messageId,
+  step,
+  revealed,
 }: {
   t: Translate;
   feedback: Feedback | null;
   hintLevel: number;
   messageId: string;
+  step: StepConfig;
+  revealed: boolean;
 }) {
   const levelLabel = t("ui.feedback.hint-level-label");
+  // Hints already seen, read from the step config. While a hint is current,
+  // levels 1 to N-1 are earlier. After a reveal, levels 1 to N are all earlier.
+  const hintKeys = [step.hint1Key, step.hint2Key, step.hint3Key];
+  const current = feedback?.hintKey ? hintLevel : 0;
+  const earlierCount = revealed ? hintLevel : current > 0 ? current - 1 : 0;
+  const earlierKeys = hintKeys.slice(0, Math.min(Math.max(earlierCount, 0), 3));
   return (
     <div className="hh-feedback" aria-live="polite" aria-atomic="true">
       {feedback?.messageKey ? (
@@ -46,6 +56,18 @@ export function FeedbackPanel({
           <span className="hh-feedback__label">{t("ui.feedback.message-label")}</span>{" "}
           <span className="hh-feedback__text">{t(feedback.messageKey)}</span>
         </p>
+      ) : null}
+      {earlierKeys.length > 0 ? (
+        <div className="hh-feedback__earlier">
+          {earlierKeys.map((key, i) => (
+            <p key={key} className="hh-feedback__earlier-hint">
+              <HintGhost hintLevel={i + 1} />
+              <span className="hh-feedback__earlier-label">{t("ui.feedback.hint-label")}</span>{" "}
+              <span className="hh-feedback__earlier-text">{t(key)}</span>{" "}
+              <span className="hh-feedback__earlier-level">{`${levelLabel} ${displayNumber(i + 1, 0)}`}</span>
+            </p>
+          ))}
+        </div>
       ) : null}
       {feedback?.hintKey ? (
         <p className="hh-feedback__part hh-feedback__hint">

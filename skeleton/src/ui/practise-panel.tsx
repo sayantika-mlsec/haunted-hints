@@ -104,6 +104,8 @@ function ActivePanel({ binding, t, lesson, decimalsFor }: ActivePanelProps) {
         feedback={binding.state.feedback}
         hintLevel={s.hintLevel}
         messageId={messageId}
+        step={step}
+        revealed={s.answerState === "revealed"}
       />
       <div className="hh-result" aria-live="polite" aria-atomic="true">
         {s.answerState === "correct" ? (
