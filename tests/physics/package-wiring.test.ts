@@ -122,6 +122,36 @@ describe("apps/physics/index.html", () => {
   });
 });
 
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir, { recursive: true })
+    .map((name) => `${dir}${String(name).replace(/\\/g, "/")}`)
+    .filter((path) => /\.tsx?$/.test(path));
+}
+
+describe("apps/physics/src/main.tsx", () => {
+  const text = readText(`${appDir}src/main.tsx`);
+  it("imports skeleton/ui.css before ./physics.css", () => {
+    const shared = text.indexOf('import "skeleton/ui.css"');
+    const own = text.indexOf('import "./physics.css"');
+    expect(shared).toBeGreaterThanOrEqual(0);
+    expect(own).toBeGreaterThan(shared);
+  });
+  it("renders PhysicsApp in StrictMode with the real content and browser functions", () => {
+    expect(text).toContain("<StrictMode>");
+    expect(text).toContain("content={PHYSICS_CONTENT}");
+    expect(text).toContain("readStartHash={readStartHash}");
+    expect(text).toContain("applyTitle={applyDocumentTitle}");
+    expect(text).toContain("getRootElement()");
+  });
+  it("is the only source file that imports CSS, and has no jsdom test", () => {
+    for (const path of sourceFiles(`${appDir}src/`)) {
+      if (path.endsWith("/src/main.tsx")) continue;
+      expect(/import\s+(?:[^;]*?from\s+)?["'][^"']*\.css["']/.test(readText(path)), path).toBe(false);
+    }
+    expect(readdirSync(testsDir).filter((f) => /main/.test(f))).toEqual([]);
+  });
+});
+
 describe("root package.json", () => {
   it("type-checks the physics app", () => {
     const scripts = rootPackage["scripts"] as Record<string, string>;

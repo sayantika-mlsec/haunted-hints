@@ -281,7 +281,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/catalogue.test.ts`, then `npm run typecheck`.
     - _Requirements: 2.8, 2.9, 2.13, 2.16, 6.3, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.11, 15.4, 15.9_
 
-  - [ ] 11.6 Content bundle and entry: `problems/content.ts`, `src/main.tsx`
+  - [x] 11.6 Content bundle and entry: `problems/content.ts`, `src/main.tsx`
     - Create `problems/content.ts` exporting `PHYSICS_CONTENT` (`lessons` by slot, the merged catalogues through `mergeOrThrow`, `circuitTable`, `decimalsFor` through `makeDecimalsFor(DECIMALS_TABLE)`). Create `src/main.tsx` as in the design: imports `skeleton/ui.css` first, then `./physics.css`, renders `PhysicsApp` inside `StrictMode` with `PHYSICS_CONTENT`, `readStartHash` and `applyDocumentTitle` into `getRootElement()`.
     - Extend `tests/physics/package-wiring.test.ts` [static]: `main.tsx` imports `skeleton/ui.css` before `./physics.css`; `app.tsx` and every component file import no CSS; `main.tsx` has no jsdom test (text checks only).
     - Extend `tests/physics/app-flow.test.tsx` [content]: the route of both Lessons from `predict` to `completed` with the real content, answering every Step with its configured answer and unit, in `en` and in `bn`, with no thrown error and no console error.

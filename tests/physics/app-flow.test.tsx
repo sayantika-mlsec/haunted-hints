@@ -6,6 +6,7 @@ import type { Language } from "skeleton";
 import { KEYS } from "../../apps/physics/src/keys";
 import type { PhysicsContent } from "../../apps/physics/src/content-types";
 import type { ExploreData } from "../../apps/physics/src/explore/types";
+import { PHYSICS_CONTENT } from "../../apps/physics/problems/content";
 import { makeFixtureContent } from "../fixtures/physics";
 import { answerStep, driveLesson, renderPhysicsApp } from "../helpers/physics-app";
 
@@ -330,6 +331,20 @@ describe("errors and answers [fixture]", () => {
   });
 });
 
+describe("PhysicsApp route [content]", () => {
+  for (const language of ["en", "bn"] as const) {
+    it(`drives both real Lessons from predict to completed in ${language}`, () => {
+      render(PHYSICS_CONTENT, "", false);
+      if (language === "bn") switchTo("bn");
+      driveLesson(PHYSICS_CONTENT, "l1");
+      clickNamed(startLesson2Name(PHYSICS_CONTENT, language));
+      expect(document.querySelector(".hh-root")?.getAttribute("lang")).toBe(language);
+      driveLesson(PHYSICS_CONTENT, "l2");
+      expect(screen.getAllByRole("button")).toHaveLength(2);
+      expect(errorSpy).not.toHaveBeenCalled();
+    });
+  }
+});
 function driveToPractise(content: PhysicsContent): void {
   fireEvent.click(radios()[0]);
   clickNamed(shared("ui.phase.next", "en"));
