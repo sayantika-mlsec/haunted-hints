@@ -288,7 +288,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/package-wiring.test.ts tests/physics/app-flow.test.tsx tests/physics/app-source.test.ts`, then `npm run typecheck`.
     - _Requirements: 1.8, 1.11, 4.12, 9.8, 12.5_
 
-  - [ ] 11.7 Content properties: `tests/physics/content-properties.test.ts` [content]
+  - [x] 11.7 Content properties: `tests/physics/content-properties.test.ts` [content]
     - Create the file with the three property tests below, each over every Step or check of the real Problem_Set and each with a hand-worked example in a comment.
     - **Property 9: Decimals are valid and show each answer to its tolerance** — for every Given_Value, Step, ExploreQuantity and ExploreOutput id, `decimalsFor(id)` is an integer from 0 to 20 and `displayNumber(value, decimalsFor(id))` does not throw; for every Step, the text `displayNumber(answer.value, decimalsFor(step.id))` read back as a number is within the Step's Tolerance of `answer.value` (`withinTolerance`).
     - **Property 10: Bengali digits give the same outcome as Western digits** — for every Step, the correct answer text with Western digits, with every digit as a Bengali digit (U+09E6 to U+09EF), and with alternating digits give the same `CommandResult` and the same state through `update`, at that Step with the Step's unit.

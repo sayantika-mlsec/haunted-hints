@@ -520,6 +520,18 @@
         "chatSessionId": "sess_5f3d1b83-47d8-4d3d-8722-2c6a9dddcdd4",
         "timestamp": 1795004111826
       }
+    ],
+    "11.7 Content properties: `tests/physics/content-properties.test.ts` [content]": [
+      {
+        "executionId": "538510d3-d5bb-4e48-95ca-bae28ca0ba69",
+        "chatSessionId": "sess_5df2c316-c639-45c7-b8bb-9cb789bae31a",
+        "timestamp": 1795004493931
+      },
+      {
+        "executionId": "538510d3-d5bb-4e48-95ca-bae28ca0ba69",
+        "chatSessionId": "sess_5df2c316-c639-45c7-b8bb-9cb789bae31a",
+        "timestamp": 1795004596690
+      }
     ]
   }
 }
