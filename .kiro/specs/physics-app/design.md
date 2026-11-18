@@ -58,6 +58,22 @@ Every point the requirements leave open is decided here, with a reason. A guess 
 | ag | `energy-1` is a house bulb on mains, so the battery assumption does not apply to it. Its `assumptionKeys` is exactly `["physics.assumption.energy-1.1"]`. The other four Problems list both shared keys and may add their own per-Problem key of key group 2. The predict and observe steps of both Lessons keep both shared texts (R5.2). | R2.12 and A23. The ideal-battery text is still on screen in the explore steps and in four of the five Practise steps. |
 | ah | The planning-word scan reads its word list from `tests/private/banned-words.txt`. The list is never written into a spec, task, test, hook or code file. The scan test holds only made-up words in its in-memory cases. | R14.10 and A21. The developer creates the file and keeps it out of git (`.gitignore` already holds `tests/private/`). |
 | af | Where a Circuit_Table bulb shows a Given_Value, the label is that Given_Value's value and unit, whatever the quantity. It is a resistance for `series-1` and `parallel-1` and the 100 W power for `energy-1`. The design never assumes the label is a resistance. | The Bulb_Label is defined as the value and unit of a Given_Value (R6.13). |
+| ai | The `<h1>` gets `className="hh-pumpkin"` and nothing else. Its text stays `t(KEYS.app.title)`. The unused class `hh-physics-title` stays in `physics.css` and is not applied. | R16.3. `hh-pumpkin` is defined in `skeleton/theme.css`, which `main.tsx` already imports. The icon is drawn by `::before` with an empty `content`, so no text is added. Applying `hh-physics-title` as well would change the title size and colour, which R16.3 does not ask for. |
+| aj | The answer row is aligned by one rule in `physics.css`: `.hh-root .hh-form { align-items: flex-end; }`. | R16.4. `ui.css` sets `.hh-form` to `display: flex; flex-wrap: wrap; align-items: center`. Its direct children are two `.hh-field` columns (a label above a control) and the button. Centring puts the button level with the middle of a column, so it sits higher than the control row. `flex-end` puts the bottom of the button level with the bottom of the controls. The selector has two classes, so it wins over `.hh-form` whatever the load order. A grep of `tests/` for `hh-form` and `align-items` finds no match, so no existing test reads it. |
+| ak | The circuit viewBox becomes 320 by 228 (was 400 by 220). The battery moves from the left wire to the bottom wire. Its two labels sit in a column below it. Bulb labels sit below a series bulb and above the top wire of a parallel circuit. | R16.14 and R16.15. A smaller viewBox width is what makes a 16 px label affordable (see "Label size"). The old battery label ran across the loop. The old parallel branch wire ran through the bulb label. Both are removed by the placement rules, not by a patch on the old numbers. |
+| al | The battery marks are SVG `line` elements inside `hh-circuit__battery`: a plus mark `g.hh-circuit__battery-plus` with two lines and a minus mark `line.hh-circuit__battery-minus` with one. `Layout.battery` gets `plus`, `minus`, `voltage` and `ideal` fields. | R16.5. Shapes, not text, so no `+` or `-` character is in JSX and the App_Scan stays clean. Both are inside the existing `aria-hidden` group. |
+| am | The ammeter is a circle on the wire with the letter A inside. The letter is the constant `AMMETER_SYMBOL` exported from `src/circuit/symbols.ts` (a `.ts` file, not JSX) and rendered as `{AMMETER_SYMBOL}` in `text.hh-circuit__ammeter-symbol`. The reading stays in `text.hh-circuit__ammeter-text`. No ammeter group is rendered when `ammeterText` is `null`. | R16.6. A is the ampere symbol, a unit symbol that is the same in both Languages (`content.md`), so it needs no catalogue key. Proof that the App_Scan passes unchanged is under "Ammeter". Drawing the letter as paths was rejected: more geometry, no gain. |
+| an | The Bulb gets a warm glow when `lit` through a `glow` circle added to the lit branch of `bulb.tsx`, styled by the static rule `.hh-bulb--lit .hh-bulb__glow`. A `dark` bulb is dimmed by rules on `.hh-bulb--dark`. Three new `--hh-physics-*` colours (glass off, dim outline, lit glow) are added to `.hh-root` as six-digit hex. The flicker rules, the keyframes and the Lights_Out_Map are not touched. | R16.7, R16.8, R16.18. No `@keyframes`, no `animation`, no `transition` is added. Reduced motion is unchanged because the only motion is the existing flicker, which already has its reduced-motion block. |
+| ao | The Circuit_Label size is 18 drawing units (`1.125rem`). `.hh-circuit` gets `box-sizing: border-box` and `max-width: 26rem` (was `30rem`), so the largest label on screen is 23.2px. The size comes from one formula (see "Label size"): `ceil(16 × viewBoxWidth ÷ smallestDrawnWidth) = ceil(16 × 320 ÷ 288) = 18`. | R16.14. One font-size declaration is shared by all five label classes, so the test reads one number. |
+| ap | A pure text model in `src/circuit/text-model.ts` gives the width of a string in em (Latin 0.6, space 0.3, Bengali base letter 0.75, Bengali vowel sign 0.3, Bengali virama and marks 0). `splitLabel(text, maxEm)` splits a label at one space into at most two lines. Text anchors are set by classes (`hh-anchor--start`, `--middle`, `--end`), not by attributes. | R16.15. The model is used by the Battery part (to decide whether to split) and by the overlap test, so both use the same numbers. The model is conservative. It is not a measurement (see "Not verified"). |
+| aq | The assumption note is moved by CSS only. `app.tsx` wraps `PredictScreen` and `ObserveScreen` in one `div.hh-physics-explore`. Inside it `.hh-screen` becomes a flex column, `.hh-slot` becomes `display: contents`, and `order` places the two assumption paragraphs directly below the circuit. In Practise, only the size of the assumption list is reduced. | R16.9. Compared with two alternatives under "Assumption note". The DOM order, the lesson `keys`, and every existing test stay as they are. |
+| ar | Explore circuits get the Battery_Voltage_Label from a new data field `batteryOutputId` on each `ExploreCircuit` (`l1-out-voltage` for Lesson_1, `l2-out-bulb-voltage` for Lesson_2), read through `values[batteryOutputId][side]`. | R16.10. The label comes from numbers already in the Explore_Data. Under the ideal-battery assumption the voltage across the first bulb of Lesson_2 equals the battery voltage, which is why that output serves. |
+| as | Practise circuits get the Battery_Voltage_Label from the data object `BATTERY_GIVEN_MAP` (Step id to Given_Value id or `null`) in `problems/battery-map.ts`. `circuit-table.ts` copies the slice of each Problem into its table entry as `batteryGivenByStep`. The builder reads `state.stepId`. | R16.11 and R16.13. Putting the slice in the table entry means `PractiseCircuit`, `PhysicsContent` and `app.tsx` need no new prop. |
+| at | The voltage label is its own element, `text.hh-circuit__battery-voltage`, inside the battery group. The ideal-battery label keeps `hh-circuit__battery-label`. Neither uses `hh-bulb__label`. The accessible name is not changed. | Tests that read `.hh-bulb__label` and the `aria-label` (practise-wiring, circuit-render) keep their meaning. R16.10 and R16.12. |
+| au | `layoutFor` takes a third argument, `{ idealLines, ammeter }`, both required. `Layout` gains `wireSegments` (axis-aligned segments), label spots with an anchor, and the ammeter circle. `wires` (path strings) stays and is built from the segments. | The overlap test needs the segments, not path text. When an ammeter is drawn the wire is cut around its circle, so a wire never runs behind a label. |
+| av | The overlap test builds a box for every label, wire segment and symbol from `layoutFor` and the text model, and checks that none overlap. jsdom has no layout, so this is a model check. The real look is a hand check. | R16.15. Stated plainly in the test file comment and under "Hand checks". |
+| aw | Implementation order: title, button, battery marks, ammeter, bulb, assumption note, explore voltage (7a), label size and overlap, practise voltage (7b) last, hand check. | R16.20. 7b is the only cuttable item. |
+| ax | No catalogue key, no catalogue text, no Bengali text and no `/skeleton` file is added or changed by the Visual theme. | R16.1 and R16.2. |
 
 ### Differences
 
@@ -84,6 +100,14 @@ Where the code or the steering files differ from `requirements.md`, the code win
 | 17 | The planning-word scan must not trip on the private word file. | `tests/private/banned-words.txt` exists, and `.gitignore` already ends with `tests/private/`. `walkFiles` in `tests/helpers/scan.ts` keeps only `.ts` and `.tsx` files and its callers read `skeleton/src` only. `tests/tsconfig.json` includes `.ts` and `.tsx` only and Vitest includes `tests/**/*.test.{ts,tsx}`. | No existing scan reads the file. The new scan reads `apps/physics` and `tests/physics` only and skips `banned-words.txt` and `.gitignore` if a walk reaches them (Decision ah). |
 | 18 | The Bengali review field. | `skeleton/src/types.ts` types `review` as `"needs-review" \| "reviewed"`. `checkParity` in `skeleton/src/catalogue-checks.ts` reports `review-status-missing` for any other value, and `skeleton/src/i18n.ts` lists the keys that are `needs-review`. | Every Bengali entry of this App is written as `needs-review`. A value changes to `reviewed` only after the developer says so. No review value is changed by this work. |
 | 19 | R6.9 draws the ideal-battery label on every circuit. | `energy-1` is a house bulb on mains, and its Practise step shows no ideal-battery text (R2.12, A23, Decision ag). | Known limitation, accepted by the developer. One `Circuit` serves all five Problems, so the `energy-1` practise circuit still draws a battery with the ideal-battery label. The drawing, `CircuitTableEntry`, `CircuitModel` and `parts.tsx` are unchanged. |
+| 20 | Row 19 says `CircuitTableEntry`, `CircuitModel` and `parts.tsx` are unchanged. | R16 changes all three: `CircuitModel` gets `batteryLabel`, `CircuitTableEntry` gets `batteryGivenByStep`, `parts.tsx` gets new drawing parts. | Row 19 still holds for what is drawn: a battery with the ideal-battery label on the `energy-1` circuit. It no longer holds for the file contents. Row 19 is not edited. `energy-1` shows no Battery_Voltage_Label (R16.11). |
+| 21 | R16.9 moves the note directly below the circuit in the Predict and Observe steps only, and in the Practise step changes only its size. | In the Predict and Observe steps the CSS `order` design places it directly below the circuit. In Practise the circuit is a sibling above `PractisePanel`, and the panel prints the assumptions after its heading, budget and candle row. Moving them to sit under the circuit would put them above the panel heading, inside the panel border, by CSS alone, which CSS cannot do. | The design now matches R16.9, and no conflict remains. In Practise the note stays where the panel prints it, and only its size is reduced, by CSS scoped to the practise container. It is the first list in the panel, below the circuit in document order, but not directly below it, and R16.9 does not ask for that. |
+| 22 | R16.9 and the "Visual theme" design show the note below the circuit on screen. | With `order`, the screen reader order (DOM order) differs from the visual order: the note is read before the circuit. The note is not focusable, so the Tab order is unchanged. | Accepted. The note is the first text a screen reader reaches in either order. |
+| 23 | R14.4 lists Properties 1 to 14. | The Visual theme adds Properties 15 to 18 (label size, no overlap, split round trip, battery label map). | The four are added by this design only. The `package-wiring.test.ts` tag loop runs `n = 1..14`, so it still passes. It is extended to 18 in the same task that adds the tests. |
+| 24 | R16.14 and R16.15 describe the labels as `font-size: 0.75rem` and start-anchored. | Verified in `physics.css` and `layout.ts`: the three label classes use `0.75rem`, no class sets `text-anchor`, so every bulb label is start-anchored at the bulb centre and runs to its right. The parallel branch wire (`M x TOP V BOTTOM`) runs through the bulb label. `.hh-circuit` has no `box-sizing`, so its 2px border adds 4px outside `width: 100%` and overflows a 292px slot by 4px. | The design fixes all three: anchors by class, branch wires and labels placed apart, `box-sizing: border-box`. |
+| 25 | R16.11 says `ohm-1` and `power-1` switch to a new battery in a later Step and asks the design to confirm which Step. | Confirmed from `problems.ts` and `en.json`. `ohm-1-s2` says "The first battery is replaced by the new battery" and its solution uses 12 V. `power-1-s3` says "The same bulb is now connected to the new battery" and its solution uses 6 V. `ohm-1` has two Steps, not three. | The confirmed map is in "Voltage labels". |
+| 26 | R16.12 says the practise-wiring test (labels equal given-bulb labels) must change. | That test reads `.hh-bulb__label` and the `aria-label` only. The battery label is a separate class and is not in the name, so the test does not break. | The test is extended with the battery assertion (R16.12 is met) but nothing in it fails first. The `circuit-render` pending test does break (see "Tests that change"). |
+| 27 | R16.1 allows only `apps/physics` and `tests/physics` to change. | The new typed fields force type-only edits in `tests/fixtures/physics.ts` (outside `tests/physics`). | Allowed: `tests/` is the test tree. Each edit is listed under "Tests that change". |
 
 ## Architecture
 
@@ -730,6 +754,347 @@ Theme rules outside `.hh-root` take colours from `var(--hh-…)` only. SVG fills
 
 `Circuit` and its parts set geometry attributes only: `viewBox`, `width`, `height`, `x`, `y`, `x1`, `y1`, `x2`, `y2`, `cx`, `cy`, `r`, `d`, `points`, `stroke-width`. They also set `role`, `aria-label`, `aria-hidden`, and `className`. They set no `style`, `transform`, `fill`, or `stroke`.
 
+## Visual theme
+
+This section designs Requirement 16. It changes only `apps/physics` and the tests. It adds no catalogue key, no text, no motion, and no file in `/skeleton`. Decisions ai to ax are in the Decisions table and Differences rows 20 to 27 are in the Differences table.
+
+### Findings from the code
+
+Each line was read from the file named. Nothing was run, so on-screen sizes are computed, not measured.
+
+| Finding | Source |
+| --- | --- |
+| The drawing is a fixed 400 by 220 viewBox. | `layout.ts` (`WIDTH`, `HEIGHT`) |
+| `.hh-circuit` is `width: 100%; max-width: 30rem; height: auto` with a 2px border and no `box-sizing`. The border is therefore added outside the width. | `physics.css` |
+| `.hh-bulb__label`, `.hh-circuit__battery-label`, `.hh-circuit__ammeter-text` use `font-size: 0.75rem`. Inside an `<svg>` a length in `rem` becomes a count of user units (12), so the label scales with the drawing. | `physics.css` |
+| No label class sets `text-anchor`, so the default `start` applies. A bulb label starts at the bulb centre `cx` and runs right. | `physics.css`, `bulb.tsx` |
+| The battery label is `text` at `x = LEFT + 32 = 92`, `y = 134`, start-anchored. It crosses the loop interior, and in the parallel layout the bulb branches at 150 and 250, and the bulbs. | `layout.ts`, `parts.tsx` |
+| In the parallel layout the branch wire `M x 50 V 190` runs through the bulb label at `(x, 148)`. | `layout.ts` |
+| The lit branch of `bulb.tsx` renders filament and rays only. No glow circle. The flicker branch renders glow and two filament halves. | `bulb.tsx` |
+| `.hh-root` is `max-width: 48rem` with `padding-inline: calc(var(--hh-space-unit) * 2)` and `box-sizing: border-box`. `--hh-space-unit` is `0.5rem`, so the padding is 16px a side. | `skeleton/theme.css`, `physics.css` |
+| `.hh-screen` has `padding: calc(var(--hh-space-unit) * 2)` (16px) and a 2px border, and holds `h2`, one `p.hh-screen__text` per Phase_Content key, `div.hh-slot`, then the Next button. `.hh-slot` has a margin only. | `skeleton/src/ui/ui.css`, `phase-screen.tsx` |
+| The assumption keys are `keys[0]` and `keys[1]` of `predict` and `observe` in both Lesson_Configs. | `lesson-1.ts`, `lesson-2.ts` |
+| `PractisePanel` prints, in order: `h2`, budget, candle row, `h3` assumptions, `ul`, `h3` givens, `ul`, step position, prompt `h3`, the form. `app.tsx` renders `PractiseCircuit` above it. | `practise-panel.tsx`, `app.tsx` |
+| Real bulb counts are 1, 2, 2, 1, 1 for the five Problems, and 1 then 1 (Lesson_1) and 1 then 2 (Lesson_2) for the explore steps. The cap is 3. | `circuit-table.ts`, `explore-data.ts`, `read-data.ts` |
+| The ammeter shows only in the Lesson_1 explore (`l1-out-current`). | `explore-data.ts` |
+| `State` has `stepId`, `problemId`, `stepIndex`. | `skeleton/src/types.ts` |
+
+### Title (R16.3, decision ai)
+
+`app.tsx` renders `<h1 className="hh-pumpkin">{title}</h1>`. The text is unchanged. The class draws the icon through `::before` with `content: ""` in `skeleton/theme.css`, which is already imported. The `hh-pumpkin` rule is not in `physics.css`, so the existing no-`content` test on `physics.css` is not affected.
+
+### Answer row (R16.4, decision aj)
+
+```css
+.hh-root .hh-form { align-items: flex-end; }
+```
+
+Cause: `ui.css` `.hh-form { align-items: center }` with children `.hh-field` (label over control) twice, then the button. Centring aligns the button with the middle of the taller column. `flex-end` aligns the bottoms. When the row wraps on a phone, each line is aligned the same way. No other `.hh-form` property is redefined. A grep of `tests/` for `hh-form` and `align-items` has no match, so no existing test changes. The new case in `theme-css.test.ts` finds the block `.hh-root .hh-form` and asserts `align-items` is `flex-end`.
+
+### Circuit geometry (decisions ak, au)
+
+The viewBox is 320 wide. Height is 228, plus 25 for each ideal-label line after the first. Constants: `LEFT 40`, `RIGHT 280`, `BOTTOM 144`, label size `F = 18` units, `LINE_STEP 25`. The new layout, all in drawing units:
+
+| Part | Series and single | Parallel |
+| --- | --- | --- |
+| Top wire y | 44 | 36 |
+| Bulb x for bulb i of n (i from 0) | `40 + (i + 1) × 240 ÷ (n + 1)`: n=1 gives 160; n=2 gives 120, 200; n=3 gives 100, 160, 220 | `160 + 60 × i`: 160; 160, 220; 160, 220, 280 |
+| Bulb centre y | 44 (on the top wire) | 84 (on a branch between the wires) |
+| Bulb label | below the bulb, baseline `cy + 58 = 102`, anchor `middle` | above the top wire, baseline `36 − 12 = 24`, anchor `middle` |
+| Battery | on the bottom wire, centre x 160, body x 140 to 180, y 124 to 164 | on the bottom wire, centre x 100, body x 80 to 120, y 124 to 164 |
+| Voltage label | below the body, baseline 188, anchor `middle`, at the battery centre | same |
+| Ideal-battery label | baseline 213, anchor `middle`. A second line, if any, is 25 lower. | same |
+| Ammeter circle | on the right wire, centre (280, 122), radius 13 | on the left wire, centre (40, 90), radius 13 |
+| Ammeter reading | anchor `end` at x 260, baseline 128.5 | anchor `start` at x 59, baseline 96.5 |
+| Ammeter letter | centre x 280, baseline 128.5, anchor `middle` | centre x 40, baseline 96.5 |
+| Wires | one loop: battery left terminal, left wire, top wire to 280, right wire, bottom wire to the battery right terminal | left loop from the battery left terminal up to y 36 and across to the last branch, a bottom wire from the battery right terminal to the last branch, and one vertical wire per branch from y 36 to 144 |
+
+Why these placements, in the order of the old faults:
+
+- The battery label crossed the loop. Now the battery sits on the bottom wire and both its labels sit under it, where no wire, bulb or other label is. The two label rows end at about y 219, inside the 228 height.
+- The parallel branch ran through the bulb label. Now the parallel label sits above the top wire, centred on its branch, so no branch crosses it.
+- The series label sits below the bulb at `cy + 58`. The bulb ray tips reach `cy + 36` and the label box starts at about `cy + 41`, so a bright bulb does not touch it.
+- Three bulbs: spacing is 60. The widest real label is "12 Ω" (37.8 units), and a neighbour bulb square starts 24 from its centre, so the labels clear. The label "100 W" (48.6) would not clear a neighbour at spacing 60. No real circuit has three bulbs, and the overlap test uses a four-character label for the three-bulb case. A three-bulb circuit with a longer label is a content change that the test would catch.
+- The ammeter sits on a wire away from the bulb labels: right wire low in the series loop, left wire in the parallel loop. A series loop with two bulbs and an ammeter still clears (reading box y 111 to 135, bulb label boxes end at 108).
+
+Layout types:
+
+```ts
+export interface Segment { x1: number; y1: number; x2: number; y2: number }       // axis-aligned
+export interface LabelSpot { x: number; y: number; anchor: "start" | "middle" | "end" }
+export interface LayoutOptions { idealLines: number; ammeter: boolean }            // both required
+export interface Layout {
+  width: number; height: number;
+  wires: string[];                      // path text, built from wireSegments
+  wireSegments: Segment[];
+  battery: { x: number; y: number; width: number; height: number;
+             plus: { h: Segment; v: Segment }; minus: Segment;
+             voltage: LabelSpot; idealLines: LabelSpot[] };   // one spot per line
+  ammeter: { cx: number; cy: number; r: number; symbol: LabelSpot; reading: LabelSpot };
+  bulbs: BulbGeometry[];                // label: LabelSpot
+}
+export function layoutFor(arrangement: Arrangement, bulbCount: number, options: LayoutOptions): Layout;
+```
+
+When `options.ammeter` is true the wire is cut around the ammeter circle. When it is false the ammeter fields are still returned and are not drawn. `layoutFor` stays pure.
+
+### Battery marks (R16.5, decision al)
+
+Inside the battery body, left half is the plus terminal and right half the minus terminal:
+
+| Mark | Element | Geometry (centre x `bx`, `y = BOTTOM`) |
+| --- | --- | --- |
+| Plus | `g.hh-circuit__battery-plus` with two `line` children | horizontal `bx − 15` to `bx − 5`, vertical `y − 5` to `y + 5` at `x = bx − 10` |
+| Minus | `line.hh-circuit__battery-minus` | `bx + 5` to `bx + 15` |
+
+Both are drawn after the body and inside `g.hh-circuit__battery`, which is `aria-hidden`. They carry no text. The plus has two strokes and the minus one, which is what the test counts. Stroke colour is the existing `--hh-physics-bulb-outline`, set by the class, so the contrast test of R10.5 already covers it.
+
+### Ammeter (R16.6, decision am)
+
+```ts
+// src/circuit/symbols.ts (no JSX)
+export const AMMETER_SYMBOL = "A";
+```
+
+```tsx
+<g className="hh-circuit__ammeter" aria-hidden="true">
+  <circle className="hh-circuit__ammeter-body" cx={a.cx} cy={a.cy} r={a.r} />
+  <text className="hh-circuit__ammeter-symbol hh-anchor--middle" x={a.symbol.x} y={a.symbol.y}>{AMMETER_SYMBOL}</text>
+  <text className={"hh-circuit__ammeter-text hh-anchor--" + a.reading.anchor} x={a.reading.x} y={a.reading.y}>{text}</text>
+</g>
+```
+
+- The group is rendered only when `model.ammeterText !== null`, as now. Lesson_2 and every practise circuit have no `hh-circuit__ammeter` element.
+- `.hh-circuit__ammeter-text` holds exactly the reading, for example `0.6 A`. The existing `explore-render` assertions on that class stay true.
+- The accessible name is built by `circuitAccessibleName`, which reads `ammeterText` only. The letter is not in it. The `aria-label` is unchanged.
+- App_Scan check, read from `tests/helpers/app-scan.ts`: the JSX text scan (`jsxTexts`) collects only text that sits between tags outside `{...}`, and `{AMMETER_SYMBOL}` is an expression, so it is skipped. The hard-coded-text rules (`aria-label`, `title`, `alt`, `placeholder`, JSX text) run on `.tsx` files only, and `symbols.ts` is a `.ts` file. The fill and stroke rule reads attributes the part does not set. The circuit zone rule only bans value imports from `skeleton`. The scan therefore passes unchanged. The letter is the ampere unit symbol, the same in both Languages, like V, Ω and W (`content.md`).
+
+### Bulb looks (R16.7, R16.8, R16.18, decision an)
+
+The Bulb stays a plain bulb. The class strings `hh-bulb hh-bulb--dark`, `hh-bulb hh-bulb--flicker`, `hh-bulb hh-bulb--lit` (and `hh-bulb--bright`) and every existing child class are kept.
+
+Change in `bulb.tsx`: the `lit` branch gets one new first child, `<circle className="hh-bulb__glow" cx cy r={glowR} />`, before the filament and the rays. Child sets after the change:
+
+| Look | Children |
+| --- | --- |
+| `dark` | glass, filament, base, label |
+| `flicker` | glass, glow, filament-half ×2, base, label |
+| `lit`, `normal` | glass, glow, filament, ray ×4, base, label |
+| `lit`, `bright` | glass, glow, filament, ray ×4, ray--outer ×4, base, label |
+
+The four sets still differ pairwise (the pair `flicker` and `lit` differ by the two filament halves against the filament and the rays), so state is not carried by colour alone (R6.7).
+
+CSS, all static (no keyframes, animation or transition):
+
+```css
+.hh-bulb--lit .hh-bulb__glow { fill: var(--hh-physics-bulb-glow-lit); opacity: 0.45; }
+.hh-bulb--dark .hh-bulb__glass { fill: var(--hh-physics-bulb-glass-off); stroke: var(--hh-physics-bulb-outline-dim); }
+.hh-bulb--dark .hh-bulb__filament,
+.hh-bulb--dark .hh-bulb__base { stroke: var(--hh-physics-bulb-outline-dim); }
+.hh-bulb--dark .hh-bulb__base { fill: var(--hh-physics-bulb-glass-off); }
+```
+
+The base rule `.hh-bulb__glow { opacity: 0 }` is kept, so the existing test that reads it still passes, and so does the flicker rule (`0.4s`, `6`, `0s`) and the reduced-motion block. The Lights_Out_Map is untouched: `pending` and `revealed` are `dark`, `wrong` is `flicker`, `correct` is `lit`.
+
+New colours on `.hh-root`, six-digit hex, with hand-worked contrast (sRGB relative luminance, ratio = (L1 + 0.05) ÷ (L2 + 0.05)):
+
+| Property | Value | Pair that carries information | Ratio (hand, to 1 decimal) |
+| --- | --- | --- | --- |
+| `--hh-physics-bulb-outline-dim` | `#8a7aa3` | on `--hh-physics-circuit-background` `#0f0b16` | (0.220 + 0.05) ÷ (0.004 + 0.05) = 5.0 |
+| `--hh-physics-bulb-glass-off` | `#231a33` | `--hh-physics-bulb-outline-dim` on it | (0.220 + 0.05) ÷ (0.013 + 0.05) = 4.3 |
+| `--hh-physics-bulb-glow-lit` | `#ffb347` | on `--hh-physics-circuit-background` | (0.540 + 0.05) ÷ (0.004 + 0.05) = 10.9 |
+
+The new contrast test asserts at least 3 for each of the three pairs (graphic objects). The hex values are chosen here and the test computes the ratios; the numbers above are a hand check, and the test is the authority.
+
+### Label size (R16.14, decision ao)
+
+Real cause, as verified above: the drawing is a 400-unit-wide viewBox scaled to the container width, and `0.75rem` inside the SVG is 12 units. So a label is `12 × drawnWidth ÷ 400` pixels high: about 9 px at a drawn width of 288 and about 14 px at 476.
+
+Drawn width. `.hh-root` has `max-width: 768px` (48rem at 16px) and 16px of padding each side. A phase screen adds 16px of padding and 2px of border each side, so the slot is 36px narrower than the root content. The circuit is `width: 100%` of the slot, capped at `max-width: 26rem` (416px at a 16px root font size; it was `30rem`, 480px, which would show 18 units as 27px at 1366px). `.hh-circuit` gets `box-sizing: border-box` (new), so `max-width` applies to the border box: the 2px border is inside the 416px, and the drawn width (the content box that the viewBox fills) is 4px less, 412px.
+
+```
+slot(w)     = min(w, 768) − 32 − 36                      // Predict and Observe
+drawnA(w)   = min(slot(w), 416) − 4 = min(min(w, 768) − 72, 412)
+drawnB(w)   = min(min(w, 768) − 32, 416) − 4             // Practise: no screen around it
+```
+
+| Viewport w | drawnA | drawnB | Label px (F = 18, viewBox 320) A / B |
+| --- | --- | --- | --- |
+| 360 | 288 | 324 | 16.2 / 18.2 |
+| 400 | 328 | 364 | 18.5 / 20.5 |
+| 768 | 412 | 412 | 23.2 / 23.2 |
+| 1366, 1400 | 412 | 412 | 23.2 / 23.2 |
+
+`drawnA` is non-decreasing in `w` and reaches its cap at `w = 488` (`drawnB` at `w = 448`), so the smallest drawn width over 360 to 1400 is at `w = 360` in the Predict and Observe steps: 288 px. The cap does not touch the minimum: 18 × 288 ÷ 320 = 16.2 px stays true. Existing tests that read `30rem` or `max-width`: none (a search of `tests/` finds neither), so no existing test changes; only `physics.css` holds `max-width: 30rem`, and the new cases in `theme-css.test.ts` read `26rem`.
+
+Largest drawn width and largest label (the 24 px ceiling, R16.14). The label on screen is `18 × W ÷ 320`. For at most 24 px, `W ≤ 24 × 320 ÷ 18 = 426.67px`. The chosen cap is `max-width: 26rem`, so the largest drawn width is `W = 416 − 4 = 412px` and the largest label is `18 × 412 ÷ 320 = 23.175px`, about 23.2px (even if the border were ignored, `18 × 416 ÷ 320 = 23.4px`). At 1366px wide the drawing is 412px wide (scale 1.2875) and the label is 23.2px, not the 27px that the old `30rem` cap gave (`18 × 480 ÷ 320`). Root font size: all of this assumes a 16px root. `26rem` is a rem cap, so a larger user root font size makes the cap, and the label bound, grow by the same ratio; the 24px ceiling is checked at the 16px root only.
+
+Formula and worked number:
+
+```
+F_units = ceil(16 × viewBoxWidth ÷ smallestDrawnWidth) = ceil(16 × 320 ÷ 288) = ceil(17.78) = 18
+font-size = 18 ÷ 16 rem = 1.125rem          // no px, as R10.11 requires
+on-screen px at width d = F_units × d ÷ 320   // 18 × 288 ÷ 320 = 16.2
+```
+
+One rule sets it for all five label classes (`hh-bulb__label`, `hh-circuit__battery-label`, `hh-circuit__battery-voltage`, `hh-circuit__ammeter-text`, `hh-circuit__ammeter-symbol`). The largest label on a laptop is about 27px because the whole drawing scales together. Limits of this number: it assumes a 16px root font size and a viewport whose width is the layout width. A classic 15px scrollbar on a 360px window gives a drawn width of 273 and a label of 15.4px. That case is a hand check.
+
+### Text model and overlap test (R16.15, decisions ap, av)
+
+Pure module `src/circuit/text-model.ts`:
+
+```ts
+export function textEm(text: string): number;
+//   space 0.3 em; Bengali base letter (U+0985-U+09B9, U+09CE, U+09DC-U+09E1) 0.75 em;
+//   Bengali vowel sign (U+09BE-U+09CC) 0.3 em; Bengali virama U+09CD, nukta U+09BC, candrabindu, anusvara, visarga 0 em;
+//   every other character 0.6 em (digits, Latin, Ω, ?, ., ₹)
+export function splitLabel(text: string, maxEm: number): string[];
+//   one line when textEm(text) <= maxEm or the text has no space.
+//   Otherwise two lines, split at the one space that minimises the wider line.
+//   Joining the lines with one space gives back the text (single spaces).
+export const IDEAL_MAX_EM = 10;     // (2 × 100 − 16) ÷ 18 = 10.2, rounded down
+```
+
+Worked values, read from the catalogues without editing them:
+
+| Text | Working | Em | Units at F = 18 |
+| --- | --- | --- | --- |
+| "Ideal battery" (`physics.circuit.battery-ideal`, en) | 12 letters × 0.6 + 0.3 | 7.5 | 135 |
+| "আদর্শ ব্যাটারি" (bn) | আ দ র শ = 4 × 0.75 = 3.0, virama 0, space 0.3, ব য ট র = 4 × 0.75 = 3.0, া া ি = 3 × 0.3 = 0.9 | 7.2 | 130 |
+| "12 Ω" | 3 × 0.6 + 0.3 | 2.1 | 37.8 |
+| "100 W" | 4 × 0.6 + 0.3 | 2.7 | 48.6 |
+| "0.6 A" | 4 × 0.6 + 0.3 | 2.7 | 48.6 |
+
+Both ideal labels are under `IDEAL_MAX_EM`, so today they stay on one line and the viewBox height stays 228. The split exists so that a longer reviewed Bengali text does not break the layout. `Circuit` computes `idealLines = splitLabel(t(batteryIdeal), IDEAL_MAX_EM).length`, passes it to `layoutFor`, and `Battery` renders one `text.hh-circuit__battery-label` with one `tspan` per line, each `<tspan x={spot.x} y={spot.y}>{line}</tspan>`. The lines are slices of the same catalogue string, so no text is added. The lines are expressions, so no literal JSX text. `tspan` uses absolute `x` and `y` (both already in the allowed attribute list) and not `dy`. The anchor class is on the `text` element and the `tspan` inherits it.
+
+The overlap test (`label-fit.test.ts`, tier `[content]` for the real strings, with an in-memory case for the split):
+
+- Boxes. Text box: width `textEm × F`, left edge from the anchor, top `y − 0.95 F`, bottom `y + 0.35 F` (the 0.95 is tall enough for Bengali marks). Wire box: the segment widened by 1 unit each side (a 2-unit stroke). Symbol boxes: battery body and marks; ammeter circle as its bounding square; each bulb as the square `cx ± 36`, `cy − 36` to `cy + 36` (the outer-ray reach).
+- Cases: arrangement `single`, `series`, `parallel` × bulb count 1 to 3 (single has 1) × ammeter on and off × language `en` and `bn` × the real label strings (every practise bulb label and unknown marker from `PHYSICS_CONTENT`, every explore label from both sides of both Lessons, and the battery voltage labels) plus one three-bulb case with the label "12 Ω".
+- Checks. No label box overlaps any wire box, any symbol box except the one it sits inside, or any other label box (the ammeter letter must be contained in the ammeter circle instead). Every label box lies inside `[0, width] × [0, height]`. A pair of boxes overlap when their interiors share area (touching edges do not count).
+- The four widths 360, 400, 768 and 1366. The drawing scales uniformly, so overlap in drawing units does not depend on the viewport width. The test makes this explicit with a comment, runs the overlap check once per case, and uses the four widths for the size check (Property 15): the label height in pixels is computed from the CSS font size, the viewBox width, and `drawnA` and `drawnB`.
+- jsdom has no layout, so no test measures real text. The model is a conservative estimate and the true widths of "Nirmala UI" or "Noto Sans Bengali" are not checked. The real look is a hand check at 400px and at laptop width in both Languages.
+
+### Assumption note (R16.9, decision aq)
+
+Facts: `PhaseScreen` prints one `p.hh-screen__text` per key before `div.hh-slot` and cannot be changed. The assumptions are `keys[0]` and `keys[1]`.
+
+| Option | How | Result | Cost |
+| --- | --- | --- | --- |
+| 1. CSS `order` on the screen only | `.hh-screen` as a flex column, move the first two `p` after the slot | DOM order kept, no test or requirement changes. The note lands below the whole slot (circuit, prediction group or button and result), not under the circuit. | Relies on the assumption keys being the first two keys. |
+| 2. Remove the two keys from `predict` and `observe` and render a note component in the slot under the circuit | Note is directly under the circuit | Changes `lesson-1.ts`, `lesson-2.ts`, the test "lists both shared assumption keys in predict and observe of each lesson" in `content-structure.test.ts`, and the wording of R2.12 and R5.2 ("as two of the Phase_Content keys"). | Needs `requirements.md` edits. The `explore-render` and `content-assumptions` checks on the key lists would also change. |
+| 3. Option 1 plus `display: contents` on the slot (chosen) | The slot's children join the screen's flex layout, so the order can interleave: circuit, note, then the rest of the slot | Note directly under the circuit. DOM order kept. No requirement and no existing test change. | The same first-two-keys reliance as option 1, guarded by a new test. Visual order differs from DOM order (Differences row 22). |
+
+Option 3 works because `display: contents` removes the slot box and leaves its children as flex items of the screen. It is a plain `div` with no role, so no accessibility semantics are lost. A wrapper is needed to keep the rules away from the Explain and Completed screens, which also print `p.hh-screen__text`.
+
+`app.tsx` markup: `PredictScreen` and `ObserveScreen` are wrapped in one `<div className="hh-physics-explore">`. The wrapper is stable across renders and holds no state, so the node-identity test of R4.4 is unaffected. Only one of its two children renders at a time.
+
+```css
+.hh-physics-explore .hh-screen { display: flex; flex-direction: column; align-items: stretch; }
+.hh-physics-explore .hh-slot { display: contents; }
+.hh-physics-explore .hh-slot > * { order: 3; margin: var(--hh-space-unit) 0; }
+.hh-physics-explore .hh-slot > .hh-circuit { order: 1; }
+.hh-physics-explore .hh-screen__text:nth-of-type(-n + 2) { order: 2; font-size: 0.875rem; }
+.hh-physics-explore .hh-screen > .hh-button { order: 4; align-self: flex-start; }
+.hh-physics-explore .hh-slot > .hh-button { align-self: flex-start; }
+```
+
+Order values: heading and the other paragraphs 0, circuit 1, note 2, prediction group or Explore_Action and result region 3, Next 4. `nth-of-type` counts `p` elements only, so the `h2` does not shift the count. Both paragraphs keep their colour (`var(--hh-color-text)` on the surface colour), so the existing contrast checks apply. `0.875rem` is 14px, a `rem` value (R10.11). Nothing sets `display: none`, `visibility`, `opacity` or generated content on the note.
+
+Practise: the panel prints the assumptions as the first `h3` and the first `ul`. By CSS alone only the size can change:
+
+```css
+.hh-physics-practise .hh-practise > h3:nth-of-type(1) + ul { font-size: 0.875rem; }
+```
+
+The list is already the first list below the circuit in document order, after the panel heading, budget and candle row. A reorder inside the panel would put it above the panel heading, which is worse. This is Differences row 21. For `energy-1` the list holds its own text only and the same rule applies.
+
+Tests that check assumption position or order: none. Read: `content-structure.test.ts` ("lists both shared assumption keys" on membership, on the four Problems and on both Phase_Contents), `content-assumptions.test.tsx` (text present in the Practise render), `practise-wiring.test.tsx` (text present), and `explore-render.test.tsx` (DOM order of svg, button and region, which is unchanged). None changes. New checks: (a) in `content-structure.test.ts`, `keys[0]` and `keys[1]` of `predict` and `observe` of both Lessons equal the two shared keys in that order; (b) in `theme-css.test.ts`, the rules above exist and the note has no hiding declaration.
+
+### Voltage labels (R16.10 to R16.13, decisions ar, as, at)
+
+`CircuitModel` gets `batteryLabel: string | null` (ready text, so `Circuit` formats no number). `Battery` draws it in `text.hh-circuit__battery-voltage` at `battery.voltage` when it is not `null`. It is not added to the accessible name (R16.10).
+
+**7a, explore.** `ExploreCircuit` gets `batteryOutputId: string`. `exploreCircuitModel` computes `displayNumber(values[id][side], decimalsFor(id)) + " " + output.unit`, where `output` is the entry of `data.outputs` with that id.
+
+| Lesson | `batteryOutputId` (both sides) | Before | After | Working |
+| --- | --- | --- | --- | --- |
+| Lesson_1 | `l1-out-voltage` | 3 V | 6 V | the quantity `l1-q-voltage` is 3, and the after value is `VOLTAGE_FACTOR × 3 = 6` |
+| Lesson_2 | `l2-out-bulb-voltage` | 6 V | 6 V | `l2-q-voltage` is 6 and the ideal battery keeps the bulb voltage at 6 |
+
+`validateExploreData` checks `batteryOutputId` is the fixed id of the slot and is in `outputs` (path `$.circuits.<side>.batteryOutputId`). The same `decimalsFor` ids already exist in the Decimals_Table (every output id is there), so no new id is added.
+
+**7b, practise.** `problems/battery-map.ts` holds the one data object:
+
+```ts
+export const BATTERY_GIVEN_MAP: Readonly<Record<string, string | null>>;   // Step id -> Given_Value id, or null
+```
+
+Confirmed from the Step prompts and solutions in `problems.ts` and `en.json`:
+
+| Step | Given_Value | Shown | Evidence |
+| --- | --- | --- | --- |
+| `ohm-1-s1` | `ohm-1-g1` | 9 V | "A bulb is connected to the first battery"; solution 9 V ÷ 1.5 A |
+| `ohm-1-s2` | `ohm-1-g3` | 12 V | "replaced by the new battery"; solution 12 V ÷ 6 Ω |
+| `series-1-s1`, `-s2`, `-s3` | `series-1-g1` | 12 V | solutions use 12 V (s2); s1 and s3 do not change the battery |
+| `parallel-1-s1`, `-s2`, `-s3` | `parallel-1-g1` | 12 V | solutions use 12 V (s2, s3) |
+| `power-1-s1`, `-s2` | `power-1-g1` | 12 V | solutions use 12 V |
+| `power-1-s3` | `power-1-g3` | 6 V | "now connected to the new battery"; solution 6² ÷ 24 |
+| `energy-1-s1`, `-s2`, `-s3` | `null` | none | mains supply (A23) |
+
+That is 14 Steps. `circuit-table.ts` builds each entry's `batteryGivenByStep` from this object. `CircuitTableEntry` gets `batteryGivenByStep: Readonly<Record<string, string | null>>`. `buildPractiseCircuitModel` reads `state.stepId` (the engine's current Step id, also after a budget end), looks it up in the entry, and builds `displayNumber(given.value, decimalsFor(given.id)) + " " + given.unit`. Rules:
+
+- A `stepId` missing from the entry throws an `Error` that names the Step id (R16.13).
+- A mapped id that is not a Given_Value of the same Problem throws an `Error` naming both ids.
+- The replay token is still `String(state.budgetRemaining)`. The label changes with the Step in the same render and does not touch the token, so it does not replay the flicker.
+- The builder's header comment lists the fields it reads, now with `stepId`. The `feedback` and `hintLevel` ban of the App_Scan is unaffected.
+
+Answer-pair rule (R8.9, R16.12), restated: while a Step is unresolved, no displayed (value, unit) pair of the practise circuit equals the pair of a Step answer of that Problem, except a pair that a Given_Value of the Problem already shows. A battery label is a Given_Value, so it is allowed by that exception. The test is stricter and checks for a collision anyway. Checked by hand over the 14 Steps: battery pairs are (9, V), (12, V), (6, V). Step answers are (6, Ω), (2, A) for `ohm-1`; (12, Ω), (1, A), (8, V) for `series-1`; (4, Ω), (3, A), (1, A) for `parallel-1`; (6, W), (24, Ω), (1.5, W) for `power-1`. No battery pair equals an answer pair. The nearest are (12, V) against (12, Ω) and (6, V) against (6, W), and the units differ. The explore battery pairs (3, V), (6, V) are not equal to any answer pair of the Lesson either.
+
+Is 7b a small change? It touches `practise-circuit-model.ts` (read `stepId`, build the label), `circuit-table.ts` (one field per entry), one new data file, and one line in `circuit/types.ts`. `PractiseCircuit`, `PhysicsContent` and `app.tsx` are not touched. That is within the cut rule of R16.20, so no cut is proposed. The cut point stays: if the type change forces more than the fixture and helper edits listed below, 7b is dropped. Then `batteryLabel` is `null` for every practise circuit, and R16.12 and R16.13 apply to the explore circuits only.
+
+### Tests that change
+
+| Test file | Change | Reason |
+| --- | --- | --- |
+| `tests/physics/circuit-render.test.tsx` | The `model` helper adds `batteryLabel: null`. The test "while pending, the only numbers are given labels and no Step answer appears" removes the `.hh-circuit__battery-voltage` text before the digit check and also expects the battery label of the current Step. | `fx-series` gets a battery label (R16.12). |
+| `tests/physics/practise-wiring.test.tsx` | Extended: the battery label equals the map for every Step, and no battery pair equals an answer pair. Nothing existing breaks, because it reads `.hh-bulb__label` and the `aria-label` only. | R16.12, Differences row 26. |
+| `tests/physics/a11y.test.tsx` | The model literal near the `replayToken: "static"` line adds `batteryLabel: null`. | Required field (type only). |
+| `tests/physics/circuit-name.test.ts` | The `model` helper adds `batteryLabel: null`. | Required field (type only). |
+| `tests/physics/explore-model.test.ts` | New cases for `batteryOutputId` (valid, wrong id) and for the label text. | R16.10. |
+| `tests/fixtures/physics.ts` | `makeExploreFixture` adds `batteryOutputId` on four circuits. The four circuit tables add `batteryGivenByStep`. `fx-series` gets one Given_Value for the battery voltage. | Required fields and R16.12. |
+| `tests/physics/package-wiring.test.ts` | The tag loop runs to 18. | Properties 15 to 18. |
+| `tests/physics/theme-css.test.ts` | New cases only (form row, label size including the 24 px ceiling and the `26rem` cap, glow and dim rules, new colours and contrast, note rules). | R16.4, R16.8, R16.9, R16.14. |
+| `tests/physics/content-structure.test.ts` | New cases only (battery map, first two keys). | R16.9, R16.11. |
+
+Tests that read label positions or sizes: none. `theme-css.test.ts` checks that the classes exist, that no `font-size` uses `px`, and that the label classes are never hidden. `circuit-render.test.tsx` reads label text only. Neither breaks. New files: `tests/physics/visual-theme.test.tsx` (VT: title class, marks, ammeter parts and absence, bulb child sets, battery label text per side and Step, note in the document) and `tests/physics/label-fit.test.ts` (LF: text model, split, size formula, overlap).
+
+### Implementation order (decision aw)
+
+1. Title class (`app.tsx`).
+2. Answer-row rule (`physics.css`).
+3. Battery marks (`layout.ts`, `parts.tsx`, `physics.css`). The new layout numbers go in here, with the new `layoutFor` signature.
+4. Ammeter (`symbols.ts`, `parts.tsx`, `layout.ts`).
+5. Bulb (`bulb.tsx`, `physics.css`, three colours).
+6. Assumption note (`app.tsx` wrapper, `physics.css`).
+7. Explore voltage, 7a (`types.ts`, `read-data.ts`, `explore-data.ts`, `circuits.ts`, fixtures).
+8. Label size and overlap (`text-model.ts`, `physics.css` sizes and anchors, `box-sizing`, `label-fit.test.ts`).
+9. Practise voltage, 7b, last and cuttable (`battery-map.ts`, `circuit-table.ts`, `practise-circuit-model.ts`, tests).
+10. Hand check (see "Hand checks").
+
+Each step keeps `npm test` green.
+
+### Not verified
+
+- No code was run. Drawn widths and label pixel sizes are computed from the CSS and the padding rules, not measured in a browser.
+- The text model is an estimate. The widths of the real Bengali and Latin fonts were not measured.
+- A 16px root font size is assumed. A larger browser default size makes labels larger in drawing units and can break the overlap margins.
+- `display: contents` and `:nth-of-type` behaviour was not tried in a browser. Both are widely supported, but the focus and reading order were reasoned, not tested.
+- The `decimalsFor` values of `l1-out-voltage` and `l2-out-bulb-voltage` were not read, so the text "3 V" assumes zero decimals. The test compares with `displayNumber`, not with a fixed string.
+- Adding a Given_Value to the `fx-series` fixture may change tests that count givens or build pairs from givens. Not checked.
+- Whether another test reads `layout.ammeter` fields or the old `battery.labelX`: a grep of `tests/` for `layoutFor`, `.battery`, `labelX` and `textX` found none.
+- `tests/ui-css.test.ts` in `tests/` was not opened. A grep for `hh-form` found no match anywhere in `tests/`.
+
 ## Correctness Properties
 
 *A property is a characteristic or behavior that should hold true across all valid executions of a system-essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
@@ -832,6 +1197,30 @@ Enumeration: 4³ = 64 sequences, each with a fresh engine and one render of `Pra
 
 **Validates: Requirements 7.6, 7.16**
 
+### Property 15: Every circuit label is between 16 px and 24 px tall on screen
+
+For any integer viewport width `w` from 360 to 1400 and either placement (Predict and Observe with `drawnA`, Practise with `drawnB`), the label height `F × drawn(w) ÷ viewBoxWidth` is at least 16 and at most 24, where `F` is the `font-size` read from `physics.css` (in `rem`, times 16) and `viewBoxWidth` is `layoutFor(...).width`. Enumeration: 1,041 widths × 2 placements. Hand-worked: at `w = 360`, `drawnA = 288`, so 18 × 288 ÷ 320 = 16.2; at the largest drawn width, `drawnA = drawnB = 412` (`min(w, 768) − 72` reaches 416 − 4 at `w = 488`), so 18 × 412 ÷ 320 = 23.175, at most 24. The test also asserts that `max-width` read from `physics.css` is `26rem`. No component is rendered.
+
+**Validates: Requirements 16.14**
+
+### Property 16: No label touches a wire, a symbol or another label
+
+For any arrangement (`single`, `series`, `parallel`), bulb count from 1 to 3, ammeter on or off, Language (`en`, `bn`) and set of real label strings, no label box overlaps a wire box, a symbol box (other than the ammeter circle that holds the letter) or another label box, and every label box lies inside the viewBox. The boxes come from `layoutFor` and the text model. Enumeration: about 3 × 3 × 2 × 2 cases times the real label sets. No component is rendered. The test states that jsdom has no layout, so this checks the model.
+
+**Validates: Requirements 16.15**
+
+### Property 17: Splitting a label keeps its text
+
+For any text made of words separated by single spaces (a seeded generator over Latin, digits, Bengali letters and Bengali signs, 200 strings, fixed seed) and any `maxEm` from 1 to 12, `splitLabel` returns one or two lines, joining the lines with one space gives back the text, and WHEN it returns one line and the text has a space, `textEm(text) <= maxEm`. Hand-worked: "Ideal battery" at `maxEm = 5` gives ["Ideal", "battery"] (3.0 and 4.2 em, the wider line is 4.2); at `maxEm = 10` it gives one line (7.5 em).
+
+**Validates: Requirements 16.15**
+
+### Property 18: The battery label follows the map and never shows an answer
+
+For any Step of the five Problems and either Language, `buildPractiseCircuitModel` gives `batteryLabel` equal to `displayNumber(given.value, decimalsFor(given.id)) + " " + given.unit` for the Given_Value that `BATTERY_GIVEN_MAP` names, or `null` for the three `energy-1` Steps. Every mapped id is a Given_Value of its own Problem, and no battery (value, unit) pair equals the pair of a Step answer of the same Problem. Enumeration: 14 Steps × 2 Languages. Hand-worked: `power-1-s3` maps to `power-1-g3`, so the label is "6 V", and the answers of `power-1` are 6 W, 24 Ω and 1.5 W, none equal to (6, V).
+
+**Validates: Requirements 16.11, 16.12, 16.13**
+
 ## Error Handling
 
 The App has no fallback screen for a build defect (R4.10). An error thrown while rendering reaches the browser console and shows a blank page. That is intended, because every case below is a content or wiring fault found by the tests.
@@ -853,6 +1242,11 @@ The App has no fallback screen for a build defect (R4.10). An error thrown while
 | A command result is `{ ok: false }` | The shared UI drops it. The App adds no handling. |
 | The hash is anything other than `#lesson-2` | Not an error. Lesson_1 starts. |
 | A later `hashchange` | Ignored (A13). |
+| `state.stepId` is not a key of the table entry's `batteryGivenByStep` | `buildPractiseCircuitModel` throws an `Error` that names the Step id (R16.13). |
+| A `batteryGivenByStep` value is not a Given_Value id of the same Problem | The builder throws an `Error` that names both ids. |
+| `batteryOutputId` is missing, not in `outputs`, or not the fixed id of the slot | `validateExploreData` reports `$.circuits.<side>.batteryOutputId`, and `readExploreData` throws. |
+| `exploreCircuitModel` finds no value for `batteryOutputId` | Throws an `Error` that names the id, as for the ammeter. |
+| `Circuit` gets a model with more than three bulbs | Unchanged: `circuitAccessibleName` throws. `layoutFor` also throws for a bulb count outside 1 to 3. |
 
 ## Testing Strategy
 
@@ -891,6 +1285,8 @@ Property-based testing is done as enumerated tests with no library (A1), as in t
 | PWR | `practise-wiring.test.tsx` | jsdom | content | Practise props, unit options, Bengali-digit end-to-end, no early answer. |
 | DM | `demo-moment.test.tsx` | jsdom | content | The scripted parallel step in `en` and `bn`. |
 | AY | `a11y.test.tsx` | jsdom | fixture | Native controls, headings, live regions, `aria-hidden` children, no `a` element. |
+| VT | `visual-theme.test.tsx` | jsdom | fixture and content | Title class and text, battery plus (two strokes) and minus (one), ammeter circle, letter and reading, no ammeter element without a reading, unchanged accessible name, bulb child sets, explore battery labels per side (3 V then 6 V, 6 V), practise battery label per Step, the assumption texts present. |
+| LF | `label-fit.test.ts` | node | static and content | Text model, `splitLabel`, the size formula, the real catalogue strings, Properties 15, 16, 17, the battery map (Property 18, with `[content]`). |
 
 Note on AW: `getRootElement` reads `document`, so it is covered in AY with a jsdom document (a missing root throws). AW itself stays on `node` and tests the other helpers.
 
@@ -901,6 +1297,7 @@ These are run by the developer and are not part of `npm test`. Commands are Powe
 1. `npm run build` with `apps/physics` as the working directory (or `npm run build --workspace physics` from the root). It must finish without error and write a static folder with no server code (R1.8). A failure with `React is not defined` triggers the fallback in "Package files".
 2. `npm run preview` in `apps/physics`, then open the page, and open it again with `#lesson-2` at the end of the address. This is a look at the page only.
 3. `npm ls vite`, to confirm that one copy is installed (A19).
+4. Visual theme (R16.21), in the preview from step 2, in English and in Bengali, at 400px wide and at laptop width, with and without a classic scrollbar at 360px. Check each line on its own: the title shows the pumpkin; the check button is level with the answer box and the unit box; the battery shows a plus and a minus; the Lesson_1 ammeter shows a circle with an A and the reading; a lit bulb glows, a dark bulb is dimmed, a wrong answer flickers and then settles, and the flicker is off with reduced motion on; the assumptions are a small note directly under the circuit in Predict and Observe and the small first list in Practise; the battery shows 3 V then 6 V in Lesson_1, 6 V in Lesson_2, the right voltage in each Step of the four Practise Problems and none in `energy-1`; every label is easy to read at 400px and no label touches a wire, a symbol or another label in the series and parallel circuits, with the longer Bengali ideal-battery label.
 
 ### Fixtures and helpers (all parameters required)
 
@@ -1065,6 +1462,19 @@ Each row lists the criteria, the component that implements them, and the test fi
 | 15 | 15.1, 15.5, 15.6, 15.7, 15.8, 15.9 | `result-line.tsx` (including the summary label span), `observe-slot.tsx` | ER |
 | 15 | 15.2, 15.3 | `outcome.ts` | EM (Property 13) |
 | 15 | 15.4 | `result.*` keys | ER (banned-word list in both Languages) |
+| 16 | 16.1, 16.2, 16.17, 16.18 | all new files and rules | AS, TC, PW |
+| 16 | 16.3 | `app.tsx` | VT |
+| 16 | 16.4 | `physics.css` | TC |
+| 16 | 16.5 | `layout.ts`, `parts.tsx` | VT |
+| 16 | 16.6 | `symbols.ts`, `parts.tsx` | VT, AS (scan passes unchanged), ER (reading text) |
+| 16 | 16.7, 16.8 | `bulb.tsx`, `physics.css` | CR (existing class strings), VT (child sets), TC (rules, colours, contrast) |
+| 16 | 16.9 | `app.tsx` wrapper, `physics.css` | CS (first two keys), TC (rules), VT (texts present) |
+| 16 | 16.10 | `explore/circuits.ts`, `read-data.ts`, `explore-data.ts` | EM, VT |
+| 16 | 16.11, 16.12, 16.13 | `battery-map.ts`, `circuit-table.ts`, `practise-circuit-model.ts` | CS, LO, CR, PWR, LF (Property 18) |
+| 16 | 16.14 | `physics.css`, `layout.ts` | LF (Property 15), hand check |
+| 16 | 16.15 | `layout.ts`, `text-model.ts`, `parts.tsx` | LF (Properties 16 and 17), hand check |
+| 16 | 16.16, 16.19, 16.20 | test list above, implementation order | review |
+| 16 | 16.21 | hand check | hand |
 
 ### Estimated added run time (guess, to be measured)
 

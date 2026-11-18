@@ -314,6 +314,125 @@ Conventions for every task:
   - Ask the user if questions arise.
   - _Requirements: 1.7, 1.8, 1.13, 1.14, 14.11_
 
+- [ ] 13. Visual theme
+  - Group rules (Requirement 16, design "Visual theme", decisions ai to ax, Differences rows 20 to 27). They hold for every task below:
+    - Files changed: only under `apps/physics` and `tests/` (the test tree, including `tests/fixtures/physics.ts` for type-only fields). No `/skeleton` file is edited. `skeleton/theme.css` and `skeleton/src/ui/ui.css` are not edited. The CSS import order in `main.tsx` is not touched.
+    - No `style` attribute, no literal user-facing text in JSX, no `fill` or `stroke` attribute with a literal colour, no `px` in any `font-size`. Looks are set by CSS classes only. Colours outside `.hh-root` come from `var(--hh-...)`.
+    - No catalogue key, no catalogue text and no Bengali text is added or edited (`apps/physics/i18n/*.json` and `skeleton/i18n/*` stay as they are).
+    - No new motion. No new `@keyframes`, `animation` or `transition`. The flicker keeps `hh-flicker`, 0.4s, 6 cycles, delay 0s, and its `prefers-reduced-motion` block.
+    - Every task that changes an existing test names the test and the reason. A test not named stays as it is.
+    - Implementation order is the order of the tasks (decision aw). 13.9 is last and cuttable. 13.10 runs even if 13.9 is cut.
+    - Verify in every task: the named `npx vitest --run tests/physics/<file>` commands, then `npm run typecheck` (PowerShell, never watch mode). The whole suite stays green after each task.
+
+  - [ ] 13.1 Title: class `hh-pumpkin` on the `h1`
+    - Edit `apps/physics/src/app.tsx`: render `<h1 className="hh-pumpkin">{title}</h1>`. The text stays `t(KEYS.app.title)`. Add a class only, no text (decision ai). The `hh-pumpkin` rule already exists in `skeleton/theme.css` (imported by `main.tsx`). Add no `hh-pumpkin` rule to `physics.css`, and do not apply `hh-physics-title`.
+    - Create `tests/physics/visual-theme.test.tsx` (jsdom first line) [fixture], first part, using `renderPhysicsApp` from `tests/helpers/physics-app.tsx` with fixture content: in each Phase of Lesson_1 the first heading is an `h1` with the class `hh-pumpkin` and its text equals the English title marker text, and the same after switching to `bn` with the Bengali marker text.
+    - Existing tests changed: none. `app-flow.test.tsx` and `a11y.test.tsx` read the `h1` by role and text only.
+    - Verify: `npx vitest --run tests/physics/visual-theme.test.tsx tests/physics/app-flow.test.tsx tests/physics/a11y.test.tsx`, then `npm run typecheck`.
+    - _Requirements: 16.1, 16.2, 16.3, 16.17; design decision ai_
+
+  - [ ] 13.2 Check button alignment in `physics.css`
+    - Edit only `apps/physics/src/physics.css`: add the rule `.hh-root .hh-form { align-items: flex-end; }` and no other `.hh-form` property (decision aj).
+    - Cause, stated in a CSS comment: `ui.css` sets `.hh-form` to `display: flex; flex-wrap: wrap; align-items: center`, and its direct flex children are two column `.hh-field` elements (label above control) and the check button. Centring puts the button level with the middle of a column, so it sits higher than the control row. `flex-end` puts the bottom of the button level with the bottom of the controls. The selector has two classes, so it wins over `.hh-form` whatever the load order.
+    - No existing test reads `.hh-form` or `align-items` (a grep of `tests/` finds no match), so no existing test changes.
+    - Optional new case [static] in `tests/physics/theme-css.test.ts`: find the block for `.hh-root .hh-form` and assert `align-items` equals `flex-end` and that it declares no other property. Mark this sub-item optional in the review of the task, it is not a stand-alone task.
+    - Verify: `npx vitest --run tests/physics/theme-css.test.ts`, then `npm run typecheck`.
+    - _Requirements: 16.1, 16.2, 16.4, 16.17; design decision aj_
+
+  - [ ] 13.3 Battery plus and minus marks
+    - Edit `apps/physics/src/circuit/layout.ts`: change the signature to `layoutFor(arrangement, bulbCount, options)` with the required `LayoutOptions { idealLines: number; ammeter: boolean }` (decision au). Add to `Layout.battery` the fields `plus: { h: Segment; v: Segment }`, `minus: Segment`, `voltage: LabelSpot` and `idealLines: LabelSpot[]`, and add `wireSegments`, with `wires` built from the segments. Add the types `Segment`, `LabelSpot` and `LayoutOptions`. Keep the current positions in this task (the new placement is task 13.8). Plus mark geometry for centre `bx`, `y`: horizontal `bx - 15` to `bx - 5`, vertical `y - 5` to `y + 5` at `x = bx - 10`. Minus mark: `bx + 5` to `bx + 15`.
+    - Edit `apps/physics/src/circuit/parts.tsx` and `circuit.tsx`: draw `g.hh-circuit__battery-plus` (two `line` children) and `line.hh-circuit__battery-minus` inside `g.hh-circuit__battery`, after the body, both inside the existing `aria-hidden` group. Shapes only, so no `+` or `-` character appears as JSX text (decision al). `Circuit` passes `idealLines: 1` and `ammeter: model.ammeterText !== null` for now.
+    - Edit `apps/physics/src/physics.css`: style both marks with the existing `--hh-physics-bulb-outline` (class only, no new colour).
+    - Existing tests changed: any call of `layoutFor` in `tests/` gets the third argument. A grep of `tests/` for `layoutFor` finds none, so none changes (confirm with `grep_search` before editing).
+    - Extend `tests/physics/visual-theme.test.tsx` [fixture]: one `.hh-circuit__battery-plus` with two `line` children and one `.hh-circuit__battery-minus` in `.hh-circuit__battery`, no text node in either, and the plus has more strokes than the minus (2 against 1).
+    - Verify: `npx vitest --run tests/physics/visual-theme.test.tsx tests/physics/circuit-render.test.tsx tests/physics/app-source.test.ts`, then `npm run typecheck`.
+    - _Requirements: 16.1, 16.2, 16.5, 16.17; design decisions al, au_
+
+  - [ ] 13.4 Ammeter circle with the letter A
+    - Create `apps/physics/src/circuit/symbols.ts` (a `.ts` file, no JSX) exporting `AMMETER_SYMBOL = "A"` (decision am). The letter is the ampere unit symbol, the same in both Languages, so it needs no catalogue key.
+    - Edit `layout.ts` to return the `ammeter` part (`cx`, `cy`, `r` 13, `symbol: LabelSpot`, `reading: LabelSpot`) and, when `options.ammeter` is true, to cut the wire around the circle. Edit `parts.tsx`: render `g.hh-circuit__ammeter` (`aria-hidden`) only when `ammeterText !== null`, with `circle.hh-circuit__ammeter-body`, `text.hh-circuit__ammeter-symbol` holding `{AMMETER_SYMBOL}` (an expression, never JSX text) and `text.hh-circuit__ammeter-text` holding exactly the reading. Edit `physics.css` to style the circle and the symbol (classes, `var(--hh-physics-bulb-outline)`).
+    - The accessible name is not changed: `circuitAccessibleName` still reads `ammeterText` only. The Lesson_2 explore and every practise circuit have no `hh-circuit__ammeter` element.
+    - The app scan of task 10.1 stays unchanged: its JSX text rule skips `{...}` expressions and its text rules read `.tsx` files only. Do not edit `tests/helpers/app-scan.ts` or `tests/physics/app-source.test.ts`. Their real-file scan must still report an empty list.
+    - Existing tests changed: none. `explore-render.test.tsx` reads `.hh-circuit__ammeter-text`, which still holds exactly the reading. `circuit-render.test.tsx` and `circuit-name.test.ts` read the `aria-label`, which is unchanged.
+    - Extend `tests/physics/visual-theme.test.tsx` [fixture]: with a reading, one `circle` and the letter `A` (compared with `AMMETER_SYMBOL`, imported) and the reading text exactly equal to the model's `ammeterText`; without a reading, no `.hh-circuit__ammeter` element; the `aria-label` is equal with and without the symbol drawn (build the name from the model and compare).
+    - Verify: `npx vitest --run tests/physics/visual-theme.test.tsx tests/physics/explore-render.test.tsx tests/physics/circuit-render.test.tsx tests/physics/app-source.test.ts`, then `npm run typecheck`.
+    - _Requirements: 16.1, 16.2, 16.6, 16.17; design decisions am, au; Differences row 20_
+
+  - [ ] 13.5 Bulb looks: warm glow, dimmed dark, flicker unchanged
+    - Edit `apps/physics/src/circuit/bulb.tsx`: add `<circle className="hh-bulb__glow" .../>` as the first child after the glass in the `lit` branch only (decision an). Keep every class string (`hh-bulb hh-bulb--dark`, `--flicker`, `--lit`, `--bright`) and every existing child class. The bulb stays a plain bulb, not a pumpkin. The Lights_Out_Map is not touched: `pending` and `revealed` are `dark`, `wrong` is `flicker`, `correct` is `lit`.
+    - Edit `physics.css`: add the three colours on `.hh-root` as six-digit hex (`--hh-physics-bulb-outline-dim` `#8a7aa3`, `--hh-physics-bulb-glass-off` `#231a33`, `--hh-physics-bulb-glow-lit` `#ffb347`) and the static rules `.hh-bulb--lit .hh-bulb__glow` (glow fill, opacity 0.45) and the `.hh-bulb--dark` glass, filament and base rules from the design. Keep the base `.hh-bulb__glow { opacity: 0 }`. Do not touch the flicker rule, `@keyframes hh-flicker` or the reduced-motion block. No `animation`, `transition` or `@keyframes` is added, so reduced motion is respected because the only motion is the existing flicker.
+    - Existing tests changed: none. `circuit-render.test.tsx` asserts class sets that this task keeps. The child-set difference test (four looks pairwise different) still holds because `flicker` keeps the two filament halves and `lit` keeps the filament and rays. `theme-css.test.ts` reads the base glow opacity 0, which is kept.
+    - Extend `tests/physics/theme-css.test.ts` [static]: the three new properties exist on `.hh-root` as six-digit hex; contrast at least 3 for `--hh-physics-bulb-outline-dim` on `--hh-physics-circuit-background`, `--hh-physics-bulb-glass-off` against the dim outline, and `--hh-physics-bulb-glow-lit` on the circuit background (hand-worked ratios in a comment, from the design table); `.hh-bulb--lit .hh-bulb__glow` has opacity above 0; the `.hh-bulb--dark` rules exist; the flicker numbers (0.4s, 6, 0s) and the reduced-motion block are unchanged; still one `@keyframes` and no `transition`.
+    - Extend `tests/physics/visual-theme.test.tsx` [fixture]: the four child-class sets (`dark`, `flicker`, `lit` normal, `lit` bright) are pairwise different, and `lit` has a `hh-bulb__glow` child while `dark` has none.
+    - Verify: `npx vitest --run tests/physics/theme-css.test.ts tests/physics/visual-theme.test.tsx tests/physics/circuit-render.test.tsx tests/physics/lights-out.test.ts`, then `npm run typecheck`.
+    - _Requirements: 16.1, 16.2, 16.7, 16.8, 16.17, 16.18; design decision an_
+
+  - [ ] 13.6 Assumption note below the circuit (Predict and Observe) and smaller in Practise
+    - Mechanism chosen in the design (decision aq, option 3): CSS `order` plus `display: contents` on the slot, with no DOM reorder and no change to the lesson `keys`.
+    - Edit `apps/physics/src/app.tsx`: wrap `PredictScreen` and `ObserveScreen` in one stable `<div className="hh-physics-explore">` (no state, no `key`). Only one of the two children renders at a time, so the node-identity test of Requirement 4 criterion 4 is unaffected.
+    - Edit `physics.css` with the rules of the design (`.hh-physics-explore .hh-screen` flex column, `.hh-slot { display: contents }`, `order` values 1 circuit, 2 first two `.hh-screen__text` paragraphs at `0.875rem`, 3 the rest of the slot, 4 the Next button) and, for Practise, only the size rule `.hh-physics-practise .hh-practise > h3:nth-of-type(1) + ul { font-size: 0.875rem; }`. In Practise the list stays where `PractisePanel` prints it, and only its size changes, by CSS scoped to the practise container, as Requirement 16 criterion 9 says (Differences row 21: the design matches R16.9, no conflict remains). The visual order differs from the DOM and reading order in the explore steps (Differences row 22). The note is never hidden: no `display: none`, `visibility: hidden`, `opacity: 0` or generated content, sizes in `rem`, text colour unchanged so the contrast checks of Requirement 10 still apply.
+    - Tests that check assumption position or order, read from `tests/`: none. `content-structure.test.ts` ("lists both shared assumption keys in predict and observe of each lesson") checks membership only. `content-assumptions.test.tsx` and `practise-wiring.test.tsx` check that the texts are present. `explore-render.test.tsx` checks the DOM order of the `svg`, the button and the Observe_Region, which this task keeps. So no existing test changes.
+    - Add [content] cases to `tests/physics/content-structure.test.ts`: `keys[0]` and `keys[1]` of `predict` and `observe` of both Lessons equal the two shared assumption keys, in that order (the CSS depends on it).
+    - Add [static] cases to `tests/physics/theme-css.test.ts`: the note rules exist, and the note selectors have no hiding declaration and no `px` font size.
+    - Add a case to `tests/physics/visual-theme.test.tsx` [fixture]: in the predict and observe steps the two assumption texts are in the document and none has an ancestor with the class of a hiding rule; the explore wrapper holds exactly one screen at a time.
+    - Verify: `npx vitest --run tests/physics/content-structure.test.ts tests/physics/theme-css.test.ts tests/physics/visual-theme.test.tsx tests/physics/app-flow.test.tsx tests/physics/explore-render.test.tsx`, then `npm run typecheck`.
+    - _Requirements: 16.1, 16.2, 16.9, 16.17; design decision aq; Differences rows 21, 22_
+
+  - [ ] 13.7 Explore battery voltage label (item 7a)
+    - Edit `apps/physics/src/explore/types.ts`: `ExploreCircuit` gets `batteryOutputId: string`. Edit `read-data.ts`: `validateExploreData` checks it is the fixed id of the slot (`l1-out-voltage` for `l1`, `l2-out-bulb-voltage` for `l2`) and is in `outputs`, reporting `$.circuits.<side>.batteryOutputId`. Edit `problems/explore-data.ts`: set it on all four circuits (decision ar). No new number is added: the label comes from outputs already in the data.
+    - Edit `apps/physics/src/circuit/types.ts`: `CircuitModel` gets `batteryLabel: string | null` (ready text, so `Circuit` formats no number). Edit `explore/circuits.ts`: `batteryLabel = displayNumber(values[id][side], decimalsFor(id)) + " " + output.unit`, throwing an `Error` that names the id when the value is missing. The practise builder sets `batteryLabel: null` for now (task 13.9 fills it). Edit `parts.tsx` and `layout.ts`: draw it in `text.hh-circuit__battery-voltage` at `battery.voltage` when not `null` (decision at). It is not added to the accessible name. Style the class in `physics.css`.
+    - Expected labels, from existing data only: Lesson_1 `3 V` before and `6 V` after (3 doubled by `VOLTAGE_FACTOR`, 2 × 3 = 6); Lesson_2 `6 V` before and `6 V` after (ideal battery).
+    - Existing tests changed, each only for the new required fields, with the reason:
+      - `tests/fixtures/physics.ts`: `makeExploreFixture` adds `batteryOutputId` on its four circuits (required field).
+      - `tests/physics/circuit-render.test.tsx` (`model` helper), `tests/physics/a11y.test.tsx` (the model literal near `replayToken: "static"`), `tests/physics/circuit-name.test.ts` (`model` helper): add `batteryLabel: null` (required field of `CircuitModel`).
+    - Extend `tests/physics/explore-model.test.ts` [fixture]: a valid fixture passes; a wrong or missing `batteryOutputId` reports its path; the label text equals `displayNumber(value, decimals)` plus a space and the unit, hand-worked in a comment (Lesson_1: 6 V before is the fixture voltage; after is 2 × 6 = 12 V).
+    - Extend `tests/physics/visual-theme.test.tsx` [fixture] and, with the real data, [content] cases: the battery label per side for both Lessons, no accessible-name change, and the explore battery pairs (3, V), (6, V) equal no Step answer pair of the Lesson.
+    - Verify: `npx vitest --run tests/physics/explore-model.test.ts tests/physics/visual-theme.test.tsx tests/physics/circuit-render.test.tsx tests/physics/a11y.test.tsx tests/physics/circuit-name.test.ts tests/physics/explore-render.test.tsx`, then `npm run typecheck`.
+    - _Requirements: 16.1, 16.2, 16.10, 16.17; design decisions ar, at; Differences rows 20, 27_
+
+  - [ ] 13.8 Label size, new layout, text-width model and overlap test (item 8)
+    - Label size formula (decision ao), written in a comment in `physics.css`: `F_units = ceil(16 × viewBoxWidth ÷ smallestDrawnWidth) = ceil(16 × 320 ÷ 288) = 18`, so `font-size: 1.125rem` for all five label classes (`hh-bulb__label`, `hh-circuit__battery-label`, `hh-circuit__battery-voltage`, `hh-circuit__ammeter-text`, `hh-circuit__ammeter-symbol`) in one shared declaration. The drawn widths come from `drawnA(w) = min(min(w, 768) - 72, 412)` for Predict and Observe and `drawnB(w) = min(min(w, 768) - 32, 416) - 4` for Practise, and the smallest is 288 px at 360 px wide. Add `box-sizing: border-box` to `.hh-circuit` (Differences row 24), so `max-width` applies to the border box.
+    - Max-width change in `physics.css`: `.hh-circuit` `max-width: 30rem` becomes `max-width: 26rem` (416 px at a 16 px root; drawn width 416 − 4 = 412 px). Worked numbers: label ceiling `W ≤ 24 × 320 ÷ 18 = 426.67`; at the cap `18 × 412 ÷ 320 = 23.175`, about 23.2 px, at most 24; at 1366 px wide the drawing is 412 px and the label 23.2 px (the old 30rem cap gave 27 px); the minimum stays `18 × 288 ÷ 320 = 16.2`. This assumes a 16 px root font size. Existing tests that read `30rem` or `max-width`: none in `tests/`, so none changes. No `px` in any `font-size`.
+    - Edit `layout.ts` to the new geometry of the design table: viewBox 320 by 228 (plus 25 per ideal-label line after the first), battery moved to the bottom wire with the voltage label and the ideal label in a column below it, series bulb labels below the bulb, parallel bulb labels above the top wire, bulb x positions `40 + (i + 1) × 240 ÷ (n + 1)` (series) and `160 + 60 × i` (parallel), the ammeter on the right wire (series and single) or the left wire (parallel). `layoutFor` stays pure and throws for a bulb count outside 1 to 3.
+    - Create `apps/physics/src/circuit/text-model.ts` (pure, decision ap): `textEm(text)` (space 0.3 em, Bengali base letter 0.75, Bengali vowel sign 0.3, virama and marks 0, every other character 0.6), `splitLabel(text, maxEm)` (one line, or two lines split at the one space that minimises the wider line, joined back with single spaces) and `IDEAL_MAX_EM = 10`. Edit `circuit.tsx` and `parts.tsx`: `idealLines = splitLabel(t(KEYS.circuit.batteryIdeal), IDEAL_MAX_EM).length` passed to `layoutFor`, one `tspan` per line with absolute `x` and `y`. The lines are slices of the catalogue string, so no text is added. Text anchors are set by the classes `hh-anchor--start`, `hh-anchor--middle` and `hh-anchor--end`, never by attribute. The voltage label and the ammeter reading follow the same size, anchor and overlap rules.
+    - Create `tests/physics/label-fit.test.ts` [static and content]: the text model with the hand-worked widths of the design ("Ideal battery" 7.5 em, "12 Ω" 2.1 em, "100 W" 2.7 em); the size formula and the `font-size` read from `physics.css`; the three property tests with `{ timeout: 120_000 }` and a checked-count assertion.
+      - **Property 15: Every circuit label is between 16 px and 24 px tall on screen** — widths 360 to 1400 (1,041) × 2 placements; at 360, `drawnA = 288`, so 18 × 288 ÷ 320 = 16.2; at the largest drawn width 412, 18 × 412 ÷ 320 = 23.175, at most 24. The test also asserts that `.hh-circuit` `max-width` is `26rem`.
+      - **Property 16: No label touches a wire, a symbol or another label** — arrangement × bulb count 1 to 3 × ammeter on and off × `en` and `bn` × the real label strings (practise bulb labels, unknown marker, explore labels of both sides, voltage labels, ideal-battery text from the real catalogue) plus a three-bulb case with "12 Ω". Boxes come from `layoutFor` and the text model. Overlap is uniform in drawing units, so it is checked once per case, and the widths 360, 400, 768 and 1366 px are used for the size check. The test comment states that jsdom has no layout, so this checks the model and the real look is a hand check (task 13.10).
+      - **Property 17: Splitting a label keeps its text** — 200 seeded strings (fixed seed) and `maxEm` from 1 to 12; hand-worked "Ideal battery" at `maxEm` 5 gives ["Ideal", "battery"], and one line at `maxEm` 10.
+    - **Validates: Requirements 16.14, 16.15**
+    - Existing tests that check label positions or sizes: none read positions or sizes. `theme-css.test.ts` checks that the label classes exist, are never hidden and use no `px`. `circuit-render.test.tsx` reads label text only. Neither changes. Edit `tests/physics/package-wiring.test.ts`: the property-tag loop runs to 17 (it ran to 14), with the reason that Properties 15 to 17 are added here (Differences row 23).
+    - Verify: `npx vitest --run tests/physics/label-fit.test.ts tests/physics/theme-css.test.ts tests/physics/circuit-render.test.tsx tests/physics/visual-theme.test.tsx tests/physics/package-wiring.test.ts tests/physics/app-source.test.ts`, then `npm run typecheck`.
+    - _Requirements: 16.1, 16.2, 16.14, 16.15, 16.16, 16.17; design decisions ao, ap, au, av; Differences rows 23, 24; Properties 15, 16, 17_
+
+  - [ ] 13.9 Practise battery voltage label (item 7b), LAST implementation task, cuttable
+    - Cut rule (requirement 16 criterion 20): this task may be cut. It touches only `practise-circuit-model.ts` (read `state.stepId`, build the label), `circuit-table.ts` (one field per entry), one new data file `problems/battery-map.ts`, and the type line in `circuit/types.ts` (already added in 13.7). IF it needs more than that small change, THEN cut it, report the cut, and leave `batteryLabel` as `null` for every practise circuit, so that Requirement 16 criteria 12 and 13 apply to the explore circuits only. Properties 18 and the test changes below are then not made, and 13.10 still runs.
+    - Create `apps/physics/problems/battery-map.ts` exporting `BATTERY_GIVEN_MAP` (Step id to Given_Value id, or `null`), the map confirmed in the design from the Step prompts and solutions (14 Steps): `ohm-1-s1` to `ohm-1-g1` (9 V); `ohm-1-s2` to `ohm-1-g3` (12 V); `series-1-s1`, `-s2`, `-s3` to `series-1-g1` (12 V); `parallel-1-s1`, `-s2`, `-s3` to `parallel-1-g1` (12 V); `power-1-s1`, `-s2` to `power-1-g1` (12 V); `power-1-s3` to `power-1-g3` (6 V); `energy-1-s1`, `-s2`, `-s3` to `null` (mains, no label). Edit `circuit-table.ts`: each entry gets `batteryGivenByStep`, the slice of the map for its Problem (decision as). `PractiseCircuit`, `PhysicsContent` and `app.tsx` are not touched.
+    - Edit `practise-circuit-model.ts`: read `state.stepId`; the label is `displayNumber(given.value, decimalsFor(given.id)) + " " + given.unit`, or `null` where the map says `null`. A `stepId` missing from the entry throws an `Error` that names the Step id. A mapped id that is not a Given_Value of the same Problem throws an `Error` naming both ids. `replayToken` stays `String(state.budgetRemaining)`, so a Step change updates the label without replaying the flicker. Update the header comment of the builder to list `stepId` among the fields it reads (it still reads no `feedback` or `hintLevel`).
+    - Existing tests that change, each with the reason (Requirement 16 criterion 12, design "Tests that change", Differences row 26):
+      - `tests/physics/practise-wiring.test.tsx`, the test that expects the displayed circuit labels to equal the given-bulb labels: it now expects the bulb labels plus the Battery_Voltage_Label of the current Step, because the practise circuit may show that Given_Value. It reads `.hh-bulb__label` and the `aria-label`, so it does not break on its own and is extended with the battery assertion, and the unknown bulb still shows only `?` in every state.
+      - `tests/physics/circuit-render.test.tsx`, the test named "while pending, the only numbers are given labels and no Step answer appears": it fails first, because `fx-series` now shows a battery voltage. It removes `.hh-circuit__battery-voltage` text before the digit check and also expects the battery label of the current Step. The reason is the new label, which is a Given_Value.
+      - `tests/fixtures/physics.ts`: the four circuit tables add `batteryGivenByStep` and `fx-series` gets one Given_Value for the battery voltage (required field and fixture data). Check by running the whole `tests/physics` folder that no test that counts the givens of `fx-series` breaks, and fix only the count in the test that does, naming it in the task notes.
+      - No other existing test changes.
+    - Add **Property 18: The battery label follows the map and never shows an answer** to `tests/physics/label-fit.test.ts` [content]: for each of the 14 Steps and both Languages the model label equals the formatted mapped Given_Value or `null` for the three `energy-1` Steps, every mapped id is a Given_Value of its own Problem, and no battery (value, unit) pair equals a Step answer pair of the same Problem. Hand-worked: `power-1-s3` maps to `power-1-g3`, so the label is "6 V", and the `power-1` answers are 6 W, 24 Ω and 1.5 W, none equal to (6, V). Add a structure case to `tests/physics/content-structure.test.ts` [content]: the map keys equal the 14 Step ids and the `energy-1` entries are `null`. Edit `package-wiring.test.ts`: the property-tag loop runs to 18.
+    - **Validates: Requirements 16.11, 16.12, 16.13**
+    - Verify: `npx vitest --run tests/physics/label-fit.test.ts tests/physics/practise-wiring.test.tsx tests/physics/circuit-render.test.tsx tests/physics/content-structure.test.ts tests/physics/lights-out.test.ts tests/physics/package-wiring.test.ts`, then `npx vitest --run tests/physics`, then `npm run typecheck`.
+    - _Requirements: 16.1, 16.2, 16.11, 16.12, 16.13, 16.17, 16.19, 16.20; design decisions as, at, aw; Differences rows 20, 25, 26; Property 18_
+
+  - [ ] 13.10 Final check and hand check of the preview
+    - First run `npm test` from the repository root (PowerShell). It runs `typecheck` and then `vitest --run`, and must exit with code 0, with 0 failures and 0 skipped tests, including every existing Engine_Core and Shared_UI test unchanged.
+    - Hand checks for the developer, not part of `npm test` (PowerShell). Run `npm run build` in `apps/physics` (it must finish without error), then `npm run preview` in `apps/physics`, and open the page. Check each line on its own, in English and in Bengali, at 400 px wide and at a laptop width (also open it with `#lesson-2` at the end of the address, and try 360 px with a classic scrollbar):
+      - the title shows the pumpkin icon;
+      - the check button is level with the answer box and the unit box;
+      - the battery shows a plus mark and a minus mark;
+      - the ammeter shows a circle with an A and the reading;
+      - a lit bulb glows, a dark bulb is dimmed, a wrong answer flickers and then settles, and the flicker is off with reduced motion on;
+      - the assumptions show as a small note below the circuit directly below the circuit in the Predict and Observe steps, and as small readable text in the Practise step, where the note stays where the shared panel places it;
+      - the battery voltage shows `3 V` then `6 V` in Lesson_1, `6 V` in Lesson_2, and (only if 13.9 was not cut) the right voltage in each Step of the four Practise Problems and none in `energy-1`;
+      - every circuit label is easy to read at 400 px, and no label touches a wire, a symbol or another label in the series and parallel circuits, with the longer Bengali ideal-battery label.
+    - Report any line that fails to the developer. Do not edit code in this task. If 13.9 was cut, state that in the report, and the voltage line for Practise is skipped.
+    - Ask the user if questions arise.
+    - _Requirements: 16.19, 16.21; design "Hand checks" item 4_
+
 ## Notes
 
 - Property tests are not marked optional: the requirement map relies on them, as in the other specs. Example tests are part of their module tasks. No sub-task is marked `*`.
@@ -321,7 +440,8 @@ Conventions for every task:
 - Property 8, Properties 9 to 11 and the whole-set structure tests need the content pack and are added only in its group. Properties 1 to 7, 12, 13 and 14 run before it.
 - The empty catalogue files created in the app shell group are filled in the content pack. Until then the app tests use fixture catalogues built from marker text.
 - The banned-word list is in `tests/private/banned-words.txt` and is read by the scan in task 10.2.
-- No edit is made to `/skeleton`, `vitest.config.ts` or any existing test.
+- No edit is made to `/skeleton`, `vitest.config.ts` or any existing test, except the existing tests that group 13 names one by one, each with its reason.
+- Group 13 (Visual theme) adds Properties 15 to 18. Property 18 belongs to task 13.9, which can be cut.
 
 ## Task Dependency Graph
 
@@ -368,7 +488,17 @@ Conventions for every task:
     { "id": 37, "tasks": ["11.6"] },
     { "id": 38, "tasks": ["11.7"] },
     { "id": 39, "tasks": ["11.8"] },
-    { "id": 40, "tasks": ["11.9"] }
+    { "id": 40, "tasks": ["11.9"] },
+    { "id": 41, "tasks": ["13.1"] },
+    { "id": 42, "tasks": ["13.2"] },
+    { "id": 43, "tasks": ["13.3"] },
+    { "id": 44, "tasks": ["13.4"] },
+    { "id": 45, "tasks": ["13.5"] },
+    { "id": 46, "tasks": ["13.6"] },
+    { "id": 47, "tasks": ["13.7"] },
+    { "id": 48, "tasks": ["13.8"] },
+    { "id": 49, "tasks": ["13.9"] },
+    { "id": 50, "tasks": ["13.10"] }
   ]
 }
 ```
