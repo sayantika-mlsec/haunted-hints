@@ -308,7 +308,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/package-wiring.test.ts`, then `npm run typecheck`.
     - _Requirements: 14.4, 14.5, 14.11_
 
-- [ ] 12. Final checkpoint
+- [x] 12. Final checkpoint
   - Run `npm test` from the repository root (PowerShell). It runs `typecheck` and then `vitest --run`, and must exit with code 0, with 0 failures and 0 skipped tests, including every existing Engine_Core and Shared_UI test unchanged.
   - Hand checks for the developer, not part of `npm test` (PowerShell): `npm run build` in `apps/physics` (it must finish without error and write a static folder; a `React is not defined` failure triggers the `esbuild: { jsx: "automatic" }` fallback in `vite.config.ts`); `npm run preview` in `apps/physics`, then open the page and open it again with `#lesson-2` at the end of the address; `npm ls vite` to confirm one installed copy.
   - Ask the user if questions arise.
