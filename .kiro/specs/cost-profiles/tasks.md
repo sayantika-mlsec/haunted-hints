@@ -58,8 +58,8 @@ Standing rules for every task:
     - Verify: `npx vitest --run tests/trade-checker/rate-lookup.test.ts tests/trade-checker/rate-literals.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
     - _Requirements: 2.7, 5.3, 5.10_
 
-- [ ] 4. Settings
-  - [ ] 4.1 Create `settings.ts` with its tests
+- [x] 4. Settings
+  - [x] 4.1 Create `settings.ts` with its tests
     - Create `apps/trade-checker/src/settings.ts`: `Settings`, `SETTING_FIELDS` (order `indiaBrokerage`, `indiaDpCharge`, `usCommission`), `SETTING_GROUPS` (ids only, typed with `RateId`, the mapping table of the design, decision k), `DEFAULT_SETTINGS` (read from `rateOf(SETTING_GROUPS[field][0]).value`, no numeric literal) and `checkSettings` (`settings-invalid` at `$.settings` for a non-object, `null`, `undefined`, an array or another type, with no field check; otherwise `setting-invalid` at `$.settings.<field>` in field order for a missing field, a value that is not a finite number, or a negative number; zero is valid).
     - Create `tests/trade-checker/settings.test.ts`: all entries of each Default_Group hold the same value; `DEFAULT_SETTINGS` equals the Default_Group values read from the Rate_File (compare through `rateOf`, not through a literal); `checkSettings` returns `[]` for a valid object with zero values; `settings-invalid` for `null`, `undefined`, a number, a string and an array, each with the path `$.settings` and exactly one error; `setting-invalid` for a missing field, `NaN`, `Infinity`, a string and a negative number, with the path `$.settings.<field>`; several bad fields give the errors in field order. Hand-worked comment: for a settings object with the first field missing and the third negative the list is the first field then the third.
     - Code-writing task: no requirement number, task number or "R7.3"-style label in any comment, test name or string.
