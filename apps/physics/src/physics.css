@@ -47,6 +47,38 @@
   display: block;
   margin: var(--hh-space-unit) 0;
 }
+/* Explore steps: the two assumption paragraphs print directly below the circuit.
+   The slot box is removed so its children join the screen's flex layout. */
+.hh-physics-explore .hh-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.hh-physics-explore .hh-slot {
+  display: contents;
+}
+.hh-physics-explore .hh-slot > * {
+  order: 3;
+  margin: var(--hh-space-unit) 0;
+}
+.hh-physics-explore .hh-slot > .hh-circuit {
+  order: 1;
+}
+.hh-physics-explore .hh-screen__text:nth-of-type(-n + 2) {
+  order: 2;
+  font-size: 0.875rem;
+}
+.hh-physics-explore .hh-screen > .hh-button {
+  order: 4;
+  align-self: flex-start;
+}
+.hh-physics-explore .hh-slot > .hh-button {
+  align-self: flex-start;
+}
+/* Practise: the assumption list keeps its place and is printed smaller. */
+.hh-physics-practise .hh-practise > h3:nth-of-type(1) + ul {
+  font-size: 0.875rem;
+}
 .hh-physics-prediction {
   margin: var(--hh-space-unit) 0;
   padding: var(--hh-space-unit);

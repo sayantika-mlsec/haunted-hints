@@ -364,3 +364,42 @@ describe("physics.css bright glow [static]", () => {
     expect(bright).toBe(0.85);
   });
 });
+
+describe("physics.css assumption note [static]", () => {
+  const EXPLORE_NOTE = ".hh-physics-explore .hh-screen__text:nth-of-type(-n + 2)";
+  const PRACTISE_NOTE = ".hh-physics-practise .hh-practise > h3:nth-of-type(1) + ul";
+  const find = (selector: string) => blocks.filter((b) => b.selector === selector);
+
+  test("the explore and practise note rules exist", () => {
+    expect(find(".hh-physics-explore .hh-screen")).toHaveLength(1);
+    const slot = find(".hh-physics-explore .hh-slot");
+    expect(slot).toHaveLength(1);
+    expect(new Map(declarationsOf(slot[0].body)).get("display")).toBe("contents");
+    const circuit = find(".hh-physics-explore .hh-slot > .hh-circuit");
+    expect(new Map(declarationsOf(circuit[0].body)).get("order")).toBe("1");
+    const note = find(EXPLORE_NOTE);
+    expect(note).toHaveLength(1);
+    expect(new Map(declarationsOf(note[0].body)).get("order")).toBe("2");
+    expect(new Map(declarationsOf(find(".hh-physics-explore .hh-slot > *")[0].body)).get("order")).toBe("3");
+    expect(new Map(declarationsOf(find(".hh-physics-explore .hh-screen > .hh-button")[0].body)).get("order")).toBe("4");
+    const practise = find(PRACTISE_NOTE);
+    expect(practise).toHaveLength(1);
+    expect(declarationsOf(practise[0].body)).toEqual([["font-size", "0.875rem"]]);
+  });
+
+  test("the note selectors have no hiding declaration, no generated content and no px font size", () => {
+    for (const selector of [EXPLORE_NOTE, PRACTISE_NOTE]) {
+      for (const b of find(selector)) {
+        for (const [prop, val] of declarationsOf(b.body)) {
+          expect(prop, selector).not.toBe("content");
+          expect(prop, selector).not.toBe("color");
+          if (prop === "display") expect(val, selector).not.toBe("none");
+          if (prop === "visibility") expect(val, selector).not.toBe("hidden");
+          if (prop === "opacity") expect(val, selector).not.toBe("0");
+          if (prop === "font-size") expect(val, selector).toMatch(/rem$/);
+        }
+      }
+    }
+    expect(stripped).not.toMatch(/\.hh-physics-explore[^{]*::?(before|after)/);
+  });
+});

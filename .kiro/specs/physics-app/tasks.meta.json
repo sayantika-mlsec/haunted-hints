@@ -645,6 +645,18 @@
         "chatSessionId": "sess_35ac4e9c-0aeb-42fa-9617-6ab300bdfcbc",
         "timestamp": 1795083213575
       }
+    ],
+    "13.6 Assumption note below the circuit (Predict and Observe) and smaller in Practise": [
+      {
+        "executionId": "c2f0f27f-bf90-48b3-b0c7-7d2ffbe9fbdb",
+        "chatSessionId": "sess_bb71db73-deba-4e72-8af2-aa1833536445",
+        "timestamp": 1795083717825
+      },
+      {
+        "executionId": "c2f0f27f-bf90-48b3-b0c7-7d2ffbe9fbdb",
+        "chatSessionId": "sess_bb71db73-deba-4e72-8af2-aa1833536445",
+        "timestamp": 1795083886761
+      }
     ]
   }
 }

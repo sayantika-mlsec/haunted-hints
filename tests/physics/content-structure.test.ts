@@ -341,4 +341,14 @@ describe("lessons, circuit table, decimals table and demo reference", () => {
       }
     }
   });
+
+  it("[content] puts the two shared assumption keys first, in order, in predict and observe of each lesson", () => {
+    // The explore CSS orders the first two paragraphs of the screen as the note.
+    for (const lesson of LESSONS) {
+      for (const phase of [lesson.predict, lesson.observe]) {
+        expect(phase.keys[0]).toBe(ASSUMPTION_KEYS.idealBattery);
+        expect(phase.keys[1]).toBe(ASSUMPTION_KEYS.constantResistance);
+      }
+    }
+  });
 });

@@ -53,31 +53,33 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
     <AppRoot engine={engine}>
       <h1 className="hh-pumpkin">{title}</h1>
       <LanguageToggle engine={engine} catalogues={content.catalogues} />
-      <PredictScreen engine={engine} catalogues={content.catalogues} nextDisabled={prediction === null}>
-        {(ctx) => (
-          <PredictSlot
-            slot={slot}
-            data={ctx.data}
-            t={t}
-            decimalsFor={content.decimalsFor}
-            prediction={prediction}
-            onPredict={setPrediction}
-          />
-        )}
-      </PredictScreen>
-      <ObserveScreen engine={engine} catalogues={content.catalogues} nextDisabled={!pressed}>
-        {(ctx) => (
-          <ObserveSlot
-            slot={slot}
-            data={ctx.data}
-            t={t}
-            decimalsFor={content.decimalsFor}
-            prediction={prediction}
-            pressed={pressed}
-            onPress={() => setPressed(true)}
-          />
-        )}
-      </ObserveScreen>
+      <div className="hh-physics-explore">
+        <PredictScreen engine={engine} catalogues={content.catalogues} nextDisabled={prediction === null}>
+          {(ctx) => (
+            <PredictSlot
+              slot={slot}
+              data={ctx.data}
+              t={t}
+              decimalsFor={content.decimalsFor}
+              prediction={prediction}
+              onPredict={setPrediction}
+            />
+          )}
+        </PredictScreen>
+        <ObserveScreen engine={engine} catalogues={content.catalogues} nextDisabled={!pressed}>
+          {(ctx) => (
+            <ObserveSlot
+              slot={slot}
+              data={ctx.data}
+              t={t}
+              decimalsFor={content.decimalsFor}
+              prediction={prediction}
+              pressed={pressed}
+              onPress={() => setPressed(true)}
+            />
+          )}
+        </ObserveScreen>
+      </div>
       <ExplainScreen engine={engine} catalogues={content.catalogues} />
       <div className="hh-physics-practise">
         <PractiseCircuit

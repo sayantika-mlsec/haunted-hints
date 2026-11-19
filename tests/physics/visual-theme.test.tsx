@@ -4,6 +4,8 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { sharedCatalogues, translate } from "skeleton";
 import type { Language } from "skeleton";
 import { KEYS } from "../../apps/physics/src/keys";
+import { PHYSICS_CONTENT } from "../../apps/physics/problems/content";
+import { ASSUMPTION_KEYS } from "../../apps/physics/problems/keys";
 import type { PhysicsContent } from "../../apps/physics/src/content-types";
 import type { ExploreData } from "../../apps/physics/src/explore/types";
 import { makeFixtureContent } from "../fixtures/physics";
@@ -170,4 +172,37 @@ describe("Bright glow is larger and stronger [fixture]", () => {
     expect(glowRadius("bright")).toBe(36);
     expect(glowRadius("bright")).toBeGreaterThan(glowRadius("normal"));
   });
+});
+
+describe("Assumption note [fixture]", () => {
+  const HIDING_CLASS = /hidden|invisible|hh-sr-only|visually-hidden/;
+
+  function expectNoteVisible(content: PhysicsContent): void {
+    for (const key of [ASSUMPTION_KEYS.idealBattery, ASSUMPTION_KEYS.constantResistance]) {
+      const text = translate(content.catalogues, key, "en");
+      const found = screen.getAllByText(text);
+      expect(found.length).toBeGreaterThan(0);
+      for (let node: Element | null = found[0]; node !== null; node = node.parentElement) {
+        expect(node.getAttribute("class") ?? "").not.toMatch(HIDING_CLASS);
+        expect(node.hasAttribute("hidden")).toBe(false);
+      }
+    }
+    const wrapper = document.querySelector(".hh-physics-explore");
+    expect(wrapper?.querySelectorAll(".hh-screen")).toHaveLength(1);
+  }
+
+  for (const [startHash, slot] of [["", "l1"], ["#lesson-2", "l2"]] as const) {
+    it(`shows both assumption texts in predict and observe of ${slot}, with one screen in the explore wrapper`, () => {
+      const content = PHYSICS_CONTENT;
+      const data = content.lessons[slot].predict.data as ExploreData;
+      renderPhysicsApp({ content, startHash, strict: false });
+      expectNoteVisible(content); // predict
+      fireEvent.click(screen.getAllByRole("radio")[0]);
+      clickNamed(shared("ui.phase.next", "en"));
+      expectNoteVisible(content); // observe
+      clickNamed(translate(content.catalogues, data.actionKey, "en"));
+      clickNamed(shared("ui.phase.next", "en"));
+      expect(document.querySelector(".hh-physics-explore .hh-screen")).toBeNull(); // explain
+    });
+  }
 });
