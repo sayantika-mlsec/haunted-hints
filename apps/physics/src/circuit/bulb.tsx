@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { KEYS } from "../keys";
+import { anchorClass } from "./layout";
 import type { BulbGeometry, RayGeometry } from "./layout";
 import type { BulbModel } from "./types";
 
@@ -38,7 +39,7 @@ export function Bulb(props: {
     />
   );
   const label = (
-    <text className="hh-bulb__label" x={g.label.x} y={g.label.y}>
+    <text className={"hh-bulb__label " + anchorClass(g.label)} x={g.label.x} y={g.label.y}>
       {labelText}
     </text>
   );

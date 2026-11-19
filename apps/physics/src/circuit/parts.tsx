@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { KEYS } from "../keys";
+import { anchorClass } from "./layout";
 import type { Layout } from "./layout";
 import { AMMETER_SYMBOL } from "./symbols";
 
@@ -15,8 +15,8 @@ export function Wires(props: { layout: Layout }): ReactNode {
 
 export function Battery(props: {
   layout: Layout;
-  t: (key: string) => string;
   voltageText: string | null;
+  idealLines: string[];
 }): ReactNode {
   const b = props.layout.battery;
   return (
@@ -34,12 +34,24 @@ export function Battery(props: {
         y2={b.minus.y2}
       />
       {props.voltageText !== null ? (
-        <text className="hh-circuit__battery-voltage" x={b.voltage.x} y={b.voltage.y}>
+        <text
+          className={"hh-circuit__battery-voltage " + anchorClass(b.voltage)}
+          x={b.voltage.x}
+          y={b.voltage.y}
+        >
           {props.voltageText}
         </text>
       ) : null}
-      <text className="hh-circuit__battery-label" x={b.labelX} y={b.labelY}>
-        {props.t(KEYS.circuit.batteryIdeal)}
+      <text className="hh-circuit__battery-label hh-anchor--middle">
+        {props.idealLines.map((line, index) => {
+          const spot = b.idealLines[index];
+          if (spot === undefined) return null;
+          return (
+            <tspan key={String(index)} x={spot.x} y={spot.y}>
+              {line}
+            </tspan>
+          );
+        })}
       </text>
     </g>
   );
@@ -50,10 +62,10 @@ export function Ammeter(props: { layout: Layout; text: string }): ReactNode {
   return (
     <g className="hh-circuit__ammeter" aria-hidden="true">
       <circle className="hh-circuit__ammeter-body" cx={a.cx} cy={a.cy} r={a.r} />
-      <text className="hh-circuit__ammeter-symbol" x={a.symbol.x} y={a.symbol.y}>
+      <text className={"hh-circuit__ammeter-symbol " + anchorClass(a.symbol)} x={a.symbol.x} y={a.symbol.y}>
         {AMMETER_SYMBOL}
       </text>
-      <text className="hh-circuit__ammeter-text" x={a.reading.x} y={a.reading.y}>
+      <text className={"hh-circuit__ammeter-text " + anchorClass(a.reading)} x={a.reading.x} y={a.reading.y}>
         {props.text}
       </text>
     </g>

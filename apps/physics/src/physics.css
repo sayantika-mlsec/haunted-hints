@@ -137,9 +137,10 @@
 
 /* Circuit */
 .hh-circuit {
+  box-sizing: border-box;
   display: block;
   width: 100%;
-  max-width: 30rem;
+  max-width: 26rem;
   height: auto;
   background: var(--hh-physics-circuit-background);
   border: var(--hh-border-width) solid var(--hh-color-border);
@@ -174,14 +175,40 @@
 .hh-circuit__ammeter-text {
   fill: var(--hh-physics-bulb-outline);
   stroke: none;
-  font-size: 0.75rem;
 }
 .hh-circuit__ammeter-symbol {
   fill: var(--hh-physics-bulb-outline);
   stroke: none;
-  font-size: 0.875rem;
   font-weight: bold;
+}
+
+/* Label size, one shared declaration for all five label classes.
+   F_units = ceil(16 × viewBoxWidth ÷ smallestDrawnWidth), that is
+   F_units = ceil(16 × 320 ÷ 288) = 18,
+   so font-size is 18 ÷ 16 = 1.125rem. On screen a label is F_units × drawnWidth ÷ 320 px high.
+   The drawn widths at viewport width w (box-sizing is border-box, so the 2px borders are inside max-width):
+     drawnA(w) = min(min(w, 768) - 72, 412)             Predict and Observe
+     drawnB(w) = min(min(w, 768) - 32, 416) - 4         Practise
+   The smallest is 288 at w = 360, giving 18 × 288 ÷ 320 = 16.2px.
+   The largest is 412 (26rem = 416, less 4), giving 18 × 412 ÷ 320 = 23.2px, at most 24px.
+   This assumes a 16px root font size. */
+.hh-bulb__label,
+.hh-circuit__battery-label,
+.hh-circuit__battery-voltage,
+.hh-circuit__ammeter-text,
+.hh-circuit__ammeter-symbol {
+  font-size: 1.125rem;
+}
+
+/* Text anchors are set by class, never by attribute. */
+.hh-anchor--start {
+  text-anchor: start;
+}
+.hh-anchor--middle {
   text-anchor: middle;
+}
+.hh-anchor--end {
+  text-anchor: end;
 }
 
 /* Bulb */
@@ -242,7 +269,6 @@
 .hh-bulb__label {
   fill: var(--hh-physics-bulb-outline);
   stroke: none;
-  font-size: 0.75rem;
 }
 
 /* Flicker: 0.4 s per cycle, 6 cycles, no delay. */

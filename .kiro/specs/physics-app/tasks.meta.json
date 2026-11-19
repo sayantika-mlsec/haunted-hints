@@ -669,6 +669,18 @@
         "chatSessionId": "sess_05fa00e9-7891-4086-8c3f-18536c586e63",
         "timestamp": 1795085459997
       }
+    ],
+    "13.8 Label size, new layout, text-width model and overlap test (item 8)": [
+      {
+        "executionId": "59aee003-e39c-4ff6-a780-aa652a6c820a",
+        "chatSessionId": "sess_ebb15098-945e-43bc-9fe6-ebf23dc6af72",
+        "timestamp": 1795089838232
+      },
+      {
+        "executionId": "59aee003-e39c-4ff6-a780-aa652a6c820a",
+        "chatSessionId": "sess_ebb15098-945e-43bc-9fe6-ebf23dc6af72",
+        "timestamp": 1795090173657
+      }
     ]
   }
 }

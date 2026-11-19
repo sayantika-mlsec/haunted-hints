@@ -178,11 +178,13 @@ describe("tests/physics files", () => {
     expect(checked).toBeGreaterThan(0);
   });
 
-  it("Properties 1 to 14 each appear as a test title with a 120_000 timeout", () => {
+  it("Properties 1 to 17 each appear as a test title with a 120_000 timeout", () => {
     const texts = files
       .filter((f) => /\.test\.tsx?$/.test(f))
       .map((f) => readText(`${testsDir}${f}`));
-    for (let n = 1; n <= 14; n++) {
+    // The loop runs to 17 because Properties 15 to 17 (label size, label overlap and label
+    // splitting) are tested in label-fit.test.ts, in addition to Properties 1 to 14.
+    for (let n = 1; n <= 17; n++) {
       const tag = `"Feature: physics-app, Property ${n}:`;
       let found = 0;
       for (const text of texts) {

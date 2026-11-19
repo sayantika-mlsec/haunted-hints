@@ -23,7 +23,7 @@ export interface BulbGeometry {
   filamentHalves: [string, string];
   rays: RayGeometry[];
   outerRays: RayGeometry[];
-  label: { x: number; y: number };
+  label: LabelSpot;
 }
 
 export interface Segment {
@@ -36,6 +36,12 @@ export interface Segment {
 export interface LabelSpot {
   x: number;
   y: number;
+  anchor: "start" | "middle" | "end";
+}
+
+/** The class that sets the text anchor. Anchors are never set by attribute. */
+export function anchorClass(spot: LabelSpot): string {
+  return "hh-anchor--" + spot.anchor;
 }
 
 export interface LayoutOptions {
@@ -55,8 +61,6 @@ export interface Layout {
     y: number;
     width: number;
     height: number;
-    labelX: number;
-    labelY: number;
     plus: { h: Segment; v: Segment };
     minus: Segment;
     voltage: LabelSpot;
@@ -66,16 +70,24 @@ export interface Layout {
   bulbs: BulbGeometry[];
 }
 
-const WIDTH = 400;
-const HEIGHT = 220;
-const LEFT = 60;
-const RIGHT = 340;
-const TOP = 50;
-const BOTTOM = 190;
+
+const WIDTH = 320;
+const BASE_HEIGHT = 228;
+const LINE_STEP = 25;
+const LEFT = 40;
+const RIGHT = 280;
+const BOTTOM = 144;
+const SERIES_TOP = 44;
+const PARALLEL_TOP = 36;
+const PARALLEL_BULB_Y = 84;
 const GLASS_R = 22;
 const AMMETER_R = 13;
 const BASE_W = 16;
 const BASE_H = 10;
+const BATTERY_HALF = 20;
+const VOLTAGE_Y = 188;
+const IDEAL_Y = 213;
+const MAX_BULBS = 3;
 
 function diagonalRays(cx: number, cy: number, near: number, far: number): RayGeometry[] {
   return [
@@ -86,7 +98,7 @@ function diagonalRays(cx: number, cy: number, near: number, far: number): RayGeo
   ];
 }
 
-function bulbAt(cx: number, cy: number): BulbGeometry {
+function bulbAt(cx: number, cy: number, label: LabelSpot): BulbGeometry {
   const left = cx - 8;
   const right = cx + 8;
   const low = cy + 8;
@@ -107,90 +119,116 @@ function bulbAt(cx: number, cy: number): BulbGeometry {
     ],
     rays: diagonalRays(cx, cy, 18, 26),
     outerRays: diagonalRays(cx, cy, 30, 36),
-    label: { x: cx, y: cy + GLASS_R + BASE_H + 16 },
+    label,
   };
 }
 
+function seg(x1: number, y1: number, x2: number, y2: number): Segment {
+  return { x1, y1, x2, y2 };
+}
+
+function toPath(s: Segment): string {
+  return "M " + s.x1 + " " + s.y1 + " L " + s.x2 + " " + s.y2;
+}
+
 /**
- * Pure geometry for a circuit drawing. A `single` circuit is laid out like a
- * `series` one. Bulbs are spread evenly between the two side wires.
+ * Pure geometry for a circuit drawing, in drawing units (viewBox 320 wide,
+ * 228 high plus 25 for each ideal-label line after the first). A `single`
+ * circuit is laid out like a `series` one. The battery sits on the bottom wire
+ * with its two labels in a column below it. Throws for a bulb count outside 1 to 3.
  */
 export function layoutFor(
   arrangement: Arrangement,
   bulbCount: number,
   options: LayoutOptions,
 ): Layout {
-  const span = RIGHT - LEFT;
+  if (!Number.isInteger(bulbCount) || bulbCount < 1 || bulbCount > MAX_BULBS) {
+    throw new RangeError("layoutFor: bulbCount must be an integer from 1 to 3, got " + String(bulbCount));
+  }
+  if (!Number.isInteger(options.idealLines) || options.idealLines < 1) {
+    throw new RangeError("layoutFor: idealLines must be an integer of at least 1, got " + String(options.idealLines));
+  }
+  const parallel = arrangement === "parallel";
+  const top = parallel ? PARALLEL_TOP : SERIES_TOP;
   const xs: number[] = [];
   for (let i = 0; i < bulbCount; i += 1) {
-    xs.push(LEFT + ((i + 1) * span) / (bulbCount + 1));
+    xs.push(parallel ? 160 + 60 * i : LEFT + ((i + 1) * (RIGHT - LEFT)) / (bulbCount + 1));
   }
-  const bx = LEFT;
-  const by = 130;
+  const lastX = xs[xs.length - 1] as number;
+  const bx = parallel ? 100 : 160;
+  const by = BOTTOM;
+
   const idealLines: LabelSpot[] = [];
   for (let i = 0; i < options.idealLines; i += 1) {
-    idealLines.push({ x: LEFT + 32, y: 134 + i * 14 });
+    idealLines.push({ x: bx, y: IDEAL_Y + i * LINE_STEP, anchor: "middle" });
   }
   const battery = {
-    x: LEFT - 20,
-    y: 110,
-    width: 40,
-    height: 40,
-    labelX: LEFT + 32,
-    labelY: 134,
+    x: bx - BATTERY_HALF,
+    y: by - BATTERY_HALF,
+    width: 2 * BATTERY_HALF,
+    height: 2 * BATTERY_HALF,
     plus: {
-      h: { x1: bx - 15, y1: by, x2: bx - 5, y2: by },
-      v: { x1: bx - 10, y1: by - 5, x2: bx - 10, y2: by + 5 },
+      h: seg(bx - 15, by, bx - 5, by),
+      v: seg(bx - 10, by - 5, bx - 10, by + 5),
     },
-    minus: { x1: bx + 5, y1: by, x2: bx + 15, y2: by },
-    voltage: { x: LEFT + 32, y: 120 },
+    minus: seg(bx + 5, by, bx + 15, by),
+    voltage: { x: bx, y: VOLTAGE_Y, anchor: "middle" as const },
     idealLines,
   };
-  const lastBulbX = xs.length > 0 ? (xs[xs.length - 1] as number) : RIGHT;
-  const bottomEnd = arrangement === "parallel" ? lastBulbX : RIGHT;
-  const ammeterMid = (LEFT + bottomEnd) / 2;
-  const ammeter = {
-    cx: ammeterMid,
-    cy: BOTTOM,
-    r: AMMETER_R,
-    symbol: { x: ammeterMid, y: BOTTOM + 4 },
-    reading: { x: ammeterMid, y: BOTTOM - AMMETER_R - 8 },
-  };
-  const seg = (x1: number, y1: number, x2: number, y2: number): Segment => ({ x1, y1, x2, y2 });
-  const toPath = (s: Segment): string => "M " + s.x1 + " " + s.y1 + " L " + s.x2 + " " + s.y2;
-  let wireSegments: Segment[];
-  let bulbY: number;
-  if (arrangement === "parallel") {
-    const lastX = lastBulbX;
-    wireSegments = [
-      seg(LEFT, 110, LEFT, TOP),
-      seg(LEFT, TOP, lastX, TOP),
-      seg(LEFT, 150, LEFT, BOTTOM),
-      ...(options.ammeter
-        ? [seg(LEFT, BOTTOM, ammeterMid - AMMETER_R, BOTTOM), seg(ammeterMid + AMMETER_R, BOTTOM, lastX, BOTTOM)]
-        : [seg(LEFT, BOTTOM, lastX, BOTTOM)]),
-      ...xs.map((x) => seg(x, TOP, x, BOTTOM)),
-    ];
-    bulbY = 100;
+
+  const ammeter = parallel
+    ? {
+        cx: LEFT,
+        cy: 90,
+        r: AMMETER_R,
+        symbol: { x: LEFT, y: 96.5, anchor: "middle" as const },
+        reading: { x: LEFT + 19, y: 96.5, anchor: "start" as const },
+      }
+    : {
+        cx: RIGHT,
+        cy: 122,
+        r: AMMETER_R,
+        symbol: { x: RIGHT, y: 128.5, anchor: "middle" as const },
+        reading: { x: RIGHT - 20, y: 128.5, anchor: "end" as const },
+      };
+
+  const wireSegments: Segment[] = [];
+  if (parallel) {
+    wireSegments.push(seg(bx - BATTERY_HALF, by, LEFT, by));
+    if (options.ammeter) {
+      wireSegments.push(seg(LEFT, by, LEFT, ammeter.cy + AMMETER_R));
+      wireSegments.push(seg(LEFT, ammeter.cy - AMMETER_R, LEFT, top));
+    } else {
+      wireSegments.push(seg(LEFT, by, LEFT, top));
+    }
+    wireSegments.push(seg(LEFT, top, lastX, top));
+    wireSegments.push(seg(bx + BATTERY_HALF, by, lastX, by));
+    for (const x of xs) wireSegments.push(seg(x, top, x, by));
   } else {
-    wireSegments = [
-      seg(LEFT, 110, LEFT, TOP),
-      seg(LEFT, TOP, RIGHT, TOP),
-      seg(RIGHT, TOP, RIGHT, BOTTOM),
-      ...(options.ammeter
-        ? [seg(RIGHT, BOTTOM, ammeterMid + AMMETER_R, BOTTOM), seg(ammeterMid - AMMETER_R, BOTTOM, LEFT, BOTTOM)]
-        : [seg(RIGHT, BOTTOM, LEFT, BOTTOM)]),
-      seg(LEFT, BOTTOM, LEFT, 150),
-    ];
-    bulbY = TOP;
+    wireSegments.push(seg(bx - BATTERY_HALF, by, LEFT, by));
+    wireSegments.push(seg(LEFT, by, LEFT, top));
+    wireSegments.push(seg(LEFT, top, RIGHT, top));
+    if (options.ammeter) {
+      wireSegments.push(seg(RIGHT, top, RIGHT, ammeter.cy - AMMETER_R));
+      wireSegments.push(seg(RIGHT, ammeter.cy + AMMETER_R, RIGHT, by));
+    } else {
+      wireSegments.push(seg(RIGHT, top, RIGHT, by));
+    }
+    wireSegments.push(seg(RIGHT, by, bx + BATTERY_HALF, by));
   }
+
+  const bulbs = xs.map((x) =>
+    parallel
+      ? bulbAt(x, PARALLEL_BULB_Y, { x, y: PARALLEL_TOP - 12, anchor: "middle" })
+      : bulbAt(x, SERIES_TOP, { x, y: SERIES_TOP + 58, anchor: "middle" }),
+  );
   return {
     width: WIDTH,
-    height: HEIGHT,
+    height: BASE_HEIGHT + LINE_STEP * (options.idealLines - 1),
     wireSegments,
     wires: wireSegments.map(toPath),
     battery,
     ammeter,
-    bulbs: xs.map((x) => bulbAt(x, bulbY)),
+    bulbs,
   };
 }
