@@ -112,6 +112,12 @@
   stroke: var(--hh-physics-bulb-outline);
   stroke-width: 0.125rem;
 }
+.hh-circuit__battery-plus line,
+.hh-circuit__battery-minus {
+  fill: none;
+  stroke: var(--hh-physics-bulb-outline);
+  stroke-width: 0.125rem;
+}
 .hh-circuit__battery-body,
 .hh-circuit__ammeter-body {
   fill: var(--hh-physics-circuit-background);

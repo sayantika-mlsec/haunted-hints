@@ -24,12 +24,42 @@ export interface BulbGeometry {
   label: { x: number; y: number };
 }
 
+export interface Segment {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+export interface LabelSpot {
+  x: number;
+  y: number;
+}
+
+export interface LayoutOptions {
+  idealLines: number;
+  ammeter: boolean;
+}
+
 export interface Layout {
   width: number;
   height: number;
-  /** Wire paths. */
+  /** Straight wire pieces. */
+  wireSegments: Segment[];
+  /** Wire paths, built from `wireSegments`. */
   wires: string[];
-  battery: { x: number; y: number; width: number; height: number; labelX: number; labelY: number };
+  battery: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    labelX: number;
+    labelY: number;
+    plus: { h: Segment; v: Segment };
+    minus: Segment;
+    voltage: LabelSpot;
+    idealLines: LabelSpot[];
+  };
   ammeter: { x: number; y: number; width: number; height: number; textX: number; textY: number };
   bulbs: BulbGeometry[];
 }
@@ -81,13 +111,37 @@ function bulbAt(cx: number, cy: number): BulbGeometry {
  * Pure geometry for a circuit drawing. A `single` circuit is laid out like a
  * `series` one. Bulbs are spread evenly between the two side wires.
  */
-export function layoutFor(arrangement: Arrangement, bulbCount: number): Layout {
+export function layoutFor(
+  arrangement: Arrangement,
+  bulbCount: number,
+  options: LayoutOptions,
+): Layout {
   const span = RIGHT - LEFT;
   const xs: number[] = [];
   for (let i = 0; i < bulbCount; i += 1) {
     xs.push(LEFT + ((i + 1) * span) / (bulbCount + 1));
   }
-  const battery = { x: LEFT - 20, y: 110, width: 40, height: 40, labelX: LEFT + 32, labelY: 134 };
+  const bx = LEFT;
+  const by = 130;
+  const idealLines: LabelSpot[] = [];
+  for (let i = 0; i < options.idealLines; i += 1) {
+    idealLines.push({ x: LEFT + 32, y: 134 + i * 14 });
+  }
+  const battery = {
+    x: LEFT - 20,
+    y: 110,
+    width: 40,
+    height: 40,
+    labelX: LEFT + 32,
+    labelY: 134,
+    plus: {
+      h: { x1: bx - 15, y1: by, x2: bx - 5, y2: by },
+      v: { x1: bx - 10, y1: by - 5, x2: bx - 10, y2: by + 5 },
+    },
+    minus: { x1: bx + 5, y1: by, x2: bx + 15, y2: by },
+    voltage: { x: LEFT + 32, y: 120 },
+    idealLines,
+  };
   const ammeterMid = (LEFT + RIGHT) / 2;
   const ammeter = {
     x: ammeterMid - 30,
@@ -97,28 +151,37 @@ export function layoutFor(arrangement: Arrangement, bulbCount: number): Layout {
     textX: ammeterMid,
     textY: BOTTOM + 4,
   };
+  const seg = (x1: number, y1: number, x2: number, y2: number): Segment => ({ x1, y1, x2, y2 });
+  const toPath = (s: Segment): string => "M " + s.x1 + " " + s.y1 + " L " + s.x2 + " " + s.y2;
+  let wireSegments: Segment[];
+  let bulbY: number;
   if (arrangement === "parallel") {
     const lastX = xs.length > 0 ? (xs[xs.length - 1] as number) : RIGHT;
-    const wires = [
-      "M " + LEFT + " 110 V " + TOP + " H " + lastX,
-      "M " + LEFT + " 150 V " + BOTTOM + " H " + lastX,
+    wireSegments = [
+      seg(LEFT, 110, LEFT, TOP),
+      seg(LEFT, TOP, lastX, TOP),
+      seg(LEFT, 150, LEFT, BOTTOM),
+      seg(LEFT, BOTTOM, lastX, BOTTOM),
+      ...xs.map((x) => seg(x, TOP, x, BOTTOM)),
     ];
-    for (const x of xs) wires.push("M " + x + " " + TOP + " V " + BOTTOM);
-    return {
-      width: WIDTH,
-      height: HEIGHT,
-      wires,
-      battery,
-      ammeter,
-      bulbs: xs.map((x) => bulbAt(x, 100)),
-    };
+    bulbY = 100;
+  } else {
+    wireSegments = [
+      seg(LEFT, 110, LEFT, TOP),
+      seg(LEFT, TOP, RIGHT, TOP),
+      seg(RIGHT, TOP, RIGHT, BOTTOM),
+      seg(RIGHT, BOTTOM, LEFT, BOTTOM),
+      seg(LEFT, BOTTOM, LEFT, 150),
+    ];
+    bulbY = TOP;
   }
   return {
     width: WIDTH,
     height: HEIGHT,
-    wires: ["M " + LEFT + " 110 V " + TOP + " H " + RIGHT + " V " + BOTTOM + " H " + LEFT + " V 150"],
+    wireSegments,
+    wires: wireSegments.map(toPath),
     battery,
     ammeter,
-    bulbs: xs.map((x) => bulbAt(x, TOP)),
+    bulbs: xs.map((x) => bulbAt(x, bulbY)),
   };
 }

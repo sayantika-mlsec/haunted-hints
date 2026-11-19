@@ -8,7 +8,10 @@ import type { CircuitModel } from "./types";
 /** Draws a finished circuit model. It reads no engine and computes no state. */
 export function Circuit(props: { model: CircuitModel; t: (key: string) => string }): ReactNode {
   const { model, t } = props;
-  const layout = layoutFor(model.arrangement, model.bulbs.length);
+  const layout = layoutFor(model.arrangement, model.bulbs.length, {
+    idealLines: 1,
+    ammeter: model.ammeterText !== null,
+  });
   const viewBox = "0 0 " + String(layout.width) + " " + String(layout.height);
   return (
     <svg

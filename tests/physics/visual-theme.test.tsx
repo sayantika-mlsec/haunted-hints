@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { sharedCatalogues, translate } from "skeleton";
 import type { Language } from "skeleton";
 import { KEYS } from "../../apps/physics/src/keys";
@@ -8,6 +8,9 @@ import type { PhysicsContent } from "../../apps/physics/src/content-types";
 import type { ExploreData } from "../../apps/physics/src/explore/types";
 import { makeFixtureContent } from "../fixtures/physics";
 import { renderPhysicsApp } from "../helpers/physics-app";
+import { Circuit } from "../../apps/physics/src/circuit/circuit";
+import type { CircuitModel } from "../../apps/physics/src/circuit/types";
+import { markerT } from "../fixtures/physics";
 
 afterEach(() => {
   cleanup();
@@ -59,4 +62,29 @@ describe("Title class [fixture]", () => {
       checkEachPhase(content, language);
     });
   }
+});
+
+describe("Battery marks [fixture]", () => {
+  it("draws a two-stroke plus and a one-stroke minus as shapes, with no text", () => {
+    const model: CircuitModel = {
+      arrangement: "single",
+      bulbs: [{ id: "b1", state: "lit", brightness: "normal", label: { kind: "text", text: "6 \u03A9" } }],
+      ammeterText: null,
+      replayToken: "static",
+    };
+    const { container } = render(<Circuit model={model} t={markerT} />);
+    const battery = container.querySelectorAll(".hh-circuit__battery");
+    expect(battery).toHaveLength(1);
+    const plus = battery[0].querySelectorAll(".hh-circuit__battery-plus");
+    const minus = battery[0].querySelectorAll(".hh-circuit__battery-minus");
+    expect(plus).toHaveLength(1);
+    expect(minus).toHaveLength(1);
+    const plusStrokes = plus[0].querySelectorAll("line").length;
+    const minusStrokes = minus[0].tagName === "line" ? 1 : minus[0].querySelectorAll("line").length;
+    expect(plusStrokes).toBe(2);
+    expect(minusStrokes).toBe(1);
+    expect(plusStrokes).toBeGreaterThan(minusStrokes);
+    expect(plus[0].textContent).toBe("");
+    expect(minus[0].textContent).toBe("");
+  });
 });

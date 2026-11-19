@@ -339,7 +339,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/theme-css.test.ts`, then `npm run typecheck`.
     - _Requirements: 16.1, 16.2, 16.4, 16.17; design decision aj_
 
-  - [ ] 13.3 Battery plus and minus marks
+  - [x] 13.3 Battery plus and minus marks
     - Edit `apps/physics/src/circuit/layout.ts`: change the signature to `layoutFor(arrangement, bulbCount, options)` with the required `LayoutOptions { idealLines: number; ammeter: boolean }` (decision au). Add to `Layout.battery` the fields `plus: { h: Segment; v: Segment }`, `minus: Segment`, `voltage: LabelSpot` and `idealLines: LabelSpot[]`, and add `wireSegments`, with `wires` built from the segments. Add the types `Segment`, `LabelSpot` and `LayoutOptions`. Keep the current positions in this task (the new placement is task 13.8). Plus mark geometry for centre `bx`, `y`: horizontal `bx - 15` to `bx - 5`, vertical `y - 5` to `y + 5` at `x = bx - 10`. Minus mark: `bx + 5` to `bx + 15`.
     - Edit `apps/physics/src/circuit/parts.tsx` and `circuit.tsx`: draw `g.hh-circuit__battery-plus` (two `line` children) and `line.hh-circuit__battery-minus` inside `g.hh-circuit__battery`, after the body, both inside the existing `aria-hidden` group. Shapes only, so no `+` or `-` character appears as JSX text (decision al). `Circuit` passes `idealLines: 1` and `ammeter: model.ammeterText !== null` for now.
     - Edit `apps/physics/src/physics.css`: style both marks with the existing `--hh-physics-bulb-outline` (class only, no new colour).
