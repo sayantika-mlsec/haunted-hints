@@ -429,7 +429,7 @@ export function unitOptions(problem: ProblemConfig): string[] {
 
 The helper returns the distinct non-null unit strings of the whole Problem (every Step answer and every Given_Value), sorted with the default `Array` sort on strings. That sort compares UTF-16 code units, so `A` comes before `kg`, and Ω (U+03A9) comes after every ASCII unit. The result does not depend on config order, so the option order cannot show which unit is the answer. Equality is exact string equality, with no normalisation, the same as the engine's unit check. Fixture result for `p1`: answers `kg`, `null`, `kg`, then givens `kg`, `null` give `["kg"]`. Example with config order that differs from sorted order: answers `Ω`, `m`, `kg`, givens `A`, `m` give `["A", "kg", "m", "Ω"]`.
 
-**FeedbackPanel.** Props: `t`, `feedback: Feedback | null`, `hintLevel`, `messageId`.
+**FeedbackPanel.** Props: `t`, `feedback: Feedback | null`, `hintLevel`, `messageId`, `step` (for `hint1Key` to `hint3Key`), `revealed`.
 
 ```tsx
 <div className="hh-feedback" aria-live="polite" aria-atomic="true">
@@ -453,7 +453,7 @@ The helper returns the distinct non-null unit strings of the whole Problem (ever
 </div>
 ```
 
-The container is always rendered, so it is in the document before any content arrives (R11.1, R14.1). Each text is its own element, so a test finds each by text (R11.7). The panel shows no number from the Correct_Answer, because it only reads keys from `feedback`.
+The container is always rendered, so it is in the document before any content arrives (R11.1, R14.1). Each text is its own element, so a test finds each by text (R11.7). The panel shows no number from the Correct_Answer, because it only reads keys from `feedback`. The block shows the current hint. The earlier hints (hint 1 above hint 2, hints 1 and 2 above hint 3) are derived in `FeedbackPanel` from `hint1Key` to `hint3Key` of the Step and sit above it in `hh-feedback__earlier` and `hh-feedback__earlier-hint`. They stay beside a revealed Step and clear on a correct answer and when the Learner advances to the next Step. The engine is unchanged.
 
 **Step result and Revealed_Step_Display.** The `hh-result` container is always rendered with `aria-live="polite"`. Content:
 

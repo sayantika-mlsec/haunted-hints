@@ -71,7 +71,7 @@ Rules that apply to every task:
     - In `FeedbackPanel` in `skeleton/src/ui/practise-parts.tsx` render `<HintGhost hintLevel={hintLevel} />` as the first child of `p.hh-feedback__hint`, before the label. Add no prop and no state. The paragraph text stays identical.
     - Do not re-export from `skeleton/src/ui/index.ts`. Do not change `skeleton/package.json`.
     - In `skeleton/theme.css` add `.hh-ghost` and `.hh-ghost--1`, `--2`, `--3` with the same ghost shape at `fill-opacity` 0.33, 0.66 and 1.
-    - Existing_Tests that must keep passing without change: `tests/ui-practise.test.tsx` (hint texts for levels 1, 2, 3; no hint paragraph without a hint; empty feedback region has zero child nodes; level and text walk), `tests/ui-language.test.tsx`, `tests/ui-a11y.test.tsx` (native elements only; no inline style), `tests/physics/a11y.test.tsx`, `tests/ui-source-rules.test.ts`, `tests/ui-entry.test.ts`. Run `npm test` and confirm it is green.
+    - Existing_Tests that must keep passing, without change except the edited hint test: `tests/ui-practise.test.tsx` (hint texts for levels 1, 2, 3, which was edited and now checks that each hint appears in order while the earlier ones stay; no hint paragraph without a hint; empty feedback region has zero child nodes; level and text walk), `tests/ui-language.test.tsx`, `tests/ui-a11y.test.tsx` (native elements only; no inline style), `tests/physics/a11y.test.tsx`, `tests/ui-source-rules.test.ts`, `tests/ui-entry.test.ts`. Run `npm test` and confirm it is green.
     - Stop rule: if any existing test would have to change, stop and report the test, the assertion and the reason here. Change nothing in it.
     - _Requirements: 6.1-6.10, 1.7, 1.8, 1.10_
 
