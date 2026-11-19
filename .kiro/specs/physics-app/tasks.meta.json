@@ -693,6 +693,25 @@
         "chatSessionId": "sess_801cdf10-5b9c-4e59-8976-db5e921d3209",
         "timestamp": 1795091672215
       }
+    ],
+    "13.10 Final check and hand check of the preview": [
+      {
+        "executionId": "5cda28fe-6b13-477d-8bc6-cf76fe41b233",
+        "chatSessionId": "sess_042e671c-87e9-40c7-9b16-0b08b31ee7a1",
+        "timestamp": 1795092352318
+      },
+      {
+        "executionId": "5cda28fe-6b13-477d-8bc6-cf76fe41b233",
+        "chatSessionId": "sess_042e671c-87e9-40c7-9b16-0b08b31ee7a1",
+        "timestamp": 1795092427244
+      }
+    ],
+    "13. Visual theme": [
+      {
+        "executionId": "5cda28fe-6b13-477d-8bc6-cf76fe41b233",
+        "chatSessionId": "sess_042e671c-87e9-40c7-9b16-0b08b31ee7a1",
+        "timestamp": 1795092427427
+      }
     ]
   }
 }

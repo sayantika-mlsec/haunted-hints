@@ -314,7 +314,7 @@ Conventions for every task:
   - Ask the user if questions arise.
   - _Requirements: 1.7, 1.8, 1.13, 1.14, 14.11_
 
-- [ ] 13. Visual theme
+- [x] 13. Visual theme
   - Group rules (Requirement 16, design "Visual theme", decisions ai to ax, Differences rows 20 to 27). They hold for every task below:
     - Files changed: only under `apps/physics` and `tests/` (the test tree, including `tests/fixtures/physics.ts` for type-only fields). No `/skeleton` file is edited. `skeleton/theme.css` and `skeleton/src/ui/ui.css` are not edited. The CSS import order in `main.tsx` is not touched.
     - No `style` attribute, no literal user-facing text in JSX, no `fill` or `stroke` attribute with a literal colour, no `px` in any `font-size`. Looks are set by CSS classes only. Colours outside `.hh-root` come from `var(--hh-...)`.
@@ -418,7 +418,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/label-fit.test.ts tests/physics/practise-wiring.test.tsx tests/physics/circuit-render.test.tsx tests/physics/content-structure.test.ts tests/physics/lights-out.test.ts tests/physics/package-wiring.test.ts`, then `npx vitest --run tests/physics`, then `npm run typecheck`.
     - _Requirements: 16.1, 16.2, 16.11, 16.12, 16.13, 16.17, 16.19, 16.20; design decisions as, at, aw; Differences rows 20, 25, 26; Property 18_
 
-  - [ ] 13.10 Final check and hand check of the preview
+  - [x] 13.10 Final check and hand check of the preview
     - First run `npm test` from the repository root (PowerShell). It runs `typecheck` and then `vitest --run`, and must exit with code 0, with 0 failures and 0 skipped tests, including every existing Engine_Core and Shared_UI test unchanged.
     - Hand checks for the developer, not part of `npm test` (PowerShell). Run `npm run build` in `apps/physics` (it must finish without error), then `npm run preview` in `apps/physics`, and open the page. Check each line on its own, in English and in Bengali, at 400 px wide and at a laptop width (also open it with `#lesson-2` at the end of the address, and try 360 px with a classic scrollbar):
       - the title shows the pumpkin icon;
