@@ -58,6 +58,7 @@ export function Bulb(props: {
   } else {
     middle = (
       <>
+        <circle className="hh-bulb__glow" cx={g.cx} cy={g.cy} r={bright ? g.brightGlowR : g.glowR} />
         {filament}
         {g.rays.map((ray) => (
           <Ray key={"in-" + String(ray.x2) + "-" + String(ray.y2)} ray={ray} outer={false} />

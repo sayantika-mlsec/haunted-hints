@@ -623,6 +623,28 @@
         "chatSessionId": "sess_d6a48f64-e806-44c2-b594-9479fdf2586e",
         "timestamp": 1795082159400
       }
+    ],
+    "13.5 Bulb looks: warm glow, dimmed dark, flicker unchanged": [
+      {
+        "executionId": "f45710dd-f8f6-4588-a17e-6f635ebb052e",
+        "chatSessionId": "sess_35ac4e9c-0aeb-42fa-9617-6ab300bdfcbc",
+        "timestamp": 1795082645569
+      },
+      {
+        "executionId": "f45710dd-f8f6-4588-a17e-6f635ebb052e",
+        "chatSessionId": "sess_35ac4e9c-0aeb-42fa-9617-6ab300bdfcbc",
+        "timestamp": 1795082738242
+      },
+      {
+        "executionId": "13d9a8ad-b402-4456-8deb-828be1345859",
+        "chatSessionId": "sess_35ac4e9c-0aeb-42fa-9617-6ab300bdfcbc",
+        "timestamp": 1795083114894
+      },
+      {
+        "executionId": "13d9a8ad-b402-4456-8deb-828be1345859",
+        "chatSessionId": "sess_35ac4e9c-0aeb-42fa-9617-6ab300bdfcbc",
+        "timestamp": 1795083213575
+      }
     ]
   }
 }

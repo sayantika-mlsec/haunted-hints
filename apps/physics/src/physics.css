@@ -22,6 +22,9 @@
   --hh-physics-bulb-glass-dark: #3d2f52;
   --hh-physics-bulb-glass-lit: #ffe9a8;
   --hh-physics-bulb-glow: #ffd23f;
+  --hh-physics-bulb-outline-dim: #8a7aa3;
+  --hh-physics-bulb-glass-off: #231a33;
+  --hh-physics-bulb-glow-lit: #ffb347;
   background: var(--hh-color-background);
   color: var(--hh-color-text);
   font-family: var(--hh-font-family);
@@ -153,6 +156,24 @@
 .hh-bulb__glow {
   fill: var(--hh-physics-bulb-glow);
   opacity: 0;
+}
+.hh-bulb--lit .hh-bulb__glow {
+  fill: var(--hh-physics-bulb-glow-lit);
+  opacity: 0.3;
+}
+.hh-bulb--bright .hh-bulb__glow {
+  opacity: 0.85;
+}
+.hh-bulb--dark .hh-bulb__glass {
+  fill: var(--hh-physics-bulb-glass-off);
+  stroke: var(--hh-physics-bulb-outline-dim);
+}
+.hh-bulb--dark .hh-bulb__filament,
+.hh-bulb--dark .hh-bulb__base {
+  stroke: var(--hh-physics-bulb-outline-dim);
+}
+.hh-bulb--dark .hh-bulb__base {
+  fill: var(--hh-physics-bulb-glass-off);
 }
 .hh-bulb__filament,
 .hh-bulb__filament-half {

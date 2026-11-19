@@ -14,6 +14,8 @@ export interface BulbGeometry {
   r: number;
   /** Radius of the glow circle. */
   glowR: number;
+  /** Radius of the glow circle for a bright bulb. Larger than glowR. */
+  brightGlowR: number;
   base: { x: number; y: number; width: number; height: number };
   /** Zigzag filament as one path. */
   filament: string;
@@ -94,6 +96,7 @@ function bulbAt(cx: number, cy: number): BulbGeometry {
     cy,
     r: GLASS_R,
     glowR: GLASS_R + 6,
+    brightGlowR: GLASS_R + 14,
     base: { x: cx - BASE_W / 2, y: cy + GLASS_R, width: BASE_W, height: BASE_H },
     filament:
       "M " + left + " " + low + " L " + (cx - 4) + " " + high + " L " + cx + " " + low +

@@ -121,3 +121,53 @@ describe("Ammeter circle [fixture]", () => {
     );
   });
 });
+
+describe("Bulb looks [fixture]", () => {
+  function childClasses(state: "dark" | "flicker" | "lit", brightness: "normal" | "bright"): string[] {
+    const model: CircuitModel = {
+      arrangement: "single",
+      bulbs: [{ id: "b1", state, brightness, label: { kind: "text", text: "6 \u03A9" } }],
+      ammeterText: null,
+      replayToken: "static",
+    };
+    const { container, unmount } = render(<Circuit model={model} t={markerT} />);
+    const bulb = container.querySelector(".hh-bulb");
+    const classes = Array.from(bulb?.children ?? []).map((c) => c.getAttribute("class") ?? "");
+    unmount();
+    return classes;
+  }
+
+  it("the four child-class sets differ pairwise; lit has a glow and dark has none", () => {
+    const dark = childClasses("dark", "normal");
+    const flicker = childClasses("flicker", "normal");
+    const lit = childClasses("lit", "normal");
+    const bright = childClasses("lit", "bright");
+    const keys = [dark, flicker, lit, bright].map((c) => [...c].sort().join("|"));
+    expect(new Set(keys).size).toBe(4);
+    expect(lit).toContain("hh-bulb__glow");
+    expect(bright).toContain("hh-bulb__glow");
+    expect(dark).not.toContain("hh-bulb__glow");
+  });
+});
+
+describe("Bright glow is larger and stronger [fixture]", () => {
+  function glowRadius(brightness: "normal" | "bright"): number {
+    const model: CircuitModel = {
+      arrangement: "single",
+      bulbs: [{ id: "b1", state: "lit", brightness, label: { kind: "text", text: "6 \u03A9" } }],
+      ammeterText: null,
+      replayToken: "static",
+    };
+    const { container, unmount } = render(<Circuit model={model} t={markerT} />);
+    const r = Number(container.querySelector(".hh-bulb__glow")?.getAttribute("r"));
+    unmount();
+    return r;
+  }
+
+  it("draws a larger glow circle for a bright bulb", () => {
+    // Glass radius 22: normal glow 22 + 6 = 28, bright glow 22 + 14 = 36.
+    expect(glowRadius("normal")).toBe(28);
+    expect(glowRadius("bright")).toBe(36);
+    expect(glowRadius("bright")).toBeGreaterThan(glowRadius("normal"));
+  });
+});

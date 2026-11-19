@@ -294,3 +294,73 @@ describe("physics.css classes", () => {
     }
   });
 });
+
+describe("physics.css bulb looks [static]", () => {
+  const NEW_COLOURS = [
+    "--hh-physics-bulb-outline-dim",
+    "--hh-physics-bulb-glass-off",
+    "--hh-physics-bulb-glow-lit",
+  ];
+
+  test("the three new colours exist on .hh-root as six-digit hex", () => {
+    for (const name of NEW_COLOURS) {
+      expect(value(name), name).toMatch(/^#[0-9a-f]{6}$/i);
+    }
+  });
+
+  test("contrast of at least 3 for the three pairs that carry information", () => {
+    const background = value("--hh-physics-circuit-background");
+    // Hand-worked (sRGB relative luminance, ratio = (L1 + 0.05) / (L2 + 0.05)):
+    //   dim outline #8a7aa3 on #0f0b16: (0.220 + 0.05) / (0.004 + 0.05) = 5.0
+    //   dim outline on glass off #231a33: (0.220 + 0.05) / (0.013 + 0.05) = 4.3
+    //   glow lit #ffb347 on #0f0b16: (0.540 + 0.05) / (0.004 + 0.05) = 10.9
+    expect(contrastRatio(value("--hh-physics-bulb-outline-dim"), background)).toBeGreaterThanOrEqual(3);
+    expect(
+      contrastRatio(value("--hh-physics-bulb-outline-dim"), value("--hh-physics-bulb-glass-off")),
+    ).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(value("--hh-physics-bulb-glow-lit"), background)).toBeGreaterThanOrEqual(3);
+  });
+
+  test("a lit bulb has a visible glow, and the dark bulb has its own rules", () => {
+    const glow = blocks.find((b) => b.selector === ".hh-bulb--lit .hh-bulb__glow");
+    expect(glow).toBeDefined();
+    expect(Number(new Map(declarationsOf(glow?.body ?? "")).get("opacity"))).toBeGreaterThan(0);
+    const dark = blocks.filter((b) => b.selector.includes(".hh-bulb--dark"));
+    expect(dark.length).toBeGreaterThanOrEqual(3);
+    expect(dark.some((b) => b.selector === ".hh-bulb--dark .hh-bulb__glass")).toBe(true);
+    expect(dark.some((b) => b.selector.includes(".hh-bulb--dark .hh-bulb__filament"))).toBe(true);
+    expect(dark.some((b) => b.selector === ".hh-bulb--dark .hh-bulb__base")).toBe(true);
+  });
+
+  test("the flicker numbers and the reduced-motion block are unchanged", () => {
+    const animated = blocks.find(
+      (b) => b.selector.includes(FLICKER) && declarationsOf(b.body).some(([p]) => p === "animation-name"),
+    );
+    const d = new Map(declarationsOf(animated?.body ?? ""));
+    expect(d.get("animation-duration")).toBe("0.4s");
+    expect(d.get("animation-iteration-count")).toBe("6");
+    expect(d.get("animation-delay")).toBe("0s");
+    const reduced = blocks.find(
+      (b) => b.media !== null && /prefers-reduced-motion\s*:\s*reduce/.test(b.media) && b.selector.includes(FLICKER),
+    );
+    expect(new Map(declarationsOf(reduced?.body ?? "")).get("animation")).toBe("none");
+    expect(stripped.match(/@keyframes/g) ?? []).toHaveLength(1);
+    expect(stripped).not.toMatch(/transition/);
+  });
+});
+
+describe("physics.css bright glow [static]", () => {
+  test("the bright glow opacity is higher than the lit glow opacity, and both are above 0", () => {
+    const opacityOf = (selector: string): number => {
+      const block = blocks.find((b) => b.selector === selector);
+      expect(block, selector).toBeDefined();
+      return Number(new Map(declarationsOf(block?.body ?? "")).get("opacity"));
+    };
+    const lit = opacityOf(".hh-bulb--lit .hh-bulb__glow");
+    const bright = opacityOf(".hh-bulb--bright .hh-bulb__glow");
+    expect(lit).toBeGreaterThan(0);
+    expect(bright).toBeGreaterThan(lit);
+    expect(lit).toBe(0.3);
+    expect(bright).toBe(0.85);
+  });
+});
