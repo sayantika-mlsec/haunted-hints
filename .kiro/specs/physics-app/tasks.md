@@ -348,7 +348,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/visual-theme.test.tsx tests/physics/circuit-render.test.tsx tests/physics/app-source.test.ts`, then `npm run typecheck`.
     - _Requirements: 16.1, 16.2, 16.5, 16.17; design decisions al, au_
 
-  - [ ] 13.4 Ammeter circle with the letter A
+  - [x] 13.4 Ammeter circle with the letter A
     - Create `apps/physics/src/circuit/symbols.ts` (a `.ts` file, no JSX) exporting `AMMETER_SYMBOL = "A"` (decision am). The letter is the ampere unit symbol, the same in both Languages, so it needs no catalogue key.
     - Edit `layout.ts` to return the `ammeter` part (`cx`, `cy`, `r` 13, `symbol: LabelSpot`, `reading: LabelSpot`) and, when `options.ammeter` is true, to cut the wire around the circle. Edit `parts.tsx`: render `g.hh-circuit__ammeter` (`aria-hidden`) only when `ammeterText !== null`, with `circle.hh-circuit__ammeter-body`, `text.hh-circuit__ammeter-symbol` holding `{AMMETER_SYMBOL}` (an expression, never JSX text) and `text.hh-circuit__ammeter-text` holding exactly the reading. Edit `physics.css` to style the circle and the symbol (classes, `var(--hh-physics-bulb-outline)`).
     - The accessible name is not changed: `circuitAccessibleName` still reads `ammeterText` only. The Lesson_2 explore and every practise circuit have no `hh-circuit__ammeter` element.

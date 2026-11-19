@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { KEYS } from "../keys";
 import type { Layout } from "./layout";
+import { AMMETER_SYMBOL } from "./symbols";
 
 export function Wires(props: { layout: Layout }): ReactNode {
   return (
@@ -39,8 +40,11 @@ export function Ammeter(props: { layout: Layout; text: string }): ReactNode {
   const a = props.layout.ammeter;
   return (
     <g className="hh-circuit__ammeter" aria-hidden="true">
-      <rect className="hh-circuit__ammeter-body" x={a.x} y={a.y} width={a.width} height={a.height} />
-      <text className="hh-circuit__ammeter-text" x={a.textX} y={a.textY}>
+      <circle className="hh-circuit__ammeter-body" cx={a.cx} cy={a.cy} r={a.r} />
+      <text className="hh-circuit__ammeter-symbol" x={a.symbol.x} y={a.symbol.y}>
+        {AMMETER_SYMBOL}
+      </text>
+      <text className="hh-circuit__ammeter-text" x={a.reading.x} y={a.reading.y}>
         {props.text}
       </text>
     </g>

@@ -10,6 +10,8 @@ import { makeFixtureContent } from "../fixtures/physics";
 import { renderPhysicsApp } from "../helpers/physics-app";
 import { Circuit } from "../../apps/physics/src/circuit/circuit";
 import type { CircuitModel } from "../../apps/physics/src/circuit/types";
+import { circuitAccessibleName } from "../../apps/physics/src/circuit/circuit-name";
+import { AMMETER_SYMBOL } from "../../apps/physics/src/circuit/symbols";
 import { markerT } from "../fixtures/physics";
 
 afterEach(() => {
@@ -86,5 +88,36 @@ describe("Battery marks [fixture]", () => {
     expect(plusStrokes).toBeGreaterThan(minusStrokes);
     expect(plus[0].textContent).toBe("");
     expect(minus[0].textContent).toBe("");
+  });
+});
+
+describe("Ammeter circle [fixture]", () => {
+  const withReading: CircuitModel = {
+    arrangement: "single",
+    bulbs: [{ id: "b1", state: "lit", brightness: "normal", label: { kind: "text", text: "3 \u03A9" } }],
+    ammeterText: "2.0 A",
+    replayToken: "static",
+  };
+  const without: CircuitModel = { ...withReading, ammeterText: null };
+
+  it("draws one circle with the letter A and the exact reading", () => {
+    const { container } = render(<Circuit model={withReading} t={markerT} />);
+    const group = container.querySelectorAll(".hh-circuit__ammeter");
+    expect(group).toHaveLength(1);
+    expect(group[0].querySelectorAll("circle")).toHaveLength(1);
+    expect(group[0].querySelector(".hh-circuit__ammeter-symbol")?.textContent).toBe(AMMETER_SYMBOL);
+    expect(group[0].querySelector(".hh-circuit__ammeter-text")?.textContent).toBe(withReading.ammeterText);
+  });
+
+  it("draws no ammeter element without a reading", () => {
+    const { container } = render(<Circuit model={without} t={markerT} />);
+    expect(container.querySelector(".hh-circuit__ammeter")).toBeNull();
+  });
+
+  it("keeps the accessible name built from the model, with the symbol drawn", () => {
+    const { container } = render(<Circuit model={withReading} t={markerT} />);
+    expect(container.querySelector("svg")?.getAttribute("aria-label")).toBe(
+      circuitAccessibleName(withReading, markerT),
+    );
   });
 });

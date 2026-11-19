@@ -60,7 +60,7 @@ export interface Layout {
     voltage: LabelSpot;
     idealLines: LabelSpot[];
   };
-  ammeter: { x: number; y: number; width: number; height: number; textX: number; textY: number };
+  ammeter: { cx: number; cy: number; r: number; symbol: LabelSpot; reading: LabelSpot };
   bulbs: BulbGeometry[];
 }
 
@@ -71,6 +71,7 @@ const RIGHT = 340;
 const TOP = 50;
 const BOTTOM = 190;
 const GLASS_R = 22;
+const AMMETER_R = 13;
 const BASE_W = 16;
 const BASE_H = 10;
 
@@ -142,26 +143,29 @@ export function layoutFor(
     voltage: { x: LEFT + 32, y: 120 },
     idealLines,
   };
-  const ammeterMid = (LEFT + RIGHT) / 2;
+  const lastBulbX = xs.length > 0 ? (xs[xs.length - 1] as number) : RIGHT;
+  const bottomEnd = arrangement === "parallel" ? lastBulbX : RIGHT;
+  const ammeterMid = (LEFT + bottomEnd) / 2;
   const ammeter = {
-    x: ammeterMid - 30,
-    y: BOTTOM - 12,
-    width: 60,
-    height: 24,
-    textX: ammeterMid,
-    textY: BOTTOM + 4,
+    cx: ammeterMid,
+    cy: BOTTOM,
+    r: AMMETER_R,
+    symbol: { x: ammeterMid, y: BOTTOM + 4 },
+    reading: { x: ammeterMid, y: BOTTOM - AMMETER_R - 8 },
   };
   const seg = (x1: number, y1: number, x2: number, y2: number): Segment => ({ x1, y1, x2, y2 });
   const toPath = (s: Segment): string => "M " + s.x1 + " " + s.y1 + " L " + s.x2 + " " + s.y2;
   let wireSegments: Segment[];
   let bulbY: number;
   if (arrangement === "parallel") {
-    const lastX = xs.length > 0 ? (xs[xs.length - 1] as number) : RIGHT;
+    const lastX = lastBulbX;
     wireSegments = [
       seg(LEFT, 110, LEFT, TOP),
       seg(LEFT, TOP, lastX, TOP),
       seg(LEFT, 150, LEFT, BOTTOM),
-      seg(LEFT, BOTTOM, lastX, BOTTOM),
+      ...(options.ammeter
+        ? [seg(LEFT, BOTTOM, ammeterMid - AMMETER_R, BOTTOM), seg(ammeterMid + AMMETER_R, BOTTOM, lastX, BOTTOM)]
+        : [seg(LEFT, BOTTOM, lastX, BOTTOM)]),
       ...xs.map((x) => seg(x, TOP, x, BOTTOM)),
     ];
     bulbY = 100;
@@ -170,7 +174,9 @@ export function layoutFor(
       seg(LEFT, 110, LEFT, TOP),
       seg(LEFT, TOP, RIGHT, TOP),
       seg(RIGHT, TOP, RIGHT, BOTTOM),
-      seg(RIGHT, BOTTOM, LEFT, BOTTOM),
+      ...(options.ammeter
+        ? [seg(RIGHT, BOTTOM, ammeterMid + AMMETER_R, BOTTOM), seg(ammeterMid - AMMETER_R, BOTTOM, LEFT, BOTTOM)]
+        : [seg(RIGHT, BOTTOM, LEFT, BOTTOM)]),
       seg(LEFT, BOTTOM, LEFT, 150),
     ];
     bulbY = TOP;

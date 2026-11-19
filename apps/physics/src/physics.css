@@ -130,6 +130,13 @@
   stroke: none;
   font-size: 0.75rem;
 }
+.hh-circuit__ammeter-symbol {
+  fill: var(--hh-physics-bulb-outline);
+  stroke: none;
+  font-size: 0.875rem;
+  font-weight: bold;
+  text-anchor: middle;
+}
 
 /* Bulb */
 .hh-bulb__glass {
