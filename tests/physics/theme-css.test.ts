@@ -264,6 +264,14 @@ describe("physics.css flicker", () => {
   });
 });
 
+describe("physics.css answer row", () => {
+  test("the .hh-root .hh-form rule sets align-items to flex-end and nothing else", () => {
+    const rule = blocks.filter((b) => b.selector === ".hh-root .hh-form");
+    expect(rule).toHaveLength(1);
+    expect(declarationsOf(rule[0].body)).toEqual([["align-items", "flex-end"]]);
+  });
+});
+
 describe("physics.css classes", () => {
   test("every shared and app class has a rule", () => {
     for (const name of [...SHARED_CLASSES, ...APP_CLASSES]) {

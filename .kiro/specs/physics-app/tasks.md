@@ -331,7 +331,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/visual-theme.test.tsx tests/physics/app-flow.test.tsx tests/physics/a11y.test.tsx`, then `npm run typecheck`.
     - _Requirements: 16.1, 16.2, 16.3, 16.17; design decision ai_
 
-  - [ ] 13.2 Check button alignment in `physics.css`
+  - [x] 13.2 Check button alignment in `physics.css`
     - Edit only `apps/physics/src/physics.css`: add the rule `.hh-root .hh-form { align-items: flex-end; }` and no other `.hh-form` property (decision aj).
     - Cause, stated in a CSS comment: `ui.css` sets `.hh-form` to `display: flex; flex-wrap: wrap; align-items: center`, and its direct flex children are two column `.hh-field` elements (label above control) and the check button. Centring puts the button level with the middle of a column, so it sits higher than the control row. `flex-end` puts the bottom of the button level with the bottom of the controls. The selector has two classes, so it wins over `.hh-form` whatever the load order.
     - No existing test reads `.hh-form` or `align-items` (a grep of `tests/` finds no match), so no existing test changes.

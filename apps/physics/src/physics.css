@@ -249,3 +249,13 @@
   background: var(--hh-color-surface);
   color: var(--hh-color-text);
 }
+/* Answer row alignment.
+   Cause: ui.css sets .hh-form to display: flex; flex-wrap: wrap; align-items: center.
+   Its direct flex children are two column .hh-field elements (label above control)
+   and the check button. Centring puts the button level with the middle of a column,
+   so it sits higher than the control row. flex-end puts the bottom of the button
+   level with the bottom of the controls. The selector has two classes, so it wins
+   over .hh-form whatever the load order. */
+.hh-root .hh-form {
+  align-items: flex-end;
+}
