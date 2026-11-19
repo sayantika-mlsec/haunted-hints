@@ -49,8 +49,8 @@ Standing rules for every task:
     - Verify: `npx vitest --run tests/trade-checker/rate-file.test.ts tests/trade-checker/rate-table.test.ts tests/trade-checker/rate-literals.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.1, 3.2, 14.2_
 
-- [ ] 3. Error types and rate lookup
-  - [ ] 3.1 Create `finite.ts`, `errors.ts`, `rate-lookup.ts` and their tests
+- [x] 3. Error types and rate lookup
+  - [x] 3.1 Create `finite.ts`, `errors.ts`, `rate-lookup.ts` and their tests
     - Create `apps/trade-checker/src/finite.ts` (`isFiniteNumber` as `typeof x === "number" && x - x === 0`, decision i) and `errors.ts` (`CostErrorCode`, `CostError`).
     - Create `apps/trade-checker/src/rate-lookup.ts`: `RateId`, `RateSlug`, `rateId` (returns the template literal type `<market>.<side>.<slug>`), and `rateOf` (throws an `Error` with the single-token message `rate-missing:<id>` for an absent id; entries frozen with `Object.freeze`; lookup map built once at load).
     - Create `tests/trade-checker/rate-lookup.test.ts`: `rateOf` returns the entry whose `id` equals its argument for every id of the Rate_File; `rateId("india-stock-delivery", "sell", "stt")` returns `"india-stock-delivery.sell.stt"` and `rateOf` of it returns the India stock sell STT entry; `rateOf` throws for an absent id passed through a cast, with the message `rate-missing:` followed by the id; a returned entry cannot be changed (assignment throws or is ignored in strict mode, as `Object.freeze` gives); `isFiniteNumber` is true for 0, a negative number and a decimal, and false for `NaN`, `Infinity`, `-Infinity`, a string, `null` and `undefined`.
