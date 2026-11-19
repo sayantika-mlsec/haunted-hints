@@ -240,7 +240,11 @@ export function makeFixtureCircuitCase(): FixtureCircuitCase {
       ),
       fixtureProblem(
         "fx-series",
-        [fixtureGiven("fx-series-r1", 4, OMEGA), fixtureGiven("fx-series-r2", 6, OMEGA)],
+        [
+          fixtureGiven("fx-series-r1", 4, OMEGA),
+          fixtureGiven("fx-series-r2", 6, OMEGA),
+          fixtureGiven("fx-series-v", 12, "V"),
+        ],
         [fixtureStep("fx-series-s1", 10, OMEGA), fixtureStep("fx-series-s2", 0.6, "A")],
       ),
       fixtureProblem(
@@ -251,13 +255,18 @@ export function makeFixtureCircuitCase(): FixtureCircuitCase {
     ],
   };
   const table: CircuitTable = {
-    "fx-single": { arrangement: "single", bulbs: [{ kind: "unknown" }] },
+    "fx-single": {
+      arrangement: "single",
+      bulbs: [{ kind: "unknown" }],
+      batteryGivenByStep: { "fx-single-s1": null },
+    },
     "fx-series": {
       arrangement: "series",
       bulbs: [
         { kind: "given", givenId: "fx-series-r1" },
         { kind: "given", givenId: "fx-series-r2" },
       ],
+      batteryGivenByStep: { "fx-series-s1": "fx-series-v", "fx-series-s2": "fx-series-v" },
     },
     "fx-parallel": {
       arrangement: "parallel",
@@ -265,6 +274,7 @@ export function makeFixtureCircuitCase(): FixtureCircuitCase {
         { kind: "given", givenId: "fx-parallel-p1" },
         { kind: "given", givenId: "fx-parallel-r2" },
       ],
+      batteryGivenByStep: { "fx-parallel-s1": null },
     },
   };
   const decimalsTable: Readonly<Record<string, number>> = { "fx-parallel-p1": 1 };
@@ -346,13 +356,18 @@ export function makeFixtureContent(): PhysicsContent {
     table[id] = entry;
   };
   for (const prefix of ["fx1", "fx2"]) {
-    addTo(`${prefix}-single`, { arrangement: "single", bulbs: [{ kind: "unknown" }] });
+    addTo(`${prefix}-single`, {
+      arrangement: "single",
+      bulbs: [{ kind: "unknown" }],
+      batteryGivenByStep: { [`${prefix}-single-s1`]: null },
+    });
     addTo(`${prefix}-series`, {
       arrangement: "series",
       bulbs: [
         { kind: "given", givenId: `${prefix}-series-g1` },
         { kind: "given", givenId: `${prefix}-series-g2` },
       ],
+      batteryGivenByStep: { [`${prefix}-series-s1`]: null },
     });
   }
   addTo("fx2-parallel", {
@@ -361,6 +376,7 @@ export function makeFixtureContent(): PhysicsContent {
       { kind: "given", givenId: "fx2-parallel-g1" },
       { kind: "given", givenId: "fx2-parallel-g2" },
     ],
+    batteryGivenByStep: { "fx2-parallel-s1": null },
   });
   const keys = new Set<string>(collectStructuralKeys());
   for (const lesson of [lesson1, lesson2]) {

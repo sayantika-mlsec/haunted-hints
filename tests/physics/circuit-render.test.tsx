@@ -384,7 +384,13 @@ describe("PractiseCircuit", () => {
     const rig = mount("fx-series", 5);
     const svg = svgOf(rig);
     const labels = Array.from(svg.querySelectorAll(".hh-bulb__label")).map((l) => l.textContent ?? "");
-    let text = svg.textContent ?? "";
+    // The battery label is the Given_Value fx-series-v mapped to the first Step: 12 V.
+    const batteryGiven = rig.lesson.problems[0].givens.find((g) => g.id === "fx-series-v");
+    if (batteryGiven === undefined) throw new Error("no fx-series-v given");
+    const expectedBattery = `${displayNumber(batteryGiven.value, 0)} ${String(batteryGiven.unit)}`;
+    const battery = svg.querySelector(".hh-circuit__battery-voltage");
+    expect(battery?.textContent).toBe(expectedBattery);
+    let text = (svg.textContent ?? "").replace(battery?.textContent ?? "", "");
     for (const label of labels) text = text.replace(label, "");
     expect(text).not.toMatch(/[0-9]/);
     const name = (svg.getAttribute("aria-label") ?? "").replace(labels[0], "").replace(labels[1], "");

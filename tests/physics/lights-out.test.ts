@@ -195,7 +195,11 @@ describe("buildPractiseCircuitModel", () => {
   it("throws naming both ids when a given id is not a given value of the problem", () => {
     const badTable: CircuitTable = {
       ...table,
-      "fx-series": { arrangement: "series", bulbs: [{ kind: "given", givenId: "ghost-given" }] },
+      "fx-series": {
+        arrangement: "series",
+        bulbs: [{ kind: "given", givenId: "ghost-given" }],
+        batteryGivenByStep: { "fx-series-s1": null, "fx-series-s2": null },
+      },
     };
     expect(() => build(practiseState("fx-series", "pending", 3), badTable)).toThrow(
       /ghost-given.*fx-series|fx-series.*ghost-given/,

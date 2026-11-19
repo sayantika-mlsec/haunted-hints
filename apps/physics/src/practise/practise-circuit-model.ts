@@ -7,13 +7,16 @@ import type { Arrangement, BulbLabel, BulbModel, CircuitModel } from "../circuit
 export interface CircuitTableEntry {
   arrangement: Arrangement;
   bulbs: ({ kind: "given"; givenId: string } | { kind: "unknown" })[];
+  /** Step id to the Given_Value id shown as the battery voltage, or `null` for no label. */
+  batteryGivenByStep: Readonly<Record<string, string | null>>;
 }
 
 export type CircuitTable = Readonly<Record<string, CircuitTableEntry>>;
 
 /**
  * Circuit model of the Problem at the current State. Returns `null` outside the
- * `practise` Phase. Reads only `phase`, `problemId`, `answerState` and `budgetRemaining`.
+ * `practise` Phase. Reads only `phase`, `problemId`, `stepId`, `answerState` and `budgetRemaining`
+ * (no `feedback` and no `hintLevel`).
  */
 export function buildPractiseCircuitModel(input: {
   state: State;
@@ -42,6 +45,24 @@ export function buildPractiseCircuitModel(input: {
     throw new Error(`buildPractiseCircuitModel: problem "${problemId}" is not in the lesson`);
   }
 
+  const stepId = state.stepId;
+  if (stepId === null) throw new Error("buildPractiseCircuitModel: state.stepId is null");
+  if (!Object.prototype.hasOwnProperty.call(entry.batteryGivenByStep, stepId)) {
+    throw new Error(`buildPractiseCircuitModel: step "${stepId}" is not in the battery map of problem "${problemId}"`);
+  }
+  const batteryGivenId = entry.batteryGivenByStep[stepId];
+  let batteryLabel: string | null = null;
+  if (batteryGivenId !== null && batteryGivenId !== undefined) {
+    const battery = problem.givens.find((g) => g.id === batteryGivenId);
+    if (battery === undefined) {
+      throw new Error(
+        `buildPractiseCircuitModel: battery given "${batteryGivenId}" for step "${stepId}" is not a given value of problem "${problemId}"`,
+      );
+    }
+    const number = displayNumber(battery.value, decimalsFor(battery.id));
+    batteryLabel = battery.unit === null ? number : `${number} ${battery.unit}`;
+  }
+
   const look = lightsOut(answerState);
   const bulbs: BulbModel[] = entry.bulbs.map((bulb, index) => {
     let label: BulbLabel;
@@ -64,7 +85,7 @@ export function buildPractiseCircuitModel(input: {
     arrangement: entry.arrangement,
     bulbs,
     ammeterText: null,
-    batteryLabel: null,
+    batteryLabel,
     replayToken: String(budgetRemaining),
   };
 }

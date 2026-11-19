@@ -8,6 +8,7 @@ import { LESSON_1 } from "../../apps/physics/problems/lesson-1";
 import { LESSON_2 } from "../../apps/physics/problems/lesson-2";
 import { EXPLORE_L1, EXPLORE_L2 } from "../../apps/physics/problems/explore-data";
 import { CIRCUIT_TABLE } from "../../apps/physics/problems/circuit-table";
+import { BATTERY_GIVEN_MAP } from "../../apps/physics/problems/battery-map";
 import { DECIMALS_TABLE } from "../../apps/physics/problems/decimals-table";
 import { DEMO_MISCONCEPTION } from "../../apps/physics/problems/demo-reference";
 
@@ -252,7 +253,11 @@ describe("lessons, circuit table, decimals table and demo reference", () => {
   });
 
   it("has the kind and givenId of every bulb of the design table", () => {
-    expect(CIRCUIT_TABLE).toEqual({
+    // The battery map slice is checked in its own case below, so it is left out here.
+    const withoutBattery = Object.fromEntries(
+      Object.entries(CIRCUIT_TABLE).map(([id, e]) => [id, { arrangement: e.arrangement, bulbs: e.bulbs }]),
+    );
+    expect(withoutBattery).toEqual({
       "ohm-1": { arrangement: "single", bulbs: [{ kind: "unknown" }] },
       "series-1": {
         arrangement: "series",
@@ -286,6 +291,21 @@ describe("lessons, circuit table, decimals table and demo reference", () => {
       for (const b of CIRCUIT_TABLE[p.id]?.bulbs ?? []) {
         if (b.kind === "given") expect(p.givens.map((g) => g.id)).toContain(b.givenId);
       }
+    }
+  });
+
+  it("has battery map keys equal to the 14 Step ids, with null for the energy-1 Steps", () => {
+    const stepIds = PROBLEMS.flatMap((p) => p.steps.map((s) => s.id));
+    expect(stepIds).toHaveLength(14);
+    expect(Object.keys(BATTERY_GIVEN_MAP).sort()).toEqual([...stepIds].sort());
+    for (const id of ["energy-1-s1", "energy-1-s2", "energy-1-s3"]) {
+      expect(BATTERY_GIVEN_MAP[id]).toBeNull();
+    }
+    // Each table entry holds exactly the map keys of its own Problem.
+    for (const p of PROBLEMS) {
+      expect(Object.keys(CIRCUIT_TABLE[p.id]?.batteryGivenByStep ?? {}).sort()).toEqual(
+        p.steps.map((s) => s.id).sort(),
+      );
     }
   });
 

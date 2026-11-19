@@ -348,10 +348,27 @@ function circuitView(): CircuitView {
 // Hand-worked, parallel-1: the bulbs are the Given_Values g2 and g3, 6 Ω and
 // 12 Ω. The labels read "6 Ω" and "12 Ω". The answers are 4 Ω, 3 A and 1 A, so
 // no label and no part of the accessible name equals one of them.
-function expectCircuitOf(problem: ProblemConfig, language: Language, units: string[], answers: Set<string>): void {
+// The battery voltage label of the Step is the mapped Given_Value, for example power-1-s3 shows
+// "6 V" (power-1-g3), and nothing for the energy-1 Steps. It is a Given_Value, not an answer,
+// and the answers of power-1 are 6 W, 24 Ω and 1.5 W.
+function expectCircuitOf(
+  problem: ProblemConfig,
+  stepId: string,
+  language: Language,
+  units: string[],
+  answers: Set<string>,
+): void {
   const entry = CONTENT.circuitTable[problem.id];
   if (entry === undefined) throw new Error(`no circuit entry ${problem.id}`);
   const view = circuitView();
+  const batteryId = entry.batteryGivenByStep[stepId];
+  const batteryNode = document.querySelector("svg.hh-circuit .hh-circuit__battery-voltage");
+  if (batteryId === null || batteryId === undefined) {
+    expect(batteryNode, stepId).toBeNull();
+  } else {
+    expect(batteryNode?.textContent, stepId).toBe(givenBulbLabel(problem, batteryId));
+    expect(answers.has(pairsIn(batteryNode?.textContent ?? "", units).join("")), stepId).toBe(false);
+  }
   const marker = text(KEYS.circuit.unknownMarker, language);
   const expectedLabels = entry.bulbs.map((bulb) =>
     bulb.kind === "unknown" ? marker : givenBulbLabel(problem, bulb.givenId),
@@ -381,10 +398,10 @@ describe("practise circuit shows no answer [content]", () => {
           const answers = answerPairs(lesson, [problem]);
           for (const step of problem.steps) {
             expect(document.querySelector(".hh-bulb--dark"), step.id).not.toBeNull();
-            expectCircuitOf(problem, language, units, answers);
+            expectCircuitOf(problem, step.id, language, units, answers);
             pending += 1;
             answerStep(lesson, problem.id, step.id, language);
-            expectCircuitOf(problem, language, units, answers);
+            expectCircuitOf(problem, step.id, language, units, answers);
             const entry = CONTENT.circuitTable[problem.id];
             if (entry !== undefined && entry.bulbs.some((b) => b.kind === "unknown")) {
               expect(circuitView().labels).toContain(text(KEYS.circuit.unknownMarker, language));
@@ -420,7 +437,7 @@ describe("practise circuit shows no answer [content]", () => {
             if (tries > target.budget) throw new Error(`${target.id} was not revealed within its budget`);
             typeInto("999999", first.answer.unit);
           }
-          expectCircuitOf(target, language, units, answerPairs(lesson, [target]));
+          expectCircuitOf(target, first.id, language, units, answerPairs(lesson, [target]));
           expect(circuitView().labels).toContain(text(KEYS.circuit.unknownMarker, language));
           expect(document.querySelector(".hh-bulb--dark")).not.toBeNull();
           revealedChecks += 1;

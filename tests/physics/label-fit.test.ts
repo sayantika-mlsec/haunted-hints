@@ -1,9 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { displayNumber, translate } from "skeleton";
-import type { Language } from "skeleton";
+import type { Language, State } from "skeleton";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 import { KEYS } from "../../apps/physics/src/keys";
 import { PHYSICS_CONTENT } from "../../apps/physics/problems/content";
+import { BATTERY_GIVEN_MAP } from "../../apps/physics/problems/battery-map";
+import { buildPractiseCircuitModel } from "../../apps/physics/src/practise/practise-circuit-model";
 import { layoutFor } from "../../apps/physics/src/circuit/layout";
 import type { LabelSpot, Layout } from "../../apps/physics/src/circuit/layout";
 import { IDEAL_MAX_EM, splitLabel, textEm } from "../../apps/physics/src/circuit/text-model";
@@ -379,6 +381,89 @@ describe("splitLabel", () => {
         }
       }
       expect(checked).toBe(200 * 12);
+    },
+  );
+});
+
+describe("battery label in Practise", () => {
+  // Feature: physics-app, Property 18: The battery label follows the map and never shows an answer
+  // Validates: Requirements 16.11, 16.12, 16.13
+  test(
+    "Feature: physics-app, Property 18: The battery label follows the map and never shows an answer",
+    { timeout: 120_000 },
+    () => {
+      // Hand-worked: power-1-s3 maps to power-1-g3 (6 V), so the label is "6 V". The power-1
+      // answers are 6 W, 24 Ω and 1.5 W, and none equals (6, V). The three energy-1 Steps map
+      // to null, so they have no label. 14 Steps x 2 Languages = 28 checks.
+      const decimalsFor = PHYSICS_CONTENT.decimalsFor;
+      const lessonList = Object.values(PHYSICS_CONTENT.lessons);
+      const lesson = PHYSICS_CONTENT.lessons.l2;
+      let checked = 0;
+      let nullLabels = 0;
+      for (const language of ["en", "bn"] as const) {
+        for (const problem of lessonList.flatMap((l) => l.problems)) {
+          const entry = PHYSICS_CONTENT.circuitTable[problem.id];
+          if (entry === undefined) throw new Error("no circuit entry " + problem.id);
+          const owner = lessonList.find((l) => l.problems.includes(problem));
+          if (owner === undefined) throw new Error("no lesson for " + problem.id);
+          problem.steps.forEach((step, stepIndex) => {
+            const state: State = {
+              language,
+              phase: "practise",
+              problemId: problem.id,
+              stepId: step.id,
+              stepIndex,
+              hintLevel: 0,
+              budgetRemaining: problem.budget,
+              budget: problem.budget,
+              answerState: "pending",
+              feedback: null,
+              stepStatus: problem.steps.map(() => "unresolved" as const),
+            };
+            const model = buildPractiseCircuitModel({ state, lesson: owner, table: PHYSICS_CONTENT.circuitTable, decimalsFor });
+            const givenId = BATTERY_GIVEN_MAP[step.id];
+            expect(givenId, step.id).not.toBeUndefined();
+            if (givenId === null || givenId === undefined) {
+              expect(model?.batteryLabel, step.id).toBeNull();
+              nullLabels += 1;
+            } else {
+              const given = problem.givens.find((g) => g.id === givenId);
+              expect(given, step.id + " maps to a Given_Value of its own Problem").not.toBeUndefined();
+              if (given === undefined) return;
+              expect(model?.batteryLabel, step.id).toBe(
+                displayNumber(given.value, decimalsFor(given.id)) + " " + String(given.unit),
+              );
+              for (const other of problem.steps) {
+                const same = other.answer.value === given.value && other.answer.unit === given.unit;
+                expect(same, step.id + " battery pair equals the answer of " + other.id).toBe(false);
+              }
+            }
+            checked += 1;
+          });
+        }
+      }
+      expect(checked).toBe(14 * 2);
+      expect(nullLabels).toBe(3 * 2);
+      expect(
+        buildPractiseCircuitModel({
+          state: {
+            language: "en",
+            phase: "practise",
+            problemId: "power-1",
+            stepId: "power-1-s3",
+            stepIndex: 2,
+            hintLevel: 0,
+            budgetRemaining: 5,
+            budget: 5,
+            answerState: "pending",
+            feedback: null,
+            stepStatus: ["unresolved", "unresolved", "unresolved"],
+          },
+          lesson,
+          table: PHYSICS_CONTENT.circuitTable,
+          decimalsFor,
+        })?.batteryLabel,
+      ).toBe("6 V");
     },
   );
 });
