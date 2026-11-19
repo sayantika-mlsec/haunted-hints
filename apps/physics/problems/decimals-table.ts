@@ -1,4 +1,4 @@
-﻿import type { DecimalsTable } from "../src/decimals";
+import type { DecimalsTable } from "../src/decimals";
 
 /** Decimal places shown for each displayed number, by id. */
 export const DECIMALS_TABLE: DecimalsTable = {

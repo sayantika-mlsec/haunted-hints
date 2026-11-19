@@ -64,6 +64,7 @@ export function buildPractiseCircuitModel(input: {
     arrangement: entry.arrangement,
     bulbs,
     ammeterText: null,
+    batteryLabel: null,
     replayToken: String(budgetRemaining),
   };
 }

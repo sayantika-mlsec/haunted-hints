@@ -378,7 +378,7 @@ Conventions for every task:
     - Verify: `npx vitest --run tests/physics/content-structure.test.ts tests/physics/theme-css.test.ts tests/physics/visual-theme.test.tsx tests/physics/app-flow.test.tsx tests/physics/explore-render.test.tsx`, then `npm run typecheck`.
     - _Requirements: 16.1, 16.2, 16.9, 16.17; design decision aq; Differences rows 21, 22_
 
-  - [ ] 13.7 Explore battery voltage label (item 7a)
+  - [x] 13.7 Explore battery voltage label (item 7a)
     - Edit `apps/physics/src/explore/types.ts`: `ExploreCircuit` gets `batteryOutputId: string`. Edit `read-data.ts`: `validateExploreData` checks it is the fixed id of the slot (`l1-out-voltage` for `l1`, `l2-out-bulb-voltage` for `l2`) and is in `outputs`, reporting `$.circuits.<side>.batteryOutputId`. Edit `problems/explore-data.ts`: set it on all four circuits (decision ar). No new number is added: the label comes from outputs already in the data.
     - Edit `apps/physics/src/circuit/types.ts`: `CircuitModel` gets `batteryLabel: string | null` (ready text, so `Circuit` formats no number). Edit `explore/circuits.ts`: `batteryLabel = displayNumber(values[id][side], decimalsFor(id)) + " " + output.unit`, throwing an `Error` that names the id when the value is missing. The practise builder sets `batteryLabel: null` for now (task 13.9 fills it). Edit `parts.tsx` and `layout.ts`: draw it in `text.hh-circuit__battery-voltage` at `battery.voltage` when not `null` (decision at). It is not added to the accessible name. Style the class in `physics.css`.
     - Expected labels, from existing data only: Lesson_1 `3 V` before and `6 V` after (3 doubled by `VOLTAGE_FACTOR`, 2 × 3 = 6); Lesson_2 `6 V` before and `6 V` after (ideal battery).

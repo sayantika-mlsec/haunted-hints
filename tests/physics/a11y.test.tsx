@@ -286,6 +286,7 @@ describe("no information by colour alone [fixture]", () => {
       arrangement: "single",
       bulbs: [{ id: "b1", state, brightness, label: { kind: "text", text: "6 \u03A9" } }],
       ammeterText: null,
+      batteryLabel: null,
       replayToken: "static",
     };
   }

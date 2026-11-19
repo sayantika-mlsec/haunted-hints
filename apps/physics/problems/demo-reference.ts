@@ -1,4 +1,4 @@
-﻿/** Points at the check that the demo shows. */
+/** Points at the check that the demo shows. */
 export interface DemoMisconceptionRef {
   problemId: string;
   stepId: string;

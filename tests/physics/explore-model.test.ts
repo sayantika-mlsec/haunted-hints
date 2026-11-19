@@ -526,3 +526,41 @@ describe("real Explore_Data (EXPLORE_L1, EXPLORE_L2)", () => {
     expect(selectOutcome("l2", EXPLORE_L2, values)).toBe("l2-opt-2");
   });
 });
+
+describe("batteryOutputId [fixture]", () => {
+  it("accepts the fixture and reports a wrong or missing id at its path", () => {
+    for (const slot of SLOTS) {
+      expect(validateExploreData(makeExploreFixture(slot), slot)).toEqual([]);
+    }
+    const wrong = mutated("l1", (d) => {
+      d.circuits.after.batteryOutputId = "l1-out-current";
+    });
+    const missing = mutated("l2", (d) => {
+      delete d.circuits.before.batteryOutputId;
+    });
+    expect(validateExploreData(wrong, "l1")).toEqual(["$.circuits.after.batteryOutputId"]);
+    expect(validateExploreData(missing, "l2")).toEqual(["$.circuits.before.batteryOutputId"]);
+  });
+
+  it("labels the battery with displayNumber(value, decimals), a space and the unit", () => {
+    // Lesson 1, V = 6 V in the fixture: before is 6 V, after is 2 x 6 = 12 V.
+    // Lesson 2, V = 6 V: the bulb voltage is 6 V on both sides.
+    const decimalsFor = (id: string): number => (id.length > 0 ? 1 : 0);
+    const l1 = makeExploreFixture("l1");
+    const l1Values = computeExplore("l1", l1);
+    const d1 = decimalsFor("l1-out-voltage");
+    expect(exploreCircuitModel({ data: l1, values: l1Values, side: "before", decimalsFor }).batteryLabel).toBe(`${displayNumber(6, d1)} V`);
+    expect(exploreCircuitModel({ data: l1, values: l1Values, side: "after", decimalsFor }).batteryLabel).toBe(`${displayNumber(12, d1)} V`);
+    const l2 = makeExploreFixture("l2");
+    const l2Values = computeExplore("l2", l2);
+    const d2 = decimalsFor("l2-out-bulb-voltage");
+    for (const side of ["before", "after"] as const) {
+      expect(exploreCircuitModel({ data: l2, values: l2Values, side, decimalsFor }).batteryLabel).toBe(`${displayNumber(6, d2)} V`);
+    }
+  });
+
+  it("throws an Error naming the id when the value is missing", () => {
+    const data = makeExploreFixture("l1");
+    expect(() => exploreCircuitModel({ data, values: { "l1-out-current": { before: 2, after: 4 } }, side: "before", decimalsFor: () => 1 })).toThrowError(/l1-out-voltage/);
+  });
+});

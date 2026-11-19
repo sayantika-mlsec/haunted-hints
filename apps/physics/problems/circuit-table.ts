@@ -1,4 +1,4 @@
-﻿import type { CircuitTable } from "../src/practise/practise-circuit-model";
+import type { CircuitTable } from "../src/practise/practise-circuit-model";
 
 /** Bulbs of the practise circuit, by Problem id. */
 export const CIRCUIT_TABLE: CircuitTable = {

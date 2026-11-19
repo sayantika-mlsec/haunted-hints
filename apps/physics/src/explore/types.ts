@@ -31,6 +31,8 @@ export interface ExploreCircuit {
   arrangement: "single" | "parallel";
   bulbs: ExploreBulb[];
   ammeterOutputId: string | null;
+  /** Output whose value is drawn as the battery voltage label. */
+  batteryOutputId: string;
 }
 
 export interface ExploreData {
@@ -48,6 +50,12 @@ export interface ExploreIds {
   outputIds: readonly string[];
   summaryOutputId: string;
 }
+
+/** Fixed battery output id per slot. */
+export const BATTERY_OUTPUT_ID: Record<LessonId, string> = {
+  l1: "l1-out-voltage",
+  l2: "l2-out-bulb-voltage",
+};
 
 /** Fixed quantity and output ids that the explore formulas read, per slot. */
 export const EXPLORE_IDS: Record<LessonId, ExploreIds> = {

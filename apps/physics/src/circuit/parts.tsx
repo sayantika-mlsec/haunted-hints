@@ -13,7 +13,11 @@ export function Wires(props: { layout: Layout }): ReactNode {
   );
 }
 
-export function Battery(props: { layout: Layout; t: (key: string) => string }): ReactNode {
+export function Battery(props: {
+  layout: Layout;
+  t: (key: string) => string;
+  voltageText: string | null;
+}): ReactNode {
   const b = props.layout.battery;
   return (
     <g className="hh-circuit__battery" aria-hidden="true">
@@ -29,6 +33,11 @@ export function Battery(props: { layout: Layout; t: (key: string) => string }): 
         x2={b.minus.x2}
         y2={b.minus.y2}
       />
+      {props.voltageText !== null ? (
+        <text className="hh-circuit__battery-voltage" x={b.voltage.x} y={b.voltage.y}>
+          {props.voltageText}
+        </text>
+      ) : null}
       <text className="hh-circuit__battery-label" x={b.labelX} y={b.labelY}>
         {props.t(KEYS.circuit.batteryIdeal)}
       </text>

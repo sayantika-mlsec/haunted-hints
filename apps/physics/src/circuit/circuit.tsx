@@ -21,7 +21,7 @@ export function Circuit(props: { model: CircuitModel; t: (key: string) => string
       viewBox={viewBox}
     >
       <Wires layout={layout} />
-      <Battery layout={layout} t={t} />
+      <Battery layout={layout} t={t} voltageText={model.batteryLabel} />
       {model.ammeterText !== null ? <Ammeter layout={layout} text={model.ammeterText} /> : null}
       {model.bulbs.map((bulb, index) => {
         const geometry = layout.bulbs[index];

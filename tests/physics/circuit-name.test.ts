@@ -14,7 +14,7 @@ function bulb(id: string, state: BulbState, brightness: Brightness, text: string
 }
 
 function model(bulbs: BulbModel[], ammeterText: string | null): CircuitModel {
-  return { arrangement: bulbs.length === 1 ? "single" : "parallel", bulbs, ammeterText, replayToken: "t" };
+  return { arrangement: bulbs.length === 1 ? "single" : "parallel", bulbs, ammeterText, batteryLabel: null, replayToken: "t" };
 }
 
 const FIRST = "[physics.circuit.bulb-first]";

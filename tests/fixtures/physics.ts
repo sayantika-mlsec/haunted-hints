@@ -100,11 +100,13 @@ export function makeExploreFixture(slot: LessonId): ExploreData {
           arrangement: "single",
           bulbs: [{ quantityId: "l1-q-resistance", brightness: "normal" }],
           ammeterOutputId: "l1-out-current",
+          batteryOutputId: "l1-out-voltage",
         },
         after: {
           arrangement: "single",
           bulbs: [{ quantityId: "l1-q-resistance", brightness: "bright" }],
           ammeterOutputId: "l1-out-current",
+          batteryOutputId: "l1-out-voltage",
         },
       },
     };
@@ -134,6 +136,7 @@ export function makeExploreFixture(slot: LessonId): ExploreData {
         arrangement: "single",
         bulbs: [{ quantityId: "l2-q-bulb-1", brightness: "normal" }],
         ammeterOutputId: null,
+        batteryOutputId: "l2-out-bulb-voltage",
       },
       after: {
         arrangement: "parallel",
@@ -142,6 +145,7 @@ export function makeExploreFixture(slot: LessonId): ExploreData {
           { quantityId: "l2-q-bulb-2", brightness: "normal" },
         ],
         ammeterOutputId: null,
+        batteryOutputId: "l2-out-bulb-voltage",
       },
     },
   };

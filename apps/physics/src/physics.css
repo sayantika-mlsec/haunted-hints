@@ -170,6 +170,7 @@
   stroke-width: 0.125rem;
 }
 .hh-circuit__battery-label,
+.hh-circuit__battery-voltage,
 .hh-circuit__ammeter-text {
   fill: var(--hh-physics-bulb-outline);
   stroke: none;

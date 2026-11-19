@@ -46,5 +46,13 @@ export function exploreCircuitModel(input: {
     ammeterText = `${displayNumber(pair[side], decimalsFor(output.id))} ${output.unit}`;
   }
 
-  return { arrangement: circuit.arrangement, bulbs, ammeterText, replayToken: "static" };
+  const batteryId = circuit.batteryOutputId;
+  const batteryOutput = data.outputs.find((o) => o.id === batteryId);
+  const batteryPair = Object.prototype.hasOwnProperty.call(values, batteryId) ? values[batteryId] : undefined;
+  if (batteryOutput === undefined || batteryPair === undefined) {
+    throw new Error(`exploreCircuitModel: output ${batteryId} is missing`);
+  }
+  const batteryLabel = `${displayNumber(batteryPair[side], decimalsFor(batteryId))} ${batteryOutput.unit}`;
+
+  return { arrangement: circuit.arrangement, bulbs, ammeterText, batteryLabel, replayToken: "static" };
 }

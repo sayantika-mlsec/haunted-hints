@@ -1,6 +1,6 @@
 import type { LessonId } from "../start-hash";
 import { findNonJsonPath } from "./plain-json";
-import { EXPLORE_IDS } from "./types";
+import { BATTERY_OUTPUT_ID, EXPLORE_IDS } from "./types";
 import type { ExploreData } from "./types";
 
 type Rec = Record<string, unknown>;
@@ -186,6 +186,12 @@ export function validateExploreData(data: unknown, slot: LessonId): string[] {
       if (isRec(circuit) && circuit.ammeterOutputId !== AMMETER_ID[slot]) {
         const at = `$.circuits.${side}.ammeterOutputId`;
         if (!errors.includes(at)) errors.push(at);
+      }
+      if (isRec(circuit)) {
+        const id = circuit.batteryOutputId;
+        if (id !== BATTERY_OUTPUT_ID[slot] || !outputIds.includes(BATTERY_OUTPUT_ID[slot])) {
+          errors.push(`$.circuits.${side}.batteryOutputId`);
+        }
       }
     }
   }

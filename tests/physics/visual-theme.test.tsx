@@ -15,6 +15,8 @@ import type { CircuitModel } from "../../apps/physics/src/circuit/types";
 import { circuitAccessibleName } from "../../apps/physics/src/circuit/circuit-name";
 import { AMMETER_SYMBOL } from "../../apps/physics/src/circuit/symbols";
 import { markerT } from "../fixtures/physics";
+import { computeExplore } from "../../apps/physics/src/explore/compute";
+import { exploreCircuitModel } from "../../apps/physics/src/explore/circuits";
 
 afterEach(() => {
   cleanup();
@@ -74,6 +76,7 @@ describe("Battery marks [fixture]", () => {
       arrangement: "single",
       bulbs: [{ id: "b1", state: "lit", brightness: "normal", label: { kind: "text", text: "6 \u03A9" } }],
       ammeterText: null,
+      batteryLabel: null,
       replayToken: "static",
     };
     const { container } = render(<Circuit model={model} t={markerT} />);
@@ -98,6 +101,7 @@ describe("Ammeter circle [fixture]", () => {
     arrangement: "single",
     bulbs: [{ id: "b1", state: "lit", brightness: "normal", label: { kind: "text", text: "3 \u03A9" } }],
     ammeterText: "2.0 A",
+    batteryLabel: null,
     replayToken: "static",
   };
   const without: CircuitModel = { ...withReading, ammeterText: null };
@@ -130,6 +134,7 @@ describe("Bulb looks [fixture]", () => {
       arrangement: "single",
       bulbs: [{ id: "b1", state, brightness, label: { kind: "text", text: "6 \u03A9" } }],
       ammeterText: null,
+      batteryLabel: null,
       replayToken: "static",
     };
     const { container, unmount } = render(<Circuit model={model} t={markerT} />);
@@ -158,6 +163,7 @@ describe("Bright glow is larger and stronger [fixture]", () => {
       arrangement: "single",
       bulbs: [{ id: "b1", state: "lit", brightness, label: { kind: "text", text: "6 \u03A9" } }],
       ammeterText: null,
+      batteryLabel: null,
       replayToken: "static",
     };
     const { container, unmount } = render(<Circuit model={model} t={markerT} />);
@@ -203,6 +209,56 @@ describe("Assumption note [fixture]", () => {
       clickNamed(translate(content.catalogues, data.actionKey, "en"));
       clickNamed(shared("ui.phase.next", "en"));
       expect(document.querySelector(".hh-physics-explore .hh-screen")).toBeNull(); // explain
+    });
+  }
+});
+
+describe("Battery voltage label [fixture]", () => {
+  const base: CircuitModel = {
+    arrangement: "single",
+    bulbs: [{ id: "b1", state: "lit", brightness: "normal", label: { kind: "text", text: "3 \u03A9" } }],
+    ammeterText: null,
+    batteryLabel: "6 V",
+    replayToken: "static",
+  };
+
+  it("draws the ready text in text.hh-circuit__battery-voltage and nothing when null", () => {
+    const { container, unmount } = render(<Circuit model={base} t={markerT} />);
+    const label = container.querySelectorAll("text.hh-circuit__battery-voltage");
+    expect(label).toHaveLength(1);
+    expect(label[0].textContent).toBe("6 V");
+    unmount();
+    const none = render(<Circuit model={{ ...base, batteryLabel: null }} t={markerT} />);
+    expect(none.container.querySelector(".hh-circuit__battery-voltage")).toBeNull();
+  });
+
+  it("does not change the accessible name", () => {
+    const { container } = render(<Circuit model={base} t={markerT} />);
+    const name = circuitAccessibleName(base, markerT);
+    expect(container.querySelector("svg")?.getAttribute("aria-label")).toBe(name);
+    expect(name).toBe(circuitAccessibleName({ ...base, batteryLabel: null }, markerT));
+  });
+});
+
+describe("Battery voltage label [content]", () => {
+  const expected = { l1: ["3 V", "6 V"], l2: ["6 V", "6 V"] } as const;
+
+  for (const slot of ["l1", "l2"] as const) {
+    it(`${slot} explore circuits show ${expected[slot].join(" then ")}`, () => {
+      const data = PHYSICS_CONTENT.lessons[slot].predict.data as ExploreData;
+      const values = computeExplore(slot, data);
+      const labels = (["before", "after"] as const).map(
+        (side) => exploreCircuitModel({ data, values, side, decimalsFor: PHYSICS_CONTENT.decimalsFor }).batteryLabel,
+      );
+      expect(labels).toEqual([...expected[slot]]);
+      const pairs = labels.map((label) => (label ?? "").split(" "));
+      for (const problem of PHYSICS_CONTENT.lessons[slot].problems) {
+        for (const step of problem.steps) {
+          for (const [value, unit] of pairs) {
+            expect(step.answer.value === Number(value) && step.answer.unit === unit).toBe(false);
+          }
+        }
+      }
     });
   }
 });

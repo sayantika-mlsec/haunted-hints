@@ -1,4 +1,4 @@
-﻿import type { LessonConfig } from "skeleton";
+import type { LessonConfig } from "skeleton";
 import { EXPLORE_L1 } from "./explore-data";
 import { ASSUMPTION_KEYS } from "./keys";
 import { OHM_1, SERIES_1 } from "./problems";

@@ -19,6 +19,8 @@ export interface CircuitModel {
   /** One to three bulbs. */
   bulbs: BulbModel[];
   ammeterText: string | null;
+  /** Ready text for the battery voltage, or `null` for no label. */
+  batteryLabel: string | null;
   /** Part of each bulb's React key. A new token restarts the bulb animation. */
   replayToken: string;
 }

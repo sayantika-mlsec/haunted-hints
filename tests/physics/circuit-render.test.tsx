@@ -23,7 +23,7 @@ function model(
   ammeterText: string | null,
   replayToken: string,
 ): CircuitModel {
-  return { arrangement, bulbs, ammeterText, replayToken };
+  return { arrangement, bulbs, ammeterText, batteryLabel: null, replayToken };
 }
 
 function single(state: BulbState, brightness: Brightness): CircuitModel {
