@@ -324,7 +324,7 @@ Conventions for every task:
     - Implementation order is the order of the tasks (decision aw). 13.9 is last and cuttable. 13.10 runs even if 13.9 is cut.
     - Verify in every task: the named `npx vitest --run tests/physics/<file>` commands, then `npm run typecheck` (PowerShell, never watch mode). The whole suite stays green after each task.
 
-  - [ ] 13.1 Title: class `hh-pumpkin` on the `h1`
+  - [x] 13.1 Title: class `hh-pumpkin` on the `h1`
     - Edit `apps/physics/src/app.tsx`: render `<h1 className="hh-pumpkin">{title}</h1>`. The text stays `t(KEYS.app.title)`. Add a class only, no text (decision ai). The `hh-pumpkin` rule already exists in `skeleton/theme.css` (imported by `main.tsx`). Add no `hh-pumpkin` rule to `physics.css`, and do not apply `hh-physics-title`.
     - Create `tests/physics/visual-theme.test.tsx` (jsdom first line) [fixture], first part, using `renderPhysicsApp` from `tests/helpers/physics-app.tsx` with fixture content: in each Phase of Lesson_1 the first heading is an `h1` with the class `hh-pumpkin` and its text equals the English title marker text, and the same after switching to `bn` with the Bengali marker text.
     - Existing tests changed: none. `app-flow.test.tsx` and `a11y.test.tsx` read the `h1` by role and text only.

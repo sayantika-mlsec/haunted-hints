@@ -51,7 +51,7 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
   };
   return (
     <AppRoot engine={engine}>
-      <h1>{title}</h1>
+      <h1 className="hh-pumpkin">{title}</h1>
       <LanguageToggle engine={engine} catalogues={content.catalogues} />
       <PredictScreen engine={engine} catalogues={content.catalogues} nextDisabled={prediction === null}>
         {(ctx) => (
