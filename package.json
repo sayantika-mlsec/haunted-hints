@@ -7,7 +7,7 @@
     "apps/*"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit -p skeleton && tsc --noEmit -p skeleton/src/ui && tsc --noEmit -p apps/physics && tsc --noEmit -p tests",
+    "typecheck": "tsc --noEmit -p skeleton && tsc --noEmit -p skeleton/src/ui && tsc --noEmit -p apps/physics && tsc --noEmit -p apps/trade-checker && tsc --noEmit -p tests",
     "test": "npm run typecheck && vitest --run"
   },
   "devDependencies": {

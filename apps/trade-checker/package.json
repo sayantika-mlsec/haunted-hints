@@ -1,0 +1,8 @@
+{
+  "name": "trade-checker",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "skeleton": "*"
+  }
+}

@@ -20,7 +20,7 @@ Standing rules for every task:
 ## Tasks
 
 - [ ] 1. Package wiring and typecheck
-  - [ ] 1.1 Create the `apps/trade-checker` package files and the shared types
+  - [x] 1.1 Create the `apps/trade-checker` package files and the shared types
     - Create `apps/trade-checker/package.json`: `name` `trade-checker`, `private` true, `type` `module`, `dependencies` with `skeleton` (`*`) only, no scripts that need a dependency, no dev dependency.
     - Create `apps/trade-checker/tsconfig.json`: `extends` `../../skeleton/tsconfig.json`, no `target`, no `lib` (so no DOM), `include` `["src", "fees"]`.
     - Create `apps/trade-checker/fees/types.ts`: `Profile`, `Side`, `Status`, `Unit` (the eight members of the design), `RateEntry` (nine fields, `sourceUrl` as `readonly string[] | null`), and the constant tuples `PROFILES` and `SIDES`. This file is the first one that the tsconfig includes, so `tsc` has an input.
