@@ -12,6 +12,25 @@
         "chatSessionId": "sess_b351ae6f-e486-4efb-8946-f475de9c7eaa",
         "timestamp": 1795100351836
       }
+    ],
+    "1.2 Package wiring test: `tests/trade-checker/package-wiring.test.ts`": [
+      {
+        "executionId": "3b311498-c7a0-4b7b-919b-109db5114d3a",
+        "chatSessionId": "sess_4308e6ca-f460-4a82-95ea-b2088a3cc2a6",
+        "timestamp": 1795100919046
+      },
+      {
+        "executionId": "3b311498-c7a0-4b7b-919b-109db5114d3a",
+        "chatSessionId": "sess_4308e6ca-f460-4a82-95ea-b2088a3cc2a6",
+        "timestamp": 1795101086767
+      }
+    ],
+    "1. Package wiring and typecheck": [
+      {
+        "executionId": "3b311498-c7a0-4b7b-919b-109db5114d3a",
+        "chatSessionId": "sess_4308e6ca-f460-4a82-95ea-b2088a3cc2a6",
+        "timestamp": 1795101087426
+      }
     ]
   }
 }

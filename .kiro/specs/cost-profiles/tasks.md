@@ -19,7 +19,7 @@ Standing rules for every task:
 
 ## Tasks
 
-- [ ] 1. Package wiring and typecheck
+- [x] 1. Package wiring and typecheck
   - [x] 1.1 Create the `apps/trade-checker` package files and the shared types
     - Create `apps/trade-checker/package.json`: `name` `trade-checker`, `private` true, `type` `module`, `dependencies` with `skeleton` (`*`) only, no scripts that need a dependency, no dev dependency.
     - Create `apps/trade-checker/tsconfig.json`: `extends` `../../skeleton/tsconfig.json`, no `target`, no `lib` (so no DOM), `include` `["src", "fees"]`.
@@ -28,7 +28,7 @@ Standing rules for every task:
     - Run `npm install` at the root (PowerShell) so the workspace links `trade-checker`. Do not edit `package-lock.json` by hand.
     - _Requirements: 1.1, 1.2, 1.3, 1.6, 1.7, 2.2_
 
-  - [ ] 1.2 Package wiring test: `tests/trade-checker/package-wiring.test.ts`
+  - [x] 1.2 Package wiring test: `tests/trade-checker/package-wiring.test.ts`
     - Read `apps/trade-checker/package.json` and assert the fields above and that `dependencies` has exactly the key `skeleton` and there is no `devDependencies` key.
     - Read `tsconfig.json` and assert it extends the skeleton config, sets no `lib` and no `target`, and includes only `src` and `fees`.
     - Read the root `package.json` and assert the `typecheck` script contains `-p apps/trade-checker` and still contains `-p apps/physics`.
