@@ -25,6 +25,8 @@
   --hh-physics-bulb-outline-dim: #8a7aa3;
   --hh-physics-bulb-glass-off: #231a33;
   --hh-physics-bulb-glow-lit: #ffb347;
+  --hh-physics-note-accent: #ff9a3c;
+  --hh-physics-note-background: #312126;
   background: var(--hh-color-background);
   color: var(--hh-color-text);
   font-family: var(--hh-font-family);
@@ -67,6 +69,10 @@
 .hh-physics-explore .hh-screen__text:nth-of-type(-n + 2) {
   order: 2;
   font-size: 0.875rem;
+  padding-block: var(--hh-space-unit);
+  padding-inline: calc(var(--hh-space-unit) * 1.5) var(--hh-space-unit);
+  border-left: calc(var(--hh-border-width) * 2) solid var(--hh-physics-note-accent);
+  background: var(--hh-physics-note-background);
 }
 .hh-physics-explore .hh-screen > .hh-button {
   order: 4;
@@ -78,6 +84,10 @@
 /* Practise: the assumption list keeps its place and is printed smaller. */
 .hh-physics-practise .hh-practise > h3:nth-of-type(1) + ul {
   font-size: 0.875rem;
+  padding-block: var(--hh-space-unit);
+  padding-inline-end: var(--hh-space-unit);
+  border-left: calc(var(--hh-border-width) * 2) solid var(--hh-physics-note-accent);
+  background: var(--hh-physics-note-background);
 }
 .hh-physics-prediction {
   margin: var(--hh-space-unit) 0;

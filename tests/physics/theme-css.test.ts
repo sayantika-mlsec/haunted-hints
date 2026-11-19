@@ -379,15 +379,22 @@ describe("physics.css assumption note [static]", () => {
     expect(new Map(declarationsOf(circuit[0].body)).get("order")).toBe("1");
     const note = find(EXPLORE_NOTE);
     expect(note).toHaveLength(1);
-    expect(new Map(declarationsOf(note[0].body)).get("order")).toBe("2");
+    const noteDecls = new Map(declarationsOf(note[0].body));
+    expect(noteDecls.get("order")).toBe("2");
+    expect(noteDecls.get("font-size")).toBe("0.875rem");
+    expect(noteDecls.get("background")).toBe("var(--hh-physics-note-background)");
+    expect(noteDecls.get("border-left")).toMatch(/var\(--hh-physics-note-accent\)$/);
     expect(new Map(declarationsOf(find(".hh-physics-explore .hh-slot > *")[0].body)).get("order")).toBe("3");
     expect(new Map(declarationsOf(find(".hh-physics-explore .hh-screen > .hh-button")[0].body)).get("order")).toBe("4");
     const practise = find(PRACTISE_NOTE);
     expect(practise).toHaveLength(1);
-    expect(declarationsOf(practise[0].body)).toEqual([["font-size", "0.875rem"]]);
+    const practiseDecls = new Map(declarationsOf(practise[0].body));
+    expect(practiseDecls.get("font-size")).toBe("0.875rem");
+    expect(practiseDecls.get("background")).toBe("var(--hh-physics-note-background)");
+    expect(practiseDecls.get("border-left")).toMatch(/var\(--hh-physics-note-accent\)$/);
   });
 
-  test("the note selectors have no hiding declaration, no generated content and no px font size", () => {
+  test("the note selectors may set border and background but have no colour override, no hiding declaration, no generated content and no px font size", () => {
     for (const selector of [EXPLORE_NOTE, PRACTISE_NOTE]) {
       for (const b of find(selector)) {
         for (const [prop, val] of declarationsOf(b.body)) {
@@ -401,5 +408,37 @@ describe("physics.css assumption note [static]", () => {
       }
     }
     expect(stripped).not.toMatch(/\.hh-physics-explore[^{]*::?(before|after)/);
+  });
+});
+describe("physics.css assumption note emphasis [static]", () => {
+  const NOTE_SELECTORS = [
+    ".hh-physics-explore .hh-screen__text:nth-of-type(-n + 2)",
+    ".hh-physics-practise .hh-practise > h3:nth-of-type(1) + ul",
+  ];
+  test("the note colours are six-digit hex variables used through var()", () => {
+    expect(value("--hh-physics-note-accent")).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(value("--hh-physics-note-background")).toMatch(/^#[0-9a-f]{6}$/i);
+    for (const selector of NOTE_SELECTORS) {
+      for (const b of blocks.filter((x) => x.selector === selector)) {
+        const d = new Map(declarationsOf(b.body));
+        expect(d.get("border-left"), selector).toContain("var(--hh-physics-note-accent)");
+        expect(d.get("background"), selector).toBe("var(--hh-physics-note-background)");
+      }
+    }
+  });
+  test("note text on the tinted background is at least 4.5", () => {
+    // Text #f5f0e8 (unchanged, --hh-color-text) on note background #312126.
+    // Linear channel = ((c / 255 + 0.055) / 1.055) ^ 2.4.
+    // Text: R 245 -> 0.913, G 240 -> 0.871, B 232 -> 0.807.
+    //   L = 0.2126 * 0.913 + 0.7152 * 0.871 + 0.0722 * 0.807 = 0.194 + 0.623 + 0.058 = 0.876.
+    // Background: R 49 -> 0.031, G 33 -> 0.015, B 38 -> 0.019.
+    //   L = 0.2126 * 0.031 + 0.7152 * 0.015 + 0.0722 * 0.019 = 0.0066 + 0.0108 + 0.0014 = 0.019.
+    // Ratio = (0.876 + 0.05) / (0.019 + 0.05) = 0.926 / 0.069 = 13.4, which is at least 4.5.
+    const ratio = contrastRatio(value("--hh-color-text"), value("--hh-physics-note-background"));
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+    expect(ratio).toBeCloseTo(13.4, 0);
+  });
+  test("the accent border is at least 3 against the page background", () => {
+    expect(contrastRatio(value("--hh-physics-note-accent"), value("--hh-color-background"))).toBeGreaterThanOrEqual(3);
   });
 });
