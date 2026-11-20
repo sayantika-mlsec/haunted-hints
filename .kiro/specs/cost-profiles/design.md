@@ -498,6 +498,7 @@ The only numeric literal that is not 0 or 1 in the module is `CENTS_PER_DOLLAR` 
 ### `src/assumptions.ts`
 
 ```ts
+export const ASSUMPTION_KEY_PREFIX: "trade.assumption.";
 export const RULE_ASSUMPTION_IDS: readonly ["us-sec-fee-rounding", "us-finra-fee-rounding", "india-etf-dp-no-discount"];
 export type AssumptionItem =
   | { readonly kind: "rate"; readonly id: string; readonly status: "partly-confirmed" | "assumed"; readonly key: string }
@@ -505,7 +506,7 @@ export type AssumptionItem =
 export const ASSUMPTIONS: readonly AssumptionItem[];
 ```
 
-`ASSUMPTIONS` is built once. It takes every Rate_Entry whose status is not `confirmed`, in file order, then the three rule ids in the order above. The key of each item is `assumptionKey(id)`. With the table above the list has 10 items:
+`ASSUMPTIONS` is built once. It takes every Rate_Entry whose status is not `confirmed`, in file order, then the three rule ids in the order above. The key of each item is the prefix plus the id, built with a private helper in this file, and equals `assumptionKey(id)`. `assumptions.ts` exports `ASSUMPTION_KEY_PREFIX` (`"trade.assumption."`) and builds its item keys from it. It cannot import `assumptionKey` from `keys.ts`, because `keys.ts` imports `ASSUMPTIONS` and the two files would form an import cycle. `ASSUMPTION_KEY_PREFIX` is not exported through the index. With the table above the list has 10 items:
 
 | Position | Id | Kind |
 | --- | --- | --- |
@@ -529,7 +530,7 @@ The rule ids name rules, not rates, so the Rate_File has no entry for them (R10.
 ```ts
 export function chargeKey(charge: ChargeId): string;                  // "trade.charge." + charge
 export function settingKey(field: keyof Settings): string;            // "trade.setting." + kebab-case of the field
-export function assumptionKey(id: string): string;                    // "trade.assumption." + id
+export function assumptionKey(id: string): string;                    // ASSUMPTION_KEY_PREFIX + id
 export const TOTAL_KEYS: { buySide: string; sellSide: string; roundTrip: string };
 export const SCOPE_NOTE_KEY: string;                                  // "trade.scope-note"
 export const COST_KEYS: readonly string[];
@@ -543,7 +544,7 @@ export const COST_KEYS: readonly string[];
 | Scope | `trade.scope-note` | 1 |
 | Assumptions | `trade.assumption.<id>` for each of the 10 items | 10 |
 
-`COST_KEYS` holds all 27 keys. Every key starts with `trade.`. The assumption keys are computed from `ASSUMPTIONS` through `assumptionKey`, so no assumption key is written by hand. The catalogue files `apps/trade-checker/i18n/en.json` and `bn.json` are not created here (R11.3).
+`COST_KEYS` holds all 27 keys. Every key starts with `trade.`. The assumption keys are computed from `ASSUMPTIONS` through `assumptionKey`, so no assumption key is written by hand. `assumptionKey` uses the same `ASSUMPTION_KEY_PREFIX` that `assumptions.ts` exports, so both files produce identical keys without `assumptions.ts` importing `keys.ts`. The catalogue files `apps/trade-checker/i18n/en.json` and `bn.json` are not created here (R11.3).
 
 ### `src/index.ts`
 

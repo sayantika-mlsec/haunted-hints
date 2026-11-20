@@ -239,6 +239,25 @@
         "chatSessionId": "sess_8450d0f9-9f88-4499-b135-ec923c5efe1f",
         "timestamp": 1795162497385
       }
+    ],
+    "10.1 Create `assumptions.ts`, `keys.ts` and `index.ts` with their tests": [
+      {
+        "executionId": "2dce30df-8231-49d7-94eb-a08886437a15",
+        "chatSessionId": "sess_95f9fe19-49d4-434d-a3d8-debb049e893d",
+        "timestamp": 1795163163961
+      },
+      {
+        "executionId": "2dce30df-8231-49d7-94eb-a08886437a15",
+        "chatSessionId": "sess_95f9fe19-49d4-434d-a3d8-debb049e893d",
+        "timestamp": 1795163344121
+      }
+    ],
+    "10. Assumptions, keys and the index": [
+      {
+        "executionId": "2dce30df-8231-49d7-94eb-a08886437a15",
+        "chatSessionId": "sess_95f9fe19-49d4-434d-a3d8-debb049e893d",
+        "timestamp": 1795163344423
+      }
     ]
   }
 }
