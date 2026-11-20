@@ -198,7 +198,7 @@ Standing rules for every task:
     - **Validates: Requirements 4.3, 5.10**
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-  - [ ] 11.10 Property 9: A Setting that does not apply to the Profile changes nothing
+  - [x] 11.10 Property 9: A Setting that does not apply to the Profile changes nothing
     - Add the test: for every position of the grid, changing `usCommission` leaves the result of both India Profiles equal, and changing `indiaBrokerage` or `indiaDpCharge` leaves the result of `us-stock-etf` equal. A negative value in an unused field still gives `setting-invalid`.
     - **Property 9: A Setting that does not apply to the Profile changes nothing**
     - **Validates: Requirements 4.4, 4.6, 6.3, 7.2**

@@ -484,3 +484,65 @@ describe("purity properties", () => {
     },
   );
 });
+
+describe("unused setting properties", () => {
+  it(
+    "Feature: cost-profiles, Property 9: A Setting that does not apply to the Profile changes nothing",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+      const indiaProfiles = ["india-stock-delivery", "india-etf-delivery"] as const;
+      const unusedUs = ["indiaBrokerage", "indiaDpCharge"] as const;
+
+      for (let r = 0; r < SETTINGS_ROWS.length; r += 1) {
+        const settings = gridSettings(SETTINGS_ROWS[r] as number[]);
+        // The settings of the next row supply the changed value of each field.
+        const other = gridSettings(SETTINGS_ROWS[(r + 1) % SETTINGS_ROWS.length] as number[]);
+        for (const shares of SHARE_COUNTS) {
+          for (const buy of BUY_NUMERATORS) {
+            for (const sell of SELL_NUMERATORS) {
+              const buyPrice = gridPrice(buy);
+              const sellPrice = gridPrice(sell);
+
+              for (const profile of indiaProfiles) {
+                const a = calculateCosts(profile, settings, shares, buyPrice, sellPrice);
+                const b = calculateCosts(profile, { ...settings, usCommission: other.usCommission }, shares, buyPrice, sellPrice);
+                expect(a.ok).toBe(true);
+                expect(b).toEqual(a);
+                checked += 1;
+              }
+
+              const us = calculateCosts("us-stock-etf", settings, shares, buyPrice, sellPrice);
+              expect(us.ok).toBe(true);
+              for (const field of unusedUs) {
+                const changed = calculateCosts("us-stock-etf", { ...settings, [field]: other[field] }, shares, buyPrice, sellPrice);
+                expect(changed).toEqual(us);
+                checked += 1;
+              }
+            }
+          }
+        }
+      }
+
+      // A negative value in a field the Profile does not use is still rejected.
+      const unusedByProfile = [
+        { profile: "india-stock-delivery", field: "usCommission" },
+        { profile: "india-etf-delivery", field: "usCommission" },
+        { profile: "us-stock-etf", field: "indiaBrokerage" },
+        { profile: "us-stock-etf", field: "indiaDpCharge" },
+      ] as const;
+      for (const row of SETTINGS_ROWS) {
+        const settings = gridSettings(row);
+        for (const { profile, field } of unusedByProfile) {
+          const result = calculateCosts(profile, { ...settings, [field]: -1 }, 7, gridPrice(9), gridPrice(11));
+          expect(result.ok).toBe(false);
+          if (!result.ok) expect(result.errors).toEqual([{ code: "setting-invalid", path: `$.settings.${field}` }]);
+          checked += 1;
+        }
+      }
+
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBeLessThanOrEqual(2000);
+    },
+  );
+});

@@ -376,6 +376,18 @@
         "chatSessionId": "sess_84d1266e-e143-4e16-b024-44b4925cdb72",
         "timestamp": 1795181169087
       }
+    ],
+    "11.10 Property 9: A Setting that does not apply to the Profile changes nothing": [
+      {
+        "executionId": "c0043bd3-e1b6-452a-9e5c-1bd8ec9b8b60",
+        "chatSessionId": "sess_e8e8336f-2043-49b3-af0f-377eb878ba18",
+        "timestamp": 1795181420988
+      },
+      {
+        "executionId": "c0043bd3-e1b6-452a-9e5c-1bd8ec9b8b60",
+        "chatSessionId": "sess_e8e8336f-2043-49b3-af0f-377eb878ba18",
+        "timestamp": 1795181514545
+      }
     ]
   }
 }
