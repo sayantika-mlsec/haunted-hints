@@ -150,7 +150,7 @@ Standing rules for every task:
     - Verify: `npx vitest --run tests/trade-checker/rate-literals.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
     - _Requirements: 13.1, 13.9, 14.2, 14.5_
 
-  - [ ] 11.2 Property 1: Totals are never negative
+  - [x] 11.2 Property 1: Totals are never negative
     - Add to `tests/trade-checker/properties.test.ts`: for every Profile, Settings row and position on the grid (3 Profiles × 3 Settings rows × 8 share counts × 4 buy prices × 4 sell prices = 1,152 cases), each of `buySideTotal`, `sellSideTotal` and `roundTripTotal` is zero or above.
     - **Property 1: Totals are never negative**
     - **Validates: Requirements 8.1, 8.2, 8.3, 8.4, 13.3**

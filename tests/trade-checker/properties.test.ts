@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { ceilCents, multiplyDecimal, toDecimal } from "../../apps/trade-checker/src/rounding";
 import type { Decimal } from "../../apps/trade-checker/src/rounding";
+import { calculateCosts } from "../../apps/trade-checker/src/costs";
+import { PROFILES } from "../../apps/trade-checker/fees/types";
+import { BUY_NUMERATORS, SELL_NUMERATORS, SETTINGS_ROWS, SHARE_COUNTS, gridPrice, gridSettings } from "./helpers/grids";
 
 // Grid operands: an integer numerator divided by a power of ten. The text of
 // each operand uses an exponent where the shortest form does ("1e-7", "1e21").
@@ -110,6 +113,39 @@ describe("rounding properties", () => {
 
       expect(checked).toBeGreaterThan(0);
       expect(checked).toBeLessThanOrEqual(2000);
+    },
+  );
+});
+
+describe("cost function properties", () => {
+  it(
+    "Feature: cost-profiles, Property 1: Totals are never negative",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+
+      for (const profile of PROFILES) {
+        for (const row of SETTINGS_ROWS) {
+          const settings = gridSettings(row);
+          for (const shares of SHARE_COUNTS) {
+            for (const buy of BUY_NUMERATORS) {
+              for (const sell of SELL_NUMERATORS) {
+                const result = calculateCosts(profile, settings, shares, gridPrice(buy), gridPrice(sell));
+                expect(result.ok).toBe(true);
+                if (result.ok) {
+                  expect(result.buySideTotal).toBeGreaterThanOrEqual(0);
+                  expect(result.sellSideTotal).toBeGreaterThanOrEqual(0);
+                  expect(result.roundTripTotal).toBeGreaterThanOrEqual(0);
+                }
+                checked += 1;
+              }
+            }
+          }
+        }
+      }
+
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBe(1152);
     },
   );
 });
