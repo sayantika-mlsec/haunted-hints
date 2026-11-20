@@ -235,3 +235,42 @@ describe("us fee bound properties", () => {
     },
   );
 });
+
+describe("total properties", () => {
+  it(
+    "Feature: cost-profiles, Property 4: Totals equal the sums of their lines",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+
+      for (const profile of PROFILES) {
+        for (const row of SETTINGS_ROWS) {
+          const settings = gridSettings(row);
+          for (const shares of SHARE_COUNTS) {
+            for (const buy of BUY_NUMERATORS) {
+              for (const sell of SELL_NUMERATORS) {
+                const result = calculateCosts(profile, settings, shares, gridPrice(buy), gridPrice(sell));
+                expect(result.ok).toBe(true);
+                if (result.ok) {
+                  let buySum = 0;
+                  let sellSum = 0;
+                  for (const line of result.lines) {
+                    if (line.side === "buy") buySum += line.amount;
+                    else sellSum += line.amount;
+                  }
+                  expect(result.buySideTotal).toBe(buySum);
+                  expect(result.sellSideTotal).toBe(sellSum);
+                  expect(result.roundTripTotal).toBe(result.buySideTotal + result.sellSideTotal);
+                }
+                checked += 1;
+              }
+            }
+          }
+        }
+      }
+
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBeLessThanOrEqual(2000);
+    },
+  );
+});

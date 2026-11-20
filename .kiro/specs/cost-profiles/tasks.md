@@ -168,7 +168,7 @@ Standing rules for every task:
     - **Validates: Requirements 7.3, 7.4, 7.5, 13.5, 13.9**
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-  - [ ] 11.5 Property 4: Totals equal the sums of their lines
+  - [x] 11.5 Property 4: Totals equal the sums of their lines
     - Add the test over the grid: `buySideTotal` equals the sum of the buy line amounts in line order, `sellSideTotal` the same for sell lines, and `roundTripTotal` equals `buySideTotal + sellSideTotal`, each compared with `toBe`.
     - **Property 4: Totals equal the sums of their lines**
     - **Validates: Requirements 8.3, 8.4, 12.7, 13.6**

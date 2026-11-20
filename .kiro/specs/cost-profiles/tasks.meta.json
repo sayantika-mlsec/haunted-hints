@@ -316,6 +316,18 @@
         "chatSessionId": "sess_3f81c205-e037-4cf6-b37f-eedac9615209",
         "timestamp": 1795169986896
       }
+    ],
+    "11.5 Property 4: Totals equal the sums of their lines": [
+      {
+        "executionId": "f2cd1888-2755-47c0-838c-09748a05a652",
+        "chatSessionId": "sess_1b44c09e-525b-45ae-b54d-c6a950eeb403",
+        "timestamp": 1795178930907
+      },
+      {
+        "executionId": "f2cd1888-2755-47c0-838c-09748a05a652",
+        "chatSessionId": "sess_1b44c09e-525b-45ae-b54d-c6a950eeb403",
+        "timestamp": 1795179116060
+      }
     ]
   }
 }
