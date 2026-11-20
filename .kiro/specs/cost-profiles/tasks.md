@@ -66,7 +66,7 @@ Standing rules for every task:
     - Verify: `npx vitest --run tests/trade-checker/settings.test.ts tests/trade-checker/rate-literals.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
     - _Requirements: 4.1, 4.2, 4.4, 4.5, 4.6, 4.7, 5.6, 12.4_
 
-- [ ] 5. Rounding_Module
+- [x] 5. Rounding_Module
   - [x] 5.1 Create `rounding.ts` with its example tests
     - Create `apps/trade-checker/src/rounding.ts` as in the design: `Decimal`, `CENTS_PER_DOLLAR` (the one scale constant, with `100n` its BigInt form), the named constant `PER_MILLION_POWER`, `toDecimal` (decimal text of the double, mantissa and exponent split, `RangeError` with the message `decimal-out-of-domain` for a value that is not finite or is below zero), `multiplyDecimal`, `ceilCents`, `exactCents` (`RangeError` with the message `cents-not-whole`), `centsToDollars` (decimal string and unary plus), `secFeeCents`, `finraFeeCents`, `secFeeDollars`, `finraFeeDollars`. BigInt arithmetic only. No `Math.*`, no `toFixed`, no epsilon, no floating-point comparison. Rates, minima and maxima are read by the callers from the Rate_File and passed in, so the module holds no rate.
     - Create `tests/trade-checker/rounding.test.ts` with the hand-worked cases of the design. Rates are built from integers, for example `ratio(206, 10)` and `ratio(195, 1000000)`, so no rate literal appears. `toDecimal` cases: `1e-7` gives units 1 and scale 7; `1.5e-7` gives 15 and 8; `1e21` gives 10^21 and 0; `123.45` gives 12345 and 2; `0` gives 0 and 0; `5e-324` gives 5 and 324; `-1`, `NaN` and `Infinity` throw `RangeError`. Fee cases: SEC for 500 shares at 100 gives exactly 103 cents and `"1.03"`, not `"1.04"`; SEC at a value of 10,000 gives `"0.21"`; at 100 gives `"0.01"`; shares 10^21 at price 1 gives 2060000000000000000n cents; FINRA at 1,000 shares gives `"0.20"`; at 1 share `"0.01"`; at 100,000 shares `"9.79"` (capped). `centsToDollars` of 103n, 5n and 0n gives 1.03, 0.05 and 0. `exactCents` of half a cent throws. Dollar results are compared as `displayNumber(value, 2)` strings.
@@ -88,7 +88,7 @@ Standing rules for every task:
     - Code-writing task: no requirement number, task number or "R7.3"-style label in any comment or test name, apart from the property tag.
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-  - [ ] 5.4 Property 12: Decimal conversion keeps the text of the number
+  - [x] 5.4 Property 12: Decimal conversion keeps the text of the number
     - Add the test to `tests/trade-checker/properties.test.ts`: for each finite non-negative double on a grid that includes small values (the quotient of 1 by 10^7), large values (10^21 and above) and ordinary decimals, the `{ units, scale }` from `toDecimal`, written back as text with the point placed `scale` digits from the right, is read back by the unary plus as the original double.
     - **Property 12: Decimal conversion keeps the text of the number**
     - **Validates: Requirements 7.6**

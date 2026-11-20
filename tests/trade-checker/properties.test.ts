@@ -80,4 +80,36 @@ describe("rounding properties", () => {
       expect(wholeCents).toBeGreaterThan(0);
     },
   );
+
+  it(
+    "Feature: cost-profiles, Property 12: Decimal conversion keeps the text of the number",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+
+      // units written as digits, with the point placed scale digits from the right.
+      const written = (d: Decimal): string => {
+        const scale = Number(d.scale);
+        const digits = d.units.toString().padStart(scale + 1, "0");
+        return scale === 0 ? digits : digits.slice(0, digits.length - scale) + "." + digits.slice(digits.length - scale);
+      };
+
+      const check = (x: number): void => {
+        expect(+written(toDecimal(x))).toBe(x);
+        checked += 1;
+      };
+
+      // Small, ordinary and large values from the grid.
+      for (const numerator of NUMERATORS) {
+        for (const power of POWERS) check(+operand(numerator, power).text);
+      }
+      // Ordinary decimals with more digits, such as 12.345 and 1999.99.
+      for (const numerator of [1999, 12345, 123456789, 4503599627370497]) {
+        for (const power of [0, 2, 3, 7, -2]) check(+operand(numerator, power).text);
+      }
+
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBeLessThanOrEqual(2000);
+    },
+  );
 });
