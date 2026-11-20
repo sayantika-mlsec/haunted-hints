@@ -4,6 +4,7 @@ import type { Decimal } from "../../apps/trade-checker/src/rounding";
 import { calculateCosts } from "../../apps/trade-checker/src/costs";
 import { PROFILES } from "../../apps/trade-checker/fees/types";
 import { RATE_ENTRIES } from "../../apps/trade-checker/fees/rates";
+import { rateId, rateOf } from "../../apps/trade-checker/src/rate-lookup";
 import { BUY_NUMERATORS, SELL_NUMERATORS, SETTINGS_ROWS, SHARE_COUNTS, gridPrice, gridSettings } from "./helpers/grids";
 
 // Grid operands: an integer numerator divided by a power of ten. The text of
@@ -181,6 +182,56 @@ describe("cost function properties", () => {
 
       expect(checked).toBeGreaterThan(0);
       expect(checked).toBeLessThanOrEqual(2000);
+    },
+  );
+});
+
+describe("us fee bound properties", () => {
+  it(
+    "Feature: cost-profiles, Property 3: US fees stay inside their minimum and maximum",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+      let reachedFinraMax = 0;
+      let reachedSecMin = 0;
+      const finraMin = rateOf(rateId("us-stock-etf", "sell", "finra-taf-min")).value;
+      const finraMax = rateOf(rateId("us-stock-etf", "sell", "finra-taf-max")).value;
+      const secMin = rateOf(rateId("us-stock-etf", "sell", "sec-fee-min")).value;
+
+      for (const row of SETTINGS_ROWS) {
+        const settings = gridSettings(row);
+        for (const shares of SHARE_COUNTS) {
+          for (const buy of BUY_NUMERATORS) {
+            for (const sell of SELL_NUMERATORS) {
+              const result = calculateCosts("us-stock-etf", settings, shares, gridPrice(buy), gridPrice(sell));
+              expect(result.ok).toBe(true);
+              if (result.ok) {
+                const buyLines = result.lines.filter((line) => line.side === "buy");
+                const sellLines = result.lines.filter((line) => line.side === "sell");
+                expect(buyLines.some((line) => line.charge === "sec-fee" || line.charge === "finra-taf")).toBe(false);
+
+                const finra = sellLines.filter((line) => line.charge === "finra-taf");
+                const sec = sellLines.filter((line) => line.charge === "sec-fee");
+                expect(finra).toHaveLength(1);
+                expect(sec).toHaveLength(1);
+                const finraAmount = (finra[0] as (typeof finra)[number]).amount;
+                const secAmount = (sec[0] as (typeof sec)[number]).amount;
+                expect(finraAmount).toBeGreaterThanOrEqual(finraMin);
+                expect(finraAmount).toBeLessThanOrEqual(finraMax);
+                expect(secAmount).toBeGreaterThanOrEqual(secMin);
+                if (finraAmount === finraMax) reachedFinraMax += 1;
+                if (secAmount === secMin) reachedSecMin += 1;
+              }
+              checked += 1;
+            }
+          }
+        }
+      }
+
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBeLessThanOrEqual(2000);
+      expect(reachedFinraMax).toBeGreaterThan(0);
+      expect(reachedSecMin).toBeGreaterThan(0);
     },
   );
 });

@@ -162,7 +162,7 @@ Standing rules for every task:
     - **Validates: Requirements 8.2, 8.7, 13.4**
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-  - [ ] 11.4 Property 3: US fees stay inside their minimum and maximum
+  - [x] 11.4 Property 3: US fees stay inside their minimum and maximum
     - Add the test over the grid for `us-stock-etf`: the FINRA line is at least its minimum and at most its maximum (read from the Rate_File through `rateOf`), the SEC line is at least its minimum, and the buy Side has neither line. Assert that the grid reaches the FINRA maximum amount and the SEC minimum amount at least once each. Do not claim that the grid exercises the minimum branch of the code.
     - **Property 3: US fees stay inside their minimum and maximum**
     - **Validates: Requirements 7.3, 7.4, 7.5, 13.5, 13.9**

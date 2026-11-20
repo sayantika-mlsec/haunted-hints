@@ -304,6 +304,18 @@
         "chatSessionId": "sess_8ee69f6f-2284-432b-9543-ed4e82da82db",
         "timestamp": 1795169170024
       }
+    ],
+    "11.4 Property 3: US fees stay inside their minimum and maximum": [
+      {
+        "executionId": "24f7f8c6-8f4d-485a-a318-c773bc3d13a6",
+        "chatSessionId": "sess_3f81c205-e037-4cf6-b37f-eedac9615209",
+        "timestamp": 1795169845835
+      },
+      {
+        "executionId": "24f7f8c6-8f4d-485a-a318-c773bc3d13a6",
+        "chatSessionId": "sess_3f81c205-e037-4cf6-b37f-eedac9615209",
+        "timestamp": 1795169986896
+      }
     ]
   }
 }
