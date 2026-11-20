@@ -257,7 +257,7 @@ The "Differences" section lists where the code or the steering files differ from
 
 #### Acceptance Criteria
 
-1. THE property tests SHALL be tagged `Feature: cost-profiles, Property N: <title>`, SHALL use a seeded generator or a fixed grid with no new dependency (as `tests/physics/content-properties.test.ts` does), and SHALL pass `{ timeout: 120_000 }` as the third argument, as in `tests/properties.test.ts`.
+1. THE property tests SHALL be tagged `Feature: cost-profiles, Property N: <title>`, SHALL use a seeded generator or a fixed grid with no new dependency (as `tests/physics/content-properties.test.ts` does), and SHALL pass `{ timeout: 120_000 }` as the second argument, as in `tests/properties.test.ts`.
 2. EACH property test SHALL assert that it checked at least one case (for example `expect(checked).toBeGreaterThan(0)`), so that an empty loop cannot pass.
 3. Property 1: for every Profile, every valid Settings object, and every random valid position, `buySideTotal`, `sellSideTotal`, and `roundTripTotal` are zero or above.
 4. Property 2: for the same inputs, every Charge_Line `amount` is a finite number that is zero or above.

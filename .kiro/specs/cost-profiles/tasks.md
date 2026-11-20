@@ -11,7 +11,7 @@ Standing rules for every task:
 - The cost source has no React, no DOM type, no browser global, no `Math.*` call, no `toFixed`, `toPrecision`, `toLocaleString`, `Intl.NumberFormat`, `parseFloat`, `parseInt` or `Number(`, no `style` attribute, no `TODO`, and no hard-coded user-facing string. Every thrown or returned message is a single token with no space.
 - A rate value is written as a code literal only in `fees/rates.ts` (and in the one exempt table test). Tests write expected money amounts as strings through `displayNumber(value, 2)`. The literals 0 and 1 are exempt.
 - Tests live in `tests/trade-checker/` and import the app by relative path (`../../apps/trade-checker/src/index` or the module file). Every test helper takes required arguments only, with no optional parameter and no default value. Every formula test has a hand-worked example in a comment. No test file needs jsdom.
-- Every property test is one plain Vitest test over a fixed grid or a fixed-seed generator, tagged `Feature: cost-profiles, Property N: <title>`, passes `{ timeout: 120_000 }` as its third argument, uses at most 2,000 cases, and asserts that it checked at least one case.
+- Every property test is one plain Vitest test over a fixed grid or a fixed-seed generator, tagged `Feature: cost-profiles, Property N: <title>`, passes `{ timeout: 120_000 }` as its second argument, uses at most 2,000 cases, and asserts that it checked at least one case.
 - No test task is optional. Property tests are required.
 - Listing files (File_Listing_Rule): tests that must list every `.ts` file in a folder (tasks 2.1, 5.2, 12.1 and 12.2) do it the same way the existing physics scans do. Read `tests/physics` first and use the same helper or approach they use. Use no new node API outside what `tests/node-shims.d.ts` declares (`readFileSync`, `fileURLToPath` and `posix`). If the only way is to edit `tests/node-shims.d.ts` or another existing file, stop and tell the project owner before editing it.
 - Verify in every task (PowerShell, never watch mode): the named `npx vitest --run tests/trade-checker/<file>` commands, then `npm run typecheck`, then `npm test` from the root. Both `npm test` and the root typecheck must pass at the end of every task, with 0 failures.
@@ -81,7 +81,7 @@ Standing rules for every task:
     - Verify: `npx vitest --run tests/trade-checker/rounding-scan.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
     - _Requirements: 7.7, 9.3, 14.3_
 
-  - [ ] 5.3 Property 11: The ceiling to the cent is exact
+  - [x] 5.3 Property 11: The ceiling to the cent is exact
     - Create `tests/trade-checker/properties.test.ts` with this first property. Operands come from an integer grid divided by powers of ten, including values whose text uses an exponent such as `1e-7` and `1e21`. The check uses BigInt multiplication, not the algorithm of the module: the cents count `c` returned by `ceilCents` satisfies `c × 10^s ≥ units × 100` and `(c - 1) × 10^s < units × 100`, where `s` is the scale of the amount plus the divisor power. A case whose exact value is a whole number of cents is not raised. No decimal literal that equals a rate value appears.
     - **Property 11: The ceiling to the cent is exact**
     - **Validates: Requirements 7.3, 7.4, 7.6**

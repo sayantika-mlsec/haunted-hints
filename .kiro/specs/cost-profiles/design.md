@@ -599,7 +599,7 @@ Profile `india-stock-delivery`, both flat Settings 0 for brokerage and DP, share
 
 Testing by properties applies to the Cost_Function and the Rounding_Module, which are pure functions with a large input space. It does not apply to the Rate_File shape, the scans, the key names, or the package wiring, which use example tests.
 
-No property-testing library is added (R1.6, R14.9). Each property is one plain Vitest test over a fixed grid (a cross product of lists), so a run is repeatable. Each test is tagged with the feature name, the property number, and the property title, passes `{ timeout: 120_000 }` as the third argument, asserts `checked > 0`, and uses at most 2,000 cases (R13.1, R13.2, R14.7).
+No property-testing library is added (R1.6, R14.9). Each property is one plain Vitest test over a fixed grid (a cross product of lists), so a run is repeatable. Each test is tagged with the feature name, the property number, and the property title, passes `{ timeout: 120_000 }` as the second argument, asserts `checked > 0`, and uses at most 2,000 cases (R13.1, R13.2, R14.7).
 
 ### Grids and the rate literal rule
 
