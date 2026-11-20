@@ -3,6 +3,7 @@ import { ceilCents, multiplyDecimal, toDecimal } from "../../apps/trade-checker/
 import type { Decimal } from "../../apps/trade-checker/src/rounding";
 import { calculateCosts } from "../../apps/trade-checker/src/costs";
 import { PROFILES } from "../../apps/trade-checker/fees/types";
+import { RATE_ENTRIES } from "../../apps/trade-checker/fees/rates";
 import { BUY_NUMERATORS, SELL_NUMERATORS, SETTINGS_ROWS, SHARE_COUNTS, gridPrice, gridSettings } from "./helpers/grids";
 
 // Grid operands: an integer numerator divided by a power of ten. The text of
@@ -146,6 +147,40 @@ describe("cost function properties", () => {
 
       expect(checked).toBeGreaterThan(0);
       expect(checked).toBe(1152);
+    },
+  );
+
+  it(
+    "Feature: cost-profiles, Property 2: Every line amount is a finite non-negative number",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+      const knownIds = new Set<string>(RATE_ENTRIES.map((entry) => entry.id));
+
+      for (const profile of PROFILES) {
+        for (const row of SETTINGS_ROWS) {
+          const settings = gridSettings(row);
+          for (const shares of SHARE_COUNTS) {
+            for (const buy of BUY_NUMERATORS) {
+              for (const sell of SELL_NUMERATORS) {
+                const result = calculateCosts(profile, settings, shares, gridPrice(buy), gridPrice(sell));
+                expect(result.ok).toBe(true);
+                if (result.ok) {
+                  for (const line of result.lines) {
+                    expect(Number.isFinite(line.amount)).toBe(true);
+                    expect(line.amount).toBeGreaterThanOrEqual(0);
+                    for (const id of line.rateIds) expect(knownIds.has(id)).toBe(true);
+                  }
+                }
+                checked += 1;
+              }
+            }
+          }
+        }
+      }
+
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBeLessThanOrEqual(2000);
     },
   );
 });

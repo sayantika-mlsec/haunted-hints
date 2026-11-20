@@ -156,7 +156,7 @@ Standing rules for every task:
     - **Validates: Requirements 8.1, 8.2, 8.3, 8.4, 13.3**
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-  - [ ] 11.3 Property 2: Every line amount is a finite non-negative number
+  - [x] 11.3 Property 2: Every line amount is a finite non-negative number
     - Add the test over the same grid: every `amount` is finite and zero or above, and every `rateIds` member names an entry of the Rate_File.
     - **Property 2: Every line amount is a finite non-negative number**
     - **Validates: Requirements 8.2, 8.7, 13.4**
