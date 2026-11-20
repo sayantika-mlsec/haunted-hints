@@ -352,6 +352,18 @@
         "chatSessionId": "sess_9b6b59a2-1c1b-4785-be9b-4890e62f8211",
         "timestamp": 1795180193698
       }
+    ],
+    "11.8 Property 7: All errors come in argument order and repeat exactly": [
+      {
+        "executionId": "37e54fbf-b21b-4b0d-a9b8-8ddba3c9a386",
+        "chatSessionId": "sess_4ff538c4-616b-42f3-b9bc-6b54984b6dcf",
+        "timestamp": 1795180528009
+      },
+      {
+        "executionId": "37e54fbf-b21b-4b0d-a9b8-8ddba3c9a386",
+        "chatSessionId": "sess_4ff538c4-616b-42f3-b9bc-6b54984b6dcf",
+        "timestamp": 1795180750880
+      }
     ]
   }
 }

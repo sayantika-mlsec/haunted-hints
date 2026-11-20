@@ -358,3 +358,91 @@ describe("bad input properties", () => {
     },
   );
 });
+
+describe("error order properties", () => {
+  it(
+    "Feature: cost-profiles, Property 7: All errors come in argument order and repeat exactly",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+      interface Error1 {
+        readonly code: string;
+        readonly path: string;
+      }
+      // A choice is a value plus the error group that value must produce.
+      interface Choice {
+        readonly value: unknown;
+        readonly group: readonly Error1[];
+      }
+
+      const goodSettings = gridSettings(SETTINGS_ROWS[1] as number[]);
+      const profiles: readonly Choice[] = [
+        { value: "us-stock-etf", group: [] },
+        { value: "bogus", group: [{ code: "profile-unknown", path: "$.profile" }] },
+        { value: null, group: [{ code: "profile-unknown", path: "$.profile" }] },
+      ];
+      // A bad settings object lists its bad fields in field order.
+      const settingsChoices: readonly Choice[] = [
+        { value: goodSettings, group: [] },
+        { value: null, group: [{ code: "settings-invalid", path: "$.settings" }] },
+        {
+          value: { indiaBrokerage: -1, indiaDpCharge: 3, usCommission: 0 / 0 },
+          group: [
+            { code: "setting-invalid", path: "$.settings.indiaBrokerage" },
+            { code: "setting-invalid", path: "$.settings.usCommission" },
+          ],
+        },
+        {
+          value: {},
+          group: [
+            { code: "setting-invalid", path: "$.settings.indiaBrokerage" },
+            { code: "setting-invalid", path: "$.settings.indiaDpCharge" },
+            { code: "setting-invalid", path: "$.settings.usCommission" },
+          ],
+        },
+      ];
+      const sharesChoices: readonly Choice[] = [
+        { value: 7, group: [] },
+        { value: 0, group: [{ code: "shares-invalid", path: "$.shares" }] },
+        { value: 0 / 0, group: [{ code: "shares-invalid", path: "$.shares" }] },
+      ];
+      // Bad prices are small, so shares times price never overflows.
+      const buyChoices: readonly Choice[] = [
+        { value: gridPrice(9), group: [] },
+        { value: -1, group: [{ code: "buy-price-invalid", path: "$.buyPrice" }] },
+        { value: "5", group: [{ code: "buy-price-invalid", path: "$.buyPrice" }] },
+      ];
+      const sellChoices: readonly Choice[] = [
+        { value: gridPrice(11), group: [] },
+        { value: 0, group: [{ code: "sell-price-invalid", path: "$.sellPrice" }] },
+        { value: undefined, group: [{ code: "sell-price-invalid", path: "$.sellPrice" }] },
+      ];
+
+      for (const p of profiles) {
+        for (const st of settingsChoices) {
+          for (const sh of sharesChoices) {
+            for (const b of buyChoices) {
+              for (const se of sellChoices) {
+                const groups = [p, st, sh, b, se];
+                const expected = groups.flatMap((g) => g.group);
+                const first = calculateCosts(p.value, st.value, sh.value, b.value, se.value);
+                const second = calculateCosts(p.value, st.value, sh.value, b.value, se.value);
+                expect(second).toEqual(first);
+                if (expected.length === 0) {
+                  expect(first.ok).toBe(true);
+                } else {
+                  expect(first.ok).toBe(false);
+                  if (!first.ok) expect(first.errors).toEqual(expected);
+                }
+                checked += 1;
+              }
+            }
+          }
+        }
+      }
+
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBe(324);
+    },
+  );
+});

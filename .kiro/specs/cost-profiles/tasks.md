@@ -186,7 +186,7 @@ Standing rules for every task:
     - **Validates: Requirements 5.2, 5.3, 5.7, 5.8, 13.8**
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-  - [ ] 11.8 Property 7: All errors come in argument order and repeat exactly
+  - [x] 11.8 Property 7: All errors come in argument order and repeat exactly
     - Add the test: each of `profile`, `settings`, `shares`, `buyPrice` and `sellPrice` is either valid or one bad value from a small list (2 to 3 values per argument, at most 2,000 combinations). The result has exactly one error group per bad argument, ordered profile, settings (fields in field order), shares, buy price, sell price, and a second call with the same arguments returns a deep-equal result.
     - **Property 7: All errors come in argument order and repeat exactly**
     - **Validates: Requirements 5.2, 5.3, 5.4, 5.6, 5.10**
