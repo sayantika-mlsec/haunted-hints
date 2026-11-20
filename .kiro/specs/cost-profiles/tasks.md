@@ -227,7 +227,7 @@ Standing rules for every task:
     - Verify: `npx vitest --run tests/trade-checker/planning-words.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
     - _Requirements: 14.4_
 
-- [ ] 13. Checkpoint - Ensure all tests pass
+- [x] 13. Checkpoint - Ensure all tests pass
   - Run `npm test` from the repository root (PowerShell). It must exit with code 0, with 0 failures and 0 skipped tests (apart from the planning-word scan when the word file is absent), including every existing Engine_Core, Shared_UI and physics test unchanged. Run `npx vitest --run tests/trade-checker` and confirm that the added run time is below 2 seconds. Ask the user if questions arise.
   - Both `npm test` and the root typecheck must pass.
   - _Requirements: 14.7, 14.8_
