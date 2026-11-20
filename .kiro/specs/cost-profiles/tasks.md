@@ -141,7 +141,7 @@ Standing rules for every task:
     - Verify: `npx vitest --run tests/trade-checker/assumptions.test.ts tests/trade-checker/keys.test.ts tests/trade-checker/rate-literals.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 11.1, 11.2, 11.6, 15.1_
 
-- [ ] 11. Property tests for the Cost_Function
+- [x] 11. Property tests for the Cost_Function
   - [x] 11.1 Grids, helpers and the grid guard
     - Create `tests/trade-checker/helpers/grids.ts` as in the design: `PRICE_DIVISOR` 4, `SETTING_DIVISOR` 2, `SHARE_COUNTS`, `BUY_NUMERATORS`, `SELL_NUMERATORS`, `SETTINGS_ROWS`, `BAD_NUMBERS`, and the helpers `gridPrice(numerator)` and `gridSettings(row)`, required arguments only. Grid constants are integer literals. A fractional value is made by dividing an integer by a named divisor, never written as a decimal literal.
     - Extend `tests/trade-checker/helpers/position.ts` if needed (required arguments only).
@@ -204,7 +204,7 @@ Standing rules for every task:
     - **Validates: Requirements 4.4, 4.6, 6.3, 7.2**
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-  - [ ] 11.11 Property 10: A higher brokerage raises the India round trip by at least twice the difference
+  - [x] 11.11 Property 10: A higher brokerage raises the India round trip by at least twice the difference
     - Add the test for both India Profiles, every position and every pair of brokerage values `low` below `high` on the grid: the round trip at `high` minus the round trip at `low` is at least `2 × (high - low)` within a relative tolerance of 1e-9. The comment shows why: brokerage is charged on each Side and GST is added on top.
     - **Property 10: A higher brokerage raises the India round trip by at least twice the difference**
     - **Validates: Requirements 6.3, 6.5, 12.9**

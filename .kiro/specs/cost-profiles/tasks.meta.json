@@ -388,6 +388,25 @@
         "chatSessionId": "sess_e8e8336f-2043-49b3-af0f-377eb878ba18",
         "timestamp": 1795181514545
       }
+    ],
+    "11.11 Property 10: A higher brokerage raises the India round trip by at least twice the difference": [
+      {
+        "executionId": "db8d9126-5b7c-4f00-b038-217d285f1f9b",
+        "chatSessionId": "sess_680219a9-829a-4120-8a59-da3a9ec985e6",
+        "timestamp": 1795181726064
+      },
+      {
+        "executionId": "db8d9126-5b7c-4f00-b038-217d285f1f9b",
+        "chatSessionId": "sess_680219a9-829a-4120-8a59-da3a9ec985e6",
+        "timestamp": 1795181857518
+      }
+    ],
+    "11. Property tests for the Cost_Function": [
+      {
+        "executionId": "db8d9126-5b7c-4f00-b038-217d285f1f9b",
+        "chatSessionId": "sess_680219a9-829a-4120-8a59-da3a9ec985e6",
+        "timestamp": 1795181857616
+      }
     ]
   }
 }

@@ -546,3 +546,48 @@ describe("unused setting properties", () => {
     },
   );
 });
+
+describe("india brokerage properties", () => {
+  it(
+    "Feature: cost-profiles, Property 10: A higher brokerage raises the India round trip by at least twice the difference",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+      const indiaProfiles = ["india-stock-delivery", "india-etf-delivery"] as const;
+      const base = gridSettings(SETTINGS_ROWS[1] as number[]);
+      const brokerages = SETTINGS_ROWS.map((row) => gridSettings(row).indiaBrokerage).sort((a, b) => a - b);
+      const tolerance = 1e-9;
+
+      // Brokerage is charged on each Side, so the two Sides add twice the
+      // difference. GST is added on top of brokerage, so the rise is a little
+      // more than that. Example: low 0 and high 2.5 give a rise of at least 5.
+      for (const profile of indiaProfiles) {
+        for (const shares of SHARE_COUNTS) {
+          for (const buy of BUY_NUMERATORS) {
+            for (const sell of SELL_NUMERATORS) {
+              for (let i = 0; i < brokerages.length; i += 1) {
+                for (let j = i + 1; j < brokerages.length; j += 1) {
+                  const low = brokerages[i] as number;
+                  const high = brokerages[j] as number;
+                  if (!(low < high)) continue;
+                  const atLow = calculateCosts(profile, { ...base, indiaBrokerage: low }, shares, gridPrice(buy), gridPrice(sell));
+                  const atHigh = calculateCosts(profile, { ...base, indiaBrokerage: high }, shares, gridPrice(buy), gridPrice(sell));
+                  expect(atLow.ok).toBe(true);
+                  expect(atHigh.ok).toBe(true);
+                  if (atLow.ok && atHigh.ok) {
+                    const floor = 2 * (high - low);
+                    expect(atHigh.roundTripTotal - atLow.roundTripTotal).toBeGreaterThanOrEqual(floor * (1 - tolerance));
+                  }
+                  checked += 1;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBeLessThanOrEqual(2000);
+    },
+  );
+});
