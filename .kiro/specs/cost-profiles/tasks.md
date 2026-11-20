@@ -210,7 +210,7 @@ Standing rules for every task:
     - **Validates: Requirements 6.3, 6.5, 12.9**
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-- [ ] 12. Source scans
+- [x] 12. Source scans
   - [x] 12.1 Source scan: `tests/trade-checker/source-scan.test.ts`
     - List the files as the File_Listing_Rule in the standing rules says.
     - Scan every `.ts` file under `apps/trade-checker` (using `strip`, `specifiers` and `FORBIDDEN_GLOBALS` from `tests/helpers/scan.ts`, not edited) and report `<path>` or `<path>: <name>`: no import specifier that leaves the app folder or names `skeleton/src`; no `react` or `react-dom` import; no name in `FORBIDDEN_GLOBALS`; no `style` attribute; no `TODO`; none of `toFixed`, `toPrecision`, `toLocaleString`, `Intl.NumberFormat`, `parseFloat`, `parseInt`; no `Math.` use; no string literal that looks like a sentence (letters and a space). The sentence scan skips only the value of the `source` field in `fees/rates.ts`, by name and in that one file. In-memory cases: a sentence literal in another field of `rates.ts` (bad), a `source` value with spaces in `rates.ts` (clean), the same value in any other file (bad), a single-token message (clean), a message with a space (bad), plus one bad and one clean source for each other rule. Assert that the real scan read at least one file.
@@ -219,7 +219,7 @@ Standing rules for every task:
     - Verify: `npx vitest --run tests/trade-checker/source-scan.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
     - _Requirements: 1.4, 1.5, 1.8, 9.3, 11.1, 15.3_
 
-  - [ ] 12.2 Planning-word scan: `tests/trade-checker/planning-words.test.ts`
+  - [x] 12.2 Planning-word scan: `tests/trade-checker/planning-words.test.ts`
     - List the files as the File_Listing_Rule in the standing rules says.
     - Read the words from the existing word file `tests/private/banned-words.txt` (one word per line, case-insensitive substring match, ignoring blank lines, lines that start with `#`, and a leading byte order mark). Cover every file of `apps/trade-checker` and `tests/trade-checker` (not `.kiro`). Skip the word file and `.gitignore`. Report each hit as `<path>:<line>: <word>`. IF the word file is missing, the test skips and prints a clear message that tells the maintainer to create the file, and does not fail. No word is written into any file of this spec. In-memory cases use made-up words: one bad source, one clean source, and one case each for a comment line, a blank line and a leading byte order mark.
     - Fix any hit in earlier files.

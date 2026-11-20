@@ -419,6 +419,25 @@
         "chatSessionId": "sess_33e72125-fbd5-4b81-a542-17595c4da068",
         "timestamp": 1795182927787
       }
+    ],
+    "12.2 Planning-word scan: `tests/trade-checker/planning-words.test.ts`": [
+      {
+        "executionId": "8bbed884-ad0b-4e4e-ba92-4bf1a10e217c",
+        "chatSessionId": "sess_671f04b0-4bae-4255-ab83-135c94f47675",
+        "timestamp": 1795183293887
+      },
+      {
+        "executionId": "8bbed884-ad0b-4e4e-ba92-4bf1a10e217c",
+        "chatSessionId": "sess_671f04b0-4bae-4255-ab83-135c94f47675",
+        "timestamp": 1795183389734
+      }
+    ],
+    "12. Source scans": [
+      {
+        "executionId": "8bbed884-ad0b-4e4e-ba92-4bf1a10e217c",
+        "chatSessionId": "sess_671f04b0-4bae-4255-ab83-135c94f47675",
+        "timestamp": 1795183389840
+      }
     ]
   }
 }
