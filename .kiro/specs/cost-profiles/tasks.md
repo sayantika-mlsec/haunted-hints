@@ -95,8 +95,8 @@ Standing rules for every task:
     - Code-writing task: no requirement number, task number or "R7.3"-style label in any comment or test name, apart from the property tag.
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-- [ ] 6. Input checks
-  - [ ] 6.1 Create `validate-input.ts` with its tests
+- [x] 6. Input checks
+  - [x] 6.1 Create `validate-input.ts` with its tests
     - Create `apps/trade-checker/src/validate-input.ts`: `CheckedInput` and `checkInputs(profile, settings, shares, buyPrice, sellPrice)`, all `unknown` (decision e). One pass, in argument order: `profile-unknown` at `$.profile`; the `checkSettings` errors; `shares-invalid`; `buy-price-invalid` or, with a valid `shares`, `value-not-finite` at `$.buyPrice` when `shares × buyPrice` is not finite; `sell-price-invalid` or `value-not-finite` at `$.sellPrice`. A non-whole share count is valid. The function reads its arguments and writes nothing.
     - Create `tests/trade-checker/input-errors.test.ts` through `checkInputs`: each of the seven codes with at least one bad input; `shares-invalid` for `NaN`, `Infinity`, `-Infinity`, zero, a negative number and a string; the same bad values for both prices with their own codes; `value-not-finite` with a share count and a price whose product overflows, at the path of that price; `settings-invalid` for `null`, a number and an array; several bad arguments give all errors in the order profile, settings (field order), shares, buy price, sell price; the paths are exact; a fractional share count is accepted; arguments are not modified (compare a deep clone). Helper `makePosition({ profile, shares, buyPrice, sellPrice })` in `tests/trade-checker/helpers/position.ts`, required arguments only. Hand-worked comment: with a bad profile and a negative sell price the list is `profile-unknown` then `sell-price-invalid`.
     - Code-writing task: no requirement number, task number or "R7.3"-style label in any comment, test name or string.
