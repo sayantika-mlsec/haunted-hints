@@ -112,8 +112,8 @@ Standing rules for every task:
     - Verify: `npx vitest --run tests/trade-checker/india-costs.test.ts tests/trade-checker/rate-literals.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 8.2, 8.7, 12.2, 12.3, 12.5, 12.9, 15.1, 15.2_
 
-- [ ] 8. US charges
-  - [ ] 8.1 Create `us.ts` with its tests
+- [x] 8. US charges
+  - [x] 8.1 Create `us.ts` with its tests
     - Create `apps/trade-checker/src/us.ts`: `usLines(side, shares, price, value, settings)`. The buy Side has the commission line only. The sell Side has the commission, the SEC line from `secFeeDollars` and the FINRA line from `finraFeeDollars`, in that order, with the rates, minima and maxima read through `rateOf`. The SEC `basis` is the double product of shares and price, with `basisKind` `value`; the FINRA `basis` is the share count, with `basisKind` `shares`. `rateIds` as in the design table. No rounding outside the Rounding_Module.
     - Create `tests/trade-checker/us-costs.test.ts` through `usLines`, with hand-worked comments and string amounts through `money`: SEC fee at a sell value of 10,000 `"0.21"` (10,000 × 20.60 ÷ 1,000,000 = 0.206, up to 0.21), at 50,000 `"1.03"` and not `"1.04"`, at 100 `"0.01"`; FINRA fee at 1 share `"0.01"`, at 1,000 shares `"0.20"` (0.195 up to 0.20), at 100,000 shares `"9.79"`; no SEC or FINRA line on the buy Side; commission 5 (a test value) gives `"5.00"` on each Side; line order; `rateIds` and `basisKind`. Build positions from integers with `makePosition`, so no rate literal appears in test code.
     - Code-writing task: no requirement number, task number or "R7.3"-style label in any comment, test name or string.
