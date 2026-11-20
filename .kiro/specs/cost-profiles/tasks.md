@@ -192,7 +192,7 @@ Standing rules for every task:
     - **Validates: Requirements 5.2, 5.3, 5.4, 5.6, 5.10**
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-  - [ ] 11.9 Property 8: Inputs are not modified and the function is pure
+  - [x] 11.9 Property 8: Inputs are not modified and the function is pure
     - Add the test: for every valid Settings row and position of the grid, a deep clone of the arguments equals the arguments after the call, and two calls return deep-equal results.
     - **Property 8: Inputs are not modified and the function is pure**
     - **Validates: Requirements 4.3, 5.10**

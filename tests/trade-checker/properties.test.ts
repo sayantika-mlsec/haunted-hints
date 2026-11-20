@@ -446,3 +446,41 @@ describe("error order properties", () => {
     },
   );
 });
+
+describe("purity properties", () => {
+  it(
+    "Feature: cost-profiles, Property 8: Inputs are not modified and the function is pure",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+
+      for (const profile of PROFILES) {
+        for (const row of SETTINGS_ROWS) {
+          const settings = gridSettings(row);
+          for (const shares of SHARE_COUNTS) {
+            for (const buy of BUY_NUMERATORS) {
+              for (const sell of SELL_NUMERATORS) {
+                const buyPrice = gridPrice(buy);
+                const sellPrice = gridPrice(sell);
+                // All arguments are plain finite values, so a JSON round trip is a deep clone.
+                const before: unknown = JSON.parse(JSON.stringify([profile, settings, shares, buyPrice, sellPrice]));
+
+                const first = calculateCosts(profile, settings, shares, buyPrice, sellPrice);
+                expect([profile, settings, shares, buyPrice, sellPrice]).toEqual(before);
+
+                const second = calculateCosts(profile, settings, shares, buyPrice, sellPrice);
+                expect([profile, settings, shares, buyPrice, sellPrice]).toEqual(before);
+                expect(second).toEqual(first);
+                expect(first.ok).toBe(true);
+                checked += 1;
+              }
+            }
+          }
+        }
+      }
+
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBeLessThanOrEqual(2000);
+    },
+  );
+});
