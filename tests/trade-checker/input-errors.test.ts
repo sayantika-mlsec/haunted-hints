@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { calculateCosts } from "../../apps/trade-checker/src/costs";
 import { checkInputs } from "../../apps/trade-checker/src/validate-input";
 import { makePosition } from "./helpers/position";
 
@@ -127,5 +128,41 @@ describe("input checks", () => {
     runWith(makePosition(bad), settings);
     expect(JSON.stringify({ settings, bad })).toBe(before);
     expect({ settings, bad }).toEqual(copy);
+  });
+});
+
+describe("input errors through calculateCosts", () => {
+  const cases: readonly (readonly [string, unknown, unknown, unknown, unknown, unknown])[] = [
+    ["bad profile", "mars", GOOD_SETTINGS, 10, 100, 110],
+    ["null settings", "us-stock-etf", null, 10, 100, 110],
+    ["array settings", "us-stock-etf", [], 10, 100, 110],
+    ["bad setting", "us-stock-etf", { ...GOOD_SETTINGS, usCommission: -1 }, 10, 100, 110],
+    ["NaN shares", "us-stock-etf", GOOD_SETTINGS, Number.NaN, 100, 110],
+    ["zero buy price", "us-stock-etf", GOOD_SETTINGS, 10, 0, 110],
+    ["string sell price", "us-stock-etf", GOOD_SETTINGS, 10, 100, "x"],
+    ["overflowing value", "us-stock-etf", GOOD_SETTINGS, 1e200, 1e200, 1],
+    ["everything bad", "mars", { indiaBrokerage: -1 }, 0, -1, "x"],
+  ];
+
+  it("returns not ok with the same errors as checkInputs and never throws", () => {
+    for (const [, profile, settings, shares, buyPrice, sellPrice] of cases) {
+      const expected = checkInputs(profile, settings, shares, buyPrice, sellPrice);
+      expect(expected.ok).toBe(false);
+      const result = calculateCosts(profile, settings, shares, buyPrice, sellPrice);
+      expect(result.ok).toBe(false);
+      if (!result.ok && !expected.ok) {
+        expect(result.errors).toEqual(expected.errors);
+      }
+    }
+  });
+
+  it("does not throw for the bad values of the earlier cases", () => {
+    for (const bad of BAD_NUMBERS) {
+      expect(() => calculateCosts("us-stock-etf", GOOD_SETTINGS, bad, bad, bad)).not.toThrow();
+    }
+  });
+
+  it("takes exactly five parameters", () => {
+    expect(calculateCosts.length).toBe(5);
   });
 });

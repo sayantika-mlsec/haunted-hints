@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { displayNumber } from "skeleton";
-import type { ChargeLine } from "../../apps/trade-checker/src/costs";
+import { calculateCosts, type ChargeLine } from "../../apps/trade-checker/src/costs";
 import { indiaLines } from "../../apps/trade-checker/src/india";
 import type { Settings } from "../../apps/trade-checker/src/settings";
 
@@ -14,6 +14,7 @@ const SELL_VALUE = 440000;
 
 const ZERO_SETTINGS: Settings = { indiaBrokerage: 0, indiaDpCharge: 0, usCommission: 0 };
 const TEST_SETTINGS: Settings = { indiaBrokerage: 20, indiaDpCharge: 20, usCommission: 0 };
+const TEST_SETTINGS_DP_ONLY: Settings = { indiaBrokerage: 0, indiaDpCharge: 20, usCommission: 0 };
 
 function lineOf(lines: ChargeLine[], charge: string): ChargeLine {
   const found = lines.find((line) => line.charge === charge);
@@ -233,5 +234,51 @@ describe("India line order, rate ids and basis", () => {
     const sell = indiaLines("india-etf-delivery", "sell", SELL_VALUE, TEST_SETTINGS);
     expect(sell[5]!.basisKind).toBe("orders");
     expect(sell[5]!.basis).toBe(1);
+  });
+});
+
+describe("India round trip through calculateCosts", () => {
+  function sumOfCharge(lines: readonly ChargeLine[], charge: string): number {
+    let total = 0;
+    for (const line of lines) {
+      if (line.charge === charge) {
+        total += line.amount;
+      }
+    }
+    return total;
+  }
+
+  it("fixture: 400 shares bought at 1,000 and sold at 1,100", () => {
+    // STT: 400,000 × 0.1% = 400 and 440,000 × 0.1% = 440, so 840
+    // exchange: (400,000 + 440,000) × 0.00307% = 25.788
+    // SEBI: 840,000 × 0.0001% = 0.84
+    // GST: 18% × (0 + 25.788 + 0.84) = 4.79304
+    // stamp: 400,000 × 0.015% = 60
+    // total: 840 + 25.788 + 0.84 + 4.79304 + 60 = 931.42104
+    const result = calculateCosts("india-stock-delivery", ZERO_SETTINGS, 400, 1000, 1100);
+    if (!result.ok) {
+      throw new Error("expected-ok");
+    }
+    expect(money(sumOfCharge(result.lines, "stt"))).toBe("840.00");
+    expect(money(sumOfCharge(result.lines, "exchange-txn"))).toBe("25.79");
+    expect(money(sumOfCharge(result.lines, "sebi-fee"))).toBe("0.84");
+    expect(money(sumOfCharge(result.lines, "gst"))).toBe("4.79");
+    expect(money(sumOfCharge(result.lines, "stamp-duty"))).toBe("60.00");
+    expect(money(result.roundTripTotal)).toBe("931.42");
+    expect(displayNumber(result.roundTripTotal, 5)).toBe("931.42104");
+  });
+
+  it("DP charge from the setting is one flat sell line", () => {
+    // Setting 20 gives one DP line of 20 on the sell side and none on the buy side.
+    // Round trip with the fixture: 931.42104 + 20 = 951.42104, shown as 951.42.
+    const result = calculateCosts("india-stock-delivery", TEST_SETTINGS_DP_ONLY, 400, 1000, 1100);
+    if (!result.ok) {
+      throw new Error("expected-ok");
+    }
+    const dp = result.lines.filter((line) => line.charge === "dp-charge");
+    expect(dp).toHaveLength(1);
+    expect(dp[0]!.side).toBe("sell");
+    expect(money(dp[0]!.amount)).toBe("20.00");
+    expect(money(result.roundTripTotal)).toBe("951.42");
   });
 });

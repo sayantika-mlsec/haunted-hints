@@ -1,5 +1,8 @@
 import type { Side } from "../fees/types";
 import type { CostError } from "./errors";
+import { indiaLines } from "./india";
+import { usLines } from "./us";
+import { checkInputs } from "./validate-input";
 
 export type ChargeId =
   | "brokerage"
@@ -33,3 +36,53 @@ export type CostResult =
       readonly roundTripTotal: number;
     }
   | { readonly ok: false; readonly errors: readonly CostError[] };
+
+// Scope: the result covers the listed charge lines only. It leaves out the
+// spread, slippage, exchange access fees, currency conversion and tax
+// collected at source. India lines are not rounded one by one, so a contract
+// note can differ by a paisa.
+//
+// Each side total adds that side's line amounts from 0 in line order. The
+// round trip total is the buy side total plus the sell side total.
+export function calculateCosts(
+  profile: unknown,
+  settings: unknown,
+  shares: unknown,
+  buyPrice: unknown,
+  sellPrice: unknown,
+): CostResult {
+  const checked = checkInputs(profile, settings, shares, buyPrice, sellPrice);
+  if (!checked.ok) {
+    return { ok: false, errors: checked.errors };
+  }
+  const input = checked.input;
+  const buyValue = input.shares * input.buyPrice;
+  const sellValue = input.shares * input.sellPrice;
+
+  let buyLines: ChargeLine[];
+  let sellLines: ChargeLine[];
+  if (input.profile === "us-stock-etf") {
+    buyLines = usLines("buy", input.shares, input.buyPrice, buyValue, input.settings);
+    sellLines = usLines("sell", input.shares, input.sellPrice, sellValue, input.settings);
+  } else {
+    buyLines = indiaLines(input.profile, "buy", buyValue, input.settings);
+    sellLines = indiaLines(input.profile, "sell", sellValue, input.settings);
+  }
+
+  let buySideTotal = 0;
+  for (const line of buyLines) {
+    buySideTotal += line.amount;
+  }
+  let sellSideTotal = 0;
+  for (const line of sellLines) {
+    sellSideTotal += line.amount;
+  }
+
+  return {
+    ok: true,
+    lines: [...buyLines, ...sellLines],
+    buySideTotal,
+    sellSideTotal,
+    roundTripTotal: buySideTotal + sellSideTotal,
+  };
+}
