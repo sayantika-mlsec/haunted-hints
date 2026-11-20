@@ -340,6 +340,18 @@
         "chatSessionId": "sess_918828cb-7473-45e5-9f71-ffb2c6fdd8eb",
         "timestamp": 1795179830378
       }
+    ],
+    "11.7 Property 6: Bad input gives its code and nothing else is returned": [
+      {
+        "executionId": "fb6d1a85-433a-4e2f-8dde-fe5c849c820f",
+        "chatSessionId": "sess_9b6b59a2-1c1b-4785-be9b-4890e62f8211",
+        "timestamp": 1795180085094
+      },
+      {
+        "executionId": "fb6d1a85-433a-4e2f-8dde-fe5c849c820f",
+        "chatSessionId": "sess_9b6b59a2-1c1b-4785-be9b-4890e62f8211",
+        "timestamp": 1795180193698
+      }
     ]
   }
 }

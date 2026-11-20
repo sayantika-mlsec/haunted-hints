@@ -5,7 +5,7 @@ import { calculateCosts } from "../../apps/trade-checker/src/costs";
 import { PROFILES } from "../../apps/trade-checker/fees/types";
 import { RATE_ENTRIES } from "../../apps/trade-checker/fees/rates";
 import { rateId, rateOf } from "../../apps/trade-checker/src/rate-lookup";
-import { BUY_NUMERATORS, SELL_NUMERATORS, SETTINGS_ROWS, SHARE_COUNTS, gridPrice, gridSettings } from "./helpers/grids";
+import { BAD_NUMBERS, BUY_NUMERATORS, SELL_NUMERATORS, SETTINGS_ROWS, SHARE_COUNTS, gridPrice, gridSettings } from "./helpers/grids";
 
 // Grid operands: an integer numerator divided by a power of ten. The text of
 // each operand uses an exponent where the shortest form does ("1e-7", "1e21").
@@ -310,6 +310,51 @@ describe("sell price properties", () => {
 
       expect(checked).toBeGreaterThan(0);
       expect(checked).toBe(1728);
+    },
+  );
+});
+
+describe("bad input properties", () => {
+  it(
+    "Feature: cost-profiles, Property 6: Bad input gives its code and nothing else is returned",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+      const goodShares = 7;
+      const goodBuy = gridPrice(9);
+      const goodSell = gridPrice(11);
+      const targets = [
+        { code: "shares-invalid", path: "$.shares" },
+        { code: "buy-price-invalid", path: "$.buyPrice" },
+        { code: "sell-price-invalid", path: "$.sellPrice" },
+      ] as const;
+
+      for (const profile of PROFILES) {
+        for (const row of SETTINGS_ROWS) {
+          const settings = gridSettings(row);
+          for (const bad of BAD_NUMBERS) {
+            for (const target of targets) {
+              const shares = target.path === "$.shares" ? bad : goodShares;
+              const buy = target.path === "$.buyPrice" ? bad : goodBuy;
+              const sell = target.path === "$.sellPrice" ? bad : goodSell;
+              const result = calculateCosts(profile, settings, shares, buy, sell);
+              expect(result.ok).toBe(false);
+              if (!result.ok) {
+                expect(result.errors).toEqual([{ code: target.code, path: target.path }]);
+                expect(Object.keys(result)).toEqual(["ok", "errors"]);
+                expect("lines" in result).toBe(false);
+                expect("buySideTotal" in result).toBe(false);
+                expect("sellSideTotal" in result).toBe(false);
+                expect("roundTripTotal" in result).toBe(false);
+              }
+              checked += 1;
+            }
+          }
+        }
+      }
+
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBeLessThanOrEqual(2000);
     },
   );
 });

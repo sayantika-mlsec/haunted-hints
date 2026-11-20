@@ -180,7 +180,7 @@ Standing rules for every task:
     - **Validates: Requirements 8.6, 12.8, 13.7**
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-  - [ ] 11.7 Property 6: Bad input gives its code and nothing else is returned
+  - [x] 11.7 Property 6: Bad input gives its code and nothing else is returned
     - Add the test: for every Profile and Settings row, and each value of `BAD_NUMBERS` in place of `shares`, `buyPrice` or `sellPrice`, the result is `ok: false`, holds the matching code (`shares-invalid`, `buy-price-invalid`, `sell-price-invalid`) at the matching path, and has no lines and no totals.
     - **Property 6: Bad input gives its code and nothing else is returned**
     - **Validates: Requirements 5.2, 5.3, 5.7, 5.8, 13.8**
