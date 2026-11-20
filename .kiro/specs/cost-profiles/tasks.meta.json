@@ -100,6 +100,38 @@
         "chatSessionId": "sess_ff6b6154-09a0-427e-b8e9-35b05c331681",
         "timestamp": 1795159553252
       }
+    ],
+    "5.2 Rounding-calls scan: `tests/trade-checker/rounding-scan.test.ts`": [
+      {
+        "executionId": "58d36de3-f021-460d-b6c0-7ccec8214c78",
+        "chatSessionId": "sess_24633215-aca6-4f0c-814d-d456741cb9cd",
+        "timestamp": 1795159936032
+      },
+      {
+        "executionId": "58d36de3-f021-460d-b6c0-7ccec8214c78",
+        "chatSessionId": "sess_24633215-aca6-4f0c-814d-d456741cb9cd",
+        "timestamp": 1795160047574
+      },
+      {
+        "executionId": "0e554504-b5b5-4c59-b221-997f25b1416a",
+        "chatSessionId": "sess_24633215-aca6-4f0c-814d-d456741cb9cd",
+        "timestamp": 1795160238848
+      },
+      {
+        "executionId": "0e554504-b5b5-4c59-b221-997f25b1416a",
+        "chatSessionId": "sess_24633215-aca6-4f0c-814d-d456741cb9cd",
+        "timestamp": 1795160335130
+      },
+      {
+        "executionId": "c1de3a46-aba3-4022-961f-5ebea5710a9f",
+        "chatSessionId": "sess_24633215-aca6-4f0c-814d-d456741cb9cd",
+        "timestamp": 1795160438550
+      },
+      {
+        "executionId": "c1de3a46-aba3-4022-961f-5ebea5710a9f",
+        "chatSessionId": "sess_24633215-aca6-4f0c-814d-d456741cb9cd",
+        "timestamp": 1795160489933
+      }
     ]
   }
 }

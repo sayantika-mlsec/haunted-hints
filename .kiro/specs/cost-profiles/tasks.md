@@ -74,9 +74,9 @@ Standing rules for every task:
     - Verify: `npx vitest --run tests/trade-checker/rounding.test.ts tests/trade-checker/rate-literals.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
     - _Requirements: 7.3, 7.4, 7.6, 7.7, 9.3, 12.6_
 
-  - [ ] 5.2 Rounding-calls scan: `tests/trade-checker/rounding-scan.test.ts`
+  - [x] 5.2 Rounding-calls scan: `tests/trade-checker/rounding-scan.test.ts`
     - List the files as the File_Listing_Rule in the standing rules says.
-    - Use `scanBannedCalls` from `tests/helpers/scan.ts` (not edited) on every `.ts` file under `apps/trade-checker/src`, including `rounding.ts`, and fail on any hit. No file is exempt. Assert that at least one file was scanned. In-memory cases: one bad source with `Math.ceil`, one with `toFixed`, one clean source with BigInt arithmetic.
+    - Use `scanBannedCalls` from `tests/helpers/scan.ts` (not edited) on every `.ts` file under `apps/trade-checker/src`, including `rounding.ts`, and fail on any hit. No file is exempt. Also fail on any `Math.` call in those files, with a local check in the same test file, because `scanBannedCalls` bans only `Math.round`, `Math.floor` and `Math.ceil`. Assert that at least one file was scanned. In-memory cases: one bad source with `Math.ceil`, one with `toFixed`, one with `Math.trunc`, one with a bare `Number(`, one clean source with BigInt arithmetic, one clean source that calls `isFiniteNumber(`.
     - Code-writing task: no requirement number, task number or "R7.3"-style label in any comment, test name or string.
     - Verify: `npx vitest --run tests/trade-checker/rounding-scan.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
     - _Requirements: 7.7, 9.3, 14.3_
