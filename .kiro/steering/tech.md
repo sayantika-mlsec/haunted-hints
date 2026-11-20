@@ -27,9 +27,10 @@
 - Fee rates live in data files, never hard-coded inside logic.
 - Every rate has a source URL and a date checked.
 - India profiles use Zerodha charges plus statutory charges. The US profile uses a generic commission-free broker plus SEC fee and FINRA TAF.
-- Only add a rate that has been verified from an official source. Never guess a rate.
-- If a rate is not verified, store it as an explicit placeholder (e.g. `{ "status": "unverified" }`), never as a number.
-- A placeholder is never used in a calculation. If any rate a calculation needs is a placeholder, the app shows "rate not verified" for that result instead of a number.
+- Only add a rate that has been checked against an official source. Never guess a rate.
+- Every rate has one of three statuses: `confirmed`, `partly-confirmed` or `assumed`.
+- No placeholder is allowed. Every rate is stored as a number.
+- Every entry that is not `confirmed` is listed in the Assumptions_List.
 - A test fails while any placeholder remains in any fee data file.
 
 ## Text and language

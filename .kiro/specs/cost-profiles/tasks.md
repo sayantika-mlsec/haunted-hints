@@ -232,8 +232,8 @@ Standing rules for every task:
   - Both `npm test` and the root typecheck must pass.
   - _Requirements: 14.7, 14.8_
 
-- [ ] 14. Steering edit (last task)
-  - [ ] 14.1 Replace the placeholder rule in `.kiro/steering/tech.md`
+- [x] 14. Steering edit (last task)
+  - [x] 14.1 Replace the placeholder rule in `.kiro/steering/tech.md`
     - Edit only the section "Fee data" of `.kiro/steering/tech.md`. Replace the rules that store an unverified rate as a placeholder, that forbid a placeholder in a calculation, that show "rate not verified", and that fail a test while a placeholder remains, with the three-status rule: every rate is `confirmed`, `partly-confirmed` or `assumed`; no placeholder is allowed; every entry that is not `confirmed` is in the Assumptions_List; and a test fails while any placeholder remains in any fee data file. Leave every other rule of the file unchanged. No other file is edited.
     - This task starts only after every other task is complete and `npm test` is green.
     - Verify: `npm run typecheck`, then `npm test` from the root. Both must pass.
