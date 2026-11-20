@@ -211,7 +211,7 @@ Standing rules for every task:
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
 - [ ] 12. Source scans
-  - [ ] 12.1 Source scan: `tests/trade-checker/source-scan.test.ts`
+  - [x] 12.1 Source scan: `tests/trade-checker/source-scan.test.ts`
     - List the files as the File_Listing_Rule in the standing rules says.
     - Scan every `.ts` file under `apps/trade-checker` (using `strip`, `specifiers` and `FORBIDDEN_GLOBALS` from `tests/helpers/scan.ts`, not edited) and report `<path>` or `<path>: <name>`: no import specifier that leaves the app folder or names `skeleton/src`; no `react` or `react-dom` import; no name in `FORBIDDEN_GLOBALS`; no `style` attribute; no `TODO`; none of `toFixed`, `toPrecision`, `toLocaleString`, `Intl.NumberFormat`, `parseFloat`, `parseInt`; no `Math.` use; no string literal that looks like a sentence (letters and a space). The sentence scan skips only the value of the `source` field in `fees/rates.ts`, by name and in that one file. In-memory cases: a sentence literal in another field of `rates.ts` (bad), a `source` value with spaces in `rates.ts` (clean), the same value in any other file (bad), a single-token message (clean), a message with a space (bad), plus one bad and one clean source for each other rule. Assert that the real scan read at least one file.
     - Fix any hit in earlier files. The scan is not weakened to make a file pass.
