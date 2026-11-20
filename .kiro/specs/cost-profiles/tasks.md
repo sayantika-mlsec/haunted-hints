@@ -142,7 +142,7 @@ Standing rules for every task:
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 11.1, 11.2, 11.6, 15.1_
 
 - [ ] 11. Property tests for the Cost_Function
-  - [ ] 11.1 Grids, helpers and the grid guard
+  - [x] 11.1 Grids, helpers and the grid guard
     - Create `tests/trade-checker/helpers/grids.ts` as in the design: `PRICE_DIVISOR` 4, `SETTING_DIVISOR` 2, `SHARE_COUNTS`, `BUY_NUMERATORS`, `SELL_NUMERATORS`, `SETTINGS_ROWS`, `BAD_NUMBERS`, and the helpers `gridPrice(numerator)` and `gridSettings(row)`, required arguments only. Grid constants are integer literals. A fractional value is made by dividing an integer by a named divisor, never written as a decimal literal.
     - Extend `tests/trade-checker/helpers/position.ts` if needed (required arguments only).
     - Add to `tests/trade-checker/rate-literals.test.ts` the grid guard: it reads every value from the Rate_File and asserts that no grid constant (the two divisors and every list member) equals one, except 0 and 1, with a message that names the constant.

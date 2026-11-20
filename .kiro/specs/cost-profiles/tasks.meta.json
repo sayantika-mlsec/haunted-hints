@@ -258,6 +258,28 @@
         "chatSessionId": "sess_95f9fe19-49d4-434d-a3d8-debb049e893d",
         "timestamp": 1795163344423
       }
+    ],
+    "11.1 Grids, helpers and the grid guard": [
+      {
+        "executionId": "449fcbee-2ce3-4606-89cf-80f41f24f28c",
+        "chatSessionId": "sess_5fcb4933-fc81-4a4c-8075-468944950a2e",
+        "timestamp": 1795167871692
+      },
+      {
+        "executionId": "449fcbee-2ce3-4606-89cf-80f41f24f28c",
+        "chatSessionId": "sess_5fcb4933-fc81-4a4c-8075-468944950a2e",
+        "timestamp": 1795168061585
+      },
+      {
+        "executionId": "62f3152f-023f-482f-97df-5ec99ee17619",
+        "chatSessionId": "sess_5fcb4933-fc81-4a4c-8075-468944950a2e",
+        "timestamp": 1795168339185
+      },
+      {
+        "executionId": "62f3152f-023f-482f-97df-5ec99ee17619",
+        "chatSessionId": "sess_5fcb4933-fc81-4a4c-8075-468944950a2e",
+        "timestamp": 1795168440674
+      }
     ]
   }
 }

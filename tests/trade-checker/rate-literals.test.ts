@@ -3,6 +3,17 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { RATE_ENTRIES } from "../../apps/trade-checker/fees/rates";
 import { strip, walkFiles } from "../helpers/scan";
+import {
+  BAD_NUMBERS,
+  BUY_NUMERATORS,
+  PRICE_DIVISOR,
+  SELL_NUMERATORS,
+  SETTINGS_ROWS,
+  SETTING_DIVISOR,
+  SHARE_COUNTS,
+  gridPrice,
+  gridSettings,
+} from "./helpers/grids";
 
 // Rate_Literal_Scan: a rate value may be written as a number only in
 // fees/rates.ts (and in the one table test). Comments and string bodies are
@@ -100,5 +111,43 @@ describe("Rate_Literal_Scan on the real files", () => {
     for (const f of appFiles) hits.push(...scanRateLiterals(`apps/trade-checker/${f}`, readFileSync(appDir + f, "utf8"), RATE_VALUES));
     for (const f of testFiles) hits.push(...scanRateLiterals(`tests/trade-checker/${f}`, readFileSync(testDir + f, "utf8"), RATE_VALUES));
     expect(hits).toEqual([]);
+  });
+});
+
+describe("grid-guard", () => {
+  // Every value in the Rate_File, except 0 and 1.
+  const rateValues = new Set<number>(RATE_ENTRIES.map((e) => e.value as number).filter((v) => v !== 0 && v !== 1));
+
+  const constants: ReadonlyArray<readonly [string, readonly unknown[]]> = [
+    ["PRICE_DIVISOR", [PRICE_DIVISOR]],
+    ["SETTING_DIVISOR", [SETTING_DIVISOR]],
+    ["SHARE_COUNTS", SHARE_COUNTS],
+    ["BUY_NUMERATORS", BUY_NUMERATORS],
+    ["SELL_NUMERATORS", SELL_NUMERATORS],
+    ["SETTINGS_ROWS", SETTINGS_ROWS.flat()],
+    ["BAD_NUMBERS", BAD_NUMBERS],
+  ];
+
+  it("reads at least one rate value to compare against", () => {
+    expect(rateValues.size).toBeGreaterThan(0);
+  });
+
+  for (const [name, members] of constants) {
+    it(`${name} holds no rate value`, () => {
+      const clashes = members.filter((m) => typeof m === "number" && rateValues.has(m));
+      expect(clashes, `${name} equals a rate value: ${clashes.join(", ")}`).toEqual([]);
+    });
+  }
+
+  it("grid prices hold no rate value", () => {
+    const prices = [...BUY_NUMERATORS, ...SELL_NUMERATORS].map((n) => gridPrice(n));
+    const clashes = prices.filter((p) => rateValues.has(p));
+    expect(clashes, `grid prices equal a rate value: ${clashes.join(", ")}`).toEqual([]);
+  });
+
+  it("grid settings hold no rate value", () => {
+    const fields = SETTINGS_ROWS.flatMap((row) => Object.values(gridSettings(row)) as unknown[]);
+    const clashes = fields.filter((f) => typeof f === "number" && rateValues.has(f));
+    expect(clashes, `grid settings equal a rate value: ${clashes.join(", ")}`).toEqual([]);
   });
 });
