@@ -328,6 +328,18 @@
         "chatSessionId": "sess_1b44c09e-525b-45ae-b54d-c6a950eeb403",
         "timestamp": 1795179116060
       }
+    ],
+    "11.6 Property 5: Changing only the sell price leaves the buy side unchanged": [
+      {
+        "executionId": "0c2d42f0-e712-4517-bb6c-7cc06e213ca4",
+        "chatSessionId": "sess_918828cb-7473-45e5-9f71-ffb2c6fdd8eb",
+        "timestamp": 1795179701020
+      },
+      {
+        "executionId": "0c2d42f0-e712-4517-bb6c-7cc06e213ca4",
+        "chatSessionId": "sess_918828cb-7473-45e5-9f71-ffb2c6fdd8eb",
+        "timestamp": 1795179830378
+      }
     ]
   }
 }

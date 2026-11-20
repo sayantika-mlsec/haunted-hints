@@ -274,3 +274,42 @@ describe("total properties", () => {
     },
   );
 });
+
+describe("sell price properties", () => {
+  it(
+    "Feature: cost-profiles, Property 5: Changing only the sell price leaves the buy side unchanged",
+    { timeout: 120_000 },
+    () => {
+      let checked = 0;
+      const flat = new Set<string>(["brokerage", "commission", "dp-charge"]);
+
+      for (const profile of PROFILES) {
+        for (const row of SETTINGS_ROWS) {
+          const settings = gridSettings(row);
+          for (const shares of SHARE_COUNTS) {
+            for (const buy of BUY_NUMERATORS) {
+              // Unordered pairs of the sell prices: each pair is taken once.
+              for (let i = 0; i < SELL_NUMERATORS.length; i += 1) {
+                for (let j = i + 1; j < SELL_NUMERATORS.length; j += 1) {
+                  const a = calculateCosts(profile, settings, shares, gridPrice(buy), gridPrice(SELL_NUMERATORS[i] as number));
+                  const b = calculateCosts(profile, settings, shares, gridPrice(buy), gridPrice(SELL_NUMERATORS[j] as number));
+                  expect(a.ok).toBe(true);
+                  expect(b.ok).toBe(true);
+                  if (a.ok && b.ok) {
+                    expect(a.lines.filter((line) => line.side === "buy")).toEqual(b.lines.filter((line) => line.side === "buy"));
+                    expect(a.buySideTotal).toBe(b.buySideTotal);
+                    expect(a.lines.filter((line) => flat.has(line.charge))).toEqual(b.lines.filter((line) => flat.has(line.charge)));
+                  }
+                  checked += 1;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      expect(checked).toBeGreaterThan(0);
+      expect(checked).toBe(1728);
+    },
+  );
+});

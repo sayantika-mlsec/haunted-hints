@@ -174,7 +174,7 @@ Standing rules for every task:
     - **Validates: Requirements 8.3, 8.4, 12.7, 13.6**
     - Verify: `npx vitest --run tests/trade-checker/properties.test.ts`, then `npm run typecheck`, then `npm test`. Both must pass.
 
-  - [ ] 11.6 Property 5: Changing only the sell price leaves the buy side unchanged
+  - [x] 11.6 Property 5: Changing only the sell price leaves the buy side unchanged
     - Add the test over every Profile, Settings row, buy price and unordered pair of sell prices of the grid (3 Profiles × 3 Settings rows × 8 share counts × 4 buy prices × 6 unordered pairs of the 4 sell prices = 1,728 cases). Ordered pairs would give 3,456 cases, which is over the 2,000-case limit, so the grid uses unordered pairs. The two results have equal buy lines and equal `buySideTotal`, and the brokerage, commission and DP lines are equal across the two sell prices.
     - **Property 5: Changing only the sell price leaves the buy side unchanged**
     - **Validates: Requirements 8.6, 12.8, 13.7**
