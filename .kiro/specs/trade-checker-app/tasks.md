@@ -89,7 +89,7 @@ Conventions used in every task:
     - Tests that must pass: `warnings.test.ts`, `source-scan.test.ts`, `rounding-scan.test.ts`.
     - _Requirements: 7.3 to 7.9, 12.1, 12.4, 12.6_
 
-  - [ ] 2.9 `currency.ts`
+  - [x] 2.9 `currency.ts`
     - Create `apps/trade-checker/src/currency.ts` with `CURRENCY_SYMBOL` (₹, ₹, $), `CURRENCY_KEY` (`trade.currency.inr`, `trade.currency.usd`) and `ASSUMPTION_APPLIES(profile)`. Add the two currency keys to `trade-keys.ts`.
     - Create `tests/trade-checker/currency.test.ts`: symbols, key mapping, `ASSUMPTION_APPLIES` returns only keys that exist in `ASSUMPTIONS` (rate items whose id starts with the Profile id, plus the three rule items for their Profiles).
     - Tests that must pass: `currency.test.ts`, `trade-keys.test.ts`, `assumptions.test.ts`, `source-scan.test.ts`.

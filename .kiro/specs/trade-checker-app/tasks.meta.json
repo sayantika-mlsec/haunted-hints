@@ -198,6 +198,28 @@
         "chatSessionId": "sess_a70b8406-ecc6-48cf-b0ef-eaddea569268",
         "timestamp": 1795274971270
       }
+    ],
+    "2.9 `currency.ts`": [
+      {
+        "executionId": "99fa98be-fc7c-4f33-8fd6-81cb6b9c4f7a",
+        "chatSessionId": "sess_909b0bad-44ed-47a9-866d-cc948cd29ba4",
+        "timestamp": 1795275690700
+      },
+      {
+        "executionId": "99fa98be-fc7c-4f33-8fd6-81cb6b9c4f7a",
+        "chatSessionId": "sess_909b0bad-44ed-47a9-866d-cc948cd29ba4",
+        "timestamp": 1795275790070
+      },
+      {
+        "executionId": "6a69f47d-e5a7-4593-b61f-d5aeab1aa178",
+        "chatSessionId": "sess_909b0bad-44ed-47a9-866d-cc948cd29ba4",
+        "timestamp": 1795275978532
+      },
+      {
+        "executionId": "6a69f47d-e5a7-4593-b61f-d5aeab1aa178",
+        "chatSessionId": "sess_909b0bad-44ed-47a9-866d-cc948cd29ba4",
+        "timestamp": 1795276101663
+      }
     ]
   }
 }
