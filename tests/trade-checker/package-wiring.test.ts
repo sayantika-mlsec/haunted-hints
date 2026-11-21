@@ -19,9 +19,17 @@ describe("apps/trade-checker/package.json", () => {
     expect(appPackage["type"]).toBe("module");
   });
 
-  it("depends only on skeleton and has no devDependencies", () => {
-    expect(Object.keys(appPackage["dependencies"] as Record<string, string>)).toEqual(["skeleton"]);
-    expect("devDependencies" in appPackage).toBe(false);
+  it("depends on skeleton, react and react-dom, with vite as the only devDependency", () => {
+    expect(Object.keys(appPackage["dependencies"] as Record<string, string>).sort()).toEqual([
+      "react",
+      "react-dom",
+      "skeleton",
+    ]);
+    expect(Object.keys(appPackage["devDependencies"] as Record<string, string>)).toEqual(["vite"]);
+  });
+
+  it("has the dev, build and preview scripts", () => {
+    expect(appPackage["scripts"]).toEqual({ dev: "vite", build: "vite build", preview: "vite preview" });
   });
 });
 
@@ -49,6 +57,11 @@ describe("root package.json", () => {
     expect(scripts["typecheck"]).toContain("-p apps/trade-checker");
     expect(scripts["typecheck"]).toContain("-p apps/physics");
   });
+
+  it("type-checks the trade-checker ui folder", () => {
+    const scripts = readJson(`${repoRoot}package.json`)["scripts"] as Record<string, string>;
+    expect(scripts["typecheck"]).toContain("-p apps/trade-checker/ui");
+  });
 });
 
 describe("package-lock.json", () => {
@@ -62,8 +75,13 @@ describe("package-lock.json", () => {
     expect(Object.keys(packages)).toContain("node_modules/trade-checker");
   });
 
-  it("records only skeleton as a dependency of the workspace", () => {
+  it("records skeleton, react and react-dom as dependencies and vite as the devDependency of the workspace", () => {
     const entry = packages["apps/trade-checker"] as Record<string, unknown>;
-    expect(Object.keys(entry["dependencies"] as Record<string, string>)).toEqual(["skeleton"]);
+    expect(Object.keys(entry["dependencies"] as Record<string, string>).sort()).toEqual([
+      "react",
+      "react-dom",
+      "skeleton",
+    ]);
+    expect(Object.keys(entry["devDependencies"] as Record<string, string>)).toEqual(["vite"]);
   });
 });

@@ -16,7 +16,7 @@ Conventions used in every task:
 ## Tasks
 
 - [ ] 1. Package wiring and the UI folder shell
-  - [ ] 1.1 Wire react, react-dom, vite and the `ui` folder
+  - [x] 1.1 Wire react, react-dom, vite and the `ui` folder
     - Change `apps/trade-checker/package.json`: add dependencies `react` and `react-dom` and devDependency `vite`. Copy the version ranges from `apps/physics/package.json` exactly. Add scripts `dev` (`vite`), `build` (`vite build`), `preview` (`vite preview`).
     - Run `npm install` to regenerate `package-lock.json`. Never edit the lock by hand. If `npm install` fails, report the error and stop.
     - Create `apps/trade-checker/ui/tsconfig.json`: extends `../tsconfig.json`, `jsx` `react-jsx`, `lib` `["ES2022", "DOM"]`, includes `./**/*.ts` and `./**/*.tsx`.

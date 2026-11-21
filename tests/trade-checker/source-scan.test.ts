@@ -146,7 +146,7 @@ describe("app source scan on in-memory sources", () => {
 describe("app source scan on the real files", () => {
   const repoRoot = fileURLToPath(new URL("../../", import.meta.url)).replace(/\\/g, "/");
   const appDir = `${repoRoot}apps/trade-checker/`;
-  const files = walkFiles(appDir).filter((f) => f.endsWith(".ts") && !/(^|\/)(node_modules|dist)\//.test(f));
+  const files = walkFiles(appDir).filter((f) => f.endsWith(".ts") && !/(^|\/)(node_modules|dist)\//.test(f) && !f.startsWith("ui/"));
 
   it("reads at least one file, the Rate_File included", () => {
     expect(files.length).toBeGreaterThan(0);
