@@ -58,7 +58,7 @@ Conventions used in every task:
     - Tests that must pass: `check-trade.test.ts`, `source-scan.test.ts`, `rounding-scan.test.ts`.
     - _Requirements: 2.2 to 2.9, 2.12, 3.2, 3.8, 3.9, 7.2, 8.2, 12.3, 12.6_
 
-  - [ ] 2.4 `shares.ts`
+  - [x] 2.4 `shares.ts`
     - Create `apps/trade-checker/src/shares.ts` with `computeShares` and `zeroSharesView`: `riskShares` and `affordableShares` by `floorDivide` on exact decimals, the smaller one wins, override wins when set, `value-too-large` above 9007199254740991 with path `$.account`.
     - Create `tests/trade-checker/shares.test.ts`: hand-worked example where the affordable limit is smaller, the Fixture shares (risk amount 500,000 × 1% = 5,000, per share 50, riskShares 100, affordable 500, Shares 100), zero shares with each cause and with both causes, an override is used as given, a share count above 9007199254740991 gives the code `value-too-large` with the path `$.account`. **Property 3** (both limits respected, `Shares + 1` breaks one, floors equal a BigInt reference).
     - Tests that must pass: `shares.test.ts`, `source-scan.test.ts`, `rounding-scan.test.ts`.
