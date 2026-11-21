@@ -83,7 +83,7 @@ Conventions used in every task:
     - Tests that must pass: `edge.test.ts`, `source-scan.test.ts`.
     - _Requirements: 5.5, 5.6, 8.3, 8.4, 12.1, 12.6_
 
-  - [ ] 2.8 `warnings.ts`
+  - [x] 2.8 `warnings.ts`
     - Create `apps/trade-checker/src/warnings.ts` with `evaluateWarnings`: Warnings 1 and 4 by `compareDecimal` cross-multiplication, Warnings 2, 3, 5 by doubles with no rounding, strict comparison, `observed` is the compared double.
     - Create `tests/trade-checker/warnings.test.ts`: the Fixture (Warnings 1, 2, 4, 5 do not fire, Warning 3 fires; observed 1%, 2.33%, 20%, 4.35% through `displayNumber`); each Warning just below, exactly at, and just above its threshold; the 2%-of-account decimal case for Warnings 1 and 4; for Warnings 2, 3, 5 the threshold set equal to the returned `observed` does not fire. **Property 9**.
     - Tests that must pass: `warnings.test.ts`, `source-scan.test.ts`, `rounding-scan.test.ts`.

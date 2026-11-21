@@ -220,6 +220,28 @@
         "chatSessionId": "sess_909b0bad-44ed-47a9-866d-cc948cd29ba4",
         "timestamp": 1795276101663
       }
+    ],
+    "2.8 `warnings.ts`": [
+      {
+        "executionId": "6dc65b3c-2f2b-440b-9409-6b3249e86812",
+        "chatSessionId": "sess_3bd94165-40b1-4be5-9479-0781acc1687c",
+        "timestamp": 1795276513422
+      },
+      {
+        "executionId": "6dc65b3c-2f2b-440b-9409-6b3249e86812",
+        "chatSessionId": "sess_3bd94165-40b1-4be5-9479-0781acc1687c",
+        "timestamp": 1795276793835
+      },
+      {
+        "executionId": "aa5fc578-8459-4de6-8461-bc04b9554984",
+        "chatSessionId": "sess_3bd94165-40b1-4be5-9479-0781acc1687c",
+        "timestamp": 1795276877881
+      },
+      {
+        "executionId": "aa5fc578-8459-4de6-8461-bc04b9554984",
+        "chatSessionId": "sess_3bd94165-40b1-4be5-9479-0781acc1687c",
+        "timestamp": 1795276992329
+      }
     ]
   }
 }
