@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { displayNumber } from "skeleton";
 import { DEFAULT_SETTINGS } from "../../apps/trade-checker/src/settings";
 import { DEFAULT_THRESHOLDS } from "../../apps/trade-checker/src/defaults";
+import { MAX_EXACT_WHOLE } from "../../apps/trade-checker/src/rounding";
 import { computeShares, zeroSharesView } from "../../apps/trade-checker/src/shares";
 import type { CheckedTrade } from "../../apps/trade-checker/src/trade-types";
 import { makeRng } from "./helpers/rng";
@@ -82,6 +83,22 @@ describe("computeShares", () => {
     expect(r.riskShares).toBeNull();
     expect(r.affordableShares).toBe(9007199254740991);
     expect(r.shares).toBe(9007199254740991);
+  });
+
+  it("accepts an override of exactly MAX_EXACT_WHOLE", () => {
+    // Working: the override 2^53 - 1 = 9007199254740991 is the largest exact whole number.
+    const limit = Number(MAX_EXACT_WHOLE);
+    const r = okValue(trade({ account: 1000, buyPrice: 100, stop: 90, riskPercent: 50, sharesOverride: limit }));
+    expect(r.shares).toBe(limit);
+    expect(r.source).toBe("override");
+  });
+
+  it("gives value-too-large, path $.sharesOverride, for an override above MAX_EXACT_WHOLE", () => {
+    // Working: the override 2^53 = 9007199254740992 is one above the limit.
+    const r = computeShares(
+      trade({ account: 1000, buyPrice: 100, stop: 90, riskPercent: 50, sharesOverride: Number(MAX_EXACT_WHOLE + 1n) }),
+    );
+    expect(r).toEqual({ ok: false, errors: [{ code: "value-too-large", path: "$.sharesOverride" }] });
   });
 
   it("handles a fractional risk percent", () => {

@@ -64,7 +64,7 @@ Conventions used in every task:
     - Tests that must pass: `shares.test.ts`, `source-scan.test.ts`, `rounding-scan.test.ts`.
     - _Requirements: 2.2, 3.3, 3.4, 3.6, 3.7, 3.10, 3.11, 12.2, 12.6_
 
-  - [ ] 2.5 `position.ts` with the Fixture position part
+  - [x] 2.5 `position.ts` with the Fixture position part
     - Create `apps/trade-checker/src/position.ts` with `computePosition` (two `calculateCosts` calls imported from `./costs`, one per exit; `priceRisk`, `grossTargetProfit`, `netTargetProfit`, `netStopLoss`, `rMultiple`, `sellRate`, `sellFlat`, `positionValue`). No cost formula, no rate read.
     - Create `tests/trade-checker/position.test.ts`: the Fixture (India stock delivery, brokerage 0, DP charge 0, account 500,000, risk 1%, buy 1,000, stop 950, target 1,100) with the full working in a comment and the strings "100", "5000.00", "232.86", "9767.14", "1.95", "217.29", "5217.29"; `sellRate` and `sellFlat` from the Fixture (0.001037406 and 0); a US example with SEC fee and FINRA TAF (working in a comment); an India ETF example; an overflowing product (a buy price near the largest double with Shares above 1, passed straight to `computePosition`) gives the code `value-not-finite` with the path of the exit; the no-own-formula test (`vi.mock` of `apps/trade-checker/src/costs` that calls the real `calculateCosts` and records arguments and returns, then shows `atTarget` and `atStop` equal the recorded returns for the target and the stop as sell price). **Property 4** (finite, non-negative, identities, India straight-line sell side) and **Property 5** (exits are independent).
     - Tests that must pass: `position.test.ts`, `india-costs.test.ts`, `us-costs.test.ts`, `source-scan.test.ts`, `rate-literals.test.ts`.

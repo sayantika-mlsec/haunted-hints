@@ -134,6 +134,38 @@
         "chatSessionId": "sess_362bb4a3-d167-4c35-8512-c07697f4ed00",
         "timestamp": 1795270818170
       }
+    ],
+    "2.5 `position.ts` with the Fixture position part": [
+      {
+        "executionId": "3d9e19bd-722f-4575-8e99-21f9067187e6",
+        "chatSessionId": "sess_37d68517-98e0-4c88-8a03-f4d604896f6e",
+        "timestamp": 1795270997374
+      },
+      {
+        "executionId": "3d9e19bd-722f-4575-8e99-21f9067187e6",
+        "chatSessionId": "sess_37d68517-98e0-4c88-8a03-f4d604896f6e",
+        "timestamp": 1795271269337
+      },
+      {
+        "executionId": "6283a0b2-9990-4b13-afbb-de7ade99e0dc",
+        "chatSessionId": "sess_37d68517-98e0-4c88-8a03-f4d604896f6e",
+        "timestamp": 1795271370378
+      },
+      {
+        "executionId": "6283a0b2-9990-4b13-afbb-de7ade99e0dc",
+        "chatSessionId": "sess_37d68517-98e0-4c88-8a03-f4d604896f6e",
+        "timestamp": 1795271509308
+      },
+      {
+        "executionId": "8b3d75ff-74ad-4168-9102-a60f291421a9",
+        "chatSessionId": "sess_37d68517-98e0-4c88-8a03-f4d604896f6e",
+        "timestamp": 1795271710275
+      },
+      {
+        "executionId": "8b3d75ff-74ad-4168-9102-a60f291421a9",
+        "chatSessionId": "sess_37d68517-98e0-4c88-8a03-f4d604896f6e",
+        "timestamp": 1795271884459
+      }
     ]
   }
 }

@@ -1,11 +1,13 @@
 import {
   MAX_EXACT_WHOLE,
+  compareDecimal,
   floorDivide,
   multiplyDecimal,
   subtractDecimal,
   toDecimal,
   wholeToNumber,
 } from "./rounding";
+import type { Decimal } from "./rounding";
 import type { RuleError } from "./rule-errors";
 import type { CheckedTrade } from "./trade-types";
 
@@ -49,6 +51,10 @@ export function computeShares(trade: CheckedTrade): SharesResult {
   const affordableShares = fitOrNull(afford);
 
   if (trade.sharesOverride !== null) {
+    const limit: Decimal = { units: MAX_EXACT_WHOLE, scale: 0n };
+    if (compareDecimal(toDecimal(trade.sharesOverride), limit) > 0) {
+      return { ok: false, errors: [{ code: "value-too-large", path: "$.sharesOverride" }] };
+    }
     return { ok: true, shares: trade.sharesOverride, source: "override", riskShares, affordableShares };
   }
 

@@ -236,6 +236,7 @@ Formula mode:
 - `affordableShares = floorDivide(account, buyPrice)`.
 - `shares` is the smaller of the two (BigInt comparison).
 - If any of the three BigInt results is above `MAX_EXACT_WHOLE`, the result is `value-too-large` with path `$.account`. When only `riskShares` is huge, `shares` is the smaller `affordableShares`; the check applies to the chosen `shares`, and `riskShares` or `affordableShares` that do not fit are reported as `null` in the result.
+- A shares override above `MAX_EXACT_WHOLE` gives `value-too-large` with path `$.sharesOverride`.
 
 `zeroSharesView` lists `"risk"` when `riskShares` is 0 and `"afford"` when `affordableShares` is 0. Both can apply at once.
 
