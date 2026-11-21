@@ -70,7 +70,7 @@ Conventions used in every task:
     - Tests that must pass: `position.test.ts`, `india-costs.test.ts`, `us-costs.test.ts`, `source-scan.test.ts`, `rate-literals.test.ts`.
     - _Requirements: 4.1 to 4.10, 12.1, 12.2, 12.5, 12.6, 6.2_
 
-  - [ ] 2.6 `break-even.ts`
+  - [x] 2.6 `break-even.ts`
     - Create `apps/trade-checker/src/break-even.ts` with `profitAfterCosts`, `findBreakEven` (integer-cent exponential then bisection search, limit at the least grid price at or above twice the buy price, limit price itself tested), `breakEvenWinRate`, `handBreakEven`.
     - Create `tests/trade-checker/helpers/linear-break-even.ts` (linear scan reference built on `profitAfterCosts`).
     - Create `tests/trade-checker/break-even.test.ts`: Fixture break-even 1002.23 (working in a comment: sell-side 0.1037406 × P, buy side 118.7406, P = 1002.227122, grid 1002.23); `handBreakEven` equals the found price in the Fixture; the three not-found cases (India stock and India ETF with buy 5, Shares 1, `DEFAULT_SETTINGS.indiaDpCharge`; US with buy 5, Shares 1, `usCommission` 15), confirmed against `calculateCosts` first. **Property 6** (least passing grid price) and **Property 7** (search equals linear scan on buy 5/50/500 × Shares 1/7/100 × three Profiles, profit rises over the first 5,000 grid prices with a 1e-9 drop allowed).
