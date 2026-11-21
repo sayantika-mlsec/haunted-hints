@@ -42,7 +42,7 @@ Conventions used in every task:
     - Tests that must pass: `rounding-additions.test.ts`, `rounding.test.ts`, `rounding-scan.test.ts`, `source-scan.test.ts`, `keys.test.ts`.
     - _Requirements: 3.4, 3.5, 3.11, 5.2, 6.1, 11.1_
 
-  - [ ] 2.2 Rule errors, types, defaults, key list, and test helpers
+  - [x] 2.2 Rule errors, types, defaults, key list, and test helpers
     - Create `apps/trade-checker/src/rule-errors.ts` (`RuleErrorCode` with 16 codes, `RuleError`, `RULE_ERROR_CODES`, `ruleKey`, `fromCostErrors`), `trade-types.ts` (`WARNING_IDS`, `WarningId`, `Thresholds`, `RawTradeInput`, `CheckedTrade`), `defaults.ts` (risk 1, thresholds 2/20/2/50/25, `STARTING_EXAMPLE`, `STARTING_SHARES_OVERRIDE`), and `trade-keys.ts` (`TRADE_UI_KEYS`, with the 16 `trade.rule.<code>` keys only for now).
     - Create `tests/trade-checker/helpers/rng.ts` (`makeRng(seed)` with `next`, `int`, `pick`) and `tests/trade-checker/helpers/trade-grid.ts` (`makeRaw(args)` with every field required, the valid position grid per Profile, the bad-value grid per field). Grid values avoid every rate value.
     - Create `tests/trade-checker/rule-errors.test.ts` (16 codes, `ruleKey`, `fromCostErrors` path mapping to `$.stop` and `$.target`, `$.buyPrice` unchanged; every mapped error has the code `value-not-finite`, which makes 2.2 the place that tests the `value-not-finite` code) and `tests/trade-checker/trade-keys.test.ts` (every key starts with `trade.`, none starts with `engine.` or `ui.`, no duplicates, no overlap with `COST_KEYS`, no key starts with `trade.run.`, `COST_KEYS` still 27).
