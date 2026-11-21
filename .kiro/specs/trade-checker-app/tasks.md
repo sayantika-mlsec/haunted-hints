@@ -15,7 +15,7 @@ Conventions used in every task:
 
 ## Tasks
 
-- [ ] 1. Package wiring and the UI folder shell
+- [x] 1. Package wiring and the UI folder shell
   - [x] 1.1 Wire react, react-dom, vite and the `ui` folder
     - Change `apps/trade-checker/package.json`: add dependencies `react` and `react-dom` and devDependency `vite`. Copy the version ranges from `apps/physics/package.json` exactly. Add scripts `dev` (`vite`), `build` (`vite build`), `preview` (`vite preview`).
     - Run `npm install` to regenerate `package-lock.json`. Never edit the lock by hand. If `npm install` fails, report the error and stop.
@@ -29,7 +29,7 @@ Conventions used in every task:
     - Tests that must pass: `package-wiring.test.ts`, `source-scan.test.ts`, `rate-literals.test.ts`, `planning-words.test.ts`, `keys.test.ts`, then `npm test`.
     - _Requirements: 1.1, 1.2, 1.5, 1.6, 1.8, 1.10, 11.7, 11.9, 11.11_
 
-  - [ ] 1.2 Add the Trade_UI source scan
+  - [x] 1.2 Add the Trade_UI source scan
     - Create `tests/helpers/trade-app-scan.ts` (the rules of `tests/helpers/app-scan.ts` for the folder `apps/trade-checker/ui`, without editing `app-scan.ts`): no `style` attribute, no `.style` access, no inline colour, no `fetch`, no storage, no `Math.`, none of `toFixed`, `toPrecision`, `toLocaleString`, `Intl.NumberFormat`, `parseFloat`, `parseInt`, `Math.round`, `Math.floor`, `Math.ceil`, no `TODO`, no `tabindex` above 0, no hard-coded text in JSX text, `aria-label`, `title`, `alt`, `placeholder`, and no import of `skeleton/src` or of a file outside `apps/trade-checker` by relative path.
     - Create `tests/trade-checker/ui-source-scan.test.ts`: one bad and one clean in-memory case per rule, plus a real-files walk of `apps/trade-checker/ui` (`.ts` and `.tsx`).
     - Tests that must pass: `ui-source-scan.test.ts`, `npm test`.
@@ -104,7 +104,7 @@ Conventions used in every task:
 
 - [ ] 3. Checkpoint A - Trade_Logic complete
   - Run `npm test`.
-  - Run the stub scan (from the repo root, expect no output): `Get-ChildItem apps/trade-checker -Recurse -Include *.ts,*.tsx -File | Where-Object { $_.FullName -notmatch 'node_modules|dist' } | Select-String -Pattern 'TODO|FIXME|\bstub\b|not implemented|unimplemented'`.
+  - Run the stub scan (from the repo root, expect no output): `Get-ChildItem apps/trade-checker -Recurse -Include *.ts,*.tsx -File | Where-Object { $_.FullName -notmatch 'node_modules|dist' } | Select-String -CaseSensitive -Pattern 'TODO|FIXME|\bstub\b|not implemented|unimplemented'`.
   - `rate-file.test.ts` ("Rate_File has no placeholder") and `source-scan.test.ts` (TODO) must be in the passing list.
   - Confirm the Scan_Set (`source-scan.test.ts`, `rounding-scan.test.ts`, `rate-literals.test.ts`, `planning-words.test.ts`) is in the passing list with no change to its rules.
   - Confirm with `git status --short` that no file of the "must not change" list of Requirement 11.8 is modified (`apps/trade-checker/tsconfig.json`, the Vitest config, `tests/tsconfig.json`, `tests/helpers/scan.ts`, `tests/helpers/app-scan.ts`, `tests/trade-checker/keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, anything under `skeleton` or `apps/physics`).
