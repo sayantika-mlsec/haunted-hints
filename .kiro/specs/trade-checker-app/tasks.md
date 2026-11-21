@@ -51,7 +51,7 @@ Conventions used in every task:
     - This task is the one that touches the Defaults_Module (Requirement 15.8). No existing test reads a first screen, because the Trade_UI does not exist yet, so no existing test needs a change for the Starting_Example.
     - _Requirements: 2.4, 2.10, 3.1, 7.1, 10.2, 10.4, 11.5, 12.7, 15.1, 15.2, 15.8_
 
-  - [ ] 2.3 `check-trade.ts`
+  - [x] 2.3 `check-trade.ts`
     - Create `apps/trade-checker/src/check-trade.ts` with `checkTrade(raw)`: never throws, never changes `raw`, collects every error in one pass in the order market, account, buy price, stop, target, ordering rules, Cost_Settings (`checkSettings`), risk percent, thresholds in `WARNING_IDS` order, shares override, win rate. Exact test for `shares-override-exceeds-account`. A threshold above 100 is invalid except `reward-multiple`.
     - Create `tests/trade-checker/check-trade.test.ts`: each code that `checkTrade` returns (all except `value-too-large` and `value-not-finite`, which makes 14 of the 16 codes) with at least one bad input and the right path, several bad inputs give all errors in order with the win-rate error last, equal arguments give equal results, a frozen input is not changed. **Property 1** (deterministic, pure, ordered) and **Property 2** (bad field gives its matching error) on the bad-value grid, tagged `Feature: trade-checker-app, Property N: <title>`.
     - `value-too-large` is tested in task 2.4 (`shares.test.ts`). `value-not-finite` is tested in task 2.2 (`fromCostErrors`) and in task 2.5 (`computePosition` with an overflowing product). Requirement 12.3 is met across tasks 2.2, 2.3, 2.4 and 2.5.
