@@ -77,7 +77,7 @@ Conventions used in every task:
     - Tests that must pass: `break-even.test.ts`, `source-scan.test.ts`, `rounding-scan.test.ts`, `rate-literals.test.ts`.
     - _Requirements: 5.1 to 5.3, 5.8, 5.9, 12.1, 12.6_
 
-  - [ ] 2.7 `edge.ts` and the break-even win rate
+  - [x] 2.7 `edge.ts` and the break-even win rate
     - Create `apps/trade-checker/src/edge.ts` with `computeEdge`.
     - Create `tests/trade-checker/edge.test.ts`: Fixture break-even win rate 5217.29417 ÷ (9767.14474 + 5217.29417) = 0.348181, string "34.82"; edge at 40% = 776.48 (working in a comment); empty win rate gives `empty`; `breakEvenWinRate` returns `unreachable` when net target profit is zero or below. **Property 8** (edge at the break-even win rate within `1e-9 × (netTargetProfit + netStopLoss)`, edge rises with the win rate).
     - Tests that must pass: `edge.test.ts`, `source-scan.test.ts`.

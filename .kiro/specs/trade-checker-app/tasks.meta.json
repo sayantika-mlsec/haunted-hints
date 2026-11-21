@@ -242,6 +242,18 @@
         "chatSessionId": "sess_3bd94165-40b1-4be5-9479-0781acc1687c",
         "timestamp": 1795276992329
       }
+    ],
+    "2.7 `edge.ts` and the break-even win rate": [
+      {
+        "executionId": "d56d14bd-4242-4f56-9ff7-e5127f51b6fd",
+        "chatSessionId": "sess_8a1cdd75-63b1-4692-a452-b61332ee6591",
+        "timestamp": 1795277379599
+      },
+      {
+        "executionId": "d56d14bd-4242-4f56-9ff7-e5127f51b6fd",
+        "chatSessionId": "sess_8a1cdd75-63b1-4692-a452-b61332ee6591",
+        "timestamp": 1795277614919
+      }
     ]
   }
 }
