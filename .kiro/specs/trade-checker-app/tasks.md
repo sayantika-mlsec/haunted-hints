@@ -36,7 +36,7 @@ Conventions used in every task:
     - _Requirements: 11.2, 11.3, 11.4, 11.10_
 
 - [ ] 2. Trade_Logic (`apps/trade-checker/src`)
-  - [ ] 2.1 Rounding additions
+  - [x] 2.1 Rounding additions
     - Change `apps/trade-checker/src/rounding.ts`: add `MAX_EXACT_WHOLE`, `compareDecimal`, `subtractDecimal`, `floorDivide`, `floorCents`, `wholeToNumber` (decimal text, unary plus, `RangeError("whole-too-large")` above the limit), `numberToCents`, `gridCentsToPrice`, `decimalPlaces`. Do not export them from `index.ts`. The existing `rounding.test.ts` stays unchanged.
     - Create `tests/trade-checker/rounding-additions.test.ts`: hand-worked floors (for example 5000 ÷ 50 = 100 and 500000 ÷ 1000 = 500 on decimals, with the working in a comment), a value just below a whole number, the 9007199254740991 limit and the next value, `floorCents` of 100.005 (10000) and of 100 (10000), `gridCentsToPrice` of 100223 (1002.23), `decimalPlaces`.
     - Tests that must pass: `rounding-additions.test.ts`, `rounding.test.ts`, `rounding-scan.test.ts`, `source-scan.test.ts`, `keys.test.ts`.
