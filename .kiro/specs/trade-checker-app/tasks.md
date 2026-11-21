@@ -35,7 +35,7 @@ Conventions used in every task:
     - Tests that must pass: `ui-source-scan.test.ts`, `npm test`.
     - _Requirements: 11.2, 11.3, 11.4, 11.10_
 
-- [ ] 2. Trade_Logic (`apps/trade-checker/src`)
+- [x] 2. Trade_Logic (`apps/trade-checker/src`)
   - [x] 2.1 Rounding additions
     - Change `apps/trade-checker/src/rounding.ts`: add `MAX_EXACT_WHOLE`, `compareDecimal`, `subtractDecimal`, `floorDivide`, `floorCents`, `wholeToNumber` (decimal text, unary plus, `RangeError("whole-too-large")` above the limit), `numberToCents`, `gridCentsToPrice`, `decimalPlaces`. Do not export them from `index.ts`. The existing `rounding.test.ts` stays unchanged.
     - Create `tests/trade-checker/rounding-additions.test.ts`: hand-worked floors (for example 5000 ÷ 50 = 100 and 500000 ÷ 1000 = 500 on decimals, with the working in a comment), a value just below a whole number, the 9007199254740991 limit and the next value, `floorCents` of 100.005 (10000) and of 100 (10000), `gridCentsToPrice` of 100223 (1002.23), `decimalPlaces`.
@@ -95,9 +95,9 @@ Conventions used in every task:
     - Tests that must pass: `currency.test.ts`, `trade-keys.test.ts`, `assumptions.test.ts`, `source-scan.test.ts`.
     - _Requirements: 6.7, 13.12_
 
-  - [ ] 2.10 `analyse.ts`, public exports, Starting_Example logic test
+  - [x] 2.10 `analyse.ts`, public exports, Starting_Example logic test
     - Create `apps/trade-checker/src/analyse.ts` with `analyseTrade(raw)` returning `invalid`, `zero-shares` or `ready` (with `winRateError` when the win rate is the only error).
-    - Change `apps/trade-checker/src/index.ts`: export the public Trade_Logic names (`analyseTrade`, `checkTrade`, types, `RuleError`, `ruleKey`, `TRADE_UI_KEYS`, defaults, `CURRENCY_*`). Do not export `secFeeDollars`, `toDecimal`, or the new rounding helpers.
+    - Change `apps/trade-checker/src/index.ts`: export the public Trade_Logic names (`analyseTrade`, `checkTrade`, types, `RuleError`, `ruleKey`, `TRADE_UI_KEYS`, the defaults other than `STARTING_EXAMPLE`, `CURRENCY_*`). `STARTING_EXAMPLE` is not re-exported from `index.ts`, because the text scan would count a re-export as a read; the form state imports it from `../src/defaults`. Do not export `secFeeDollars`, `toDecimal`, or the new rounding helpers.
     - Create `tests/trade-checker/analyse.test.ts`: the Starting_Example (shares override 12) with the working from Requirement 15.6 in a comment and the strings "48.00", "18.06", "17.96", "29.94", "0.62", "2.40", "37.62", "60.00", "37.42" through `displayNumber`; all five Warnings fire; a win-rate-only error keeps outputs and Warnings and sets `winRateError`; any other error gives `invalid`; Shares zero gives `zero-shares`; `analyseTrade` equal arguments give equal results; no Trade_Logic file other than `defaults.ts` and `analyse.test.ts` reads `STARTING_EXAMPLE` (text scan of `apps/trade-checker/src`).
     - Tests that must pass: `analyse.test.ts`, `keys.test.ts`, `source-scan.test.ts`, `planning-words.test.ts`, `rate-literals.test.ts`.
     - _Requirements: 2.11, 11.7, 15.5, 15.6 (logic part), 15.7_

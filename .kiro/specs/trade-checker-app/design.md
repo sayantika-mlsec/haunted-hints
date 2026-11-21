@@ -154,7 +154,7 @@ export const STARTING_EXAMPLE: { profile: Profile; account: number; buyPrice: nu
 export const STARTING_SHARES_OVERRIDE = 12;
 ```
 
-Only the Trade_UI form-state module and the tests read `STARTING_EXAMPLE` (Requirement 15.7). No function of the Trade_Logic reads it.
+Only the Trade_UI form-state module and the tests read `STARTING_EXAMPLE` (Requirement 15.7). No function of the Trade_Logic reads it. `STARTING_EXAMPLE` is not re-exported from `index.ts`, because the text scan would count a re-export as a read; the form state imports it from `../src/defaults`.
 
 #### `trade-types.ts`
 

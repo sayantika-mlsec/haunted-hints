@@ -254,6 +254,35 @@
         "chatSessionId": "sess_8a1cdd75-63b1-4692-a452-b61332ee6591",
         "timestamp": 1795277614919
       }
+    ],
+    "2.10 `analyse.ts`, public exports, Starting_Example logic test": [
+      {
+        "executionId": "75aeb8b3-2fbc-436f-9321-a48d1f3c5bfd",
+        "chatSessionId": "sess_743ad87b-43cf-4537-bace-09236c4d49a8",
+        "timestamp": 1795277868459
+      },
+      {
+        "executionId": "75aeb8b3-2fbc-436f-9321-a48d1f3c5bfd",
+        "chatSessionId": "sess_743ad87b-43cf-4537-bace-09236c4d49a8",
+        "timestamp": 1795278139204
+      },
+      {
+        "executionId": "0d8b798d-88c0-4d4b-98a5-290d5b1128aa",
+        "chatSessionId": "sess_743ad87b-43cf-4537-bace-09236c4d49a8",
+        "timestamp": 1795278500430
+      },
+      {
+        "executionId": "0d8b798d-88c0-4d4b-98a5-290d5b1128aa",
+        "chatSessionId": "sess_743ad87b-43cf-4537-bace-09236c4d49a8",
+        "timestamp": 1795278527239
+      }
+    ],
+    "2. Trade_Logic (`apps/trade-checker/src`)": [
+      {
+        "executionId": "75aeb8b3-2fbc-436f-9321-a48d1f3c5bfd",
+        "chatSessionId": "sess_743ad87b-43cf-4537-bace-09236c4d49a8",
+        "timestamp": 1795278139403
+      }
     ]
   }
 }
