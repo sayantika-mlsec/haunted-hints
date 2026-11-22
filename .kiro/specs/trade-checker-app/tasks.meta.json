@@ -441,6 +441,25 @@
         "chatSessionId": "sess_7314a7b3-3529-40c5-99fa-920b760afcce",
         "timestamp": 1795357845956
       }
+    ],
+    "5.4 [CUT-2] Real-text checks for the learning entries": [
+      {
+        "executionId": "c915a56a-03cd-4ca9-8553-cc49cbf3ce06",
+        "chatSessionId": "sess_3535f8f6-7ece-4f59-8a8a-df16f1320ed1",
+        "timestamp": 1795358381786
+      },
+      {
+        "executionId": "c915a56a-03cd-4ca9-8553-cc49cbf3ce06",
+        "chatSessionId": "sess_3535f8f6-7ece-4f59-8a8a-df16f1320ed1",
+        "timestamp": 1795358547521
+      }
+    ],
+    "5. Content_Pack wiring": [
+      {
+        "executionId": "c915a56a-03cd-4ca9-8553-cc49cbf3ce06",
+        "chatSessionId": "sess_3535f8f6-7ece-4f59-8a8a-df16f1320ed1",
+        "timestamp": 1795358547680
+      }
     ]
   }
 }

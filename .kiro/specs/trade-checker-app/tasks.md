@@ -143,7 +143,7 @@ Conventions used in every task:
     - Tests that must pass: `learn-hiding.test.ts`, `source-scan.test.ts`.
     - _Requirements: 13.19_
 
-- [ ] 5. Content_Pack wiring
+- [x] 5. Content_Pack wiring
   - [x] 5.1 Key inventory
     - Change `apps/trade-checker/src/trade-keys.ts`: add the remaining key families of the design "Catalogue key families" table that the UI tasks use (app, field labels, market, shares, outputs, rounding, break-even, warnings, thresholds, edge, assumptions status/kind/unit/no-source, example, slider, notes). Key names only, no text.
     - Change `tests/trade-checker/trade-keys.test.ts`: add counts for `trade.rule.*` (16), `trade.market.*` (3), `trade.warning.*` (5), `trade.unit.*` (every member of the `Unit` union), `trade.rate-status.*` (3), `trade.assumption-kind.*` (2).
@@ -162,7 +162,7 @@ Conventions used in every task:
     - Tests that must pass: `advice-phrases.test.ts`.
     - _Requirements: 7.13, 9.9, 12.9_
 
-  - [ ] 5.4 [CUT-2] Real-text checks for the learning entries
+  - [x] 5.4 [CUT-2] Real-text checks for the learning entries
     - Create `tests/trade-checker/learn-real-text.test.ts`: on the position grid for every Profile, with and without a shares override, merge the real catalogues with the run-time entries (no `key-collision`), run `validateLesson` on every plan, check every Run_Time_Entry has both languages with no `{` left and Bengali `needs-review`, check the Learn_Templates hold the same `{name}` set in both languages, and check that no step's hint 1, hint 2, or hint 3 text contains that step's displayed answer as a whole number token and that hint 1 and hint 2 hold no digit. The position grid is chosen so that no placeholder value in a hint 3 equals that step's displayed answer. If the test finds such a position, change the grid position, not the rule.
     - Change `tests/trade-checker/advice-phrases.test.ts`: also scan the English run-time entries on the same grid. Property 11 runs here on the real texts.
     - Tests that must pass: `learn-real-text.test.ts`, `advice-phrases.test.ts`, `learn-plan.test.ts`.

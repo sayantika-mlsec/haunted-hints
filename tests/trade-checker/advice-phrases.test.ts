@@ -1,11 +1,19 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import type { Catalogue } from "skeleton";
+import type { Catalogue, Catalogues } from "skeleton";
+import { analyseTrade } from "../../apps/trade-checker/src/analyse";
+import { buildLearnPlan } from "../../apps/trade-checker/src/learn/plan";
 import { ADVICE_PHRASES, ALLOWED_LABELS, findAdvicePhrases } from "../helpers/advice-phrases";
+import { ALL_VALID_POSITIONS, rawFromPosition } from "./helpers/trade-grid";
 
 function loadEnglish(): Catalogue {
   const url = new URL("../../apps/trade-checker/i18n/en.json", import.meta.url);
+  return JSON.parse(readFileSync(fileURLToPath(url), "utf8")) as Catalogue;
+}
+
+function loadBengali(): Catalogue {
+  const url = new URL("../../apps/trade-checker/i18n/bn.json", import.meta.url);
   return JSON.parse(readFileSync(fileURLToPath(url), "utf8")) as Catalogue;
 }
 
@@ -50,5 +58,28 @@ describe("English static catalogue", () => {
       for (const phrase of findAdvicePhrases(text)) hits.push(`${key}: ${phrase}`);
     }
     expect(hits).toEqual([]);
+  });
+});
+
+// Property 11 on the real texts: the English run-time entries on the position grid.
+describe("English run-time entries", () => {
+  it("hold no Advice_Phrase on any grid position, with and without a shares override", { timeout: 120_000 }, () => {
+    const templates: Catalogues = { en: loadEnglish(), bn: loadBengali() };
+    const hits = new Set<string>();
+    let scanned = 0;
+    for (const position of ALL_VALID_POSITIONS) {
+      for (const override of [null, 1, 7, 100]) {
+        const analysis = analyseTrade({ ...rawFromPosition(position), sharesOverride: override });
+        if (analysis.kind !== "ready") throw new Error(`expected ready, got ${analysis.kind}`);
+        const { runEntries } = buildLearnPlan(analysis, templates);
+        for (const [key, entry] of Object.entries(runEntries.en)) {
+          scanned += 1;
+          const text = typeof entry === "string" ? entry : entry.text;
+          for (const phrase of findAdvicePhrases(text)) hits.add(`${key}: ${phrase}`);
+        }
+      }
+    }
+    expect(scanned).toBeGreaterThan(0);
+    expect([...hits]).toEqual([]);
   });
 });

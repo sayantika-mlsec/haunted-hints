@@ -47,7 +47,7 @@ const POSITION_ROWS: ReadonlyArray<readonly [number, number, number, number]> = 
   [250000, 125, 120, 150],
   [1000000, 400, 380, 460],
   [50000, 32, 30, 36],
-  [20000, 8, 7, 10],
+  [20000, 8, 6, 10],
 ];
 
 /** The valid positions for each Profile. */
