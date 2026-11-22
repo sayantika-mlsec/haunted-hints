@@ -131,7 +131,7 @@ Conventions used in every task:
     - Tests that must pass: `learn-run-entries.test.ts`, `source-scan.test.ts`, `rate-literals.test.ts`.
     - _Requirements: 13.10, 13.11, 13.17_
 
-  - [ ] 4.4 [CUT-2] `plan.ts`
+  - [x] 4.4 [CUT-2] `plan.ts`
     - Create `apps/trade-checker/src/learn/plan.ts` with `buildLearnPlan` and `PlannedStep`: steps `shares` (only when the override is empty), `price-risk`, `net-target-profit`, `break-even` (left out when the search is not-found or `handBreakEven` is null or off by more than 0.005), the givens, `decimalsFor`, units (currency symbol, `null` for shares), absolute tolerances (0 for shares, 0.005 for money), `assumptionKeys` (scope note plus `ASSUMPTION_APPLIES`), `budget: DEMO_BUDGET`. Misconception checks per the design table, computed with `calculateCosts`; a check is dropped when within tolerance of the correct answer, within tolerance of an earlier kept check, or not holdable.
     - Create `tests/trade-checker/learn-plan.test.ts`: Fixture plan with a hand-worked comment (`costed-on-buy-price` wrong answer 1,000 + 222.4812 ÷ 100 = 1002.224812, gap to 1002.23 is 0.005188, so it is kept); a zero-cost position drops the overlapping checks (13.8); a US position drops the break-even step when the hand formula is off; each misconception shows its named misconception for its wrong answer (`checkAnswer` and `assertMisconceptionsMatch`); a full hint-ladder run on one position through `createLessonEngine`; **Property 10** (valid lesson against the fake catalogues, answers equal the outputs, shares step iff override empty, kept checks outside tolerance, at least one kept break-even step per Profile on the grid).
     - Tests that must pass: `learn-plan.test.ts`, `source-scan.test.ts`, `rate-literals.test.ts`.

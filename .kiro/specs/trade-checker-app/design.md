@@ -547,7 +547,7 @@ export function createSession(analysis: Analysis, language: Language): Session;
 
 1. If `analysis.kind` is not `ready`, build the Minimal_Lesson with `STATIC_CATALOGUES`.
 2. Otherwise `buildLearnPlan`, merge with `mergeWithRun`, and call `createLessonEngine(plan.lesson, catalogues, language)`.
-3. If the merge or the engine creation fails (a state the grid tests are meant to rule out), fall back to the Minimal_Lesson and set `plan: null`. The Start button is then disabled and shows `trade.learn.unavailable`.
+3. If `buildLearnPlan` throws (`missing-template`, `name-outside-contract`, or `no-value` from `buildRunEntries`), or the merge or the engine creation fails (a state the grid tests are meant to rule out), fall back to the Minimal_Lesson and set `plan: null`. The Start button is then disabled and shows `trade.learn.unavailable`.
 
 `TradeApp` keeps the session in `useState`. While not `started`, when `learnKey` of the current analysis differs from `session.key`, it replaces the session during render (the supported "adjust state while rendering" pattern) and sets the mode to `idle`. The language passed in is the old engine's `getState().language`, so a rebuild keeps the language. No React `key` depends on the engine, so `LanguageToggle` keeps its DOM node and the keyboard focus stays on it (Requirement 16.6).
 
@@ -724,7 +724,7 @@ For any position on the grid and any engine state (any phase, any `stepStatus`),
 | Hand formula misses the true break-even price by more than the step tolerance | The break-even step is left out of the learning problem. The break-even panel still shows the searched price. |
 | Net target profit is zero or below | `breakEvenWinRate` is `unreachable`. The UI shows `trade.break-even-win-rate.unreachable`. |
 | Misconception overlaps the correct answer or an earlier check, or cannot be held as a number | The check is left out of the config. |
-| Run-time merge collides, or the engine rejects a real plan | Fall back to the Minimal_Lesson. Start is disabled and shows `trade.learn.unavailable`. |
+| `buildLearnPlan` throws, the run-time merge collides, or the engine rejects a real plan | Fall back to the Minimal_Lesson. Start is disabled and shows `trade.learn.unavailable`. |
 | Missing translation | `translate` throws `MissingTranslationError`. Tests check that no key is missing, so this is a build-time failure, not a user path. |
 | Slider bounds cannot be held as numbers, or the buy price is invalid | Both sliders disabled with `trade.slider.disabled-reason`. |
 | Content_Pack has no text for a key | Kiro lists the key as missing and does not write text (Requirement 10.8). The catalogue tests fail until it is supplied. |
