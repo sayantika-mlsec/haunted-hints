@@ -102,7 +102,7 @@ Conventions used in every task:
     - Tests that must pass: `analyse.test.ts`, `keys.test.ts`, `source-scan.test.ts`, `planning-words.test.ts`, `rate-literals.test.ts`.
     - _Requirements: 2.11, 11.7, 15.5, 15.6 (logic part), 15.7_
 
-- [ ] 3. Checkpoint A - Trade_Logic complete
+- [x] 3. Checkpoint A - Trade_Logic complete
   - Run `npm test`.
   - Run the stub scan (from the repo root, expect no output): `Get-ChildItem apps/trade-checker -Recurse -Include *.ts,*.tsx -File | Where-Object { $_.FullName -notmatch 'node_modules|dist' } | Select-String -CaseSensitive -Pattern 'TODO|FIXME|\bstub\b|not implemented|unimplemented'`.
   - `rate-file.test.ts` ("Rate_File has no placeholder") and `source-scan.test.ts` (TODO) must be in the passing list.
