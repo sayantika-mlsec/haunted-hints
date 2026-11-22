@@ -119,7 +119,7 @@ Conventions used in every task:
     - Tests that must pass: `learn-minimal.test.ts`, `trade-keys.test.ts`, `source-scan.test.ts`.
     - _Requirements: 10.4, 10.9, 13.2_
 
-  - [ ] 4.2 [CUT-2] Templates and learn keys
+  - [x] 4.2 [CUT-2] Templates and learn keys
     - Create `apps/trade-checker/src/learn/templates.ts` (`fillTemplate`, `placeholders`) and `learn/keys.ts` (`STEP_IDS`, `GIVEN_IDS`, `LEARN_START_KEY`, `LEARN_LEAVE_KEY`, `LEARN_HIDDEN_KEY`, `LEARN_UNAVAILABLE_KEY`, `promptKey`, `hintKey`, `miscNameKey`, `givenKey`, `templateKey`, `runKey`, `LEARN_STATIC_KEYS`), including the key names for `trade.learn.predict`, `.observe`, `.explain`. Change `trade-keys.ts` to include `LEARN_STATIC_KEYS`.
     - Create `tests/trade-checker/learn-templates.test.ts`: `fillTemplate` fills known names and leaves unknown `{name}` in place, `placeholders` returns sorted unique names; every learn static key starts with `trade.`; only keys under `trade.learn.template.` use that prefix; no key starts with `trade.run.`.
     - Tests that must pass: `learn-templates.test.ts`, `trade-keys.test.ts`, `source-scan.test.ts`.
