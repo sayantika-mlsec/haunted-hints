@@ -144,7 +144,7 @@ Conventions used in every task:
     - _Requirements: 13.19_
 
 - [ ] 5. Content_Pack wiring
-  - [ ] 5.1 Key inventory
+  - [x] 5.1 Key inventory
     - Change `apps/trade-checker/src/trade-keys.ts`: add the remaining key families of the design "Catalogue key families" table that the UI tasks use (app, field labels, market, shares, outputs, rounding, break-even, warnings, thresholds, edge, assumptions status/kind/unit/no-source, example, slider, notes). Key names only, no text.
     - Change `tests/trade-checker/trade-keys.test.ts`: add counts for `trade.rule.*` (16), `trade.market.*` (3), `trade.warning.*` (5), `trade.unit.*` (every member of the `Unit` union), `trade.rate-status.*` (3), `trade.assumption-kind.*` (2).
     - Tests that must pass: `trade-keys.test.ts`, `keys.test.ts`.
