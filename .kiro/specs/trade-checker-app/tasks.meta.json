@@ -283,6 +283,28 @@
         "chatSessionId": "sess_743ad87b-43cf-4537-bace-09236c4d49a8",
         "timestamp": 1795278139403
       }
+    ],
+    "4.1 [KEEP] Minimal_Lesson and the fake-catalogue helper": [
+      {
+        "executionId": "6e4b4147-7bd4-4c17-8987-8b0bbf51a0b6",
+        "chatSessionId": "sess_6ee4328d-73a8-4d58-8dab-39437483d666",
+        "timestamp": 1795349194046
+      },
+      {
+        "executionId": "6e4b4147-7bd4-4c17-8987-8b0bbf51a0b6",
+        "chatSessionId": "sess_6ee4328d-73a8-4d58-8dab-39437483d666",
+        "timestamp": 1795349346674
+      },
+      {
+        "executionId": "3ed025ae-2e74-46f1-9a0d-0d06d61b04e7",
+        "chatSessionId": "sess_6ee4328d-73a8-4d58-8dab-39437483d666",
+        "timestamp": 1795349843365
+      },
+      {
+        "executionId": "3ed025ae-2e74-46f1-9a0d-0d06d61b04e7",
+        "chatSessionId": "sess_6ee4328d-73a8-4d58-8dab-39437483d666",
+        "timestamp": 1795349909364
+      }
     ]
   }
 }

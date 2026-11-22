@@ -112,7 +112,7 @@ Conventions used in every task:
   - _Requirements: 11.8, 12.8_
 
 - [ ] 4. Learning modules (`apps/trade-checker/src/learn`)
-  - [ ] 4.1 [KEEP] Minimal_Lesson and the fake-catalogue helper
+  - [x] 4.1 [KEEP] Minimal_Lesson and the fake-catalogue helper
     - Create `apps/trade-checker/src/learn/minimal.ts` with `MINIMAL_KEYS` (`trade.minimal.predict`, `.observe`, `.explain`, `.prompt`, `.hint1`, `.hint2`, `.hint3`, `.solution`) and `buildMinimalLesson()` (one problem `minimal`, one step `minimal-step`, answer 1, unit none, tolerance 0, no misconceptions, `budget: DEMO_BUDGET`, `assumptionKeys: [SCOPE_NOTE_KEY]`). Add `MINIMAL_KEYS` to `trade-keys.ts`.
     - Create `tests/trade-checker/helpers/fake-catalogues.ts`: builds English and Bengali test catalogues from a key list (one placeholder per required `{name}`), the five `engine.message.*` keys, and the scope note key, so learn tests do not need the Content_Pack. The helper is test-only and is never shipped.
     - Create `tests/trade-checker/learn-minimal.test.ts`: the lesson passes `validateLesson` with the fake catalogues; the budget is `DEMO_BUDGET`; the source holds no literal budget.
