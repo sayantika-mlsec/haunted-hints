@@ -1,0 +1,153 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render } from "@testing-library/react";
+import { translate } from "skeleton";
+import type { Language } from "skeleton";
+import { PROFILES } from "../../apps/trade-checker/fees/types";
+import { DEFAULT_SETTINGS, SETTING_FIELDS } from "../../apps/trade-checker/src/settings";
+import { ruleKey } from "../../apps/trade-checker/src/rule-errors";
+import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
+import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
+
+afterEach(() => {
+  cleanup();
+});
+
+const text = (key: string, language: Language = "en"): string => translate(STATIC_CATALOGUES, key, language);
+
+function renderApp(): void {
+  render(<TradeApp applyTitle={vi.fn()} />);
+}
+
+function control(label: string): HTMLInputElement | HTMLSelectElement {
+  const labels = Array.from(document.querySelectorAll("label")).filter((l) => l.textContent === label);
+  expect(labels).toHaveLength(1);
+  const id = labels[0].htmlFor;
+  const element = document.getElementById(id);
+  if (element === null) throw new Error("label is not linked to a control: " + label);
+  return element as HTMLInputElement | HTMLSelectElement;
+}
+
+function edit(label: string, value: string): void {
+  fireEvent.change(control(label), { target: { value } });
+}
+
+function switchTo(language: Language): void {
+  const button = document.querySelector(`.hh-language button[lang="${language}"]`);
+  if (button === null) throw new Error("no language button");
+  fireEvent.click(button);
+}
+
+const hasOutputs = (): boolean => document.querySelector(".trade-outputs") !== null;
+
+describe("Trade_UI inputs", () => {
+  it("gives every input a visible label linked by htmlFor and id, all inside one fieldset", () => {
+    renderApp();
+    const controls = Array.from(document.querySelectorAll("input, select"));
+    expect(controls.length).toBe(1 + 6 + SETTING_FIELDS.length + 5);
+    for (const element of controls) {
+      const label = document.querySelector(`label[for="${element.id}"]`);
+      expect(label).not.toBeNull();
+      expect((label?.textContent ?? "").trim()).not.toBe("");
+    }
+    expect(document.querySelectorAll("fieldset")).toHaveLength(1);
+    expect(document.querySelector("fieldset")?.querySelectorAll("input, select")).toHaveLength(controls.length);
+  });
+
+  it("sets aria-invalid and aria-describedby on a bad input and removes both when it clears", () => {
+    renderApp();
+    const label = text("trade.field.account");
+    expect(control(label).getAttribute("aria-invalid")).toBeNull();
+    expect(control(label).getAttribute("aria-describedby")).toBeNull();
+
+    edit(label, "abc");
+    const bad = control(label);
+    expect(bad.getAttribute("aria-invalid")).toBe("true");
+    const describedBy = bad.getAttribute("aria-describedby");
+    expect(describedBy).not.toBeNull();
+    // The error text is the text of the key trade.rule.account-invalid.
+    expect(document.getElementById(describedBy ?? "")?.textContent).toBe(text(ruleKey("account-invalid")));
+
+    edit(label, "2000");
+    expect(control(label).getAttribute("aria-invalid")).toBeNull();
+    expect(control(label).getAttribute("aria-describedby")).toBeNull();
+    expect(document.getElementById(describedBy ?? "")).toBeNull();
+  });
+
+  it("shows the rule text next to the input named by the path", () => {
+    renderApp();
+    // Stop 100 is not below the buy price 100.
+    edit(text("trade.field.stop"), "100");
+    const stop = control(text("trade.field.stop"));
+    expect(document.getElementById(stop.getAttribute("aria-describedby") ?? "")?.textContent).toBe(
+      text(ruleKey("stop-not-below-buy")),
+    );
+    edit(text("trade.setting.us-commission"), "-1");
+    const setting = control(text("trade.setting.us-commission"));
+    expect(document.getElementById(setting.getAttribute("aria-describedby") ?? "")?.textContent).toBe(
+      text(ruleKey("setting-invalid")),
+    );
+    edit(text("trade.threshold.risk-of-account"), "101");
+    const threshold = control(text("trade.threshold.risk-of-account"));
+    expect(document.getElementById(threshold.getAttribute("aria-describedby") ?? "")?.textContent).toBe(
+      text(ruleKey("threshold-invalid")),
+    );
+  });
+
+  it("shows no outputs while an error exists", () => {
+    renderApp();
+    expect(hasOutputs()).toBe(true);
+    edit(text("trade.field.buy-price"), "");
+    expect(hasOutputs()).toBe(false);
+    edit(text("trade.field.buy-price"), "100");
+    expect(hasOutputs()).toBe(true);
+  });
+
+  it("shows the zero-shares causes", () => {
+    renderApp();
+    edit(text("trade.field.shares-override"), "");
+    edit(text("trade.field.account"), "50");
+    expect(hasOutputs()).toBe(false);
+    const items = Array.from(document.querySelectorAll(".trade-zero-shares li")).map((li) => li.textContent);
+    // Risk: 50 x 1% = 0.50 over a 4 loss per share is 0. Afford: 50 / 100 is 0.
+    expect(items).toEqual([text("trade.shares-zero.risk"), text("trade.shares-zero.afford")]);
+  });
+
+  it("offers the three markets", () => {
+    renderApp();
+    const select = control(text("trade.field.market")) as HTMLSelectElement;
+    const options = Array.from(select.options);
+    expect(options.map((o) => o.value)).toEqual([...PROFILES]);
+    expect(options).toHaveLength(3);
+    expect(options.map((o) => o.textContent)).toEqual(PROFILES.map((id) => text("trade.market." + id)));
+  });
+
+  it("starts the Cost_Settings at DEFAULT_SETTINGS", () => {
+    renderApp();
+    const labels = {
+      indiaBrokerage: "trade.setting.india-brokerage",
+      indiaDpCharge: "trade.setting.india-dp-charge",
+      usCommission: "trade.setting.us-commission",
+    } as const;
+    for (const field of SETTING_FIELDS) {
+      expect(control(text(labels[field])).value).toBe(String(DEFAULT_SETTINGS[field]));
+    }
+  });
+
+  it("keeps every input value when the language changes", () => {
+    renderApp();
+    edit(text("trade.field.account"), "3500");
+    edit(text("trade.field.stop"), "abc");
+    edit(text("trade.setting.india-brokerage"), "7");
+    edit(text("trade.threshold.cost-of-risk"), "30");
+    const before = Array.from(document.querySelectorAll("input, select")).map((e) => (e as HTMLInputElement).value);
+    switchTo("bn");
+    const after = Array.from(document.querySelectorAll("input, select")).map((e) => (e as HTMLInputElement).value);
+    expect(after).toEqual(before);
+    expect(control(text("trade.field.account", "bn")).value).toBe("3500");
+    const stop = control(text("trade.field.stop", "bn"));
+    expect(document.getElementById(stop.getAttribute("aria-describedby") ?? "")?.textContent).toBe(
+      text(ruleKey("stop-invalid"), "bn"),
+    );
+  });
+});

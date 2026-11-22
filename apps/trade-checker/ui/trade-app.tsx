@@ -1,11 +1,19 @@
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useMemo, useReducer, useState } from "react";
 import type { ReactNode } from "react";
 import { AppRoot, LanguageToggle, useTranslate } from "skeleton/react";
+import { analyseTrade } from "../src/analyse";
 import type { Analysis } from "../src/analyse";
+import { errorMap } from "./field-errors";
+import { createFormatter } from "./display";
+import { formReducer, initialForm } from "./form-state";
+import { PositionInputs } from "./position-inputs";
+import { toRaw } from "./read-field";
 import { createSession } from "./session";
 import type { Session } from "./session";
+import { SettingsPanel } from "./settings-panel";
 
 const NO_POSITION: Analysis = { kind: "invalid", errors: [] };
+const NO_HIDDEN: ReadonlySet<string> = new Set();
 
 export interface TradeAppProps {
   applyTitle: (title: string) => void;
@@ -19,10 +27,36 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
   useLayoutEffect(() => {
     applyTitle(title);
   }, [applyTitle, title]);
+
+  const [form, dispatch] = useReducer(formReducer, undefined, initialForm);
+  const analysis = useMemo(() => analyseTrade(toRaw(form)), [form]);
+  const errors = useMemo(() => errorMap(analysis.kind === "invalid" ? analysis.errors : []), [analysis]);
+  const fmt = createFormatter(NO_HIDDEN, "");
+
   return (
     <AppRoot engine={engine}>
       <h1 className="hh-pumpkin">{title}</h1>
       <LanguageToggle engine={engine} catalogues={catalogues} />
+      <fieldset className="trade-form">
+        <legend>{t("trade.app.section.position")}</legend>
+        <PositionInputs form={form} dispatch={dispatch} errors={errors} t={t} />
+        <SettingsPanel form={form} dispatch={dispatch} errors={errors} t={t} />
+      </fieldset>
+      {analysis.kind === "zero-shares" ? (
+        <ul className="trade-zero-shares">
+          {analysis.view.causes.map((cause) => (
+            <li key={cause}>{t("trade.shares-zero." + cause)}</li>
+          ))}
+        </ul>
+      ) : null}
+      {analysis.kind === "ready" ? (
+        <section className="trade-outputs" aria-labelledby="trade-outputs-title">
+          <h2 id="trade-outputs-title">{t("trade.app.section.outputs")}</h2>
+          <p>
+            {t("trade.output.shares")} {fmt(analysis.position.shares, 0)}
+          </p>
+        </section>
+      ) : null}
     </AppRoot>
   );
 }

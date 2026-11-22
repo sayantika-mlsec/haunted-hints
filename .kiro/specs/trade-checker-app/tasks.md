@@ -183,7 +183,7 @@ Conventions used in every task:
     - Tests that must pass: `ui-form-state.test.tsx`, `ui-source-scan.test.ts`.
     - _Requirements: 2.1, 2.3, 6.3, 6.4, 6.8, 15.3, 15.4_
 
-  - [ ] 6.3 Inputs, Cost_Settings, thresholds, rule errors
+  - [x] 6.3 Inputs, Cost_Settings, thresholds, rule errors
     - Create `ui/fields.tsx` (`NumberField`, `SelectField`: visible label, `aria-invalid`, `aria-describedby`), `ui/position-inputs.tsx` (market, account, buy price, stop, target, shares override, risk percent), `ui/settings-panel.tsx` (three Cost_Settings, five thresholds). Change `ui/trade-app.tsx`: put them inside one `<fieldset>`, run `analyseTrade`, show `trade.rule.<code>` next to each input named by the path, show no output while a non-win-rate error exists, show the zero-shares message with its causes.
     - Create `tests/trade-checker/ui-inputs.test.tsx`: every input has a linked visible label; a bad input sets `aria-invalid` and `aria-describedby` and both are removed when it clears; the error text is the key text; no outputs while an error exists; the three market choices; Cost_Settings start at `DEFAULT_SETTINGS`; a language change keeps every input value.
     - Tests that must pass: `ui-inputs.test.tsx`, `ui-source-scan.test.ts`.

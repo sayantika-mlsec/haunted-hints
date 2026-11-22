@@ -28,6 +28,43 @@
   outline-offset: 3px;
 }
 
+.trade-form {
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: calc(var(--hh-space-unit) * 2);
+}
+
+.trade-group {
+  margin-block: calc(var(--hh-space-unit) * 2);
+}
+
+.trade-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hh-space-unit);
+  margin-block: var(--hh-space-unit);
+}
+
+.trade-field input,
+.trade-field select {
+  background: var(--hh-color-surface);
+  color: var(--hh-color-text);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: var(--hh-space-unit);
+  font: inherit;
+}
+
+.trade-field input[aria-invalid="true"],
+.trade-field select[aria-invalid="true"] {
+  border-color: var(--hh-color-primary);
+}
+
+.trade-field-error {
+  margin: 0;
+  color: var(--hh-color-primary);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hh-root *,
   .hh-root *::before,
