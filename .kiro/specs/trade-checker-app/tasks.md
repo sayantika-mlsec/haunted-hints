@@ -125,7 +125,7 @@ Conventions used in every task:
     - Tests that must pass: `learn-templates.test.ts`, `trade-keys.test.ts`, `source-scan.test.ts`.
     - _Requirements: 13.10, 13.11, 13.14, 13.18, 13.19_
 
-  - [ ] 4.3 [CUT-2] Run-time entries
+  - [x] 4.3 [CUT-2] Run-time entries
     - Create `apps/trade-checker/src/learn/run-entries.ts`: for a ready analysis and the merged templates, build the filled English and Bengali entries under `trade.run.<step>.hint3`, `.solution`, `.misc.<id>.reason`, with exactly the placeholders of the design contract table. Values come from `displayNumber` (money 2 decimals, shares 0, `sell-rate` as `displayNumber(sellRate × 100, 6)`, `sell-flat-cost` 2 decimals). Bengali entries are `{ text, review: "needs-review" }`.
     - Create `tests/trade-checker/learn-run-entries.test.ts`: Fixture break-even values (`sell-rate` "0.103741", `sell-flat-cost` "0.00", `break-even` "1002.23") filled into fake templates built from the contract; no `{` left in any filled text in either language; Bengali entries are `needs-review`; each template uses only its allowed names.
     - Tests that must pass: `learn-run-entries.test.ts`, `source-scan.test.ts`, `rate-literals.test.ts`.

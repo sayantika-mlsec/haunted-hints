@@ -1,0 +1,146 @@
+import { displayNumber } from "skeleton";
+import type { Catalogue, CatalogueEntry, Catalogues } from "skeleton";
+import type { Analysis } from "../analyse";
+import { calculateCosts } from "../costs";
+import { computeShares } from "../shares";
+import { MISC_IDS, STEP_IDS, runKey, templateKey, type StepId } from "./keys";
+import { fillTemplate, placeholders } from "./templates";
+
+export type ReadyAnalysis = Extract<Analysis, { readonly kind: "ready" }>;
+
+const MONEY_DECIMALS = 2;
+const SHARE_DECIMALS = 0;
+const RATE_DECIMALS = 6;
+const PERCENT_SCALE = 100;
+
+/** The placeholder contract: the names each template may use. Key is `<step>.<part>`. */
+export const ALLOWED_PLACEHOLDERS: Readonly<Record<string, readonly string[]>> = {
+  "shares.hint3": ["account", "risk-percent", "loss-per-share", "buy"],
+  "shares.solution": ["risk-shares", "afford-shares", "shares"],
+  "shares.misc.forgot-afford-limit.reason": ["risk-shares", "afford-shares"],
+  "shares.misc.forgot-risk-limit.reason": ["risk-shares", "afford-shares"],
+  "price-risk.hint3": ["shares", "buy", "stop"],
+  "price-risk.solution": ["shares", "buy", "stop", "price-risk"],
+  "price-risk.misc.one-share-only.reason": ["loss-per-share", "shares"],
+  "price-risk.misc.costs-in-1r.reason": ["cost-at-stop"],
+  "net-target-profit.hint3": ["shares", "buy", "target", "cost-at-target"],
+  "net-target-profit.solution": ["gross", "cost-at-target", "net"],
+  "net-target-profit.misc.forgot-costs.reason": ["cost-at-target"],
+  "net-target-profit.misc.forgot-sell-side.reason": ["sell-side-cost"],
+  "break-even.hint3": ["shares", "buy", "buy-side-cost", "sell-rate", "sell-flat-cost"],
+  "break-even.solution": ["break-even", "buy", "shares", "buy-side-cost", "sell-rate", "sell-flat-cost"],
+  "break-even.misc.forgot-sell-side.reason": ["sell-side-cost"],
+  "break-even.misc.costed-on-buy-price.reason": ["buy-price-cost"],
+};
+
+/** Every placeholder value that can be built from the analysis. */
+export function runValues(analysis: ReadyAnalysis): Readonly<Record<string, string>> {
+  const { trade, position, breakEven } = analysis;
+  const money = (n: number): string => displayNumber(n, MONEY_DECIMALS);
+  const values: Record<string, string> = {
+    account: money(trade.account),
+    "risk-percent": money(trade.riskPercent),
+    "loss-per-share": money(trade.buyPrice - trade.stop),
+    buy: money(trade.buyPrice),
+    stop: money(trade.stop),
+    target: money(trade.target),
+    shares: displayNumber(position.shares, SHARE_DECIMALS),
+    "price-risk": money(position.priceRisk),
+    "cost-at-stop": money(position.atStop.roundTripTotal),
+    "cost-at-target": money(position.atTarget.roundTripTotal),
+    gross: money(position.grossTargetProfit),
+    net: money(position.netTargetProfit),
+    "sell-side-cost": money(position.atTarget.sellSideTotal),
+    "buy-side-cost": money(position.atTarget.buySideTotal),
+    "sell-rate": displayNumber(position.sellRate * PERCENT_SCALE, RATE_DECIMALS),
+    "sell-flat-cost": money(position.sellFlat),
+  };
+
+  const limits = computeShares(trade);
+  if (limits.ok) {
+    // risk-shares is unavailable only when the risk limit is above MAX_EXACT_WHOLE
+    // (riskShares is null), so it cannot be shown as an exact whole number.
+    if (limits.riskShares !== null) values["risk-shares"] = displayNumber(limits.riskShares, SHARE_DECIMALS);
+    // afford-shares is unavailable only when the account limit is above MAX_EXACT_WHOLE
+    // (affordableShares is null).
+    if (limits.affordableShares !== null) {
+      values["afford-shares"] = displayNumber(limits.affordableShares, SHARE_DECIMALS);
+    }
+  }
+
+  // break-even is unavailable only when the search found no price up to the limit
+  // (status "not-found"). An "error" status never reaches a ready analysis.
+  if (breakEven.status === "found") values["break-even"] = money(breakEven.price);
+
+  // buy-price-cost is unavailable only when calculateCosts rejects the same-price
+  // round trip (flat.ok is false), which a ready analysis does not normally produce.
+  const flat = calculateCosts(trade.profile, trade.settings, position.shares, trade.buyPrice, trade.buyPrice);
+  if (flat.ok) values["buy-price-cost"] = money(flat.roundTripTotal);
+
+  return values;
+}
+
+/** The only names whose value may be genuinely unavailable. A part that uses one is skipped. */
+const OPTIONAL_VALUES: ReadonlySet<string> = new Set(["risk-shares", "afford-shares", "break-even", "buy-price-cost"]);
+
+function textOf(entry: CatalogueEntry | undefined): string | null {
+  if (entry === undefined) return null;
+  return typeof entry === "string" ? entry : entry.text;
+}
+
+function partsOf(step: StepId): readonly string[] {
+  return ["hint3", "solution", ...MISC_IDS[step].map((id) => `misc.${id}.reason`)];
+}
+
+/** The template text of one language, or an Error naming the key when it is missing. */
+function requireText(templates: Catalogues, lang: "en" | "bn", key: string): string {
+  const text = textOf(templates[lang][key]);
+  if (text === null) throw new Error(`missing-template:${lang}:${key}`);
+  return text;
+}
+
+/** Throws an Error naming the key and the name when the template uses a name outside the contract. */
+function requireAllowedNames(text: string, allowed: readonly string[], lang: string, key: string): void {
+  for (const name of placeholders(text)) {
+    if (!allowed.includes(name)) {
+      throw new Error(`name-outside-contract:${lang}:${key}:${name}`);
+    }
+  }
+}
+
+/**
+ * The filled run entries under trade.run.<step>.<part>. A missing template, or
+ * a name outside the contract, throws an Error that names the key. A part is
+ * left out of both languages only when a name it uses has no value, and only
+ * for risk-shares, afford-shares, break-even and buy-price-cost.
+ * English entries are plain text. Bengali entries need review.
+ */
+export function buildRunEntries(analysis: ReadyAnalysis, templates: Catalogues): Catalogues {
+  const values = runValues(analysis);
+  const en: Catalogue = {};
+  const bn: Catalogue = {};
+  for (const step of STEP_IDS) {
+    for (const part of partsOf(step)) {
+      const allowed = ALLOWED_PLACEHOLDERS[`${step}.${part}`] ?? [];
+      const key = templateKey(step, part);
+      const enTemplate = requireText(templates, "en", key);
+      const bnTemplate = requireText(templates, "bn", key);
+      requireAllowedNames(enTemplate, allowed, "en", key);
+      requireAllowedNames(bnTemplate, allowed, "bn", key);
+
+      let unavailable = false;
+      for (const name of new Set([...placeholders(enTemplate), ...placeholders(bnTemplate)])) {
+        if (values[name] !== undefined) continue;
+        if (!OPTIONAL_VALUES.has(name)) throw new Error(`no-value:${key}:${name}`);
+        unavailable = true;
+      }
+      if (unavailable) continue;
+
+      const enText = fillTemplate(enTemplate, values);
+      const bnText = fillTemplate(bnTemplate, values);
+      en[runKey(step, part)] = enText;
+      bn[runKey(step, part)] = { text: bnText, review: "needs-review" };
+    }
+  }
+  return { en, bn };
+}

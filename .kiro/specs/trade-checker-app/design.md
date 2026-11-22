@@ -64,7 +64,7 @@ flowchart TD
     Warn[warnings.ts]
     Edge[edge.ts]
     Analyse[analyse.ts]
-    Plan[learn/plan.ts + learn/templates.ts + learn/hiding.ts + learn/minimal.ts]
+    Plan[learn/plan.ts + learn/templates.ts + learn/hiding.ts + learn/minimal.ts + learn/run-entries.ts]
     Round[rounding.ts]
     Costs[costs.ts calculateCosts]
     Rates[fees/rates.ts]
