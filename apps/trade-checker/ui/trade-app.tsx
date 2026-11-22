@@ -3,6 +3,10 @@ import type { ReactNode } from "react";
 import { AppRoot, LanguageToggle, useTranslate } from "skeleton/react";
 import { analyseTrade } from "../src/analyse";
 import type { Analysis } from "../src/analyse";
+import { CURRENCY_KEY } from "../src/currency";
+import { ChargesTable } from "./charges-table";
+import { NotesPanel } from "./notes-panel";
+import { OutputsPanel } from "./outputs-panel";
 import { errorMap } from "./field-errors";
 import { createFormatter } from "./display";
 import { formReducer, initialForm } from "./form-state";
@@ -52,11 +56,34 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
       {analysis.kind === "ready" ? (
         <section className="trade-outputs" aria-labelledby="trade-outputs-title">
           <h2 id="trade-outputs-title">{t("trade.app.section.outputs")}</h2>
-          <p>
-            {t("trade.output.shares")} {fmt(analysis.position.shares, 0)}
-          </p>
+          <OutputsPanel
+            position={analysis.position}
+            currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+            fmt={fmt}
+            t={t}
+          />
         </section>
       ) : null}
+      {analysis.kind === "ready" ? (
+        <section className="trade-charges-section" aria-labelledby="trade-charges-title">
+          <h2 id="trade-charges-title">{t("trade.app.section.charges")}</h2>
+          <ChargesTable
+            captionKey="trade.output.charges-at-target"
+            side={analysis.position.atTarget}
+            currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+            fmt={fmt}
+            t={t}
+          />
+          <ChargesTable
+            captionKey="trade.output.charges-at-stop"
+            side={analysis.position.atStop}
+            currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+            fmt={fmt}
+            t={t}
+          />
+        </section>
+      ) : null}
+      {analysis.kind === "ready" ? <NotesPanel profile={analysis.trade.profile} t={t} /> : null}
     </AppRoot>
   );
 }

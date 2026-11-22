@@ -65,6 +65,50 @@
   color: var(--hh-color-primary);
 }
 
+.trade-output-row {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--hh-space-unit) * 2);
+  padding-block: var(--hh-space-unit);
+  border-bottom: 1px solid var(--hh-color-border);
+}
+
+.trade-output-row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-charges {
+  width: 100%;
+  margin-block: calc(var(--hh-space-unit) * 2);
+  border-collapse: collapse;
+}
+
+.trade-charges caption {
+  text-align: start;
+  font-weight: bold;
+  padding-block: var(--hh-space-unit);
+}
+
+.trade-charges th {
+  text-align: start;
+  font-weight: normal;
+}
+
+.trade-charges td {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-charges tr {
+  border-bottom: 1px solid var(--hh-color-border);
+}
+
+.trade-charge-total th,
+.trade-charge-total td {
+  font-weight: bold;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hh-root *,
   .hh-root *::before,

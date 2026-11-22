@@ -189,7 +189,7 @@ Conventions used in every task:
     - Tests that must pass: `ui-inputs.test.tsx`, `ui-source-scan.test.ts`.
     - _Requirements: 2.1, 2.10, 2.11, 3.6, 3.10, 10.10, 16.1, 16.2_
 
-  - [ ] 6.4 Outputs, charge lines, notes
+  - [x] 6.4 Outputs, charge lines, notes
     - Create `ui/outputs-panel.tsx`, `ui/charges-table.tsx` (`chargeKey`, `TOTAL_KEYS`), `ui/notes-panel.tsx` (scope note, 1R definition, two-exits statement, rounding statements, India no-rounding note). Change `ui/trade-app.tsx` to show them for a `ready` analysis, with the currency symbol from `CURRENCY_KEY`.
     - Create `tests/trade-checker/ui-outputs.test.tsx`: Fixture shown strings "100", "5000.00", "232.86", "9767.14", "1.95", "217.29", "5217.29" (account and settings set through the inputs); each charge line shows its name key and amount; the scope note, the 1R text and the rounding statements are present; no output text uses a banned number call (the scan covers this).
     - Tests that must pass: `ui-outputs.test.tsx`, `ui-source-scan.test.ts`.

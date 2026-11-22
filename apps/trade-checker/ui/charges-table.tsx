@@ -1,0 +1,52 @@
+import type { ReactNode } from "react";
+import type { Side } from "../fees/types";
+import { chargeKey, TOTAL_KEYS } from "../src/keys";
+import type { CostSide } from "../src/position";
+import type { Formatter } from "./display";
+
+export interface ChargesTableProps {
+  readonly captionKey: string;
+  readonly side: CostSide;
+  readonly currencySymbol: string;
+  readonly fmt: Formatter;
+  readonly t: (key: string) => string;
+}
+
+const SIDES: readonly Side[] = ["buy", "sell"];
+
+/** The charge lines of one exit, each side total, and the round-trip total. */
+export function ChargesTable({ captionKey, side, currencySymbol, fmt, t }: ChargesTableProps): ReactNode {
+  const money = (value: number): ReactNode => (
+    <>
+      <span className="trade-currency">{currencySymbol}</span>
+      <span className="trade-number">{fmt(value, 2)}</span>
+    </>
+  );
+  return (
+    <table className="trade-charges">
+      <caption>{t(captionKey)}</caption>
+      {SIDES.map((which) => (
+        <tbody key={which}>
+          {side.lines
+            .filter((line) => line.side === which)
+            .map((line, index) => (
+              <tr key={line.charge + String(index)} className="trade-charge-line">
+                <th scope="row">{t(chargeKey(line.charge))}</th>
+                <td>{money(line.amount)}</td>
+              </tr>
+            ))}
+          <tr className="trade-charge-total">
+            <th scope="row">{t(which === "buy" ? TOTAL_KEYS.buySide : TOTAL_KEYS.sellSide)}</th>
+            <td>{money(which === "buy" ? side.buySideTotal : side.sellSideTotal)}</td>
+          </tr>
+        </tbody>
+      ))}
+      <tfoot>
+        <tr className="trade-charge-total">
+          <th scope="row">{t(TOTAL_KEYS.roundTrip)}</th>
+          <td>{money(side.roundTripTotal)}</td>
+        </tr>
+      </tfoot>
+    </table>
+  );
+}
