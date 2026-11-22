@@ -177,7 +177,7 @@ Conventions used in every task:
     - Last step: from PowerShell, run `npm run build` with the working directory `apps/trade-checker` (the `build` script, `vite build`, defined in task 1.1). Confirm it exits with code 0 (`$LASTEXITCODE` is 0) and writes the `apps/trade-checker/dist` folder. If it fails, fix the Vite setup before the task ends. Then run `npm test` again from the repo root and confirm it is still green.
     - _Requirements: 1.3, 1.4, 1.7, 1.9, 1.10, 10.1, 10.9, 10.10, 11.10, 13.15_
 
-  - [ ] 6.2 Form state, field reading, number formatter
+  - [x] 6.2 Form state, field reading, number formatter
     - Create `ui/form-state.ts` (`FormState`, `initialForm()` from `STARTING_EXAMPLE` and defaults, reducer with `edit`, `reset`, `touched` logic: a language change is not an edit), `ui/read-field.ts` (`toRaw(form)` using `parseAnswer`; empty required field gives `NaN`, empty optional field gives `null`), and `ui/display.ts` (`createFormatter(hidden, hiddenLabel)` returning `fmt(value, decimals)` through `displayNumber`).
     - Create `tests/trade-checker/ui-form-state.test.tsx`: Bengali digits converted to 0-9 before checking, the starting values, `touched` rules, reset restores every input of Requirement 15.4 and keeps the language, `fmt` with an empty set returns the plain display text, `fmt` with a matching text returns the hidden label.
     - Tests that must pass: `ui-form-state.test.tsx`, `ui-source-scan.test.ts`.
