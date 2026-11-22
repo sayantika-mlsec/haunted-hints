@@ -111,7 +111,7 @@ Conventions used in every task:
   - Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 11.8, 12.8_
 
-- [ ] 4. Learning modules (`apps/trade-checker/src/learn`)
+- [x] 4. Learning modules (`apps/trade-checker/src/learn`)
   - [x] 4.1 [KEEP] Minimal_Lesson and the fake-catalogue helper
     - Create `apps/trade-checker/src/learn/minimal.ts` with `MINIMAL_KEYS` (`trade.minimal.predict`, `.observe`, `.explain`, `.prompt`, `.hint1`, `.hint2`, `.hint3`, `.solution`) and `buildMinimalLesson()` (one problem `minimal`, one step `minimal-step`, answer 1, unit none, tolerance 0, no misconceptions, `budget: DEMO_BUDGET`, `assumptionKeys: [SCOPE_NOTE_KEY]`). Add `MINIMAL_KEYS` to `trade-keys.ts`.
     - Create `tests/trade-checker/helpers/fake-catalogues.ts`: builds English and Bengali test catalogues from a key list (one placeholder per required `{name}`), the five `engine.message.*` keys, and the scope note key, so learn tests do not need the Content_Pack. The helper is test-only and is never shipped.
@@ -137,7 +137,7 @@ Conventions used in every task:
     - Tests that must pass: `learn-plan.test.ts`, `source-scan.test.ts`, `rate-literals.test.ts`.
     - _Requirements: 13.1 to 13.9, 13.12, 13.13, 13.16_
 
-  - [ ] 4.5 [CUT-2] `hiding.ts`
+  - [x] 4.5 [CUT-2] `hiding.ts`
     - Create `apps/trade-checker/src/learn/hiding.ts` with `hiddenTexts(steps, state)`: all answer texts before the practise phase, the texts of `unresolved` steps in practise, none at `completed`.
     - Create `tests/trade-checker/learn-hiding.test.ts`: **Property 12** over every phase and `stepStatus` combination on the position grid; a resolved step is not hidden.
     - Tests that must pass: `learn-hiding.test.ts`, `source-scan.test.ts`.
