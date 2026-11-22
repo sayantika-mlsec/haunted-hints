@@ -1,0 +1,47 @@
+import type { ReactNode } from "react";
+import type { BreakEvenResult, BreakEvenWinRate } from "../src/break-even";
+import type { Profile } from "../fees/types";
+import type { Formatter } from "./display";
+
+export interface BreakEvenPanelProps {
+  readonly profile: Profile;
+  readonly breakEven: BreakEvenResult;
+  readonly winRate: BreakEvenWinRate;
+  readonly currencySymbol: string;
+  readonly fmt: Formatter;
+  readonly t: (key: string) => string;
+}
+
+const PERCENT = 100;
+const PERCENT_SIGN = "%";
+
+/** Break-even price and break-even win rate, with their notes and assumption. */
+export function BreakEvenPanel({ profile, breakEven, winRate, currencySymbol, fmt, t }: BreakEvenPanelProps): ReactNode {
+  return (
+    <div className="trade-break-even">
+      {breakEven.status === "found" ? (
+        <>
+          <p className="trade-break-even-price">
+            <span>{t("trade.break-even.price")}</span>{" "}
+            <span className="trade-currency">{currencySymbol}</span>
+            <span className="trade-number">{fmt(breakEven.price, 2)}</span>
+          </p>
+          <p>{t("trade.break-even.grid-note")}</p>
+          {profile === "india-stock-delivery" ? <p>{t("trade.break-even.tick-note")}</p> : null}
+        </>
+      ) : (
+        <p className="trade-break-even-not-found">{t("trade.break-even.not-found")}</p>
+      )}
+      {winRate.status === "ok" ? (
+        <p className="trade-break-even-win-rate">
+          <span>{t("trade.break-even-win-rate.label")}</span>{" "}
+          <span className="trade-number">{fmt(winRate.value * PERCENT, 2)}</span>
+          <span>{PERCENT_SIGN}</span>
+        </p>
+      ) : (
+        <p className="trade-break-even-unreachable">{t("trade.break-even-win-rate.unreachable")}</p>
+      )}
+      <p>{t("trade.break-even-win-rate.assumption")}</p>
+    </div>
+  );
+}

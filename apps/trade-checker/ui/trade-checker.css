@@ -109,6 +109,37 @@
   font-weight: bold;
 }
 
+/* Tombstone: a gravestone outline and a cross marker, so the cue is not colour alone. */
+.trade-tombstones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--hh-space-unit) * 2);
+}
+
+.trade-tombstone {
+  position: relative;
+  flex: 1 1 14rem;
+  background: var(--hh-color-surface);
+  color: var(--hh-color-text);
+  border: calc(var(--hh-border-width) * 2) solid var(--hh-color-border);
+  border-radius: 5rem 5rem var(--hh-radius) var(--hh-radius);
+  padding: calc(var(--hh-space-unit) * 5) calc(var(--hh-space-unit) * 2) calc(var(--hh-space-unit) * 2);
+  text-align: center;
+}
+
+.trade-tombstone::before {
+  content: "\2020";
+  position: absolute;
+  top: var(--hh-space-unit);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  color: var(--hh-color-primary);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hh-root *,
   .hh-root *::before,

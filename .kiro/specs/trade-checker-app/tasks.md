@@ -195,7 +195,7 @@ Conventions used in every task:
     - Tests that must pass: `ui-outputs.test.tsx`, `ui-source-scan.test.ts`.
     - _Requirements: 4.4, 4.11, 6.4 to 6.7, 9.1, 9.2, 9.8_
 
-  - [ ] 6.5 Break-even panel and Tombstones
+  - [x] 6.5 Break-even panel and Tombstones
     - Create `ui/break-even-panel.tsx` (price, grid note, India tick note, break-even win rate and its assumption, not-found and unreachable messages) and `ui/warnings-panel.tsx` (one Tombstone per fired Warning with name, observed value, threshold, and the exit statement). Add the Tombstone shape cue to `ui/trade-checker.css`. Change `ui/trade-app.tsx` to show both.
     - Create `tests/trade-checker/ui-warnings.test.tsx`: on load (Starting_Example) five Tombstones show with the strings "48.00", "18.06", "17.96", "29.94", "0.62", "2.40", "37.62", "60.00", "37.42" present; a Warning that has not fired shows no Tombstone; the Fixture shows only the reward-multiple Tombstone and "1002.23" and "34.82"; the tick note shows for `india-stock-delivery` only; the not-found message shows for the buy 5 / Shares 1 case.
     - Tests that must pass: `ui-warnings.test.tsx`, `ui-source-scan.test.ts`.

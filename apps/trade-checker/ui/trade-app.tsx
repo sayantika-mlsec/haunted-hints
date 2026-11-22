@@ -4,6 +4,8 @@ import { AppRoot, LanguageToggle, useTranslate } from "skeleton/react";
 import { analyseTrade } from "../src/analyse";
 import type { Analysis } from "../src/analyse";
 import { CURRENCY_KEY } from "../src/currency";
+import { BreakEvenPanel } from "./break-even-panel";
+import { WarningsPanel } from "./warnings-panel";
 import { ChargesTable } from "./charges-table";
 import { NotesPanel } from "./notes-panel";
 import { OutputsPanel } from "./outputs-panel";
@@ -81,6 +83,25 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
             fmt={fmt}
             t={t}
           />
+        </section>
+      ) : null}
+      {analysis.kind === "ready" ? (
+        <section className="trade-break-even-section" aria-labelledby="trade-break-even-title">
+          <h2 id="trade-break-even-title">{t("trade.app.section.break-even")}</h2>
+          <BreakEvenPanel
+            profile={analysis.trade.profile}
+            breakEven={analysis.breakEven}
+            winRate={analysis.breakEvenWinRate}
+            currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+            fmt={fmt}
+            t={t}
+          />
+        </section>
+      ) : null}
+      {analysis.kind === "ready" ? (
+        <section className="trade-warnings-section" aria-labelledby="trade-warnings-title">
+          <h2 id="trade-warnings-title">{t("trade.app.section.warnings")}</h2>
+          <WarningsPanel warnings={analysis.warnings} fmt={fmt} t={t} />
         </section>
       ) : null}
       {analysis.kind === "ready" ? <NotesPanel profile={analysis.trade.profile} t={t} /> : null}
