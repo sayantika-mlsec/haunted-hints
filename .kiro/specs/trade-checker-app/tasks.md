@@ -157,7 +157,7 @@ Conventions used in every task:
     - Tests that must pass: `catalogues.test.ts`, `planning-words.test.ts`, `catalogue-parity.test.ts`, `npm test`.
     - _Requirements: 1.3, 9.1, 10.1 to 10.8, 11.6, 11.7_
 
-  - [ ] 5.3 Advice-phrase scan
+  - [x] 5.3 Advice-phrase scan
     - Create `tests/helpers/advice-phrases.ts` (the twelve phrases and the three allowed labels) and `tests/trade-checker/advice-phrases.test.ts`: one bad and one clean in-memory case per phrase, one clean case per allowed label, and a scan of the English static catalogue without regard to letter case.
     - Tests that must pass: `advice-phrases.test.ts`.
     - _Requirements: 7.13, 9.9, 12.9_
