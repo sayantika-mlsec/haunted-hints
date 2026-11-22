@@ -460,6 +460,18 @@
         "chatSessionId": "sess_3535f8f6-7ece-4f59-8a8a-df16f1320ed1",
         "timestamp": 1795358547680
       }
+    ],
+    "6.1 App shell, catalogues, and the always-present engine": [
+      {
+        "executionId": "24e0c209-23b4-443f-919f-b845d76834e5",
+        "chatSessionId": "sess_86799d87-165f-4d72-a92a-ae878c64a53c",
+        "timestamp": 1795359162184
+      },
+      {
+        "executionId": "24e0c209-23b4-443f-919f-b845d76834e5",
+        "chatSessionId": "sess_86799d87-165f-4d72-a92a-ae878c64a53c",
+        "timestamp": 1795359409256
+      }
     ]
   }
 }

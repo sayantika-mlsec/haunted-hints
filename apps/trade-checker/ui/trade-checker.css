@@ -1,0 +1,38 @@
+/* Theme for the trade checker. Styling only: it never changes a number. */
+.hh-root {
+  --hh-color-background: #1a1423;
+  --hh-color-surface: #2a2036;
+  --hh-color-text: #f5f0e8;
+  --hh-color-muted-text: #c9bfd6;
+  --hh-color-primary: #ff9a3c;
+  --hh-color-on-primary: #1a1423;
+  --hh-color-secondary: #3d2f52;
+  --hh-color-on-secondary: #f5f0e8;
+  --hh-color-border: #9b8bb4;
+  --hh-color-focus-ring: #ffd23f;
+  --hh-font-family: system-ui, "Segoe UI", "Nirmala UI", "Noto Sans Bengali", "Vrinda", sans-serif;
+  --hh-font-size-base: 1rem;
+  --hh-space-unit: 0.5rem;
+  --hh-radius: 0.375rem;
+  --hh-border-width: 2px;
+  background: var(--hh-color-background);
+  color: var(--hh-color-text);
+  font-family: var(--hh-font-family);
+  font-size: var(--hh-font-size-base);
+}
+
+.hh-root button:focus-visible,
+.hh-root input:focus-visible,
+.hh-root select:focus-visible {
+  outline: 3px solid var(--hh-color-focus-ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-root *,
+  .hh-root *::before,
+  .hh-root *::after {
+    animation: none;
+    transition: none;
+  }
+}

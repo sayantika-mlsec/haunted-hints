@@ -169,7 +169,7 @@ Conventions used in every task:
     - _Requirements: 12.9, 13.9, 13.10, 13.13, 13.17_
 
 - [ ] 6. Trade_UI core (`apps/trade-checker/ui`)
-  - [ ] 6.1 App shell, catalogues, and the always-present engine
+  - [x] 6.1 App shell, catalogues, and the always-present engine
     - Create `apps/trade-checker/index.html`, `apps/trade-checker/vite.config.ts` (with the `skeleton/theme.css` alias, as `apps/physics/vite.config.ts`), `ui/main.tsx`, `ui/catalogues.ts` (`STATIC_CATALOGUES`, `mergeWithRun`), `ui/session.ts` (`Session`, `learnKey`, `createSession` that builds the Minimal_Lesson engine for any analysis for now), `ui/trade-app.tsx` (title, `LanguageToggle`, engine in state), and `ui/trade-checker.css` (plain CSS, `--hh-*` properties, reduced-motion block for any animation).
     - Create `tests/trade-checker/ui-shell.test.tsx` (first line `// @vitest-environment jsdom`): the app renders; the language toggle switches English and Bengali with an invalid position; no network call, no storage use; the hash is ignored.
     - The Halloween theme appears in the stylesheet only and never changes the maths (Requirement 13.15, styling part).
