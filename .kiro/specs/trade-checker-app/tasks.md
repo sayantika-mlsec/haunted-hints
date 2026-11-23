@@ -202,7 +202,7 @@ Conventions used in every task:
     - The Tombstone styling is only a shape cue and does not change any Warning content or logic: `ui-warnings.test.tsx` also checks that the Tombstone text holds the name, observed value, and threshold with no reliance on class names (Requirement 7.12).
     - _Requirements: 5.4, 5.7, 5.10, 7.10, 7.11, 7.12, 7.14, 15.5, 15.6, 16.3_
 
-  - [ ] 6.6 Edge panel
+  - [x] 6.6 Edge panel
     - Create `ui/edge-panel.tsx`: the win-rate input (only here, outside the fieldset), the prompt while empty, the edge value, the two assumption statements. Change `ui/trade-app.tsx` to show it and to show a win-rate-only error next to the input while keeping outputs.
     - Create `tests/trade-checker/ui-edge.test.tsx`: empty win rate shows the prompt and no value; 40% on the Fixture shows "776.48"; a bad win rate shows only its error, outputs and Tombstones stay; the win-rate input appears exactly once.
     - Tests that must pass: `ui-edge.test.tsx`, `ui-source-scan.test.ts`.

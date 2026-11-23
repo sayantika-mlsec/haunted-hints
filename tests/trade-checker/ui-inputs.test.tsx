@@ -44,14 +44,16 @@ describe("Trade_UI inputs", () => {
   it("gives every input a visible label linked by htmlFor and id, all inside one fieldset", () => {
     renderApp();
     const controls = Array.from(document.querySelectorAll("input, select"));
-    expect(controls.length).toBe(1 + 6 + SETTING_FIELDS.length + 5);
+    // Changed in task 6.6: the win-rate input (edge panel) sits outside the fieldset, so it adds one control.
+    const WIN_RATE_INPUTS = 1;
+    expect(controls.length).toBe(1 + 6 + SETTING_FIELDS.length + 5 + WIN_RATE_INPUTS);
     for (const element of controls) {
       const label = document.querySelector(`label[for="${element.id}"]`);
       expect(label).not.toBeNull();
       expect((label?.textContent ?? "").trim()).not.toBe("");
     }
     expect(document.querySelectorAll("fieldset")).toHaveLength(1);
-    expect(document.querySelector("fieldset")?.querySelectorAll("input, select")).toHaveLength(controls.length);
+    expect(document.querySelector("fieldset")?.querySelectorAll("input, select")).toHaveLength(controls.length - WIN_RATE_INPUTS);
   });
 
   it("sets aria-invalid and aria-describedby on a bad input and removes both when it clears", () => {
