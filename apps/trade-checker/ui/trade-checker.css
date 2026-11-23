@@ -148,3 +148,26 @@
     transition: none;
   }
 }
+
+.trade-assumption-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: calc(var(--hh-space-unit) * 2);
+}
+
+.trade-assumption {
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: calc(var(--hh-space-unit) * 2);
+}
+
+.trade-assumption-kind {
+  font-weight: bold;
+}
+
+.trade-assumption-link {
+  display: block;
+  overflow-wrap: anywhere;
+}

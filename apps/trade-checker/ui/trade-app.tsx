@@ -5,6 +5,7 @@ import { analyseTrade } from "../src/analyse";
 import type { Analysis } from "../src/analyse";
 import { CURRENCY_KEY } from "../src/currency";
 import { ruleKey } from "../src/rule-errors";
+import { AssumptionsList } from "./assumptions-list";
 import { BreakEvenPanel } from "./break-even-panel";
 import { EdgePanel } from "./edge-panel";
 import { WarningsPanel } from "./warnings-panel";
@@ -121,6 +122,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
         </section>
       ) : null}
       {analysis.kind === "ready" ? <NotesPanel profile={analysis.trade.profile} t={t} /> : null}
+      <AssumptionsList t={t} />
     </AppRoot>
   );
 }

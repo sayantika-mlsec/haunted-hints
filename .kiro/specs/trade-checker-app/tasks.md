@@ -208,7 +208,7 @@ Conventions used in every task:
     - Tests that must pass: `ui-edge.test.tsx`, `ui-source-scan.test.ts`.
     - _Requirements: 2.11, 8.1 to 8.6_
 
-  - [ ] 6.7 Assumptions list
+  - [x] 6.7 Assumptions list
     - Create `ui/assumptions-list.tsx`: every `ASSUMPTIONS` item in list order; for rate items, `value`, `unit`, `status`, `source`, `sourceUrl`, `verifiedOn` read from `RATE_ENTRIES` at run time; unit, status and kind through catalogue keys; links for `sourceUrl`, the `trade.assumption.no-source` text for `null`. Change `ui/trade-app.tsx` to show it.
     - Create `tests/trade-checker/ui-assumptions.test.tsx`: item order equals `ASSUMPTIONS`; each rate value shown equals the `RATE_ENTRIES` value through `displayNumber`; a link for each non-null URL; the no-source text for a null URL; the same list in Bengali.
     - Tests that must pass: `ui-assumptions.test.tsx`, `ui-source-scan.test.ts`, `rate-literals.test.ts`.
