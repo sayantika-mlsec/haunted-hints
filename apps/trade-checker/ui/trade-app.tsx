@@ -46,8 +46,18 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
     <AppRoot engine={engine}>
       <h1 className="hh-pumpkin">{title}</h1>
       <LanguageToggle engine={engine} catalogues={catalogues} />
+      {form.touched ? null : <p className="trade-example-label">{t("trade.example.label")}</p>}
       <fieldset className="trade-form">
         <legend>{t("trade.app.section.position")}</legend>
+        <button
+          type="button"
+          className="trade-reset"
+          onClick={() => {
+            dispatch({ type: "reset" });
+          }}
+        >
+          {t("trade.example.reset")}
+        </button>
         <PositionInputs form={form} dispatch={dispatch} errors={errors} t={t} />
         <SettingsPanel form={form} dispatch={dispatch} errors={errors} t={t} />
       </fieldset>

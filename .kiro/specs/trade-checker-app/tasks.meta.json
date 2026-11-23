@@ -544,6 +544,25 @@
         "chatSessionId": "sess_0b21fee8-b8b8-4edd-aa87-855ea420d67f",
         "timestamp": 1795437538202
       }
+    ],
+    "6.8 Starting example label, reset, layout and accessibility": [
+      {
+        "executionId": "0c96ec04-10b8-4a04-8935-ed9a3471f885",
+        "chatSessionId": "sess_71af519b-8c28-4130-9327-42dc5a67f68c",
+        "timestamp": 1795437930088
+      },
+      {
+        "executionId": "0c96ec04-10b8-4a04-8935-ed9a3471f885",
+        "chatSessionId": "sess_71af519b-8c28-4130-9327-42dc5a67f68c",
+        "timestamp": 1795438132943
+      }
+    ],
+    "6. Trade_UI core (`apps/trade-checker/ui`)": [
+      {
+        "executionId": "0c96ec04-10b8-4a04-8935-ed9a3471f885",
+        "chatSessionId": "sess_71af519b-8c28-4130-9327-42dc5a67f68c",
+        "timestamp": 1795438133190
+      }
     ]
   }
 }

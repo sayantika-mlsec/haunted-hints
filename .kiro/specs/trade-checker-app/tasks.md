@@ -168,7 +168,7 @@ Conventions used in every task:
     - Tests that must pass: `learn-real-text.test.ts`, `advice-phrases.test.ts`, `learn-plan.test.ts`.
     - _Requirements: 12.9, 13.9, 13.10, 13.13, 13.17_
 
-- [ ] 6. Trade_UI core (`apps/trade-checker/ui`)
+- [x] 6. Trade_UI core (`apps/trade-checker/ui`)
   - [x] 6.1 App shell, catalogues, and the always-present engine
     - Create `apps/trade-checker/index.html`, `apps/trade-checker/vite.config.ts` (with the `skeleton/theme.css` alias, as `apps/physics/vite.config.ts`), `ui/main.tsx`, `ui/catalogues.ts` (`STATIC_CATALOGUES`, `mergeWithRun`), `ui/session.ts` (`Session`, `learnKey`, `createSession` that builds the Minimal_Lesson engine for any analysis for now), `ui/trade-app.tsx` (title, `LanguageToggle`, engine in state), and `ui/trade-checker.css` (plain CSS, `--hh-*` properties, reduced-motion block for any animation).
     - Create `tests/trade-checker/ui-shell.test.tsx` (first line `// @vitest-environment jsdom`): the app renders; the language toggle switches English and Bengali with an invalid position; no network call, no storage use; the hash is ignored.
@@ -214,7 +214,7 @@ Conventions used in every task:
     - Tests that must pass: `ui-assumptions.test.tsx`, `ui-source-scan.test.ts`, `rate-literals.test.ts`.
     - _Requirements: 9.3 to 9.7_
 
-  - [ ] 6.8 Starting example label, reset, layout and accessibility
+  - [x] 6.8 Starting example label, reset, layout and accessibility
     - Create the example label and reset button in `ui/trade-app.tsx` (inside the fieldset). Finish the layout order of the design (the eight sections that exist now, DOM order equals visual order; the learn panel slot comes in task 8.1), the stylesheet reduced-motion block, and the focus rule (the toggle node keeps focus after a language change).
     - Create `tests/trade-checker/ui-example-a11y.test.tsx`: the label shows on load, goes away after one input change, stays after a language change, shows again after reset; reset restores every input and keeps the language; the layout sections that exist at this point are in DOM order (eight sections: title and toggle, example label, fieldset, errors and zero-shares message, outputs and charge tables with break-even, Tombstones, edge panel, notes with assumptions list; the learn panel does not exist yet and is added in task 8.1); no `tabindex` above 0; `document.activeElement` is the toggle after a language change.
     - Create `tests/trade-checker/ui-css.test.ts`: a stylesheet with `animation`, `transition` or `@keyframes` also holds `@media (prefers-reduced-motion: reduce)`; the stylesheet has no order or reverse-direction rules.

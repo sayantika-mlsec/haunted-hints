@@ -34,6 +34,23 @@
   padding: calc(var(--hh-space-unit) * 2);
 }
 
+.trade-example-label {
+  margin-block: calc(var(--hh-space-unit) * 2);
+  padding: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
+  border-inline-start: calc(var(--hh-border-width) * 2) solid var(--hh-color-primary);
+  background: var(--hh-color-surface);
+}
+
+.trade-reset {
+  background: var(--hh-color-secondary);
+  color: var(--hh-color-on-secondary);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
+  font: inherit;
+  cursor: pointer;
+}
+
 .trade-group {
   margin-block: calc(var(--hh-space-unit) * 2);
 }
