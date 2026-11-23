@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { displayNumber } from "skeleton";
 import { fillTemplate } from "../src/learn/templates";
 import type { WarningResult } from "../src/warnings";
 import type { Formatter } from "./display";
@@ -20,7 +21,7 @@ export function WarningsPanel({ warnings, fmt, t }: WarningsPanelProps): ReactNo
             <li key={warning.id} className="trade-tombstone">
               {fillTemplate(t("trade.warning." + warning.id), {
                 observed: fmt(warning.observed, 2),
-                threshold: fmt(warning.threshold, 2),
+                threshold: displayNumber(warning.threshold, 2),
               })}
             </li>
           ))}

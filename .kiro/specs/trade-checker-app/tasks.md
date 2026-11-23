@@ -228,14 +228,14 @@ Conventions used in every task:
   - The Hand_Check of `requirements.md` (five checks, which cover Requirements 16.3 to 16.7 and the environment of 16.8) is run by a person before release and is not part of this task list.
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. [CUT-2] Learning mode in the UI
+- [x] 8. [CUT-2] Learning mode in the UI
   - [x] 8.1 [CUT-2] Session, Start and Leave, locking
     - Change `ui/session.ts`: `createSession` builds the plan with `buildLearnPlan`, merges the run entries, creates the engine, and falls back to the Minimal_Lesson on any merge or engine error. Create `ui/learn-panel.tsx` (Start, Leave, the shared phase screens, `PractisePanel`, unavailable message). Change `ui/trade-app.tsx`: place the learn panel in its slot of the design layout (section 8, after the edge panel and before the notes), and extend the DOM-order test of `ui-example-a11y.test.tsx` to the full nine sections. `started` derived from mode and engine state; rebuild on Start, Leave and learning-input change, not on problem end and not while started; set the fieldset `disabled` and the win-rate input `disabled` while started; language toggle never disabled.
     - Create `tests/trade-checker/ui-learn.test.tsx`: the engine is not rebuilt while started; it is rebuilt on Start, Leave and a learning-input change; controls disabled while started (reset button through the fieldset, win-rate input directly) and enabled when the problem ends; Start disabled for an invalid position or zero Shares, with the Minimal_Lesson active and the language toggle still working.
     - Tests that must pass: `ui-learn.test.tsx`, `ui-shell.test.tsx`, `ui-example-a11y.test.tsx` (now with nine sections in DOM order).
     - _Requirements: 10.9, 13.1, 13.3, 13.14, 13.18, 15.4, 16.5_
 
-  - [ ] 8.2 [CUT-2] Hiding unresolved answers and the ladder run
+  - [x] 8.2 [CUT-2] Hiding unresolved answers and the ladder run
     - Change `ui/trade-app.tsx`: while started, `fmt` hides every number whose text equals an unresolved step answer (outputs, charge lines, break-even panel, Tombstone observed values, edge value), through `hiddenTexts`. Input boxes and thresholds are not hidden.
     - Create `tests/trade-checker/ui-learn-hiding.test.tsx`: for one position per Profile, the displayed correct answer of an unresolved step appears nowhere in the rendered text and the hidden label shows in its place; after the step is resolved the value shows again; a full ladder run (wrong, hint 1, wrong, hint 2, wrong, hint 3, wrong, step shown) runs through the rendered panel.
     - Tests that must pass: `ui-learn-hiding.test.tsx`, `ui-learn.test.tsx`, `ui-source-scan.test.ts`.

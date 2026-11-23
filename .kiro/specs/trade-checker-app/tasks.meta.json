@@ -597,6 +597,25 @@
         "chatSessionId": "sess_7d44d782-34ca-4e36-8769-2f99b619b21c",
         "timestamp": 1795445201646
       }
+    ],
+    "8.2 [CUT-2] Hiding unresolved answers and the ladder run": [
+      {
+        "executionId": "f211e1e0-627f-4d8c-90f3-72876f2c7bc4",
+        "chatSessionId": "sess_4ed3aee4-ae4a-4e06-b619-b4329a52dc7e",
+        "timestamp": 1795445374939
+      },
+      {
+        "executionId": "f211e1e0-627f-4d8c-90f3-72876f2c7bc4",
+        "chatSessionId": "sess_4ed3aee4-ae4a-4e06-b619-b4329a52dc7e",
+        "timestamp": 1795445551769
+      }
+    ],
+    "8. [CUT-2] Learning mode in the UI": [
+      {
+        "executionId": "f211e1e0-627f-4d8c-90f3-72876f2c7bc4",
+        "chatSessionId": "sess_4ed3aee4-ae4a-4e06-b619-b4329a52dc7e",
+        "timestamp": 1795445552046
+      }
     ]
   }
 }

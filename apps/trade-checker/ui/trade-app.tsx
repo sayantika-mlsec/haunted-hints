@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { AppRoot, LanguageToggle, useLessonEngine, useTranslate } from "skeleton/react";
 import { analyseTrade } from "../src/analyse";
 import { CURRENCY_KEY } from "../src/currency";
+import { hiddenTexts } from "../src/learn/hiding";
+import { LEARN_HIDDEN_KEY } from "../src/learn/keys";
 import { ruleKey } from "../src/rule-errors";
 import { AssumptionsList } from "./assumptions-list";
 import { BreakEvenPanel } from "./break-even-panel";
@@ -55,7 +57,8 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
     setSession(createSession(analysis, engineState.language));
     setLearning(nextLearning);
   };
-  const fmt = createFormatter(NO_HIDDEN, "");
+  const hidden = started && session.plan !== null ? hiddenTexts(session.plan.steps, engineState) : NO_HIDDEN;
+  const fmt = createFormatter(hidden, t(LEARN_HIDDEN_KEY));
 
   return (
     <AppRoot engine={engine}>
