@@ -241,8 +241,8 @@ Conventions used in every task:
     - Tests that must pass: `ui-learn-hiding.test.tsx`, `ui-learn.test.tsx`, `ui-source-scan.test.ts`.
     - _Requirements: 13.1, 13.16, 13.19_
 
-- [ ] 9. [CUT-1] Live sliders
-  - [ ] 9.1 [CUT-1] Stop and target sliders
+- [x] 9. [CUT-1] Live sliders
+  - [x] 9.1 [CUT-1] Stop and target sliders
     - Create `ui/sliders.tsx`: stop slider from 1 cent to the greatest grid price below the buy price, target slider from the least grid price above the buy price to the search limit, step 1 (whole cents), each paired with its text input, visible label, value shown through `displayNumber`, disabled with a reason key when the buy price is invalid or the range is empty. Slider value to text through `gridCentsToPrice`. Change `ui/trade-app.tsx` to place both sliders inside the fieldset and to count a slider move as an input change. Add the slider keys to `trade-keys.ts` and to the catalogues from the Content_Pack.
     - Create `tests/trade-checker/ui-sliders.test.tsx`: moving the stop slider one step gives the same outputs as typing the same stop (same for the target); a typed shares override stays unchanged and formula Shares is recomputed; sliders disabled without a valid buy price and while a Learning_Problem has started; the stylesheet has no inline style for sliders.
     - Tests that must pass: `ui-sliders.test.tsx`, `catalogues.test.ts`, `trade-keys.test.ts`, `ui-source-scan.test.ts`.

@@ -22,6 +22,7 @@ import { LearnPanel } from "./learn-panel";
 import { analysisKey, createSession, isEnded } from "./session";
 import type { Session } from "./session";
 import { SettingsPanel } from "./settings-panel";
+import { Sliders } from "./sliders";
 
 const NO_HIDDEN: ReadonlySet<string> = new Set();
 
@@ -77,6 +78,14 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
           {t("trade.example.reset")}
         </button>
         <PositionInputs form={form} dispatch={dispatch} errors={errors} t={t} />
+        <Sliders
+          form={form}
+          dispatch={dispatch}
+          buyPriceInvalid={errors.has("$.buyPrice")}
+          disabled={started}
+          fmt={fmt}
+          t={t}
+        />
         <SettingsPanel form={form} dispatch={dispatch} errors={errors} t={t} />
       </fieldset>
       {analysis.kind === "zero-shares" ? (

@@ -219,3 +219,24 @@
   outline: 3px solid var(--hh-color-focus-ring);
   outline-offset: 3px;
 }
+
+.trade-slider input[type="range"] {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--hh-color-primary);
+}
+
+.trade-slider input[type="range"]:disabled {
+  opacity: 0.6;
+}
+
+.trade-slider-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-slider-reason {
+  margin: 0;
+  color: var(--hh-color-muted-text);
+}
