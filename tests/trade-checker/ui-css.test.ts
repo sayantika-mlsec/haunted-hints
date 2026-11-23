@@ -50,6 +50,13 @@ describe("Trade_UI stylesheets", () => {
     expect(sheets).toContain("trade-checker.css");
   });
 
+  it("gives .trade-assumption-link a themed colour and a visited rule", () => {
+    const css = stripComments(readFileSync(dir + "trade-checker.css", "utf8"));
+    const rule = /\.trade-assumption-link\s*\{([^}]*)\}/.exec(css);
+    expect(rule).not.toBeNull();
+    expect(rule?.[1]).toMatch(/(^|[;\s])color\s*:\s*var\(--hh-[a-z-]+\)/);
+    expect(css).toMatch(/\.trade-assumption-link:visited\s*\{[^}]*color\s*:\s*var\(--hh-[a-z-]+\)/);
+  });
   it("holds the reduced-motion block and no order or reverse rule", () => {
     for (const name of sheets) {
       const css = readFileSync(dir + name, "utf8");
