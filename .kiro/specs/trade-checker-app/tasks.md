@@ -221,7 +221,7 @@ Conventions used in every task:
     - Tests that must pass: `ui-example-a11y.test.tsx`, `ui-css.test.ts`, `ui-source-scan.test.ts`.
     - _Requirements: 15.3, 15.4, 15.6, 16.5, 16.6, 16.7_
 
-- [ ] 7. Checkpoint B - Trade_UI core complete
+- [x] 7. Checkpoint B - Trade_UI core complete
   - Run `npm test`.
   - Run the stub scan from Checkpoint A (expect no output).
   - Run the app's build script from PowerShell: `npm run build` with the working directory `apps/trade-checker` (`vite build`, defined in task 1.1). Confirm it exits with code 0 (`$LASTEXITCODE` is 0) and writes the `apps/trade-checker/dist` folder.
