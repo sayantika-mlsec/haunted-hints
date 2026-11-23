@@ -30,10 +30,11 @@ export interface NumberFieldProps {
   readonly value: string;
   readonly error: string | null;
   readonly onChange: (text: string) => void;
+  readonly disabled?: boolean;
 }
 
 /** A text box for a number. Text, not type="number", so Bengali digits can be typed. */
-export function NumberField({ label, value, error, onChange }: NumberFieldProps): ReactNode {
+export function NumberField({ label, value, error, onChange, disabled }: NumberFieldProps): ReactNode {
   return (
     <FieldFrame label={label} error={error}>
       {({ inputId, invalid, describedBy }) => (
@@ -44,6 +45,7 @@ export function NumberField({ label, value, error, onChange }: NumberFieldProps)
           autoComplete="off"
           spellCheck={false}
           value={value}
+          disabled={disabled}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={describedBy}
           onChange={(event) => {

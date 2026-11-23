@@ -1,8 +1,7 @@
 import { useLayoutEffect, useMemo, useReducer, useState } from "react";
 import type { ReactNode } from "react";
-import { AppRoot, LanguageToggle, useTranslate } from "skeleton/react";
+import { AppRoot, LanguageToggle, useLessonEngine, useTranslate } from "skeleton/react";
 import { analyseTrade } from "../src/analyse";
-import type { Analysis } from "../src/analyse";
 import { CURRENCY_KEY } from "../src/currency";
 import { ruleKey } from "../src/rule-errors";
 import { AssumptionsList } from "./assumptions-list";
@@ -17,11 +16,11 @@ import { createFormatter } from "./display";
 import { formReducer, initialForm } from "./form-state";
 import { PositionInputs } from "./position-inputs";
 import { toRaw } from "./read-field";
-import { createSession } from "./session";
+import { LearnPanel } from "./learn-panel";
+import { analysisKey, createSession, isEnded } from "./session";
 import type { Session } from "./session";
 import { SettingsPanel } from "./settings-panel";
 
-const NO_POSITION: Analysis = { kind: "invalid", errors: [] };
 const NO_HIDDEN: ReadonlySet<string> = new Set();
 
 export interface TradeAppProps {
@@ -29,17 +28,33 @@ export interface TradeAppProps {
 }
 
 export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
-  const [session] = useState<Session>(() => createSession(NO_POSITION, "en"));
+  const [form, dispatch] = useReducer(formReducer, undefined, initialForm);
+  const analysis = useMemo(() => analyseTrade(toRaw(form)), [form]);
+  const errors = useMemo(() => errorMap(analysis.kind === "invalid" ? analysis.errors : []), [analysis]);
+
+  const [session, setSession] = useState<Session>(() => createSession(analysis, "en"));
+  const [learning, setLearning] = useState(false);
   const { engine, catalogues } = session;
+  const engineState = useLessonEngine(engine).state;
+  const started = learning && !isEnded(engineState);
+
+  // Rebuild when a learning input changed. Never while started, and not when a problem ends.
+  if (!started && analysisKey(analysis) !== session.key) {
+    setSession(createSession(analysis, engineState.language));
+    setLearning(false);
+  }
+
   const t = useTranslate(engine, catalogues);
   const title = t("trade.app.title");
   useLayoutEffect(() => {
     applyTitle(title);
   }, [applyTitle, title]);
 
-  const [form, dispatch] = useReducer(formReducer, undefined, initialForm);
-  const analysis = useMemo(() => analyseTrade(toRaw(form)), [form]);
-  const errors = useMemo(() => errorMap(analysis.kind === "invalid" ? analysis.errors : []), [analysis]);
+  // Start and Leave both build a fresh engine from the current analysis, in the current language.
+  const restart = (nextLearning: boolean): void => {
+    setSession(createSession(analysis, engineState.language));
+    setLearning(nextLearning);
+  };
   const fmt = createFormatter(NO_HIDDEN, "");
 
   return (
@@ -47,7 +62,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
       <h1 className="hh-pumpkin">{title}</h1>
       <LanguageToggle engine={engine} catalogues={catalogues} />
       {form.touched ? null : <p className="trade-example-label">{t("trade.example.label")}</p>}
-      <fieldset className="trade-form">
+      <fieldset className="trade-form" disabled={started}>
         <legend>{t("trade.app.section.position")}</legend>
         <button
           type="button"
@@ -126,11 +141,24 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
             edge={analysis.edge}
             currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
             dispatch={dispatch}
+            disabled={started}
             fmt={fmt}
             t={t}
           />
         </section>
       ) : null}
+      <LearnPanel
+        session={session}
+        learning={learning}
+        started={started}
+        onStart={() => {
+          restart(true);
+        }}
+        onLeave={() => {
+          restart(false);
+        }}
+        t={t}
+      />
       {analysis.kind === "ready" ? <NotesPanel profile={analysis.trade.profile} t={t} /> : null}
       <AssumptionsList t={t} />
     </AppRoot>

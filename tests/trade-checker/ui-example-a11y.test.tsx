@@ -113,7 +113,7 @@ function precedes(a: Element, b: Element): boolean {
 }
 
 describe("Layout order and accessibility", () => {
-  it("lays the eight sections out in DOM order, with no learn panel yet", () => {
+  it("lays the nine sections out in DOM order, with the learn panel before the notes", () => {
     renderApp();
     const pick = (selector: string): Element => {
       const found = document.querySelector(selector);
@@ -130,14 +130,13 @@ describe("Layout order and accessibility", () => {
       pick(".trade-break-even-section"),
       pick(".trade-warnings-section"),
       pick(".trade-edge-section"),
+      pick(".trade-learn-section"),
       pick(".trade-notes"),
       pick(".trade-assumptions"),
     ];
     for (let i = 0; i + 1 < sections.length; i += 1) {
       expect(precedes(sections[i], sections[i + 1])).toBe(true);
     }
-    expect(document.querySelector(".trade-learn-section")).toBeNull();
-    expect(document.body.textContent).not.toContain(text("trade.app.section.learn"));
   });
 
   it("puts the zero-shares message after the fieldset and before the notes", () => {

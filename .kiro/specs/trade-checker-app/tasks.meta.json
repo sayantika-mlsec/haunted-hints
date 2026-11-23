@@ -575,6 +575,28 @@
         "chatSessionId": "sess_e509637d-60d1-46f2-8aee-535e5cd17df9",
         "timestamp": 1795443812538
       }
+    ],
+    "8.1 [CUT-2] Session, Start and Leave, locking": [
+      {
+        "executionId": "67981cd6-7581-4466-aed5-050e324eeace",
+        "chatSessionId": "sess_7d44d782-34ca-4e36-8769-2f99b619b21c",
+        "timestamp": 1795444648305
+      },
+      {
+        "executionId": "67981cd6-7581-4466-aed5-050e324eeace",
+        "chatSessionId": "sess_7d44d782-34ca-4e36-8769-2f99b619b21c",
+        "timestamp": 1795444962257
+      },
+      {
+        "executionId": "fab0fd40-3ea3-4080-bf51-02938af4b7f0",
+        "chatSessionId": "sess_7d44d782-34ca-4e36-8769-2f99b619b21c",
+        "timestamp": 1795445067375
+      },
+      {
+        "executionId": "fab0fd40-3ea3-4080-bf51-02938af4b7f0",
+        "chatSessionId": "sess_7d44d782-34ca-4e36-8769-2f99b619b21c",
+        "timestamp": 1795445201646
+      }
     ]
   }
 }

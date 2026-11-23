@@ -11,6 +11,8 @@ export interface EdgePanelProps {
   readonly edge: EdgeState;
   readonly currencySymbol: string;
   readonly dispatch: Dispatch<FormAction>;
+  /** true while a learning problem has started */
+  readonly disabled?: boolean;
   readonly fmt: Formatter;
   readonly t: (key: string) => string;
 }
@@ -22,6 +24,7 @@ export function EdgePanel({
   edge,
   currencySymbol,
   dispatch,
+  disabled,
   fmt,
   t,
 }: EdgePanelProps): ReactNode {
@@ -31,6 +34,7 @@ export function EdgePanel({
         label={t("trade.edge.win-rate")}
         value={winRateText}
         error={winRateError}
+        disabled={disabled}
         onChange={(text) => {
           dispatch({ type: "edit", field: "winRate", text });
         }}

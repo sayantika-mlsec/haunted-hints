@@ -229,7 +229,7 @@ Conventions used in every task:
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 8. [CUT-2] Learning mode in the UI
-  - [ ] 8.1 [CUT-2] Session, Start and Leave, locking
+  - [x] 8.1 [CUT-2] Session, Start and Leave, locking
     - Change `ui/session.ts`: `createSession` builds the plan with `buildLearnPlan`, merges the run entries, creates the engine, and falls back to the Minimal_Lesson on any merge or engine error. Create `ui/learn-panel.tsx` (Start, Leave, the shared phase screens, `PractisePanel`, unavailable message). Change `ui/trade-app.tsx`: place the learn panel in its slot of the design layout (section 8, after the edge panel and before the notes), and extend the DOM-order test of `ui-example-a11y.test.tsx` to the full nine sections. `started` derived from mode and engine state; rebuild on Start, Leave and learning-input change, not on problem end and not while started; set the fieldset `disabled` and the win-rate input `disabled` while started; language toggle never disabled.
     - Create `tests/trade-checker/ui-learn.test.tsx`: the engine is not rebuilt while started; it is rebuilt on Start, Leave and a learning-input change; controls disabled while started (reset button through the fieldset, win-rate input directly) and enabled when the problem ends; Start disabled for an invalid position or zero Shares, with the Minimal_Lesson active and the language toggle still working.
     - Tests that must pass: `ui-learn.test.tsx`, `ui-shell.test.tsx`, `ui-example-a11y.test.tsx` (now with nine sections in DOM order).
