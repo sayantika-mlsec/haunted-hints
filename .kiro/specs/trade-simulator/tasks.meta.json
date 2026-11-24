@@ -141,6 +141,18 @@
         "chatSessionId": "sess_bc079299-4632-45bb-ac27-52e51ba6e7b2",
         "timestamp": 1795496105239
       }
+    ],
+    "7. Form state": [
+      {
+        "executionId": "a2c9b448-2b97-4029-8dc1-1645c0eb487a",
+        "chatSessionId": "sess_3404a981-0e8a-4b3e-b9c6-6510fbd49f41",
+        "timestamp": 1795496309208
+      },
+      {
+        "executionId": "a2c9b448-2b97-4029-8dc1-1645c0eb487a",
+        "chatSessionId": "sess_3404a981-0e8a-4b3e-b9c6-6510fbd49f41",
+        "timestamp": 1795496440220
+      }
     ]
   }
 }

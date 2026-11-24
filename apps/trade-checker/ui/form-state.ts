@@ -3,6 +3,7 @@ import { DEFAULT_SETTINGS, SETTING_FIELDS } from "../src/settings";
 import type { Settings } from "../src/settings";
 import { WARNING_IDS } from "../src/trade-types";
 import type { WarningId } from "../src/trade-types";
+import { DEFAULT_CHECK_LENGTH, DEFAULT_TRADES_PER_RUN } from "../src/simulator/constants";
 
 /** The text of every input, plus whether the user has changed any input. */
 export interface FormState {
@@ -16,6 +17,10 @@ export interface FormState {
   readonly thresholds: Readonly<Record<WarningId, string>>;
   readonly settings: Readonly<Record<keyof Settings, string>>;
   readonly winRate: string;
+  readonly simTrades: string;
+  readonly simStreak: string;
+  /** number of Run again presses; feeds the seed */
+  readonly seedCounter: number;
   /** false until any input edit, slider move, or market change */
   readonly touched: boolean;
 }
@@ -28,7 +33,9 @@ export type TextField =
   | "target"
   | "sharesOverride"
   | "riskPercent"
-  | "winRate";
+  | "winRate"
+  | "simTrades"
+  | "simStreak";
 
 export type FormAction =
   | { readonly type: "edit"; readonly field: TextField; readonly text: string }
@@ -36,6 +43,7 @@ export type FormAction =
   | { readonly type: "edit-setting"; readonly field: keyof Settings; readonly text: string }
   | { readonly type: "move-slider"; readonly field: "stop" | "target"; readonly text: string }
   | { readonly type: "language" }
+  | { readonly type: "run-again" }
   | { readonly type: "reset" };
 
 export function initialForm(): FormState {
@@ -54,6 +62,9 @@ export function initialForm(): FormState {
     thresholds,
     settings,
     winRate: "",
+    simTrades: String(DEFAULT_TRADES_PER_RUN),
+    simStreak: String(DEFAULT_CHECK_LENGTH),
+    seedCounter: 0,
     touched: false,
   };
 }
@@ -70,6 +81,8 @@ export function formReducer(state: FormState, action: FormAction): FormState {
     case "language":
       // A language change is not an edit.
       return state;
+    case "run-again":
+      return { ...state, seedCounter: state.seedCounter + 1 };
     case "reset":
       return initialForm();
   }

@@ -115,7 +115,7 @@ Conventions used in every task:
   - Tests that must pass: `sim-keys.test.ts`, `catalogues.test.ts`, `trade-keys.test.ts`, `advice-phrases.test.ts`, `planning-words.test.ts`, then `npm test`.
   - _Requirements: 1.7, 1.8, 9.1 to 9.4, 10.1 to 10.8, 12.1, 12.2, 12.6_
 
-- [ ] 7. Form state
+- [x] 7. Form state
   - Change `apps/trade-checker/ui/form-state.ts`: add `simTrades` (starts `String(DEFAULT_TRADES_PER_RUN)`), `simStreak` (starts `String(DEFAULT_CHECK_LENGTH)`) and `seedCounter` (starts 0) to `FormState` and `initialForm()`; add `"simTrades" | "simStreak"` to `TextField`; add the action `{ type: "run-again" }` that returns `{ ...state, seedCounter: state.seedCounter + 1 }` and leaves `touched` unchanged. A typed edit of either text goes through the existing `edit` branch, so `touched` becomes true. `reset` returns `initialForm()` so both texts and the counter return to their start. A language change keeps the counter and both texts. Defaults are imported from `../src/simulator/constants`.
   - Read `form-state.ts` and `read-field.ts` first. Whether a `language` action exists in the reducer, and whether `toRaw` needs any change, is a guess in the design; report what the file shows. `toRaw` must not read the two new texts, because they are not trade inputs.
   - Create `tests/trade-checker/ui-sim-form-state.test.tsx` (first line `// @vitest-environment jsdom` only if it renders; plain reducer tests need no DOM): starting values "100", "5" and counter 0; an edit of each text sets `touched`; `run-again` adds 1 and leaves `touched` as it was; `reset` restores both texts and the counter to 0; a language change keeps the counter and both texts; `toRaw` output is equal with and without the new fields changed.
