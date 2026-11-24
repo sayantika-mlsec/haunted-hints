@@ -98,6 +98,18 @@
         "chatSessionId": "sess_06a6ab9d-0758-4471-afdc-2c6f4bfe0249",
         "timestamp": 1795493847329
       }
+    ],
+    "5.2 Simulation against the oracle": [
+      {
+        "executionId": "2586b034-681a-4914-8daa-8772d2854b77",
+        "chatSessionId": "sess_6af093fd-3682-4ebb-a574-d83aadb3d3a2",
+        "timestamp": 1795495279361
+      },
+      {
+        "executionId": "2586b034-681a-4914-8daa-8772d2854b77",
+        "chatSessionId": "sess_6af093fd-3682-4ebb-a574-d83aadb3d3a2",
+        "timestamp": 1795495371009
+      }
     ]
   }
 }
