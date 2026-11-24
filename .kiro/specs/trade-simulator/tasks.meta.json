@@ -227,6 +227,18 @@
         "chatSessionId": "sess_e4140c26-d84c-4d9d-8bd2-58431fa03283",
         "timestamp": 1795500661607
       }
+    ],
+    "10. Final check of the suite and the scans": [
+      {
+        "executionId": "4c1ecba7-1352-4a52-a4f1-2c051e7b5afd",
+        "chatSessionId": "sess_1aff7748-2eed-4e6b-8e02-0624ad09b7c8",
+        "timestamp": 1795502011602
+      },
+      {
+        "executionId": "4c1ecba7-1352-4a52-a4f1-2c051e7b5afd",
+        "chatSessionId": "sess_1aff7748-2eed-4e6b-8e02-0624ad09b7c8",
+        "timestamp": 1795502111611
+      }
     ]
   }
 }

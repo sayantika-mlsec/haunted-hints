@@ -171,7 +171,7 @@ Conventions used in every task:
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 12.4, 12.6, 12.7_
 
-- [ ] 10. Final check of the suite and the scans
+- [x] 10. Final check of the suite and the scans
   - Run `npm test` from the repo root.
   - Run the stub scan from checkpoint 5.3 (expect no output).
   - Run `npm run build` with the working directory `apps/trade-checker` and confirm `$LASTEXITCODE` is 0.
