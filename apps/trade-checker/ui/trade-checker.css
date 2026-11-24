@@ -291,3 +291,6 @@
   margin: 0;
   color: var(--hh-color-muted-text);
 }
+.trade-learn-section .hh-form {
+  align-items: flex-end;
+}
