@@ -147,7 +147,7 @@ Conventions used in every task:
     - Tests that must pass: `ui-example-a11y.test.tsx`, `ui-inputs.test.tsx`, `ui-edge.test.tsx`, `ui-css.test.ts`, `ui-source-scan.test.ts`, then `npm test`.
     - _Requirements: 7.3, 7.4, 7.12, 12.1, 12.4, 12.6_
 
-- [ ] 9. Simulator UI tests
+- [x] 9. Simulator UI tests
   - [x] 9.1 Rendered behaviour
     - Create `tests/trade-checker/ui-simulator.test.tsx`, first line `// @vitest-environment jsdom`. Cases: no simulator section with an invalid position; the prompt and no simulator control with the Starting_Example (win rate empty); the panel appears after a win rate is typed; DOM order is `.trade-edge-section`, `.trade-sim-section`, `.trade-learn-section`; no `fieldset` inside the simulator section; Bengali digits typed into the two inputs are read as 0-9; each error text shows next to its input and no result shows while an error exists; the four assumption texts show; the figures equal a recomputation from the Streak_List and the three page values (working in a comment, expected money strings through `displayNumber`); "Run again" changes the figures for a case found when the test is written (that a case with different figures exists is a guess until the test runs) and the example reset returns them to the first values; a language change keeps the figures, both inputs and the counter; learn lock (the two inputs and the button are disabled after Start and enabled after the problem ends or is left); a Formatter with a hidden set holding the display text of each figure shows none of those texts and shows the hidden label.
     - Rules: write no user-facing text; touch none of the must-not-change files (`apps/trade-checker/tsconfig.json`, the Vitest config, `tests/tsconfig.json`, `tests/helpers/scan.ts`, `tests/helpers/app-scan.ts`, `tests/trade-checker/keys.test.ts`, `tests/trade-checker/rate-literals.test.ts`, `tests/trade-checker/rounding-scan.test.ts`, `tests/trade-checker/planning-words.test.ts`, `apps/trade-checker/src/rounding.ts`, anything under `skeleton/` or `apps/physics`); no `git checkout`, `git reset`, `git clean` or `git stash`; no commit and no push; no test report file in the repo (never run Vitest with an output-file option); pass these rules to every sub-agent.
@@ -163,7 +163,7 @@ Conventions used in every task:
     - Tests that must pass: `ui-simulator.test.tsx`.
     - _Requirements: 13.1 to 13.8, 11.13_
 
-  - [ ] 9.3 Checkpoint - Simulator panel complete
+  - [x] 9.3 Checkpoint - Simulator panel complete
     - Run `npm test`.
     - Run the stub scan from the repo root (expect no output): `Get-ChildItem apps/trade-checker -Recurse -Include *.ts,*.tsx -File | Where-Object { $_.FullName -notmatch 'node_modules|dist' } | Select-String -CaseSensitive -Pattern 'TODO|FIXME|\bstub\b|not implemented|unimplemented'`.
     - Run `npm run build` with the working directory `apps/trade-checker`. Confirm `$LASTEXITCODE` is 0.
