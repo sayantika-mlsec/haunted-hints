@@ -17,7 +17,7 @@ Conventions used in every task:
 ## Tasks
 
 - [ ] 1. Constants, generator, seed, and win-rate step
-  - [ ] 1.1 Constants and generator
+  - [x] 1.1 Constants and generator
     - Create `apps/trade-checker/src/simulator/constants.ts`: `RUN_COUNT` (2000), `WIN_SCALE` (10000), `MAX_TRADES_PER_RUN` (1000), `DEFAULT_TRADES_PER_RUN` (100), `DEFAULT_CHECK_LENGTH` (5), `BASE_SEED` (2463534242), `SEED_STEP` (2654435761), `SEED_MODULUS` (4294967295), `SEED_COUNTER_LIMIT` (3000000).
     - Create `apps/trade-checker/src/simulator/generator.ts`: `seedToState(seed)` as `(seed % 4294967295) + 1`, `nextState(state)` as xorshift32 with shifts 13, 17, 5 and `>>> 0`, `isWin(state, winBasisPoints)` as `state % 10000 < winBasisPoints`. Integer arithmetic only. Single-token string literals only.
     - Create `tests/trade-checker/sim-generator.test.ts`: Seed 0 gives state 1 and first next state 270369 (working in a comment: 1 ^ 8192 = 8193, then 8193 ^ 262176 = 270369); 100000 steps never reach 0; the same Seed gives the same first 1000 values; 0 never wins and 10000 always wins over 100000 draws; the modulo-bias counts in closed form with no loop over 4294967295 states (4294967295 = 429496 × 10000 + 7295, residue 0 has 429496 states, residues 1 to 7295 have 429497, residues 7296 to 9999 have 429496, sum 4294967295) and the bias bound read from those counts, with the working in a comment.
