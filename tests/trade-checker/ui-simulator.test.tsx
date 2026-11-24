@@ -1,0 +1,448 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render } from "@testing-library/react";
+import { displayNumber, translate } from "skeleton";
+import type { Language } from "skeleton";
+import { analyseTrade } from "../../apps/trade-checker/src/analyse";
+import { CURRENCY_KEY } from "../../apps/trade-checker/src/currency";
+import { fillTemplate } from "../../apps/trade-checker/src/learn/templates";
+import { MAX_TRADES_PER_RUN, RUN_COUNT } from "../../apps/trade-checker/src/simulator/constants";
+import { hitShare, streakLoss, streakLossPercent, summarise } from "../../apps/trade-checker/src/simulator/figures";
+import { seedFor } from "../../apps/trade-checker/src/simulator/seed";
+import { simulateStreaks } from "../../apps/trade-checker/src/simulator/simulate";
+import { winBasisPoints } from "../../apps/trade-checker/src/simulator/win-rate";
+import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
+import { createFormatter } from "../../apps/trade-checker/ui/display";
+import { initialForm } from "../../apps/trade-checker/ui/form-state";
+import { toRaw } from "../../apps/trade-checker/ui/read-field";
+import { SimulatorPanel } from "../../apps/trade-checker/ui/simulator-panel";
+import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
+
+afterEach(() => {
+  cleanup();
+});
+
+const text = (key: string, language: Language = "en"): string => translate(STATIC_CATALOGUES, key, language);
+
+function renderApp(): void {
+  render(<TradeApp applyTitle={vi.fn()} />);
+}
+
+function buttonWith(label: string): HTMLButtonElement | null {
+  const found = Array.from(document.querySelectorAll("button")).filter((b) => b.textContent === label);
+  expect(found.length).toBeLessThanOrEqual(1);
+  return found.length === 0 ? null : found[0];
+}
+
+function mustButton(label: string): HTMLButtonElement {
+  const found = buttonWith(label);
+  if (found === null) throw new Error("no button " + label);
+  return found;
+}
+
+function controls(label: string): HTMLInputElement[] {
+  return Array.from(document.querySelectorAll("label"))
+    .filter((l) => l.textContent === label)
+    .map((l) => document.getElementById(l.htmlFor) as HTMLInputElement);
+}
+
+function control(label: string): HTMLInputElement {
+  const found = controls(label);
+  expect(found).toHaveLength(1);
+  return found[0];
+}
+
+function edit(labelKey: string, value: string, language: Language = "en"): void {
+  fireEvent.change(control(text(labelKey, language)), { target: { value } });
+}
+
+function languageButton(language: Language): HTMLElement {
+  const button = document.querySelector<HTMLElement>(`.hh-language button[lang="${language}"]`);
+  if (button === null) throw new Error("no language button");
+  return button;
+}
+
+function section(): Element {
+  const found = document.querySelector(".trade-sim-section");
+  if (found === null) throw new Error("no simulator section");
+  return found;
+}
+
+const resultsText = (): string => document.querySelector(".trade-sim-results")?.textContent ?? "";
+const resultNumbers = (): string[] => resultsText().match(/[0-9]+(?:\.[0-9]+)?/g)?.sort() ?? [];
+const runAgain = (): HTMLButtonElement => mustButton(text("trade.sim.run-again"));
+const simInputs = (): HTMLInputElement[] => Array.from(section().querySelectorAll("input"));
+
+function precedes(a: Element, b: Element): boolean {
+  return (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+}
+
+/** The page analysis for the Starting_Example with only the win rate typed. */
+function readyAnalysis(winRate: string): Extract<ReturnType<typeof analyseTrade>, { kind: "ready" }> {
+  const analysis = analyseTrade(toRaw({ ...initialForm(), winRate, touched: true }));
+  if (analysis.kind !== "ready") throw new Error("position is not ready");
+  return analysis;
+}
+
+interface Expected {
+  readonly median: string;
+  readonly high: string;
+  readonly max: string;
+  readonly share: string;
+  readonly loss: string;
+  readonly percent: string;
+  readonly sentences: readonly string[];
+}
+
+/**
+ * Recomputes every figure from the Streak_List and the three page values
+ * (net stop loss, account, check length), as the panel does.
+ */
+function expectedFigures(
+  winRate: string,
+  counter: number,
+  trades: number,
+  checkLength: number,
+  language: Language = "en",
+): Expected {
+  const analysis = readyAnalysis(winRate);
+  const list = simulateStreaks(winBasisPoints(Number(winRate)), trades, RUN_COUNT, seedFor(counter));
+  const s = summarise(list);
+  const loss = streakLoss(s.high, analysis.position.netStopLoss);
+  const percent = streakLossPercent(loss, analysis.trade.account);
+  const share = hitShare(list, checkLength);
+  const symbol = text(CURRENCY_KEY[analysis.trade.profile], language);
+  const t = (key: string): string => text(key, language);
+  const out = {
+    median: displayNumber(s.median, 0),
+    high: displayNumber(s.high, 0),
+    max: displayNumber(s.max, 0),
+    share: displayNumber(share, 1),
+    loss: displayNumber(loss, 2),
+    percent: displayNumber(percent, 2),
+  };
+  return {
+    ...out,
+    sentences: [
+      fillTemplate(t("trade.sim.result.median"), { streak: out.median }),
+      fillTemplate(t("trade.sim.result.high"), { streak: out.high }),
+      fillTemplate(t("trade.sim.result.longest"), { streak: out.max }),
+      fillTemplate(t("trade.sim.result.chance"), { share: out.share, length: displayNumber(checkLength, 0) }),
+      fillTemplate(t("trade.sim.result.loss"), { streak: out.high, amount: symbol + out.loss, percent: out.percent }),
+      fillTemplate(t("trade.sim.runs-note"), { runs: displayNumber(RUN_COUNT, 0) }),
+    ],
+  };
+}
+
+const sentencesShown = (expected: Expected): boolean[] =>
+  expected.sentences.map((s) => resultsText().includes(s));
+
+describe("Simulator section: presence and order", () => {
+  it("has no simulator section with an invalid position", () => {
+    renderApp();
+    edit("trade.field.stop", "");
+    expect(document.querySelector(".trade-sim-section")).toBeNull();
+    expect(document.body.textContent).not.toContain(text("trade.app.section.simulator"));
+  });
+
+  it("shows the prompt and no simulator control for the Starting_Example", () => {
+    renderApp();
+    expect(section().textContent).toContain(text("trade.sim.prompt"));
+    expect(section().querySelector("input, select, button")).toBeNull();
+    expect(controls(text("trade.sim.field.trades"))).toHaveLength(0);
+    expect(controls(text("trade.sim.field.streak"))).toHaveLength(0);
+    expect(buttonWith(text("trade.sim.run-again"))).toBeNull();
+    expect(document.querySelector(".trade-sim-results")).toBeNull();
+    expect(section().querySelector(".trade-field-error")).toBeNull();
+  });
+
+  it("shows the panel after a win rate is typed", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    expect(section().textContent).not.toContain(text("trade.sim.prompt"));
+    expect(section().textContent).toContain(text("trade.sim.intro"));
+    expect(control(text("trade.sim.field.trades")).value).toBe("100");
+    expect(control(text("trade.sim.field.streak")).value).toBe("5");
+    expect(runAgain().disabled).toBe(false);
+    expect(document.querySelector(".trade-sim-results")).not.toBeNull();
+  });
+
+  it("puts the edge section, the simulator section and the learn section in that order", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    const pick = (selector: string): Element => {
+      const found = document.querySelector(selector);
+      if (found === null) throw new Error("missing " + selector);
+      return found;
+    };
+    const order = [pick(".trade-edge-section"), pick(".trade-sim-section"), pick(".trade-learn-section")];
+    expect(precedes(order[0], order[1])).toBe(true);
+    expect(precedes(order[1], order[2])).toBe(true);
+  });
+
+  it("has no fieldset in the simulator section and none around its inputs", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    expect(section().querySelector("fieldset")).toBeNull();
+    for (const input of simInputs()) expect(input.closest("fieldset")).toBeNull();
+    expect(runAgain().closest("fieldset")).toBeNull();
+  });
+
+  it("shows the four assumption texts", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    for (const key of [
+      "trade.sim.assumption-independent",
+      "trade.sim.assumption-fixed-size",
+      "trade.edge.assumption-typed",
+      "trade.sim.assumption-win-rate-step",
+    ]) {
+      expect(section().textContent).toContain(text(key));
+    }
+  });
+});
+
+describe("Simulator inputs", () => {
+  it("reads Bengali digits typed into the two inputs as 0-9", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    // U+09EB U+09E6 is 50 and U+09E9 is 3.
+    edit("trade.sim.field.trades", "\u09EB\u09E6");
+    edit("trade.sim.field.streak", "\u09E9");
+    expect(section().querySelector(".trade-field-error")).toBeNull();
+    expect(sentencesShown(expectedFigures("50", 0, 50, 3)).every(Boolean)).toBe(true);
+  });
+
+  it("shows the trades error next to its input and no result", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    edit("trade.sim.field.trades", "0");
+    const message = fillTemplate(text("trade.sim.rule.trades-invalid"), { max: displayNumber(MAX_TRADES_PER_RUN, 0) });
+    const input = control(text("trade.sim.field.trades"));
+    const frame = input.closest(".trade-field") as Element;
+    expect(frame.querySelector(".trade-field-error")?.textContent).toBe(message);
+    expect(input.getAttribute("aria-invalid")).toBe("true");
+    expect(document.getElementById(input.getAttribute("aria-describedby") ?? "")?.textContent).toBe(message);
+    expect(control(text("trade.sim.field.streak")).closest(".trade-field")?.querySelector(".trade-field-error")).toBeNull();
+    expect(document.querySelector(".trade-sim-results")).toBeNull();
+  });
+
+  it("shows the streak error next to its input and no result", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    edit("trade.sim.field.streak", "101");
+    const frame = control(text("trade.sim.field.streak")).closest(".trade-field") as Element;
+    expect(frame.querySelector(".trade-field-error")?.textContent).toBe(text("trade.sim.rule.streak-invalid"));
+    expect(control(text("trade.sim.field.trades")).closest(".trade-field")?.querySelector(".trade-field-error")).toBeNull();
+    expect(document.querySelector(".trade-sim-results")).toBeNull();
+  });
+
+  it("shows both errors when both inputs are invalid, then the result when they are fixed", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    edit("trade.sim.field.trades", "2.5");
+    edit("trade.sim.field.streak", "0");
+    expect(section().querySelectorAll(".trade-field-error")).toHaveLength(2);
+    expect(document.querySelector(".trade-sim-results")).toBeNull();
+    edit("trade.sim.field.trades", "100");
+    edit("trade.sim.field.streak", "5");
+    expect(section().querySelector(".trade-field-error")).toBeNull();
+    expect(document.querySelector(".trade-sim-results")).not.toBeNull();
+  });
+});
+
+describe("Simulator figures", () => {
+  it("equals a recomputation from the Streak_List and the page values", () => {
+    // Win rate 50% is 5000 basis points. Seed counter 0 gives seedFor(0). 100 trades in each of
+    // 2000 runs. The Streak_List is sorted; the median is the entry at rank 1000 and the high
+    // value is the entry at rank 1900. The page values are the net stop loss N and the account A.
+    //   loss = high x N,  percent = loss / A x 100,  share = hits x 100 / 2000.
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    const expected = expectedFigures("50", 0, 100, 5);
+    expect(sentencesShown(expected)).toEqual([true, true, true, true, true, true]);
+  });
+
+  it("shows 0 streaks, a 0 share and a zero loss at a win rate of 100", () => {
+    // Every trade wins, so every run has a longest streak of 0.
+    // Median 0, high 0, max 0, share = 0 x 100 / 2000 = 0, loss = 0 x N = 0, percent = 0 / A x 100 = 0.
+    renderApp();
+    edit("trade.edge.win-rate", "100");
+    const symbol = text(CURRENCY_KEY[readyAnalysis("100").trade.profile]);
+    expect(resultsText()).toContain(fillTemplate(text("trade.sim.result.median"), { streak: displayNumber(0, 0) }));
+    expect(resultsText()).toContain(fillTemplate(text("trade.sim.result.longest"), { streak: displayNumber(0, 0) }));
+    expect(resultsText()).toContain(
+      fillTemplate(text("trade.sim.result.chance"), { share: displayNumber(0, 1), length: displayNumber(5, 0) }),
+    );
+    expect(resultsText()).toContain(
+      fillTemplate(text("trade.sim.result.loss"), {
+        streak: displayNumber(0, 0),
+        amount: symbol + displayNumber(0, 2),
+        percent: displayNumber(0, 2),
+      }),
+    );
+  });
+
+  it("shows every run at the full length and a 100 share at a win rate of 0", () => {
+    // No trade wins, so each run's longest streak is 100 (the trades in a run).
+    // Median 100, high 100, max 100, share = 2000 x 100 / 2000 = 100,
+    // loss = 100 x N and percent = loss / A x 100, with N and A from the page analysis.
+    renderApp();
+    edit("trade.edge.win-rate", "0");
+    const analysis = readyAnalysis("0");
+    const loss = 100 * analysis.position.netStopLoss;
+    const symbol = text(CURRENCY_KEY[analysis.trade.profile]);
+    expect(resultsText()).toContain(fillTemplate(text("trade.sim.result.median"), { streak: displayNumber(100, 0) }));
+    expect(resultsText()).toContain(fillTemplate(text("trade.sim.result.longest"), { streak: displayNumber(100, 0) }));
+    expect(resultsText()).toContain(
+      fillTemplate(text("trade.sim.result.chance"), { share: displayNumber(100, 1), length: displayNumber(5, 0) }),
+    );
+    expect(resultsText()).toContain(
+      fillTemplate(text("trade.sim.result.loss"), {
+        streak: displayNumber(100, 0),
+        amount: symbol + displayNumber(loss, 2),
+        percent: displayNumber((loss / analysis.trade.account) * 100, 2),
+      }),
+    );
+  });
+
+  it("follows a Check_Length change at once", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    edit("trade.sim.field.streak", "8");
+    expect(sentencesShown(expectedFigures("50", 0, 100, 8)).every(Boolean)).toBe(true);
+  });
+
+  it("changes the figures on Run again and returns them to the first values after the example reset", () => {
+    const first = expectedFigures("50", 0, 100, 5);
+    const second = expectedFigures("50", 1, 100, 5);
+    // A case with different figures: the two lists must give different sentences.
+    expect(second.sentences).not.toEqual(first.sentences);
+
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    const before = resultsText();
+    expect(sentencesShown(first).every(Boolean)).toBe(true);
+    fireEvent.click(runAgain());
+    expect(sentencesShown(second).every(Boolean)).toBe(true);
+    expect(resultsText()).not.toBe(before);
+    expect(control(text("trade.sim.field.trades")).value).toBe("100");
+
+    fireEvent.click(mustButton(text("trade.example.reset")));
+    expect(section().textContent).toContain(text("trade.sim.prompt"));
+    edit("trade.edge.win-rate", "50");
+    expect(sentencesShown(first).every(Boolean)).toBe(true);
+    expect(resultsText()).toBe(before);
+  });
+
+  it("keeps the figures, both inputs and the counter across a language change", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    edit("trade.sim.field.trades", "60");
+    edit("trade.sim.field.streak", "4");
+    fireEvent.click(runAgain());
+    fireEvent.click(runAgain());
+    const numbers = resultNumbers();
+    expect(sentencesShown(expectedFigures("50", 2, 60, 4)).every(Boolean)).toBe(true);
+
+    fireEvent.click(languageButton("bn"));
+    expect(control(text("trade.sim.field.trades", "bn")).value).toBe("60");
+    expect(control(text("trade.sim.field.streak", "bn")).value).toBe("4");
+    expect(resultNumbers()).toEqual(numbers);
+    expect(sentencesShown(expectedFigures("50", 2, 60, 4, "bn")).every(Boolean)).toBe(true);
+
+    fireEvent.click(languageButton("en"));
+    expect(resultNumbers()).toEqual(numbers);
+    expect(sentencesShown(expectedFigures("50", 2, 60, 4)).every(Boolean)).toBe(true);
+  });
+});
+
+describe("Simulator learn lock", () => {
+  const start = (): void => {
+    fireEvent.click(mustButton(text("trade.learn.start")));
+  };
+  const leave = (): void => {
+    fireEvent.click(mustButton(text("trade.learn.leave")));
+  };
+  const fieldset = (): HTMLFieldSetElement => document.querySelector("fieldset.trade-form") as HTMLFieldSetElement;
+
+  function locked(): boolean[] {
+    return [
+      control(text("trade.sim.field.trades")).disabled,
+      control(text("trade.sim.field.streak")).disabled,
+      runAgain().disabled,
+    ];
+  }
+
+  it("disables the two inputs and the button after Start and enables them after Leave", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    expect(locked()).toEqual([false, false, false]);
+    start();
+    expect(locked()).toEqual([true, true, true]);
+    leave();
+    expect(locked()).toEqual([false, false, false]);
+  });
+
+  it("enables them again after the problem ends", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    start();
+    fireEvent.click(mustButton(text("ui.phase.next")));
+    fireEvent.click(mustButton(text("ui.phase.next")));
+    fireEvent.click(mustButton(text("ui.phase.start-practise")));
+    expect(locked()).toEqual([true, true, true]);
+    for (let i = 0; i < 20 && fieldset().disabled; i += 1) {
+      const advance = buttonWith(text("ui.practise.advance"));
+      if (advance !== null) {
+        fireEvent.click(advance);
+        continue;
+      }
+      const answer = control(text("ui.practise.answer-label"));
+      fireEvent.change(answer, { target: { value: "0.001" } });
+      const unit = document.querySelector<HTMLSelectElement>(".hh-select");
+      if (unit === null) throw new Error("no unit select");
+      fireEvent.change(unit, { target: { value: unit.options[1].value } });
+      fireEvent.submit(answer.closest("form") as HTMLFormElement);
+    }
+    expect(fieldset().disabled).toBe(false);
+    expect(locked()).toEqual([false, false, false]);
+  });
+});
+
+describe("Simulator under learning mode hiding", () => {
+  it("shows none of the hidden figure texts and shows the hidden label", () => {
+    const analysis = readyAnalysis("50");
+    const expected = expectedFigures("50", 0, 100, 5);
+    const figureTexts = [
+      expected.median,
+      expected.high,
+      expected.max,
+      expected.share,
+      expected.loss,
+      expected.percent,
+      displayNumber(RUN_COUNT, 0),
+      displayNumber(5, 0),
+    ];
+    const label = text("trade.learn.hidden");
+    const fmt = createFormatter(new Set(figureTexts), label);
+    render(
+      <SimulatorPanel
+        analysis={analysis}
+        tradesText="100"
+        streakText="5"
+        seedCounter={0}
+        dispatch={vi.fn()}
+        disabled={false}
+        currencySymbol={text(CURRENCY_KEY[analysis.trade.profile])}
+        fmt={fmt}
+        t={(key) => text(key)}
+      />,
+    );
+    const shown = (token: string): boolean =>
+      new RegExp(`(^|[^0-9.,])${token.replace(/[.]/g, "\\.")}($|[^0-9]|\\.(?![0-9]))`).test(resultsText());
+    for (const token of figureTexts) expect(shown(token)).toBe(false);
+    expect(resultsText()).toContain(label);
+    expect(resultsText().split(label).length - 1).toBeGreaterThanOrEqual(6);
+  });
+});

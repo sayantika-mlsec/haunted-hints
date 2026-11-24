@@ -184,6 +184,18 @@
         "chatSessionId": "sess_37a4b57d-7de6-46da-a1f4-166e5bf03aa1",
         "timestamp": 1795496994093
       }
+    ],
+    "9.1 Rendered behaviour": [
+      {
+        "executionId": "a7048592-595d-4b5e-84db-bb36cf1f5bff",
+        "chatSessionId": "sess_7c92729a-30d9-450f-b09d-4d9f6f57601e",
+        "timestamp": 1795497105323
+      },
+      {
+        "executionId": "a7048592-595d-4b5e-84db-bb36cf1f5bff",
+        "chatSessionId": "sess_7c92729a-30d9-450f-b09d-4d9f6f57601e",
+        "timestamp": 1795497310041
+      }
     ]
   }
 }
