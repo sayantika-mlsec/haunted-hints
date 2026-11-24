@@ -185,5 +185,22 @@
   "trade.learn.template.break-even.hint3": "Sale value − {sell-rate}% of the sale value − {sell-flat-cost} = {shares} × {buy} + {buy-side-cost}. Solve for the sale value, then divide by the shares.",
   "trade.learn.template.break-even.solution": "Sale value × (1 − {sell-rate}%) − {sell-flat-cost} = {shares} × {buy} + {buy-side-cost}. Dividing the sale value by {shares} gives the break-even price: {break-even}.",
   "trade.learn.template.break-even.misc.forgot-sell-side.reason": "You covered the buy-side charges only. The sale also pays charges, for example {sell-side-cost} if you sell at the target.",
-  "trade.learn.template.break-even.misc.costed-on-buy-price.reason": "You used the total charges for a sale at the buy price ({buy-price-cost}). At break-even the sale value is higher, so the percentage charges on the sale are higher too."
+  "trade.learn.template.break-even.misc.costed-on-buy-price.reason": "You used the total charges for a sale at the buy price ({buy-price-cost}). At break-even the sale value is higher, so the percentage charges on the sale are higher too.",
+  "trade.app.section.simulator": "Losing-streak simulator",
+  "trade.sim.intro": "This runs many pretend sequences of trades with your numbers, to see how long a losing streak can get.",
+  "trade.sim.field.trades": "Trades in each run",
+  "trade.sim.field.streak": "Losing streak length to check (trades in a row)",
+  "trade.sim.run-again": "Run again with new random draws",
+  "trade.sim.prompt": "Enter a win rate to run the simulator.",
+  "trade.sim.rule.trades-invalid": "Trades in each run must be a whole number from 1 to {max}.",
+  "trade.sim.rule.streak-invalid": "The streak length must be a whole number from 1 up to the number of trades in each run.",
+  "trade.sim.result.median": "In at least half of the simulated runs, the longest losing streak was {streak} trades or fewer.",
+  "trade.sim.result.high": "In at least 95 of every 100 simulated runs, the longest losing streak was {streak} trades or fewer.",
+  "trade.sim.result.longest": "The longest losing streak in any run was {streak} trades.",
+  "trade.sim.result.chance": "In {share}% of the simulated runs, at least one losing streak had {length} trades or more.",
+  "trade.sim.result.loss": "{streak} losses in a row at the stop, after costs, take {amount} from the account. That is {percent}% of the account.",
+  "trade.sim.runs-note": "The results come from {runs} simulated runs. The same numbers give the same result until you run again. The result is an estimate, not a forecast.",
+  "trade.sim.assumption-independent": "Each trade is treated as independent. A loss does not change the chance that the next trade wins. Real trades may not behave this way.",
+  "trade.sim.assumption-fixed-size": "Every trade ends at the target or at the stop, and every trade has the same size. A loss is the loss at the stop, after costs. The size does not change after wins or losses.",
+  "trade.sim.assumption-win-rate-step": "The win rate is used in steps of 0.01%. Any digits after that are ignored."
 }

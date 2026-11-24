@@ -102,7 +102,7 @@ Conventions used in every task:
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 1.8, 12.3, 12.6, 12.7_
 
-- [ ] 6. Catalogue keys and entries (must come before task 8; do not reorder)
+- [x] 6. Catalogue keys and entries (must come before task 8; do not reorder)
   - This task must run before task 8. The keys must exist in both catalogues before the Simulator_Panel is mounted, because a missing key makes `translate` throw `MissingTranslationError` in every test that renders `TradeApp` with a ready analysis.
   - The texts come from the Content_Pack supplied when this task starts. This task writes no text and invents none. Before changing any file, check the supplied Content_Pack for all 17 keys of `SIM_KEYS`. If any key has no supplied text, STOP, change no file, and list each key with no text in the task result. The task is not finished until that list is empty.
   - Once all 17 texts are supplied, create `apps/trade-checker/src/sim-keys.ts`: `SIM_KEYS` with exactly the 17 keys of Requirement 10.1, and `simRuleKey(code)` mapping `sim:trades-invalid` to `trade.sim.rule.trades-invalid` and `sim:streak-invalid` to `trade.sim.rule.streak-invalid`. Single-token strings only.
