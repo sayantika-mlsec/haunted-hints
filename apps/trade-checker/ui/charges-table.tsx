@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Side } from "../fees/types";
 import { chargeKey, TOTAL_KEYS } from "../src/keys";
 import type { CostSide } from "../src/position";
+import { splitSign } from "./display";
 import type { Formatter } from "./display";
 
 export interface ChargesTableProps {
@@ -16,12 +17,16 @@ const SIDES: readonly Side[] = ["buy", "sell"];
 
 /** The charge lines of one exit, each side total, and the round-trip total. */
 export function ChargesTable({ captionKey, side, currencySymbol, fmt, t }: ChargesTableProps): ReactNode {
-  const money = (value: number): ReactNode => (
-    <>
-      <span className="trade-currency">{currencySymbol}</span>
-      <span className="trade-number">{fmt(value, 2)}</span>
-    </>
-  );
+  const money = (value: number): ReactNode => {
+    const shown = splitSign(fmt(value, 2));
+    return (
+      <>
+        {shown.sign === "" ? null : <span className="trade-sign">{shown.sign}</span>}
+        <span className="trade-currency">{currencySymbol}</span>
+        <span className="trade-number">{shown.digits}</span>
+      </>
+    );
+  };
   return (
     <table className="trade-charges">
       <caption>{t(captionKey)}</caption>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { PositionResult } from "../src/position";
+import { splitSign } from "./display";
 import type { Formatter } from "./display";
 
 export interface OutputsPanelProps {
@@ -33,15 +34,20 @@ export function OutputsPanel({ position, currencySymbol, fmt, t }: OutputsPanelP
   return (
     <div className="trade-output-list">
       <dl>
-        {rows.map((row) => (
-          <div key={row.key} className="trade-output-row">
-            <dt>{t(row.key)}</dt>
-            <dd>
-              {row.money ? <span className="trade-currency">{currencySymbol}</span> : null}
-              <span className="trade-number">{fmt(row.value, row.decimals)}</span>
-            </dd>
-          </div>
-        ))}
+        {rows.map((row) => {
+          const text = fmt(row.value, row.decimals);
+          const shown = row.money ? splitSign(text) : { sign: "", digits: text };
+          return (
+            <div key={row.key} className="trade-output-row">
+              <dt>{t(row.key)}</dt>
+              <dd>
+                {shown.sign !== "" ? <span className="trade-sign">{shown.sign}</span> : null}
+                {row.money ? <span className="trade-currency">{currencySymbol}</span> : null}
+                <span className="trade-number">{shown.digits}</span>
+              </dd>
+            </div>
+          );
+        })}
       </dl>
       <p className="trade-shares-source">{t(sourceKey)}</p>
     </div>

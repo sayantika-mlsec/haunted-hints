@@ -1,6 +1,7 @@
 import type { Dispatch, ReactNode } from "react";
 import type { EdgeState } from "../src/edge";
 import { NumberField } from "./fields";
+import { splitSign } from "./display";
 import type { Formatter } from "./display";
 import type { FormAction } from "./form-state";
 
@@ -28,6 +29,7 @@ export function EdgePanel({
   fmt,
   t,
 }: EdgePanelProps): ReactNode {
+  const shown = splitSign(fmt(edge.status === "empty" ? 0 : edge.edgeValue, 2));
   return (
     <div className="trade-edge">
       <NumberField
@@ -44,8 +46,9 @@ export function EdgePanel({
       ) : (
         <p className="trade-edge-value">
           <span>{t("trade.edge.value")}</span>{" "}
+          {shown.sign === "" ? null : <span className="trade-sign">{shown.sign}</span>}
           <span className="trade-currency">{currencySymbol}</span>
-          <span className="trade-number">{fmt(edge.edgeValue, 2)}</span>
+          <span className="trade-number">{shown.digits}</span>
         </p>
       )}
       <p>{t("trade.edge.assumption-identical")}</p>
