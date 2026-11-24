@@ -46,7 +46,7 @@ Conventions used in every task:
   - Tests that must pass: `sim-run.test.ts`, `source-scan.test.ts`, `rounding-scan.test.ts`, `rate-literals.test.ts`.
   - _Requirements: 1.3, 1.4, 2.5, 2.6, 3.1 to 3.8, 11.5, 11.6, 11.9_
 
-- [ ] 3. Percentiles and figures
+- [x] 3. Percentiles and figures
   - [x] 3.1 Percentile rule
     - Create `apps/trade-checker/src/simulator/percentile.ts`: `MEDIAN_PERCENT` (50), `HIGH_PERCENT` (95), `rankFor(percent, runCount)` by integer arithmetic (`top = percent × runCount + 99`, rank `(top - top % 100) ÷ 100`), `valueAtPercent(list, percent)` that sorts a copy with a numeric comparator and returns the entry at `rank - 1`. Throw `RangeError("sim:empty-list")` on an empty list. No `Math.`.
     - Create `tests/trade-checker/sim-percentile.test.ts`: the 10-Run hand case (sorted 0, 1, 1, 2, 2, 3, 3, 4, 5, 9: rank for 50 is 5 and value 2; rank for 95 is ceil(9.5) = 10 and value 9; integer form 950 + 99 = 1049, 1049 % 100 = 49, (1049 − 49) ÷ 100 = 10); an unsorted input of the same values gives the same result and is not changed; ranks 1000 and 1900 at 2000 Runs; the pin test for `MEDIAN_PERCENT` 50 and `HIGH_PERCENT` 95 with the comment about the keys `trade.sim.result.median` and `trade.sim.result.high`.
@@ -55,7 +55,7 @@ Conventions used in every task:
     - Tests that must pass: `sim-percentile.test.ts`, `source-scan.test.ts`, `rounding-scan.test.ts`.
     - _Requirements: 4.1 to 4.6, 11.7_
 
-  - [ ] 3.2 Figures and the remaining properties
+  - [x] 3.2 Figures and the remaining properties
     - Create `apps/trade-checker/src/simulator/figures.ts`: `hitShare(list, checkLength)` as `hits × 100 ÷ list.length` with hits the count of values at least `checkLength`, `streakLoss(highStreak, netStopLoss)`, `streakLossPercent(loss, account)` as `loss ÷ account × 100`, `summarise(list)` returning `{ median, high, max }` with `max` found by a loop. No rounding, no `Math.`.
     - Add to `tests/trade-checker/sim-percentile.test.ts` (same file as 3.1): the hand-worked figures (10 runs above, Check_Length 3, Net_Stop_Loss 50, Account 10000: 5 hits, Hit_Share 50, Streak_Loss 450, Streak_Loss_Percent 4.5, shown through `displayNumber` as "50.0", "450.00", "4.50", working in a comment); the Check_Length equal to Trades_Per_Run edge.
     - **Property 2: Hit_Share is a percent**, from 0 to 100 for any list from `simulateStreaks` and any Check_Length from 1 to Trades_Per_Run. **Validates: Requirements 5.4, 5.5**

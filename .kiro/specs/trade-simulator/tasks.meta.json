@@ -55,6 +55,25 @@
         "chatSessionId": "sess_cd94a6f7-e378-46d7-966a-7ef04bcb250e",
         "timestamp": 1795492925851
       }
+    ],
+    "3.2 Figures and the remaining properties": [
+      {
+        "executionId": "9c472171-552e-4b41-b31a-161c12809261",
+        "chatSessionId": "sess_d7213113-35b3-4958-bd90-31c27574ffc7",
+        "timestamp": 1795493089939
+      },
+      {
+        "executionId": "9c472171-552e-4b41-b31a-161c12809261",
+        "chatSessionId": "sess_d7213113-35b3-4958-bd90-31c27574ffc7",
+        "timestamp": 1795493150393
+      }
+    ],
+    "3. Percentiles and figures": [
+      {
+        "executionId": "9c472171-552e-4b41-b31a-161c12809261",
+        "chatSessionId": "sess_d7213113-35b3-4958-bd90-31c27574ffc7",
+        "timestamp": 1795493150501
+      }
     ]
   }
 }
