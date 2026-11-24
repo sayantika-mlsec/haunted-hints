@@ -240,3 +240,54 @@
   margin: 0;
   color: var(--hh-color-muted-text);
 }
+
+.trade-sim-section {
+  margin-block: calc(var(--hh-space-unit) * 2);
+}
+
+.trade-sim-prompt {
+  margin: 0;
+  padding: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
+  border-inline-start: calc(var(--hh-border-width) * 2) solid var(--hh-color-primary);
+  background: var(--hh-color-surface);
+  color: var(--hh-color-text);
+}
+
+.trade-sim {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hh-space-unit);
+}
+
+.trade-sim button {
+  align-self: flex-start;
+  background: var(--hh-color-secondary);
+  color: var(--hh-color-on-secondary);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.trade-sim button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.trade-sim-results {
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: calc(var(--hh-space-unit) * 2);
+  background: var(--hh-color-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-sim-result {
+  margin-block: var(--hh-space-unit);
+}
+
+.trade-sim-note {
+  margin: 0;
+  color: var(--hh-color-muted-text);
+}

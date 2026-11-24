@@ -22,6 +22,7 @@ import { LearnPanel } from "./learn-panel";
 import { analysisKey, createSession, isEnded } from "./session";
 import type { Session } from "./session";
 import { SettingsPanel } from "./settings-panel";
+import { SimulatorPanel } from "./simulator-panel";
 import { Sliders } from "./sliders";
 
 const NO_HIDDEN: ReadonlySet<string> = new Set();
@@ -154,6 +155,22 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
             currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
             dispatch={dispatch}
             disabled={started}
+            fmt={fmt}
+            t={t}
+          />
+        </section>
+      ) : null}
+      {analysis.kind === "ready" ? (
+        <section className="trade-sim-section" aria-labelledby="trade-sim-title">
+          <h2 id="trade-sim-title">{t("trade.app.section.simulator")}</h2>
+          <SimulatorPanel
+            analysis={analysis}
+            tradesText={form.simTrades}
+            streakText={form.simStreak}
+            seedCounter={form.seedCounter}
+            dispatch={dispatch}
+            disabled={started}
+            currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
             fmt={fmt}
             t={t}
           />

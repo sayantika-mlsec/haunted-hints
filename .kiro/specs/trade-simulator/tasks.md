@@ -124,7 +124,7 @@ Conventions used in every task:
   - Tests that must pass: `ui-sim-form-state.test.tsx`, `ui-form-state.test.tsx`, `ui-source-scan.test.ts`, then `npm test`.
   - _Requirements: 6.2, 6.11, 6.12, 7.8, 7.11, 12.1, 12.4_
 
-- [ ] 8. Simulator panel and mount (runs after task 6; do not reorder)
+- [x] 8. Simulator panel and mount (runs after task 6; do not reorder)
   - [x] 8.1 Input reader and panel
     - This task must run after task 6. Before writing any code, confirm that all 17 `SIM_KEYS` are present in `en.json` and `bn.json`. If any is missing, STOP and report; do not write text.
     - Create `apps/trade-checker/ui/sim-inputs.ts`: `readCount(text)` using `parseAnswer` from `skeleton`, returning the number or `NaN`.
@@ -138,7 +138,7 @@ Conventions used in every task:
     - Tests that must pass: `ui-source-scan.test.ts`, `planning-words.test.ts`, then `npm test` (includes the UI typecheck).
     - _Requirements: 5.1 to 5.10, 6.1, 6.3, 6.4, 6.5, 6.8, 6.9, 6.10, 7.1, 7.2, 7.5, 7.6, 7.7, 8.1, 8.3, 8.4, 8.5, 9.1, 9.2, 9.4, 13.1 to 13.6_
 
-  - [ ] 8.2 Mount in the app and styles
+  - [x] 8.2 Mount in the app and styles
     - This task must run after task 6 and 8.1.
     - Change `apps/trade-checker/ui/trade-app.tsx`: import `SimulatorPanel`; after the Edge check section and before `LearnPanel`, when `analysis.kind === "ready"`, render `<section className="trade-sim-section" aria-labelledby="trade-sim-title">` with `<h2 id="trade-sim-title">{t("trade.app.section.simulator")}</h2>` and the panel, passing `analysis`, `form.simTrades`, `form.simStreak`, `form.seedCounter`, `dispatch`, `disabled={started}`, `currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}`, `fmt`, `t`. For `invalid` and `zero-shares` analyses no section renders. Do not change how the Lesson_Engine is keyed.
     - Change `apps/trade-checker/ui/trade-checker.css`: add `.trade-sim-section`, `.trade-sim-prompt` and panel styles with `--hh-*` properties only. No transition or animation is planned, so no new reduced-motion rule.
