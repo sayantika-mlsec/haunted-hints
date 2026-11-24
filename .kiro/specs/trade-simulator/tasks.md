@@ -125,7 +125,7 @@ Conventions used in every task:
   - _Requirements: 6.2, 6.11, 6.12, 7.8, 7.11, 12.1, 12.4_
 
 - [ ] 8. Simulator panel and mount (runs after task 6; do not reorder)
-  - [ ] 8.1 Input reader and panel
+  - [x] 8.1 Input reader and panel
     - This task must run after task 6. Before writing any code, confirm that all 17 `SIM_KEYS` are present in `en.json` and `bn.json`. If any is missing, STOP and report; do not write text.
     - Create `apps/trade-checker/ui/sim-inputs.ts`: `readCount(text)` using `parseAnswer` from `skeleton`, returning the number or `NaN`.
     - Create `apps/trade-checker/ui/simulator-panel.tsx` with `SimulatorPanel` (props of the design) and `SimulatorResults`. Edge_Ready is `analysis.edge.status === "ok" && analysis.winRateError === null`. When not ready, render only `<p className="trade-sim-prompt">{t("trade.sim.prompt")}</p>`: no input, no button, no `fieldset`, and not the class `trade-field-error`. When ready, render the intro, two `NumberField`s (`trade.sim.field.trades`, `trade.sim.field.streak`), a `Button` from `skeleton/react` (`trade.sim.run-again`), the results, and the four assumption texts (`trade.sim.assumption-independent`, `trade.sim.assumption-fixed-size`, `trade.edge.assumption-typed`, `trade.sim.assumption-win-rate-step`). The two fields and the button take `disabled={disabled}`. Edits dispatch `{ type: "edit", field, text }` and the button dispatches `{ type: "run-again" }`.
