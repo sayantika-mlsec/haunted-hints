@@ -43,6 +43,18 @@
         "chatSessionId": "sess_08ebd398-cad9-4be0-8cff-c778cbbbe906",
         "timestamp": 1795492619649
       }
+    ],
+    "3.1 Percentile rule": [
+      {
+        "executionId": "9ed42896-a94b-4114-bcb6-2d4adf00fc78",
+        "chatSessionId": "sess_cd94a6f7-e378-46d7-966a-7ef04bcb250e",
+        "timestamp": 1795492882794
+      },
+      {
+        "executionId": "9ed42896-a94b-4114-bcb6-2d4adf00fc78",
+        "chatSessionId": "sess_cd94a6f7-e378-46d7-966a-7ef04bcb250e",
+        "timestamp": 1795492925851
+      }
     ]
   }
 }
