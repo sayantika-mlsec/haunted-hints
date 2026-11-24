@@ -86,6 +86,18 @@
         "chatSessionId": "sess_0adb977c-f150-4961-84f3-5d45a1e90900",
         "timestamp": 1795493423851
       }
+    ],
+    "5.1 Oracle helper and hand cases": [
+      {
+        "executionId": "7c5e8dcc-3cac-4001-9b4c-c6949e48bb0c",
+        "chatSessionId": "sess_06a6ab9d-0758-4471-afdc-2c6f4bfe0249",
+        "timestamp": 1795493796335
+      },
+      {
+        "executionId": "7c5e8dcc-3cac-4001-9b4c-c6949e48bb0c",
+        "chatSessionId": "sess_06a6ab9d-0758-4471-afdc-2c6f4bfe0249",
+        "timestamp": 1795493847329
+      }
     ]
   }
 }

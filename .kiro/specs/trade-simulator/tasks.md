@@ -77,7 +77,7 @@ Conventions used in every task:
   - _Requirements: 1.1, 1.3, 1.4, 1.7, 6.4 to 6.7, 11.12, 12.3_
 
 - [ ] 5. Exact-chance oracle
-  - [ ] 5.1 Oracle helper and hand cases
+  - [x] 5.1 Oracle helper and hand cases
     - Create `tests/trade-checker/helpers/streak-oracle.ts`: `exactStreakChance(n, k, w)` by dynamic programming over the current losing-run length (states 0 to k − 1, absorbing state at k). No randomness. It does not import the Simulator_Logic.
     - Create `tests/trade-checker/sim-oracle.test.ts` with the oracle hand cases: n 3, k 2, win 50% gives 0.375 (LLL, LLW, WLL are 3 of 8 sequences, working in a comment); n 1, k 1 equals the loss chance; k equal to n equals the loss chance to the power n.
     - Rules: write no user-facing text; touch none of the must-not-change files (`apps/trade-checker/tsconfig.json`, the Vitest config, `tests/tsconfig.json`, `tests/helpers/scan.ts`, `tests/helpers/app-scan.ts`, `tests/trade-checker/keys.test.ts`, `tests/trade-checker/rate-literals.test.ts`, `tests/trade-checker/rounding-scan.test.ts`, `tests/trade-checker/planning-words.test.ts`, `apps/trade-checker/src/rounding.ts`, anything under `skeleton/` or `apps/physics`); no `git checkout`, `git reset`, `git clean` or `git stash`; no commit and no push; no test report file in the repo (never run Vitest with an output-file option); pass these rules to every sub-agent.
