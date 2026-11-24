@@ -196,6 +196,18 @@
         "chatSessionId": "sess_7c92729a-30d9-450f-b09d-4d9f6f57601e",
         "timestamp": 1795497310041
       }
+    ],
+    "9.2 Call-count test": [
+      {
+        "executionId": "1c402f69-d875-4506-9df1-c951ce26dcd6",
+        "chatSessionId": "sess_64b0b3eb-86bf-4407-821d-a25aa7f4493c",
+        "timestamp": 1795500344599
+      },
+      {
+        "executionId": "1c402f69-d875-4506-9df1-c951ce26dcd6",
+        "chatSessionId": "sess_64b0b3eb-86bf-4407-821d-a25aa7f4493c",
+        "timestamp": 1795500412654
+      }
     ]
   }
 }

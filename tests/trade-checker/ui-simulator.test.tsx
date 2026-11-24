@@ -18,8 +18,15 @@ import { toRaw } from "../../apps/trade-checker/ui/read-field";
 import { SimulatorPanel } from "../../apps/trade-checker/ui/simulator-panel";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
 
+// The wrapper calls the real function, so every other test in this file sees real results.
+vi.mock("../../apps/trade-checker/src/simulator/simulate", async (importOriginal) => {
+  const real = await importOriginal<typeof import("../../apps/trade-checker/src/simulator/simulate")>();
+  return { ...real, simulateStreaks: vi.fn(real.simulateStreaks) };
+});
+
 afterEach(() => {
   cleanup();
+  vi.mocked(simulateStreaks).mockClear();
 });
 
 const text = (key: string, language: Language = "en"): string => translate(STATIC_CATALOGUES, key, language);
@@ -444,5 +451,67 @@ describe("Simulator under learning mode hiding", () => {
     for (const token of figureTexts) expect(shown(token)).toBe(false);
     expect(resultsText()).toContain(label);
     expect(resultsText().split(label).length - 1).toBeGreaterThanOrEqual(6);
+  });
+});
+
+describe("Simulator call count", () => {
+  const calls = (): number => vi.mocked(simulateStreaks).mock.calls.length;
+
+  it("makes no call while the Starting_Example has no win rate or the position is invalid", () => {
+    renderApp();
+    expect(calls()).toBe(0);
+    edit("trade.field.stop", "");
+    expect(calls()).toBe(0);
+  });
+
+  it("calls once for the first ready render", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    expect(calls()).toBe(1);
+  });
+
+  it("makes no new call after a change of account size, stop, target or Check_Length", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    expect(calls()).toBe(1);
+    edit("trade.field.account", "3000");
+    expect(calls()).toBe(1);
+    edit("trade.field.stop", "95");
+    expect(calls()).toBe(1);
+    edit("trade.field.target", "106");
+    expect(calls()).toBe(1);
+    edit("trade.sim.field.streak", "8");
+    expect(calls()).toBe(1);
+  });
+
+  it("makes no new call after a language change", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    fireEvent.click(languageButton("bn"));
+    expect(calls()).toBe(1);
+    fireEvent.click(languageButton("en"));
+    expect(calls()).toBe(1);
+  });
+
+  it("makes one more call after a change of win rate, of Trades_Per_Run, and on Run again", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    expect(calls()).toBe(1);
+    edit("trade.edge.win-rate", "60");
+    expect(calls()).toBe(2);
+    edit("trade.sim.field.trades", "60");
+    expect(calls()).toBe(3);
+    fireEvent.click(runAgain());
+    expect(calls()).toBe(4);
+  });
+
+  it("makes no call while a simulator input error exists", () => {
+    renderApp();
+    edit("trade.edge.win-rate", "50");
+    expect(calls()).toBe(1);
+    edit("trade.sim.field.trades", "0");
+    expect(calls()).toBe(1);
+    edit("trade.sim.field.streak", "0");
+    expect(calls()).toBe(1);
   });
 });
