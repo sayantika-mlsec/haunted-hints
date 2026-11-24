@@ -76,7 +76,7 @@ Conventions used in every task:
   - Tests that must pass: `sim-validate.test.ts`, `trade-keys.test.ts`, `source-scan.test.ts`, `rounding-scan.test.ts`.
   - _Requirements: 1.1, 1.3, 1.4, 1.7, 6.4 to 6.7, 11.12, 12.3_
 
-- [ ] 5. Exact-chance oracle
+- [x] 5. Exact-chance oracle
   - [x] 5.1 Oracle helper and hand cases
     - Create `tests/trade-checker/helpers/streak-oracle.ts`: `exactStreakChance(n, k, w)` by dynamic programming over the current losing-run length (states 0 to k − 1, absorbing state at k). No randomness. It does not import the Simulator_Logic.
     - Create `tests/trade-checker/sim-oracle.test.ts` with the oracle hand cases: n 3, k 2, win 50% gives 0.375 (LLL, LLW, WLL are 3 of 8 sequences, working in a comment); n 1, k 1 equals the loss chance; k equal to n equals the loss chance to the power n.
@@ -93,7 +93,7 @@ Conventions used in every task:
     - Tests that must pass: `sim-oracle.test.ts`, `rate-literals.test.ts`, `planning-words.test.ts`.
     - _Requirements: 11.3, 11.4, 11.5, 11.6_
 
-  - [ ] 5.3 Checkpoint - Simulator_Logic complete
+  - [x] 5.3 Checkpoint - Simulator_Logic complete
     - Run `npm test`.
     - Run the stub scan from the repo root (expect no output): `Get-ChildItem apps/trade-checker -Recurse -Include *.ts,*.tsx -File | Where-Object { $_.FullName -notmatch 'node_modules|dist' } | Select-String -CaseSensitive -Pattern 'TODO|FIXME|\bstub\b|not implemented|unimplemented'`.
     - Confirm `source-scan.test.ts`, `rounding-scan.test.ts`, `rate-literals.test.ts` and `planning-words.test.ts` are in the passing list.

@@ -110,6 +110,25 @@
         "chatSessionId": "sess_6af093fd-3682-4ebb-a574-d83aadb3d3a2",
         "timestamp": 1795495371009
       }
+    ],
+    "5.3 Checkpoint - Simulator_Logic complete": [
+      {
+        "executionId": "5bbeb29a-f753-4f4a-9515-6b3b0965290d",
+        "chatSessionId": "sess_ba4b96b5-99ed-4cbf-9429-e03c2a3f4573",
+        "timestamp": 1795495510802
+      },
+      {
+        "executionId": "5bbeb29a-f753-4f4a-9515-6b3b0965290d",
+        "chatSessionId": "sess_ba4b96b5-99ed-4cbf-9429-e03c2a3f4573",
+        "timestamp": 1795495619971
+      }
+    ],
+    "5. Exact-chance oracle": [
+      {
+        "executionId": "5bbeb29a-f753-4f4a-9515-6b3b0965290d",
+        "chatSessionId": "sess_ba4b96b5-99ed-4cbf-9429-e03c2a3f4573",
+        "timestamp": 1795495620137
+      }
     ]
   }
 }
