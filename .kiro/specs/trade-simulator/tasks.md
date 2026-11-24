@@ -67,7 +67,7 @@ Conventions used in every task:
     - Tests that must pass: `sim-percentile.test.ts`, `source-scan.test.ts`, `rounding-scan.test.ts`, `rate-literals.test.ts`.
     - _Requirements: 4.4, 5.1 to 5.5, 5.7, 5.9, 5.11, 11.8, 11.9_
 
-- [ ] 4. Input validation and the simulator index
+- [x] 4. Input validation and the simulator index
   - Create `apps/trade-checker/src/simulator/validate.ts`: `SimErrorCode`, `SimError`, `validateSimInput(trades, checkLength)`. Order: Trades_Per_Run first, Check_Length second. `sim:trades-invalid` when `trades` is not a whole number from 1 to `MAX_TRADES_PER_RUN`. When `trades` is invalid, `sim:streak-invalid` only when `checkLength` is not a whole number of at least 1. When `trades` is valid, `sim:streak-invalid` when `checkLength` is not a whole number from 1 to `trades`. Reuse `isFiniteNumber` from `../finite`. Do not add a code to `RuleErrorCode`.
   - Create `apps/trade-checker/src/simulator/index.ts` re-exporting the modules of tasks 1 to 4. Do not change `apps/trade-checker/src/index.ts`.
   - Create `tests/trade-checker/sim-validate.test.ts`: `sim:trades-invalid` for 0, 1001, 2.5 and `NaN`; `sim:streak-invalid` for 0, a value above Trades_Per_Run, and 2.5; list order; both-invalid case where Trades_Per_Run is invalid and Check_Length is 3 (no streak error) and where Check_Length is 0 (streak error); no entry for a valid pair.
