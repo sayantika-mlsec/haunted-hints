@@ -37,7 +37,7 @@ Conventions used in every task:
     - Tests that must pass: `sim-seed.test.ts`, `sim-win-rate.test.ts`, `sim-generator.test.ts`, `source-scan.test.ts`, `rounding-scan.test.ts`, `rate-literals.test.ts`.
     - _Requirements: 1.3, 1.5, 1.6, 2.8, 2.9, 7.9, 12.3_
 
-- [ ] 2. Simulation of Runs
+- [x] 2. Simulation of Runs
   - Create `apps/trade-checker/src/simulator/simulate.ts`: `simulateStreaks(winBasisPoints, tradesPerRun, runCount, seed)` returning a `readonly number[]` of length `runCount`. One stream from `seedToState(seed)`, exactly one step per trade in the order Run 1 trade 1 onward, never restarted between Runs. A win sets the running losing count to 0, a loss adds 1 and updates the best. Throw `RangeError("sim:argument-invalid")` for an argument that is not a whole number in range. No timer, worker, or asynchronous call.
   - Create `tests/trade-checker/sim-run.test.ts`: win rate 0 gives Trades_Per_Run in every Run and 10000 gives 0; Trades_Per_Run 1 gives only 0 or 1; a small case replayed by hand that fixes the stream order across Runs (working in a comment); equal arguments give equal lists and different Seeds give different lists; one full-size example (Run_Count 2000, Trades_Per_Run 1000: 2000 values from 0 to 1000, equal on two calls); the `RangeError` cases.
   - **Property 1: Longest_Streak is within bounds**, as a property test in the same file (every value is a whole number from 0 to Trades_Per_Run and the list has Run_Count entries). **Validates: Requirements 3.1, 3.3, 3.4**

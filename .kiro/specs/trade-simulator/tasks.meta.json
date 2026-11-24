@@ -31,6 +31,18 @@
         "chatSessionId": "sess_69e72c49-0c55-43fe-b5c9-42e46e29ce07",
         "timestamp": 1795492211455
       }
+    ],
+    "2. Simulation of Runs": [
+      {
+        "executionId": "6379899b-0036-4ca9-a6ff-c214c9a90d10",
+        "chatSessionId": "sess_08ebd398-cad9-4be0-8cff-c778cbbbe906",
+        "timestamp": 1795492517411
+      },
+      {
+        "executionId": "6379899b-0036-4ca9-a6ff-c214c9a90d10",
+        "chatSessionId": "sess_08ebd398-cad9-4be0-8cff-c778cbbbe906",
+        "timestamp": 1795492619649
+      }
     ]
   }
 }
