@@ -224,7 +224,8 @@
 .hh-bulb__glass {
   fill: var(--hh-physics-bulb-glass-dark);
   stroke: var(--hh-physics-bulb-outline);
-  stroke-width: 0.125rem;
+  stroke-width: 0.1875rem;
+  stroke-linejoin: round;
 }
 .hh-bulb--lit .hh-bulb__glass {
   fill: var(--hh-physics-bulb-glass-lit);
@@ -274,6 +275,9 @@
   fill: var(--hh-physics-bulb-glass-dark);
   stroke: var(--hh-physics-bulb-outline);
   stroke-width: 0.125rem;
+  stroke-dasharray: 5 2;
+  stroke-linejoin: round;
+  rx: 0.125rem;
 }
 .hh-bulb__label {
   fill: var(--hh-physics-bulb-outline);

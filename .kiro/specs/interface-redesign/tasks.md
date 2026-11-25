@@ -187,7 +187,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 18.2, 40.4_
 
-  - [ ] 4.8 Bulb look: glass globe and screw base
+  - [x] 4.8 Bulb look: glass globe and screw base
     - Change `apps/physics/src/physics.css`: edit the existing `hh-bulb__glass` and `hh-bulb__base` rules only. No new class, no second `@keyframes`, no `transition`. Labels stay between 16px and 24px.
     - Close: full suite green, typecheck clean.
     - _Requirements: 17.3, 17.8_
