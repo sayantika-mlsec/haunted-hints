@@ -41,6 +41,22 @@ export const KEYS = {
     unknownValue: "physics.circuit.unknown-value",
     batteryIdeal: "physics.circuit.battery-ideal",
   },
+  header: {
+    name: "physics.header.name",
+    topic: "physics.header.topic",
+    lessonNumber: {
+      l1: "physics.header.lesson-number.l1",
+      l2: "physics.header.lesson-number.l2",
+    },
+    lessonTitle: {
+      l1: "physics.header.lesson-title.l1",
+      l2: "physics.header.lesson-title.l2",
+    },
+    progress: "physics.header.progress",
+    stepDone: "physics.header.step-done",
+    problem: "physics.header.problem",
+    problemOf: "physics.header.problem-of",
+  },
   completed: {
     startLesson2: "physics.completed.start-lesson-2",
   },

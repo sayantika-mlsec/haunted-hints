@@ -362,3 +362,47 @@
 .hh-root .hh-form {
   align-items: flex-end;
 }
+
+/* Header: app name, lesson subtitle, progress strip */
+.hh-physics-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hh-space-unit);
+  margin: var(--hh-space-unit) 0;
+}
+.hh-physics-header__name {
+  margin: 0;
+  font-weight: bold;
+  color: var(--hh-color-primary);
+}
+.hh-physics-header__subtitle,
+.hh-physics-header__counter {
+  margin: 0;
+  color: var(--hh-color-text);
+}
+.hh-physics-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hh-space-unit);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hh-physics-steps__item {
+  padding: calc(var(--hh-space-unit) / 2) var(--hh-space-unit);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  color: var(--hh-color-text);
+}
+.hh-physics-steps__item--current {
+  font-weight: bold;
+  border-style: double;
+  border-width: calc(var(--hh-border-width) * 2);
+}
+.hh-physics-steps__item--upcoming {
+  border-style: dashed;
+}
+.hh-physics-steps__check {
+  margin-inline-end: calc(var(--hh-space-unit) / 2);
+}

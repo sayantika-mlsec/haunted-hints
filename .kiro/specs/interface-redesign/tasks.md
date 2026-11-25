@@ -141,7 +141,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - _Requirements: 7.8, 14.6_
 
 - [ ] 4. Physics screens
-  - [ ] 4.1 Fill the Physics header: app name, lesson subtitle, four-step progress strip
+  - [x] 4.1 Fill the Physics header: app name, lesson subtitle, four-step progress strip
     - New Physics-side component in `apps/physics/src/` using the existing `ui.phase.*.title` texts. Finished steps show a check mark and the name. The current step differs by shape or weight. Read the engine phase only. Subtitle text comes from new `physics.*` keys (topic, lesson number, lesson title), because `LessonConfig` has no title field. Files changed: `apps/physics/i18n/en.json` and `bn.json`.
     - "Problem X of Y" is derived in app code: X is the index of `state.problemId` in `lesson.problems` plus 1, Y is `lesson.problems.length`. The counter is hidden when `problemId` is null. Test: a case with `problemId` null and a case with the second of three problems, working in a comment.
     - Depends on 1.3.

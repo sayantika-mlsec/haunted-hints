@@ -185,6 +185,18 @@
         "chatSessionId": "sess_06bc8086-9910-4c29-8bdc-071282e268c7",
         "timestamp": 1795613694951
       }
+    ],
+    "4.1 Fill the Physics header: app name, lesson subtitle, four-step progress strip": [
+      {
+        "executionId": "260ef725-d291-4306-a38a-aed402394fd7",
+        "chatSessionId": "sess_fa616dae-d228-4e3b-abed-ffe3cc4d9f72",
+        "timestamp": 1795614353667
+      },
+      {
+        "executionId": "260ef725-d291-4306-a38a-aed402394fd7",
+        "chatSessionId": "sess_fa616dae-d228-4e3b-abed-ffe3cc4d9f72",
+        "timestamp": 1795614556749
+      }
     ]
   }
 }
