@@ -142,6 +142,18 @@
         "chatSessionId": "sess_2a28cc23-625a-485a-9034-7a90414a27fd",
         "timestamp": 1795613025744
       }
+    ],
+    "3.2 Add the haunted house for the Physics app only": [
+      {
+        "executionId": "44ef73f4-0789-467d-bf8f-c546de9fa58c",
+        "chatSessionId": "sess_ddc08320-5c1a-4a54-a2ed-6bec1b552382",
+        "timestamp": 1795613185243
+      },
+      {
+        "executionId": "44ef73f4-0789-467d-bf8f-c546de9fa58c",
+        "chatSessionId": "sess_ddc08320-5c1a-4a54-a2ed-6bec1b552382",
+        "timestamp": 1795613263362
+      }
     ]
   }
 }

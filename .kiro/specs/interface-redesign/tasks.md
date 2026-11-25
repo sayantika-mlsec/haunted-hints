@@ -116,7 +116,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 13.1, 13.2, 13.4-13.7, 14.1, 14.3, 14.4_
 
-  - [ ] 3.2 Add the haunted house for the Physics app only
+  - [x] 3.2 Add the haunted house for the Physics app only
     - Part of the Scene_Strip, shown only when the `house` prop is set. Add no second strip. Lit windows, flat colour, empty element, hidden from assistive technology. Files: `shell.tsx`, `shell.css`.
     - Depends on 3.1.
     - Close: full suite green, typecheck clean.
