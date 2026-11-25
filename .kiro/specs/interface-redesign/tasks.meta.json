@@ -24,6 +24,28 @@
         "chatSessionId": "sess_617d7b35-52d3-4abc-8938-38ecd9a06fff",
         "timestamp": 1795607243736
       }
+    ],
+    "1.3 Build the Shell, grow the runtime export list and add the `./tones` export": [
+      {
+        "executionId": "554919e6-078f-4bb2-af1f-9221ec3f3677",
+        "chatSessionId": "sess_6de581cb-ba0f-4cde-a57a-13c98ddb87de",
+        "timestamp": 1795607376991
+      },
+      {
+        "executionId": "554919e6-078f-4bb2-af1f-9221ec3f3677",
+        "chatSessionId": "sess_6de581cb-ba0f-4cde-a57a-13c98ddb87de",
+        "timestamp": 1795607664738
+      },
+      {
+        "executionId": "2c97730e-ab07-4a9f-9708-68f3df0565be",
+        "chatSessionId": "sess_6de581cb-ba0f-4cde-a57a-13c98ddb87de",
+        "timestamp": 1795607816590
+      },
+      {
+        "executionId": "2c97730e-ab07-4a9f-9708-68f3df0565be",
+        "chatSessionId": "sess_6de581cb-ba0f-4cde-a57a-13c98ddb87de",
+        "timestamp": 1795607900024
+      }
     ]
   }
 }

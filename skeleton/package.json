@@ -6,7 +6,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./react": "./src/ui/index.ts",
-    "./ui.css": "./src/ui/ui.css"
+    "./ui.css": "./src/ui/ui.css",
+    "./tones": "./tones/index.ts"
   },
   "peerDependencies": {
     "react": "^19"

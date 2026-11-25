@@ -4,6 +4,8 @@ export { Button } from "./button";
 export type { ButtonProps, ButtonVariant } from "./button";
 export { LanguageToggle } from "./language-toggle";
 export { AppRoot } from "./app-root";
+export { Shell } from "./shell";
+export type { ShellProps } from "./shell";
 export type { SlotContext, SlotContent } from "./slot";
 export { PredictScreen, ObserveScreen, ExplainScreen, CompletedScreen } from "./screens";
 export type { PhaseScreenProps, CompletedScreenProps } from "./screens";

@@ -9,14 +9,15 @@ const read = (rel: string): string => readFileSync(fileURLToPath(new URL(rel, im
 const readJson = (rel: string): Record<string, unknown> => JSON.parse(read(rel)) as Record<string, unknown>;
 
 describe("package exports (R2.1)", () => {
-  test("skeleton exports exactly the three mappings", () => {
+  test("skeleton exports exactly the four mappings", () => {
     const pkg = readJson("../skeleton/package.json");
     expect(pkg.exports).toEqual({
       ".": "./src/index.ts",
       "./react": "./src/ui/index.ts",
       "./ui.css": "./src/ui/ui.css",
+      "./tones": "./tones/index.ts",
     });
-    expect(Object.keys(pkg.exports as object)).toHaveLength(3);
+    expect(Object.keys(pkg.exports as object)).toHaveLength(4);
   });
 });
 
@@ -33,6 +34,7 @@ describe("skeleton/react runtime exports (R1.11, R2.2)", () => {
     "ExplainScreen",
     "CompletedScreen",
     "PractisePanel",
+    "Shell",
     "UI_KEYS",
   ];
 
@@ -41,7 +43,7 @@ describe("skeleton/react runtime exports (R1.11, R2.2)", () => {
   });
 
   test("exports nothing else at runtime", () => {
-    // 11 listed names, so 11 runtime keys.
+    // 12 listed names, so 12 runtime keys.
     expect(Object.keys(ui).sort()).toEqual([...expected].sort());
   });
 });

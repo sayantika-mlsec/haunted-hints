@@ -50,7 +50,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 5.5, 5.8, 5.9_
 
-  - [ ] 1.3 Build the Shell, grow the runtime export list and add the `./tones` export
+  - [x] 1.3 Build the Shell, grow the runtime export list and add the `./tones` export
     - New files: `skeleton/src/ui/shell.tsx` (Header, Body with Stage then Card, Scene_Strip slot, `house` prop, slots `title`, `nav`, `toggles`, `stage`, `card`) and `skeleton/shell.css` (layout only at this point). Keep `AppRoot` as the single root with `lang`. Reuse `LanguageToggle` and the `hh-pumpkin` class unchanged. The two-column look comes from wrapping, with no `order` and no `-reverse`. The Body is wider than 48rem inside `.hh-root`. The Header draws no moon. Leave the `toggles` slot open for a Mute_Button. Every control at least 44px. No app text and none of the banned substrings in the file, comments included.
     - Existing files that change:
       - `skeleton/src/ui/index.ts`: add the runtime export `Shell`. Reason: apps reach it through `skeleton/react`.

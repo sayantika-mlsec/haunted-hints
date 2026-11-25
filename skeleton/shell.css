@@ -1,0 +1,72 @@
+/* Shared layout for the Shell: header row, two-column body, scene strip slot. */
+/* Layout only. Every value comes from the shared --hh-* variables. */
+
+.hh-shell {
+  position: relative;
+  /* Wider than the 48rem root column, never wider than the window. */
+  width: min(72rem, calc(100vw - 2rem));
+  margin-inline: calc(50% - min(36rem, 50vw - 1rem));
+  padding-bottom: 18rem;
+}
+
+.hh-shell__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--hh-space-unit) * 2);
+  position: relative;
+  z-index: 1;
+}
+.hh-shell__title {
+  margin: 0;
+}
+.hh-shell__nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.hh-shell__toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hh-space-unit);
+  margin-inline-start: auto;
+}
+
+/* Two columns by wrapping. Document order is Stage, then Card. */
+.hh-shell__body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--hh-space-unit) * 3);
+  position: relative;
+  z-index: 1;
+}
+.hh-shell__stage {
+  flex: 1 1 28rem;
+  min-width: 0;
+}
+.hh-shell__card {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+/* Tap size: every control is at least 44px wide and tall. */
+.hh-shell :is(button, select, input:not([type="checkbox"], [type="radio"], [type="range"])) {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+.hh-shell :is(input[type="checkbox"], input[type="radio"], input[type="range"]) {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin: var(--hh-space-unit);
+}
+
+/* Scene strip slot: decorative, no pointer events, behind the Body. */
+.hh-scene {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18rem;
+  pointer-events: none;
+  z-index: 0;
+}
