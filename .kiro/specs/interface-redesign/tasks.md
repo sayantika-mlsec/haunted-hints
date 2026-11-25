@@ -63,7 +63,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 3.3, 3.8-3.10, 8.1-8.7, 9.1-9.5, 9.7, 40.2, 41.1_
 
-  - [ ] 1.4 Add the font packages and import them from the app entry files
+  - [x] 1.4 Add the font packages and import them from the app entry files
     - Add `@fontsource` packages for Space Grotesk and Inter to the root `package.json` (the app `package.json` files are pinned to exactly `react`, `react-dom` and `skeleton`, so they stay unchanged). Import the font CSS from `apps/physics/src/main.tsx` and `apps/trade-checker/ui/main.tsx`, never from `theme.css`. No font from a network host. Bengali keeps the system fallback.
     - If an app source scan or a package-wiring test blocks the import, stop and report the test and the assertion.
     - Close: full suite green, typecheck clean.

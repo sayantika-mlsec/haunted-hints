@@ -12,7 +12,7 @@
   --hh-color-on-secondary: #f5f0e8;
   --hh-color-border: #9b8bb4;
   --hh-color-focus-ring: #ffd23f;
-  --hh-font-family: system-ui, "Segoe UI", "Nirmala UI", "Noto Sans Bengali", "Vrinda", sans-serif;
+  --hh-font-family: "Inter", system-ui, "Segoe UI", "Nirmala UI", "Noto Sans Bengali", "Vrinda", sans-serif;
   --hh-font-size-base: 1rem;
   --hh-space-unit: 0.5rem;
   --hh-radius: 0.375rem;

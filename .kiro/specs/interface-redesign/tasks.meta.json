@@ -46,6 +46,28 @@
         "chatSessionId": "sess_6de581cb-ba0f-4cde-a57a-13c98ddb87de",
         "timestamp": 1795607900024
       }
+    ],
+    "1.4 Add the font packages and import them from the app entry files": [
+      {
+        "executionId": "1c14878c-631e-4fe6-affe-b2d6bffe04bc",
+        "chatSessionId": "sess_f79cad00-9fdb-45bf-8a1b-5b67b9215065",
+        "timestamp": 1795608270963
+      },
+      {
+        "executionId": "1c14878c-631e-4fe6-affe-b2d6bffe04bc",
+        "chatSessionId": "sess_f79cad00-9fdb-45bf-8a1b-5b67b9215065",
+        "timestamp": 1795608452976
+      },
+      {
+        "executionId": "0d7ff0eb-202a-48f1-8ba0-6e4e08f10500",
+        "chatSessionId": "sess_f79cad00-9fdb-45bf-8a1b-5b67b9215065",
+        "timestamp": 1795608582035
+      },
+      {
+        "executionId": "0d7ff0eb-202a-48f1-8ba0-6e4e08f10500",
+        "chatSessionId": "sess_f79cad00-9fdb-45bf-8a1b-5b67b9215065",
+        "timestamp": 1795608658720
+      }
     ]
   }
 }
