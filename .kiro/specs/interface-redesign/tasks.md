@@ -36,7 +36,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
 
 ## Tasks
 
-- [ ] 1. Shared tokens and shell
+- [x] 1. Shared tokens and shell
   - [x] 1.1 Add the correct colour, wrong colour and heading font variables
     - Change `skeleton/theme.css` only: on the `.hh-root` rule add `--hh-color-correct: #7ee0b5`, `--hh-color-wrong: #ff6b5b` and `--hh-font-family-heading` (Space Grotesk, then a Bengali-capable family, then a generic family). Reason: no existing variable carries these roles. The body font variable keeps Inter with its fallbacks and Bengali keeps its system fallback.
     - Leave `ui.css`, `physics.css` and `trade-checker.css` unchanged. No palette value changes.
@@ -75,7 +75,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 6.1-6.4, 10.3_
 
-  - [ ] 1.6 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 1.6 Checkpoint - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 2. Bug A and Bug B (reproduce first)
   - [ ] 2.1 Bug A: write the failing test
