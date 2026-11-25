@@ -181,7 +181,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 7.3, 7.6, 19.6_
 
-  - [ ] 4.7 Larger candles
+  - [x] 4.7 Larger candles
     - Change `skeleton/theme.css`: the `.hh-candle` width and height only, each candle larger than the one before. Reason: this is the only place the size lives. Run the candle test, the candle cases of the theme static test and the `boundBlownOut` bounds cases to confirm they stay green. Stop if any fails.
     - Depends on 4.5.
     - Close: full suite green, typecheck clean.

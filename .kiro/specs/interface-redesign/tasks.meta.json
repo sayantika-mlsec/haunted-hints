@@ -255,6 +255,18 @@
         "chatSessionId": "sess_2a7e2fad-a45d-4246-8d6c-a3b1ed6a9547",
         "timestamp": 1795617384713
       }
+    ],
+    "4.7 Larger candles": [
+      {
+        "executionId": "2ede436d-c1c6-43aa-9b38-c91485dcf47e",
+        "chatSessionId": "sess_464988fc-45f5-4d54-b2d1-86587ee1cd39",
+        "timestamp": 1795617685991
+      },
+      {
+        "executionId": "2ede436d-c1c6-43aa-9b38-c91485dcf47e",
+        "chatSessionId": "sess_464988fc-45f5-4d54-b2d1-86587ee1cd39",
+        "timestamp": 1795617795362
+      }
     ]
   }
 }
