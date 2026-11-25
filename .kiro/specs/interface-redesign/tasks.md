@@ -110,7 +110,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
   - [x] 2.6 Checkpoint - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 3. Shared scenery
-  - [ ] 3.1 Add the scene strip with static scenery
+  - [x] 3.1 Add the scene strip with static scenery
     - Change `skeleton/src/ui/shell.tsx` (the Scene_Strip element) and `skeleton/shell.css` (the images). About 290px tall, full width, bottom edge. Dead trees, tilted gravestones, iron fence, glowing pumpkins as flat-colour SVG data images on empty elements. Pumpkins reuse the existing `hh-pumpkin` drawing at a larger size. The existing mist stays as the static fog base. Hidden from assistive technology, no text, pointer events off, behind the Body. Reserve space so the last content is never covered. The backdrop moon stays untouched.
     - Depends on 1.3.
     - Close: full suite green, typecheck clean.

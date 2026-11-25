@@ -130,6 +130,18 @@
         "chatSessionId": "sess_d168b33f-80f8-4d40-8750-a8f1e0b96c54",
         "timestamp": 1795612041565
       }
+    ],
+    "3.1 Add the scene strip with static scenery": [
+      {
+        "executionId": "da53f96f-5964-4935-a44b-827d5d16b757",
+        "chatSessionId": "sess_2a28cc23-625a-485a-9034-7a90414a27fd",
+        "timestamp": 1795612857131
+      },
+      {
+        "executionId": "da53f96f-5964-4935-a44b-827d5d16b757",
+        "chatSessionId": "sess_2a28cc23-625a-485a-9034-7a90414a27fd",
+        "timestamp": 1795613025744
+      }
     ]
   }
 }

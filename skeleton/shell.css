@@ -1,4 +1,4 @@
-/* Shared layout for the Shell: header row, two-column body, scene strip slot. */
+﻿/* Shared layout for the Shell: header row, two-column body, scene strip slot. */
 /* Layout only. Every value comes from the shared --hh-* variables. */
 
 .hh-shell {
@@ -6,7 +6,8 @@
   /* Wider than the 48rem root column, never wider than the window. */
   width: min(72rem, calc(100vw - 2rem));
   margin-inline: calc(50% - min(36rem, 50vw - 1rem));
-  padding-bottom: 18rem;
+  /* Reserve the strip height (290px) so the last content is never covered. */
+  padding-bottom: 18.5rem;
 }
 
 .hh-shell__header {
@@ -60,13 +61,45 @@
   margin: var(--hh-space-unit);
 }
 
-/* Scene strip slot: decorative, no pointer events, behind the Body. */
+
+/* Scene strip: static scenery on one empty element, about 290px tall, at the bottom edge. */
+/* Flat-fill SVG data images only. The existing mist in theme.css is the fog base. */
 .hh-scene {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 18rem;
-  pointer-events: none;
-  z-index: 0;
+  --hh-scene-pumpkin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M46 22Q46 10 56 6L60 12Q54 16 54 22Z' fill='%23558b2f'/%3E%3Cellipse cx='30' cy='58' rx='24' ry='32' fill='%23e8791a'/%3E%3Cellipse cx='70' cy='58' rx='24' ry='32' fill='%23e8791a'/%3E%3Cellipse cx='50' cy='58' rx='20' ry='34' fill='%23ff9a3c'/%3E%3Cpath d='M36 48L44 58L28 58ZM64 48L72 58L56 58ZM34 72Q50 86 66 72L60 68L50 76L40 68Z' fill='%231a1423'/%3E%3C/svg%3E");
+  --hh-scene-tree: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Cpath d='M44 200L47 118L36 96L22 90L26 84L38 88L30 66L18 58L22 52L34 60L38 40L32 24L37 22L43 36L46 12L51 12L52 50L64 34L70 38L58 62L62 84L76 70L82 74L66 96L60 118L62 200Z' fill='%23241a33'/%3E%3C/svg%3E");
+  --hh-scene-stone-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 70'%3E%3Cg transform='rotate(-9 28 66)'%3E%3Cpath d='M10 66L10 26Q10 8 28 8Q46 8 46 26L46 66Z' fill='%23332747'/%3E%3Cpath d='M28 20L28 40M21 28L35 28' fill='none' stroke='%231a1423' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 70'%3E%3Cg transform='rotate(11 28 66)'%3E%3Cpath d='M12 66L12 30Q12 12 28 12Q44 12 44 30L44 66Z' fill='%232b2140'/%3E%3Cpath d='M20 32L36 32M20 40L36 40' fill='none' stroke='%231a1423' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-fence: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 70'%3E%3Cg fill='%2314101d'%3E%3Cpath d='M4 70L4 14L6.5 2L9 14L9 70Z'/%3E%3Cpath d='M22 70L22 14L24.5 2L27 14L27 70Z'/%3E%3Crect x='0' y='30' width='36' height='4'/%3E%3Crect x='0' y='52' width='36' height='4'/%3E%3C/g%3E%3C/svg%3E");
+  height: 18.125rem;
+  background-image:
+    var(--hh-scene-pumpkin),
+    var(--hh-scene-pumpkin),
+    var(--hh-scene-pumpkin),
+    var(--hh-scene-stone-a),
+    var(--hh-scene-stone-b),
+    var(--hh-scene-stone-a),
+    var(--hh-scene-tree),
+    var(--hh-scene-tree),
+    var(--hh-scene-fence);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x;
+  background-position:
+    left 14% bottom 0.5rem,
+    left 62% bottom 0.25rem,
+    right 4% bottom 0.5rem,
+    left 28% bottom 0.5rem,
+    left 46% bottom 0.25rem,
+    right 16% bottom 0.5rem,
+    left 3% bottom 0,
+    right 8% bottom 0,
+    left bottom;
+  background-size:
+    4.5rem 4.5rem,
+    3.5rem 3.5rem,
+    5.5rem 5.5rem,
+    4rem 5rem,
+    3.5rem 4.5rem,
+    3rem 3.75rem,
+    9rem 18rem,
+    7.5rem 15rem,
+    2.25rem 4.375rem;
 }
