@@ -82,6 +82,7 @@ body {
   .hh-root::after {
     animation: none;
     transform: translateX(calc(50vw - 7rem));
+    z-index: -1;
   }
 }
 
