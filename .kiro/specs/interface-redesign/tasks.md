@@ -198,7 +198,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 17.4_
 
-  - [ ] 4.10 Remove the empty boxes on the Practise screen
+  - [x] 4.10 Remove the empty boxes on the Practise screen
     - First step: write a test that renders the panel before any answer and shows which boxes are empty (the feedback region and the result region, which have a border, padding and background in `ui.css` and are always present as live regions).
     - Fix in `skeleton/shell.css` with an empty-element rule so both live regions stay in the document and show no border, background or padding while empty. `ui.css` is not edited. The Trade checker learning mode shares the same panel; check it too.
     - Tests that must stay green: the Practise screen tests, the language test and the accessibility test.

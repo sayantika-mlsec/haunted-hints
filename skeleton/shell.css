@@ -1,6 +1,15 @@
 ﻿/* Shared layout for the Shell: header row, two-column body, scene strip slot. */
 /* Layout only. Every value comes from the shared --hh-* variables. */
 
+/* Practise live regions stay in the document. While empty they draw no box. */
+.hh-feedback:empty,
+.hh-result:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
 .hh-shell {
   position: relative;
   /* Wider than the 48rem root column, never wider than the window. */

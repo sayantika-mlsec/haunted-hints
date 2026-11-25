@@ -291,6 +291,18 @@
         "chatSessionId": "sess_6c5ba3b8-6101-4a0c-a5dc-90baf04a123b",
         "timestamp": 1795619045049
       }
+    ],
+    "4.10 Remove the empty boxes on the Practise screen": [
+      {
+        "executionId": "b8debee8-3f77-446a-ba7f-79e682fc049b",
+        "chatSessionId": "sess_a52f15b8-ea02-4153-b017-bd3acfd0d320",
+        "timestamp": 1795620267425
+      },
+      {
+        "executionId": "b8debee8-3f77-446a-ba7f-79e682fc049b",
+        "chatSessionId": "sess_a52f15b8-ea02-4153-b017-bd3acfd0d320",
+        "timestamp": 1795620451318
+      }
     ]
   }
 }
