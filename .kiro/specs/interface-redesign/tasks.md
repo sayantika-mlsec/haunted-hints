@@ -13,7 +13,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
 - Do not commit, push, check out, reset, clean or stash.
 - Do not edit protected files: the scan helpers (`scan.ts`, `app-scan.ts`), `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` file, or the Vitest config.
 - Do not change an existing test, with one exception: `tests/ui-entry.test.ts` may change in task 1.3 only, with exactly two edits: add `Shell` to the runtime export list, and change the exports assertion from three mappings to four (the three existing plus `./tones`, length 4). If any other existing test would have to change, including any other test that pins the skeleton exports (the design check found none), the task names the test and the assertion, stops and reports.
-- Edit `bn.json` files only with the editor tool. Never use a PowerShell regular expression on them. Each new Bengali entry is `{ text, review: "needs-review" }`. Trade Bengali addresses the reader as আপনি. Physics Bengali addresses the reader as তুমি.
+- Edit `bn.json` files only with the editor tool. Never use a PowerShell regular expression on them. Each new Bengali entry is `{ text, review: "needs-review" }`. Trade Bengali addresses the reader as ????. Physics Bengali addresses the reader as ????.
 - New text goes in each app's own catalogue (`physics.*` in Physics, `trade.*` in Trade). Add no `ui.` key. A string both apps need (the mute label) is written in both catalogues.
 - Build no parallel copy of anything that exists. Extend the existing file. Existing `/skeleton` files change only where a task lists the file and the reason.
 - `skeleton/theme.css` and the `--hh-*` variables are reused, never duplicated. `ui.css` is not edited. Every new `@keyframes` goes in `skeleton/shell.css`, with an off rule inside a reduced-motion block.
@@ -78,30 +78,30 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
   - [x] 1.6 Checkpoint - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 2. Bug A and Bug B (reproduce first)
-  - [ ] 2.1 Bug A: write the failing test
+  - [x] 2.1 Bug A: write the failing test
     - New test: buy 500, stop 499.99, check the "stop too tight" verdict shows and no text like "33,715 R" or "23,907%" shows. If the test already passes, mark Bug A "already fixed", change no code, and skip 2.2 and 2.3.
     - Close: full suite green apart from this one reproducing test, which is reported as failing on purpose; typecheck clean.
     - _Requirements: 33.1, 33.2, 33.6_
 
-  - [ ] 2.2 Bug A: decide "too tight" in Trade_Logic
+  - [x] 2.2 Bug A: decide "too tight" in Trade_Logic
     - New pure function in `apps/trade-checker/src/` taking the round-trip cost and the price risk, returning a flag. True when cost is at least 1R or 1R is zero or below. No sentence-like string. Boundary tests with hand-worked comments: cost exactly 1R, a little above, a little below, and 1R at zero.
     - Skip if 2.1 passed.
     - Close: full suite green, typecheck clean.
     - _Requirements: 33.3, 33.4, 33.7, 33.8, 33.10_
 
-  - [ ] 2.3 Bug A: show the verdict and hide every R figure in the UI
+  - [x] 2.3 Bug A: show the verdict and hide every R figure in the UI
     - Change `apps/trade-checker/ui/outputs-panel.tsx` (and the other panels that show an R figure or a percent of 1R), `apps/trade-checker/i18n/en.json` and `bn.json`. The verdict text is a new `trade.*` key. Reason: the UI chooses what to hide, the logic only supplies the flag.
     - Skip if 2.1 passed.
     - Depends on 2.2 and 2.5 (same panel files).
     - Close: full suite green, typecheck clean.
     - _Requirements: 33.3-33.5, 33.9_
 
-  - [ ] 2.4 Bug B: write the failing test
+  - [x] 2.4 Bug B: write the failing test
     - New test: learning mode with a hidden answer; the placeholder text is not preceded by a currency symbol, checked for every money output (outputs, charges table, break-even, edge). If it passes, mark Bug B "already fixed", change no code, and skip 2.5.
     - Close: full suite green apart from this one reproducing test, reported as failing on purpose; typecheck clean.
     - _Requirements: 34.1, 34.2, 34.5_
 
-  - [ ] 2.5 Bug B: skip the currency symbol when the answer is hidden
+  - [x] 2.5 Bug B: skip the currency symbol when the answer is hidden
     - Trade_UI only. Files: `outputs-panel.tsx`, `charges-table.tsx`, `break-even-panel.tsx`, `edge-panel.tsx`; each writes the currency symbol before the number regardless of the hidden state. No Trade_Logic file changes. The symbol still shows for visible numbers. The tiles, ladder and checks of group 5 reuse this guard.
     - Skip if 2.4 passed.
     - Close: full suite green, typecheck clean.
@@ -220,7 +220,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - _Requirements: 3.10, 22.1, 22.2, 32.1-32.6_
 
   - [ ] 5.3 Market toggle and instrument chips mapped to the three engine profiles
-    - New app-local `apps/trade-checker/ui/market-toggle.tsx`. US $ selects `us-stock-etf`. India ₹ shows a Stock chip and an ETF chip that select `india-stock-delivery` and `india-etf-delivery`. Add no profile to the engine. Test the mapping for all three ids. New `trade.*` keys.
+    - New app-local `apps/trade-checker/ui/market-toggle.tsx`. US $ selects `us-stock-etf`. India ? shows a Stock chip and an ETF chip that select `india-stock-delivery` and `india-etf-delivery`. Add no profile to the engine. Test the mapping for all three ids. New `trade.*` keys.
     - Depends on 5.2.
     - Close: full suite green, typecheck clean.
     - _Requirements: 22.5, 22.6, 23.1_

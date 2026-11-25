@@ -311,6 +311,10 @@
     "text": "স্টপে ক্ষতি, খরচের পরে",
     "review": "needs-review"
   },
+  "trade.output.stop-too-tight": {
+    "text": "স্টপ খুব কাছে: খরচ পুরো ঝুঁকিটাই খেয়ে ফেলে",
+    "review": "needs-review"
+  },
   "trade.output.r-multiple": {
     "text": "R-এর গুণিতকে প্রাপ্তি, খরচের পরে",
     "review": "needs-review"

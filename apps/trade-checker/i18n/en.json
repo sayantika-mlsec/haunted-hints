@@ -77,6 +77,7 @@
   "trade.output.gross-target-profit": "Profit at target, before costs",
   "trade.output.net-target-profit": "Profit at target, after costs",
   "trade.output.net-stop-loss": "Loss at stop, after costs",
+  "trade.output.stop-too-tight": "Stop too tight: costs eat the whole risk",
   "trade.output.r-multiple": "Reward as a multiple of R, after costs",
   "trade.output.cost-at-target": "Round-trip cost if sold at the target",
   "trade.output.cost-at-stop": "Round-trip cost if sold at the stop",

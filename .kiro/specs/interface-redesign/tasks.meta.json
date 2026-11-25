@@ -87,6 +87,30 @@
         "chatSessionId": "sess_e3f4a41b-172e-4cb9-a0de-3a39f1597fce",
         "timestamp": 1795609064386
       }
+    ],
+    "2.1 Bug A: write the failing test": [
+      {
+        "executionId": "9160544b-8e62-4728-8034-d21d5725d453",
+        "chatSessionId": "sess_6bb3edde-fe49-4f36-b21d-89c0b49acb38",
+        "timestamp": 1795609285457
+      },
+      {
+        "executionId": "9160544b-8e62-4728-8034-d21d5725d453",
+        "chatSessionId": "sess_6bb3edde-fe49-4f36-b21d-89c0b49acb38",
+        "timestamp": 1795609422984
+      }
+    ],
+    "2.4 Bug B: write the failing test": [
+      {
+        "executionId": "1ee283a5-ef9e-484e-9f32-d432e55f36ab",
+        "chatSessionId": "sess_d07bb82c-0c41-4fca-972a-09b262f8c7a4",
+        "timestamp": 1795610135348
+      },
+      {
+        "executionId": "1ee283a5-ef9e-484e-9f32-d432e55f36ab",
+        "chatSessionId": "sess_d07bb82c-0c41-4fca-972a-09b262f8c7a4",
+        "timestamp": 1795610322481
+      }
     ]
   }
 }

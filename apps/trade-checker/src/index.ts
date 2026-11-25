@@ -8,6 +8,7 @@ export { assumptionKey, chargeKey, COST_KEYS, settingKey } from "./keys";
 export { PROFILES } from "../fees/types";
 export type { Profile, RateEntry, Side, Status, Unit } from "../fees/types";
 export { RATE_ENTRIES } from "../fees/rates";
+export { isStopTooTight } from "./stop-too-tight";
 export { analyseTrade } from "./analyse";
 export type { Analysis } from "./analyse";
 export { checkTrade } from "./check-trade";

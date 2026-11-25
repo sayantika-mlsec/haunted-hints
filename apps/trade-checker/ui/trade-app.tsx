@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useReducer, useState } from "react";
 import type { ReactNode } from "react";
 import { AppRoot, LanguageToggle, useLessonEngine, useTranslate } from "skeleton/react";
 import { analyseTrade } from "../src/analyse";
+import { isStopTooTight } from "../src/stop-too-tight";
 import { CURRENCY_KEY } from "../src/currency";
 import { hiddenTexts } from "../src/learn/hiding";
 import { LEARN_HIDDEN_KEY } from "../src/learn/keys";
@@ -61,6 +62,8 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
   };
   const hidden = started && session.plan !== null ? hiddenTexts(session.plan.steps, engineState) : NO_HIDDEN;
   const fmt = createFormatter(hidden, t(LEARN_HIDDEN_KEY));
+  const stopTooTight =
+    analysis.kind === "ready" && isStopTooTight(analysis.position.atStop.roundTripTotal, analysis.position.priceRisk);
 
   return (
     <AppRoot engine={engine}>
@@ -103,6 +106,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
             position={analysis.position}
             currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
             fmt={fmt}
+            stopTooTight={stopTooTight}
             t={t}
           />
         </section>
@@ -142,7 +146,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
       {analysis.kind === "ready" ? (
         <section className="trade-warnings-section" aria-labelledby="trade-warnings-title">
           <h2 id="trade-warnings-title">{t("trade.app.section.warnings")}</h2>
-          <WarningsPanel warnings={analysis.warnings} fmt={fmt} t={t} />
+          <WarningsPanel warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} t={t} />
         </section>
       ) : null}
       {analysis.kind === "ready" ? (

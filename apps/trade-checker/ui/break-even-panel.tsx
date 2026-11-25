@@ -3,6 +3,7 @@ import type { BreakEvenResult, BreakEvenWinRate } from "../src/break-even";
 import type { Profile } from "../fees/types";
 import { splitSign } from "./display";
 import type { Formatter } from "./display";
+import { symbolFor } from "./hidden-answer";
 
 export interface BreakEvenPanelProps {
   readonly profile: Profile;
@@ -18,7 +19,9 @@ const PERCENT_SIGN = "%";
 
 /** Break-even price and break-even win rate, with their notes and assumption. */
 export function BreakEvenPanel({ profile, breakEven, winRate, currencySymbol, fmt, t }: BreakEvenPanelProps): ReactNode {
-  const price = splitSign(fmt(breakEven.status === "found" ? breakEven.price : 0, 2));
+  const priceText = fmt(breakEven.status === "found" ? breakEven.price : 0, 2);
+  const price = splitSign(priceText);
+  const symbol = symbolFor(priceText, currencySymbol, t);
   return (
     <div className="trade-break-even">
       {breakEven.status === "found" ? (
@@ -26,7 +29,7 @@ export function BreakEvenPanel({ profile, breakEven, winRate, currencySymbol, fm
           <p className="trade-break-even-price">
             <span>{t("trade.break-even.price")}</span>{" "}
             {price.sign === "" ? null : <span className="trade-sign">{price.sign}</span>}
-            <span className="trade-currency">{currencySymbol}</span>
+            {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
             <span className="trade-number">{price.digits}</span>
           </p>
           <p>{t("trade.break-even.grid-note")}</p>
