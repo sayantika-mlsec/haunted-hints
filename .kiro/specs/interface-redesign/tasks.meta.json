@@ -12,6 +12,18 @@
         "chatSessionId": "sess_0249b265-d716-466a-8359-98fd7d596558",
         "timestamp": 1795606784776
       }
+    ],
+    "1.2 Add the contrast test for the correct and wrong colours": [
+      {
+        "executionId": "d2af237b-a024-44c0-bbd7-dfea0bbfe349",
+        "chatSessionId": "sess_617d7b35-52d3-4abc-8938-38ecd9a06fff",
+        "timestamp": 1795607024220
+      },
+      {
+        "executionId": "d2af237b-a024-44c0-bbd7-dfea0bbfe349",
+        "chatSessionId": "sess_617d7b35-52d3-4abc-8938-38ecd9a06fff",
+        "timestamp": 1795607243736
+      }
     ]
   }
 }

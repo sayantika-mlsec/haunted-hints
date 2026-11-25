@@ -44,7 +44,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 4.1-4.3, 4.5-4.7, 4.10, 40.7_
 
-  - [ ] 1.2 Add the contrast test for the correct and wrong colours
+  - [x] 1.2 Add the contrast test for the correct and wrong colours
     - New file `tests/theme-new-colours.test.ts`. Compute the ratio of `#7ee0b5` and of `#ff6b5b` against the panel colour from the six-digit values with the WCAG 2.x formula, and assert at least 4.5 to 1. Include one hand-worked example in a comment. Edit no existing contrast test.
     - Depends on 1.1.
     - Close: full suite green, typecheck clean.
