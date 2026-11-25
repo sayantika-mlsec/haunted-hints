@@ -169,7 +169,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 8.1, 8.3, 10.1, 17.1, 21.1-21.4_
 
-  - [ ] 4.5 Replace the ghost artwork with the lantern helper
+  - [x] 4.5 Replace the ghost artwork with the lantern helper
     - Artwork only. Change the three `.hh-ghost--1` to `.hh-ghost--3` background images in `skeleton/theme.css` (reason: the ghost images live only there). A lantern with a green flame and two small eyes, flat colour, no gradient, no text, `fill-opacity` rising 0.33, 0.66 and 1 so the three levels differ by shape or brightness and not colour alone. Keep the class names `hh-ghost` and `hh-ghost--1` to `hh-ghost--3`, the file `skeleton/src/ui/hint-ghost.tsx` and `boundGhostLevel` unchanged. Leave no second helper.
     - Tests that must stay green, none edited: hint stack test, ghost test, the ghost cases of the theme static test, the `boundGhostLevel` cases of the theme bounds test. Candle tests are not touched.
     - Close: full suite green, typecheck clean.
