@@ -144,3 +144,27 @@
     animation: none;
   }
 }
+
+/* Lantern flame flicker: one dip per 0.5s cycle (2 flashes a second), 4 cycles, so it ends by itself after 2s. */
+.hh-ghost {
+  animation: hh-lantern-flicker 0.5s ease-in-out 4;
+}
+
+@keyframes hh-lantern-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Reduced motion: the lantern keeps a steady look. */
+@media (prefers-reduced-motion: reduce) {
+  .hh-ghost {
+    animation: none;
+    opacity: 1;
+  }
+}

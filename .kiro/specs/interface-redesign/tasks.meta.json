@@ -243,6 +243,18 @@
         "chatSessionId": "sess_36f5ba9c-f93e-4f02-a988-80aafdf6d5de",
         "timestamp": 1795616723219
       }
+    ],
+    "4.6 Lantern flame flicker and reduced motion": [
+      {
+        "executionId": "79c1d32b-0959-4783-becf-fa50a4263a67",
+        "chatSessionId": "sess_2a7e2fad-a45d-4246-8d6c-a3b1ed6a9547",
+        "timestamp": 1795617297202
+      },
+      {
+        "executionId": "79c1d32b-0959-4783-becf-fa50a4263a67",
+        "chatSessionId": "sess_2a7e2fad-a45d-4246-8d6c-a3b1ed6a9547",
+        "timestamp": 1795617384713
+      }
     ]
   }
 }

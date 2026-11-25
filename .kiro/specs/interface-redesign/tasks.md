@@ -175,7 +175,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 19.1-19.5, 19.7, 40.3_
 
-  - [ ] 4.6 Lantern flame flicker and reduced motion
+  - [x] 4.6 Lantern flame flicker and reduced motion
     - New `@keyframes` in `skeleton/shell.css`. Off inside a reduced-motion block with a steady look. At most 3 flashes per second and ends within 3 seconds.
     - Depends on 3.3 and 4.5.
     - Close: full suite green, typecheck clean.
