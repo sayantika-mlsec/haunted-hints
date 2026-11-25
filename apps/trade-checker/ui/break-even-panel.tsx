@@ -3,7 +3,7 @@ import type { BreakEvenResult, BreakEvenWinRate } from "../src/break-even";
 import type { Profile } from "../fees/types";
 import { splitSign } from "./display";
 import type { Formatter } from "./display";
-import { symbolFor } from "./hidden-answer";
+import { isHiddenAnswer, symbolFor } from "./hidden-answer";
 
 export interface BreakEvenPanelProps {
   readonly profile: Profile;
@@ -22,6 +22,7 @@ export function BreakEvenPanel({ profile, breakEven, winRate, currencySymbol, fm
   const priceText = fmt(breakEven.status === "found" ? breakEven.price : 0, 2);
   const price = splitSign(priceText);
   const symbol = symbolFor(priceText, currencySymbol, t);
+  const rateText = winRate.status === "ok" ? fmt(winRate.value * PERCENT, 2) : "";
   return (
     <div className="trade-break-even">
       {breakEven.status === "found" ? (
@@ -41,8 +42,8 @@ export function BreakEvenPanel({ profile, breakEven, winRate, currencySymbol, fm
       {winRate.status === "ok" ? (
         <p className="trade-break-even-win-rate">
           <span>{t("trade.break-even-win-rate.label")}</span>{" "}
-          <span className="trade-number">{fmt(winRate.value * PERCENT, 2)}</span>
-          <span>{PERCENT_SIGN}</span>
+          <span className="trade-number">{rateText}</span>
+          {isHiddenAnswer(rateText, t) ? null : <span>{PERCENT_SIGN}</span>}
         </p>
       ) : (
         <p className="trade-break-even-unreachable">{t("trade.break-even-win-rate.unreachable")}</p>
