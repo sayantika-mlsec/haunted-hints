@@ -57,6 +57,11 @@ export const KEYS = {
     problem: "physics.header.problem",
     problemOf: "physics.header.problem-of",
   },
+  shell: {
+    headerLabel: "physics.shell.header-label",
+    stageLabel: "physics.shell.stage-label",
+    cardLabel: "physics.shell.card-label",
+  },
   stage: {
     caption: "physics.stage.caption",
     status: {

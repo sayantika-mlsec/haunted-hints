@@ -53,6 +53,22 @@
   display: block;
   margin: var(--hh-space-unit) 0;
 }
+/* Shell columns: a column with nothing in it takes no room. The nav row holds the progress strip. */
+.hh-shell__stage:empty,
+.hh-shell__card:empty {
+  display: none;
+}
+.hh-shell__nav .hh-physics-header {
+  justify-content: flex-start;
+}
+.hh-physics-hint-note {
+  margin: var(--hh-space-unit) 0;
+}
+.hh-physics-hint-note__heading,
+.hh-physics-hint-note__timing {
+  margin: calc(var(--hh-space-unit) / 2) 0;
+  color: var(--hh-color-text);
+}
 .hh-physics-stage__caption,
 .hh-physics-stage__status {
   margin: var(--hh-space-unit) 0;

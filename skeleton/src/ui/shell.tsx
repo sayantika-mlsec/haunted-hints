@@ -34,12 +34,12 @@ export function Shell({ title, nav, toggles, stage, card, stageLabel, cardLabel,
         {toggles ? <div className="hh-shell__toggles">{toggles}</div> : null}
       </header>
       <main className="hh-shell__body">
-        <section className="hh-shell__stage" aria-label={stageLabel}>
+        <div className="hh-shell__stage" role="region" aria-label={stageLabel}>
           {stage}
-        </section>
-        <section className="hh-shell__card" aria-label={cardLabel}>
+        </div>
+        <div className="hh-shell__card" role="region" aria-label={cardLabel}>
           {card}
-        </section>
+        </div>
       </main>
       <div className={house ? "hh-scene hh-scene--house" : "hh-scene"} aria-hidden="true" />
     </div>

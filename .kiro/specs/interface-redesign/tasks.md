@@ -163,7 +163,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 18.2-18.9_
 
-  - [ ] 4.4 Mount the Shell in the Physics app
+  - [x] 4.4 Mount the Shell in the Physics app
     - Change `apps/physics/src/app.tsx` so the header, stage, card and scene strip (with `house`) slot into the Shell. Change `apps/physics/vite.config.ts` (alias for `skeleton/shell.css`, same route as `skeleton/theme.css`), `apps/physics/src/main.tsx` (import `skeleton/shell.css` after `skeleton/theme.css` and before `physics.css`) and `apps/physics/src/physics.css` (column rules, no `transition`, no second `@keyframes`). Reason: today the screens render as a flat stack. Engine wiring is untouched. The deep link and language switch keep working. The assumptions stay always visible, with no Details_Button.
     - Depends on 3.2, 4.1, 4.2, 4.3 and 4.9.
     - Close: full suite green, typecheck clean.

@@ -303,6 +303,18 @@
         "chatSessionId": "sess_a52f15b8-ea02-4153-b017-bd3acfd0d320",
         "timestamp": 1795620451318
       }
+    ],
+    "4.4 Mount the Shell in the Physics app": [
+      {
+        "executionId": "2780749c-857b-44ee-96cd-15e56a0fa7f2",
+        "chatSessionId": "sess_d00df31f-8d90-480e-a574-8d5087556d0b",
+        "timestamp": 1795620868287
+      },
+      {
+        "executionId": "2780749c-857b-44ee-96cd-15e56a0fa7f2",
+        "chatSessionId": "sess_d00df31f-8d90-480e-a574-8d5087556d0b",
+        "timestamp": 1795621247807
+      }
     ]
   }
 }

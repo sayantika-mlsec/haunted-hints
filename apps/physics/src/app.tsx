@@ -10,6 +10,7 @@ import {
   ObserveScreen,
   PredictScreen,
   PractisePanel,
+  Shell,
   useTranslate,
 } from "skeleton/react";
 import { createEngineOrThrow } from "./catalogues";
@@ -17,7 +18,9 @@ import type { PhysicsContent, Session } from "./content-types";
 import { ObserveSlot } from "./explore/observe-slot";
 import { PredictSlot } from "./explore/predict-slot";
 import { KEYS } from "./keys";
-import { PractiseCircuit } from "./practise/practise-circuit";
+import { PhysicsHeader } from "./header/physics-header";
+import { HintNote } from "./stage/hint-note";
+import { Stage } from "./stage/stage";
 import { startLessonId } from "./start-hash";
 import type { LessonId } from "./start-hash";
 
@@ -51,8 +54,16 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
   };
   return (
     <AppRoot engine={engine}>
-      <h1 className="hh-pumpkin">{title}</h1>
-      <LanguageToggle engine={engine} catalogues={content.catalogues} />
+      <Shell
+        house
+        title={title}
+        nav={<PhysicsHeader engine={engine} catalogues={content.catalogues} lesson={lesson} slot={slot} />}
+        navLabel={t(KEYS.shell.headerLabel)}
+        toggles={<LanguageToggle engine={engine} catalogues={content.catalogues} />}
+        stageLabel={t(KEYS.shell.stageLabel)}
+        cardLabel={t(KEYS.shell.cardLabel)}
+        stage={
+          <>
       <div className="hh-physics-explore">
         <PredictScreen engine={engine} catalogues={content.catalogues} nextDisabled={prediction === null}>
           {(ctx) => (
@@ -80,25 +91,33 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
           )}
         </ObserveScreen>
       </div>
+      <Stage
+        engine={engine}
+        catalogues={content.catalogues}
+        lesson={lesson}
+        table={content.circuitTable}
+        decimalsFor={content.decimalsFor}
+      />
+          </>
+        }
+        card={
+          <>
       <ExplainScreen engine={engine} catalogues={content.catalogues} />
       <div className="hh-physics-practise">
-        <PractiseCircuit
-          engine={engine}
-          catalogues={content.catalogues}
-          lesson={lesson}
-          table={content.circuitTable}
-          decimalsFor={content.decimalsFor}
-        />
         <PractisePanel
           engine={engine}
           catalogues={content.catalogues}
           lesson={lesson}
           decimalsFor={content.decimalsFor}
         />
+        <HintNote engine={engine} catalogues={content.catalogues} />
       </div>
       <CompletedScreen engine={engine} catalogues={content.catalogues}>
         {slot === "l1" ? <Button onClick={startLesson2}>{t(KEYS.completed.startLesson2)}</Button> : null}
       </CompletedScreen>
+          </>
+        }
+      />
     </AppRoot>
   );
 }
