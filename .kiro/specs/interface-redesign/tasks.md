@@ -155,7 +155,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 17.1, 17.2, 17.5-17.9, 21.1, 21.2, 21.4_
 
-  - [ ] 4.3 Card details: hint box heading and the answer-timing line
+  - [x] 4.3 Card details: hint box heading and the answer-timing line
     - Physics app code shows the "Hint N of 3" heading with the helper name, and the line under the hint, from new `physics.*` keys (files: both Physics catalogues). N comes from the engine hint level. The `PractisePanel` DOM order and the existing hint stack stay. Any visual reorder comes from `physics.css` alone. The typed answer still reaches the engine unchanged.
     - If the heading or the line cannot be shown without a new `ui.` key or a change to `skeleton/src/ui/practise-parts.tsx` or `practise-panel.tsx`, stop and report which file and why.
     - Tests that must stay green: the Practise panel and screen tests, the hint stack test.

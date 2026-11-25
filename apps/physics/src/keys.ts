@@ -67,6 +67,12 @@ export const KEYS = {
       lit: "physics.stage.status.lit",
     },
   },
+  hint: {
+    helper: "physics.hint.helper",
+    label: "physics.hint.label",
+    of: "physics.hint.of",
+    timing: "physics.hint.timing",
+  },
   completed: {
     startLesson2: "physics.completed.start-lesson-2",
   },

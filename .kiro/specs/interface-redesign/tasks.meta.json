@@ -231,6 +231,18 @@
         "chatSessionId": "sess_d428d388-b7a0-4fd3-9fd6-0b6374ee7fd7",
         "timestamp": 1795616308584
       }
+    ],
+    "4.3 Card details: hint box heading and the answer-timing line": [
+      {
+        "executionId": "f57da303-afe4-4d87-b505-763efbf11e68",
+        "chatSessionId": "sess_36f5ba9c-f93e-4f02-a988-80aafdf6d5de",
+        "timestamp": 1795616526687
+      },
+      {
+        "executionId": "f57da303-afe4-4d87-b505-763efbf11e68",
+        "chatSessionId": "sess_36f5ba9c-f93e-4f02-a988-80aafdf6d5de",
+        "timestamp": 1795616723219
+      }
     ]
   }
 }
