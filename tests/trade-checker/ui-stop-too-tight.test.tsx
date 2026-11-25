@@ -7,7 +7,7 @@ import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
 
 // Bug A reproduction. Buy 500 and stop 499.99 leave 1R far below the round-trip cost,
 // so the Check tab must show the "stop too tight" verdict and no R figure.
-// This test fails on purpose until the fix tasks are done.
+// When the stop is too tight, the page shows the verdict and no R figure.
 
 afterEach(() => {
   cleanup();

@@ -1,4 +1,4 @@
-# Implementation Plan: Interface Redesign
+﻿# Implementation Plan: Interface Redesign
 
 ## Overview
 
@@ -77,7 +77,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
 
   - [x] 1.6 Checkpoint - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 2. Bug A and Bug B (reproduce first)
+- [x] 2. Bug A and Bug B (reproduce first)
   - [x] 2.1 Bug A: write the failing test
     - New test: buy 500, stop 499.99, check the "stop too tight" verdict shows and no text like "33,715 R" or "23,907%" shows. If the test already passes, mark Bug A "already fixed", change no code, and skip 2.2 and 2.3.
     - Close: full suite green apart from this one reproducing test, which is reported as failing on purpose; typecheck clean.
@@ -107,7 +107,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 34.3, 34.4, 34.6_
 
-  - [ ] 2.6 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 2.6 Checkpoint - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 3. Shared scenery
   - [ ] 3.1 Add the scene strip with static scenery
