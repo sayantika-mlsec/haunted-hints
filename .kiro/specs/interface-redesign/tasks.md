@@ -148,7 +148,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 16.1-16.6, 18.1, 32.1-32.5, 32.7, 32.10_
 
-  - [ ] 4.2 Build the Stage: dark-room caption, status line, enlarged circuit
+  - [x] 4.2 Build the Stage: dark-room caption, status line, enlarged circuit
     - New Physics-side stage wrapper in `apps/physics/src/stage/` that composes the existing circuit, labels, battery voltage label and note unchanged. Adds the caption and the status line that names dark, flickering or lit with the cause. New text goes in `physics.*` keys (files: both Physics catalogues). The lights-out mapping and the circuit accessible name stay. Circuit `max-width` of 26rem stays.
     - Stop and report if the larger stage needs another `max-width`: the Physics label fit test works out the 26rem figure, and the Physics theme CSS test reads it.
     - Depends on 4.1.

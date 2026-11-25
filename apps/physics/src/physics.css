@@ -49,6 +49,15 @@
   display: block;
   margin: var(--hh-space-unit) 0;
 }
+.hh-physics-stage {
+  display: block;
+  margin: var(--hh-space-unit) 0;
+}
+.hh-physics-stage__caption,
+.hh-physics-stage__status {
+  margin: var(--hh-space-unit) 0;
+  color: var(--hh-color-text);
+}
 /* Explore steps: the two assumption paragraphs print directly below the circuit.
    The slot box is removed so its children join the screen's flex layout. */
 .hh-physics-explore .hh-screen {

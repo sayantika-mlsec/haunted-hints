@@ -57,6 +57,16 @@ export const KEYS = {
     problem: "physics.header.problem",
     problemOf: "physics.header.problem-of",
   },
+  stage: {
+    caption: "physics.stage.caption",
+    status: {
+      dark: "physics.stage.status.dark",
+      revealed: "physics.stage.status.revealed",
+      flicker: "physics.stage.status.flicker",
+      cause: "physics.stage.status.cause",
+      lit: "physics.stage.status.lit",
+    },
+  },
   completed: {
     startLesson2: "physics.completed.start-lesson-2",
   },
