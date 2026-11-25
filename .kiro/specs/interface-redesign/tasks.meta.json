@@ -154,6 +154,18 @@
         "chatSessionId": "sess_ddc08320-5c1a-4a54-a2ed-6bec1b552382",
         "timestamp": 1795613263362
       }
+    ],
+    "3.3 Add the drifting fog layer and turn it off for reduced motion": [
+      {
+        "executionId": "00c3f320-eb1a-4bbc-95b4-4f2146ea754f",
+        "chatSessionId": "sess_11569183-6553-4ae1-8268-ba2d1895fba3",
+        "timestamp": 1795613424416
+      },
+      {
+        "executionId": "00c3f320-eb1a-4bbc-95b4-4f2146ea754f",
+        "chatSessionId": "sess_11569183-6553-4ae1-8268-ba2d1895fba3",
+        "timestamp": 1795613507605
+      }
     ]
   }
 }

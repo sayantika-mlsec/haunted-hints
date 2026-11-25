@@ -122,7 +122,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 13.3, 13.4_
 
-  - [ ] 3.3 Add the drifting fog layer and turn it off for reduced motion
+  - [x] 3.3 Add the drifting fog layer and turn it off for reduced motion
     - New `@keyframes` in `skeleton/shell.css` only (`theme.css`, `ui.css` and `physics.css` must not gain one). Extends the existing static mist, no second mist drawing. The animation is off inside a reduced-motion block. The movement is slow.
     - Depends on 3.2.
     - Close: full suite green, typecheck clean.
