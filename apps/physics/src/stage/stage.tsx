@@ -25,6 +25,7 @@ export function Stage(props: {
   const status = stageStatus(state.answerState, state.feedback);
   return (
     <div className="hh-physics-stage">
+      <div className="hh-physics-spider" aria-hidden="true" />
       <p className="hh-physics-stage__caption">{t(KEYS.stage.caption)}</p>
       <PractiseCircuit
         engine={engine}

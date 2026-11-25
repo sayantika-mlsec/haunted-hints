@@ -192,7 +192,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 17.3, 17.8_
 
-  - [ ] 4.9 Spider over the circuit
+  - [x] 4.9 Spider over the circuit
     - New small Physics-side decoration in `apps/physics/src/stage/` with its rule in `apps/physics/src/physics.css`: a flat-colour data image on an empty element, hidden from assistive technology, no text. Any `<svg>` in the Physics app keeps `role="img"` and a name, so use the data image.
     - Depends on 4.2 and 4.8.
     - Close: full suite green, typecheck clean.
