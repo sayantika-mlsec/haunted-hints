@@ -523,6 +523,46 @@
     "text": "খরচ বনাম 1R",
     "review": "needs-review"
   },
+  "trade.tile.shares": {
+    "text": "কেনার শেয়ার",
+    "review": "needs-review"
+  },
+  "trade.tile.position-value": {
+    "text": "পজিশনের মূল্য:",
+    "review": "needs-review"
+  },
+  "trade.tile.risk": {
+    "text": "ঝুঁকি (1R)",
+    "review": "needs-review"
+  },
+  "trade.tile.before-costs": {
+    "text": "খরচের আগে",
+    "review": "needs-review"
+  },
+  "trade.tile.cost": {
+    "text": "কেনা-বেচার মোট খরচ",
+    "review": "needs-review"
+  },
+  "trade.tile.at-stop": {
+    "text": "স্টপে বিক্রি হলে",
+    "review": "needs-review"
+  },
+  "trade.tile.percent-of-r": {
+    "text": "1R-এর {percent}%",
+    "review": "needs-review"
+  },
+  "trade.tile.break-even": {
+    "text": "ব্রেক-ইভেন দাম",
+    "review": "needs-review"
+  },
+  "trade.tile.over-buy": {
+    "text": "ক্রয়মূল্যের উপরে",
+    "review": "needs-review"
+  },
+  "trade.tile.break-even-none": {
+    "text": "ক্রয়মূল্যের দ্বিগুণ পর্যন্ত কোনো ব্রেক-ইভেন দাম পাওয়া যায়নি।",
+    "review": "needs-review"
+  },
   "trade.edge.win-rate": {
     "text": "জেতার হার (%)",
     "review": "needs-review"

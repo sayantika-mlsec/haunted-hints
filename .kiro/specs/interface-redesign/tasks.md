@@ -245,7 +245,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 24.1-24.7_
 
-  - [ ] 5.7 Four tiles
+  - [x] 5.7 Four tiles
     - New `apps/trade-checker/ui/tiles.tsx`: Shares to buy with position value, Risk (1R) with "before costs", Round-trip cost, Break-even price with its distance over buy. The Round-trip cost tile shows the cost if sold at the stop (`atStop.roundTripTotal`), labelled at the stop, and its "% of 1R" is `atStop.roundTripTotal / priceRisk x 100`, rounded only for display. Test the percent with a hand-worked example in a comment (for example cost 20 and 1R 400 gives 5%). Every other number comes from the existing result. Money uses the hidden-answer guard of 2.5. The percent of 1R is hidden under the Bug A rule of 2.3. New `trade.*` keys.
     - Depends on 2.3, 2.5 and 5.6.
     - Close: full suite green, typecheck clean.
@@ -268,6 +268,14 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Depends on 5.9.
     - Close: full suite green, typecheck clean.
     - _Requirements: 23.1, 26.5, 26.6, 27.1-27.3_
+
+  - [ ] 5.11 Mount the tiles, price ladder and checks list
+    - Change `apps/trade-checker/ui/trade-app.tsx` (and `trade-checker.css` only for the layout of the ladder next to the checks list; no `order`, no `-reverse`). The Check card reads in DOM order: (1) verdict line and tombstones, (2) the four tiles of 5.7, (3) the price ladder of 5.8 next to the checks list of 5.9, (4) the existing results list, charges (with the 5.10 button), break-even, edge, learn, notes, assumptions. Only the order and the number of sections change; no number, formula, warning, rule or text changes.
+    - Test edits allowed, each with its reason: `tests/trade-checker/ui-example-a11y.test.tsx`, the DOM-order assertion "lays the nine sections out in DOM order": the warnings section now comes before the outputs, and the tiles, ladder and checks list are new sections, so the list of selectors and its count change. Any other test that pins the card order: stop first, name the test and the assertion, and wait for the user's answer. No other assertion changes.
+    - Before editing, run the suite and list every test that pins the card order or the section count.
+    - Depends on 5.7, 5.8, 5.9 and 5.10.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 24.1, 25.1, 26.1, 26.2, 22.4_
 
 - [ ] 6. Trade checker Simulate tab
   - [ ] 6.1 Simulate tab frame and existing inputs
@@ -344,6 +352,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
 - Task 1.3 adds the `./tones` export and a minimal `skeleton/tones/index.ts`. Group 7 fills the folder.
 - Bug A and Bug B come right after group 1. The tile, ladder and checks outputs reuse the hidden-answer guard from 2.5 and the Bug A rule from 2.3.
 - Fix locations: Bug A logic in Trade_Logic as a pure flag; Bug A hiding and verdict text in Trade_UI; Bug B entirely in Trade_UI.
+- Task 5.11 sets the Check card order (verdict and tombstones, tiles, ladder next to checks list, then the existing sections). It may edit the DOM-order assertion in `tests/trade-checker/ui-example-a11y.test.tsx`, which is a second exception to the rule above, for order and section count only.
 - The tabs, tiles, ladder, checks list, histogram and Details_Buttons are app-local in the Trade app and are not exported from `skeleton/react`.
 
 ## Task Dependency Graph
@@ -374,16 +383,17 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     { "id": 20, "tasks": ["5.8"] },
     { "id": 21, "tasks": ["5.9"] },
     { "id": 22, "tasks": ["5.10"] },
-    { "id": 23, "tasks": ["6.1"] },
-    { "id": 24, "tasks": ["6.2"] },
-    { "id": 25, "tasks": ["6.3"] },
-    { "id": 26, "tasks": ["6.4"] },
-    { "id": 27, "tasks": ["6.5"] },
-    { "id": 28, "tasks": ["6.6"] },
-    { "id": 29, "tasks": ["7.1"] },
-    { "id": 30, "tasks": ["7.2"] },
-    { "id": 31, "tasks": ["7.3", "7.4"] },
-    { "id": 32, "tasks": ["8"] }
+    { "id": 23, "tasks": ["5.11"] },
+    { "id": 24, "tasks": ["6.1"] },
+    { "id": 25, "tasks": ["6.2"] },
+    { "id": 26, "tasks": ["6.3"] },
+    { "id": 27, "tasks": ["6.4"] },
+    { "id": 28, "tasks": ["6.5"] },
+    { "id": 29, "tasks": ["6.6"] },
+    { "id": 30, "tasks": ["7.1"] },
+    { "id": 31, "tasks": ["7.2"] },
+    { "id": 32, "tasks": ["7.3", "7.4"] },
+    { "id": 33, "tasks": ["8"] }
   ]
 }
 ```
