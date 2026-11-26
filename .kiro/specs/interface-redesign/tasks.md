@@ -209,7 +209,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
   - [x] 4.11 Checkpoint - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 5. Trade checker tabs and Check tab
-  - [ ] 5.1 Add pure helpers for the stop and target hints
+  - [x] 5.1 Add pure helpers for the stop and target hints
     - New Trade_Logic functions in `apps/trade-checker/src/`: percent of the buy price that the stop is below, and the reward in R above the buy price. No sentence-like string. Hand-worked test, for example buy 500 and stop 490 gives 2%.
     - Close: full suite green, typecheck clean.
     - _Requirements: 23.3_

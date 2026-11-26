@@ -334,6 +334,28 @@
         "chatSessionId": "sess_3d70b596-39f4-45c0-b50d-e1d8c3ed412e",
         "timestamp": 1795672890302
       }
+    ],
+    "5.1 Add pure helpers for the stop and target hints": [
+      {
+        "executionId": "f704a27b-ab69-46fe-9170-d201653504e5",
+        "chatSessionId": "sess_4172fb0f-919d-48db-8e85-4706e8176188",
+        "timestamp": 1795673107075
+      },
+      {
+        "executionId": "f704a27b-ab69-46fe-9170-d201653504e5",
+        "chatSessionId": "sess_4172fb0f-919d-48db-8e85-4706e8176188",
+        "timestamp": 1795673276569
+      },
+      {
+        "executionId": "a67c50aa-d364-405a-a171-faf5a1eaf631",
+        "chatSessionId": "sess_4172fb0f-919d-48db-8e85-4706e8176188",
+        "timestamp": 1795673307136
+      },
+      {
+        "executionId": "a67c50aa-d364-405a-a171-faf5a1eaf631",
+        "chatSessionId": "sess_4172fb0f-919d-48db-8e85-4706e8176188",
+        "timestamp": 1795673397367
+      }
     ]
   }
 }
