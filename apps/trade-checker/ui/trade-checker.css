@@ -291,6 +291,33 @@
   margin: 0;
   color: var(--hh-color-muted-text);
 }
+.trade-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hh-space-unit);
+}
+
+.trade-tab {
+  min-height: 44px;
+  min-width: 44px;
+  background: var(--hh-color-secondary);
+  color: var(--hh-color-on-secondary);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Active tab: heavier weight, an underline bar and a thicker border, not colour alone. */
+.trade-tab-active {
+  background: var(--hh-color-primary);
+  color: var(--hh-color-on-primary);
+  font-weight: bold;
+  border-width: calc(var(--hh-border-width) * 2);
+  border-bottom: calc(var(--hh-border-width) * 3) double var(--hh-color-on-primary);
+}
+
 .trade-learn-section .hh-form {
   align-items: flex-end;
 }

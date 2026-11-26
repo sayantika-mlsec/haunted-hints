@@ -13,7 +13,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
 - Do not commit, push, check out, reset, clean or stash.
 - Do not edit protected files: the scan helpers (`scan.ts`, `app-scan.ts`), `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` file, or the Vitest config.
 - Do not change an existing test, with one exception: `tests/ui-entry.test.ts` may change in task 1.3 only, with exactly two edits: add `Shell` to the runtime export list, and change the exports assertion from three mappings to four (the three existing plus `./tones`, length 4). If any other existing test would have to change, including any other test that pins the skeleton exports (the design check found none), the task names the test and the assertion, stops and reports.
-- Edit `bn.json` files only with the editor tool. Never use a PowerShell regular expression on them. Each new Bengali entry is `{ text, review: "needs-review" }`. Trade Bengali addresses the reader as ????. Physics Bengali addresses the reader as ????.
+- Edit `bn.json` files only with the editor tool. Never use a PowerShell regular expression on them. Each new Bengali entry is `{ text, review: "needs-review" }`. Trade Bengali addresses the reader as আপনি. Physics Bengali addresses the reader as তুমি.
 - New text goes in each app's own catalogue (`physics.*` in Physics, `trade.*` in Trade). Add no `ui.` key. A string both apps need (the mute label) is written in both catalogues.
 - Build no parallel copy of anything that exists. Extend the existing file. Existing `/skeleton` files change only where a task lists the file and the reason.
 - `skeleton/theme.css` and the `--hh-*` variables are reused, never duplicated. `ui.css` is not edited. Every new `@keyframes` goes in `skeleton/shell.css`, with an off rule inside a reduced-motion block.
@@ -214,13 +214,13 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 23.3_
 
-  - [ ] 5.2 Add the tab group
+  - [x] 5.2 Add the tab group
     - New app-local `apps/trade-checker/ui/tabs.tsx`, not exported from `skeleton/react`. Three tabs: Check, Learn, Simulate streaks. Native buttons in a labelled group, `aria-selected` on the active tab, active tab marked by shape or weight as well as colour. New `trade.*` keys (files: both Trade catalogues).
     - Close: full suite green, typecheck clean.
     - _Requirements: 3.10, 22.1, 22.2, 32.1-32.6_
 
   - [ ] 5.3 Market toggle and instrument chips mapped to the three engine profiles
-    - New app-local `apps/trade-checker/ui/market-toggle.tsx`. US $ selects `us-stock-etf`. India ? shows a Stock chip and an ETF chip that select `india-stock-delivery` and `india-etf-delivery`. Add no profile to the engine. Test the mapping for all three ids. New `trade.*` keys.
+    - New app-local `apps/trade-checker/ui/market-toggle.tsx`. US $ selects `us-stock-etf`. India ₹ shows a Stock chip and an ETF chip that select `india-stock-delivery` and `india-etf-delivery`. Add no profile to the engine. Test the mapping for all three ids. New `trade.*` keys.
     - Depends on 5.2.
     - Close: full suite green, typecheck clean.
     - _Requirements: 22.5, 22.6, 23.1_

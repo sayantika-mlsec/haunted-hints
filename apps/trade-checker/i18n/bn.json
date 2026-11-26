@@ -147,6 +147,22 @@
     "text": "শেখার মোড",
     "review": "needs-review"
   },
+  "trade.tabs.label": {
+    "text": "দেখার বিভাগ",
+    "review": "needs-review"
+  },
+  "trade.tabs.check": {
+    "text": "যাচাই",
+    "review": "needs-review"
+  },
+  "trade.tabs.learn": {
+    "text": "শেখা",
+    "review": "needs-review"
+  },
+  "trade.tabs.simulate": {
+    "text": "টানা লোকসানের অনুকরণ",
+    "review": "needs-review"
+  },
   "trade.app.section.notes": {
     "text": "টীকা",
     "review": "needs-review"
