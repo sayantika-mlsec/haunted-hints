@@ -233,7 +233,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 22.3, 22.4, 22.7-22.9, 8.1_
 
-  - [ ] 5.5 Check stage: collapsed warning limits and assumptions
+  - [x] 5.5 Check stage: collapsed warning limits and assumptions
     - New app-local `apps/trade-checker/ui/details-button.tsx` built on the existing `Button`. Two Details_Buttons, "Warning limits (N)" and "Assumptions (M)", closed on load, `aria-expanded` and `aria-controls`, counts taken from the data. Existing number boxes, sliders and validation unchanged; the stop and target hints use 5.1. Files changed: `trade-app.tsx`, both Trade catalogues.
     - Depends on 5.1 and 5.4.
     - Close: full suite green, typecheck clean.

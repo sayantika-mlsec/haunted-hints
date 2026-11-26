@@ -22,39 +22,43 @@ const SETTING_LABEL_KEYS: Readonly<Record<keyof Settings, string>> = {
 
 export function SettingsPanel({ form, dispatch, errors, t }: SettingsPanelProps): ReactNode {
   const settingsError = errorText(errors, "$.settings", t);
+  return (
+    <section className="trade-group" aria-labelledby="trade-settings-title">
+      <h2 id="trade-settings-title">{t("trade.app.section.settings")}</h2>
+      {settingsError === null ? null : <p className="trade-field-error">{settingsError}</p>}
+      {SETTING_FIELDS.map((field) => (
+        <NumberField
+          key={field}
+          label={t(SETTING_LABEL_KEYS[field])}
+          value={form.settings[field]}
+          error={errorText(errors, "$.settings." + field, t)}
+          onChange={(text) => {
+            dispatch({ type: "edit-setting", field, text });
+          }}
+        />
+      ))}
+    </section>
+  );
+}
+
+/** The five warning limits. The Check tab shows them inside a closed Details block. */
+export function ThresholdsPanel({ form, dispatch, errors, t }: SettingsPanelProps): ReactNode {
   const thresholdsError = errorText(errors, "$.thresholds", t);
   return (
-    <>
-      <section className="trade-group" aria-labelledby="trade-settings-title">
-        <h2 id="trade-settings-title">{t("trade.app.section.settings")}</h2>
-        {settingsError === null ? null : <p className="trade-field-error">{settingsError}</p>}
-        {SETTING_FIELDS.map((field) => (
-          <NumberField
-            key={field}
-            label={t(SETTING_LABEL_KEYS[field])}
-            value={form.settings[field]}
-            error={errorText(errors, "$.settings." + field, t)}
-            onChange={(text) => {
-              dispatch({ type: "edit-setting", field, text });
-            }}
-          />
-        ))}
-      </section>
-      <section className="trade-group" aria-labelledby="trade-thresholds-title">
-        <h2 id="trade-thresholds-title">{t("trade.app.section.thresholds")}</h2>
-        {thresholdsError === null ? null : <p className="trade-field-error">{thresholdsError}</p>}
-        {WARNING_IDS.map((id) => (
-          <NumberField
-            key={id}
-            label={t("trade.threshold." + id)}
-            value={form.thresholds[id]}
-            error={errorText(errors, "$.thresholds." + id, t)}
-            onChange={(text) => {
-              dispatch({ type: "edit-threshold", id, text });
-            }}
-          />
-        ))}
-      </section>
-    </>
+    <section className="trade-group" aria-labelledby="trade-thresholds-title">
+      <h2 id="trade-thresholds-title">{t("trade.app.section.thresholds")}</h2>
+      {thresholdsError === null ? null : <p className="trade-field-error">{thresholdsError}</p>}
+      {WARNING_IDS.map((id) => (
+        <NumberField
+          key={id}
+          label={t("trade.threshold." + id)}
+          value={form.thresholds[id]}
+          error={errorText(errors, "$.thresholds." + id, t)}
+          onChange={(text) => {
+            dispatch({ type: "edit-threshold", id, text });
+          }}
+        />
+      ))}
+    </section>
   );
 }

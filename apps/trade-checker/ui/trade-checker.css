@@ -236,6 +236,35 @@
   font-variant-numeric: tabular-nums;
 }
 
+.trade-field-hint {
+  margin: 0;
+  color: var(--hh-color-muted-text);
+}
+
+.trade-details {
+  margin-block: calc(var(--hh-space-unit) * 2);
+}
+
+/* Full-width native button. The arrow is drawn here and turns down when open. */
+.trade-details-button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  text-align: start;
+}
+
+.trade-details-button::after {
+  content: " \25B8";
+}
+
+.trade-details-button[aria-expanded="true"]::after {
+  content: " \25BE";
+}
+
+.trade-details-block {
+  margin-block-start: var(--hh-space-unit);
+}
+
 .trade-slider-reason {
   margin: 0;
   color: var(--hh-color-muted-text);

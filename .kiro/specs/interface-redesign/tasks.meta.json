@@ -412,6 +412,28 @@
         "chatSessionId": "sess_b389b93d-1c41-46ef-a0e4-68ff5fbe9bb3",
         "timestamp": 1795676378778
       }
+    ],
+    "5.5 Check stage: collapsed warning limits and assumptions": [
+      {
+        "executionId": "5f9cdb1e-7f1a-4beb-a4e6-e4988eb991d7",
+        "chatSessionId": "sess_4b9d5e30-5c9b-4062-b93e-bf70b7cedcc8",
+        "timestamp": 1795676513387
+      },
+      {
+        "executionId": "5f9cdb1e-7f1a-4beb-a4e6-e4988eb991d7",
+        "chatSessionId": "sess_4b9d5e30-5c9b-4062-b93e-bf70b7cedcc8",
+        "timestamp": 1795676852064
+      },
+      {
+        "executionId": "bb3c40f3-71d1-4f4c-829c-075a7d58430e",
+        "chatSessionId": "sess_4b9d5e30-5c9b-4062-b93e-bf70b7cedcc8",
+        "timestamp": 1795678131305
+      },
+      {
+        "executionId": "bb3c40f3-71d1-4f4c-829c-075a7d58430e",
+        "chatSessionId": "sess_4b9d5e30-5c9b-4062-b93e-bf70b7cedcc8",
+        "timestamp": 1795678260305
+      }
     ]
   }
 }

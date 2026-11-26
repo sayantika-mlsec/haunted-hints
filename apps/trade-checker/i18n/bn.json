@@ -171,6 +171,22 @@
     "text": "ফলাফল ও সরঞ্জাম",
     "review": "needs-review"
   },
+  "trade.details.warning-limits": {
+    "text": "সতর্কতার সীমা ({count})",
+    "review": "needs-review"
+  },
+  "trade.details.assumptions": {
+    "text": "ধরে নেওয়া বিষয় ({count})",
+    "review": "needs-review"
+  },
+  "trade.hint.stop": {
+    "text": "ক্রয়মূল্যের চেয়ে {percent}% নিচে",
+    "review": "needs-review"
+  },
+  "trade.hint.target": {
+    "text": "ক্রয়মূল্যের চেয়ে {reward}R উপরে",
+    "review": "needs-review"
+  },
   "trade.market-toggle.label": {
     "text": "বাজারের দেশ",
     "review": "needs-review"

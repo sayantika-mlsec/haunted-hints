@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useReducer, useState } from "react";
+import { useId, useLayoutEffect, useMemo, useReducer, useState } from "react";
 import type { ReactNode } from "react";
 import { AppRoot, LanguageToggle, Shell, useLessonEngine, useTranslate } from "skeleton/react";
 import { analyseTrade } from "../src/analyse";
@@ -22,7 +22,11 @@ import { toRaw } from "./read-field";
 import { LearnPanel } from "./learn-panel";
 import { analysisKey, createSession, isEnded } from "./session";
 import type { Session } from "./session";
-import { SettingsPanel } from "./settings-panel";
+import { SettingsPanel, ThresholdsPanel } from "./settings-panel";
+import { Details, DetailsBlock, DetailsButton } from "./details-button";
+import { fillTemplate } from "../src/learn/templates";
+import { ASSUMPTIONS } from "../src/assumptions";
+import { WARNING_IDS } from "../src/trade-types";
 import { SimulatorPanel } from "./simulator-panel";
 import { Sliders } from "./sliders";
 import { PROFILES } from "../fees/types";
@@ -49,6 +53,8 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
   const [session, setSession] = useState<Session>(() => createSession(analysis, "en"));
   const [learning, setLearning] = useState(false);
   const [tab, setTab] = useState<TabId>("check");
+  const [assumptionsOpen, setAssumptionsOpen] = useState(false);
+  const assumptionsId = useId();
   const { engine, catalogues } = session;
   const engineState = useLessonEngine(engine).state;
   const started = learning && !isEnded(engineState);
@@ -112,7 +118,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
               >
                 {t("trade.example.reset")}
               </button>
-              <PositionInputs form={form} dispatch={dispatch} errors={errors} t={t} started={started} />
+              <PositionInputs form={form} dispatch={dispatch} errors={errors} t={t} started={started} stopTooTight={stopTooTight} />
               <Sliders
                 form={form}
                 dispatch={dispatch}
@@ -122,7 +128,20 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 t={t}
               />
               <SettingsPanel form={form} dispatch={dispatch} errors={errors} t={t} />
+              <Details label={fillTemplate(t("trade.details.warning-limits"), { count: String(WARNING_IDS.length) })}>
+                <ThresholdsPanel form={form} dispatch={dispatch} errors={errors} t={t} />
+              </Details>
             </fieldset>
+            <div className={cardOff(check, "trade-details")}>
+              <DetailsButton
+                label={fillTemplate(t("trade.details.assumptions"), { count: String(ASSUMPTIONS.length) })}
+                open={assumptionsOpen}
+                controls={assumptionsId}
+                onToggle={() => {
+                  setAssumptionsOpen((was) => !was);
+                }}
+              />
+            </div>
           </>
         }
         card={
@@ -234,7 +253,9 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
             </div>
             <div className={off(check)}>
               {analysis.kind === "ready" ? <NotesPanel profile={analysis.trade.profile} t={t} /> : null}
-              <AssumptionsList t={t} />
+              <DetailsBlock id={assumptionsId} open={assumptionsOpen}>
+                <AssumptionsList t={t} />
+              </DetailsBlock>
             </div>
           </>
         }
