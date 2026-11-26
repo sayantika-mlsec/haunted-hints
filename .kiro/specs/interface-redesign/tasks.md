@@ -263,7 +263,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 26.2-26.4, 33.5_
 
-  - [ ] 5.10 Charges button and footer
+  - [x] 5.10 Charges button and footer
     - "Show every charge" button, closed on load, opens the existing charges tables. Footer with the charge sources and the date checked from the rate data, "Delivery (CNC)" and "Zerodha" as plain text (not chips), "Not investment advice", and the existing scope, 1R and assumptions statements still on screen. New `trade.*` keys.
     - Depends on 5.9.
     - Close: full suite green, typecheck clean.

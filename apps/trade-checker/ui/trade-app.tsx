@@ -31,6 +31,7 @@ import { SimulatorPanel } from "./simulator-panel";
 import { Sliders } from "./sliders";
 import { PROFILES } from "../fees/types";
 import { MarketToggle, US_PROFILE } from "./market-toggle";
+import { TradeFooter } from "./trade-footer";
 import { Tabs } from "./tabs";
 import type { TabId } from "./tabs";
 
@@ -168,20 +169,22 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
             {analysis.kind === "ready" ? (
               <section className={cardOff(check, "trade-charges-section")} aria-labelledby="trade-charges-title">
                 <h2 id="trade-charges-title">{t("trade.app.section.charges")}</h2>
-                <ChargesTable
-                  captionKey="trade.output.charges-at-target"
-                  side={analysis.position.atTarget}
-                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-                  fmt={fmt}
-                  t={t}
-                />
-                <ChargesTable
-                  captionKey="trade.output.charges-at-stop"
-                  side={analysis.position.atStop}
-                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-                  fmt={fmt}
-                  t={t}
-                />
+                <Details label={t("trade.details.show-charges")}>
+                  <ChargesTable
+                    captionKey="trade.output.charges-at-target"
+                    side={analysis.position.atTarget}
+                    currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                    fmt={fmt}
+                    t={t}
+                  />
+                  <ChargesTable
+                    captionKey="trade.output.charges-at-stop"
+                    side={analysis.position.atStop}
+                    currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                    fmt={fmt}
+                    t={t}
+                  />
+                </Details>
               </section>
             ) : null}
             {analysis.kind === "ready" ? (
@@ -256,6 +259,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
               <DetailsBlock id={assumptionsId} open={assumptionsOpen}>
                 <AssumptionsList t={t} />
               </DetailsBlock>
+              <TradeFooter profile={PROFILES.find((id) => id === form.profile) ?? US_PROFILE} t={t} />
             </div>
           </>
         }

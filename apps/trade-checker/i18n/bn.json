@@ -179,6 +179,26 @@
     "text": "ধরে নেওয়া বিষয় ({count})",
     "review": "needs-review"
   },
+  "trade.details.show-charges": {
+    "text": "প্রতিটি চার্জ দেখুন",
+    "review": "needs-review"
+  },
+  "trade.footer.sources": {
+    "text": "চার্জের উৎস: {sources}।",
+    "review": "needs-review"
+  },
+  "trade.footer.checked": {
+    "text": "হার যাচাই করা হয়েছে {date} তারিখে।",
+    "review": "needs-review"
+  },
+  "trade.footer.india-product": {
+    "text": "পণ্য: Delivery (CNC)। ব্রোকার: Zerodha।",
+    "review": "needs-review"
+  },
+  "trade.footer.not-advice": {
+    "text": "এটি বিনিয়োগের পরামর্শ নয়",
+    "review": "needs-review"
+  },
   "trade.hint.stop": {
     "text": "ক্রয়মূল্যের চেয়ে {percent}% নিচে",
     "review": "needs-review"

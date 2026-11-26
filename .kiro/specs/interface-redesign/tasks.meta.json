@@ -542,6 +542,18 @@
         "chatSessionId": "sess_047c916d-3f62-4e76-88df-047933f02a00",
         "timestamp": 1795682141232
       }
+    ],
+    "5.10 Charges button and footer": [
+      {
+        "executionId": "df2c2a30-c1a8-4a53-8e8d-4fa578a7d18e",
+        "chatSessionId": "sess_140878fc-8fd0-4929-8810-6adc977db6d3",
+        "timestamp": 1795682318270
+      },
+      {
+        "executionId": "df2c2a30-c1a8-4a53-8e8d-4fa578a7d18e",
+        "chatSessionId": "sess_140878fc-8fd0-4929-8810-6adc977db6d3",
+        "timestamp": 1795682599627
+      }
     ]
   }
 }
