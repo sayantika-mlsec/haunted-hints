@@ -29,6 +29,8 @@
   gap: calc(var(--hh-space-unit) * 2);
   position: relative;
   z-index: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .hh-shell__title {
   margin: 0;
@@ -52,7 +54,10 @@
 }
 .hh-shell__nav {
   flex: 1 1 auto;
+  flex-wrap: wrap;
   min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Wide windows: brand, nav and toggles share one row. The nav takes the free space and centres. */
@@ -74,6 +79,8 @@
   align-items: center;
   gap: var(--hh-space-unit);
   margin-inline-start: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Two columns by wrapping. Document order is Stage, then Card. */

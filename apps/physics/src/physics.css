@@ -417,8 +417,12 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .hh-physics-steps__item {
+  white-space: normal;
+  overflow-wrap: anywhere;
   padding: calc(var(--hh-space-unit) / 2) var(--hh-space-unit);
   border: var(--hh-border-width) solid var(--hh-color-border);
   border-radius: var(--hh-radius);

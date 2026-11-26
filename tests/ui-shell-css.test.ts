@@ -3,6 +3,55 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
 
+// Task 9.6: header controls wrap, set no fixed size, never clip.
+// Hand-worked: at 360px a Bengali label of 30 characters at 16px is far wider than the 328px row (360 - 2 x 16).
+// white-space: normal lets it break at spaces and overflow-wrap: anywhere breaks a long word, so no label is cut.
+const NARROW_FILES: Array<[string, string[]]> = [
+  ["../skeleton/shell.css", [".hh-shell__header", ".hh-shell__nav", ".hh-shell__toggles"]],
+  ["../apps/trade-checker/ui/trade-checker.css", [".trade-tabs", ".trade-tab", ".trade-market-group", ".trade-market-button"]],
+  ["../apps/physics/src/physics.css", [".hh-physics-steps", ".hh-physics-steps__item"]],
+];
+const FLEX_CONTAINERS = new Set([
+  ".hh-shell__header",
+  ".hh-shell__nav",
+  ".hh-shell__toggles",
+  ".trade-tabs",
+  ".trade-market-group",
+  ".hh-physics-steps",
+]);
+
+describe("narrow-window and Bengali wrapping", () => {
+  for (const [file, selectors] of NARROW_FILES) {
+    const text = readTextFile(file, import.meta.url);
+    const all = cssBlocks(text);
+    for (const selector of selectors) {
+      test(`${selector} in ${file} wraps, has no fixed size and no clipping`, () => {
+        const base = all
+          .filter((b) => b.selector === selector && b.media === null)
+          .flatMap((b) => declarationsOf(b.body));
+        const value = (p: string) => base.find(([name]) => name === p)?.[1];
+        expect(base.length).toBeGreaterThan(0);
+        expect(value("white-space")).toBe("normal");
+        expect(value("overflow-wrap")).toBe("anywhere");
+        if (FLEX_CONTAINERS.has(selector)) expect(value("flex-wrap")).toBe("wrap");
+        for (const p of ["width", "height", "max-width", "max-height", "overflow", "overflow-x", "overflow-y"]) {
+          expect(value(p)).toBeUndefined();
+        }
+        const minHeight = value("min-height");
+        if (minHeight !== undefined) expect(minHeight).toBe("44px");
+      });
+    }
+  }
+
+  test("physics.css has no transition and no order or reverse in the step rules", () => {
+    const text = readTextFile("../apps/physics/src/physics.css", import.meta.url);
+    expect(text).not.toMatch(/(^|[\s;{])transition\s*:/);
+    expect(text).not.toContain("-reverse");
+    const steps = cssBlocks(text).filter((b) => b.selector.startsWith(".hh-physics-steps"));
+    for (const b of steps) expect(declarationsOf(b.body).map(([p]) => p)).not.toContain("order");
+  });
+});
+
 const css = readFileSync(fileURLToPath(new URL("../skeleton/shell.css", import.meta.url)), "utf8");
 
 describe("shell.css", () => {

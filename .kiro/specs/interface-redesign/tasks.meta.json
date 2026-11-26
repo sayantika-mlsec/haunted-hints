@@ -720,6 +720,18 @@
         "chatSessionId": "sess_c9d5bbf9-b857-4cf3-88f4-7e07a2141120",
         "timestamp": 1795716057856
       }
+    ],
+    "9.6 Narrow-window and Bengali wrapping": [
+      {
+        "executionId": "23737b58-8e66-47a3-b6c2-f10b4b00ed3a",
+        "chatSessionId": "sess_92a1c95a-6f5f-4f25-8a77-c1563f38fb2a",
+        "timestamp": 1795716292766
+      },
+      {
+        "executionId": "23737b58-8e66-47a3-b6c2-f10b4b00ed3a",
+        "chatSessionId": "sess_92a1c95a-6f5f-4f25-8a77-c1563f38fb2a",
+        "timestamp": 1795716614678
+      }
     ]
   }
 }

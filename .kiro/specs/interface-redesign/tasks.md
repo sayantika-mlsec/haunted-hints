@@ -372,7 +372,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 57.4_
 
-  - [ ] 9.6 Narrow-window and Bengali wrapping
+  - [x] 9.6 Narrow-window and Bengali wrapping
     - Change `skeleton/shell.css`, `apps/trade-checker/ui/trade-checker.css` and `apps/physics/src/physics.css`: header controls (`.hh-shell__header`, `.hh-shell__nav`, `.hh-shell__toggles`, `.trade-tabs`, `.trade-tab`, `.trade-market-group`, `.trade-market-button`, `.hh-physics-steps`, `.hh-physics-steps__item`) wrap, set no fixed `width` or `height`, never use `overflow: hidden`, and use `white-space: normal` with `overflow-wrap: anywhere`; the 44px minimum stays. No `order`, no `-reverse`, no `transition` in `physics.css`.
     - New CSS-text test over the three files for each class above: wrapping allowed, no fixed width, no clipping, with a hand-worked comment.
     - Tests that must stay green: `ui-tabs.test.tsx` (min-height), `ui-market-toggle.test.tsx` CSS checks, the Trade UI stylesheet test, the Physics theme CSS test (one `@keyframes`, no `transition`, 26rem), `ui-shell-css.test.ts`.
