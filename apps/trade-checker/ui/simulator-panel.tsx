@@ -14,6 +14,8 @@ import { winBasisPoints } from "../src/simulator/win-rate";
 import type { Formatter } from "./display";
 import type { FormAction } from "./form-state";
 import { readCount } from "./sim-inputs";
+import { OneInTwentyLine, StreakTiles } from "./streak-figures";
+import { StreakHistogram } from "./streak-histogram";
 
 /** The most tombstones drawn in the verdict. A longer streak shows the rest as text. */
 export const MAX_STONES = 20;
@@ -115,7 +117,17 @@ export function SimulatorResults({
           {more > 0 ? (
             <p className="trade-sim-stones-more">{fillTemplate(t("trade.sim.stones-more"), { more: fmt(more, 0) })}</p>
           ) : null}
+          <OneInTwentyLine summary={summary} fmt={fmt} t={t} />
         </div>
+        <StreakTiles
+          summary={summary}
+          netStopLoss={analysis.position.netStopLoss}
+          account={analysis.trade.account}
+          currencySymbol={currencySymbol}
+          fmt={fmt}
+          t={t}
+        />
+        <StreakHistogram list={list} fmt={fmt} t={t} />
       <div className="trade-sim-results">
         <p className="trade-sim-result">
           {fillTemplate(t("trade.sim.result.median"), { streak: fmt(summary.median, 0) })}

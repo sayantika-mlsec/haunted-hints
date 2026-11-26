@@ -298,8 +298,8 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 30.1-30.6_
 
-  - [ ] 6.4 Streak tiles, the "1 in 20" line and the histogram in the card
-    - In `simulator-panel.tsx` (new `tiles.tsx` reuse allowed): four tiles: Typical streak (`median`), Bad-luck streak (95th percentile, `high`), Loss over a bad-luck streak (`streakLoss(high, netStopLoss)`) and the same as a percent of the account (`streakLossPercent(loss, account)`), each with its explanatory line. The line "about 1 in 20 runs hit N or more" with N = `summarise(list).high`. Mount the histogram of 6.3 in the Simulate card. No account-band chart, no deepest-drop tile, no engine change. Test each tile and the line from a fixed list, with the working in a comment.
+  - [x] 6.4 Streak tiles, the "1 in 20" line and the histogram in the card
+    - In `simulator-panel.tsx` (new `tiles.tsx` reuse allowed): four tiles: Typical streak (`median`), Bad-luck streak (95th percentile, `high`), Loss over a bad-luck streak (`streakLoss(high, netStopLoss)`) and the same as a percent of the account (`streakLossPercent(loss, account)`), each with its explanatory line. The line "At least 1 run in 20 had a losing streak of N or more." with N = `summarise(list).high` (exact, because `high` is the nearest-rank 95th percentile, so at least 5% of runs reach it). Mount the histogram of 6.3 in the Simulate card, from the same list and formatter, with no second simulation. No account-band chart, no deepest-drop tile, no engine change. Test each tile and the line from a fixed list, with the working in a comment.
     - Depends on 6.3.
     - Close: full suite green, typecheck clean.
     - _Requirements: 29.3-29.7_

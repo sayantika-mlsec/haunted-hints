@@ -480,7 +480,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 1. THE Simulate_Tab Card SHALL show a verdict line with the expected losing streak and the number of trades in each run.
 2. THE Simulate_Tab Card SHALL show one Tombstone for each loss in the expected streak, built on the existing Tombstone, and SHALL draw at most 20 Tombstones. WHEN the expected streak is above 20, THE Card SHALL show how many more as text, and the verdict SHALL always state the full number. A streak of 0 SHALL show no Tombstone. WHILE the streak number is hidden in learning mode, THE Card SHALL draw no Tombstone and no "more" text. The Tombstones SHALL be hidden from screen readers, because the verdict states the number.
-3. THE Simulate_Tab Card SHALL show the line "about 1 in 20 runs hit N or more", with N taken from the engine's 95th-percentile streak.
+3. THE Simulate_Tab Card SHALL show the line "At least 1 run in 20 had a losing streak of N or more.", with N taken from the engine's 95th-percentile streak. The wording is exact because `high` is the smallest streak that at least 95% of runs do not exceed (nearest rank), so at least 5% of runs reach it.
 4. THE Simulate_Tab Card SHALL show four tiles: Typical streak (the engine's median), Bad-luck streak (the engine's 95th percentile), Loss over a bad-luck streak (the existing `streakLoss`) and the same loss as a percent of the account (the existing `streakLossPercent`), each with its explanatory line.
 5. THE Simulate_Tab Card SHALL take every verdict figure and tile figure from the engine and SHALL hard-code no figure.
 6. THE Simulate_Tab Card SHALL use the engine's median and 95th percentile only, and SHALL NOT show a "half the runs hit 8 or more" line.

@@ -1078,5 +1078,45 @@
   "trade.histogram.axis": {
     "text": "সবচেয়ে লম্বা টানা ক্ষতি (ট্রেডে)",
     "review": "needs-review"
+  },
+  "trade.sim.one-in-20": {
+    "text": "প্রতি 20টি রানের অন্তত 1টিতে টানা ক্ষতি ছিল {streak} বা তার বেশি।",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.median.title": {
+    "text": "সাধারণ টানা ক্ষতি",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.median.note": {
+    "text": "টানা ক্ষতির সংখ্যা। অন্তত অর্ধেক রানে এর সমান বা কম ছিল।",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.high.title": {
+    "text": "দুর্ভাগ্যের টানা ক্ষতি",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.high.note": {
+    "text": "টানা ক্ষতির সংখ্যা। প্রতি 100টি রানের অন্তত 95টিতে এর সমান বা কম ছিল।",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.loss.title": {
+    "text": "দুর্ভাগ্যের টানা ক্ষতিতে মোট লোকসান",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.loss.note": {
+    "text": "টানা {streak}টি ক্ষতি, প্রতিটি স্টপে, খরচ ধরে।",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.percent.title": {
+    "text": "একই লোকসান অ্যাকাউন্টের শতাংশ হিসেবে",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.percent.value": {
+    "text": "{percent}%",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.percent.note": {
+    "text": "লোকসানকে আপনার অ্যাকাউন্টের আকার দিয়ে ভাগ করা হয়েছে।",
+    "review": "needs-review"
   }
 }

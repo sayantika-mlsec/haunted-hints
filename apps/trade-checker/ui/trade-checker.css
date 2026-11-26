@@ -569,3 +569,40 @@
   margin: var(--hh-space-unit) 0 0;
   font-size: 0.9rem;
 }
+
+/* Simulate card: the "1 in 20" line and the four streak tiles. Own classes, so the Check tab tiles are not touched. */
+.trade-sim-one-in-20 {
+  margin: var(--hh-space-unit) 0 0;
+  color: var(--hh-color-muted-text);
+}
+.trade-sim-tiles {
+  list-style: none;
+  margin: calc(var(--hh-space-unit) * 2) 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: calc(var(--hh-space-unit) * 2);
+}
+.trade-sim-tile {
+  background: var(--hh-color-surface);
+  color: var(--hh-color-text);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: calc(var(--hh-space-unit) * 2);
+  font-variant-numeric: tabular-nums;
+}
+.trade-sim-tile-title {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.trade-sim-tile-value {
+  margin: var(--hh-space-unit) 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.trade-sim-tile-note {
+  margin: 0;
+  color: var(--hh-color-muted-text);
+}

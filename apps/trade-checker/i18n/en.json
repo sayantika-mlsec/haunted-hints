@@ -268,5 +268,15 @@
   "trade.histogram.summary-single": "{runs} simulated runs. Every run had a longest losing streak of {value} trades.",
   "trade.histogram.most-common": "{label} is the most common: {count} runs",
   "trade.histogram.range": "{from}-{to}",
-  "trade.histogram.axis": "Longest losing streak, in trades"
+  "trade.histogram.axis": "Longest losing streak, in trades",
+  "trade.sim.one-in-20": "At least 1 run in 20 had a losing streak of {streak} or more.",
+  "trade.sim.tile.median.title": "Typical streak",
+  "trade.sim.tile.median.note": "Losses in a row. At least half of the runs stayed at or below this.",
+  "trade.sim.tile.high.title": "Bad-luck streak",
+  "trade.sim.tile.high.note": "Losses in a row. At least 95 in every 100 runs stayed at or below this.",
+  "trade.sim.tile.loss.title": "Loss over a bad-luck streak",
+  "trade.sim.tile.loss.note": "A streak of {streak}, each loss taken at the stop, after costs.",
+  "trade.sim.tile.percent.title": "Same loss as a share of the account",
+  "trade.sim.tile.percent.value": "{percent}%",
+  "trade.sim.tile.percent.note": "The loss divided by the account size."
 }
