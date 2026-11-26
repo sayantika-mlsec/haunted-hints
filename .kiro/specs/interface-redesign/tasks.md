@@ -344,7 +344,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 44.1-44.7, 9.2, 14.2, 69.4_
 
-  - [ ] 9.3 Full-height background and bottom-pinned Scene_Strip
+  - [x] 9.3 Full-height background and bottom-pinned Scene_Strip
     - Change `skeleton/src/ui/shell.tsx` and `skeleton/shell.css`: the Shell is a flex column with `min-height: 100vh` then `100dvh`; the Scene_Strip is its last in-flow child with `margin-top: auto`, `flex: none`, full-width breakout, height about 290px; delete the fixed `padding-bottom: 18.5rem` of `.hh-shell`; keep a block-end margin of at least 1rem on the last content; a `@media` block with a shorter image list below about 40rem so nothing is cut off at 360px. Change `skeleton/theme.css`: add `overflow-x: clip` to the `html, body` rule. Reason: no empty band under the strip and no scenery over the last content.
     - New CSS-text tests with hand-worked comments: the `html, body` rule paints the background colour; the Scene_Strip sets `pointer-events: none` and a lower `z-index` than the Body; no 18.5rem bottom padding remains on `.hh-shell`.
     - Tests that must stay green: `ui-shell.test.tsx` (the `.hh-scene` element, `aria-hidden`, the `house` modifier), `ui-shell-css.test.ts`, `shell-svg.test.tsx`, the theme static and contrast tests.
