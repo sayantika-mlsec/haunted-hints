@@ -42,6 +42,8 @@
   "trade.tabs.check": "Check",
   "trade.tabs.learn": "Learn",
   "trade.tabs.simulate": "Simulate streaks",
+  "trade.shell.stage-label": "Your trade inputs",
+  "trade.shell.card-label": "Results and tools",
   "trade.market-toggle.label": "Market country",
   "trade.market-toggle.us": "US $",
   "trade.market-toggle.india": "India ₹",

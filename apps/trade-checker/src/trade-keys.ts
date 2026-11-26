@@ -45,6 +45,8 @@ export const APP_KEYS: readonly string[] = [
   "trade.tabs.check",
   "trade.tabs.learn",
   "trade.tabs.simulate",
+  "trade.shell.stage-label",
+  "trade.shell.card-label",
   "trade.field.market",
   "trade.field.account",
   "trade.field.buy-price",

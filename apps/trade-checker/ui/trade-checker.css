@@ -295,29 +295,31 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--hh-space-unit);
+  padding: calc(var(--hh-space-unit) / 2);
+  background: var(--hh-color-surface);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: calc(var(--hh-radius) * 8);
 }
 
+/* Inactive tabs are plain text. */
 .trade-tab {
   min-height: 44px;
   min-width: 44px;
-  background: var(--hh-color-secondary);
-  color: var(--hh-color-on-secondary);
-  border: var(--hh-border-width) solid var(--hh-color-border);
-  border-radius: var(--hh-radius);
+  background: transparent;
+  color: var(--hh-color-text);
+  border: 0;
+  border-radius: calc(var(--hh-radius) * 8);
   padding: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
   font: inherit;
   cursor: pointer;
 }
 
-/* Active tab: heavier weight, an underline bar and a thicker border, not colour alone. */
+/* Active tab: a filled orange pill with bold text. */
 .trade-tab-active {
   background: var(--hh-color-primary);
   color: var(--hh-color-on-primary);
   font-weight: bold;
-  border-width: calc(var(--hh-border-width) * 2);
-  border-bottom: calc(var(--hh-border-width) * 3) double var(--hh-color-on-primary);
 }
-
 .trade-market-group {
   display: flex;
   flex-wrap: wrap;
@@ -339,3 +341,9 @@
 .trade-learn-section .hh-form {
   align-items: flex-end;
 }
+
+/* Panels of the tabs that are not showing stay in the page and take no room. */
+.hh-root .trade-tab-off {
+  display: none;
+}
+

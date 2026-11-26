@@ -10,20 +10,27 @@ export const TAB_LABEL_KEYS: Readonly<Record<TabId, string>> = {
   simulate: "trade.tabs.simulate",
 };
 
+/** The id of the button of a tab, for aria-labelledby on a panel. */
+export function tabButtonId(id: TabId): string {
+  return "trade-tab-" + id;
+}
+
 export interface TabsProps {
   readonly active: TabId;
   readonly onSelect: (id: TabId) => void;
   readonly t: (key: string) => string;
 }
 
-/** Three native buttons in a labelled group. The active one is bold and underlined as well as coloured. */
+/** A tablist of three native buttons. The active one is a bold, filled pill. Changed in 5.4: valid ARIA for buttons that switch views. */
 export function Tabs({ active, onSelect, t }: TabsProps): ReactNode {
   return (
-    <div className="trade-tabs" role="group" aria-label={t("trade.tabs.label")}>
+    <div className="trade-tabs" role="tablist" aria-label={t("trade.tabs.label")}>
       {TAB_IDS.map((id) => (
         <button
           key={id}
+          id={tabButtonId(id)}
           type="button"
+          role="tab"
           className={id === active ? "trade-tab trade-tab-active" : "trade-tab"}
           aria-selected={id === active}
           onClick={() => {

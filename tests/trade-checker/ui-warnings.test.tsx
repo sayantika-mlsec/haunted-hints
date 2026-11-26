@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { translate } from "skeleton";
 import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
+import { setMarket } from "../helpers/set-market";
 
 afterEach(() => {
   cleanup();
@@ -25,7 +26,7 @@ function edit(labelKey: string, value: string): void {
 // risk 1%, buy 1000, stop 950, target 1100, shares from the formula.
 function setFixture(): void {
   render(<TradeApp applyTitle={vi.fn()} />);
-  edit("trade.field.market", "india-stock-delivery");
+  setMarket("india-stock-delivery");
   edit("trade.field.account", "500000");
   edit("trade.field.buy-price", "1000");
   edit("trade.field.stop", "950");
@@ -105,9 +106,9 @@ describe("Trade_UI Tombstones and break-even", () => {
   it("shows the tick note for india-stock-delivery only", () => {
     setFixture();
     expect(pageText()).toContain(text("trade.break-even.tick-note"));
-    edit("trade.field.market", "india-etf-delivery");
+    setMarket("india-etf-delivery");
     expect(pageText()).not.toContain(text("trade.break-even.tick-note"));
-    edit("trade.field.market", "us-stock-etf");
+    setMarket("us-stock-etf");
     expect(pageText()).not.toContain(text("trade.break-even.tick-note"));
   });
 

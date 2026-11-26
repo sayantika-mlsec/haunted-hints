@@ -5,6 +5,7 @@ import { translate } from "skeleton";
 import type { Language } from "skeleton";
 import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
+import { setMarket } from "../helpers/set-market";
 
 afterEach(() => {
   cleanup();
@@ -58,7 +59,7 @@ describe("Starting example label and reset", () => {
 
   it("removes the label after a market change", () => {
     renderApp();
-    edit("trade.field.market", "us-stock-etf");
+    setMarket("us-stock-etf", currentLanguage);
     expect(labelShown()).toBe(false);
   });
 
@@ -84,7 +85,7 @@ describe("Starting example label and reset", () => {
     expect(start.length).toBeGreaterThan(10);
     fireEvent.click(languageButton("bn"));
     currentLanguage = "bn";
-    edit("trade.field.market", "us-stock-etf");
+    setMarket("us-stock-etf", currentLanguage);
     edit("trade.field.account", "9999");
     edit("trade.field.buy-price", "50");
     edit("trade.field.stop", "40");

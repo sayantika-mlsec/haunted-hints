@@ -390,6 +390,28 @@
         "chatSessionId": "sess_c04b1150-4ce4-498e-b0d7-3d3cc52e139e",
         "timestamp": 1795674720187
       }
+    ],
+    "5.4 Mount the Shell and tabs in the Trade app": [
+      {
+        "executionId": "81399b9f-e650-489b-be65-87eebd9437d9",
+        "chatSessionId": "sess_b389b93d-1c41-46ef-a0e4-68ff5fbe9bb3",
+        "timestamp": 1795674927488
+      },
+      {
+        "executionId": "81399b9f-e650-489b-be65-87eebd9437d9",
+        "chatSessionId": "sess_b389b93d-1c41-46ef-a0e4-68ff5fbe9bb3",
+        "timestamp": 1795675274846
+      },
+      {
+        "executionId": "6b2c9ac6-05a5-46b0-bcb3-f8267869ac81",
+        "chatSessionId": "sess_b389b93d-1c41-46ef-a0e4-68ff5fbe9bb3",
+        "timestamp": 1795675537430
+      },
+      {
+        "executionId": "bf6d2457-aec0-4a2b-a3e9-dc21f16014b5",
+        "chatSessionId": "sess_b389b93d-1c41-46ef-a0e4-68ff5fbe9bb3",
+        "timestamp": 1795676378778
+      }
     ]
   }
 }

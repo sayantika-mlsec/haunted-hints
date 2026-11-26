@@ -7,6 +7,8 @@ import { analyseTrade } from "../../apps/trade-checker/src/analyse";
 import { buildLearnPlan } from "../../apps/trade-checker/src/learn/plan";
 import type { PlannedStep } from "../../apps/trade-checker/src/learn/plan";
 import { PROFILES } from "../../apps/trade-checker/fees/types";
+import type { Profile } from "../../apps/trade-checker/fees/types";
+import { setMarket } from "../helpers/set-market";
 import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { initialForm } from "../../apps/trade-checker/ui/form-state";
 import { toRaw } from "../../apps/trade-checker/ui/read-field";
@@ -34,7 +36,7 @@ function control(label: string): HTMLInputElement {
 
 function toPractise(profile: string): void {
   render(<TradeApp applyTitle={vi.fn()} />);
-  fireEvent.change(control(text("trade.field.market")), { target: { value: profile } });
+  setMarket(profile as Profile);
   fireEvent.click(mustButton(text("trade.learn.start")));
   fireEvent.click(mustButton(text("ui.phase.next")));
   fireEvent.click(mustButton(text("ui.phase.next")));

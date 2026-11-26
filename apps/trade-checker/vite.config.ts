@@ -5,6 +5,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "skeleton/theme.css": fileURLToPath(new URL("../../skeleton/theme.css", import.meta.url)),
+      "skeleton/shell.css": fileURLToPath(new URL("../../skeleton/shell.css", import.meta.url)),
     },
   },
 });

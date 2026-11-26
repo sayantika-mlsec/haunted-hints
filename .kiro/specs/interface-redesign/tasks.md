@@ -215,7 +215,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - _Requirements: 23.3_
 
   - [x] 5.2 Add the tab group
-    - New app-local `apps/trade-checker/ui/tabs.tsx`, not exported from `skeleton/react`. Three tabs: Check, Learn, Simulate streaks. Native buttons in a labelled group, `aria-selected` on the active tab, active tab marked by shape or weight as well as colour. New `trade.*` keys (files: both Trade catalogues).
+    - New app-local `apps/trade-checker/ui/tabs.tsx`, not exported from `skeleton/react`. Three tabs: Check, Learn, Simulate streaks. Native buttons in a labelled tablist of tab buttons (Changed in 5.4: valid ARIA for buttons that switch views), `aria-selected` on the active tab, active tab marked by shape or weight as well as colour. New `trade.*` keys (files: both Trade catalogues).
     - Close: full suite green, typecheck clean.
     - _Requirements: 3.10, 22.1, 22.2, 32.1-32.6_
 
@@ -225,7 +225,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 22.5, 22.6, 23.1_
 
-  - [ ] 5.4 Mount the Shell and tabs in the Trade app
+  - [x] 5.4 Mount the Shell and tabs in the Trade app
     - Change `apps/trade-checker/ui/trade-app.tsx` and `trade-checker.css` (replace the single stack with the header, tabs and body; no `order`, no `-reverse`), `apps/trade-checker/vite.config.ts` (alias for `skeleton/shell.css`) and `apps/trade-checker/ui/main.tsx` (import `skeleton/shell.css` after `skeleton/theme.css` and before the app stylesheet). Reuse every existing panel. Keep input values when the tab changes. Check is the default tab. All tabs stay selectable during a lesson. The panels outside the lesson stay disabled and their numbers stay hidden, as today. The learning mode keeps the disabled inputs, sliders and simulator controls.
     - Before editing, run the suite and list any Trade UI test that looks for a panel that tabs would unmount (the Trade shell test and the learning-mode tests are the candidates). Stop for the user's answer on each.
     - Tests that must stay green: the Trade shell test (no storage use) and the other `ui-*` Trade tests.

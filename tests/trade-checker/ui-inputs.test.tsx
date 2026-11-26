@@ -8,6 +8,7 @@ import { DEFAULT_SETTINGS, SETTING_FIELDS } from "../../apps/trade-checker/src/s
 import { ruleKey } from "../../apps/trade-checker/src/rule-errors";
 import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
+import { setMarket } from "../helpers/set-market";
 
 afterEach(() => {
   cleanup();
@@ -48,7 +49,8 @@ describe("Trade_UI inputs", () => {
     const WIN_RATE_INPUTS = 1;
     // Changed in task 9.1: the stop slider and the target slider add two controls inside the fieldset.
     const SLIDER_INPUTS = 2;
-    expect(controls.length).toBe(1 + 6 + SETTING_FIELDS.length + 5 + WIN_RATE_INPUTS + SLIDER_INPUTS);
+    // Changed in 5.4 step B: the market select is gone (toggle and chips are buttons), so the leading 1 + is removed. 17 in total.
+    expect(controls.length).toBe(6 + SETTING_FIELDS.length + 5 + WIN_RATE_INPUTS + SLIDER_INPUTS);
     for (const element of controls) {
       const label = document.querySelector(`label[for="${element.id}"]`);
       expect(label).not.toBeNull();
@@ -118,14 +120,33 @@ describe("Trade_UI inputs", () => {
   });
 
   it("offers the three markets", () => {
+    // Changed in 5.4: the market select became a toggle and chips. The toggle has US and India; the chips (India only) have Stock and ETF.
     renderApp();
-    const select = control(text("trade.field.market")) as HTMLSelectElement;
-    const options = Array.from(select.options);
-    expect(options.map((o) => o.value)).toEqual([...PROFILES]);
-    expect(options).toHaveLength(3);
-    expect(options.map((o) => o.textContent)).toEqual(PROFILES.map((id) => text("trade.market." + id)));
+    expect(document.querySelectorAll("select")).toHaveLength(0);
+    const pressedButtons = (): string[] =>
+      Array.from(document.querySelectorAll(".trade-market-group button"))
+        .filter((b) => b.getAttribute("aria-pressed") === "true")
+        .map((b) => (b.textContent ?? "").replace("\u2713 ", ""));
+    const allButtons = (): string[] =>
+      Array.from(document.querySelectorAll(".trade-market-group button")).map((b) => (b.textContent ?? "").replace("\u2713 ", ""));
+    const US = text("trade.market-toggle.us");
+    const INDIA = text("trade.market-toggle.india");
+    const STOCK = text("trade.market-toggle.stock");
+    const ETF = text("trade.market-toggle.etf");
+    // Each profile id is reached by its own buttons, and selects exactly that one.
+    const expected: Record<(typeof PROFILES)[number], { all: string[]; pressed: string[] }> = {
+      "us-stock-etf": { all: [INDIA, US], pressed: [US] },
+      "india-stock-delivery": { all: [INDIA, US, STOCK, ETF], pressed: [INDIA, STOCK] },
+      "india-etf-delivery": { all: [INDIA, US, STOCK, ETF], pressed: [INDIA, ETF] },
+    };
+    expect(Object.keys(expected).sort()).toEqual([...PROFILES].sort());
+    expect(PROFILES).toHaveLength(3);
+    for (const id of PROFILES) {
+      setMarket(id);
+      expect(allButtons()).toEqual(expected[id].all);
+      expect(pressedButtons()).toEqual(expected[id].pressed);
+    }
   });
-
   it("starts the Cost_Settings at DEFAULT_SETTINGS", () => {
     renderApp();
     const labels = {

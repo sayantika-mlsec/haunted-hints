@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render } from "@testing-library/react";
 import { translate } from "skeleton";
 import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
+import { setMarket } from "../helpers/set-market";
 
 // Bug A reproduction. Buy 500 and stop 499.99 leave 1R far below the round-trip cost,
 // so the Check tab must show the "stop too tight" verdict and no R figure.
@@ -30,7 +31,7 @@ const VERDICT = "Stop too tight: costs eat the whole risk";
 describe("Bug A: stop too tight", () => {
   it("shows the verdict and no R figure for buy 500 and stop 499.99", () => {
     render(<TradeApp applyTitle={vi.fn()} />);
-    edit("trade.field.market", "india-stock-delivery");
+    setMarket("india-stock-delivery");
     edit("trade.field.account", "500000");
     edit("trade.field.buy-price", "500");
     edit("trade.field.stop", "499.99");

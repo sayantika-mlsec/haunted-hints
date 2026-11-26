@@ -163,6 +163,14 @@
     "text": "টানা লোকসানের অনুকরণ",
     "review": "needs-review"
   },
+  "trade.shell.stage-label": {
+    "text": "আপনার ট্রেডের ইনপুট",
+    "review": "needs-review"
+  },
+  "trade.shell.card-label": {
+    "text": "ফলাফল ও সরঞ্জাম",
+    "review": "needs-review"
+  },
   "trade.market-toggle.label": {
     "text": "বাজারের দেশ",
     "review": "needs-review"

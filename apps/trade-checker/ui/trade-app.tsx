@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useReducer, useState } from "react";
 import type { ReactNode } from "react";
-import { AppRoot, LanguageToggle, useLessonEngine, useTranslate } from "skeleton/react";
+import { AppRoot, LanguageToggle, Shell, useLessonEngine, useTranslate } from "skeleton/react";
 import { analyseTrade } from "../src/analyse";
 import { isStopTooTight } from "../src/stop-too-tight";
 import { CURRENCY_KEY } from "../src/currency";
@@ -25,6 +25,15 @@ import type { Session } from "./session";
 import { SettingsPanel } from "./settings-panel";
 import { SimulatorPanel } from "./simulator-panel";
 import { Sliders } from "./sliders";
+import { PROFILES } from "../fees/types";
+import { MarketToggle, US_PROFILE } from "./market-toggle";
+import { Tabs } from "./tabs";
+import type { TabId } from "./tabs";
+
+/** Every panel stays mounted. The class hides the panels of the tabs that are not showing. */
+function off(shown: boolean): string | undefined {
+  return shown ? undefined : "trade-tab-off";
+}
 
 const NO_HIDDEN: ReadonlySet<string> = new Set();
 
@@ -39,6 +48,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
 
   const [session, setSession] = useState<Session>(() => createSession(analysis, "en"));
   const [learning, setLearning] = useState(false);
+  const [tab, setTab] = useState<TabId>("check");
   const { engine, catalogues } = session;
   const engineState = useLessonEngine(engine).state;
   const started = learning && !isEnded(engineState);
@@ -65,135 +75,170 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
   const stopTooTight =
     analysis.kind === "ready" && isStopTooTight(analysis.position.atStop.roundTripTotal, analysis.position.priceRisk);
 
+  const check = tab === "check";
+  const cardOff = (own: boolean, base: string): string => (own ? base : base + " trade-tab-off");
   return (
     <AppRoot engine={engine}>
-      <h1 className="hh-pumpkin">{title}</h1>
-      <LanguageToggle engine={engine} catalogues={catalogues} />
-      {form.touched ? null : <p className="trade-example-label">{t("trade.example.label")}</p>}
-      <fieldset className="trade-form" disabled={started}>
-        <legend>{t("trade.app.section.position")}</legend>
-        <button
-          type="button"
-          className="trade-reset"
-          onClick={() => {
-            dispatch({ type: "reset" });
-          }}
-        >
-          {t("trade.example.reset")}
-        </button>
-        <PositionInputs form={form} dispatch={dispatch} errors={errors} t={t} />
-        <Sliders
-          form={form}
-          dispatch={dispatch}
-          buyPriceInvalid={errors.has("$.buyPrice")}
-          disabled={started}
-          fmt={fmt}
-          t={t}
-        />
-        <SettingsPanel form={form} dispatch={dispatch} errors={errors} t={t} />
-      </fieldset>
-      {analysis.kind === "zero-shares" ? (
-        <ul className="trade-zero-shares">
-          {analysis.view.causes.map((cause) => (
-            <li key={cause}>{t("trade.shares-zero." + cause)}</li>
-          ))}
-        </ul>
-      ) : null}
-      {analysis.kind === "ready" ? (
-        <section className="trade-outputs" aria-labelledby="trade-outputs-title">
-          <h2 id="trade-outputs-title">{t("trade.app.section.outputs")}</h2>
-          <OutputsPanel
-            position={analysis.position}
-            currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-            fmt={fmt}
-            stopTooTight={stopTooTight}
-            t={t}
-          />
-        </section>
-      ) : null}
-      {analysis.kind === "ready" ? (
-        <section className="trade-charges-section" aria-labelledby="trade-charges-title">
-          <h2 id="trade-charges-title">{t("trade.app.section.charges")}</h2>
-          <ChargesTable
-            captionKey="trade.output.charges-at-target"
-            side={analysis.position.atTarget}
-            currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-            fmt={fmt}
-            t={t}
-          />
-          <ChargesTable
-            captionKey="trade.output.charges-at-stop"
-            side={analysis.position.atStop}
-            currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-            fmt={fmt}
-            t={t}
-          />
-        </section>
-      ) : null}
-      {analysis.kind === "ready" ? (
-        <section className="trade-break-even-section" aria-labelledby="trade-break-even-title">
-          <h2 id="trade-break-even-title">{t("trade.app.section.break-even")}</h2>
-          <BreakEvenPanel
-            profile={analysis.trade.profile}
-            breakEven={analysis.breakEven}
-            winRate={analysis.breakEvenWinRate}
-            currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-            fmt={fmt}
-            t={t}
-          />
-        </section>
-      ) : null}
-      {analysis.kind === "ready" ? (
-        <section className="trade-warnings-section" aria-labelledby="trade-warnings-title">
-          <h2 id="trade-warnings-title">{t("trade.app.section.warnings")}</h2>
-          <WarningsPanel warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} t={t} />
-        </section>
-      ) : null}
-      {analysis.kind === "ready" ? (
-        <section className="trade-edge-section" aria-labelledby="trade-edge-title">
-          <h2 id="trade-edge-title">{t("trade.app.section.edge")}</h2>
-          <EdgePanel
-            winRateText={form.winRate}
-            winRateError={analysis.winRateError === null ? null : t(ruleKey(analysis.winRateError.code))}
-            edge={analysis.edge}
-            currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-            dispatch={dispatch}
-            disabled={started}
-            fmt={fmt}
-            t={t}
-          />
-        </section>
-      ) : null}
-      {analysis.kind === "ready" ? (
-        <section className="trade-sim-section" aria-labelledby="trade-sim-title">
-          <h2 id="trade-sim-title">{t("trade.app.section.simulator")}</h2>
-          <SimulatorPanel
-            analysis={analysis}
-            tradesText={form.simTrades}
-            streakText={form.simStreak}
-            seedCounter={form.seedCounter}
-            dispatch={dispatch}
-            disabled={started}
-            currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-            fmt={fmt}
-            t={t}
-          />
-        </section>
-      ) : null}
-      <LearnPanel
-        session={session}
-        learning={learning}
-        started={started}
-        onStart={() => {
-          restart(true);
-        }}
-        onLeave={() => {
-          restart(false);
-        }}
-        t={t}
+      <Shell
+        title={title}
+        nav={<Tabs active={tab} onSelect={setTab} t={t} />}
+        navLabel={t("trade.tabs.label")}
+        toggles={
+          <>
+            <MarketToggle
+              profile={PROFILES.find((id) => id === form.profile) ?? US_PROFILE}
+              disabled={started}
+              onSelect={(profile) => {
+                dispatch({ type: "edit", field: "profile", text: profile });
+              }}
+              t={t}
+            />
+            <LanguageToggle engine={engine} catalogues={catalogues} />
+          </>
+        }
+        stageLabel={t("trade.shell.stage-label")}
+        cardLabel={t("trade.shell.card-label")}
+        stage={
+          <>
+            {form.touched ? null : <p className={cardOff(check, "trade-example-label")}>{t("trade.example.label")}</p>}
+            <fieldset className={cardOff(check, "trade-form")} disabled={started}>
+              <legend>{t("trade.app.section.position")}</legend>
+              <button
+                type="button"
+                className="trade-reset"
+                onClick={() => {
+                  dispatch({ type: "reset" });
+                }}
+              >
+                {t("trade.example.reset")}
+              </button>
+              <PositionInputs form={form} dispatch={dispatch} errors={errors} t={t} started={started} />
+              <Sliders
+                form={form}
+                dispatch={dispatch}
+                buyPriceInvalid={errors.has("$.buyPrice")}
+                disabled={started}
+                fmt={fmt}
+                t={t}
+              />
+              <SettingsPanel form={form} dispatch={dispatch} errors={errors} t={t} />
+            </fieldset>
+          </>
+        }
+        card={
+          <>
+            {analysis.kind === "zero-shares" ? (
+              <ul className={cardOff(check, "trade-zero-shares")}>
+                {analysis.view.causes.map((cause) => (
+                  <li key={cause}>{t("trade.shares-zero." + cause)}</li>
+                ))}
+              </ul>
+            ) : null}
+            {analysis.kind === "ready" ? (
+              <section className={cardOff(check, "trade-outputs")} aria-labelledby="trade-outputs-title">
+                <h2 id="trade-outputs-title">{t("trade.app.section.outputs")}</h2>
+                <OutputsPanel
+                  position={analysis.position}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  fmt={fmt}
+                  stopTooTight={stopTooTight}
+                  t={t}
+                />
+              </section>
+            ) : null}
+            {analysis.kind === "ready" ? (
+              <section className={cardOff(check, "trade-charges-section")} aria-labelledby="trade-charges-title">
+                <h2 id="trade-charges-title">{t("trade.app.section.charges")}</h2>
+                <ChargesTable
+                  captionKey="trade.output.charges-at-target"
+                  side={analysis.position.atTarget}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  fmt={fmt}
+                  t={t}
+                />
+                <ChargesTable
+                  captionKey="trade.output.charges-at-stop"
+                  side={analysis.position.atStop}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  fmt={fmt}
+                  t={t}
+                />
+              </section>
+            ) : null}
+            {analysis.kind === "ready" ? (
+              <section className={cardOff(check, "trade-break-even-section")} aria-labelledby="trade-break-even-title">
+                <h2 id="trade-break-even-title">{t("trade.app.section.break-even")}</h2>
+                <BreakEvenPanel
+                  profile={analysis.trade.profile}
+                  breakEven={analysis.breakEven}
+                  winRate={analysis.breakEvenWinRate}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  fmt={fmt}
+                  t={t}
+                />
+              </section>
+            ) : null}
+            {analysis.kind === "ready" ? (
+              <section className={cardOff(check, "trade-warnings-section")} aria-labelledby="trade-warnings-title">
+                <h2 id="trade-warnings-title">{t("trade.app.section.warnings")}</h2>
+                <WarningsPanel warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} t={t} />
+              </section>
+            ) : null}
+            {analysis.kind === "ready" ? (
+              <section className={cardOff(check, "trade-edge-section")} aria-labelledby="trade-edge-title">
+                <h2 id="trade-edge-title">{t("trade.app.section.edge")}</h2>
+                <EdgePanel
+                  winRateText={form.winRate}
+                  winRateError={analysis.winRateError === null ? null : t(ruleKey(analysis.winRateError.code))}
+                  edge={analysis.edge}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  dispatch={dispatch}
+                  disabled={started}
+                  fmt={fmt}
+                  t={t}
+                />
+              </section>
+            ) : null}
+            {analysis.kind === "ready" ? (
+              <section
+                className={cardOff(tab === "simulate", "trade-sim-section")}
+                aria-labelledby="trade-sim-title"
+              >
+                <h2 id="trade-sim-title">{t("trade.app.section.simulator")}</h2>
+                <SimulatorPanel
+                  analysis={analysis}
+                  tradesText={form.simTrades}
+                  streakText={form.simStreak}
+                  seedCounter={form.seedCounter}
+                  dispatch={dispatch}
+                  disabled={started}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  fmt={fmt}
+                  t={t}
+                />
+              </section>
+            ) : null}
+            <div className={off(tab === "learn")}>
+              <LearnPanel
+                session={session}
+                learning={learning}
+                started={started}
+                onStart={() => {
+                  restart(true);
+                }}
+                onLeave={() => {
+                  restart(false);
+                }}
+                t={t}
+              />
+            </div>
+            <div className={off(check)}>
+              {analysis.kind === "ready" ? <NotesPanel profile={analysis.trade.profile} t={t} /> : null}
+              <AssumptionsList t={t} />
+            </div>
+          </>
+        }
       />
-      {analysis.kind === "ready" ? <NotesPanel profile={analysis.trade.profile} t={t} /> : null}
-      <AssumptionsList t={t} />
     </AppRoot>
   );
 }

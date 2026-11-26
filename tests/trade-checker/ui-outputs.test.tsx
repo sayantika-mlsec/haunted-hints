@@ -6,6 +6,7 @@ import { calculateCosts } from "../../apps/trade-checker/src/costs";
 import { chargeKey, TOTAL_KEYS } from "../../apps/trade-checker/src/keys";
 import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
+import { setMarket } from "../helpers/set-market";
 
 afterEach(() => {
   cleanup();
@@ -27,7 +28,7 @@ function edit(labelKey: string, value: string): void {
 // risk 1%, buy 1000, stop 950, target 1100, shares from the formula.
 function setFixture(): void {
   render(<TradeApp applyTitle={vi.fn()} />);
-  edit("trade.field.market", "india-stock-delivery");
+  setMarket("india-stock-delivery");
   edit("trade.field.account", "500000");
   edit("trade.field.buy-price", "1000");
   edit("trade.field.stop", "950");
@@ -59,7 +60,7 @@ describe("Trade_UI outputs", () => {
     const symbols = Array.from(document.querySelectorAll(".trade-currency")).map((e) => e.textContent);
     expect(symbols.length).toBeGreaterThan(0);
     expect(new Set(symbols)).toEqual(new Set([text("trade.currency.inr")]));
-    edit("trade.field.market", "us-stock-etf");
+    setMarket("us-stock-etf");
     const us = Array.from(document.querySelectorAll(".trade-currency")).map((e) => e.textContent);
     expect(new Set(us)).toEqual(new Set([text("trade.currency.usd")]));
   });
@@ -121,7 +122,7 @@ describe("Trade_UI outputs", () => {
 
   it("leaves out the India no-rounding note for the US market", () => {
     setFixture();
-    edit("trade.field.market", "us-stock-etf");
+    setMarket("us-stock-etf");
     expect(paragraphs()).not.toContain(text("trade.note.india-rounding"));
     expect(paragraphs()).toContain(text("trade.scope-note"));
   });

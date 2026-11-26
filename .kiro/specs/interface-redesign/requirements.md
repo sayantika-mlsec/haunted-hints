@@ -111,7 +111,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. IF an Existing_Test would have to change for the work to pass, THEN THE Implementer SHALL leave that test unchanged, SHALL name the test and the assertion and the reason in the task text, and SHALL stop for the user's answer.
+1. IF an Existing_Test would have to change for the work to pass, THEN THE Implementer SHALL leave that test unchanged, SHALL name the test and the assertion and the reason in the task text, and SHALL stop for the user's answer. Changed in 5.4: the market select became a toggle and chips.
 2. IF a change to an existing `/skeleton` file is needed, THEN THE task that makes the change SHALL list the file and the reason.
 3. WHEN a task is complete, THE full test suite SHALL pass and THE typecheck SHALL report no error, and the task text SHALL say so.
 
@@ -387,7 +387,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 #### Acceptance Criteria
 
 1. THE Trade_App Header SHALL show three tabs: "Check", "Learn" and "Simulate streaks".
-2. THE tabs SHALL use native buttons in a labelled tab group, with `aria-selected` on the active tab, and SHALL mark the active tab by a shape or weight change as well as colour.
+2. THE tabs SHALL use native buttons in a labelled tablist, each a tab button, with `aria-selected` on the active tab, and SHALL mark the active tab by a shape or weight change as well as colour. Changed in 5.4: valid ARIA for buttons that switch views.
 3. WHEN the learner activates a tab, THE Trade_App SHALL show that tab's content and SHALL keep every input value.
 4. THE Trade_App SHALL reuse the existing panels (position inputs, outputs, charges, break-even, warnings, edge, simulator, learning panel, notes, assumptions) as the content of the tabs, and SHALL build no second copy of any of them.
 5. THE Trade_App Header SHALL show a market toggle "India ₹ / US $" and the existing language toggle.
@@ -651,6 +651,6 @@ These decisions are settled. The requirements below state each one as a firm rul
 #### Acceptance Criteria
 
 1. THE Implementer SHALL edit exactly one Existing_Test file, `tests/ui-entry.test.ts`, with exactly two edits, both made in task 1.3 and in no other task: (a) add the new Shell components to the runtime export list of `skeleton/react`, and (b) change the exports assertion from three mappings to four, the three existing plus `./tones`. THE Implementer SHALL verify, against the code, that no other test pins the exports of `skeleton/package.json`, and IF another test pins them, THEN THE Implementer SHALL follow Requirement 2 criterion 1.
-2. THE Redesign SHALL change no other Existing_Test, including the palette, contrast, moon, ghost, candle, key-count, Physics theme, label fit, Trade_UI stylesheet, Trade shell storage and Physics source scan tests, because the decisions of this spec keep each of them passing.
+2. THE Redesign SHALL change no other Existing_Test, including the palette, contrast, moon, ghost, candle, key-count, Physics theme, label fit, Trade_UI stylesheet, Trade shell storage and Physics source scan tests, because the decisions of this spec keep each of them passing. Changed in 5.4: the market select became a toggle and chips.
 3. THE task list SHALL name, before the work that could affect them, the tests that read Theme_CSS (the static test and the contrast test), the ghost tests, the candle tests, the shared key test, the Physics theme CSS test, the Trade_UI stylesheet test, the Trade shell test and the Physics source scan, so that each task states that these tests stay green.
 4. IF any task would change an Existing_Test other than the one named in criterion 1, THEN THE Implementer SHALL follow Requirement 2 criterion 1.
