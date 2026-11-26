@@ -504,7 +504,7 @@
     "review": "needs-review"
   },
   "trade.verdict.name.risk-of-account": {
-    "text": "অ্যাকাউন্টের ঝুঁকি",
+    "text": "স্টপে ক্ষতি",
     "review": "needs-review"
   },
   "trade.verdict.name.cost-of-target-profit": {
@@ -589,6 +589,34 @@
   },
   "trade.ladder.loss": {
     "text": "খরচের পরে ক্ষতি:",
+    "review": "needs-review"
+  },
+  "trade.checks.title": {
+    "text": "যাচাইয়ের তালিকা",
+    "review": "needs-review"
+  },
+  "trade.checks.value-percent": {
+    "text": "{value}% / {limit}%",
+    "review": "needs-review"
+  },
+  "trade.checks.value-r": {
+    "text": "{value}R / {limit}R",
+    "review": "needs-review"
+  },
+  "trade.checks.value-percent-hidden": {
+    "text": "{value} / {limit}%",
+    "review": "needs-review"
+  },
+  "trade.checks.value-r-hidden": {
+    "text": "{value} / {limit}R",
+    "review": "needs-review"
+  },
+  "trade.checks.pass": {
+    "text": "পাস",
+    "review": "needs-review"
+  },
+  "trade.checks.fail": {
+    "text": "ফেল",
     "review": "needs-review"
   },
   "trade.edge.win-rate": {

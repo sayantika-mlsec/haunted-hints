@@ -520,6 +520,28 @@
         "chatSessionId": "sess_9834af43-1112-48b9-8d59-6ae14893a29d",
         "timestamp": 1795681193981
       }
+    ],
+    "5.9 Checks list": [
+      {
+        "executionId": "01508544-571f-4a11-a1e5-61b8bdfd0d40",
+        "chatSessionId": "sess_047c916d-3f62-4e76-88df-047933f02a00",
+        "timestamp": 1795681306787
+      },
+      {
+        "executionId": "01508544-571f-4a11-a1e5-61b8bdfd0d40",
+        "chatSessionId": "sess_047c916d-3f62-4e76-88df-047933f02a00",
+        "timestamp": 1795681472443
+      },
+      {
+        "executionId": "24842c50-750a-43c7-97d3-b63d6dc9c9ac",
+        "chatSessionId": "sess_047c916d-3f62-4e76-88df-047933f02a00",
+        "timestamp": 1795681833061
+      },
+      {
+        "executionId": "24842c50-750a-43c7-97d3-b63d6dc9c9ac",
+        "chatSessionId": "sess_047c916d-3f62-4e76-88df-047933f02a00",
+        "timestamp": 1795682141232
+      }
     ]
   }
 }

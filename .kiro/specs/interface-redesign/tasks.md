@@ -257,7 +257,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 26.1_
 
-  - [ ] 5.9 Checks list
+  - [x] 5.9 Checks list
     - New `apps/trade-checker/ui/checks-list.tsx`: five rows named Position size (`size-of-account`), Loss at stop (`risk-of-account`), Reward after costs (`reward-multiple`), Costs vs 1R (`cost-of-risk`) and Costs vs target profit (`cost-of-target-profit`), each "value / limit" with a pass or fail mark in text. The Reward row value is the engine reward multiple after costs (`position.rMultiple`) and its limit is the user's own threshold. Uses the existing warning results unchanged. R figures follow the Bug A rule of 2.3.
     - Depends on 5.8.
     - Close: full suite green, typecheck clean.
