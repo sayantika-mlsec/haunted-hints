@@ -29,6 +29,7 @@ import { ASSUMPTIONS } from "../src/assumptions";
 import { WARNING_IDS } from "../src/trade-types";
 import { SimulatorPanel } from "./simulator-panel";
 import { SimStage } from "./sim-stage";
+import { SimFooter } from "./sim-footer";
 import { Sliders } from "./sliders";
 import { PROFILES } from "../fees/types";
 import { MarketToggle, US_PROFILE } from "./market-toggle";
@@ -288,6 +289,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 />
               </section>
             ) : null}
+            <SimFooter shown={tab === "simulate"} t={t} />
             <div className={off(tab === "learn")}>
               <LearnPanel
                 session={session}

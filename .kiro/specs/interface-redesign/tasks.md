@@ -278,7 +278,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 24.1, 25.1, 26.1, 26.2, 22.4_
 
-- [ ] 6. Trade checker Simulate tab
+- [x] 6. Trade checker Simulate tab
   - [x] 6.1 Simulate tab frame and existing inputs
     - Change `apps/trade-checker/ui/simulator-panel.tsx` and both Trade catalogues. Further files, each with its reason: `apps/trade-checker/ui/trade-app.tsx` (mounts the Stage block in the Stage slot and passes the tab to the Edge section); `apps/trade-checker/ui/edge-panel.tsx` (the win-rate box is rendered there except on the Simulate tab, so only one box exists); `apps/trade-checker/ui/trade-checker.css` (Stage block layout, no `order`, no `-reverse`); new `apps/trade-checker/ui/win-rate-field.tsx` (the one shared win-rate box), `sim-stage.tsx` (the Stage block) and `money-decimals.ts` (the money decimals constant, which exists in `src` only as a private constant and `src` is not changed). A note that win and loss sizes come from the Check tab. Trades per run, Check length, win rate, "Run again". Win size and Loss size shown in money (`netTargetProfit`, `netStopLoss`), with no R conversion on this tab. Runs shown as plain text, 2000 (`RUN_COUNT`), with no input. Validation, seed rule and compute-once rule unchanged. Controls disabled in learning mode. No change under `apps/trade-checker/src/`.
     - Tests that must stay green: the simulator UI test and the simulator form-state test. One test edit is allowed, in `tests/trade-checker/ui-simulator.test.tsx`, test "shows both errors when both inputs are invalid, then the result when they are fixed": the two errors and the later null check are now looked for in the Stage block (`.trade-sim-stage`) instead of `.trade-sim-section`, because the two inputs moved to the Stage. The expected count stays 2. No other assertion changes.
@@ -304,13 +304,13 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 29.3-29.7_
 
-  - [ ] 6.5 Simulate footer
+  - [x] 6.5 Simulate footer
     - The statement that every trade is assumed independent and the win rate never changes, the caution that real losses can cluster so real streaks can be longer, and "Not investment advice". No forecast claim, no advice wording. New `trade.*` keys.
     - Depends on 6.4.
     - Close: full suite green, typecheck clean.
     - _Requirements: 31.1-31.3_
 
-  - [ ] 6.6 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 6.6 Checkpoint - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 7. Sound and mute
   - Group 7 (sound) is optional.
