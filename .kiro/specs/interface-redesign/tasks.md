@@ -326,7 +326,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Run tests in PowerShell with a single-run command, never watch mode. Do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only. Do not save the text of the request that started this work in any repository file, and name no video or social channel.
     - Hand checks stay with the user (task 8) and are listed in each task that needs one.
 
-  - [ ] 9.1 Header on one row
+  - [x] 9.1 Header on one row
     - Change `skeleton/src/ui/shell.tsx`: add the optional `subtitle` prop, which wraps the `h1` and a subtitle line in one brand cell; with no `subtitle` the header children stay H1, NAV, DIV. Change `skeleton/shell.css`: at 1440px the brand cell, nav and toggles fit one row (brand does not grow, nav takes the free space and centres, toggles keep `margin-inline-start: auto`), with the existing wrap rules below that width. No `order`, no `-reverse`. Reason: the Reference_Images show one header row. No banned substring in `shell.tsx`.
     - Tests that must stay green: the Shell test (`ui-shell.test.tsx`), `ui-shell-css.test.ts`, `shell-svg.test.tsx`, `ui-entry.test.ts`, `ui-keys.test.ts`, the shared UI source scan.
     - Appearance-only tests that may change: none.

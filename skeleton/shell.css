@@ -30,9 +30,29 @@
 .hh-shell__title {
   margin: 0;
 }
+.hh-shell__brand {
+  flex: 0 0 auto;
+}
+.hh-shell__subtitle {
+  margin: 0;
+}
 .hh-shell__nav {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/* Wide windows: brand, nav and toggles share one row. The nav takes the free space and centres. */
+@media (min-width: 90rem) {
+  .hh-shell__header {
+    flex-wrap: nowrap;
+  }
+  .hh-shell__nav {
+    display: flex;
+    justify-content: center;
+  }
+  .hh-shell__toggles {
+    flex: 0 0 auto;
+  }
 }
 .hh-shell__toggles {
   display: flex;

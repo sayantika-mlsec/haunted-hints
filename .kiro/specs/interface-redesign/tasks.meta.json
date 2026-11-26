@@ -660,6 +660,18 @@
         "chatSessionId": "sess_940cd7d2-e707-4043-ae7f-bd586452feab",
         "timestamp": 1795701277842
       }
+    ],
+    "9.1 Header on one row": [
+      {
+        "executionId": "ea9a9c1f-8633-46bf-a2f0-1dc948cef4b0",
+        "chatSessionId": "sess_7602612b-a26f-487a-9345-ec7d028f6e52",
+        "timestamp": 1795713275992
+      },
+      {
+        "executionId": "ea9a9c1f-8633-46bf-a2f0-1dc948cef4b0",
+        "chatSessionId": "sess_7602612b-a26f-487a-9345-ec7d028f6e52",
+        "timestamp": 1795713388758
+      }
     ]
   }
 }

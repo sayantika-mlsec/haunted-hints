@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 export interface ShellProps {
   /** Content of the single h1 (the app name). The h1 carries the pumpkin class. */
   title: ReactNode;
+  /** Optional line under the app name. When set, the h1 and this line share one brand cell. */
+  subtitle?: ReactNode;
   /** Progress strip or tabs. */
   nav?: ReactNode;
   /** Switches at the end of the Header row (language toggle, then an app button). */
@@ -21,11 +23,18 @@ export interface ShellProps {
 }
 
 // Mounted inside AppRoot, which stays the single root element and sets lang.
-export function Shell({ title, nav, toggles, stage, card, stageLabel, cardLabel, navLabel, house }: ShellProps) {
+export function Shell({ title, subtitle, nav, toggles, stage, card, stageLabel, cardLabel, navLabel, house }: ShellProps) {
   return (
     <div className="hh-shell">
       <header className="hh-shell__header">
-        <h1 className="hh-pumpkin hh-shell__title">{title}</h1>
+        {subtitle ? (
+          <div className="hh-shell__brand">
+            <h1 className="hh-pumpkin hh-shell__title">{title}</h1>
+            <p className="hh-shell__subtitle">{subtitle}</p>
+          </div>
+        ) : (
+          <h1 className="hh-pumpkin hh-shell__title">{title}</h1>
+        )}
         {nav ? (
           <nav className="hh-shell__nav" aria-label={navLabel}>
             {nav}
