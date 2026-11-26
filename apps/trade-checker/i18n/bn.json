@@ -1026,5 +1026,21 @@
   "trade.sim.assumption-win-rate-step": {
     "text": "জেতার হার 0.01%-এর ধাপে ধরা হয়। এর পরের অঙ্কগুলো ধরা হয় না।",
     "review": "needs-review"
+  },
+  "trade.sim.stage.note": {
+    "text": "জেতার আকার ও ক্ষতির আকার যাচাই ট্যাব থেকে আসে। দুটিতেই খরচ ধরা আছে।",
+    "review": "needs-review"
+  },
+  "trade.sim.stage.win-size": {
+    "text": "জেতার আকার",
+    "review": "needs-review"
+  },
+  "trade.sim.stage.loss-size": {
+    "text": "ক্ষতির আকার",
+    "review": "needs-review"
+  },
+  "trade.sim.stage.runs": {
+    "text": "সিমুলেশনের সংখ্যা",
+    "review": "needs-review"
   }
 }

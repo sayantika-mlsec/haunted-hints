@@ -279,9 +279,9 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - _Requirements: 24.1, 25.1, 26.1, 26.2, 22.4_
 
 - [ ] 6. Trade checker Simulate tab
-  - [ ] 6.1 Simulate tab frame and existing inputs
-    - Change `apps/trade-checker/ui/simulator-panel.tsx` and both Trade catalogues. A note that win and loss sizes come from the Check tab. Trades per run, Check length, win rate, "Run again". Win size and Loss size shown in money (`netTargetProfit`, `netStopLoss`), with no R conversion on this tab. Runs shown as plain text, 2000 (`RUN_COUNT`), with no input. Validation, seed rule and compute-once rule unchanged. Controls disabled in learning mode. No change under `apps/trade-checker/src/`.
-    - Tests that must stay green: the simulator UI test and the simulator form-state test.
+  - [x] 6.1 Simulate tab frame and existing inputs
+    - Change `apps/trade-checker/ui/simulator-panel.tsx` and both Trade catalogues. Further files, each with its reason: `apps/trade-checker/ui/trade-app.tsx` (mounts the Stage block in the Stage slot and passes the tab to the Edge section); `apps/trade-checker/ui/edge-panel.tsx` (the win-rate box is rendered there except on the Simulate tab, so only one box exists); `apps/trade-checker/ui/trade-checker.css` (Stage block layout, no `order`, no `-reverse`); new `apps/trade-checker/ui/win-rate-field.tsx` (the one shared win-rate box), `sim-stage.tsx` (the Stage block) and `money-decimals.ts` (the money decimals constant, which exists in `src` only as a private constant and `src` is not changed). A note that win and loss sizes come from the Check tab. Trades per run, Check length, win rate, "Run again". Win size and Loss size shown in money (`netTargetProfit`, `netStopLoss`), with no R conversion on this tab. Runs shown as plain text, 2000 (`RUN_COUNT`), with no input. Validation, seed rule and compute-once rule unchanged. Controls disabled in learning mode. No change under `apps/trade-checker/src/`.
+    - Tests that must stay green: the simulator UI test and the simulator form-state test. One test edit is allowed, in `tests/trade-checker/ui-simulator.test.tsx`, test "shows both errors when both inputs are invalid, then the result when they are fixed": the two errors and the later null check are now looked for in the Stage block (`.trade-sim-stage`) instead of `.trade-sim-section`, because the two inputs moved to the Stage. The expected count stays 2. No other assertion changes.
     - Depends on 5.10.
     - Close: full suite green, typecheck clean.
     - _Requirements: 28.1-28.6_
@@ -354,6 +354,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
 - Bug A and Bug B come right after group 1. The tile, ladder and checks outputs reuse the hidden-answer guard from 2.5 and the Bug A rule from 2.3.
 - Fix locations: Bug A logic in Trade_Logic as a pure flag; Bug A hiding and verdict text in Trade_UI; Bug B entirely in Trade_UI.
 - Task 5.11 sets the Check card order (verdict and tombstones, tiles, ladder next to checks list, then the existing sections). It may edit the DOM-order assertion in `tests/trade-checker/ui-example-a11y.test.tsx`, which is a second exception to the rule above, for order and section count only.
+- Task 6.1 moves the two simulator inputs, Run again and the win-rate box into the Simulate Stage. It may edit `tests/trade-checker/ui-simulator.test.tsx`, test "shows both errors when both inputs are invalid, then the result when they are fixed", for where the two errors are looked for (the Stage block instead of the simulator section), which is a third exception to the rule above. It also changes `trade-app.tsx`, `edge-panel.tsx` and `trade-checker.css`, and adds `win-rate-field.tsx`, `sim-stage.tsx` and `money-decimals.ts`. The win-rate box exists once at a time: in the Edge section on the Check and Learn tabs, in the Stage on the Simulate tab.
 - The tabs, tiles, ladder, checks list, histogram and Details_Buttons are app-local in the Trade app and are not exported from `skeleton/react`.
 
 ## Task Dependency Graph

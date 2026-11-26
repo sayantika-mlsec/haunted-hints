@@ -75,6 +75,12 @@ function section(): Element {
   return found;
 }
 
+function stage(): Element {
+  const found = document.querySelector(".trade-sim-stage");
+  if (found === null) throw new Error("no simulator stage");
+  return found;
+}
+
 const resultsText = (): string => document.querySelector(".trade-sim-results")?.textContent ?? "";
 const resultNumbers = (): string[] => resultsText().match(/[0-9]+(?:\.[0-9]+)?/g)?.sort() ?? [];
 const runAgain = (): HTMLButtonElement => mustButton(text("trade.sim.run-again"));
@@ -249,11 +255,11 @@ describe("Simulator inputs", () => {
     edit("trade.edge.win-rate", "50");
     edit("trade.sim.field.trades", "2.5");
     edit("trade.sim.field.streak", "0");
-    expect(section().querySelectorAll(".trade-field-error")).toHaveLength(2);
+    expect(stage().querySelectorAll(".trade-field-error")).toHaveLength(2);
     expect(document.querySelector(".trade-sim-results")).toBeNull();
     edit("trade.sim.field.trades", "100");
     edit("trade.sim.field.streak", "5");
-    expect(section().querySelector(".trade-field-error")).toBeNull();
+    expect(stage().querySelector(".trade-field-error")).toBeNull();
     expect(document.querySelector(".trade-sim-results")).not.toBeNull();
   });
 });

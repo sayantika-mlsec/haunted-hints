@@ -28,6 +28,7 @@ import { fillTemplate } from "../src/learn/templates";
 import { ASSUMPTIONS } from "../src/assumptions";
 import { WARNING_IDS } from "../src/trade-types";
 import { SimulatorPanel } from "./simulator-panel";
+import { SimStage } from "./sim-stage";
 import { Sliders } from "./sliders";
 import { PROFILES } from "../fees/types";
 import { MarketToggle, US_PROFILE } from "./market-toggle";
@@ -85,6 +86,8 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
   const stopTooTight =
     analysis.kind === "ready" && isStopTooTight(analysis.position.atStop.roundTripTotal, analysis.position.priceRisk);
 
+  const winRateError =
+    analysis.kind === "ready" && analysis.winRateError !== null ? t(ruleKey(analysis.winRateError.code)) : null;
   const check = tab === "check";
   const cardOff = (own: boolean, base: string): string => (own ? base : base + " trade-tab-off");
   return (
@@ -146,6 +149,21 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 }}
               />
             </div>
+            {analysis.kind === "ready" ? (
+              <SimStage
+                analysis={analysis}
+                winRateText={form.winRate}
+                winRateError={winRateError}
+                tradesText={form.simTrades}
+                streakText={form.simStreak}
+                dispatch={dispatch}
+                disabled={started}
+                currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                fmt={fmt}
+                t={t}
+                shown={tab === "simulate"}
+              />
+            ) : null}
           </>
         }
         card={
@@ -240,11 +258,12 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 <h2 id="trade-edge-title">{t("trade.app.section.edge")}</h2>
                 <EdgePanel
                   winRateText={form.winRate}
-                  winRateError={analysis.winRateError === null ? null : t(ruleKey(analysis.winRateError.code))}
+                  winRateError={winRateError}
                   edge={analysis.edge}
                   currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
                   dispatch={dispatch}
                   disabled={started}
+                  showWinRate={tab !== "simulate"}
                   fmt={fmt}
                   t={t}
                 />

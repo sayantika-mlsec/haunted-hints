@@ -324,13 +324,24 @@
   color: var(--hh-color-text);
 }
 
-.trade-sim {
+.trade-sim,
+.trade-sim-stage {
   display: flex;
   flex-direction: column;
   gap: var(--hh-space-unit);
 }
 
-.trade-sim button {
+.trade-sim-fact {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-sim-fact-value {
+  font-weight: bold;
+}
+
+.trade-sim button,
+.trade-sim-stage button {
   align-self: flex-start;
   background: var(--hh-color-secondary);
   color: var(--hh-color-on-secondary);
@@ -341,7 +352,8 @@
   cursor: pointer;
 }
 
-.trade-sim button:disabled {
+.trade-sim button:disabled,
+.trade-sim-stage button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }

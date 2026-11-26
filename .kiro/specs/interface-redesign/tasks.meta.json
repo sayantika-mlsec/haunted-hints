@@ -573,6 +573,18 @@
         "chatSessionId": "sess_4900869c-a147-4d0e-b42f-f9b7e7e0ec9e",
         "timestamp": 1795683039514
       }
+    ],
+    "6.1 Simulate tab frame and existing inputs": [
+      {
+        "executionId": "10738c69-1df9-4516-a20f-9edad5de7189",
+        "chatSessionId": "sess_347848c1-595e-4b67-9e2e-15a75c2f9d8a",
+        "timestamp": 1795692387542
+      },
+      {
+        "executionId": "10738c69-1df9-4516-a20f-9edad5de7189",
+        "chatSessionId": "sess_347848c1-595e-4b67-9e2e-15a75c2f9d8a",
+        "timestamp": 1795692760683
+      }
     ]
   }
 }

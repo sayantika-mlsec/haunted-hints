@@ -1,6 +1,6 @@
 import type { Dispatch, ReactNode } from "react";
 import type { EdgeState } from "../src/edge";
-import { NumberField } from "./fields";
+import { WinRateField } from "./win-rate-field";
 import { splitSign } from "./display";
 import type { Formatter } from "./display";
 import { symbolFor } from "./hidden-answer";
@@ -15,11 +15,16 @@ export interface EdgePanelProps {
   readonly dispatch: Dispatch<FormAction>;
   /** true while a learning problem has started */
   readonly disabled?: boolean;
+  /** false when the win-rate box is shown elsewhere (the Simulate Stage). Default true. */
+  readonly showWinRate?: boolean;
   readonly fmt: Formatter;
   readonly t: (key: string) => string;
 }
 
-/** The only place the win-rate input lives. Shows the edge once a valid win rate is typed. */
+/**
+ * Shows the edge once a valid win rate is typed. The win-rate box is rendered here unless
+ * showWinRate is false, which the app sets on the Simulate tab, where the one box is in the Stage.
+ */
 export function EdgePanel({
   winRateText,
   winRateError,
@@ -27,6 +32,7 @@ export function EdgePanel({
   currencySymbol,
   dispatch,
   disabled,
+  showWinRate = true,
   fmt,
   t,
 }: EdgePanelProps): ReactNode {
@@ -35,15 +41,9 @@ export function EdgePanel({
   const symbol = symbolFor(edgeText, currencySymbol, t);
   return (
     <div className="trade-edge">
-      <NumberField
-        label={t("trade.edge.win-rate")}
-        value={winRateText}
-        error={winRateError}
-        disabled={disabled}
-        onChange={(text) => {
-          dispatch({ type: "edit", field: "winRate", text });
-        }}
-      />
+      {showWinRate ? (
+        <WinRateField winRateText={winRateText} winRateError={winRateError} dispatch={dispatch} disabled={disabled} t={t} />
+      ) : null}
       {winRateError !== null ? null : edge.status === "empty" ? (
         <p className="trade-edge-prompt">{t("trade.edge.prompt")}</p>
       ) : (

@@ -255,5 +255,9 @@
   "trade.sim.runs-note": "The results come from {runs} simulated runs. The same numbers give the same result until you run again. The result is an estimate, not a forecast.",
   "trade.sim.assumption-independent": "Each trade is treated as independent. A loss does not change the chance that the next trade wins. Real trades may not behave this way.",
   "trade.sim.assumption-fixed-size": "Every trade ends at the target or at the stop, and every trade has the same size. A loss is the loss at the stop, after costs. The size does not change after wins or losses.",
-  "trade.sim.assumption-win-rate-step": "The win rate is used in steps of 0.01%. Any digits after that are ignored."
+  "trade.sim.assumption-win-rate-step": "The win rate is used in steps of 0.01%. Any digits after that are ignored.",
+  "trade.sim.stage.note": "Win size and loss size come from the Check tab. Both include costs.",
+  "trade.sim.stage.win-size": "Win size",
+  "trade.sim.stage.loss-size": "Loss size",
+  "trade.sim.stage.runs": "Runs"
 }

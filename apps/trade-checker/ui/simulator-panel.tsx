@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import type { Dispatch, ReactNode } from "react";
-import { Button } from "skeleton/react";
 import { displayNumber } from "skeleton";
 import type { ReadyAnalysis } from "../src/learn/run-entries";
 import { fillTemplate } from "../src/learn/templates";
@@ -13,7 +12,6 @@ import { validateSimInput } from "../src/simulator/validate";
 import type { SimError } from "../src/simulator/validate";
 import { winBasisPoints } from "../src/simulator/win-rate";
 import type { Formatter } from "./display";
-import { NumberField } from "./fields";
 import type { FormAction } from "./form-state";
 import { readCount } from "./sim-inputs";
 
@@ -38,15 +36,21 @@ interface SimulatorResultsProps extends SimulatorPanelProps {
 /** Shows the prompt until the edge is ready, then the simulator. */
 export function SimulatorPanel(props: SimulatorPanelProps): ReactNode {
   const { analysis, t } = props;
-  const winRate = analysis.trade.winRate;
-  const edgeReady = analysis.edge.status === "ok" && analysis.winRateError === null;
-  if (!edgeReady || winRate === null) {
+  const winRate = readyWinRate(analysis);
+  if (winRate === null) {
     return <p className="trade-sim-prompt">{t("trade.sim.prompt")}</p>;
   }
   return <SimulatorResults {...props} winRate={winRate} />;
 }
 
-function errorText(
+/** The checked win rate in percent, or null until the edge is ready. The Stage and the Card share this test. */
+export function readyWinRate(analysis: ReadyAnalysis): number | null {
+  const edgeReady = analysis.edge.status === "ok" && analysis.winRateError === null;
+  return edgeReady ? analysis.trade.winRate : null;
+}
+
+/** The translated message for one simulator input error, or null. Used by the Stage, where the inputs are. */
+export function errorText(
   errors: readonly SimError[],
   code: SimError["code"],
   t: (key: string) => string,
@@ -63,8 +67,6 @@ export function SimulatorResults({
   tradesText,
   streakText,
   seedCounter,
-  dispatch,
-  disabled,
   currencySymbol,
   fmt,
   t,
@@ -123,32 +125,6 @@ export function SimulatorResults({
   return (
     <div className="trade-sim">
       <p>{t("trade.sim.intro")}</p>
-      <NumberField
-        label={t("trade.sim.field.trades")}
-        value={tradesText}
-        error={errorText(errors, "sim:trades-invalid", t)}
-        disabled={disabled}
-        onChange={(text) => {
-          dispatch({ type: "edit", field: "simTrades", text });
-        }}
-      />
-      <NumberField
-        label={t("trade.sim.field.streak")}
-        value={streakText}
-        error={errorText(errors, "sim:streak-invalid", t)}
-        disabled={disabled}
-        onChange={(text) => {
-          dispatch({ type: "edit", field: "simStreak", text });
-        }}
-      />
-      <Button
-        disabled={disabled}
-        onClick={() => {
-          dispatch({ type: "run-again" });
-        }}
-      >
-        {t("trade.sim.run-again")}
-      </Button>
       {results}
       <p>{t("trade.sim.assumption-independent")}</p>
       <p>{t("trade.sim.assumption-fixed-size")}</p>
