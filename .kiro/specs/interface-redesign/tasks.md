@@ -251,7 +251,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 25.1-25.5, 33.5_
 
-  - [ ] 5.8 Price ladder
+  - [x] 5.8 Price ladder
     - New `apps/trade-checker/ui/price-ladder.tsx`. Target, break-even, buy and stop in price order with profit or loss after costs. Reads existing fields only. Same hidden-answer guard as 2.5.
     - Depends on 5.7.
     - Close: full suite green, typecheck clean.

@@ -21,14 +21,14 @@ export function costPercentOfR(costAtStop: number, priceRisk: number): number {
   return (costAtStop / priceRisk) * 100;
 }
 
-interface MoneyProps {
+export interface MoneyProps {
   readonly text: string;
   readonly currencySymbol: string;
   readonly t: (key: string) => string;
 }
 
 /** A money figure: the currency symbol is left out while the value is the hidden-answer placeholder. */
-function Money({ text, currencySymbol, t }: MoneyProps): ReactNode {
+export function Money({ text, currencySymbol, t }: MoneyProps): ReactNode {
   return (
     <>
       {symbolFor(text, currencySymbol, t) !== "" ? <span className="trade-currency">{currencySymbol}</span> : null}

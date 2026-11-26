@@ -563,6 +563,34 @@
     "text": "ক্রয়মূল্যের দ্বিগুণ পর্যন্ত কোনো ব্রেক-ইভেন দাম পাওয়া যায়নি।",
     "review": "needs-review"
   },
+  "trade.ladder.title": {
+    "text": "দামের সিঁড়ি",
+    "review": "needs-review"
+  },
+  "trade.ladder.target": {
+    "text": "টার্গেট",
+    "review": "needs-review"
+  },
+  "trade.ladder.break-even": {
+    "text": "ব্রেক-ইভেন",
+    "review": "needs-review"
+  },
+  "trade.ladder.buy": {
+    "text": "ক্রয়মূল্য",
+    "review": "needs-review"
+  },
+  "trade.ladder.stop": {
+    "text": "স্টপ",
+    "review": "needs-review"
+  },
+  "trade.ladder.profit": {
+    "text": "খরচের পরে লাভ:",
+    "review": "needs-review"
+  },
+  "trade.ladder.loss": {
+    "text": "খরচের পরে ক্ষতি:",
+    "review": "needs-review"
+  },
   "trade.edge.win-rate": {
     "text": "জেতার হার (%)",
     "review": "needs-review"
