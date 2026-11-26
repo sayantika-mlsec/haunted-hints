@@ -52,4 +52,22 @@ describe("Bug A: stop too tight", () => {
     // The R-multiple row (here 4882.04, unlabelled by "R" after the number) is hidden too.
     expect(page).not.toContain(text("trade.output.r-multiple"));
   });
+
+  it("shows no percent tile and no '% of 1R' on the Check card", () => {
+    render(<TradeApp applyTitle={vi.fn()} />);
+    setMarket("india-stock-delivery");
+    edit("trade.field.account", "500000");
+    edit("trade.field.buy-price", "500");
+    edit("trade.field.stop", "499.99");
+    edit("trade.field.target", "550");
+    edit("trade.field.shares-override", "");
+    edit("trade.field.risk-percent", "1");
+
+    // The tiles are mounted, but the cost tile has no percent line.
+    expect(document.querySelector(".trade-tile-cost")).not.toBeNull();
+    expect(document.querySelector(".trade-tile-percent")).toBeNull();
+    const card = document.querySelector(".hh-shell__card");
+    expect(card).not.toBeNull();
+    expect(card?.textContent).not.toContain("% of 1R");
+  });
 });

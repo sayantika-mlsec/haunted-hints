@@ -208,7 +208,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
 
   - [x] 4.11 Checkpoint - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 5. Trade checker tabs and Check tab
+- [x] 5. Trade checker tabs and Check tab
   - [x] 5.1 Add pure helpers for the stop and target hints
     - New Trade_Logic functions in `apps/trade-checker/src/`: percent of the buy price that the stop is below, and the reward in R above the buy price. No sentence-like string. Hand-worked test, for example buy 500 and stop 490 gives 2%.
     - Close: full suite green, typecheck clean.
@@ -269,7 +269,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 23.1, 26.5, 26.6, 27.1-27.3_
 
-  - [ ] 5.11 Mount the tiles, price ladder and checks list
+  - [x] 5.11 Mount the tiles, price ladder and checks list
     - Change `apps/trade-checker/ui/trade-app.tsx` (and `trade-checker.css` only for the layout of the ladder next to the checks list; no `order`, no `-reverse`). The Check card reads in DOM order: (1) verdict line and tombstones, (2) the four tiles of 5.7, (3) the price ladder of 5.8 next to the checks list of 5.9, (4) the existing results list, charges (with the 5.10 button), break-even, edge, learn, notes, assumptions. Only the order and the number of sections change; no number, formula, warning, rule or text changes.
     - The tiles get `stopTooTight` from the existing isStopTooTight result, the same value that hides the reward-multiple check in the verdict. They get the same `fmt` and `currencySymbol` as the results list, so learning mode hides the tile figures the same way. Do not hard-code either. Add one test: a stop too tight shows no percent tile and no '% of 1R' anywhere on the Check card.
     - Test edits allowed, each with its reason: `tests/trade-checker/ui-example-a11y.test.tsx`, the DOM-order assertion "lays the nine sections out in DOM order": the warnings section now comes before the outputs, and the tiles, ladder and checks list are new sections, so the list of selectors and its count change. Any other test that pins the card order: stop first, name the test and the assertion, and wait for the user's answer. No other assertion changes.

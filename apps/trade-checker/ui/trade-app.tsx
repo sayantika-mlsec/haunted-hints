@@ -32,6 +32,9 @@ import { Sliders } from "./sliders";
 import { PROFILES } from "../fees/types";
 import { MarketToggle, US_PROFILE } from "./market-toggle";
 import { TradeFooter } from "./trade-footer";
+import { Tiles } from "./tiles";
+import { PriceLadder } from "./price-ladder";
+import { ChecksList } from "./checks-list";
 import { Tabs } from "./tabs";
 import type { TabId } from "./tabs";
 
@@ -155,6 +158,38 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
               </ul>
             ) : null}
             {analysis.kind === "ready" ? (
+              <section className={cardOff(check, "trade-warnings-section")} aria-labelledby="trade-warnings-title">
+                <h2 id="trade-warnings-title">{t("trade.app.section.warnings")}</h2>
+                <WarningsPanel warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} t={t} />
+              </section>
+            ) : null}
+            {analysis.kind === "ready" ? (
+              <div className={cardOff(check, "trade-overview")}>
+                <Tiles
+                  position={analysis.position}
+                  breakEven={analysis.breakEven}
+                  buyPrice={analysis.trade.buyPrice}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  fmt={fmt}
+                  stopTooTight={stopTooTight}
+                  t={t}
+                />
+                <div className="trade-ladder-checks">
+                  <PriceLadder
+                    position={analysis.position}
+                    breakEven={analysis.breakEven}
+                    buyPrice={analysis.trade.buyPrice}
+                    target={analysis.trade.target}
+                    stop={analysis.trade.stop}
+                    currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                    fmt={fmt}
+                    t={t}
+                  />
+                  <ChecksList warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} t={t} />
+                </div>
+              </div>
+            ) : null}
+            {analysis.kind === "ready" ? (
               <section className={cardOff(check, "trade-outputs")} aria-labelledby="trade-outputs-title">
                 <h2 id="trade-outputs-title">{t("trade.app.section.outputs")}</h2>
                 <OutputsPanel
@@ -198,12 +233,6 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                   fmt={fmt}
                   t={t}
                 />
-              </section>
-            ) : null}
-            {analysis.kind === "ready" ? (
-              <section className={cardOff(check, "trade-warnings-section")} aria-labelledby="trade-warnings-title">
-                <h2 id="trade-warnings-title">{t("trade.app.section.warnings")}</h2>
-                <WarningsPanel warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} t={t} />
               </section>
             ) : null}
             {analysis.kind === "ready" ? (
