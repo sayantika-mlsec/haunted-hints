@@ -163,6 +163,30 @@
     "text": "টানা লোকসানের অনুকরণ",
     "review": "needs-review"
   },
+  "trade.market-toggle.label": {
+    "text": "বাজারের দেশ",
+    "review": "needs-review"
+  },
+  "trade.market-toggle.us": {
+    "text": "মার্কিন $",
+    "review": "needs-review"
+  },
+  "trade.market-toggle.india": {
+    "text": "ভারত ₹",
+    "review": "needs-review"
+  },
+  "trade.market-toggle.instrument-label": {
+    "text": "ইনস্ট্রুমেন্টের ধরন",
+    "review": "needs-review"
+  },
+  "trade.market-toggle.stock": {
+    "text": "স্টক",
+    "review": "needs-review"
+  },
+  "trade.market-toggle.etf": {
+    "text": "ইটিএফ",
+    "review": "needs-review"
+  },
   "trade.app.section.notes": {
     "text": "টীকা",
     "review": "needs-review"

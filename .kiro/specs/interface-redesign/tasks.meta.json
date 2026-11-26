@@ -368,6 +368,28 @@
         "chatSessionId": "sess_4d2a65a5-0d2c-47bb-9933-afd19bcfb37b",
         "timestamp": 1795673810904
       }
+    ],
+    "5.3 Market toggle and instrument chips mapped to the three engine profiles": [
+      {
+        "executionId": "339509a2-edbb-4548-a30f-d342641bb588",
+        "chatSessionId": "sess_c04b1150-4ce4-498e-b0d7-3d3cc52e139e",
+        "timestamp": 1795674413630
+      },
+      {
+        "executionId": "339509a2-edbb-4548-a30f-d342641bb588",
+        "chatSessionId": "sess_c04b1150-4ce4-498e-b0d7-3d3cc52e139e",
+        "timestamp": 1795674537963
+      },
+      {
+        "executionId": "3c115fe1-ca49-434f-85dd-e28fe97b3ec7",
+        "chatSessionId": "sess_c04b1150-4ce4-498e-b0d7-3d3cc52e139e",
+        "timestamp": 1795674552893
+      },
+      {
+        "executionId": "3c115fe1-ca49-434f-85dd-e28fe97b3ec7",
+        "chatSessionId": "sess_c04b1150-4ce4-498e-b0d7-3d3cc52e139e",
+        "timestamp": 1795674720187
+      }
     ]
   }
 }

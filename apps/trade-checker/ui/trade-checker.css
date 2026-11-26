@@ -318,6 +318,24 @@
   border-bottom: calc(var(--hh-border-width) * 3) double var(--hh-color-on-primary);
 }
 
+.trade-market-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hh-space-unit);
+}
+
+.trade-market-button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Selected market or chip: bold text, a thicker border and a check mark, not colour alone. */
+.trade-market-active {
+  font-weight: bold;
+  border-width: calc(var(--hh-border-width) * 3);
+  border-style: double;
+}
+
 .trade-learn-section .hh-form {
   align-items: flex-end;
 }

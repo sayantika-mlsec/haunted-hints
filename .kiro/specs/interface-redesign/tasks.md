@@ -219,7 +219,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 3.10, 22.1, 22.2, 32.1-32.6_
 
-  - [ ] 5.3 Market toggle and instrument chips mapped to the three engine profiles
+  - [x] 5.3 Market toggle and instrument chips mapped to the three engine profiles
     - New app-local `apps/trade-checker/ui/market-toggle.tsx`. US $ selects `us-stock-etf`. India ₹ shows a Stock chip and an ETF chip that select `india-stock-delivery` and `india-etf-delivery`. Add no profile to the engine. Test the mapping for all three ids. New `trade.*` keys.
     - Depends on 5.2.
     - Close: full suite green, typecheck clean.
