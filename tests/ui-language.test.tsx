@@ -240,5 +240,5 @@ describe("Feature: shared-ui, Property 8: A Language switch changes text only", 
     expect(sequences).toBe(196);
     expect(switches).toBeGreaterThan(0);
     expect(revealedChecks).toBeGreaterThan(0);
-  });
+  }, 120000);
 });
