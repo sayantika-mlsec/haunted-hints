@@ -511,6 +511,60 @@
 .trade-sim-stones .trade-tombstone::after {
   display: none;
 }
+/* Streak histogram. Bars are told apart by height and by their labels, never by colour alone. No motion. */
+.trade-histogram {
+  margin-block: calc(var(--hh-space-unit) * 2);
+  padding: calc(var(--hh-space-unit) * 2);
+  background: var(--hh-color-surface);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+}
+.trade-histogram-title {
+  margin: 0 0 var(--hh-space-unit);
+  font-size: 1rem;
+  color: var(--hh-color-muted-text);
+}
+.trade-histogram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.trade-histogram-base {
+  stroke: var(--hh-color-border);
+  stroke-width: 1;
+}
+.trade-histogram-bar {
+  fill: var(--hh-color-border);
+}
+.trade-histogram-bar-top {
+  fill: var(--hh-color-primary);
+}
+.trade-histogram-tick,
+.trade-histogram-axis,
+.trade-histogram-note {
+  font-size: 11px;
+  fill: var(--hh-color-muted-text);
+}
+.trade-histogram-tick,
+.trade-histogram-axis,
+.trade-histogram-note-middle {
+  text-anchor: middle;
+}
+.trade-histogram-note-start {
+  text-anchor: start;
+}
+.trade-histogram-note-end {
+  text-anchor: end;
+}
+.trade-histogram-note {
+  fill: var(--hh-color-primary);
+}
+.trade-histogram-summary,
+.trade-histogram-hidden {
+  margin: var(--hh-space-unit) 0 0;
+  font-size: 0.9rem;
+  color: var(--hh-color-muted-text);
+}
 .trade-sim-stones-more {
   margin: var(--hh-space-unit) 0 0;
   font-size: 0.9rem;

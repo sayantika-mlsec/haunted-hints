@@ -1050,5 +1050,33 @@
   "trade.sim.stones-more": {
     "text": "আরও +{more}",
     "review": "needs-review"
+  },
+  "trade.histogram.title": {
+    "text": "প্রতি রানে সবচেয়ে লম্বা টানা ক্ষতি",
+    "review": "needs-review"
+  },
+  "trade.histogram.name": {
+    "text": "{runs}টি সিমুলেশন রানের প্রতিটিতে সবচেয়ে লম্বা টানা ক্ষতির বার চার্ট। বারের উচ্চতা রানের সংখ্যা। নিচের লেখায় তথ্যের সারাংশ আছে।",
+    "review": "needs-review"
+  },
+  "trade.histogram.summary": {
+    "text": "{runs}টি সিমুলেশন রান। সবচেয়ে লম্বা টানা ক্ষতি ছিল {low} থেকে {high} ট্রেডের মধ্যে। সবচেয়ে বেশি দেখা গেছে {label} ট্রেড, {count}টি রানে।",
+    "review": "needs-review"
+  },
+  "trade.histogram.summary-single": {
+    "text": "{runs}টি সিমুলেশন রান। প্রতিটি রানে সবচেয়ে লম্বা টানা ক্ষতি ছিল {value} ট্রেড।",
+    "review": "needs-review"
+  },
+  "trade.histogram.most-common": {
+    "text": "{label} সবচেয়ে বেশি: {count}টি রান",
+    "review": "needs-review"
+  },
+  "trade.histogram.range": {
+    "text": "{from}-{to}",
+    "review": "needs-review"
+  },
+  "trade.histogram.axis": {
+    "text": "সবচেয়ে লম্বা টানা ক্ষতি (ট্রেডে)",
+    "review": "needs-review"
   }
 }

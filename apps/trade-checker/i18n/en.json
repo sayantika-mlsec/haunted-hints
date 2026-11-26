@@ -261,5 +261,12 @@
   "trade.sim.stage.loss-size": "Loss size",
   "trade.sim.stage.runs": "Runs",
   "trade.sim.verdict": "Longest losing streak in a typical run: {streak}. Trades in each run: {trades}.",
-  "trade.sim.stones-more": "+{more} more"
+  "trade.sim.stones-more": "+{more} more",
+  "trade.histogram.title": "Longest losing streak per run",
+  "trade.histogram.name": "Bar chart of the longest losing streak in each of {runs} simulated runs. Bar height is the number of runs. The text below summarises the data.",
+  "trade.histogram.summary": "{runs} simulated runs. The longest losing streak was between {low} and {high} trades. The most common length is {label} trades, in {count} runs.",
+  "trade.histogram.summary-single": "{runs} simulated runs. Every run had a longest losing streak of {value} trades.",
+  "trade.histogram.most-common": "{label} is the most common: {count} runs",
+  "trade.histogram.range": "{from}-{to}",
+  "trade.histogram.axis": "Longest losing streak, in trades"
 }
