@@ -354,7 +354,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 45.1-45.4, 46.1-46.4, 46.9, 46.10, 14.4, 69.8_
 
-  - [ ] 9.4 Richer scenery, including the Physics house
+  - [x] 9.4 Richer scenery, including the Physics house
     - Change `skeleton/shell.css` only: dead trees on both sides, tilted gravestones with RIP drawn as shapes (no `<text>` element), iron fence, several glowing pumpkins, the drifting fog, and the haunted house with lit windows for Physics only. Soft glows and fuller colour are allowed for the Scene_Strip images. Keep the image names that `shell-svg.test.tsx` looks for. Parts stay whole or fade out softly at both edges from 360px to 1400px. If RIP cannot be drawn as readable shapes, stop and report under Requirement 2 criterion 1; do not add a `<text>` element.
     - Tests that must stay green: `shell-svg.test.tsx`, `ui-shell-css.test.ts`, the Shell test, the reduced-motion checks.
     - Appearance-only tests that may change: none.

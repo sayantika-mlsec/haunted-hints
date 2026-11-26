@@ -696,6 +696,18 @@
         "chatSessionId": "sess_4b113c94-e33f-4e37-8759-ae76665c3835",
         "timestamp": 1795715202891
       }
+    ],
+    "9.4 Richer scenery, including the Physics house": [
+      {
+        "executionId": "dbb2a183-4823-47e6-84a7-49b5f9a318ee",
+        "chatSessionId": "sess_8dfaf8e4-4188-4dd2-a90e-48b329812b73",
+        "timestamp": 1795715322897
+      },
+      {
+        "executionId": "dbb2a183-4823-47e6-84a7-49b5f9a318ee",
+        "chatSessionId": "sess_8dfaf8e4-4188-4dd2-a90e-48b329812b73",
+        "timestamp": 1795715598565
+      }
     ]
   }
 }
