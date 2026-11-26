@@ -140,7 +140,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 7.8, 14.6_
 
-- [ ] 4. Physics screens
+- [x] 4. Physics screens
   - [x] 4.1 Fill the Physics header: app name, lesson subtitle, four-step progress strip
     - New Physics-side component in `apps/physics/src/` using the existing `ui.phase.*.title` texts. Finished steps show a check mark and the name. The current step differs by shape or weight. Read the engine phase only. Subtitle text comes from new `physics.*` keys (topic, lesson number, lesson title), because `LessonConfig` has no title field. Files changed: `apps/physics/i18n/en.json` and `bn.json`.
     - "Problem X of Y" is derived in app code: X is the index of `state.problemId` in `lesson.problems` plus 1, Y is `lesson.problems.length`. The counter is hidden when `problemId` is null. Test: a case with `problemId` null and a case with the second of three problems, working in a comment.
@@ -206,7 +206,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 20.1-20.5_
 
-  - [ ] 4.11 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 4.11 Checkpoint - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 5. Trade checker tabs and Check tab
   - [ ] 5.1 Add pure helpers for the stop and target hints
