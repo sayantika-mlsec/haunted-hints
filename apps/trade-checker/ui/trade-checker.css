@@ -482,3 +482,36 @@
   margin: 0;
   padding: 0;
 }
+
+/* Simulate verdict: one line, then a row of small stones, one per loss in the typical streak. */
+.trade-sim-verdict {
+  margin: 0 0 var(--hh-space-unit);
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+.trade-sim-stones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--hh-space-unit) * 2);
+}
+.trade-sim-stones .trade-tombstone {
+  width: 2rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border-width: var(--hh-border-width);
+}
+.trade-sim-stones .trade-tombstone::before {
+  top: calc(var(--hh-space-unit) * 0.5);
+  font-size: 1.25rem;
+}
+.trade-sim-stones .trade-tombstone::after {
+  display: none;
+}
+.trade-sim-stones-more {
+  margin: var(--hh-space-unit) 0 0;
+  font-size: 0.9rem;
+}

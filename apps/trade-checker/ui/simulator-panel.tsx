@@ -15,6 +15,9 @@ import type { Formatter } from "./display";
 import type { FormAction } from "./form-state";
 import { readCount } from "./sim-inputs";
 
+/** The most tombstones drawn in the verdict. A longer streak shows the rest as text. */
+export const MAX_STONES = 20;
+
 export interface SimulatorPanelProps {
   readonly analysis: ReadyAnalysis;
   readonly tradesText: string;
@@ -91,7 +94,28 @@ export function SimulatorResults({
     const loss = streakLoss(summary.high, analysis.position.netStopLoss);
     const lossPercent = streakLossPercent(loss, analysis.trade.account);
     const amount = currencySymbol + fmt(loss, 2);
+    const streakShown = fmt(summary.median, 0);
+    // The stones would give away a hidden streak number, so none is drawn while it is hidden.
+    const streakHidden = streakShown !== displayNumber(summary.median, 0);
+    const stones = streakHidden ? 0 : summary.median > MAX_STONES ? MAX_STONES : summary.median;
+    const more = streakHidden ? 0 : summary.median - stones;
     results = (
+      <>
+        <div className="trade-sim-verdict-box">
+          <p className="trade-sim-verdict">
+            {fillTemplate(t("trade.sim.verdict"), { streak: streakShown, trades: fmt(trades, 0) })}
+          </p>
+          {stones > 0 ? (
+            <ul className="trade-sim-stones" aria-hidden="true">
+              {Array.from({ length: stones }, (_, index) => (
+                <li key={index} className="trade-tombstone" />
+              ))}
+            </ul>
+          ) : null}
+          {more > 0 ? (
+            <p className="trade-sim-stones-more">{fillTemplate(t("trade.sim.stones-more"), { more: fmt(more, 0) })}</p>
+          ) : null}
+        </div>
       <div className="trade-sim-results">
         <p className="trade-sim-result">
           {fillTemplate(t("trade.sim.result.median"), { streak: fmt(summary.median, 0) })}
@@ -119,6 +143,7 @@ export function SimulatorResults({
           {fillTemplate(t("trade.sim.runs-note"), { runs: fmt(RUN_COUNT, 0) })}
         </p>
       </div>
+      </>
     );
   }
 

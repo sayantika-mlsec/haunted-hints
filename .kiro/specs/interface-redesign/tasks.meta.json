@@ -585,6 +585,33 @@
         "chatSessionId": "sess_347848c1-595e-4b67-9e2e-15a75c2f9d8a",
         "timestamp": 1795692760683
       }
+    ],
+    "6.2 Verdict line and one tombstone per loss": [
+      {
+        "executionId": "6f553dc7-7f13-406a-9a77-5ecfdcc055e2",
+        "chatSessionId": "sess_9e9bb600-d043-4ad2-8031-4d0468e99e79",
+        "timestamp": 1795693427928
+      },
+      {
+        "executionId": "6f553dc7-7f13-406a-9a77-5ecfdcc055e2",
+        "chatSessionId": "sess_9e9bb600-d043-4ad2-8031-4d0468e99e79",
+        "timestamp": 1795694359567
+      },
+      {
+        "executionId": "a832a300-ce19-4fa7-b85e-2f5ea84ea0e8",
+        "chatSessionId": "sess_9e9bb600-d043-4ad2-8031-4d0468e99e79",
+        "timestamp": 1795694431758
+      },
+      {
+        "executionId": "a832a300-ce19-4fa7-b85e-2f5ea84ea0e8",
+        "chatSessionId": "sess_9e9bb600-d043-4ad2-8031-4d0468e99e79",
+        "timestamp": 1795694455246
+      },
+      {
+        "executionId": "798253ad-33a6-437e-aabc-136eb6db05e6",
+        "chatSessionId": "sess_9e9bb600-d043-4ad2-8031-4d0468e99e79",
+        "timestamp": 1795694645624
+      }
     ]
   }
 }

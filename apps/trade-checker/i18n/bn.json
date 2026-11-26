@@ -1042,5 +1042,13 @@
   "trade.sim.stage.runs": {
     "text": "সিমুলেশনের সংখ্যা",
     "review": "needs-review"
+  },
+  "trade.sim.verdict": {
+    "text": "সাধারণ রানে সবচেয়ে লম্বা টানা ক্ষতি: {streak}। প্রতি রানে ট্রেড: {trades}।",
+    "review": "needs-review"
+  },
+  "trade.sim.stones-more": {
+    "text": "আরও +{more}",
+    "review": "needs-review"
   }
 }

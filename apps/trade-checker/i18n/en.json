@@ -259,5 +259,7 @@
   "trade.sim.stage.note": "Win size and loss size come from the Check tab. Both include costs.",
   "trade.sim.stage.win-size": "Win size",
   "trade.sim.stage.loss-size": "Loss size",
-  "trade.sim.stage.runs": "Runs"
+  "trade.sim.stage.runs": "Runs",
+  "trade.sim.verdict": "Longest losing streak in a typical run: {streak}. Trades in each run: {trades}.",
+  "trade.sim.stones-more": "+{more} more"
 }

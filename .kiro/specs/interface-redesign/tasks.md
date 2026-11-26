@@ -286,8 +286,8 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 28.1-28.6_
 
-  - [ ] 6.2 Verdict line and one tombstone per loss
-    - Extend `simulator-panel.tsx`. The verdict states the expected streak (`summarise(list).median`) and the trades per run, then one tombstone per loss in that streak, built on the existing Tombstone. Figures come from the engine. No "half the runs" line. New `trade.*` keys.
+  - [-] 6.2 Verdict line and one tombstone per loss
+    - Extend `simulator-panel.tsx`. The verdict states the expected streak (`summarise(list).median`) and the trades per run, then one tombstone per loss in that streak, built on the existing Tombstone. At most 20 tombstones are drawn; above 20 a "+N more" text line shows the rest, and the verdict always states the full number. A streak of 0 draws none. While the streak number is hidden in learning mode, no tombstone and no "more" text. The tombstones are `aria-hidden`. Figures come from the engine. No "half the runs" line. New `trade.*` keys.
     - Depends on 6.1.
     - Close: full suite green, typecheck clean.
     - _Requirements: 29.1, 29.2, 29.5, 29.6_
