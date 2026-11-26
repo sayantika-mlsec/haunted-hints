@@ -56,6 +56,7 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
     <AppRoot engine={engine}>
       <Shell
         house
+        moon
         title={title}
         nav={<PhysicsHeader engine={engine} catalogues={content.catalogues} lesson={lesson} slot={slot} />}
         navLabel={t(KEYS.shell.headerLabel)}

@@ -334,7 +334,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 43.1, 43.6, 49.2_
 
-  - [ ] 9.2 Header moon cell
+  - [x] 9.2 Header moon cell
     - Change `skeleton/src/ui/shell.tsx`: add the optional `moon` prop, an empty `aria-hidden` element `hh-shell__moon` in its own cell between the brand cell and the nav. Change `skeleton/shell.css`: a grey crescent data image tilted about 20 degrees to the left, as its own flex item so it never sits under a control; cut both position lists of the fog-drift keyframes to three entries in the same edit. Change `skeleton/theme.css`: remove the first image of the `.hh-root::before` rule and trim its `background-repeat`, `background-position` and `background-size` lists to the three remaining images (cobwebs and mist stay). Change `apps/physics/src/app.tsx` and `apps/trade-checker/ui/trade-app.tsx`: pass `moon`. Reason: the Header_Moon becomes the only moon.
     - New test file for the moon grey: contrast of at least 3 to 1 against `#1a1423`, with the working in a comment.
     - Tests that must stay green: the cobweb, mist and bat figures of `theme-contrast.test.ts`, `shell-svg.test.tsx` (the new image parses as XML), the Shell test, the shared UI CSS test, the Physics theme CSS test.

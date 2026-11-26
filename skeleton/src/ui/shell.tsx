@@ -20,10 +20,12 @@ export interface ShellProps {
   navLabel?: string;
   /** Draws the house in the Scene_Strip. */
   house?: boolean;
+  /** Draws the moon in its own cell between the brand cell and the nav. */
+  moon?: boolean;
 }
 
 // Mounted inside AppRoot, which stays the single root element and sets lang.
-export function Shell({ title, subtitle, nav, toggles, stage, card, stageLabel, cardLabel, navLabel, house }: ShellProps) {
+export function Shell({ title, subtitle, nav, toggles, stage, card, stageLabel, cardLabel, navLabel, house, moon }: ShellProps) {
   return (
     <div className="hh-shell">
       <header className="hh-shell__header">
@@ -35,6 +37,7 @@ export function Shell({ title, subtitle, nav, toggles, stage, card, stageLabel, 
         ) : (
           <h1 className="hh-pumpkin hh-shell__title">{title}</h1>
         )}
+        {moon ? <div className="hh-shell__moon" aria-hidden="true" /> : null}
         {nav ? (
           <nav className="hh-shell__nav" aria-label={navLabel}>
             {nav}

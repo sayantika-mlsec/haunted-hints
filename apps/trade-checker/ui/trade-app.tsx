@@ -94,6 +94,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
   return (
     <AppRoot engine={engine}>
       <Shell
+        moon
         title={title}
         nav={<Tabs active={tab} onSelect={setTab} t={t} />}
         navLabel={t("trade.tabs.label")}

@@ -7,13 +7,7 @@ import { cssBlocks, readTextFile } from "./helpers/css";
 // (c / 255 <= 0.04045 ? c / 12.92 : ((c / 255 + 0.055) / 1.055) ^ 2.4),
 // L = 0.2126 R + 0.7152 G + 0.0722 B, contrast = (L1 + 0.05) / (L2 + 0.05).
 //
-// Hand-worked example, moon #f3e9c6 (243, 233, 198) at 0.2 over #1a1423 (26, 20, 35):
-//   blend R = 26 * 0.8 + 243 * 0.2 = 69.4
-//   blend G = 20 * 0.8 + 233 * 0.2 = 62.6
-//   blend B = 35 * 0.8 + 198 * 0.2 = 67.6
-//   linear 0.06020, 0.04909, 0.05713, so L = 0.012799 + 0.035110 + 0.004125 = 0.05203
-//   text   #f5f0e8: L = 0.87559, (0.87559 + 0.05) / (0.05203 + 0.05) = 0.92559 / 0.10203 = 9.07
-//   orange #ff9a3c: L = 0.44697, (0.44697 + 0.05) / (0.05203 + 0.05) = 0.49697 / 0.10203 = 4.87
+// The moon is in the Shell header now. Its grey is checked in header-moon-contrast.test.ts.
 
 const BACKGROUND = "#1a1423";
 const TEXT = "#f5f0e8";
@@ -91,8 +85,8 @@ describe("backdrop images contrast", () => {
 
   it("finds the .hh-root::before rule and its images", () => {
     expect(rule).toBeDefined();
-    // Moon, two cobwebs and mist.
-    expect(images.length).toBe(4);
+    // Two cobwebs and mist. The moon moved to the Shell header.
+    expect(images.length).toBe(3);
   });
 
   it("uses no gradient, opacity= or style= in any image", () => {
@@ -122,14 +116,15 @@ describe("backdrop images contrast", () => {
     }
   });
 
-  it("gives the worked moon figures: blend (69.4, 62.6, 67.6), L 0.05203, text 9.07, orange 4.87", () => {
-    const mixed = blend(toRgb("#f3e9c6"), 0.2, toRgb(BACKGROUND));
-    expect(mixed[0]).toBeCloseTo(69.4, 5);
-    expect(mixed[1]).toBeCloseTo(62.6, 5);
-    expect(mixed[2]).toBeCloseTo(67.6, 5);
-    expect(luminanceOf(mixed)).toBeCloseTo(0.05203, 4);
-    expect(contrast(toRgb(TEXT), mixed)).toBeCloseTo(9.07, 2);
-    expect(contrast(toRgb(ORANGE), mixed)).toBeCloseTo(4.87, 2);
+  it("gives the worked mist blend (48.4, 35.8, 67.8)", () => {
+    // Mist #8a63c7 (138, 99, 199) at 0.2 over #1a1423 (26, 20, 35):
+    //   blend R = 26 * 0.8 + 138 * 0.2 = 48.4
+    //   blend G = 20 * 0.8 + 99 * 0.2 = 35.8
+    //   blend B = 35 * 0.8 + 199 * 0.2 = 67.8
+    const mixed = blend(toRgb("#8a63c7"), 0.2, toRgb(BACKGROUND));
+    expect(mixed[0]).toBeCloseTo(48.4, 5);
+    expect(mixed[1]).toBeCloseTo(35.8, 5);
+    expect(mixed[2]).toBeCloseTo(67.8, 5);
   });
 });
 
