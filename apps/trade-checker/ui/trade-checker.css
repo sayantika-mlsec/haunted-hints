@@ -177,7 +177,49 @@
     flex-direction: column;
     align-items: center;
   }
-}@media (prefers-reduced-motion: reduce) {
+}
+
+/* Verdict line: a small muted label above the tombstones. */
+.trade-verdict {
+  margin: 0 0 var(--hh-space-unit);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hh-color-primary);
+}
+
+/* The name and the main marker sit under the explanation, so each stone reads by text. */
+.trade-tombstone-name,
+.trade-tombstone-main {
+  display: block;
+  margin-top: var(--hh-space-unit);
+  font-weight: bold;
+}
+.trade-tombstone-main {
+  color: var(--hh-color-primary);
+}
+
+/* One shape mark per warning, so the stones differ by shape as well as by text. */
+.trade-tombstone-name::before {
+  margin-inline-end: var(--hh-space-unit);
+}
+.trade-shape-risk-of-account::before {
+  content: "\25B2";
+}
+.trade-shape-cost-of-target-profit::before {
+  content: "\25C6";
+}
+.trade-shape-reward-multiple::before {
+  content: "\25CF";
+}
+.trade-shape-size-of-account::before {
+  content: "\25A0";
+}
+.trade-shape-cost-of-risk::before {
+  content: "\2605";
+}
+
+@media (prefers-reduced-motion: reduce) {
   .hh-root *,
   .hh-root *::before,
   .hh-root *::after {

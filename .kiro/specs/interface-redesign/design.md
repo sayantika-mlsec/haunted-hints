@@ -246,7 +246,7 @@ For any learning-mode state, a hidden answer (the `trade.learn.hidden` placehold
 
 ### Property 3: Tombstones match fired warnings
 
-For any set of results over `WARNING_IDS`, the number of Tombstones that `WarningsPanel` renders equals the number of fired warnings. The checks list shows exactly five rows, and the fired count plus the passed count equals five.
+For any set of results over `WARNING_IDS`, the number of Tombstones that `WarningsPanel` renders equals the number of fired warnings. The checks list shows exactly five rows, and the fired count plus the passed count equals the number of checks that could be calculated (five, or three when the stop is too tight). Changed in 5.6: two checks cannot be calculated when the stop is too tight.
 
 **Validates: Requirements 24.1, 24.3, 24.4, 26.2**
 

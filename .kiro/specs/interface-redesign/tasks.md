@@ -239,7 +239,7 @@ All open decisions are settled in the design (Resolved Decisions 1 to 17), inclu
     - Close: full suite green, typecheck clean.
     - _Requirements: 11.1-11.7, 12.1-12.5, 23.2-23.7_
 
-  - [ ] 5.6 Verdict line and tombstones
+  - [x] 5.6 Verdict line and tombstones
     - Extend `apps/trade-checker/ui/warnings-panel.tsx` in place. A verdict line with the fired count and the passed count, then one tombstone per fired warning, each with the trigger number, the limit and the existing explanation. The main warning is the first fired warning in `WARNING_IDS` order, and it is shown first. No advice wording. Test the order with two fired warnings. New `trade.*` keys.
     - Depends on 5.4 and 5.5.
     - Close: full suite green, typecheck clean.

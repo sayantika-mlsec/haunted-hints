@@ -434,6 +434,28 @@
         "chatSessionId": "sess_4b9d5e30-5c9b-4062-b93e-bf70b7cedcc8",
         "timestamp": 1795678260305
       }
+    ],
+    "5.6 Verdict line and tombstones": [
+      {
+        "executionId": "59b10929-8d0c-41bb-aae5-9789b217f334",
+        "chatSessionId": "sess_aacb0cd1-eadb-417b-9eff-73acc076633a",
+        "timestamp": 1795679082985
+      },
+      {
+        "executionId": "59b10929-8d0c-41bb-aae5-9789b217f334",
+        "chatSessionId": "sess_aacb0cd1-eadb-417b-9eff-73acc076633a",
+        "timestamp": 1795679222197
+      },
+      {
+        "executionId": "77fdbf6d-7202-43db-a465-00374d8b45c0",
+        "chatSessionId": "sess_aacb0cd1-eadb-417b-9eff-73acc076633a",
+        "timestamp": 1795679240257
+      },
+      {
+        "executionId": "77fdbf6d-7202-43db-a465-00374d8b45c0",
+        "chatSessionId": "sess_aacb0cd1-eadb-417b-9eff-73acc076633a",
+        "timestamp": 1795679372082
+      }
     ]
   }
 }

@@ -495,6 +495,34 @@
     "text": "খরচের সতর্কতা দুটি আলাদা বিক্রির দাম ধরে। মুনাফার সতর্কতা টার্গেটের দাম ধরে, ঝুঁকির সতর্কতা স্টপের দাম ধরে।",
     "review": "needs-review"
   },
+  "trade.verdict.line": {
+    "text": "সতর্কতা এসেছে: {fired}। পরীক্ষা পাস করেছে: {passed}।",
+    "review": "needs-review"
+  },
+  "trade.verdict.main": {
+    "text": "প্রধান সতর্কতা।",
+    "review": "needs-review"
+  },
+  "trade.verdict.name.risk-of-account": {
+    "text": "অ্যাকাউন্টের ঝুঁকি",
+    "review": "needs-review"
+  },
+  "trade.verdict.name.cost-of-target-profit": {
+    "text": "খরচ বনাম টার্গেটের মুনাফা",
+    "review": "needs-review"
+  },
+  "trade.verdict.name.reward-multiple": {
+    "text": "খরচের পরে প্রাপ্তি",
+    "review": "needs-review"
+  },
+  "trade.verdict.name.size-of-account": {
+    "text": "পজিশনের আকার",
+    "review": "needs-review"
+  },
+  "trade.verdict.name.cost-of-risk": {
+    "text": "খরচ বনাম 1R",
+    "review": "needs-review"
+  },
   "trade.edge.win-rate": {
     "text": "জেতার হার (%)",
     "review": "needs-review"

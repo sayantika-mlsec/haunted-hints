@@ -110,6 +110,12 @@ export const THRESHOLD_KEYS: readonly string[] = WARNING_IDS.map((id) => "trade.
 
 export const WARNING_EXTRA_KEYS: readonly string[] = ["trade.warning.which-exit"];
 
+export const VERDICT_KEYS: readonly string[] = [
+  "trade.verdict.line",
+  "trade.verdict.main",
+  ...WARNING_IDS.map((id) => "trade.verdict.name." + id),
+];
+
 export const EDGE_KEYS: readonly string[] = [
   "trade.edge.win-rate",
   "trade.edge.prompt",
@@ -144,6 +150,7 @@ export const TRADE_UI_KEYS: readonly string[] = [
   ...WARNING_KEYS,
   ...THRESHOLD_KEYS,
   ...WARNING_EXTRA_KEYS,
+  ...VERDICT_KEYS,
   ...EDGE_KEYS,
   ...ASSUMPTION_LABEL_KEYS,
   ...EXAMPLE_KEYS,
