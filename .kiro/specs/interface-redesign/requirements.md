@@ -8,17 +8,19 @@ Most of the look already exists in `/skeleton` and in the two apps. This spec ex
 
 The spec covers three screens of the reference design: Physics Practise, Trade checker Check, and Trade checker Simulate streaks. It also fixes two display bugs in the Trade checker (Bug A and Bug B). Each bug is reproduced by a failing test first, and a bug that does not reproduce is marked "already fixed" and left alone.
 
-This spec changes layout, look and sound only. Engine logic, the hint ladder, the fee maths and every existing test stay as they are, with two allowed edits in one test file, both named in Requirement 41. Every rule of the earlier shared-ui, shared-theme, physics-app, trade-checker-app and trade-simulator specs stays in force unless Requirement 40 names it as overridden. This is a separate spec and amends none of them.
+This spec changes layout, look and sound only. Engine logic, the hint ladder, the fee maths and every existing test stay as they are, with two allowed edits in one test file, both named in Requirement 41. Changed in group 9: group 9 (Requirements 42 to 69) may also change appearance-only tests, each named with its reason in Requirement 69. Every rule of the earlier shared-ui, shared-theme, physics-app, trade-checker-app and trade-simulator specs stays in force unless Requirement 40 names it as overridden. This is a separate spec and amends none of them.
+
+Changed in group 9: the work runs in the order groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Within group 9, the shared-shell and scenery work runs first, then every Physics task (including 9.12, 9.30 and 9.31, which do not depend on the bats), then every Trade task. Every decision of group 9 is settled and is listed under "Decisions" in the group 9 introduction note.
 
 ### Facts found in the existing code
 
-- **Shared theme file.** `skeleton/theme.css` draws, on two pseudo-elements of `.hh-root`, one moon, two cobwebs and one strip of mist (`::before`, fixed, behind the content), and one box that holds three bats (`::after`, fixed, behind the content, drifting across in 60 seconds). The bat drift is the only `@keyframes` in the file, and a `prefers-reduced-motion` block stops it. The file also defines the class `hh-pumpkin` (a small pumpkin before a title), the candle classes `hh-candles`, `hh-candle`, `hh-candle--lit`, `hh-candle--out` (each candle 1.25rem by 2.25rem), and the ghost classes `hh-ghost`, `hh-ghost--1`, `hh-ghost--2`, `hh-ghost--3`. All images are flat-colour SVG data URIs on empty elements. Its fallback palette is background `#1a1423`, text `#f5f0e8`, orange `#ff9a3c`, focus ring `#ffd23f`. The `.hh-root` rule fixes a centred column of at most 48rem.
+- **Shared theme file.** `skeleton/theme.css` draws, on two pseudo-elements of `.hh-root`, one moon, two cobwebs and one strip of mist (`::before`, fixed, behind the content), and one box that holds three bats (`::after`, fixed, behind the content, drifting across in 60 seconds). The bat drift is the only `@keyframes` in the file, and a `prefers-reduced-motion` block stops it. The file also defines the class `hh-pumpkin` (a small pumpkin before a title), the candle classes `hh-candles`, `hh-candle`, `hh-candle--lit`, `hh-candle--out` (each candle 1.25rem by 2.25rem), and the ghost classes `hh-ghost`, `hh-ghost--1`, `hh-ghost--2`, `hh-ghost--3`. All images are flat-colour SVG data URIs on empty elements. Its fallback palette is background `#1a1423`, text `#f5f0e8`, orange `#ff9a3c`, focus ring `#ffd23f`. The `.hh-root` rule fixes a centred column of at most 48rem. Changed in group 9: the moon leaves the backdrop and moves into the Header row (Requirement 44), and the flat-fill and opacity limits are relaxed for the moon and the Scene_Strip images only (Requirement 47). Changed in group 9: the one box of three bats and its single 60-second drift leave Theme_CSS and are replaced by separately moving bats that live in the Shell (Requirements 15, 47 and 48), so the `.hh-root::after` bat rule and the bat `@keyframes` no longer live in this file.
 - **Shared UI.** `skeleton/src/ui` holds `AppRoot` (a `div` with class `hh-root` and the `lang` attribute), the four phase screens (`PredictScreen`, `ObserveScreen`, `ExplainScreen`, `CompletedScreen`), `PractisePanel`, `Button`, `LanguageToggle`, the internal `CandleRow` (with `boundBlownOut`) and the internal `HintGhost` (with `boundGhostLevel`). `PractisePanel` renders the budget text, then the candle row, then the assumptions, the given values, the prompt, the answer form, the feedback region, and the result region. The hint stack already exists: each earlier hint and the current hint each carry a ghost at their own level. The language labels "English" and "বাংলা" and the phase titles Predict, Observe, Explain and Practise already exist as `ui.` keys.
 - **Theme variables.** `skeleton/src/ui/ui.css` defines fifteen `--hh-*` variables on `.hh-root` with light default values, plus the focus rule (3px outline, 3px offset) for buttons, inputs, selects and `tabindex="-1"` elements. Each app then redefines the variables with a dark palette in its own stylesheet (`physics.css` and `trade-checker.css`), so the palette is written in three places today. No variable exists for a "correct" colour or a "wrong" colour. `ui.css` holds no animation, and a test requires that.
 - **Imports and exports.** `skeleton/package.json` holds exactly three `exports` today (`.`, `./react`, `./ui.css`), and one test in `tests/ui-entry.test.ts` pins that map; no other test pins it. The Redesign adds a fourth entry, `./tones`, as Requirement 3 criterion 8 states. And `skeleton/react` exports exactly eleven runtime names. `theme.css` is not an export. Each app imports it as `skeleton/theme.css` through an alias in its Vite config, after `skeleton/ui.css` and before its own stylesheet. A new shared stylesheet can use the same alias route, because only the app entry file imports CSS. A new shared TypeScript module needs a package export, because the tests resolve `skeleton/...` through package exports and the type-check settings are protected.
-- **Tests that pin the shared pieces.** One test pins exactly one `@keyframes` in `theme.css`, and others pin its image rules (flat fills, no gradient, opacity at most 0.4, worked contrast figures for the moon and the bats over `#1a1423`, no text in any image). Tests pin the candle and ghost classes, `boundBlownOut`, `boundGhostLevel`, the three ghost images with opacity rising 0.33, 0.66 and 1, and the ghost class names on each hint in the hint stack. One test pins exactly 30 `ui.` keys and the exact "needs review" key list. Physics tests pin exactly one `@keyframes` (the flicker) and no `transition` in `physics.css`, a circuit `max-width` of 26rem, and label sizes between 16px and 24px. The Trade checker style test rejects a stylesheet that uses `order` or a `-reverse` direction and requires a reduced-motion block in every stylesheet of its UI folder.
+- **Tests that pin the shared pieces.** One test pins exactly one `@keyframes` in `theme.css`, and others pin its image rules (flat fills, no gradient, opacity at most 0.4, worked contrast figures for the moon and the bats over `#1a1423`, no text in any image). Tests pin the candle and ghost classes, `boundBlownOut`, `boundGhostLevel`, the three ghost images with opacity rising 0.33, 0.66 and 1, and the ghost class names on each hint in the hint stack. One test pins exactly 30 `ui.` keys and the exact "needs review" key list. Physics tests pin exactly one `@keyframes` (the flicker) and no `transition` in `physics.css`, a circuit `max-width` of 26rem, and label sizes between 16px and 24px. The Trade checker style test rejects a stylesheet that uses `order` or a `-reverse` direction and requires a reduced-motion block in every stylesheet of its UI folder. Changed in group 9: the pins on the number of images and `@keyframes` in `theme.css`, on the flat fills and opacity limit of its images, on the moon figures and on the 26rem circuit width may change as appearance-only tests under Requirements 47, 48, 51 and 69. The bats keep flat fills and the opacity limit. Changed in group 9: text may fall below 4.5 to 1 only while a moving bat passes over it, and the palette and every static contrast rule are unchanged (Requirement 48.7). Changed in group 9: the tests affected by the bat change are named in Requirement 69 criterion 4: in `tests/theme-static.test.tsx` the case "has exactly one @keyframes rule" (the count in Theme_CSS drops to zero because the bat `@keyframes` move to `skeleton/shell.css`) and, only if no reduced-motion block remains in Theme_CSS, the case "has a prefers-reduced-motion block"; in `tests/theme-contrast.test.ts` the suite "bat images contrast" (it looks up the `.hh-root::after` rule, which leaves Theme_CSS) and the case "finds the .hh-root::after rule and its images".
 - **Source scans.** The scans of `skeleton/src` forbid the browser globals `window`, `document`, `navigator`, `localStorage`, `sessionStorage`, `fetch` and a few more. A further scan of the `.ts` and `.tsx` files under `skeleton/src/ui` forbids the substrings `bulb`, `light`, `dim`, `sound`, `audio`, `voltage`, `resistance`, `lamp`, `flicker`, `glow`, `color`, `colour`, `volume` and `ohm`, comments included. The Physics scan forbids `Audio(`, `<audio` and `AudioContext`, any storage name, and `window`, `document` and `location` outside one browser file. The Trade UI scan forbids storage and network names. A Trade shell test requires that the app reads and writes no `localStorage` while it renders and the language switches. Physics tests require every `<svg>` in the Physics app to have `role="img"` and an accessible name.
-- **Physics visual group.** The Physics app already draws the circuit with a battery plus and minus mark, an ammeter circle, bulb states (dark, flicker, lit with a warm glow, bright), a battery voltage label, and a Circuit_Note that holds the assumption texts. The Physics rules state that the assumption texts are never hidden, that circuit labels stay between 16px and 24px on screen, and that the title carries `hh-pumpkin`. The Physics app lays out the explore steps with a CSS `order` rule, which the Trade checker style test would reject in its own sheets.
+- **Physics visual group.** The Physics app already draws the circuit with a battery plus and minus mark, an ammeter circle, bulb states (dark, flicker, lit with a warm glow, bright), a battery voltage label, and a Circuit_Note that holds the assumption texts. The Physics rules state that the assumption texts are never hidden, that circuit labels stay between 16px and 24px on screen, and that the title carries `hh-pumpkin`. The Physics app lays out the explore steps with a CSS `order` rule, which the Trade checker style test would reject in its own sheets. Changed in group 9: the ideal-battery text stays on screen on Predict, Observe and Practise, and the other assumption texts sit behind one Assumptions_Button (Requirement 56), and the 26rem circuit width is replaced (Requirement 51).
 - **Trade checker page.** The Trade checker is one page. The sections run in a stack: position inputs (with sliders for stop and target, in one `fieldset` that learning mode disables), outputs, charges, break-even, warnings, edge, simulator, learning panel, notes, assumptions. The warnings appear as a list of Tombstones, one for each fired warning, and nothing lists the passed checks. There are no tabs, no market toggle and no header. The learning panel reuses the shared `PractisePanel`, so the candles and hints appear there too.
 - **Trade simulator today.** The simulator panel takes Trades per run and Check length, has a "Run again" button, and shows median streak, 95th-percentile streak, longest streak, a chance figure, and a streak-loss figure. The number of runs is a fixed constant (2000). The single win-rate box is the typed input of the Edge check on the Check tab, and it appears in the Simulate Stage on the Simulate tab, one box at a time. There is no histogram, no account-over-time band, no deepest-drop figure, and no win-size or loss-size input.
 - **Hidden-answer placeholder.** In learning mode the formatter in `apps/trade-checker/ui/display.ts` returns the label of the key `trade.learn.hidden` in place of a formatted number. `OutputsPanel` then writes the currency symbol in front of the number text for every money row.
@@ -28,7 +30,7 @@ This spec changes layout, look and sound only. Engine logic, the hint ladder, th
 
 These decisions are settled. The requirements below state each one as a firm rule.
 
-1. Physics assumption statements stay always visible on Predict, Observe and Practise. Physics has no Details_Button for them.
+1. Physics assumption statements stay always visible on Predict, Observe and Practise. Physics has no Details_Button for them. Changed in group 9: the ideal-battery statement stays on screen on all three steps, and every other assumption text sits behind one Assumptions_Button, still in the document and reachable in one press (Requirement 56). For the energy problem, which has no ideal-battery statement, all its assumption texts sit behind the button. This keeps the product rule that the ideal-battery assumption is stated on screen.
 2. The Round-trip cost tile shows the cost if sold at the stop, and "% of 1R" is that cost divided by 1R.
 3. The Simulate tab needs no engine work. The histogram comes from the existing Streak_List. The account-band chart and the deepest-drop tiles are dropped.
 4. The Simulate verdict uses the engine's median and 95th percentile only.
@@ -43,7 +45,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 13. New text goes in each app's own Catalogue. No new `ui.` key is added.
 14. "Problem X of Y" and the lesson subtitle come from app code and app keys.
 15. This is a separate spec. It does not amend the shared-ui or shared-theme specs.
-16. Exactly one test file may change, with two edits, both in the Shell task (task 1.3): the entry test adds the new Shell components to the runtime export list, and its exports assertion changes from three mappings to four (the three existing plus `./tones`).
+16. Exactly one test file may change, with two edits, both in the Shell task (task 1.3): the entry test adds the new Shell components to the runtime export list, and its exports assertion changes from three mappings to four (the three existing plus `./tones`). Changed in group 9: appearance-only tests named in Requirement 69 may also change.
 17. The Sound_Module is reached through a fourth `skeleton/package.json` export, `./tones`, pointing at the index file of the sound folder. The shared exports are therefore four, not three.
 
 ## Glossary
@@ -59,8 +61,8 @@ These decisions are settled. The requirements below state each one as a firm rul
 - **Card**: The right column of the Body. It holds the question or the verdict, and the actions.
 - **Details_Button**: A button that opens and closes a block of detail (assumptions, charges, warning limits).
 - **Scene_Strip**: The new bottom scenery band, about 290px tall, drawn behind the content.
-- **Bats_Layer**: The existing layer of three bats in Theme_CSS, extended in place.
-- **Scenery**: The Scene_Strip, the backdrop moon and the Bats_Layer together.
+- **Bats_Layer**: The set of at least three bats that replaces the former single box of three bats in Theme_CSS. Each bat is its own decorative element in the Shell and flies on its own looping path over the whole viewport, above the Content. Changed in group 9: this replaces the single 60-second drift of three bats in one box. Changed in group 9: the bats sit in one fixed container that carries the stacking order, and text may fall below 4.5 to 1 only while a moving bat passes over it (Requirement 48).
+- **Scenery**: The Scene_Strip, the moon and the Bats_Layer together. Changed in group 9: the moon is the Header_Moon, because the backdrop moon leaves Theme_CSS (Requirement 44).
 - **Content**: Every text, control, number, chart and drawing that carries information or accepts input.
 - **Palette**: The existing colour set of the apps, unchanged, plus two new colours: correct `#7ee0b5` and wrong `#ff6b5b`.
 - **Theme_Tokens**: The existing `--hh-*` custom properties on `.hh-root`, extended only where no existing variable fits.
@@ -81,13 +83,23 @@ These decisions are settled. The requirements below state each one as a firm rul
 - **R_Figure**: Any displayed number or percentage that uses 1R as its divisor.
 - **Round_Trip_Cost**: The total cost of buying and selling, from the existing cost package.
 - **Hint_Ladder**: The existing escalating hint sequence and shared wrong-tries budget.
-- **Existing_Tests**: Every test file that exists before this spec starts. The two allowed edits, both in one test file, are named in Requirement 41.
+- **Existing_Tests**: Every test file that exists before this spec starts. The two allowed edits, both in one test file, are named in Requirement 41. Changed in group 9: appearance-only tests named in Requirement 69 may also change.
 - **Protected_Files**: The scan helpers `scan.ts` and `app-scan.ts`, the tests `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts` and `planning-words.test.ts`, every `tsconfig` file, and the Vitest config.
 - **Overridden_Rule**: A rule of an earlier spec that Requirement 40 names as changed by this spec.
 - **Kept_Rule**: Every rule of an earlier spec that Requirement 40 does not name as overridden.
 - **Catalogue**: An i18n file pair (`en.json`, `bn.json`) in `/skeleton/i18n` or in an app.
 - **Needs_Review_Entry**: A Bengali Catalogue entry written as `{ text, review: "needs-review" }`.
 - **Implementer**: The developer or agent who carries out the work of this spec.
+- **Group_9**: The polish work of Requirements 42 to 69, which runs after group 6 and before group 7.
+- **Reference_Images**: The three PNG files `design-ref/physics-practise.png`, `design-ref/trade-check.png` and `design-ref/trade-simulate.png`.
+- **Header_Moon**: The grey crescent moon, tilted about 20 degrees to the left, that sits in its own cell of the Header row between the app name and the navigation.
+- **Footer_Region**: The full-width region of the Trade_App under both columns of the Body, with the sources and date at the start and "Not investment advice" at the end.
+- **Assumptions_Button**: The Physics_App button, built on the existing `Button` in Physics app code, that shows and hides every assumption text except the ideal-battery statement. The ideal-battery statement stays on screen at all times.
+- **Hint_Box**: The bordered box of the Physics_App Card that holds the Lantern_Helper, the hint heading and the hint text (class `hh-feedback__hint`).
+- **Decorative_Glyph**: A mark that carries no information beyond a neighbouring text, such as a CSS `::before` or `::after` shape, an arrow or a check mark.
+- **Appearance_Only_Test**: An Existing_Test whose assertion reads a CSS value, an image count, a class list, a test title or a layout order, and no logic, key coverage or accessible name.
+- **Streak_Loss_Line**: The line that states that the loss over a bad-luck streak is more than the whole account.
+- **Settled_Decision**: A choice that the group 9 introduction note lists under "Decisions" and that the requirements state as a firm rule.
 
 ## Requirements
 
@@ -99,7 +111,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 1. THE Redesign SHALL change layout, look and sound, and the two display fixes of Requirements 33 and 34.
 2. THE Redesign SHALL leave the engine logic, the Hint_Ladder, the budget rules and the fee maths unchanged in behaviour.
-3. THE Redesign SHALL leave every Existing_Test unchanged, except the two edits in one test file that Requirement 41 allows.
+3. THE Redesign SHALL leave every Existing_Test unchanged, except the two edits in one test file that Requirement 41 allows. Changed in group 9: group 9 may also change appearance-only tests, each with a stated reason (Requirement 69).
 4. THE Implementer SHALL leave every Protected_File unchanged.
 5. THE Redesign SHALL add no feature that the product rules do not list, and SHALL add no buy or sell advice wording.
 6. THE Redesign SHALL add no dependency to any `package.json`, except the `@fontsource` font packages of Requirement 4 criterion 4.
@@ -111,7 +123,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. IF an Existing_Test would have to change for the work to pass, THEN THE Implementer SHALL leave that test unchanged, SHALL name the test and the assertion and the reason in the task text, and SHALL stop for the user's answer. Changed in 5.4: the market select became a toggle and chips.
+1. IF an Existing_Test would have to change for the work to pass, THEN THE Implementer SHALL leave that test unchanged, SHALL name the test and the assertion and the reason in the task text, and SHALL stop for the user's answer. Changed in 5.4: the market select became a toggle and chips. Changed in group 9: an appearance-only test named in Requirement 69 may change without a stop; every other test keeps this rule.
 2. IF a change to an existing `/skeleton` file is needed, THEN THE task that makes the change SHALL list the file and the reason.
 3. WHEN a task is complete, THE full test suite SHALL pass and THE typecheck SHALL report no error, and the task text SHALL say so.
 
@@ -121,7 +133,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Redesign SHALL extend or replace each Existing_Piece in place, in the file where the piece lives today.
+1. THE Redesign SHALL extend or replace each Existing_Piece in place, in the file where the piece lives today. Changed in group 9: the one exception is the bats, whose single box in Theme_CSS is replaced by separate bat elements in the Shell and their rules in `skeleton/shell.css` (Requirement 15). No second copy of the old box stays in Theme_CSS.
 2. THE Redesign SHALL add no second copy of any Existing_Piece, including a second pumpkin drawing, a second set of bats, a second candle row, a second language toggle, a second button component, a second app root, or a second Tombstone.
 3. THE Redesign SHALL add new files only for the Shell (Header and layout), the Scene_Strip, the Sound_Module, and any other shared piece that no Existing_Piece can grow into.
 4. THE Redesign SHALL add a new Theme_Token only for a value that no existing `--hh-*` variable can carry, and SHALL map each Palette value onto the existing variable of the same role.
@@ -145,7 +157,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 5. THE Redesign SHALL use plain CSS with no UI framework and no CSS-in-JS.
 6. THE Redesign SHALL give every new CSS class a name that starts with `hh-`.
 7. THE Redesign SHALL contain no inline `style` attribute and no inline colour in any markup or script.
-8. THE Redesign SHALL draw all artwork as original flat-colour SVG data images on empty elements, with no `<svg>` element in new shared React files, no gradient, no third-party image, font file, logo or trademarked character, as the shared-theme rules require.
+8. THE Redesign SHALL draw all artwork as original flat-colour SVG data images on empty elements, with no `<svg>` element in new shared React files, no gradient, no third-party image, font file, logo or trademarked character, as the shared-theme rules require. Changed in group 9: the moon and the Scene_Strip images may use soft glows and fuller colour, because they never sit behind text (Requirement 47).
 9. THE Redesign SHALL write font sizes and spacing in `rem`, `em` or a Theme_Token so that browser text zoom works.
 10. THE Redesign SHALL add no palette value other than the correct colour and the wrong colour.
 
@@ -164,6 +176,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 7. THE Redesign SHALL show every state that colour marks (correct, wrong, lit, dark, open, closed, active tab, active language) with a text, a shape or an icon change as well as a colour change.
 8. THE Redesign SHALL add a new contrast test file for the correct colour and the wrong colour, which computes each ratio of criterion 5 from the six-digit hexadecimal values with the WCAG 2.x formula and includes one hand-worked example in a comment.
 9. THE existing contrast tests for the existing palette SHALL stay unchanged and SHALL keep covering criteria 1 to 4.
+10. WHILE a moving bat passes over text, THE Redesign SHALL accept a contrast ratio for that text below the ratios of criteria 1 to 5, and THE Redesign SHALL change no palette value and no static contrast rule. Changed in group 9: this is the only exception to criteria 1 to 5, and its reason is the finding in Requirement 48 criterion 7.
 
 ### Requirement 6: Tap size
 
@@ -182,13 +195,13 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. WHILE Reduced_Motion is on, THE Bats_Layer SHALL show no animation, as the existing reduced-motion rule of Theme_CSS already requires.
+1. WHILE Reduced_Motion is on, THE Bats_Layer SHALL show no animation and SHALL sit behind the Content. Changed in group 9: the rule that stops the bats lives in `skeleton/shell.css` with the bat elements, and no longer in the reduced-motion block of Theme_CSS (Requirement 15).
 2. WHILE Reduced_Motion is on, THE drifting fog SHALL show no animation.
 3. WHILE Reduced_Motion is on, THE flicker of the Physics_App bulbs and of the Lantern_Helper flame SHALL show no animation and SHALL show a steady settled look.
 4. WHILE Reduced_Motion is on, THE Redesign SHALL show no other animation, no transition that moves an element, and no auto-playing movement.
 5. THE Redesign SHALL write every new animation inside a rule that Reduced_Motion switches off, or SHALL list an off rule for it inside a `prefers-reduced-motion` block.
 6. THE flicker of any element SHALL flash no more than 3 times per second and SHALL end on its own within 3 seconds.
-7. WHERE the Redesign adds a `@keyframes` rule, THE rule SHALL live in a new stylesheet and not in Theme_CSS, `ui.css` or `physics.css`, because existing tests pin the number of `@keyframes` in Theme_CSS and in `physics.css` and forbid animation in `ui.css`.
+7. WHERE the Redesign adds a `@keyframes` rule, THE rule SHALL live in a new stylesheet and not in Theme_CSS, `ui.css` or `physics.css`, because existing tests pin the number of `@keyframes` in Theme_CSS and in `physics.css` and forbid animation in `ui.css`. Changed in group 9: the bats are separately moving bats, and each bat's `@keyframes` rule lives in `skeleton/shell.css`, so this criterion holds for the bats too. Theme_CSS holds no `@keyframes` rule after the bats leave it (Requirement 47).
 8. THE test suite SHALL read the CSS text of each new stylesheet and check that every `@keyframes` name is switched off inside a `prefers-reduced-motion` block.
 
 ### Requirement 8: Shared shell
@@ -197,7 +210,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Shell SHALL render, in order, the Header, the Body and the Scene_Strip as separate regions inside the existing `AppRoot` element, and the Bats_Layer SHALL stay the existing layer of Theme_CSS.
+1. THE Shell SHALL render, in order, the Header, the Body and the Scene_Strip as separate regions inside the existing `AppRoot` element, and the Bats_Layer SHALL stay the existing layer of Theme_CSS. Changed in group 9: the Bats_Layer is a set of bat elements that the Shell renders, drawn above the Header, the Body and the Scene_Strip (Requirement 15).
 2. THE Shell SHALL accept the content of each region from the app through slots, with no app-specific text in the Shell.
 3. THE Shell SHALL keep the `lang` attribute that `AppRoot` already sets from the lesson language, and SHALL render no second root element.
 4. THE Shell SHALL keep the heading order sound: one `h1` for the app name, which keeps the existing `hh-pumpkin` class, then `h2` for each screen section.
@@ -212,7 +225,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 #### Acceptance Criteria
 
 1. THE Header SHALL hold, in one row that wraps on small screens, the logo and app name, the progress strip or the tabs, and the toggles and the Mute_Button.
-2. THE Header SHALL draw no moon, because the backdrop moon of Theme_CSS stays as the only moon.
+2. THE Header SHALL draw no moon, because the backdrop moon of Theme_CSS stays as the only moon. Changed in group 9: the Header draws the one moon, in its own cell, and the backdrop moon leaves Theme_CSS (Requirement 44).
 3. THE Header SHALL take the Mute_Button from the app through a slot, because the Mute_Button lives in app code.
 4. THE Header SHALL show the existing language toggle with its existing labels "English" and "বাংলা".
 5. THE Header SHALL use the existing `hh-pumpkin` class for the logo and SHALL add no second pumpkin drawing.
@@ -238,7 +251,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Trade_App SHALL place the assumptions, every charge, and the warning limits behind a Details_Button each, and THE Physics_App SHALL have no Details_Button for its assumptions.
+1. THE Trade_App SHALL place the assumptions, every charge, and the warning limits behind a Details_Button each, and THE Physics_App SHALL have no Details_Button for its assumptions. Changed in group 9: the Physics_App keeps the ideal-battery statement on screen and shows one Assumptions_Button for every other assumption text (Requirement 56). That button is the Assumptions_Button, and it is not a Details_Button.
 2. WHEN a screen first loads, THE Details_Button blocks SHALL be closed.
 3. WHEN the learner activates a Details_Button, THE Redesign SHALL open or close the matching block and SHALL set `aria-expanded` to match.
 4. THE Details_Button SHALL be a native `button` that names the block it controls through `aria-controls`.
@@ -267,7 +280,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 1. THE Scene_Strip SHALL be about 290px tall and span the full width of the window.
 2. THE Scene_Strip SHALL draw dead trees, tilted gravestones, an iron fence, glowing pumpkins and drifting fog.
 3. WHERE the app is the Physics_App, THE Scene_Strip SHALL also draw a haunted house with lit windows.
-4. THE Scene_Strip SHALL draw its parts as original flat-colour SVG data images on empty elements, and SHALL draw each pumpkin with the existing `hh-pumpkin` class at a larger size and not with a second pumpkin drawing.
+4. THE Scene_Strip SHALL draw its parts as original flat-colour SVG data images on empty elements, and SHALL draw each pumpkin with the existing `hh-pumpkin` class at a larger size and not with a second pumpkin drawing. Changed in group 9: the flat-colour limit is relaxed for the Scene_Strip images (Requirement 47), and the Scene_Strip is richer and pinned to the bottom edge (Requirement 46).
 5. THE Scene_Strip SHALL keep the existing mist as its static fog base, and THE drifting fog SHALL be an added moving layer.
 6. THE Scene_Strip SHALL be hidden from assistive technology, SHALL hold no text and SHALL ignore pointer events.
 7. WHEN the window is resized, THE Scene_Strip SHALL stay along the bottom edge.
@@ -279,10 +292,10 @@ These decisions are settled. The requirements below state each one as a firm rul
 #### Acceptance Criteria
 
 1. THE Scene_Strip SHALL sit behind the Content in stacking order.
-2. THE backdrop moon SHALL stay behind the Content and SHALL change no existing moon contrast figure.
+2. THE backdrop moon SHALL stay behind the Content and SHALL change no existing moon contrast figure. Changed in group 9: the moon moves into the Header row as its own cell and the backdrop moon contrast figures leave Theme_CSS (Requirement 44).
 3. THE Scenery SHALL ignore pointer events so that every control stays pressable.
 4. WHEN the page is taller than the window, THE Redesign SHALL reserve space or layer the Scene_Strip so that the last Content is not covered by the scenery at any scroll position.
-5. THE Redesign SHALL keep every text drawn over a scenery part at the contrast of Requirement 5, using the same blend method that the existing contrast tests of Theme_CSS use.
+5. THE Redesign SHALL keep every text drawn over a scenery part at the contrast of Requirement 5, using the same blend method that the existing contrast tests of Theme_CSS use. Changed in group 9: the exception of Requirement 5 criterion 10 applies while a moving bat passes over text; the Scene_Strip and the Header_Moon never sit behind text.
 6. THE test suite SHALL check in the CSS text that each scenery class sets `pointer-events: none` and a lower stacking order than the Body.
 7. THE hand check SHALL confirm, at 360px, 768px and a laptop width, in English and in Bengali, that no scenery covers any text or control.
 
@@ -292,11 +305,11 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Bats_Layer SHALL keep the three bats and the 60-second drift of Theme_CSS, and SHALL draw them above the Content, as Requirement 40 lists.
+1. THE Bats_Layer SHALL hold at least three bats, each its own decorative element in the Shell, SHALL draw every bat above the Content, and SHALL give each bat its own looping path that covers the width and the height of the viewport and its own duration between 15 and 30 seconds, with no two bats sharing a duration, as Requirement 40 lists. Changed in group 9: this replaces the three bats in one box with the single 60-second drift of Theme_CSS. The layering is settled in Requirement 48.
 2. THE Bats_Layer SHALL ignore pointer events.
 3. THE Bats_Layer SHALL be hidden from assistive technology and SHALL hold no text.
 4. WHILE Reduced_Motion is on, THE Bats_Layer SHALL follow Requirement 7 criterion 1.
-5. THE bats SHALL keep a fill opacity of at most 0.4, so that the text under them stays at the contrast of Requirement 5 and the existing bat contrast figures still hold.
+5. THE bats SHALL keep flat fills and a fill opacity of at most 0.4, so that the text under them stays at the contrast of Requirement 5. Changed in group 9: the existing worked bat figures stay (bat `#8a63c7` at 0.4 over `#1a1423`), text under a bat may fall below the Requirement 5 ratios only while a moving bat passes over it (Requirement 5 criterion 10 and Requirement 48 criterion 7), no new bat contrast test is added, and the bat opacity is never lowered to fix text contrast. The palette is unchanged.
 
 ### Requirement 16: Physics header and progress strip
 
@@ -325,7 +338,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 6. THE Physics_App SHALL keep the existing lights-out mapping from answer state to bulb state.
 7. THE Physics_App SHALL keep the existing circuit accessible name and the rule that no pending step shows its answer.
 8. THE Physics_App SHALL keep every circuit label at least 16px and at most 24px tall on screen at widths from 360px to 1400px, as the existing label rules require.
-9. IF the larger Stage would need a change to the existing circuit `max-width` of 26rem, THEN THE Implementer SHALL follow Requirement 2 criterion 1.
+9. IF the larger Stage would need a change to the existing circuit `max-width` of 26rem, THEN THE Implementer SHALL follow Requirement 2 criterion 1. Changed in group 9: the 26rem circuit width is replaced by a larger circuit that fills the Stage, and the Physics label fit and Physics theme CSS tests may change as appearance-only tests, and still prove 16px to 24px circuit labels at every width from 360px to 1400px (Requirements 51 and 69).
 
 ### Requirement 18: Physics card
 
@@ -338,7 +351,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 3. THE Physics_App Card SHALL show the question, an "Your answer" box, a "Unit" dropdown and a "Check answer" button, all from the existing `PractisePanel`.
 4. THE Physics_App Card SHALL build the unit dropdown only from the unit strings in the problem config, as the existing panel does.
 5. WHEN a wrong answer is submitted, THE Physics_App Card SHALL show a box that names the misconception and gives the reason, using the existing misconception messages.
-6. WHEN a hint is shown, THE Physics_App Card SHALL show a hint box headed with the helper name and the text "Hint N of 3", with N taken from the engine hint level, and SHALL keep the existing stack that shows each earlier hint above the current one.
+6. WHEN a hint is shown, THE Physics_App Card SHALL show a hint box headed with the helper name and the text "Hint N of 3", with N taken from the engine hint level, and SHALL keep the existing stack that shows each earlier hint above the current one. Changed in group 9: the earlier hints sit outside the Hint_Box, below it, and the stack keeps its DOM order (Requirement 55).
 7. THE Physics_App Card SHALL show, under the hint, a line that says the answer appears after the last candle goes out and that hints get clearer each try.
 8. THE Physics_App Card SHALL keep the DOM order of the existing `PractisePanel`, and any other visual order SHALL come from CSS in the Physics stylesheet alone.
 9. THE Physics_App Card SHALL pass the typed answer to the engine unchanged, as the existing UI rule requires.
@@ -375,10 +388,10 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Physics_App SHALL show the assumption texts of the current problem without a Details_Button.
-2. THE Physics_App SHALL keep the ideal-battery statement on screen as the product rules require, and SHALL keep the existing rule that the assumption texts are never hidden by `display: none`, `visibility: hidden`, `opacity: 0` or generated content.
+1. THE Physics_App SHALL show the assumption texts of the current problem without a Details_Button. Changed in group 9: the ideal-battery statement is shown on screen at all times, and every other assumption text of the current problem is shown behind one Assumptions_Button (Requirement 56). For the energy problem, which has no ideal-battery statement, all its assumption texts sit behind the button.
+2. THE Physics_App SHALL keep the ideal-battery statement on screen as the product rules require, and SHALL keep the existing rule that the assumption texts are never hidden by `display: none`, `visibility: hidden`, `opacity: 0` or generated content. Changed in group 9: the ideal-battery statement is never hidden. Each other assumption text stays in the document, and one press of the Assumptions_Button shows it (Requirement 56).
 3. WHEN the "Assumptions" block is open, THE Physics_App SHALL show each assumption text with the contrast of Requirement 5.
-4. THE Physics_App SHALL show the assumption texts on the Predict, Observe and Practise steps, always visible.
+4. THE Physics_App SHALL show the assumption texts on the Predict, Observe and Practise steps, always visible. Changed in group 9: on those steps the ideal-battery statement stays always visible, and every other assumption text is reachable with one press of the Assumptions_Button instead of always visible (Requirement 56).
 
 ### Requirement 22: Trade views and toggles
 
@@ -457,7 +470,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 1. THE Check_Tab SHALL show a footer line that names the charge sources of the selected profile and the date the rates were checked, with the date taken from the rate data.
 2. THE Check_Tab SHALL show the text "Not investment advice" in the footer.
-3. THE Trade_App SHALL keep the existing statements of scope, the 1R definition and the assumptions on screen, either in the footer or behind a Details_Button.
+3. THE Trade_App SHALL keep the existing statements of scope, the 1R definition and the assumptions on screen, either in the footer or behind a Details_Button. Changed in group 9: the statements sit in the Footer_Region under both columns (Requirements 57 and 59).
 
 ### Requirement 28: Simulate tab inputs
 
@@ -505,7 +518,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Simulate_Tab SHALL show the statement that every trade is assumed independent and the win rate never changes, and that real losses can cluster so real streaks can be longer.
+1. THE Simulate_Tab SHALL show the statement that every trade is assumed independent and the win rate never changes, and that real losses can cluster so real streaks can be longer. Changed in group 9: the statements sit in the Footer_Region (Requirements 57 and 59).
 2. THE Simulate_Tab SHALL show the text "Not investment advice".
 3. THE Simulate_Tab SHALL contain no forecast claim and no advice wording.
 
@@ -639,9 +652,9 @@ These decisions are settled. The requirements below state each one as a firm rul
 2. THE Redesign SHALL grow the runtime export list of `skeleton/react` by the new Shell components only, and SHALL grow the `exports` map of `skeleton/package.json` from three entries to four by adding `./tones`. The earlier pin of three exports is overridden to four, because the Sound_Module must live outside `skeleton/src` and needs a package export to be imported. These are the two edits, both in one test file, that Requirement 41 allows.
 3. THE Redesign SHALL replace the artwork of the hint ghost with the Lantern_Helper artwork, and SHALL keep the ghost class names, the file name and `boundGhostLevel`, so that no ghost rule of an earlier spec is overridden.
 4. THE Redesign SHALL change the candle size in Theme_CSS (1.25rem by 2.25rem today) to a larger size, because the reference design shows larger candles. No requirement of an earlier spec states a candle size, so this changes a value and not a rule, and the other candle rules (one candle for each budget try, blown-out candles last, a different shape for a blown-out candle, hidden from assistive technology) SHALL be kept.
-5. THE Redesign SHALL override the rule of the shared-theme spec (Requirement 3 criterion 2) that places every background decoration behind the content, for the bats only, because the reference design shows bats flying above the content. THE bats SHALL keep `pointer-events: none` and the opacity limit of 0.4.
+5. THE Redesign SHALL override the rule of the shared-theme spec (Requirement 3 criterion 2) that places every background decoration behind the content, for the bats only, because the reference design shows bats flying above the content. THE bats SHALL keep `pointer-events: none` and the opacity limit of 0.4 (text may fall below 4.5 to 1 only while a moving bat passes over it, Requirement 5 criterion 10). Changed in group 9: the bats fly above the Content on separate looping paths over the whole viewport, each with its own duration between 15 and 30 seconds, and sit behind the Content under Reduced_Motion (Requirement 48). The bats are Shell elements, and Theme_CSS no longer holds them.
 6. THE Redesign SHALL override the content-column width of the shared-theme spec (Requirement 2 criterion 3, at most 48rem) for the Shell Body, because the two-column layout needs more width.
-7. THE Redesign SHALL keep every other rule of the shared-ui, shared-theme, physics-app, trade-checker-app and trade-simulator specs, including: the palette values and their tests; the backdrop moon and its contrast figures; the flat-colour, no-gradient and no-text rules for images; the rule that decorations carry the `hh-` prefix, hold no text and are hidden from assistive technology; the focus rule; the no-animation rule for `ui.css`; the single `@keyframes` of Theme_CSS and of `physics.css`; the rule that circuit labels stay between 16px and 24px; the rule that assumption texts are never hidden; the lights-out mapping; the hint ladder and budget rules; the no-storage and no-network rules; the "no new shared catalogue keys" rule; the ban on `order` and `-reverse` in Trade_UI stylesheets; and the no-advice wording rules.
+7. THE Redesign SHALL keep every other rule of the shared-ui, shared-theme, physics-app, trade-checker-app and trade-simulator specs, including: the palette values and their tests; the backdrop moon and its contrast figures; the flat-colour, no-gradient and no-text rules for images; the rule that decorations carry the `hh-` prefix, hold no text and are hidden from assistive technology; the focus rule; the no-animation rule for `ui.css`; the single `@keyframes` of Theme_CSS and of `physics.css`; the rule that circuit labels stay between 16px and 24px; the rule that assumption texts are never hidden; the lights-out mapping; the hint ladder and budget rules; the no-storage and no-network rules; the "no new shared catalogue keys" rule; the ban on `order` and `-reverse` in Trade_UI stylesheets; and the no-advice wording rules. Changed in group 9: the following kept rules change as the named requirements state. The backdrop moon and its contrast figures (Requirement 44), the flat-colour rule for images (Requirement 47, moon and Scene_Strip only), the single `@keyframes` of Theme_CSS and the single 60-second bat drift (Requirements 15 and 47: the bats become separately moving bats, and the bat `@keyframes` move to `skeleton/shell.css`), the 16px to 24px circuit label band stays kept, the 26rem circuit width (Requirement 51), the never-hidden assumption texts (Requirement 56: the ideal-battery text stays never hidden, and the other assumption texts sit behind the Assumptions_Button), and the hint-stack position (Requirement 55: the earlier hints sit outside the Hint_Box, below it). Changed in group 9: the contrast of text under a bat is relaxed only while a moving bat passes over it, and the palette and every static contrast rule stay kept (Requirement 5 criterion 10).
 8. THE Redesign SHALL be a separate spec and SHALL NOT amend the shared-ui or shared-theme specs.
 
 ### Requirement 41: Existing tests at risk
@@ -650,7 +663,417 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Implementer SHALL edit exactly one Existing_Test file, `tests/ui-entry.test.ts`, with exactly two edits, both made in task 1.3 and in no other task: (a) add the new Shell components to the runtime export list of `skeleton/react`, and (b) change the exports assertion from three mappings to four, the three existing plus `./tones`. THE Implementer SHALL verify, against the code, that no other test pins the exports of `skeleton/package.json`, and IF another test pins them, THEN THE Implementer SHALL follow Requirement 2 criterion 1.
-2. THE Redesign SHALL change no other Existing_Test, including the palette, contrast, moon, ghost, candle, key-count, Physics theme, label fit, Trade_UI stylesheet, Trade shell storage and Physics source scan tests, because the decisions of this spec keep each of them passing. Changed in 5.4: the market select became a toggle and chips.
-3. THE task list SHALL name, before the work that could affect them, the tests that read Theme_CSS (the static test and the contrast test), the ghost tests, the candle tests, the shared key test, the Physics theme CSS test, the Trade_UI stylesheet test, the Trade shell test and the Physics source scan, so that each task states that these tests stay green.
-4. IF any task would change an Existing_Test other than the one named in criterion 1, THEN THE Implementer SHALL follow Requirement 2 criterion 1.
+1. THE Implementer SHALL edit exactly one Existing_Test file, `tests/ui-entry.test.ts`, with exactly two edits, both made in task 1.3 and in no other task: (a) add the new Shell components to the runtime export list of `skeleton/react`, and (b) change the exports assertion from three mappings to four, the three existing plus `./tones`. THE Implementer SHALL verify, against the code, that no other test pins the exports of `skeleton/package.json`, and IF another test pins them, THEN THE Implementer SHALL follow Requirement 2 criterion 1. Changed in group 9: this criterion covers the two edits of task 1.3 only; group 9 test changes follow Requirement 69.
+2. THE Redesign SHALL change no other Existing_Test, including the palette, contrast, moon, ghost, candle, key-count, Physics theme, label fit, Trade_UI stylesheet, Trade shell storage and Physics source scan tests, because the decisions of this spec keep each of them passing. Changed in 5.4: the market select became a toggle and chips. Changed in group 9: the Theme_CSS contrast, Theme_CSS static, Physics label fit, Physics theme CSS and Physics visual theme tests, and the Trade example accessibility and simulator tests, may change as appearance-only tests under Requirement 69, and no other test in this list changes.
+3. THE task list SHALL name, before the work that could affect them, the tests that read Theme_CSS (the static test and the contrast test), the ghost tests, the candle tests, the shared key test, the Physics theme CSS test, the Trade_UI stylesheet test, the Trade shell test and the Physics source scan, so that each task states that these tests stay green. Changed in group 9: a task of group 9 states which of these tests change as appearance-only tests and which stay green.
+4. IF any task would change an Existing_Test other than the one named in criterion 1, THEN THE Implementer SHALL follow Requirement 2 criterion 1. Changed in group 9: the exception is the appearance-only tests that Requirement 69 names.
+
+### Group 9 introduction note: polish
+
+Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against the three Reference_Images. Group 9 runs after group 6 and before group 7. It changes appearance, layout and a few display details only.
+
+**Evidence limit.** The criteria below come from reading the code and the CSS against the Reference_Images at 1440px wide. No one has viewed the running apps, so the 1440px and 360px comparison is not a visual check. Each criterion that depends on how the page looks carries a CSS-text test or a hand check item, and the hand check stays with the user.
+
+**Where the Reference_Images and earlier requirements differ.** The Trade simulate image shows an account-over-time chart, deepest-drop tiles, a Runs input, a "Half the runs hit 8 or more" line and R figures for win and loss size. Requirements 28.2, 28.3, 29.6, 29.7 and 30.2 keep those out, and Requirement 42 keeps that rule. The written requirements win over the image for those items.
+
+**Decisions (settled; each is stated as a firm rule in the named requirement).**
+
+- **Bats (Requirements 5, 7, 15, 47, 48).** The bats fly around the whole screen, above the Content. Each bat has its own looping path that covers the width and height of the viewport and its own duration between 15 and 30 seconds. This replaces the single 60-second drift of three bats in one box. Under Reduced_Motion the bats do not move and sit behind the Content. Changed in group 9: the stacking order is set on the bats container only, and the reduced-motion block lowers the container. Each bat is at most 4rem wide and always moves. The bat opacity stays at most 0.4, and text may fall below 4.5 to 1 only while a moving bat passes over it. The palette and every static contrast rule are unchanged, and no test proves text contrast under a bat (the finding is in Requirement 48 criterion 7).
+- **Earlier hints (Requirements 18, 55).** The earlier hints sit outside the Hint_Box, below it.
+- **Long Trade statements (Requirements 27, 31, 57, 59).** The scope statement, the 1R definition, the assumption statements and the Simulate independence statements go in the Footer_Region.
+- **Physics assumptions (Requirements 11, 21, 56).** The ideal-battery statement stays visible on Predict, Observe and Practise. Every other assumption text sits behind the one Assumptions_Button, still in the document and reachable in one press. For the energy problem, which has no ideal-battery statement, all its assumption texts sit behind the button. This keeps the product rule that the ideal-battery assumption is stated on screen.
+- **Market keys (Requirement 66).** The keys `trade.field.market` and `trade.market.*` stay. Only the unused `SelectField` component is removed. No `src` file and no key test change.
+- **Old Simulate sentences (Requirement 64).** The median, 95th-percentile and loss sentences are removed. The longest-streak sentence, the chance sentence and the runs note stay.
+- **Circuit label tests (Requirements 51, 69).** The Physics label fit test and the Physics theme CSS test may change, and still prove circuit labels of 16px to 24px at every window width from 360px to 1400px.
+- **Physics header and Trade headings (Requirements 43, 61).** The default render of `PhysicsHeader` stays as today. The price ladder and Checks headings are the existing `h3` headings promoted to `h2`, reusing their keys. Only the tiles heading gets a new key.
+- **Bengali wording (Requirements 67, 68).** The chosen texts are fixed in those requirements and stay Needs_Review_Entries.
+
+### Group 9, shared shell and scenery
+
+### Requirement 42: Limits of group 9
+
+**User Story:** As a maintainer, I want group 9 kept to appearance, so that the maths and the engine stay trustworthy.
+
+#### Acceptance Criteria
+
+1. THE Group_9 work SHALL change no engine logic, no formula, no file under `apps/trade-checker/src` and no Physics formula module under `apps/physics/src/physics`.
+2. THE Group_9 work SHALL add no buy, sell or take-the-trade wording.
+3. THE Group_9 work SHALL add no account-over-time chart, no deepest-drop tile, no Runs input, no "half the runs" line and no R figure on the Simulate_Tab.
+4. THE Group_9 work SHALL leave the tiles, the price ladder, the Checks list and the Round-trip cost tile of the earlier groups as they are, except where a Group_9 requirement names a change.
+5. THE Group_9 work SHALL place every new text in the app Catalogues, SHALL add no `ui.` key, and SHALL write each new Bengali entry as a Needs_Review_Entry through the editor tool.
+6. THE Group_9 work SHALL add no new dependency.
+7. THE Group_9 work SHALL run in this order: the shared-shell and scenery work first, then every Physics task (including the Physics tasks that do not depend on the bats, which are the larger circuit, the earlier-hints place and the Assumptions_Button), then every Trade task. The execution order of the whole spec is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9.
+
+### Requirement 43: One-row header
+
+**User Story:** As a learner, I want the top of the page on one row, so that the name, the steps and the switches are easy to find.
+
+#### Acceptance Criteria
+
+1. THE Header SHALL show, in one row at a window width of 1440px, the logo and app name with a one-line subtitle, then the progress strip or the tabs, then the toggles.
+2. THE Physics_App SHALL show the app name once, as the Shell `h1`, and SHALL remove the second "Haunted Hints" name from `apps/physics/src/header/physics-header.tsx`.
+3. THE Physics_App SHALL place the subtitle (topic, lesson number and lesson title) under the app name on one line.
+4. THE Physics_App SHALL move the "Problem X of Y" counter out of the Header navigation slot and into the Card (Requirement 53).
+5. THE Trade_App SHALL show a one-line subtitle under the app name, taken from a new `trade.*` key.
+6. WHILE the window is narrower than the one-row width, THE Header SHALL wrap by the rules of Requirement 49.
+7. THE Shell test SHALL check that the Physics Header holds one element with the app name.
+8. THE default render of `PhysicsHeader` SHALL stay as it is today (name, subtitle and progress strip), and the one-name result of criterion 2 SHALL come from an optional prop that is off by default, so that `tests/physics/header.test.tsx` passes unchanged.
+
+### Requirement 44: Header moon
+
+**User Story:** As a learner, I want the moon in the top row without covering any control, so that the scene looks right and every button stays clear.
+
+#### Acceptance Criteria
+
+1. THE Header SHALL show the Header_Moon as its own cell of the Header row, between the app name and the navigation.
+2. THE Header_Moon SHALL be drawn as a grey crescent tilted about 20 degrees to the left.
+3. THE Header_Moon cell SHALL occupy its own place in the row, so that the Header_Moon never overlaps the app name, a tab, a toggle or the Mute_Button.
+4. THE Header_Moon SHALL be an empty element drawn as an SVG data image, hidden from assistive technology, holding no text, and ignoring pointer events.
+5. THE Redesign SHALL remove the backdrop moon, the first image of the `.hh-root::before` rule of Theme_CSS, so that the Header_Moon is the only moon.
+6. WHEN the backdrop moon leaves Theme_CSS, THE Theme_CSS contrast test SHALL change as an Appearance_Only_Test, for the image count and the moon figures, under Requirement 69 criterion 4. THE Theme_CSS static test has no image-count assertion, so it does not change for the moon. Changed in group 9: the bat change adds further edits to both tests, which Requirement 69 criterion 4 names.
+7. THE hand check SHALL confirm at 360px, 768px and a laptop width that the Header_Moon covers no control, in English and in Bengali.
+
+### Requirement 45: Full-height background
+
+**User Story:** As a learner, I want the dark background to fill the window, so that no light band shows below the page.
+
+#### Acceptance Criteria
+
+1. THE page background SHALL fill the full window height at every window size, including a window taller than the page content.
+2. THE `.hh-root` rule of Theme_CSS sets `min-height` to `100vh` and `100dvh` today, and THE Redesign SHALL keep that minimum.
+3. THE test suite SHALL read the CSS text and check that the background colour applies to the whole window (the `body` or `html` background, or an equivalent rule), not only to the `.hh-root` column.
+4. THE hand check SHALL confirm at 360px, 768px and a laptop width, with a short page and a tall window, that no band of a different colour shows. Whether the background outside the `.hh-root` column fills the window is not verified in this pass.
+
+### Requirement 46: Bottom scenery
+
+**User Story:** As a learner, I want the Halloween scene along the bottom of the window without gaps, so that the page feels finished.
+
+#### Acceptance Criteria
+
+1. THE Scene_Strip SHALL sit along the bottom edge of the window, with no empty band of page background between the Scene_Strip and the bottom edge.
+2. WHEN the page content is shorter than the window, THE Scene_Strip SHALL stay at the bottom edge of the window and not follow the content.
+3. WHEN the page content is taller than the window, THE Scene_Strip SHALL sit at the end of the page and THE Redesign SHALL keep the last Content clear of the scenery, as Requirement 14.4 requires.
+4. THE Scene_Strip SHALL replace the fixed bottom padding of the Shell (18.5rem in `skeleton/shell.css`) with a rule that adds no empty band under the Scene_Strip.
+5. THE Scene_Strip SHALL draw dead trees on both sides, tilted gravestones that carry the letters RIP, an iron fence, several glowing pumpkins and drifting fog.
+6. WHERE the app is the Physics_App, THE Scene_Strip SHALL also draw the haunted house with lit windows.
+7. THE letters RIP SHALL be drawn as shapes in the image, with no `<text>` element, so that the existing rule of no text in any image stays kept. IF that cannot hold, THEN THE Implementer SHALL follow Requirement 2 criterion 1.
+8. THE Scene_Strip SHALL be cut off by no window width from 360px to 1400px, so that every part that carries the scene stays whole or fades out softly at an edge.
+9. THE Scene_Strip SHALL keep the rules of Requirements 13.6 and 14.3: hidden from assistive technology, no text node, pointer events off, behind the Body.
+10. THE test suite SHALL read the CSS text of `skeleton/shell.css` and check that the Scene_Strip sets `pointer-events: none` and that no fixed bottom padding remains on the Shell.
+
+### Requirement 47: Relaxed image rules and keyframes
+
+**User Story:** As a learner, I want fuller scenery and a glowing moon, so that the scene looks like the reference.
+
+#### Acceptance Criteria
+
+1. THE moon and the Scene_Strip images MAY use soft glows and fuller colour than the flat fills of Requirement 4.8, because the moon and the Scene_Strip never sit behind text.
+2. THE bats SHALL keep flat fills and a fill opacity of at most 0.4. Changed in group 9: text may fall below 4.5 to 1 only while a moving bat passes over it (Requirement 5 criterion 10).
+3. THE moon and the Scene_Strip images SHALL stay original, hold no text node, and sit on empty elements hidden from assistive technology.
+4. THE bats SHALL be separately moving bats, one decorative Shell element for each bat with one `@keyframes` rule for each bat in `skeleton/shell.css`, and THE Theme_CSS SHALL hold no bat rule and no `@keyframes` rule. THE case "has exactly one @keyframes rule" of `tests/theme-static.test.tsx` SHALL change as an Appearance_Only_Test under Requirement 69, because the `@keyframes` count in Theme_CSS drops from one to zero when the bat drift moves to `skeleton/shell.css`.
+5. THE Redesign SHALL keep no single moving layer of three bats, and SHALL keep no 60-second drift. Each bat SHALL keep a duration between 15 and 30 seconds.
+6. THE Redesign SHALL write every other new `@keyframes` rule in `skeleton/shell.css`, each with an off rule inside a `prefers-reduced-motion` block, as Requirement 7.7 and 7.8 state, and the `@keyframes` rule of each bat SHALL have the same off rule.
+7. THE Redesign SHALL keep the rule that `ui.css` holds no animation and that `physics.css` holds one `@keyframes` rule (the flicker).
+
+### Requirement 48: Bats fly around the whole screen, above the Content
+
+**User Story:** As a learner, I want the bats to fly around the whole screen without hiding text or blocking clicks, so that the page feels alive and stays readable.
+
+#### Acceptance Criteria
+
+1. THE Bats_Layer SHALL draw every bat above the Content, the Header and the Scene_Strip, with a positive stacking order. Changed in group 9: this is the settled layering and replaces the earlier choice between behind, above and between. Changed in group 9: the bats container is `position: fixed` and so forms its own stacking context, therefore the stacking order is set on the container only, and no criterion gives a single bat its own `z-index`.
+2. THE Bats_Layer SHALL give each bat its own looping path that covers the width and the height of the viewport, and its own duration between 15 and 30 seconds, with no two bats sharing a duration.
+3. THE Bats_Layer SHALL ignore pointer events, so that every control stays pressable.
+4. THE Bats_Layer SHALL be hidden from assistive technology and SHALL hold no text.
+5. THE bats SHALL keep flat fills and a fill opacity of at most 0.4.
+6. WHILE Reduced_Motion is on, THE bats SHALL not move and SHALL sit behind the Content, with a stacking order below the Body. Changed in group 9: the reduced-motion block lowers the `z-index` of the bats container below the Body, and sets no `z-index` on any single bat, because one bat cannot leave the stacking context of its container.
+7. Removed in group 9: no bat opacity can both keep text under a bat at 4.5 to 1 and keep the bat visible. With bat `#8a63c7` blended over both the text colour and the background `#1a1423`, orange text `#ff9a3c` keeps 4.5 to 1 only while the bat opacity is at most 0.317 (0.3178 before rounding down), and the bat keeps 1.5 to 1 against `#1a1423` only at an opacity of at least 0.332 (0.3319 before rounding up). At 0.4 the orange text under a bat is 3.74 to 1. THE bats SHALL stay above the Content at an opacity of at most 0.4, and text MAY fall below 4.5 to 1 only while a moving bat passes over it. THE palette and every static contrast rule SHALL stay unchanged. THE text-under-a-bat contrast test, which this criterion once required, is removed.
+8. Removed in group 9: the rule that lowered the bat opacity when the criterion 7 test failed, because the criterion 7 test is removed and the bat opacity is never lowered to fix text contrast.
+9. THE bats SHALL keep at least 1.5 to 1 against the page background, so that they stay visible, as the existing bat visibility case requires.
+10. THE following Appearance_Only_Tests change because of the bat change, each with its reason, under Requirement 69: in `tests/theme-static.test.tsx`, the case "has exactly one @keyframes rule", because the bat `@keyframes` leave Theme_CSS and the count there becomes zero; in the same file, the case "has a prefers-reduced-motion block", only if no reduced-motion block remains in Theme_CSS, because the block that stops the bats moves to `skeleton/shell.css`; in `tests/theme-contrast.test.ts`, the suite "bat images contrast", whose cases "finds the .hh-root::after rule and its images" and the three image cases look up the `.hh-root::after` rule of Theme_CSS, which leaves, so they read the bat rules in `skeleton/shell.css` instead. THE worked bat figures (blend 70.8, 51.6, 100.6; text 9.56; orange 5.13; page 1.66) SHALL stay as they are while the bat opacity stays at 0.4. Changed in group 9: criterion 8 no longer lowers the opacity, so no recomputation applies.
+11. THE bats container SHALL carry the stacking order of criteria 1 and 6, and THE bats SHALL each be at most 4rem wide.
+12. THE keyframes of each bat SHALL move the bat at every step: no step SHALL pause the bat, and no two consecutive steps SHALL hold equal positions.
+13. THE test suite SHALL read the CSS text of `skeleton/shell.css` and check that the bats container sets a positive `z-index` above the Body, that the reduced-motion block sets a `z-index` on the container below the Body, and that no single bat rule sets a `z-index`.
+
+### Requirement 49: Narrow windows and Bengali
+
+**User Story:** As a learner on a phone, I want the tabs and toggles to wrap without cut-off labels, so that every control stays readable in English and in Bengali.
+
+#### Acceptance Criteria
+
+1. WHEN the window is 360px wide, THE Header SHALL wrap the tabs, the market toggle, the chips, the language toggle and the Mute_Button onto further rows, with no label clipped and no sideways scrolling, in English and in Bengali.
+2. THE Header controls SHALL let a label grow to the full text of the label, with no fixed width and no `overflow: hidden` that cuts text.
+3. THE test suite SHALL read the CSS text of `skeleton/shell.css` and of each app stylesheet and check that each Header control class allows wrapping and sets no fixed width and no clipping.
+4. THE hand check SHALL confirm at 360px, in English and in Bengali, that no label is cut and that the page does not scroll sideways. This check is not verifiable without running the app.
+
+### Group 9, Physics
+
+### Requirement 50: Balanced Predict and Observe layout
+
+**User Story:** As a physics learner, I want Predict and Observe to fill the page evenly, so that half the page is not empty.
+
+#### Acceptance Criteria
+
+1. WHILE the step is Predict or Observe, THE Physics_App SHALL fill both columns of the Body with Content, so that neither column is empty.
+2. WHILE the step is Predict or Observe, THE Physics_App SHALL place the empty practise wrapper in neither column.
+3. THE Physics_App SHALL place the circuit and the explore controls so that the Stage and the Card differ in height by no more than the height of one explore control group. The hand check confirms this at a laptop width. The balance is not verifiable without running the app.
+4. THE Physics_App SHALL keep the DOM order of the explore slots and the existing prediction and observation behaviour.
+
+### Requirement 51: Larger circuit
+
+**User Story:** As a physics learner, I want a large circuit, so that I can read every label and see the bulbs.
+
+#### Acceptance Criteria
+
+1. THE circuit SHALL fill the width of the Stage, as the Physics Reference_Image shows, in place of the 26rem maximum width of `.hh-circuit`.
+2. THE Stage SHALL grow with the circuit so that no part of the circuit is clipped.
+3. THE circuit labels SHALL stay at least 16px and at most 24px tall on screen at widths from 360px to 1400px, as Requirement 17.8 requires.
+4. THE Physics label fit test (`tests/physics/label-fit.test.ts`) MAY change as an Appearance_Only_Test under Requirement 69, because its layout model assumes the 26rem circuit width. THE changed test SHALL still prove that every circuit label is at least 16px and at most 24px tall on screen at every window width from 360px to 1400px, SHALL check the two ends and every width where the label size or the column layout changes, and SHALL carry the new hand-worked figures in a comment. Changed in group 9: this replaces the earlier limit of changing only the 26rem figure, because width-dependent label sizes keep the band with a larger circuit.
+5. THE Physics theme CSS test (`tests/physics/theme-css.test.ts`) MAY change under Requirement 69 in its 26rem and label-size assertions only, and SHALL keep its palette, `@keyframes` and `transition` assertions. THE changed assertions SHALL still require labels of 16px to 24px at every width from 360px to 1400px.
+6. THE circuit SHALL keep its accessible name and the `role="img"` of every Physics `<svg>`.
+
+### Requirement 52: Larger lantern
+
+**User Story:** As a physics learner, I want a clearly visible lantern helper, so that I notice the hints.
+
+#### Acceptance Criteria
+
+1. THE Lantern_Helper SHALL be clearly larger than the 1.25rem of `.hh-ghost` today, and SHALL sit inside the Hint_Box at its start, as the Physics Reference_Image shows.
+2. THE Lantern_Helper SHALL keep the class names `hh-ghost` and `hh-ghost--1` to `hh-ghost--3`, `boundGhostLevel` and the three levels of Requirement 19.5.
+3. THE ghost tests SHALL stay green without change.
+
+### Requirement 53: Card layout
+
+**User Story:** As a physics learner, I want the card to read top to bottom like the reference, so that I always know where to look.
+
+#### Acceptance Criteria
+
+1. THE Card SHALL show "Problem X of Y · Step A of B" at its top left, with the Problem part taken from the app counter of Requirement 18.1 and the Step part taken from the `PractisePanel` step counter.
+2. THE Card SHALL show the candles at the right of the same line, with the text "N tries left" beside them.
+3. THE Card SHALL show the question in large type, then one row with "Your answer", "Unit" and "Check answer", then the misconception box, then the Hint_Box, then the line that the answer appears after the last candle goes out.
+4. THE Card SHALL keep the DOM order of `PractisePanel` (Requirement 18.8), and SHALL reach the visual order by CSS in `apps/physics/src/physics.css` alone.
+5. THE shared `PractisePanel` SHALL stay unchanged for this requirement, so that the Trade learning mode does not change.
+6. IF the visual order needs a change to `PractisePanel`, THEN THE Implementer SHALL follow Requirement 2 criterion 2 and criterion 1, naming the file and the reason.
+7. THE Physics_App SHALL keep the existing live regions, the unit dropdown built from the problem config, and the typed answer passed unchanged.
+
+### Requirement 54: Hint heading inside the Hint_Box
+
+**User Story:** As a physics learner, I want the hint heading and the hint text in one box, so that I read them together.
+
+#### Acceptance Criteria
+
+1. THE Hint_Box SHALL hold the Lantern_Helper, the heading with the helper name and "Hint N of 3", and the hint text, in one bordered box, as the Physics Reference_Image shows.
+2. THE timing line (the answer appears after the last candle goes out, and hints get clearer each try) SHALL sit under the Hint_Box.
+3. THE heading SHALL stop sitting in the separate block that `apps/physics/src/stage/hint-note.tsx` renders after `PractisePanel` today.
+4. THE heading text SHALL come from the existing `physics.*` keys, with N taken from the engine hint level.
+5. THE hint-stack tests and the `PractisePanel` DOM order of Requirement 18.8 SHALL stay unchanged.
+6. IF the heading cannot sit inside the box without a change to `PractisePanel`, THEN THE Implementer SHALL follow Requirement 2 criterion 2 and criterion 1, and the change SHALL leave the Trade learning mode unchanged.
+
+### Requirement 55: Earlier hints sit below the hint box
+
+**User Story:** As a physics learner, I want my earlier hints still available, so that I can reread them.
+
+#### Acceptance Criteria
+
+1. THE Physics_App SHALL show each earlier hint outside the Hint_Box, below it and above the timing line of Requirement 54 criterion 2. Changed in group 9: this is the settled place and replaces the earlier choice between four places.
+2. THE Physics_App SHALL keep every earlier hint in the document and reachable, and SHALL show the current hint inside the Hint_Box with its heading.
+3. THE Physics_App SHALL reach this place by CSS in `apps/physics/src/physics.css` alone, and the DOM order of the hint stack SHALL stay as it is (earlier hints, then the current hint), so that `PractisePanel`, the hint-stack tests and the ghost tests stay unchanged for this requirement.
+4. THE Physics_App SHALL add no "Show earlier hints" button and no wrapper around the earlier hints.
+5. THE Trade learning mode SHALL show its hint stack as today.
+
+### Requirement 56: Ideal-battery statement on screen, other assumptions behind one button
+
+**User Story:** As a physics learner, I want the ideal-battery statement always on screen and the other assumptions one press away, so that the circuit and the question have room and the product rule on the ideal battery holds.
+
+#### Acceptance Criteria
+
+1. THE Physics_App SHALL show the ideal-battery statement on screen, with no button press, on the Predict, Observe and Practise steps. THE ideal-battery statement SHALL never be hidden by `display: none`, `visibility: hidden`, `opacity: 0`, the `hidden` attribute, a hiding class or generated content. This keeps the product rule that the ideal-battery assumption is stated on screen.
+2. THE Physics_App SHALL show one Assumptions_Button in the Stage, at the top right, on the Predict, Observe and Practise steps, as the Physics Reference_Image shows.
+3. THE Assumptions_Button SHALL be built on the existing `Button` in Physics app code, SHALL be closed on load, and SHALL set `aria-expanded` and name the block it controls through `aria-controls`.
+4. WHEN the learner activates the Assumptions_Button, THE Physics_App SHALL show every assumption text of the current problem except the ideal-battery statement, in the same render, in one press.
+5. WHILE the block is closed, THE Physics_App SHALL keep every assumption text in the document, out of the visible page, so that `tests/physics/content-assumptions.test.tsx` passes unchanged. FOR the energy problem, which has no ideal-battery statement, all its assumption texts SHALL sit behind the button.
+6. WHEN the block is open, THE Physics_App SHALL show each assumption text at the contrast of Requirement 5.
+7. THE shared `PractisePanel` SHALL gain one optional prop, off by default, through which the Physics_App passes the open or closed state of the block and the key of the assumption that stays on screen. WHEN the prop is absent, THE `PractisePanel` render SHALL be identical to today, so that the Trade learning mode shows its assumptions as today and no existing test of the shared panel changes. WHEN the prop is present, THE `PractisePanel` SHALL render the assumption that stays on screen in its normal place and the other assumption texts in one block that carries its own `id` for `aria-controls`. THE Physics_App SHALL stamp no `id` on shared markup from a layout effect or from any other code outside the `PractisePanel`.
+8. THE files `skeleton/src/ui/practise-panel.tsx` and, if needed, `skeleton/src/ui/practise-parts.tsx` SHALL change only for the prop of criterion 7. THE prop name, its type names and every comment that the change adds SHALL avoid the substrings that the scan of `skeleton/src/ui` bans: `bulb`, `light`, `dim`, `sound`, `audio`, `voltage`, `resistance`, `lamp`, `flicker`, `glow`, `color`, `colour`, `volume` and `ohm`. THE task that changes these files SHALL list each file and the reason, as Requirement 2 criterion 2 requires.
+9. THE explore steps (Predict and Observe) are Physics app code, and THE Physics_App SHALL show the ideal-battery note on them and put the constant-resistance note behind the same Assumptions_Button.
+10. THE test `tests/physics/visual-theme.test.tsx`, the group "Assumption note [fixture]", SHALL change as an Appearance_Only_Test under Requirement 69, for the non-battery assumption text only. THE helper `expectNoteVisible` loops over the ideal-battery key and the constant-resistance key and, for each, finds the text and walks its ancestors, asserting that no class matches `/hidden|invisible|hh-sr-only|visually-hidden/` and that no ancestor has the `hidden` attribute. THE iteration for the ideal-battery key SHALL keep passing unchanged. THE iteration for the constant-resistance key, and the titles of the two cases "shows both assumption texts in predict and observe of l1" and "... of l2", MAY change, because that text now sits behind the Assumptions_Button. THE final assertion of the helper (one `.hh-screen` in `.hh-physics-explore`) SHALL stay unchanged. THE reason is that the constant-resistance note is now behind a button.
+11. THE test `tests/physics/content-assumptions.test.tsx` (the cases "shows both shared texts for the four circuit problems" and "shows only its own text for energy-1 and neither shared text") SHALL NOT change, because it renders the shared `PractisePanel` with the prop absent. THE note-selector blocks of `tests/physics/theme-css.test.ts` SHALL stay green, so the hiding of the non-battery texts SHALL use selectors other than the two note selectors that test pins.
+12. THE Assumptions_Button SHALL keep its state in memory and SHALL use no storage.
+
+### Group 9, Trade checker
+
+### Requirement 57: Full-width footer region
+
+**User Story:** As a trade checker user, I want one footer line under both columns, so that the sources and the not-advice notice are easy to find.
+
+#### Acceptance Criteria
+
+1. THE Trade_App SHALL show a Footer_Region under both columns of the Body on the Check_Tab and on the Simulate_Tab, as the Trade Reference_Images show.
+2. THE Footer_Region SHALL show the charge sources and the date checked at its start, and the text "Not investment advice" at its end, on one line where the window is wide enough.
+3. THE Footer_Region SHALL replace the footers that `apps/trade-checker/ui/trade-footer.tsx` and `apps/trade-checker/ui/sim-footer.tsx` render inside the Card column today.
+4. THE Footer_Region SHALL be a region of the Shell or of the app layout. IF the Footer_Region needs a change to the runtime export list of `skeleton/react`, THEN THE Implementer SHALL follow Requirement 2 criterion 1.
+5. THE Footer_Region SHALL hold the existing statements of Requirement 27 and Requirement 31, as Requirement 59 states.
+
+### Requirement 58: US footer lists real sources only
+
+**User Story:** As a US trade checker user, I want the footer to name only real sources, so that no model note looks like a source.
+
+#### Acceptance Criteria
+
+1. WHILE the profile is `us-stock-etf`, THE footer SHALL list the SEC and FINRA sources and no assumed model.
+2. THE footer SHALL show "Generic commission-free broker model" as a note, apart from the sources.
+3. THE footer SHALL list a rate entry as a source only where the entry has a source URL, and SHALL show an entry with no source URL as a note.
+4. THE fix SHALL change only files under `apps/trade-checker/ui`, and THE fee data files SHALL stay as they are.
+5. THE test suite SHALL check the footer for each of the three profiles, with the working in a comment.
+
+### Requirement 59: Long statements sit in the Footer_Region
+
+**User Story:** As a trade checker user, I want long statements kept from unbalancing the columns, so that the page stays tidy.
+
+#### Acceptance Criteria
+
+1. THE Trade_App SHALL place the scope statement, the 1R definition and the assumption statements of Requirement 27 criterion 3, and the Simulate independence statements of Requirement 31 criterion 1, in the Footer_Region under both columns. Changed in group 9: this is the settled place and replaces the earlier choice between four places.
+2. THE Trade_App SHALL keep every one of these statements in the document, on screen with no button press.
+3. THE Footer_Region SHALL keep the charge sources and the date checked at its start and "Not investment advice" at its end on the first line, as Requirement 57 criterion 2 states, and SHALL show the long statements on the lines that follow.
+4. THE Check_Tab Card and THE Check_Tab Stage SHALL no longer hold these statements, and THE Stage "Assumptions (M)" Details_Button and its list of rate assumptions SHALL stay as Requirement 23 criterion 6 states.
+5. THE Card and THE Stage SHALL differ in height by no more than the height of one tile row at a laptop width. This is a hand check item and is not verifiable without running the app.
+6. THE tests `tests/trade-checker/ui-charges-footer.test.tsx` and `tests/trade-checker/ui-sim-footer.test.tsx` SHALL pass, with an edit only where a test reads a statement by its old parent element, and each such edit SHALL be named in its task with the assertion and the reason as an Appearance_Only_Test under Requirement 69.
+
+### Requirement 60: Decorative glyphs are not read (Trade and Physics)
+
+**User Story:** As a screen reader user, I want decorative marks skipped and each state announced once as a word, so that I hear only the words.
+
+#### Acceptance Criteria
+
+1. THE Decorative_Glyph of `.trade-tombstone::before` (the dagger), of each `.trade-shape-*::before` shape mark and of `.trade-details-button::after` (the arrows) SHALL NOT be read aloud by a screen reader.
+2. THE Trade_UI SHALL achieve criterion 1 by drawing each Decorative_Glyph in an element with `aria-hidden="true"` or by giving the generated content an empty alternative text.
+3. THE check mark in the market toggle button label (the literal "✓ " in `apps/trade-checker/ui/market-toggle.tsx`) SHALL sit in an element with `aria-hidden="true"`.
+4. THE visible `textContent` of the market toggle button SHALL stay the same, for example "✓ India ₹", because `textContent` keeps text inside an `aria-hidden` element.
+5. THE tests `tests/trade-checker/ui-market-toggle.test.tsx` and `tests/trade-checker/ui-inputs.test.tsx` SHALL pass unchanged.
+6. THE shape or text that marks a state SHALL stay, so that no state shows by colour alone (Requirement 5.7).
+7. THE test suite SHALL check that the accessible name of the market toggle button holds no check mark character.
+8. THE Physics progress strip in `apps/physics/src/header/physics-header.tsx` puts a literal check mark in a `span` with `role="img"` and an `aria-label` that holds the text of the key `physics.header.step-done` ("Done"). THE Physics_App SHALL announce each finished step as a "done" state exactly once, by the text of that key, and SHALL NEVER announce the glyph name (for example "check mark" or "heavy check mark"). THE check mark character SHALL NOT be part of any accessible name in the strip, in English or in Bengali.
+9. THE Physics_App SHALL keep the text of each step name, the `aria-current="step"` mark of the current step and the existing key `physics.header.step-done` unchanged, and SHALL add no new key for criterion 8.
+10. THE `tests/physics/header.test.tsx` SHALL pass unchanged: it pins the app name, the lesson subtitle, four `.hh-physics-steps__item` elements, one `aria-current="step"` item and no counter before practise, and it does not read the text or the name of the check mark. THE test suite SHALL add a new test that renders a strip with at least one done step and checks, for each done step, that the strip holds one element whose accessible name equals the text of `physics.header.step-done` in English and in Bengali, and that no accessible name in the strip holds a check mark character.
+11. THE shared UI `skeleton/src/ui/icon.tsx` holds the glyph constants `ICON_CHECK` and `ICON_CORRECT` and draws each glyph inside a `span` with `aria-hidden="true"`, next to a text that carries the state (the language toggle, the correct-step result and the revealed-step marker). THE Redesign SHALL keep that `Icon` as it is and SHALL add no glyph to `skeleton/src/ui` that lacks an `aria-hidden` wrapper or a neighbouring text.
+12. THE search of `skeleton/` and `apps/physics/` for a literal or escaped check mark, cross mark, arrow or triangle character, and for generated content, found these places only: `skeleton/src/ui/icon.tsx` (criterion 11), the progress-strip mark (criterion 8), and the empty-string generated content of `.hh-pumpkin::before` in `skeleton/theme.css`, `.hh-root::before` and `.hh-root::after` in `skeleton/theme.css` and `.hh-scene--house::before` in `skeleton/shell.css`, which draw images and hold no character. THE multiplication and division signs (`×`, `÷`) in Physics catalogue text are formula content and are read as text, and are out of scope. IF a later change adds any other glyph, THEN THE Implementer SHALL apply criteria 1, 2 and 6 to it.
+
+### Requirement 61: Headings for tiles, ladder and checks
+
+**User Story:** As a screen reader user, I want each block to have its own heading, so that I can move through the Check tab by headings.
+
+#### Acceptance Criteria
+
+1. THE Check_Tab SHALL give the tiles block, the price ladder block and the Checks list block each its own `h2`, above the block.
+2. THE heading order SHALL stay sound: the `h3` titles of the four tiles SHALL sit under the tiles `h2`, with no skipped level.
+3. THE price ladder `h2` and the Checks `h2` SHALL be the existing `h3` headings ("Price levels" and "Checks") promoted to `h2`, in the same elements and with their existing keys and classes, so that the page holds no duplicate heading text. THE tiles `h2` SHALL be the only new heading and SHALL take its text from one new `trade.tiles.title` key, in English and a Bengali Needs_Review_Entry.
+4. THE test suite SHALL check the heading order of the Check_Tab.
+
+### Requirement 62: Tombstone fits its text
+
+**User Story:** As a trade checker user, I want a short warning to take a small stone, so that the page is not full of empty space.
+
+#### Acceptance Criteria
+
+1. THE Tombstone SHALL fit its text, with a sensible minimum height, in place of the `min-height` of 16rem and the 4.5rem top padding of `.trade-tombstone`.
+2. WHEN a warning text is short, THE Tombstone SHALL show no large empty area below the text.
+3. WHEN a warning text is long, THE Tombstone SHALL grow to show the whole text.
+4. THE Tombstone SHALL keep its state mark and its text, as Requirement 24.6 requires.
+5. THE test suite SHALL read `apps/trade-checker/ui/trade-checker.css` and check that `.trade-tombstone` no longer sets a `min-height` of 16rem.
+
+### Requirement 63: Streak loss above the whole account
+
+**User Story:** As a trade checker user, I want a plain line when a bad streak would lose more than my account, so that I notice the size of the number.
+
+#### Acceptance Criteria
+
+1. WHEN the engine `streakLossPercent` is above 100, THE Simulate_Tab Card SHALL show the Streak_Loss_Line under the tiles.
+2. THE Streak_Loss_Line SHALL state the fact that the loss over a bad-luck streak is more than the whole account, and SHALL show the same percent figure, with the same formatting, as the fourth Simulate tile.
+3. THE Streak_Loss_Line SHALL use no advice wording and no forecast claim.
+4. WHEN `streakLossPercent` is exactly 100, THE Simulate_Tab Card SHALL show no Streak_Loss_Line.
+5. WHILE the streak loss figure is hidden in learning mode, THE Simulate_Tab Card SHALL show no Streak_Loss_Line, and the number SHALL appear nowhere in the document.
+6. THE test suite SHALL check the boundary with a hand-worked example in a comment: a loss equal to the account (100%) shows no line, a loss just above the account (for example 100.5%) shows the line, and a hidden figure shows no line and no number.
+7. THE text of the line SHALL come from a new `trade.*` key, with a Bengali Needs_Review_Entry that addresses the reader as আপনি where it addresses the reader.
+
+### Requirement 64: Old Simulate sentences
+
+**User Story:** As a trade checker user, I want no sentence that repeats a tile, so that each number appears once.
+
+#### Acceptance Criteria
+
+1. THE Simulate_Tab SHALL remove the median sentence, the 95th-percentile sentence and the loss sentence from the `.trade-sim-results` block of `apps/trade-checker/ui/simulator-panel.tsx`, because the tiles show the same numbers.
+2. THE Simulate_Tab SHALL keep the "longest streak" sentence, the "chance of a streak of the check length" sentence and the runs note, because the tiles do not show them and the Check length input has no other visible effect.
+3. THE catalogue keys `trade.sim.result.*` SHALL stay in both Catalogues and in `apps/trade-checker/src/sim-keys.ts`, and THE placeholders pinned by `tests/trade-checker/sim-keys.test.ts` SHALL stay.
+4. THE tests that read the three removed sentences through `.trade-sim-results` (`tests/trade-checker/ui-simulator.test.tsx`, `ui-sim-stage.test.tsx` and `ui-sim-streak-figures.test.tsx`) SHALL keep every number assertion, and SHALL change only where they look, so that each number is read from its tile.
+5. THE removal is a settled decision: the median, 95th-percentile and loss sentences leave, and the longest-streak sentence, the chance sentence and the runs note stay.
+
+### Requirement 65: Histogram hides what it reveals
+
+**User Story:** As a learner in learning mode, I want the histogram to leak no hidden answer, so that I cannot read the answer from the bars.
+
+#### Acceptance Criteria
+
+1. WHILE the median, the 95th percentile or the longest streak is hidden in learning mode, THE histogram in `apps/trade-checker/ui/streak-histogram.tsx` SHALL hide its bars, its counts and its text summary.
+2. WHILE no figure that the histogram reveals is hidden, THE histogram SHALL show its bars, its counts and its text summary as Requirement 30 states.
+3. THE test suite SHALL check each of the three hidden cases on its own, with the working in a comment.
+
+### Requirement 66: Unused select field
+
+**User Story:** As a maintainer, I want unused code removed, so that the repository holds only what the apps use.
+
+#### Acceptance Criteria
+
+1. THE Trade_UI SHALL remove the unused `SelectField` from `apps/trade-checker/ui/fields.tsx`.
+2. THE Redesign SHALL keep the keys `trade.field.market` and `trade.market.*` in both Catalogues and in `apps/trade-checker/src/trade-keys.ts`, because that file lists them (`MARKET_KEYS` and the field list) and `tests/trade-checker/trade-keys.test.ts` pins the `trade.market.` count at 3, and both are outside the limits of Requirement 42.
+3. THE Redesign SHALL change no `src` file and no key test for this requirement. The removal of `SelectField` is the only change.
+
+### Group 9, Bengali wording for review
+
+### Requirement 67: One term for the Simulate view
+
+**User Story:** As a Bengali-speaking trade checker user, I want one name for the Simulate view, so that the tab and the panel title match.
+
+#### Acceptance Criteria
+
+1. THE Trade_App Bengali text SHALL use one shared term for the Simulate view in the tab text (`trade.tabs.simulate`, today "টানা লোকসানের অনুকরণ") and in the panel title (`trade.app.section.simulator`, today "টানা ক্ষতির সিমুলেটর").
+2. THE text of both keys SHALL be "টানা লোকসানের সিমুলেশন". This is the chosen wording, and it needs review by a fluent speaker.
+3. THE entry for each key SHALL be a Needs_Review_Entry until a fluent speaker checks it, and SHALL address the reader as আপনি where the text addresses the reader.
+4. THE Implementer SHALL write the two entries in `apps/trade-checker/i18n/bn.json` through the editor tool only, in UTF-8 with no byte-order mark and with no scripted or regular-expression rewrite. THIS requirement text writes no Catalogue entry.
+
+### Requirement 68: "Can cluster" wording
+
+**User Story:** As a Bengali-speaking trade checker user, I want the statement about clustered losses to read naturally, so that I understand it.
+
+#### Acceptance Criteria
+
+1. THE Bengali text of `trade.sim.footer.assumption` SHALL replace the phrase "জমে যেতে পারে" (for "can cluster"), which reads oddly.
+2. THE replacement phrase SHALL be "কাছাকাছি সময়ে বারবার আসতে পারে". This is the chosen wording, and it needs review by a fluent speaker.
+3. THE entry SHALL be a Needs_Review_Entry until a fluent speaker checks it, and the sentence SHALL keep the meaning that real losses can come together so that real streaks can be longer.
+4. THE Implementer SHALL write the entry in `apps/trade-checker/i18n/bn.json` through the editor tool only, in UTF-8 with no byte-order mark and with no scripted or regular-expression rewrite. THIS requirement text writes no Catalogue entry.
+
+### Group 9, test handling
+
+### Requirement 69: Test handling for group 9
+
+**User Story:** As a maintainer, I want a clear rule for which tests may change, so that group 9 never weakens a logic test.
+
+#### Acceptance Criteria
+
+1. THE Group_9 work MAY change an Appearance_Only_Test, and THE task SHALL name the test, the assertion and the reason for each change.
+2. THE Group_9 work SHALL NOT change a logic test, a key-coverage test, an accessible-name test or a Protected_File.
+3. IF a logic test, a key-coverage test, an accessible-name test or a Protected_File fails, THEN THE task SHALL stop and report the test and the assertion.
+4. THE following Appearance_Only_Tests are expected to change, each with its reason:
+   - `tests/theme-contrast.test.ts`, the case "finds the .hh-root::before rule and its images" (it expects 4 images, and the moon leaves, so it expects 3) and the case "gives the worked moon figures" (the moon is gone), because the moon moved to the Header (Requirement 44).
+   - `tests/theme-contrast.test.ts`, the suite "bat images contrast" (the cases "finds the .hh-root::after rule and its images", "uses no gradient, opacity= or style= in any image", "reads at least one paint from every image", "keeps every opacity at most 0.4 and both text colours at 4.5 to 1 or more", "keeps every bat at least 1.5 to 1 against the page" and "gives the worked bat figures"): they look up the `.hh-root::after` rule of Theme_CSS, which leaves, so they read the bat rules in `skeleton/shell.css`, because each bat is now its own Shell element (Requirements 15 and 48). Their assertions and the worked figures stay while the opacity stays at 0.4. Changed in group 9: group 9 adds no text-under-a-bat contrast test (Requirement 48 criterion 7).
+   - `tests/theme-static.test.tsx`, the case "has exactly one @keyframes rule": the count in Theme_CSS becomes zero, because the bat `@keyframes` move to `skeleton/shell.css` (Requirement 47).
+   - `tests/theme-static.test.tsx`, the case "has a prefers-reduced-motion block": it changes only if no reduced-motion block remains in Theme_CSS, because the block that stops the bats moves to `skeleton/shell.css`.
+   - `tests/physics/label-fit.test.ts` and, in `tests/physics/theme-css.test.ts`, the 26rem and label-size assertions: they change because the 26rem circuit width goes, and they SHALL still prove circuit labels of 16px to 24px at every window width from 360px to 1400px (Requirement 51).
+   - `tests/physics/visual-theme.test.tsx`, the group "Assumption note [fixture]": the constant-resistance iteration of `expectNoteVisible` and the two case titles may change, and the ideal-battery iteration SHALL keep passing unchanged, because the non-battery assumption texts sit behind the Assumptions_Button (Requirement 56).
+   - `tests/trade-checker/ui-example-a11y.test.tsx`, the test title only (Requirement 69 criterion 5).
+   - `tests/trade-checker/ui-simulator.test.tsx`, `ui-sim-stage.test.tsx` and `ui-sim-streak-figures.test.tsx`, where they read the removed sentences (Requirement 64).
+   - `tests/trade-checker/ui-charges-footer.test.tsx` and `ui-sim-footer.test.tsx`, only where a test reads a statement by its old parent element, because the long statements moved to the Footer_Region (Requirement 59).
+5. THE title "lays the nine sections out in DOM order, with the learn panel before the notes" in `tests/trade-checker/ui-example-a11y.test.tsx` SHALL be renamed to match the real section count. THE selector list of that test SHALL change only if the count of sections changes.
+6. THE tests `tests/trade-checker/ui-market-toggle.test.tsx` and `tests/trade-checker/ui-inputs.test.tsx` SHALL pass unchanged, including the "✓ India ₹" `textContent` check.
+7. THE tests `tests/ui-keys.test.ts`, `tests/trade-checker/trade-keys.test.ts`, `tests/trade-checker/sim-keys.test.ts`, `tests/physics/content-assumptions.test.tsx`, the ghost tests, the candle tests, the hint-stack tests and the Trade shell storage test SHALL pass unchanged.
+8. THE Group_9 work SHALL add a CSS-text test for the wrapping rules of Requirement 49, a CSS-text test for the Scene_Strip rules of Requirement 46, and a test for each formula or boundary that Requirement 63 names, each with a hand-worked example in a comment.
+9. THE task list SHALL end each group 9 task with the full test suite passing and the typecheck clean, stated in the task text.
