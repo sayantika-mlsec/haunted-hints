@@ -67,6 +67,20 @@ describe("Shell", () => {
     const { container } = render(<Shell title="T" stage="S" card="C" stageLabel="a" cardLabel="b" />);
     expect(container.querySelector("nav")).toBeNull();
     expect(container.querySelector(".hh-shell__toggles")).toBeNull();
+    expect(container.querySelector(".hh-shell__footer")).toBeNull();
+  });
+
+  test("the footer slot is a div between the body and the scene strip", () => {
+    const { container } = render(
+      <Shell title="T" stage="S" card="C" stageLabel="a" cardLabel="b" footer={<footer>F</footer>} />,
+    );
+    const root = container.querySelector(".hh-shell");
+    // Children in order: header, main (body), footer slot, scene strip.
+    const kids = Array.from(root?.children ?? []);
+    expect(kids.map((el) => el.tagName)).toEqual(["HEADER", "MAIN", "DIV", "DIV"]);
+    expect(kids[2]?.className).toBe("hh-shell__footer");
+    expect(kids[2]?.textContent).toBe("F");
+    expect(kids[3]?.className).toContain("hh-scene");
   });
 
 });

@@ -22,10 +22,12 @@ export interface ShellProps {
   house?: boolean;
   /** Draws the moon in its own cell between the brand cell and the nav. */
   moon?: boolean;
+  /** Full-width row under both columns. Rendered as a div, because the apps pass their own footer elements. */
+  footer?: ReactNode;
 }
 
 // Mounted inside AppRoot, which stays the single root element and sets lang.
-export function Shell({ title, subtitle, nav, toggles, stage, card, stageLabel, cardLabel, navLabel, house, moon }: ShellProps) {
+export function Shell({ title, subtitle, nav, toggles, stage, card, stageLabel, cardLabel, navLabel, house, moon, footer }: ShellProps) {
   return (
     <div className="hh-shell">
       <header className="hh-shell__header">
@@ -53,6 +55,7 @@ export function Shell({ title, subtitle, nav, toggles, stage, card, stageLabel, 
           {card}
         </div>
       </main>
+      {footer ? <div className="hh-shell__footer">{footer}</div> : null}
       <div className={house ? "hh-scene hh-scene--house" : "hh-scene"} aria-hidden="true" />
     </div>
   );

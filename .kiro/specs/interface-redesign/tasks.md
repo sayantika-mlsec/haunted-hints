@@ -363,7 +363,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 46.5-46.9, 47.1, 47.3, 47.6, 13.3_
 
-  - [ ] 9.5 Footer region in the Shell
+  - [x] 9.5 Footer region in the Shell
     - Change `skeleton/src/ui/shell.tsx`: add the optional `footer` prop, rendered as a `div` (class `hh-shell__footer`) between the Body and the Scene_Strip, not as a `footer` element, because the apps pass their own `footer` elements. Change `skeleton/shell.css`: full-width row, start and end content on one line where the window is wide enough. `Shell` is already exported, so the runtime export list does not change. Reason: the Trade Reference_Images show one footer line under both columns.
     - New Shell test cases: the slot renders between the Body and the strip; with no `footer` no element renders.
     - Tests that must stay green: `ui-shell.test.tsx` (default props), `ui-entry.test.ts`, `ui-keys.test.ts`, `ui-shell-css.test.ts`.

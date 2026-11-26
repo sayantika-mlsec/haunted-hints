@@ -95,6 +95,19 @@
   min-width: 0;
 }
 
+/* Footer row under both columns. Start and end content share one line while the window is wide enough, and wrap below that. */
+.hh-shell__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--hh-space-unit) calc(var(--hh-space-unit) * 3);
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  margin-block-end: 1rem;
+}
+
 /* Spider: an empty decoration hanging in the top right corner of the Physics stage.
    It ignores the pointer and sits under the circuit, so no label is covered. */
 .hh-physics-stage {
