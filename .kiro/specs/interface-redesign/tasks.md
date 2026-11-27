@@ -524,7 +524,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 51.1-51.6, 17.8, 17.9, 69.4_
 
-  - [ ] 9.30 Place of the earlier hints
+  - [x] 9.30 Place of the earlier hints
     - Settled: the earlier hints sit outside the hint box, below it and above the timing line, reached by CSS `order` only, with no wrapper element, no "Show earlier hints" button and no change to `PractisePanel` for this.
     - Change `apps/physics/src/physics.css` only: in the flex column `.hh-feedback`, `order` puts the misconception first, the current hint (the hint box, with the large lantern and the heading) second and the earlier-hints block third; the timing line, rendered after the panel, follows. The large lantern rule of task 9.13 applies to the current hint only, so the earlier hints keep their small lanterns and plain text. The DOM order stays earlier hints, then the current hint. Every earlier hint stays in the document and reachable. The Trade learning mode shows its stack as today.
     - Tests that must stay green, none edited: the hint stack test, the ghost test, `ui-learn-hiding.test.tsx`, the Practise panel tests, `tests/physics/hint-note.test.tsx`, the Physics theme CSS test.
