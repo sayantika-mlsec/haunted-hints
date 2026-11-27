@@ -582,7 +582,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 56.1-56.8_
 
-  - [ ] 9.15 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 9.15 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - This is the Physics checkpoint: every Physics task is finished before any Trade task starts.
     - Depends on 9.31.
 
