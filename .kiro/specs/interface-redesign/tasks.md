@@ -404,7 +404,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 48.1, 48.3, 48.4, 48.6, 48.10, 48.11, 15.1-15.5, 40.5, 47.4, 69.4_
 
-  - [ ] 9.29 Separately moving bats
+  - [x] 9.29 Separately moving bats
     - Settled: each bat has its own looping path that covers the width and the height of the viewport and its own duration between 15 and 30 seconds, replacing the single 60-second drift of three bats in one box. This task is not limited to `theme.css`; it works in the Shell files.
     - Change `skeleton/shell.css`: one `@keyframes` for each bat, from just outside one side of the viewport to just outside the other through at least three waypoints at different heights in `vw` and `vh` units, looping with no end. Every keyframe step moves the bat: no pause and no two consecutive steps at equal positions. The four durations are 16, 19, 23 and 28 seconds (all different, all between 15 and 30), with different delays. Each `@keyframes` name is switched off in the `prefers-reduced-motion` block (`animation: none`, a fixed resting position), and the same block lowers the bats container's `z-index` below the Body, so the bats do not move and sit behind the Content under Reduced_Motion. No single bat rule sets a `z-index`, because the fixed container makes its own stacking context. The bats keep flat fills, an opacity of at most 0.4, a width of at most 4rem, `pointer-events: none`, `aria-hidden` and no text. `theme.css` holds no bat rule, no bat image list, no `@keyframes` and no bat reduced-motion entry after task 9.28.
     - Changed in group 9: no new contrast test for text under a bat. The two limits cannot both hold: with bat `#8a63c7` blended over the text and over `#1a1423`, orange text `#ff9a3c` keeps 4.5 to 1 only at a bat opacity of at most 0.3178, the 1.5 to 1 visibility rule needs at least 0.3319, and at 0.4 the text under a bat is 3.74 to 1. The bats stay above the Content at an opacity of at most 0.4, text may fall below 4.5 to 1 only while a moving bat passes over it, no palette value changes, and the opacity is never lowered. The existing case "keeps every bat at least 1.5 to 1 against the page" and the worked bat figures stay.
@@ -415,6 +415,19 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Depends on 9.28.
     - Close: full suite green, typecheck clean.
     - _Requirements: 7.1, 7.7, 7.8, 15.1-15.5, 47.2, 47.4-47.6, 48.2, 48.5, 48.6, 48.9, 48.11-48.13_
+
+  - [x] 9.36 Flapping bat wings
+    - Change `skeleton/shell.css` only: each bat's wings beat up and down while it flies, and its body keeps the same size. One flap takes 0.3 to 0.6 seconds. The flight paths, durations and delays stay.
+    - Keep flat fills, opacity at most 0.4, width at most 4rem, `pointer-events: none` and no single bat `z-index`. Add no second set of bats.
+    - Under reduced motion the wings and the flight both stop, and every new `@keyframes` name is switched off there.
+    - No bat sits still on screen before its delay ends. Check this and fix it if it does.
+    - Add cases to `tests/shell-bats-css.test.ts` for the flap and its reduced-motion off rule.
+    - Tests that must stay green: `shell-bats-css.test.ts`, `theme-contrast.test.ts`, `theme-static.test.tsx`, `ui-shell.test.tsx`, `ui-shell-css.test.ts`, `shell-svg.test.tsx`.
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: wings flap, no bat waits in a corner, and under reduced motion the bats are still.
+    - Depends on 9.29.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 48.4-48.6, 48.9, 48.11, 48.12_
 
   - [ ] 9.8 Physics header: one app name, subtitle line, steps only
     - Change `apps/physics/src/header/physics-header.tsx`: add the optional prop `only` (value "steps" renders the progress strip alone), off by default, and export a subtitle builder that uses the existing `physics.header.*` keys; the default render stays the same, so the name is shown once only because `app.tsx` passes the prop. Change `apps/physics/src/app.tsx`: pass `subtitle`, and put only the steps in the nav slot, so the app name shows once, as the Shell `h1`. Reason: the Physics Reference_Image shows the name once with the lesson line under it, and the counter moves to the Card (task 9.9). Keep the progress-strip done mark exactly as it is (see task 9.17).
