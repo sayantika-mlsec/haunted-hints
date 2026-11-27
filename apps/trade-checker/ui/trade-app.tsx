@@ -90,6 +90,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
   const winRateError =
     analysis.kind === "ready" && analysis.winRateError !== null ? t(ruleKey(analysis.winRateError.code)) : null;
   const check = tab === "check";
+  const footerProfile = PROFILES.find((id) => id === form.profile) ?? US_PROFILE;
   const cardOff = (own: boolean, base: string): string => (own ? base : base + " trade-tab-off");
   return (
     <AppRoot engine={engine}>
@@ -291,7 +292,6 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 />
               </section>
             ) : null}
-            <SimFooter shown={tab === "simulate"} t={t} />
             <div className={off(tab === "learn")}>
               <LearnPanel
                 session={session}
@@ -311,8 +311,13 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
               <DetailsBlock id={assumptionsId} open={assumptionsOpen}>
                 <AssumptionsList t={t} />
               </DetailsBlock>
-              <TradeFooter profile={PROFILES.find((id) => id === form.profile) ?? US_PROFILE} t={t} />
             </div>
+          </>
+        }
+        footer={
+          <>
+            <TradeFooter profile={footerProfile} shown={check} t={t} />
+            <SimFooter profile={footerProfile} shown={tab === "simulate"} t={t} />
           </>
         }
       />

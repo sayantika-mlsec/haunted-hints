@@ -446,7 +446,8 @@
 }
 
 
-/* Simulate tab footer: small muted text, the assumption at the start and the not-advice line at the end. */
+/* Footer region: small muted text, sources and date at the start and the not-advice line at the end. */
+.trade-footer,
 .trade-sim-footer {
   display: flex;
   flex-wrap: wrap;
@@ -457,8 +458,14 @@
   font-size: 0.875rem;
 }
 
+.trade-footer p,
 .trade-sim-footer p {
   margin: 0;
+}
+
+.trade-footer p:last-child,
+.trade-sim-footer p:last-child {
+  margin-inline-start: auto;
 }
 
 /* Four tiles of the Check tab. */

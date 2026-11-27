@@ -640,7 +640,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 58.1-58.5_
 
-  - [ ] 9.21 Mount the Trade footers in the Shell footer region
+  - [x] 9.21 Mount the Trade footers in the Shell footer region
     - Change `apps/trade-checker/ui/trade-app.tsx`: pass `footer` with `TradeFooter` on the Check tab and `SimFooter` on the Simulate tab, each hidden with the existing `trade-tab-off` class when its tab is not showing; no footer on the Learn tab. Change `trade-footer.tsx`, `sim-footer.tsx` and `trade-checker.css`: sources and date at the start, "Not investment advice" at the end. The scope, 1R, assumptions and Simulate statements move into the same region in task 9.32.
     - Tests that must stay green: `ui-charges-footer.test.tsx`, `ui-sim-footer.test.tsx`, the Trade shell test (no storage), the Trade UI stylesheet test.
     - Appearance-only tests that may change: none.
