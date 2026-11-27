@@ -4,7 +4,7 @@
 
 The work gives both apps one shared frame (header, two-column body, bottom scene strip), a lantern helper, new Trade checker views, two display fixes and, last, soft sounds. It extends the existing pieces in place. New files are created only for the shell, the shared stylesheet, the scene strip, the app-local Trade pieces and the sound module.
 
-The order is: shared tokens and shell, the two Trade display fixes (reproduce first), scenery, Physics screens, Trade Check tab, Trade Simulate tab, sound, then the final hand check. Sound is the last coding group. The sound module is reached by package name as `skeleton/tones`, through a fourth `exports` entry that task 1.3 adds. Changed in group 9: group 9 (polish) runs after group 6 and before group 7, so the execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Inside group 9 the order is: the shared shell tasks (9.1 to 9.7), then the bats tasks (9.28 and 9.29), then every Physics task (9.8 to 9.14, 9.12, 9.30, 9.31) and the Physics checkpoint 9.15, then every Trade task (9.17 first, then 9.16, 9.18 to 9.26, 9.32, 9.33). Changed in group 9: then the Check tab layout tasks 9.43 to 9.48, then the three Trade follow-up tasks 9.49 to 9.51 (values never split, each footer source named once, the lone last tombstone), then task 9.52 (assumptions list height), then task 9.53 (narrow-screen tab bar corner and footer alignment), then the final group 9 checkpoint 9.34.
+The order is: shared tokens and shell, the two Trade display fixes (reproduce first), scenery, Physics screens, Trade Check tab, Trade Simulate tab, sound, then the final hand check. Sound is the last coding group. The sound module is reached by package name as `skeleton/tones`, through a fourth `exports` entry that task 1.3 adds. Changed in group 9: group 9 (polish) runs after group 6 and before group 7, so the execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Inside group 9 the order is: the shared shell tasks (9.1 to 9.7), then the bats tasks (9.28 and 9.29), then every Physics task (9.8 to 9.14, 9.12, 9.30, 9.31) and the Physics checkpoint 9.15, then every Trade task (9.17 first, then 9.16, 9.18 to 9.26, 9.32, 9.33). Changed in group 9: then the Check tab layout tasks 9.43 to 9.48, then the three Trade follow-up tasks 9.49 to 9.51 (values never split, each footer source named once, the lone last tombstone), then task 9.52 (assumptions list height), then task 9.53 (narrow-screen tab bar corner and footer alignment), then task 9.54 (Trade tab bar on one line, tabs that look like buttons), then the final group 9 checkpoint 9.34.
 
 All decisions are settled in the design (Resolved Decisions 1 to 17) and in the group 9 decisions of the requirements. Changed in group 9: the settled group 9 decisions are: the bats fly around the whole screen above the Content, each on its own path with its own duration from 15 to 30 seconds (Requirements 15, 47 and 48), at an opacity of at most 0.4, and text may fall below 4.5 to 1 only while a moving bat passes over it, with the palette and every static contrast rule unchanged; the earlier hints sit outside the hint box, below it; the long Trade statements sit in the Footer_Region; the ideal-battery statement stays on screen and every other Physics assumption text sits behind one Assumptions_Button; the circuit fills the Stage with width-dependent label sizes; only `SelectField` is removed and the market keys stay; the three duplicate Simulate sentences go; the ladder and checks headings are the existing `h3` promoted to `h2`; and the Bengali wording of task 9.33. Each is written as a normal task below.
 
@@ -315,7 +315,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
 - [ ] 9. Polish
   - Group 9 runs after group 6 and before group 7. The execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Group 9 is not optional. The group number stays 9.
-  - Order inside group 9 (every decision is settled): first the shared shell tasks 9.1 to 9.6 and their checkpoint 9.7; then the bats tasks 9.28 and 9.29; then every Physics task in this order: 9.8, 9.9, 9.10, 9.11, 9.13, 9.14, 9.12, 9.30, 9.31, and the Physics checkpoint 9.15; then every Trade task: 9.17 first (it also touches `apps/physics/src/header/physics-header.tsx`, so it depends on the Physics checkpoint and runs first among the Trade tasks), then 9.16, 9.18, 9.26, 9.19, 9.20, 9.21, 9.22, 9.23, 9.24, 9.25, 9.32 and 9.33. Changed in group 9: then the Check tab layout tasks 9.43, 9.44, 9.45, 9.46, 9.47 and 9.48, in that order, after 9.33, then 9.49, 9.50 and 9.51, in that order, before the checkpoint; then 9.52 (assumptions list height), after 9.51 and before 9.34; and last the group 9 checkpoint 9.34. Tasks that edit the same file sit in different waves.
+  - Order inside group 9 (every decision is settled): first the shared shell tasks 9.1 to 9.6 and their checkpoint 9.7; then the bats tasks 9.28 and 9.29; then every Physics task in this order: 9.8, 9.9, 9.10, 9.11, 9.13, 9.14, 9.12, 9.30, 9.31, and the Physics checkpoint 9.15; then every Trade task: 9.17 first (it also touches `apps/physics/src/header/physics-header.tsx`, so it depends on the Physics checkpoint and runs first among the Trade tasks), then 9.16, 9.18, 9.26, 9.19, 9.20, 9.21, 9.22, 9.23, 9.24, 9.25, 9.32 and 9.33. Changed in group 9: then the Check tab layout tasks 9.43, 9.44, 9.45, 9.46, 9.47 and 9.48, in that order, after 9.33, then 9.49, 9.50 and 9.51, in that order, before the checkpoint; then 9.52 (assumptions list height), after 9.51 and before 9.34; then 9.53 (narrow-screen tab bar corner and footer alignment), after 9.52 and before 9.34; then 9.54 (Trade tab bar), after 9.53 and before 9.34; and last the group 9 checkpoint 9.34. Tasks that edit the same file sit in different waves.
   - Evidence limit: the running apps cannot be viewed. Layout statements come from the code, the CSS and the three Reference_Images (`design-ref/physics-practise.png`, `trade-check.png`, `trade-simulate.png`, 1440 by 1080, all three viewed). Every look-dependent check is a CSS-text test plus a hand check by the user, not a screenshot. The 360px behaviour is reasoned from the CSS and is not observed.
   - Where the Trade simulate image and the written requirements differ, the requirements win. Group 9 builds no account-over-time chart, no deepest-drop tile, no Runs input and no "half the runs" line, and shows no R figure on the Simulate tab. It does not copy the image subtitle wording "before you place it", because that can read as advice.
   - Rules for group 9:
@@ -787,10 +787,11 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 76.1-76.9_
 
-  - [ ] 9.50 Each charge source named once in the footer
+  - [x] 9.50 Each charge source named once in the footer
     - FIRST STEP (before any change): find the cause of the repeated names ("Charge sources: Zerodha, NSE and Zerodha, NSE.") and report it in the task text. `sourcesFor` in `apps/trade-checker/ui/trade-footer.tsx` already keeps each `source` string once, so check in order: (1) the `source` strings in `apps/trade-checker/fees/rates` (read only): do two entries name the same organisation with different strings, for example "Zerodha, NSE" and "Zerodha"; (2) the `trade.footer.sources` text and placeholder in `apps/trade-checker/i18n/en.json` and `bn.json`, and how the list is joined; (3) whether `TradeFooter` or its `statements` slot is mounted twice in `trade-app.tsx` or repeats the line; (4) any second place that builds a sources string, for example `sim-footer.tsx`.
-    - STOP RULE: do not change any fee data file, any engine logic or any file under `apps/trade-checker/src`. If the cause is in a fee data file (candidate 1) or in engine logic, the task stops after the first step and reports to the user (Requirement 77.4, Requirement 42.1, Requirement 58.4). Do not work around it silently.
-    - Change, only if the cause is in `apps/trade-checker/ui` or in a `trade.footer.sources` entry: fix the Trade_UI file (or the matching key in `apps/trade-checker/i18n`) so each organisation of the sources line shows once, for all three profiles, in English and in Bengali. A changed Bengali entry stays a Needs_Review_Entry, written with the editor tool only (UTF-8, no byte-order mark, no regular-expression rewrite), and addresses the reader as আপনি where it addresses the reader. The US sources (SEC, FINRA), the model note, the date checked and "Not investment advice" stay as they are.
+    - CAUSE FOUND (candidate 1): the rate data holds the `source` string "NSE and Zerodha" next to "Zerodha" and "NSE" (and "NSE (equity delivery stamp duty)" for the India ETF stamp duty), and `sourcesFor` dedupes whole strings. The user APPROVED a display-only fix (Requirement 77.0, 77.4). Do not change any fee data file, any engine logic or any file under `apps/trade-checker/src`; stop and report if that would be needed.
+    - NEW RULE in `sourcesFor` (`apps/trade-checker/ui/trade-footer.tsx` only; keep its export name and signature): turn each linked `source` string into organisation names: split on " and ", drop a trailing bracketed note, trim, remove repeats, keep first-appearance order. Stop and report if the rule would lose an organisation or break one name apart. `notesFor` keeps its behaviour (it compares raw source strings). The Simulate footer reuses `sourcesFor`.
+    - Change: apply that rule so each organisation of the sources line shows once, for all three profiles, in English and in Bengali. A changed Bengali entry stays a Needs_Review_Entry, written with the editor tool only (UTF-8, no byte-order mark, no regular-expression rewrite), and addresses the reader as আপনি where it addresses the reader. The US sources (SEC, FINRA), the model note, the date checked and "Not investment advice" stay as they are.
     - New test: render the footer for each India profile in English and in Bengali and check that each organisation name of the sources line appears exactly once, with a hand-worked comment: for linked sources Zerodha and NSE the line is "Charge sources: Zerodha, NSE." and the count of "Zerodha" is 1 and of "NSE" is 1.
     - Tests that must stay green, unchanged: `tests/trade-checker/ui-charges-footer.test.tsx` (it calls `sourcesFor` itself), `ui-sim-footer.test.tsx`, the footer tests of task 9.20, `tests/trade-checker/trade-keys.test.ts`, `sim-keys.test.ts` and `tests/ui-keys.test.ts`. If one of them would need to change, the task stops and reports the test and the assertion.
     - Appearance-only tests that may change: none.
@@ -830,9 +831,20 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 79.1-79.9_
 
+  - [x] 9.54 Trade tab bar on one line at 360px, tabs that look like buttons
+    - FIRST STEP: read the Trade tab bar CSS in `apps/trade-checker/ui/trade-checker.css` (and any shared CSS it uses) and report the current padding, gap, font size and the widths that make the tabs wrap at 360px, in English and in Bengali.
+    - Change (a): at 360px in English the tabs "Check", "Learn" and "Simulate streaks" sit on one line. Reduce the side padding and the gaps first, then the font size only if needed. Text stays at least 14px and each tab at least 44px tall. In Bengali, if the labels cannot fit on one line within these limits, they may wrap with every tab inside the bar (the task 9.53 rule stays), and the report says so.
+    - Change (b): each unselected tab looks like a separate button, with a visible outline and a background from `--hh-*` tokens, following `.hh-physics-steps__item` in `apps/physics/src/physics.css`. The selected tab stays filled orange and clearly different. No numbers, arrows or ticks, and no label change.
+    - Allowed files: `apps/trade-checker/ui/trade-checker.css` and new tests only. If any existing test must change, stop that part and report the test and assertion.
+    - New tests (new files only): CSS-text tests for font size at least 14px and `min-height` at least 44px on the tabs at 360px, a border and a background from `var(--hh-...)` on the unselected tab, the selected tab rule kept, no `order` or `-reverse`, and no colour literal in the new rules.
+    - Hand check for the user: at 360px, in English and in Bengali, the one-line bar (or the wrap inside the bar for Bengali) and the button look. This is not verifiable without running the app.
+    - Depends on 9.53.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 80.1-80.7_
+
   - [ ] 9.34 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Changed in group 9: group 9 proves no text contrast under a moving bat. Text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and every static contrast rule stay green.
-    - Depends on 9.51, 9.52 and 9.53. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added, 9.48 before tasks 9.49 to 9.51 were added, and 9.52 before task 9.53 was added.
+    - Depends on 9.51, 9.52, 9.53 and 9.54. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added, 9.48 before tasks 9.49 to 9.51 were added, and 9.52 before task 9.53 was added. Changed in group 9: this was 9.53 before task 9.54 was added.
 
 - [ ] 7. Sound and mute
   - Group 7 (sound) is optional.
@@ -955,12 +967,13 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     { "id": 65, "tasks": ["9.50"] },
     { "id": 66, "tasks": ["9.51"] },
     { "id": 67, "tasks": ["9.53"] },
-    { "id": 68, "tasks": ["9.34"] },
-    { "id": 69, "tasks": ["1.5", "3.5"] },
-    { "id": 70, "tasks": ["7.1"] },
-    { "id": 71, "tasks": ["7.2"] },
-    { "id": 72, "tasks": ["7.3", "7.4"] },
-    { "id": 73, "tasks": ["8"] }
+    { "id": 68, "tasks": ["9.54"] },
+    { "id": 69, "tasks": ["9.34"] },
+    { "id": 70, "tasks": ["1.5", "3.5"] },
+    { "id": 71, "tasks": ["7.1"] },
+    { "id": 72, "tasks": ["7.2"] },
+    { "id": 73, "tasks": ["7.3", "7.4"] },
+    { "id": 74, "tasks": ["8"] }
   ]
 }
 ```

@@ -22,8 +22,8 @@ describe("Trade footer source property", () => {
     for (const profile of ["india-stock-delivery", "india-etf-delivery"] as const) {
       const names = RATE_ENTRIES.filter((e) => e.market === profile).map((e) => e.source);
       expect(sourcesFor(profile)[0]).toBe("Zerodha");
-      expect([...sourcesFor(profile)].sort()).toEqual([...new Set(names)].sort());
-      expect(sourcesFor(profile)).toContain("NSE and Zerodha");
+      expect([...sourcesFor(profile)].sort()).toEqual(["NSE", "Zerodha"]);
+      expect(sourcesFor(profile)).not.toContain("NSE and Zerodha");
       expect(notesFor(profile)).toEqual([]);
     }
   });
@@ -37,7 +37,7 @@ describe("Trade footer source property", () => {
       expect(new Set(sources).size).toBe(sources.length);
       for (const name of sources) {
         const rows = RATE_ENTRIES.filter((e) => e.market === profile && e.source === name);
-        expect(rows.some((e) => e.sourceUrl !== null && e.sourceUrl.length > 0)).toBe(true);
+        expect(RATE_ENTRIES.some((e) => e.market === profile && e.source.includes(name) && e.sourceUrl !== null && e.sourceUrl.length > 0)).toBe(true);
         expect(notes).not.toContain(name);
       }
       for (const name of notes) {

@@ -17,18 +17,37 @@ const INDIA_PROFILES: readonly Profile[] = ["india-stock-delivery", "india-etf-d
 const hasLink = (entry: { readonly sourceUrl: readonly string[] | null }): boolean =>
   entry.sourceUrl !== null && entry.sourceUrl.length > 0;
 
-/** The charge sources of a profile, in file order, each name once. Only entries with a link count. Read from the rate data. */
+/** The raw `source` strings of the linked entries of a profile, in file order, each string once. */
+function linkedSourceStrings(profile: Profile): readonly string[] {
+  const strings: string[] = [];
+  for (const entry of RATE_ENTRIES) {
+    if (entry.market === profile && hasLink(entry) && !strings.includes(entry.source)) strings.push(entry.source);
+  }
+  return strings;
+}
+
+/** Organisation names in one source string: split on " and ", drop a trailing bracketed note, trim. */
+function organisationsIn(source: string): readonly string[] {
+  return source
+    .split(" and ")
+    .map((part) => part.replace(/\s*\([^()]*\)\s*$/, "").trim())
+    .filter((part) => part.length > 0);
+}
+
+/** The charge sources of a profile as organisation names, in order of first appearance, each name once. Only entries with a link count. Read from the rate data. */
 export function sourcesFor(profile: Profile): readonly string[] {
   const names: string[] = [];
-  for (const entry of RATE_ENTRIES) {
-    if (entry.market === profile && hasLink(entry) && !names.includes(entry.source)) names.push(entry.source);
+  for (const source of linkedSourceStrings(profile)) {
+    for (const name of organisationsIn(source)) {
+      if (!names.includes(name)) names.push(name);
+    }
   }
   return names;
 }
 
 /** Names of a profile with no link and no linked sibling (model assumptions), in file order, each name once. */
 export function notesFor(profile: Profile): readonly string[] {
-  const linked = sourcesFor(profile);
+  const linked = linkedSourceStrings(profile);
   const names: string[] = [];
   for (const entry of RATE_ENTRIES) {
     if (entry.market === profile && !hasLink(entry) && !linked.includes(entry.source) && !names.includes(entry.source)) {

@@ -449,25 +449,26 @@
   overflow-wrap: anywhere;
 }
 
-/* Inactive tabs are plain text. */
+/* Inactive tabs look like separate buttons: an outline and a filled background, as the Physics step items have an outline. */
 .trade-tab {
   min-height: 44px;
   min-width: 44px;
   white-space: normal;
   overflow-wrap: anywhere;
-  background: transparent;
-  color: var(--hh-color-text);
-  border: 0;
+  background: var(--hh-color-secondary);
+  color: var(--hh-color-on-secondary);
+  border: var(--hh-border-width) solid var(--hh-color-border);
   border-radius: calc(var(--hh-radius) * 8);
   padding: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
   font: inherit;
   cursor: pointer;
 }
 
-/* Active tab: a filled orange pill with bold text. */
+/* Active tab: a filled orange pill with bold text. Its border is orange, so the tab keeps the size of the others. */
 .trade-tab-active {
   background: var(--hh-color-primary);
   color: var(--hh-color-on-primary);
+  border-color: var(--hh-color-primary);
   font-weight: bold;
 }
 .trade-market-group {
@@ -545,6 +546,17 @@
   .trade-footer-line p:last-child,
   .trade-sim-footer-line p:last-child {
     margin-inline-start: 0;
+  }
+}
+
+/* Narrow screens: less side padding and a smaller gap, so the three English tabs sit on one line at 360px.
+   Text stays 16px (font: inherit) and each tab stays 44px tall. Bengali labels are longer and wrap inside the bar. */
+@media (max-width: 40rem) {
+  .trade-tabs {
+    gap: calc(var(--hh-space-unit) / 2);
+  }
+  .trade-tab {
+    padding-inline: var(--hh-space-unit);
   }
 }
 
