@@ -1341,6 +1341,18 @@
         "chatSessionId": "sess_3e20464b-c252-4ce7-8837-8389d849294d",
         "timestamp": 1795800578898
       }
+    ],
+    "9.50 Each charge source named once in the footer": [
+      {
+        "executionId": "deba9ae7-139f-4b59-82b3-06ee1709bebb",
+        "chatSessionId": "sess_98bc0246-433a-4229-8414-db8d0b2ac09d",
+        "timestamp": 1795801127539
+      },
+      {
+        "executionId": "deba9ae7-139f-4b59-82b3-06ee1709bebb",
+        "chatSessionId": "sess_98bc0246-433a-4229-8414-db8d0b2ac09d",
+        "timestamp": 1795801251950
+      }
     ]
   }
 }

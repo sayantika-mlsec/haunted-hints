@@ -629,7 +629,7 @@ All of this is read from code, not observed. The running app cannot be viewed.
 - **Fix direction.** Use a fixed radius in rem that is the same on one line and on two lines, set equal to today's rendered one-line corner so the one-line look stays identical. Clip nothing.
 - **Shared CSS.** If the rule sits in shared skeleton CSS, check the Physics tab bar or equivalent too, at 360px in English and Bengali.
 - **Footer.** The cause is to be found in the CSS. Likely candidates: `margin-left: auto`, `justify-content: space-between` or `text-align: right` on the "Not investment advice" element. The fix goes inside a `@media (max-width: 40rem)` block only, so 40rem and wider is unchanged.
-- **Hand-worked example (for the test comment).** A bar 2.75rem high on one line with a full-round radius has a 1.375rem radius (half the height). Wrapped to two lines it is 5.5rem high and the radius becomes 2.75rem, which eats 2.75rem of the first tab corner. A fixed 1.375rem radius stays 1.375rem on both.
+- **Hand-worked example (for the test comment).** A bar 3.5rem high on one line with a full-round radius has a 1.75rem radius (half the height). Wrapped to two lines it is 7rem high and the radius becomes 3.5rem, which eats 3.5rem of the first tab corner. A fixed 1.75rem radius stays 1.75rem on both.
 - **Nothing else changes.** CSS and new tests only. No text, no Catalogue entry, no palette value, no `order`, no `-reverse`.
 
 ### Bengali wording for review (Requirements 67 and 68)
