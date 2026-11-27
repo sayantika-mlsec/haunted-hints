@@ -544,6 +544,19 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 52.1-52.3, 55.1-55.5_
 
+  - [x] 9.41 Lantern artwork and hint box to match the Physics reference image
+    - Look at `design-ref/physics-practise.png` first and match its hint box.
+    - Change the three `.hh-ghost--1` to `.hh-ghost--3` images in `skeleton/theme.css`: a thin hanger stem on top, a muted purple cap and base, a rounded glass case with a thin outline, a soft round glow behind it, and a teardrop green flame with a paler inner core. Two small dark eyes sit side by side inside the flame. Remove the white dots and the orange handle and bars.
+    - Keep flat colours, no gradient, no text, the class names, `hint-ghost.tsx`, `boundGhostLevel`, and `fill-opacity` rising 0.33, 0.66 and 1 across the three levels. The eyes stay visible at all three levels.
+    - In `apps/physics/src/physics.css`, style only the current hint box: a dashed teal border, a faint teal background, a small uppercase teal heading, and upright (not italic) hint text. Keep text contrast at least 4.5 to 1.
+    - Add a test that in each of the three images both eyes lie inside the flame.
+    - Tests that must stay green: the ghost tests (including the ghost image test), the theme static and contrast tests, the theme bounds test, the hint stack test, `header-card-fit-css.test.ts`, `hint-box-css.test.ts`, the Physics theme CSS test.
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: the lantern and hint box look like the reference image.
+    - Depends on 9.40.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 19.1-19.5, 19.7, 52.1-52.3, 54.6_
+
   - [ ] 9.31 Assumptions behind one button in the Physics app
     - Settled: the ideal-battery statement stays visible on Predict, Observe and Practise. Every other assumption text of the current problem sits behind one Assumptions_Button, in the document and one press away. The energy problem has no ideal-battery statement, so all its assumption texts sit behind the button. No code stamps an id on shared markup from a layout effect.
     - New `apps/physics/src/stage/assumptions-button.tsx`, built on `Button`, closed on load, `aria-expanded` and `aria-controls`. Change `apps/physics/src/app.tsx`: the open state is `useState` in `PhysicsApp`, not stored; `PhysicsApp` makes one id with React's `useId` and passes it to the button, to the explore slots and to the panel prop; the button is mounted at the top right of the Stage on Predict, Observe and Practise. Change `apps/physics/src/explore/predict-slot.tsx` and `observe-slot.tsx` (app code): one optional prop, default off, folds the constant-resistance note into a block with the given id and the `hidden` attribute while closed; the ideal-battery paragraph renders as today. Both Physics catalogues: new `physics.*` keys (Needs_Review_Entries in Bengali, তুমি). The hiding is the `hidden` attribute on the block, so `physics.css` adds no hiding selector and the two note selectors pinned by `tests/physics/theme-css.test.ts` are not touched. Read the Stage Circuit_Note before editing and fold it the same way if it holds an assumption text.

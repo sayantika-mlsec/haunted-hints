@@ -27,6 +27,7 @@
   --hh-physics-bulb-glow-lit: #ffb347;
   --hh-physics-note-accent: #ff9a3c;
   --hh-physics-note-background: #312126;
+  --hh-physics-hint-background: rgba(126, 224, 181, 0.08);
   background: var(--hh-color-background);
   color: var(--hh-color-text);
   font-family: var(--hh-font-family);
@@ -247,6 +248,23 @@
   width: 4.5rem;
   height: 4.5rem;
   vertical-align: top;
+}
+/* The current hint box matches design-ref/physics-practise.png: dashed teal border, faint teal
+   background, small uppercase teal heading, upright text. Teal is --hh-color-correct (#7ee0b5);
+   text stays #f5f0e8 on #1a1423 with 8% teal (--hh-physics-hint-background), far above 4.5 to 1. */
+.hh-physics-practise .hh-feedback__hint {
+  border: var(--hh-border-width) dashed var(--hh-color-correct);
+  background: var(--hh-physics-hint-background);
+}
+.hh-physics-practise .hh-feedback__hint .hh-feedback__heading {
+  color: var(--hh-color-correct);
+  font-size: 0.75rem;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hh-physics-practise .hh-feedback__hint .hh-feedback__text {
+  font-style: normal;
 }
 .hh-physics-practise .hh-feedback__message {
   order: 4;
