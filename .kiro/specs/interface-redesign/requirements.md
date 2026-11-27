@@ -1228,3 +1228,19 @@ The findings of this part come from reading the code at a laptop width of 1440px
 12. THE test suite SHALL add a render test that checks the scrolling block has `tabindex` 0 and an accessible name, that the `aria-controls` of the Assumptions button still equals the block id, and that the block is closed on load.
 13. THE tests SHALL change no Existing_Test, except an Appearance_Only_Test under Requirement 69. IF any other Existing_Test must change, THEN THE task SHALL stop and report the test, the assertion and the reason, following Requirement 2 criterion 1 and Requirement 69 criterion 2.
 14. THE hand check SHALL confirm at 360px, 768px, a laptop width and 1440px that the open list scrolls inside a box of about 24rem in the side-by-side layout, that the Stage and the Card end at nearly the same height, and that the stacked layouts show the full list. This is not verifiable without running the app.
+
+### Requirement 79: Narrow-screen tab bar and Trade footer alignment
+
+**User Story:** As a trade checker user on a phone, I want every tab to stay inside the tab bar and the footer text to line up on the left, so that the "Check" tab does not stick out and "Not investment advice" does not sit alone at the right.
+
+#### Acceptance Criteria
+
+1. WHEN the viewport is 360px wide, in English and in Bengali, THE Trade tab bar SHALL keep every tab, including "Check", fully inside the border of the bar, also when the tabs wrap onto two lines.
+2. WHEN the tabs fit on one line, THE tab bar SHALL look the same as before this change.
+3. THE task SHALL verify the cause before the fix. The suspected cause: a fully rounded corner (a very large `border-radius`, such as 999px or 9999px, or a pill radius) on the bar grows with the bar's height, so when the bar wraps to two lines the rounded top-left corner cuts into the first tab. THE task SHALL state the verified cause, or the corrected one, in its report before changing CSS.
+4. IF the tab bar CSS is shared (in skeleton CSS used by Physics), THEN THE Physics tab bar or equivalent SHALL be checked, SHALL also be correct at 360px in English and in Bengali, and SHALL keep its one-line look.
+5. WHILE the viewport is narrower than 40rem, THE "Not investment advice" text of the Trade footer SHALL start at the same left edge as the other footer lines, and SHALL NOT sit alone at the right.
+6. WHILE the viewport is 40rem or wider, THE Trade footer layout SHALL stay unchanged.
+7. THE change SHALL touch CSS only, SHALL add new tests only, and SHALL change no existing test, no text, no Catalogue entry, no palette value, no `order` rule and no `-reverse` direction. IF an existing test must change, THEN THE Implementer SHALL stop and report it (Requirement 2 criterion 1).
+8. THE test suite SHALL add tests that read the CSS text and check the corner rule (the radius no longer grows with height, and the wrapped bar keeps the tabs inside) and the footer rule (inside a `max-width: 40rem` media query and nowhere outside it), with hand-worked comments.
+9. THE hand check SHALL confirm at 360px, 768px and a laptop width, in English and in Bengali, the tab bar on one line and on two lines, and the footer alignment. This is not verifiable without running the app.

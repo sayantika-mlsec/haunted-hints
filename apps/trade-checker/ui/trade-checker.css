@@ -149,7 +149,8 @@
   display: grid;
   grid-template-columns: 1fr;
   align-items: start;
-  gap: calc(var(--hh-space-unit) * 3) calc(var(--hh-space-unit) * 2);
+  --trade-stone-gap: calc(var(--hh-space-unit) * 2);
+  gap: calc(var(--hh-space-unit) * 3) var(--trade-stone-gap);
 }
 /* The Card is the size container for the grid, so the columns follow the Card width. */
 .hh-shell__card {
@@ -196,25 +197,31 @@
   height: 0;
   border-bottom: calc(var(--hh-border-width) * 2) solid var(--hh-color-border);
 }
-/* One column is the base rule above. Two columns from 30rem: an odd last stone spans both. */
+/* One column is the base rule above. Two columns from 30rem: an odd last stone is one column wide and centred in its row. */
 @container (min-width: 30rem) {
   .trade-tombstones {
     grid-template-columns: repeat(2, 1fr);
   }
   .trade-tombstones > .trade-tombstone:last-child:nth-child(odd) {
     grid-column: 1 / -1;
+    width: calc((100% - var(--trade-stone-gap)) / 2);
+    justify-self: center;
   }
 }
-/* Three columns from 48rem: a last stone alone on its row spans all three. */
+/* Three columns from 48rem: a last stone alone on its row (3n + 1) is one third wide and centred, in the middle column. */
 @container (min-width: 48rem) {
   .trade-tombstones {
     grid-template-columns: repeat(3, 1fr);
   }
   .trade-tombstones > .trade-tombstone:last-child:nth-child(odd) {
     grid-column: auto;
+    width: auto;
+    justify-self: stretch;
   }
   .trade-tombstones > .trade-tombstone:last-child:nth-child(3n + 1) {
     grid-column: 1 / -1;
+    width: calc((100% - 2 * var(--trade-stone-gap)) / 3);
+    justify-self: center;
   }
 }
 
@@ -436,7 +443,8 @@
   padding: calc(var(--hh-space-unit) / 2);
   background: var(--hh-color-surface);
   border: var(--hh-border-width) solid var(--hh-color-border);
-  border-radius: calc(var(--hh-radius) * 8);
+  /* A fixed radius: the one-line bar is 3.5rem high, so its old 3rem radius was capped to 1.75rem. Wrapped, the 3rem applied in full and cut into the first tab. */
+  border-radius: 1.75rem;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -530,6 +538,14 @@
 .trade-footer-line p:last-child,
 .trade-sim-footer-line p:last-child {
   margin-inline-start: auto;
+}
+
+/* Narrow screens: a wrapped last line starts at the left edge like the other lines. */
+@media (max-width: 40rem) {
+  .trade-footer-line p:last-child,
+  .trade-sim-footer-line p:last-child {
+    margin-inline-start: 0;
+  }
 }
 
 /* The long statements, on the lines after the first line. */

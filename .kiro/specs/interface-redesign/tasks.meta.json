@@ -1317,6 +1317,30 @@
         "chatSessionId": "sess_7095d6c2-0d1e-48d2-9101-ad88323310c9",
         "timestamp": 1795799324106
       }
+    ],
+    "9.51 Lone last tombstone is one column wide and centred": [
+      {
+        "executionId": "e3a74362-dacd-401a-a713-77595b023506",
+        "chatSessionId": "sess_3e20464b-c252-4ce7-8837-8389d849294d",
+        "timestamp": 1795800116691
+      },
+      {
+        "executionId": "e3a74362-dacd-401a-a713-77595b023506",
+        "chatSessionId": "sess_3e20464b-c252-4ce7-8837-8389d849294d",
+        "timestamp": 1795800353371
+      }
+    ],
+    "9.53 Narrow-screen tab bar corner and Trade footer alignment": [
+      {
+        "executionId": "e3a74362-dacd-401a-a713-77595b023506",
+        "chatSessionId": "sess_3e20464b-c252-4ce7-8837-8389d849294d",
+        "timestamp": 1795800359363
+      },
+      {
+        "executionId": "e3a74362-dacd-401a-a713-77595b023506",
+        "chatSessionId": "sess_3e20464b-c252-4ce7-8837-8389d849294d",
+        "timestamp": 1795800578898
+      }
     ]
   }
 }

@@ -621,6 +621,17 @@ Every statement here comes from reading the code and the CSS at a laptop width o
 - **Tests.** New CSS-text test: `max-height: 24rem` and `overflow-y: auto` appear for the class inside the `min-width: 51.5rem` block and in no rule outside it. New render test: the block has `tabindex` 0 and an accessible name, the button's `aria-controls` equals the block id, and the block is closed on load. Stay green: `ui-details.test.tsx`, `ui-assumptions.test.tsx`, the Trade UI stylesheet test. If another existing test must change, the task stops and reports it (Requirement 78.13).
 - **Nothing else changes.** No text, no Catalogue entry, no rate data, no palette value, no engine file, no other app file. Hand check at 360px, 768px, a laptop width and 1440px; not verifiable without running the app.
 
+### Group 9: narrow-screen tab bar and footer (Requirement 79)
+
+All of this is read from code, not observed. The running app cannot be viewed.
+
+- **Suspected cause (tab bar).** A full-round radius (999px, 9999px or a pill value) on the bar grows with the bar's height. When the tabs wrap to two lines, the top-left corner rounds far more than on one line, and the first tab ("Check") pokes out past it. Task 9.53 reads the CSS and states the verified cause before any change.
+- **Fix direction.** Use a fixed radius in rem that is the same on one line and on two lines, set equal to today's rendered one-line corner so the one-line look stays identical. Clip nothing.
+- **Shared CSS.** If the rule sits in shared skeleton CSS, check the Physics tab bar or equivalent too, at 360px in English and Bengali.
+- **Footer.** The cause is to be found in the CSS. Likely candidates: `margin-left: auto`, `justify-content: space-between` or `text-align: right` on the "Not investment advice" element. The fix goes inside a `@media (max-width: 40rem)` block only, so 40rem and wider is unchanged.
+- **Hand-worked example (for the test comment).** A bar 2.75rem high on one line with a full-round radius has a 1.375rem radius (half the height). Wrapped to two lines it is 5.5rem high and the radius becomes 2.75rem, which eats 2.75rem of the first tab corner. A fixed 1.375rem radius stays 1.375rem on both.
+- **Nothing else changes.** CSS and new tests only. No text, no Catalogue entry, no palette value, no `order`, no `-reverse`.
+
 ### Bengali wording for review (Requirements 67 and 68)
 
 This section writes no catalogue entry; the entries are written in a normal catalogue task, through the editor tool, as Needs_Review_Entries. The final wording below needs review by a fluent speaker.

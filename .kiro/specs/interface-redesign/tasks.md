@@ -71,7 +71,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
   - [ ]* 1.5 Check tap size and the wrapping layout in CSS text
     - New test reads `skeleton/shell.css`. Each control class has a minimum size of 44px, spacing of at least 8px, and no `order` or `-reverse`. Changed in group 9: runs after group 9 so it checks the final CSS.
-    - Depends on 1.3, 9.51 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added.
+    - Depends on 1.3, 9.53 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added. Changed in group 9: this was 9.51 before task 9.53 was added.
     - Close: full suite green, typecheck clean.
     - _Requirements: 6.1-6.4, 10.3_
 
@@ -798,7 +798,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 77.1-77.7_
 
-  - [ ] 9.51 Lone last tombstone is one column wide and centred
+  - [x] 9.51 Lone last tombstone is one column wide and centred
     - Replaces the span rule of task 9.45 (the odd last stone spanning both columns). Change `apps/trade-checker/ui/trade-checker.css` only. When the last stone is alone on its row, in the two-column layout (odd stone count) and in the three-column layout (stone count of 3n + 1), it has the same width as the other stones and is centred in the row. Keep the one-column layout, the grid, the size container, `width: auto` on `.trade-tombstone`, no `order` and no `-reverse`.
     - FIRST STEP: before editing, state whether the CSS to be used places the stone across the row. The design reaches the result with `grid-column: 1 / -1` plus a `width` of one column (`calc((100% - var(--trade-stone-gap)) / 2)` in two columns, `calc((100% - 2 * var(--trade-stone-gap)) / 3)` in three columns) and `justify-self: center`. The stone is then one column wide on screen, but its grid area is the full row, so it is a row-spanning placement and Requirement 72.3 says the stone SHALL NOT span both columns. Check whether a layout without a row-spanning placement exists with the same grid and no `order` (for example a single-track placement `grid-column: 1` with an offset, which needs a computed margin or transform). IF the design's `grid-column: 1 / -1` approach is the only workable option, THEN the task stops here and reports to the user, so the user can say whether "does not span the row" means the visible width or the grid placement. Do not choose silently.
     - Design approach, if the user accepts it or a non-spanning option is found and confirmed: a `--trade-stone-gap` custom property on `.trade-tombstones` read by the grid `gap` and by both `width` rules; two-column block: `.trade-tombstones > .trade-tombstone:last-child:nth-child(odd)` centred at one column width; three-column block: the odd rule is reset (`width: auto`, `justify-self: stretch`, `grid-column: auto`) and `.trade-tombstones > .trade-tombstone:last-child:nth-child(3n + 1)` is centred at one third width. A last stone at `3n + 2` leaves two stones on its row, so no rule applies.
@@ -819,9 +819,20 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 78.1-78.14_
 
+  - [x] 9.53 Narrow-screen tab bar corner and Trade footer alignment
+    - FIRST STEP (a): before any change, read the Trade tab bar CSS (`apps/trade-checker/ui/trade-checker.css`, and any shared CSS it uses such as `skeleton/shell.css` or `skeleton/src/ui/ui.css`) and verify the user's guess: a fully rounded corner (a large `border-radius`) grows with the bar's height and makes the "Check" tab stick out past the top-left corner when the tabs wrap to two lines. State the verified cause (or the corrected one) in the report, with the rule and the file name, before changing anything.
+    - Change (a): fix it so every tab stays fully inside the bar's border at 360px in English and in Bengali. The one-line bar looks the same as now. If the rule is shared CSS, also check Physics at 360px in English and in Bengali and report the result. CSS only.
+    - Change (b): below 40rem the "Not investment advice" footer text starts at the same left edge as the other footer lines. At 40rem and wider nothing changes. First find the cause in the footer CSS and name it in the report. The fix sits inside a `max-width: 40rem` media block only. CSS only.
+    - New tests (new files only): CSS-text tests for the corner rule and the footer media rule, with hand-worked comments as in the design note (a 2.75rem bar has a 1.375rem full-round radius; wrapped to 5.5rem it would be 2.75rem; a fixed 1.375rem stays the same). No `order`, no `-reverse`.
+    - Tests that must stay green, unchanged: all existing tests, in particular the Trade UI stylesheet test, `ui-tabs.test.tsx`, `ui-css.test.ts`, `ui-tombstone-grid.test.ts` (changed only by task 9.51) and the shell CSS tests. If any other existing test must change, the task stops and reports the test, the assertion and the reason. Appearance-only tests that may change: none.
+    - Hand check for the user: at 360px, 768px and a laptop width, in English and in Bengali, the tab bar on one and two lines and the footer alignment. This is not verifiable without running the app.
+    - Depends on 9.52 (and 9.51, the other CSS task on the same file).
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 79.1-79.9_
+
   - [ ] 9.34 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Changed in group 9: group 9 proves no text contrast under a moving bat. Text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and every static contrast rule stay green.
-    - Depends on 9.51 and 9.52. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added.
+    - Depends on 9.51, 9.52 and 9.53. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added, 9.48 before tasks 9.49 to 9.51 were added, and 9.52 before task 9.53 was added.
 
 - [ ] 7. Sound and mute
   - Group 7 (sound) is optional.
@@ -943,12 +954,13 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     { "id": 64, "tasks": ["9.49"] },
     { "id": 65, "tasks": ["9.50"] },
     { "id": 66, "tasks": ["9.51"] },
-    { "id": 67, "tasks": ["9.34"] },
-    { "id": 68, "tasks": ["1.5", "3.5"] },
-    { "id": 69, "tasks": ["7.1"] },
-    { "id": 70, "tasks": ["7.2"] },
-    { "id": 71, "tasks": ["7.3", "7.4"] },
-    { "id": 72, "tasks": ["8"] }
+    { "id": 67, "tasks": ["9.53"] },
+    { "id": 68, "tasks": ["9.34"] },
+    { "id": 69, "tasks": ["1.5", "3.5"] },
+    { "id": 70, "tasks": ["7.1"] },
+    { "id": 71, "tasks": ["7.2"] },
+    { "id": 72, "tasks": ["7.3", "7.4"] },
+    { "id": 73, "tasks": ["8"] }
   ]
 }
 ```

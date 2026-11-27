@@ -43,16 +43,28 @@ describe("tombstone grid", () => {
     expect(rule(".hh-shell__card")).toMatch(/container-type\s*:\s*inline-size/);
   });
 
-  it("uses container queries for two and three columns and spans the odd last stone", () => {
-    // Five stones in two columns: rows 1 and 2 hold stones 1-4 (two each),
-    // the fifth is the odd last child, so it spans both columns in a third row.
+  it("uses container queries for two and three columns and centres a lone last stone at one column width", () => {
+    // Hand-worked: a Card row of 600px with a 16px column gap.
+    // Two columns: (600 - 16) / 2 = 292px each. The lone stone is (600 - 16) / 2 = 292px wide,
+    //   its left edge is (600 - 292) / 2 = 154px.
+    // Three columns: (600 - 32) / 3 = 189.33px each. The lone stone is 189.33px wide,
+    //   its left edge is (600 - 189.33) / 2 = 205.33px = the middle column's left edge (189.33 + 16).
+    // Five stones in two columns: two rows of two, the fifth alone in row three, one column wide and centred.
+    // Four stones in three columns: one row of three, the fourth alone in row two, centred in the middle column.
+    // Five stones in three columns: two stones on row two, so no stone is alone and no rule applies.
     const blocks = containerBlocks();
     const two = blocks.find((b) => /repeat\(\s*2\s*,/.test(b));
     const three = blocks.find((b) => /repeat\(\s*3\s*,/.test(b));
     expect(blocks.length).toBeGreaterThanOrEqual(2);
     expect(two).toBeDefined();
     expect(three).toBeDefined();
-    expect(two).toMatch(/:last-child:nth-child\(odd\)\s*\{[^}]*grid-column\s*:\s*1\s*\/\s*-1/);
+    const twoLone = /:last-child:nth-child\(odd\)\s*\{([^}]*)\}/.exec(two ?? "")?.[1] ?? "";
+    expect(twoLone).toMatch(/width\s*:\s*calc\(\(100%\s*-\s*var\(--trade-stone-gap\)\)\s*\/\s*2\)/);
+    expect(twoLone).toMatch(/justify-self\s*:\s*center/);
+    const threeLone = /:last-child:nth-child\(3n \+ 1\)\s*\{([^}]*)\}/.exec(three ?? "")?.[1] ?? "";
+    expect(threeLone).toMatch(/width\s*:\s*calc\(\(100%\s*-\s*2\s*\*\s*var\(--trade-stone-gap\)\)\s*\/\s*3\)/);
+    expect(threeLone).toMatch(/justify-self\s*:\s*center/);
+    expect(css).not.toMatch(/grid-column\s*:[^;]*span/);
   });
 
   it("uses no order rule and no -reverse direction in the grid rules", () => {
