@@ -269,6 +269,12 @@
 .hh-physics-practise .hh-feedback__message {
   order: 4;
 }
+/* The Assumptions button sits at the top right of the Stage, on the Practise step. */
+.hh-physics-assumptions {
+  display: flex;
+  justify-content: flex-end;
+  margin: var(--hh-space-unit) 0;
+}
 .hh-physics-stage {
   display: block;
   margin: var(--hh-space-unit) 0;
@@ -334,6 +340,17 @@
   padding-inline-end: var(--hh-space-unit);
   border-left: calc(var(--hh-border-width) * 2) solid var(--hh-physics-note-accent);
   background: var(--hh-physics-note-background);
+}
+/* The folded assumption block is a list item that holds a nested list. The wrapper item has no
+   bullet of its own, and the nested list has no extra margin or indent, so each folded text
+   gets one bullet at the same indent as the kept text. No rule here sets display on the block,
+   so the hidden attribute keeps hiding it while closed. */
+.hh-physics-practise .hh-practise__fold {
+  list-style: none;
+}
+.hh-physics-practise .hh-practise__fold > ul {
+  margin: 0;
+  padding: 0;
 }
 .hh-physics-prediction {
   margin: var(--hh-space-unit) 0;

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useId, useLayoutEffect, useState } from "react";
 import type { ReactNode } from "react";
 import type { Language } from "skeleton";
 import {
@@ -20,6 +20,7 @@ import { ObserveSlot } from "./explore/observe-slot";
 import { PredictSlot } from "./explore/predict-slot";
 import { KEYS } from "./keys";
 import { PhysicsHeader, physicsSubtitle } from "./header/physics-header";
+import { AssumptionsButton } from "./stage/assumptions-button";
 import { ExploreCircuit } from "./stage/explore-circuit";
 import { HintNote, hintHeadingText } from "./stage/hint-note";
 import { ProblemCounter } from "./stage/problem-counter";
@@ -44,6 +45,8 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
   );
   const [prediction, setPrediction] = useState<string | null>(null);
   const [pressed, setPressed] = useState(false);
+  const [assumptionsOpen, setAssumptionsOpen] = useState(false);
+  const assumptionsId = useId();
   const { slot, lesson, engine } = session;
   const t = useTranslate(engine, content.catalogues);
   const engineState = useLessonEngine(engine).state;
@@ -71,6 +74,16 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
         cardLabel={t(KEYS.shell.cardLabel)}
         stage={
           <>
+      {phase === "practise" ? (
+        <div className="hh-physics-assumptions">
+          <AssumptionsButton
+            label={t(KEYS.assumptions.button)}
+            open={assumptionsOpen}
+            controlsId={assumptionsId}
+            onToggle={() => setAssumptionsOpen((open) => !open)}
+          />
+        </div>
+      ) : null}
       <ExploreCircuit
         engine={engine}
         catalogues={content.catalogues}
@@ -128,6 +141,7 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
             lesson={lesson}
             decimalsFor={content.decimalsFor}
             hintHeading={hintHeadingText(t, engineState)}
+            assumptionFold={{ open: assumptionsOpen, keepKey: KEYS.assumptions.idealBattery, id: assumptionsId }}
           />
           <HintNote engine={engine} catalogues={content.catalogues} part="timing" />
         </div>

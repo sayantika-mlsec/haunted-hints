@@ -966,6 +966,18 @@
         "chatSessionId": "sess_575f1af5-56ed-4945-bc6f-00fa7ed28665",
         "timestamp": 1795766063655
       }
+    ],
+    "9.42 Assumptions list shows correctly open and closed": [
+      {
+        "executionId": "b0d84485-d3db-4e19-9a41-feb40d300ebf",
+        "chatSessionId": "sess_c1025b7d-4dbd-43db-9d36-8d2ea88dff33",
+        "timestamp": 1795768744984
+      },
+      {
+        "executionId": "b0d84485-d3db-4e19-9a41-feb40d300ebf",
+        "chatSessionId": "sess_c1025b7d-4dbd-43db-9d36-8d2ea88dff33",
+        "timestamp": 1795769050451
+      }
     ]
   }
 }

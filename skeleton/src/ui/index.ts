@@ -10,6 +10,6 @@ export type { SlotContext, SlotContent } from "./slot";
 export { PredictScreen, ObserveScreen, ExplainScreen, CompletedScreen } from "./screens";
 export type { PhaseScreenProps, CompletedScreenProps } from "./screens";
 export { PractisePanel } from "./practise-panel";
-export type { PractisePanelProps, DecimalsFor } from "./practise-panel";
+export type { PractisePanelProps, AssumptionFold, DecimalsFor } from "./practise-panel";
 export { UI_KEYS } from "./ui-keys";
 export type { UiKey } from "./ui-keys";

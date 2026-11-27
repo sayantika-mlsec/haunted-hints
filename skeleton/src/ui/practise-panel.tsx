@@ -21,6 +21,16 @@ export interface PractisePanelProps {
   decimalsFor: DecimalsFor;
   // Optional. Off when absent. When set, the text is shown as a span inside the current hint paragraph.
   hintHeading?: string | null;
+  // Optional. Off when absent. The markup is then the same as without this prop.
+  assumptionFold?: AssumptionFold;
+}
+
+// Folds the assumption texts. `keepKey` is the one text that stays on screen. Every other
+// text sits in one block that carries `id` and the hidden attribute while `open` is false.
+export interface AssumptionFold {
+  open: boolean;
+  keepKey: string;
+  id: string;
 }
 
 interface ActivePanelProps {
@@ -29,9 +39,47 @@ interface ActivePanelProps {
   lesson: LessonConfig;
   decimalsFor: DecimalsFor;
   hintHeading?: string | null;
+  assumptionFold?: AssumptionFold;
 }
 
-function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading }: ActivePanelProps) {
+// With the fold on, the top level keeps one heading and one list, so the order of the
+// headings and lists in the panel does not change.
+function FoldedAssumptions({ t, keys, fold }: { t: Translate; keys: readonly string[]; fold: AssumptionFold }) {
+  const kept = keys.filter((key) => key === fold.keepKey);
+  const others = keys.filter((key) => key !== fold.keepKey);
+  const otherItems = others.map((key) => <li key={key}>{t(key)}</li>);
+  const heading = t("ui.practise.assumptions");
+  if (kept.length === 0) {
+    // Nothing stays on screen: the heading and the list are both hidden while closed.
+    return (
+      <>
+        <h3 className="hh-subheading" hidden={!fold.open}>
+          {heading}
+        </h3>
+        <ul id={fold.id} hidden={!fold.open}>
+          {otherItems}
+        </ul>
+      </>
+    );
+  }
+  return (
+    <>
+      <h3 className="hh-subheading">{heading}</h3>
+      <ul>
+        {kept.map((key) => (
+          <li key={key}>{t(key)}</li>
+        ))}
+        {others.length === 0 ? null : (
+          <li id={fold.id} className="hh-practise__fold" hidden={!fold.open}>
+            <ul>{otherItems}</ul>
+          </li>
+        )}
+      </ul>
+    </>
+  );
+}
+
+function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionFold }: ActivePanelProps) {
   // The step-count check runs here and is never skipped (R9.3).
   const problem = findProblem(lesson, readPractise(binding.state).problemId);
   const s = readPractise(binding.state, problem.steps.length);
@@ -67,12 +115,18 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading }: ActivePan
       <h2 id={titleId}>{t("ui.phase.practise.title")}</h2>
       <BudgetDisplay t={t} remaining={s.budgetRemaining} budget={s.budget} />
       <CandleRow budget={s.budget} used={s.budget - s.budgetRemaining} />
-      <h3 className="hh-subheading">{t("ui.practise.assumptions")}</h3>
-      <ul>
-        {problem.assumptionKeys.map((key) => (
-          <li key={key}>{t(key)}</li>
-        ))}
-      </ul>
+      {assumptionFold === undefined ? (
+        <>
+          <h3 className="hh-subheading">{t("ui.practise.assumptions")}</h3>
+          <ul>
+            {problem.assumptionKeys.map((key) => (
+              <li key={key}>{t(key)}</li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <FoldedAssumptions t={t} keys={problem.assumptionKeys} fold={assumptionFold} />
+      )}
       <h3 className="hh-subheading">{t("ui.practise.givens")}</h3>
       <ul>
         {problem.givens.map((g) => (
@@ -158,9 +212,25 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading }: ActivePan
   );
 }
 
-export function PractisePanel({ engine, catalogues, lesson, decimalsFor, hintHeading }: PractisePanelProps) {
+export function PractisePanel({
+  engine,
+  catalogues,
+  lesson,
+  decimalsFor,
+  hintHeading,
+  assumptionFold,
+}: PractisePanelProps) {
   const binding = useLessonEngine(engine);
   const t = useTranslate(engine, catalogues);
   if (binding.state.phase !== "practise") return null;
-  return <ActivePanel binding={binding} t={t} lesson={lesson} decimalsFor={decimalsFor} hintHeading={hintHeading} />;
+  return (
+    <ActivePanel
+      binding={binding}
+      t={t}
+      lesson={lesson}
+      decimalsFor={decimalsFor}
+      hintHeading={hintHeading}
+      assumptionFold={assumptionFold}
+    />
+  );
 }

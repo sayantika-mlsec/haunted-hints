@@ -24,6 +24,7 @@
   "physics.hint.label": "Hint",
   "physics.hint.of": "of",
   "physics.hint.timing": "The answer is shown if you are still wrong after hint 3, or when the last candle goes out.",
+  "physics.assumptions.button": "Assumptions",
   "physics.assumption.ideal-battery": "Assumption: the battery is ideal. It has no resistance of its own, and its voltage stays the same.",
   "physics.assumption.constant-resistance": "Assumption: the resistance of a bulb stays constant. A real filament changes a little as it heats up.",
   "physics.assumption.energy-1.1": "Assumption: the bulb uses its rated power for all the hours it is on.",

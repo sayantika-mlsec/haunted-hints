@@ -78,6 +78,10 @@ export const KEYS = {
     of: "physics.hint.of",
     timing: "physics.hint.timing",
   },
+  assumptions: {
+    button: "physics.assumptions.button",
+    idealBattery: "physics.assumption.ideal-battery",
+  },
   completed: {
     startLesson2: "physics.completed.start-lesson-2",
   },
