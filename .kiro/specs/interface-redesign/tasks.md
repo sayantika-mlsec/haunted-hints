@@ -514,7 +514,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 54.1-54.6, 18.6_
 
-  - [ ] 9.12 Larger circuit that fills the Stage, label band kept
+  - [x] 9.12 Larger circuit that fills the Stage, label band kept
     - Settled: the larger circuit is approved, and the Physics label fit test and the 26rem and label-size assertions of the Physics theme CSS test may change as appearance-only tests, as long as they still prove 16px to 24px circuit labels at every width from 360px to 1400px.
     - Change `apps/physics/src/physics.css`: `.hh-circuit` loses `max-width: 26rem` and fills the Stage; `.hh-shell__stage` becomes a size container; `@container` blocks step the label font size so labels stay 16px to 24px from 360px to 1400px (the worked set: base 18 for a drawn width of 288 to 420, middle 12.5 above 420 to 600, large 9 above 600 to 800, with the working in a comment).
     - Appearance-only tests that change, each named in the task text with its reason (the 26rem circuit cap goes): `tests/physics/label-fit.test.ts` (its layout model assumes the 26rem width; the new model uses the three width-dependent label sizes and the new column layout, checks the two ends and every width where the label size or the column layout changes, and carries the new hand-worked figures); `tests/physics/theme-css.test.ts`, the 26rem and single-label-size assertions only (they require the container-query label sizes instead). The palette, `@keyframes` and `transition` assertions of the theme CSS test stay unchanged. Both changed tests still assert circuit labels of at least 16px and at most 24px at every width from 360px to 1400px.

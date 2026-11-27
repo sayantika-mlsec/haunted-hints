@@ -186,6 +186,41 @@ describe("physics.css theme", () => {
     }
   });
 
+  test("circuit labels step their size by container query and stay 16px to 24px from 360px to 1400px", () => {
+    // Base 18 units (1.125rem), above a 424px Stage 12.5 units (0.78125rem), above 604px 9 units (0.5625rem).
+    const labelUnits = (body: string): number => {
+      const d = declarationsOf(body).find(([p]) => p === "font-size");
+      return Number((d?.[1] ?? "").replace("rem", "")) * 16;
+    };
+    const base = blocks.find((b) => b.selector.split(",").some((s) => s.trim() === ".hh-bulb__label"));
+    expect(labelUnits(base?.body ?? "")).toBe(18);
+    const steps = blocks
+      .filter((b) => /^@container \(width > [\d.]+rem\)$/.test(b.selector))
+      .map((b) => ({
+        above: Number(/>\s*([\d.]+)rem/.exec(b.selector)?.[1]) * 16,
+        units: labelUnits(cssBlocks(b.body)[0]?.body ?? ""),
+      }))
+      .sort((a, b) => a.above - b.above);
+    expect(steps).toEqual([
+      { above: 424, units: 12.5 },
+      { above: 604, units: 9 },
+    ]);
+    expect(css).not.toContain("26rem");
+    expect(new Map(declarationsOf(blocks.find((b) => b.selector === ".hh-shell__stage")?.body ?? "")).get("container-type")).toBe("inline-size");
+    // Stage width: S = min(1152, w - 32); one column below S = 792, else 448 + (S - 792) / 2.
+    // Label height = units x (Stage - 4) / 320. Example, w = 360: Stage 328, 18 x 324 / 320 = 18.225.
+    // Example, w = 1400: Stage 628, 9 x 624 / 320 = 17.55.
+    for (let w = 360; w <= 1400; w += 1) {
+      const s = Math.min(1152, w - 32);
+      const stage = s < 792 ? s : 448 + (s - 792) / 2;
+      let units = 18;
+      for (const step of steps) if (stage > step.above) units = step.units;
+      const height = (units * (stage - 4)) / 320;
+      expect(height, "w = " + String(w)).toBeGreaterThanOrEqual(16);
+      expect(height, "w = " + String(w)).toBeLessThanOrEqual(24);
+    }
+  });
+
   test("sizes outside .hh-root use rem, em or the space unit", () => {
     // Allowed exceptions: the focus ring (3px) and the dasharray, which is unitless.
     for (const b of blocks.filter((x) => x.selector !== ".hh-root" && !x.selector.includes(":focus-visible"))) {

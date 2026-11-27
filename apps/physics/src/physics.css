@@ -77,6 +77,11 @@
 .hh-shell__card {
   container-type: inline-size;
 }
+/* The Stage is a size container too, so the circuit labels can step their size with the width the
+   circuit really has (see the label size note below). */
+.hh-shell__stage {
+  container-type: inline-size;
+}
 /* Card layout like the Practise image. The DOM order of PractisePanel is unchanged.
    .hh-practise takes display: contents, so its children and the problem counter and
    the hint note become items of the wrapping flex row above. The top row items
@@ -350,7 +355,6 @@
   box-sizing: border-box;
   display: block;
   width: 100%;
-  max-width: 26rem;
   height: auto;
   background: var(--hh-physics-circuit-background);
   border: var(--hh-border-width) solid var(--hh-color-border);
@@ -392,15 +396,23 @@
   font-weight: bold;
 }
 
-/* Label size, one shared declaration for all five label classes.
-   F_units = ceil(16 × viewBoxWidth ÷ smallestDrawnWidth), that is
-   F_units = ceil(16 × 320 ÷ 288) = 18,
-   so font-size is 18 ÷ 16 = 1.125rem. On screen a label is F_units × drawnWidth ÷ 320 px high.
-   The drawn widths at viewport width w (box-sizing is border-box, so the 2px borders are inside max-width):
-     drawnA(w) = min(min(w, 768) - 72, 412)             Predict and Observe
-     drawnB(w) = min(min(w, 768) - 32, 416) - 4         Practise
-   The smallest is 288 at w = 360, giving 18 × 288 ÷ 320 = 16.2px.
-   The largest is 412 (26rem = 416, less 4), giving 18 × 412 ÷ 320 = 23.2px, at most 24px.
+/* Label size: three sizes, one shared declaration for all five label classes in each.
+   The circuit fills the Stage, so its drawn width follows the Stage. The 2px borders are inside the
+   circuit's width (border-box), so drawn = Stage width - 4. On screen a label is
+   F_units × drawn ÷ 320 px high, where 320 is the viewBox width. It must stay from 16px to 24px.
+   Base size, drawn 288 to 420:
+     F_units = ceil(16 × 320 ÷ 288) = 18, so font-size is 18 ÷ 16 = 1.125rem.
+     18 × 288 ÷ 320 = 16.2px and 18 × 420 ÷ 320 = 23.625px.
+   Middle size, drawn above 420 to 600:
+     F_units = 12.5, so font-size is 12.5 ÷ 16 = 0.78125rem.
+     12.5 × 420 ÷ 320 = 16.40625px and 12.5 × 600 ÷ 320 = 23.4375px.
+   Large size, drawn above 600 to 800:
+     F_units = 9, so font-size is 9 ÷ 16 = 0.5625rem.
+     9 × 600 ÷ 320 = 16.875px and 9 × 800 ÷ 320 = 22.5px.
+   The container queries test the Stage width (drawn + 4): above 420 + 4 = 424px = 26.5rem, and
+   above 600 + 4 = 604px = 37.75rem. The Stage is S ÷ 2 + 52 wide in two columns, or S wide in one
+   column, where S = min(1152, viewport - 32). At 360px the circuit is drawn 324 wide, and at 1400px it
+   is drawn 624 wide. A browser without container queries keeps the base size.
    This assumes a 16px root font size. */
 .hh-bulb__label,
 .hh-circuit__battery-label,
@@ -408,6 +420,24 @@
 .hh-circuit__ammeter-text,
 .hh-circuit__ammeter-symbol {
   font-size: 1.125rem;
+}
+@container (width > 26.5rem) {
+  .hh-bulb__label,
+  .hh-circuit__battery-label,
+  .hh-circuit__battery-voltage,
+  .hh-circuit__ammeter-text,
+  .hh-circuit__ammeter-symbol {
+    font-size: 0.78125rem;
+  }
+}
+@container (width > 37.75rem) {
+  .hh-bulb__label,
+  .hh-circuit__battery-label,
+  .hh-circuit__battery-voltage,
+  .hh-circuit__ammeter-text,
+  .hh-circuit__ammeter-symbol {
+    font-size: 0.5625rem;
+  }
 }
 
 /* Text anchors are set by class, never by attribute. */
