@@ -488,13 +488,14 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 43.1, 43.6, 49.1-49.4, 53.1, 53.2_
 
-  - [ ] 9.11 Balanced Predict and Observe layout
+  - [x] 9.11 Balanced Predict and Observe layout
     - Change `apps/physics/src/explore/predict-slot.tsx` and `observe-slot.tsx`: add the optional prop `showCircuit`, default true. New `apps/physics/src/stage/explore-circuit.tsx`: draws the same circuit in the Stage during Predict and Observe from the same app state. Change `apps/physics/src/app.tsx` and `apps/physics/src/physics.css`: the explore wrapper moves into the Card, the circuit sits in the Stage, and the practise wrapper renders only in the practise phase so no empty wrapper takes a column. No reference image exists for these screens, so the layout is extended from the Practise image.
     - Tests that must stay green: the explore slot tests (default prop), the one-screen check of `visual-theme.test.tsx`, the prediction and observation tests. If a test pins `.hh-physics-practise` in another phase, stop and report.
     - Appearance-only tests that may change: none.
     - Hand check for the user: both columns are filled and differ in height by no more than one explore control group at a laptop width.
     - Depends on 9.10.
     - Close: full suite green, typecheck clean.
+    - Also change `skeleton/shell.css`: at 1440px the four step buttons stay on one line in English and Bengali. The nav does not wrap there, and the brand cell shrinks instead.
     - _Requirements: 50.1-50.4_
 
   - [ ] 9.13 Larger lantern

@@ -14,14 +14,15 @@ export function PredictSlot(props: {
   decimalsFor: DecimalsFor;
   prediction: string | null;
   onPredict: (id: string) => void;
+  showCircuit?: boolean;
 }): ReactNode {
-  const { slot, t, decimalsFor, prediction, onPredict } = props;
+  const { slot, t, decimalsFor, prediction, onPredict, showCircuit = true } = props;
   const data = readExploreData(props.data, slot);
   const values = computeExplore(slot, data);
   const model = exploreCircuitModel({ data, values, side: "before", decimalsFor });
   return (
     <>
-      <Circuit model={model} t={t} />
+      {showCircuit ? <Circuit model={model} t={t} /> : null}
       <PredictionGroup
         legend={t(data.legendKey)}
         options={data.options.map((option) => ({ id: option.id, label: t(option.labelKey) }))}

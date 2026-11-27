@@ -207,6 +207,7 @@
   margin: var(--hh-space-unit) 0;
 }
 /* Shell columns: a column with nothing in it takes no room. The nav row holds the progress strip. */
+.hh-physics-explore:empty,
 .hh-shell__stage:empty,
 .hh-shell__card:empty {
   display: none;

@@ -80,6 +80,16 @@
   .hh-shell__nav {
     display: flex;
     justify-content: center;
+    /* The nav keeps its full content width and never wraps here, so the four step buttons stay on one line
+       in English and Bengali. The brand cell (flex-shrink 1, min-width 0) gives up the room instead. */
+    flex-wrap: nowrap;
+    min-width: auto;
+    white-space: nowrap;
+  }
+  /* Lists and buttons inside the nav: one line, one row. The element-plus-class selector beats the app's single-class rules. */
+  .hh-shell__nav :is(div, ol, ul, li, button) {
+    flex-wrap: nowrap;
+    white-space: nowrap;
   }
   .hh-shell__toggles {
     flex: 0 0 auto;

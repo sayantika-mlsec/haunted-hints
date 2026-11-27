@@ -17,8 +17,9 @@ export function ObserveSlot(props: {
   prediction: string | null;
   pressed: boolean;
   onPress: () => void;
+  showCircuit?: boolean;
 }): ReactNode {
-  const { slot, t, decimalsFor, prediction, pressed, onPress } = props;
+  const { slot, t, decimalsFor, prediction, pressed, onPress, showCircuit = true } = props;
   const data = readExploreData(props.data, slot);
   const values = computeExplore(slot, data);
   if (pressed && prediction === null) {
@@ -27,7 +28,7 @@ export function ObserveSlot(props: {
   const model = exploreCircuitModel({ data, values, side: pressed ? "after" : "before", decimalsFor });
   return (
     <>
-      <Circuit model={model} t={t} />
+      {showCircuit ? <Circuit model={model} t={t} /> : null}
       <Button onClick={onPress}>{t(data.actionKey)}</Button>
       <div aria-live="polite" aria-atomic="true">
         {pressed && prediction !== null ? (

@@ -49,6 +49,27 @@ describe("Header fit (shell.css)", () => {
   });
 });
 
+// Task 9.11 (Requirement 50): at 1440px the nav keeps its content width and does not wrap, and the brand cell shrinks.
+// Hand-worked: the nav is flex 1 1 auto with min-width: auto, so it cannot shrink below its content (four buttons on one line);
+// the brand is flex 0 1 auto with min-width 0, so the row's shortfall comes out of the brand.
+describe("Nav stays on one line from 90rem (shell.css)", () => {
+  const wide = (selector: string) => declarations(shell, selector, "(min-width: 90rem)");
+
+  test("the nav does not wrap and cannot shrink below its content", () => {
+    const d = wide(".hh-shell__nav");
+    expect(d.get("flex-wrap")).toBe("nowrap");
+    expect(d.get("white-space")).toBe("nowrap");
+    expect(d.get("min-width")).toBe("auto");
+    expect(declarations(shell, ".hh-shell__brand").get("min-width")).toBe("0");
+  });
+
+  test("lists and buttons inside the nav stay on one line", () => {
+    const d = wide(".hh-shell__nav :is(div, ol, ul, li, button)");
+    expect(d.get("flex-wrap")).toBe("nowrap");
+    expect(d.get("white-space")).toBe("nowrap");
+  });
+});
+
 describe("Card box widths (physics.css)", () => {
   test("every box in the Card counts its padding and border inside its width", () => {
     const rule = physics.find((b) => b.selector.includes(".hh-physics-practise *") && /box-sizing\s*:\s*border-box/.test(b.body));
