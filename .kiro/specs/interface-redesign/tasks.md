@@ -765,7 +765,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 74.1-74.11, 60.1, 60.2, 60.6_
 
-  - [ ] 9.48 Assumptions button width
+  - [x] 9.48 Assumptions button width
     - First step: find and state the cause of the width difference between the "Assumptions (M)" button and the "Your trade" fieldset, checking the candidates of the design in order: `.trade-details-button { width: 100% }` against the outer width of the fieldset; the default `min-inline-size` of a fieldset; the `.hh-shell :is(button…)` tap-size rule; the border and padding of the shared `Button`. State the cause in the report.
     - Change `apps/trade-checker/ui/trade-checker.css` only: the button gets the same outer width as `.trade-form` (`box-sizing: border-box`, `max-width: 100%`), and the fieldset gets `min-inline-size: 0` if the cause needs it. No number, text or palette value changes.
     - New CSS-text case: the button and the fieldset share the box model and the outer width.
