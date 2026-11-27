@@ -2,8 +2,10 @@ import { useId } from "react";
 import type { ReactNode } from "react";
 import { displayNumber } from "skeleton";
 import { fillTemplate } from "../src/learn/templates";
+import { LEARN_HIDDEN_KEY } from "../src/learn/keys";
 import { summarise } from "../src/simulator/figures";
 import type { Formatter } from "./display";
+import { isHistogramHidden } from "./histogram-hidden";
 
 /** The most bars drawn. A wider spread of streak lengths is grouped into at most this many bars. */
 export const MAX_BARS = 20;
@@ -71,21 +73,20 @@ export interface StreakHistogramProps {
 
 /**
  * Histogram of the longest losing streak in each run, as inline SVG with a text summary of the same data.
- * Every number written goes through fmt. While the median streak is hidden in learning mode, no bar and no count is drawn.
+ * Every number written goes through fmt. While the median, the 95th percentile or the longest streak is hidden in learning mode, no bar, count or summary is drawn.
  */
 export function StreakHistogram({ list, fmt, t }: StreakHistogramProps): ReactNode {
   const summaryId = useId();
   if (list.length === 0) return null;
-  const median = summarise(list).median;
+  const figures = summarise(list);
   // Same signal as the verdict: fmt returns its hidden label instead of the plain number.
-  const shown = fmt(median, 0);
-  const hidden = shown !== displayNumber(median, 0);
+  const isHidden = (value: number): boolean => fmt(value, 0) !== displayNumber(value, 0);
   const title = <h3 className="trade-histogram-title">{t("trade.histogram.title")}</h3>;
-  if (hidden) {
+  if (isHistogramHidden({ median: isHidden(figures.median), high: isHidden(figures.high), longest: isHidden(figures.max) })) {
     return (
       <section className="trade-histogram">
         {title}
-        <p className="trade-histogram-hidden">{shown}</p>
+        <p className="trade-histogram-hidden">{t(LEARN_HIDDEN_KEY)}</p>
       </section>
     );
   }

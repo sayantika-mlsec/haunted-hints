@@ -675,7 +675,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 64.1-64.5, 69.1, 69.4_
 
-  - [ ] 9.25 Histogram hides what it reveals
+  - [x] 9.25 Histogram hides what it reveals
     - Change `apps/trade-checker/ui/streak-histogram.tsx` and add a pure helper in `apps/trade-checker/ui/` that maps the three hidden flags (median, 95th percentile, longest streak) to hidden or shown: hidden when at least one flag is set. When hidden, no bars, no counts and no text summary render.
     - New tests: three render examples, one per flag, each with the working in a comment, and one shown case.
     - Tests that must stay green: the histogram tests and the Simulate card tests for the visible case, `ui-sim-verdict.test.tsx`.
