@@ -199,6 +199,10 @@
     "text": "চার্জের উৎস: {sources}।",
     "review": "needs-review"
   },
+  "trade.footer.model-note": {
+    "text": "অনুমানভিত্তিক মডেল, কোনো উৎস-লিংক নেই: {notes}।",
+    "review": "needs-review"
+  },
   "trade.footer.checked": {
     "text": "হার যাচাই করা হয়েছে {date} তারিখে।",
     "review": "needs-review"

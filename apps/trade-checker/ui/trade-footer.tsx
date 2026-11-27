@@ -10,11 +10,26 @@ export interface TradeFooterProps {
 
 const INDIA_PROFILES: readonly Profile[] = ["india-stock-delivery", "india-etf-delivery"];
 
-/** The charge sources of a profile, in file order, each name once. Read from the rate data. */
+const hasLink = (entry: { readonly sourceUrl: readonly string[] | null }): boolean =>
+  entry.sourceUrl !== null && entry.sourceUrl.length > 0;
+
+/** The charge sources of a profile, in file order, each name once. Only entries with a link count. Read from the rate data. */
 export function sourcesFor(profile: Profile): readonly string[] {
   const names: string[] = [];
   for (const entry of RATE_ENTRIES) {
-    if (entry.market === profile && !names.includes(entry.source)) names.push(entry.source);
+    if (entry.market === profile && hasLink(entry) && !names.includes(entry.source)) names.push(entry.source);
+  }
+  return names;
+}
+
+/** Names of a profile with no link and no linked sibling (model assumptions), in file order, each name once. */
+export function notesFor(profile: Profile): readonly string[] {
+  const linked = sourcesFor(profile);
+  const names: string[] = [];
+  for (const entry of RATE_ENTRIES) {
+    if (entry.market === profile && !hasLink(entry) && !linked.includes(entry.source) && !names.includes(entry.source)) {
+      names.push(entry.source);
+    }
   }
   return names;
 }
@@ -31,9 +46,11 @@ export function checkedOn(profile: Profile): string | null {
 /** The footer line: charge sources, the date the rates were checked, the product, and the not-advice line. */
 export function TradeFooter({ profile, t }: TradeFooterProps): ReactNode {
   const date = checkedOn(profile);
+  const notes = notesFor(profile);
   return (
     <footer className="trade-footer">
       <p>{fillTemplate(t("trade.footer.sources"), { sources: sourcesFor(profile).join(", ") })}</p>
+      {notes.length === 0 ? null : <p>{fillTemplate(t("trade.footer.model-note"), { notes: notes.join(", ") })}</p>}
       {date === null ? null : <p>{fillTemplate(t("trade.footer.checked"), { date })}</p>}
       {INDIA_PROFILES.includes(profile) ? <p>{t("trade.footer.india-product")}</p> : null}
       <p>{t("trade.footer.not-advice")}</p>

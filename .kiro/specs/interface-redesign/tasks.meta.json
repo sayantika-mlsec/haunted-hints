@@ -1050,6 +1050,23 @@
         "chatSessionId": "sess_1aea46b1-255c-4f01-8dae-b896abed98d7",
         "timestamp": 1795772665407
       }
+    ],
+    "9.20 US footer lists real sources only": [
+      {
+        "executionId": "3dde5323-5d49-47ed-a61c-880c169bec22",
+        "chatSessionId": "sess_2cf28362-61de-4fae-bc0c-4d37d7d9dd5a",
+        "timestamp": 1795772783432
+      },
+      {
+        "executionId": "3dde5323-5d49-47ed-a61c-880c169bec22",
+        "chatSessionId": "sess_2cf28362-61de-4fae-bc0c-4d37d7d9dd5a",
+        "timestamp": 1795772800414
+      },
+      {
+        "executionId": "3dde5323-5d49-47ed-a61c-880c169bec22",
+        "chatSessionId": "sess_2cf28362-61de-4fae-bc0c-4d37d7d9dd5a",
+        "timestamp": 1795773000799
+      }
     ]
   }
 }

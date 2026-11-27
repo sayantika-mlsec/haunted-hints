@@ -631,7 +631,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 69.1, 69.4, 69.5_
 
-  - [ ] 9.20 US footer lists real sources only
+  - [x] 9.20 US footer lists real sources only
     - Change `apps/trade-checker/ui/trade-footer.tsx`: `sourcesFor` returns only the distinct `source` names, in file order, of entries of the profile that have a non-empty `sourceUrl`; a new `notesFor` returns names with no link and no linked sibling. The US profile then shows SEC and FINRA as sources and "Generic commission-free broker model" as a note. Change `apps/trade-checker/i18n/en.json` and `bn.json`: new `trade.footer.model-note` (Bengali is a Needs_Review_Entry). The fee data files stay untouched.
     - New test for all three profiles with the working in a comment (the footer source property).
     - Tests that must stay green: `ui-charges-footer.test.tsx` (it calls `sourcesFor` itself), the rate-literals test, the fee data tests, the Trade key tests.

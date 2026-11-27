@@ -51,6 +51,7 @@
   "trade.details.assumptions": "Assumptions ({count})",
   "trade.details.show-charges": "Show every charge",
   "trade.footer.sources": "Charge sources: {sources}.",
+  "trade.footer.model-note": "Assumed model, no source link: {notes}.",
   "trade.footer.checked": "Rates checked on {date}.",
   "trade.footer.india-product": "Product: Delivery (CNC). Broker: Zerodha.",
   "trade.footer.not-advice": "Not investment advice",
