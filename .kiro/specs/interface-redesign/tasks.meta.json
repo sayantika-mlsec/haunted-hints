@@ -1293,6 +1293,18 @@
         "chatSessionId": "sess_95abdf62-b816-4f27-abed-b2d4e6fdcdea",
         "timestamp": 1795791812232
       }
+    ],
+    "9.52 Assumptions list scrolls inside the two-column layout": [
+      {
+        "executionId": "29b21c62-66d8-4f92-af18-025772a2e7dd",
+        "chatSessionId": "sess_4fbd74a6-2c72-44a0-9065-31d8681531e3",
+        "timestamp": 1795792553543
+      },
+      {
+        "executionId": "29b21c62-66d8-4f92-af18-025772a2e7dd",
+        "chatSessionId": "sess_4fbd74a6-2c72-44a0-9065-31d8681531e3",
+        "timestamp": 1795792719181
+      }
     ]
   }
 }

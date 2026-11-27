@@ -1207,3 +1207,24 @@ The findings of this part come from reading the code at a laptop width of 1440px
 5. THE fix SHALL keep the SEC and FINRA sources of the US profile, the model note of Requirement 58 criterion 2, the date checked and "Not investment advice" as they are, and SHALL keep `tests/trade-checker/ui-charges-footer.test.tsx`, `tests/trade-checker/ui-sim-footer.test.tsx` and the footer tests of Requirement 58 criterion 5 passing without change.
 6. IF a Bengali entry is changed, THEN THE entry SHALL stay a Needs_Review_Entry and SHALL be written through the editor tool only, in UTF-8 with no byte-order mark.
 7. THE test suite SHALL add a test that renders the footer for each India profile, in English and in Bengali, and checks that each organisation name of the sources line appears exactly once in the footer text, with a hand-worked example in a comment: for an India profile whose linked sources are Zerodha and NSE, the sources line is "Charge sources: Zerodha, NSE." and the count of "Zerodha" in that line is 1 and the count of "NSE" is 1.
+
+### Requirement 78: Assumptions list height in two columns
+
+**User Story:** As a trade checker user on a laptop, I want the open assumptions list to scroll inside its own box when the two columns sit side by side, so that the Stage does not grow far taller than the Card and leave a large empty space on the right.
+
+#### Acceptance Criteria
+
+1. THE first task for this requirement (task 9.52) SHALL read `skeleton/shell.css`, SHALL state in the task text the width at which the Shell puts the Stage and the Card side by side, and SHALL confirm from the code that the open assumptions block adds its full height to the Stage while the Card stays shorter.
+2. WHILE the Stage and the Card sit side by side, THE open assumptions list SHALL have a maximum height of 24rem and SHALL scroll vertically inside its own box (`overflow-y: auto`).
+3. WHILE the Stage and the Card are stacked in one column, THE open assumptions list SHALL keep its full height, with no maximum height and no overflow rule.
+4. THE two-column rule SHALL use the same width as the one at which the Shell puts the columns side by side, as stated by task 9.52 from `skeleton/shell.css`, and SHALL NOT use a width that was guessed.
+5. THE scrolling block SHALL have `tabindex="0"`, so that a keyboard user can focus it and scroll it with the arrow keys.
+6. THE scrolling block SHALL have an accessible name taken from an existing Catalogue key (`aria-labelledby` or `aria-label`), and THE fix SHALL add no new Catalogue key and no new text.
+7. THE scrolling block SHALL look scrollable, through a visible border together with an inset shadow, or a thin visible scrollbar, built only from existing `--hh-*` tokens. THE fix SHALL add no new palette value.
+8. THE open assumptions list SHALL stay directly under its "Assumptions (M)" button inside the Stage, at the position set by task 9.43.
+9. THE fix SHALL change CSS in `apps/trade-checker/ui/trade-checker.css` and the block element in `apps/trade-checker/ui/trade-app.tsx` only, and SHALL change no text, no Catalogue entry, no rate data and no palette value.
+10. THE fix SHALL use no `order` rule and no `-reverse` direction.
+11. THE test suite SHALL add a CSS-text test over `apps/trade-checker/ui/trade-checker.css` that checks the maximum height of 24rem and `overflow-y: auto` sit inside the side-by-side rule only, and sit in no rule outside it.
+12. THE test suite SHALL add a render test that checks the scrolling block has `tabindex` 0 and an accessible name, that the `aria-controls` of the Assumptions button still equals the block id, and that the block is closed on load.
+13. THE tests SHALL change no Existing_Test, except an Appearance_Only_Test under Requirement 69. IF any other Existing_Test must change, THEN THE task SHALL stop and report the test, the assertion and the reason, following Requirement 2 criterion 1 and Requirement 69 criterion 2.
+14. THE hand check SHALL confirm at 360px, 768px, a laptop width and 1440px that the open list scrolls inside a box of about 24rem in the side-by-side layout, that the Stage and the Card end at nearly the same height, and that the stacked layouts show the full list. This is not verifiable without running the app.

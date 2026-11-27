@@ -153,7 +153,14 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 }}
               />
               <DetailsBlock id={assumptionsId} open={assumptionsOpen}>
-                <AssumptionsList t={t} />
+                <div
+                  className="trade-assumptions-scroll"
+                  tabIndex={0}
+                  role="region"
+                  aria-label={fillTemplate(t("trade.details.assumptions"), { count: String(ASSUMPTIONS.length) })}
+                >
+                  <AssumptionsList t={t} />
+                </div>
               </DetailsBlock>
             </div>
             {analysis.kind === "ready" ? (
