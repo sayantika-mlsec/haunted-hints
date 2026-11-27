@@ -615,7 +615,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 61.1-61.4_
 
-  - [ ] 9.26 Remove the unused SelectField
+  - [x] 9.26 Remove the unused SelectField
     - Change `apps/trade-checker/ui/fields.tsx` only: remove `SelectField` and its helper types. Keep the keys `trade.field.market` and `trade.market.*` in both catalogues and in `apps/trade-checker/src/trade-keys.ts`, because that file lists them and `tests/trade-checker/trade-keys.test.ts` pins the `trade.market.` count at 3; no `src` file and no key test changes.
     - Tests that must stay green: `trade-keys.test.ts`, `ui-inputs.test.tsx`, the Trade key tests.
     - Appearance-only tests that may change: none.

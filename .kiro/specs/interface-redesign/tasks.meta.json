@@ -1026,6 +1026,18 @@
         "chatSessionId": "sess_13afcb96-cb32-44a0-8fa7-ef6680b03c36",
         "timestamp": 1795772181070
       }
+    ],
+    "9.26 Remove the unused SelectField": [
+      {
+        "executionId": "49cbb23b-0a6e-49e6-8f2a-0748cfef88c7",
+        "chatSessionId": "sess_1fc49770-a39e-49ca-8157-befc6e850a9f",
+        "timestamp": 1795772246935
+      },
+      {
+        "executionId": "49cbb23b-0a6e-49e6-8f2a-0748cfef88c7",
+        "chatSessionId": "sess_1fc49770-a39e-49ca-8157-befc6e850a9f",
+        "timestamp": 1795772381184
+      }
     ]
   }
 }
