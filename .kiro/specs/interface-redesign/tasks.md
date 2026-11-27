@@ -391,7 +391,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 17.4, 46.5-46.9_
 
-  - [ ] 9.7 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 9.7 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Depends on 9.6.
 
   - [ ] 9.28 Bats layering
