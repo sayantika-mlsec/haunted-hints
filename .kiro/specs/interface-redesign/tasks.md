@@ -704,7 +704,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 67.1-67.4, 68.1-68.4, 32.4, 32.6_
 
-  - [ ] 9.43 Assumptions list opens under its button
+  - [x] 9.43 Assumptions list opens under its button
     - Change `apps/trade-checker/ui/trade-app.tsx` only: the `DetailsBlock` that holds `AssumptionsList` moves into the `trade-details` wrapper, directly after the "Assumptions (M)" `DetailsButton`, inside the Stage. It leaves the `off(check)` div at the end of the Card. The `useId` id, the open state, `aria-controls`, the closed-on-load state, the list content, the rate statuses and the links stay unchanged. On other tabs the button and block stay hidden as today.
     - New test: the block follows its button in the Stage, `aria-controls` equals the block `id`, and the block is closed on load.
     - Tests that must stay green: `ui-details.test.tsx`, `ui-assumptions.test.tsx`, `ui-charges-footer.test.tsx`, the Trade shell storage test.

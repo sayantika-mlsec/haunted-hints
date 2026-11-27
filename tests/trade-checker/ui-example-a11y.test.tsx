@@ -126,6 +126,7 @@ describe("Layout order and accessibility", () => {
       pick(".hh-language"),
       pick(".trade-example-label"),
       pick("fieldset.trade-form"),
+      pick(".trade-assumptions"),
       pick(".trade-warnings-section"),
       pick(".trade-tiles"),
       pick(".trade-ladder"),
@@ -135,7 +136,6 @@ describe("Layout order and accessibility", () => {
       pick(".trade-break-even-section"),
       pick(".trade-edge-section"),
       pick(".trade-learn-section"),
-      pick(".trade-assumptions"),
       pick(".trade-notes"),
     ];
     for (let i = 0; i + 1 < sections.length; i += 1) {

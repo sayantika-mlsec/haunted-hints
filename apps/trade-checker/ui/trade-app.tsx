@@ -152,6 +152,9 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                   setAssumptionsOpen((was) => !was);
                 }}
               />
+              <DetailsBlock id={assumptionsId} open={assumptionsOpen}>
+                <AssumptionsList t={t} />
+              </DetailsBlock>
             </div>
             {analysis.kind === "ready" ? (
               <SimStage
@@ -305,11 +308,6 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 }}
                 t={t}
               />
-            </div>
-            <div className={off(check)}>
-              <DetailsBlock id={assumptionsId} open={assumptionsOpen}>
-                <AssumptionsList t={t} />
-              </DetailsBlock>
             </div>
           </>
         }

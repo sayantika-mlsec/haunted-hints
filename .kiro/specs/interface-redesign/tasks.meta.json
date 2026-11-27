@@ -1171,6 +1171,18 @@
         "chatSessionId": "sess_dc72d890-25cc-4fef-8a37-58904ec04a29",
         "timestamp": 1795784718507
       }
+    ],
+    "9.43 Assumptions list opens under its button": [
+      {
+        "executionId": "6ffa25bb-edac-4124-9f91-59064eec5876",
+        "chatSessionId": "sess_7d65a8c6-c2ec-44e2-8249-764cb87bdf0f",
+        "timestamp": 1795784807259
+      },
+      {
+        "executionId": "6ffa25bb-edac-4124-9f91-59064eec5876",
+        "chatSessionId": "sess_7d65a8c6-c2ec-44e2-8249-764cb87bdf0f",
+        "timestamp": 1795785092443
+      }
     ]
   }
 }
