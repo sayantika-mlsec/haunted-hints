@@ -4,7 +4,7 @@
 
 The work gives both apps one shared frame (header, two-column body, bottom scene strip), a lantern helper, new Trade checker views, two display fixes and, last, soft sounds. It extends the existing pieces in place. New files are created only for the shell, the shared stylesheet, the scene strip, the app-local Trade pieces and the sound module.
 
-The order is: shared tokens and shell, the two Trade display fixes (reproduce first), scenery, Physics screens, Trade Check tab, Trade Simulate tab, sound, then the final hand check. Sound is the last coding group. The sound module is reached by package name as `skeleton/tones`, through a fourth `exports` entry that task 1.3 adds. Changed in group 9: group 9 (polish) runs after group 6 and before group 7, so the execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Inside group 9 the order is: the shared shell tasks (9.1 to 9.7), then the bats tasks (9.28 and 9.29), then every Physics task (9.8 to 9.14, 9.12, 9.30, 9.31) and the Physics checkpoint 9.15, then every Trade task (9.17 first, then 9.16, 9.18 to 9.26, 9.32, 9.33), then the final group 9 checkpoint 9.34.
+The order is: shared tokens and shell, the two Trade display fixes (reproduce first), scenery, Physics screens, Trade Check tab, Trade Simulate tab, sound, then the final hand check. Sound is the last coding group. The sound module is reached by package name as `skeleton/tones`, through a fourth `exports` entry that task 1.3 adds. Changed in group 9: group 9 (polish) runs after group 6 and before group 7, so the execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Inside group 9 the order is: the shared shell tasks (9.1 to 9.7), then the bats tasks (9.28 and 9.29), then every Physics task (9.8 to 9.14, 9.12, 9.30, 9.31) and the Physics checkpoint 9.15, then every Trade task (9.17 first, then 9.16, 9.18 to 9.26, 9.32, 9.33). Changed in group 9: then the Check tab layout tasks 9.43 to 9.48, then the final group 9 checkpoint 9.34.
 
 All decisions are settled in the design (Resolved Decisions 1 to 17) and in the group 9 decisions of the requirements. Changed in group 9: the settled group 9 decisions are: the bats fly around the whole screen above the Content, each on its own path with its own duration from 15 to 30 seconds (Requirements 15, 47 and 48), at an opacity of at most 0.4, and text may fall below 4.5 to 1 only while a moving bat passes over it, with the palette and every static contrast rule unchanged; the earlier hints sit outside the hint box, below it; the long Trade statements sit in the Footer_Region; the ideal-battery statement stays on screen and every other Physics assumption text sits behind one Assumptions_Button; the circuit fills the Stage with width-dependent label sizes; only `SelectField` is removed and the market keys stay; the three duplicate Simulate sentences go; the ladder and checks headings are the existing `h3` promoted to `h2`; and the Bengali wording of task 9.33. Each is written as a normal task below.
 
@@ -71,7 +71,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
   - [ ]* 1.5 Check tap size and the wrapping layout in CSS text
     - New test reads `skeleton/shell.css`. Each control class has a minimum size of 44px, spacing of at least 8px, and no `order` or `-reverse`. Changed in group 9: runs after group 9 so it checks the final CSS.
-    - Depends on 1.3, 9.32 (the last group 9 task that changes CSS) and 9.34.
+    - Depends on 1.3, 9.48 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added.
     - Close: full suite green, typecheck clean.
     - _Requirements: 6.1-6.4, 10.3_
 
@@ -136,7 +136,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
   - [ ]* 3.5 Check scenery rules in CSS text
     - New test over `skeleton/shell.css`: every scenery class sets `pointer-events: none` and a lower stacking value than the Body, and every `@keyframes` name (the fog drift, the lantern flicker and each bat) is switched off inside a reduced-motion block. Changed in group 9: the bats are the one exception to the lower stacking value, because they sit above the Body while they move and below it under reduced motion (Requirement 48); this test checks the Scene_Strip classes for the lower value and the bat classes for pointer events off and the reduced-motion off rule. Changed in group 9: the stacking order of the bats sits on the fixed bats container only (above the Body normally, below the Body inside the reduced-motion block), and no single bat rule sets a `z-index`; task 9.29 holds the container checks.
-    - Depends on 3.3, 4.6, 9.32 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: runs after group 9 so it checks the final CSS.
+    - Depends on 3.3, 4.6, 9.48 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added. Changed in group 9: runs after group 9 so it checks the final CSS.
     - Close: full suite green, typecheck clean.
     - _Requirements: 7.8, 14.6_
 
@@ -274,6 +274,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - The tiles get `stopTooTight` from the existing isStopTooTight result, the same value that hides the reward-multiple check in the verdict. They get the same `fmt` and `currencySymbol` as the results list, so learning mode hides the tile figures the same way. Do not hard-code either. Add one test: a stop too tight shows no percent tile and no '% of 1R' anywhere on the Check card.
     - Test edits allowed, each with its reason: `tests/trade-checker/ui-example-a11y.test.tsx`, the DOM-order assertion "lays the nine sections out in DOM order": the warnings section now comes before the outputs, and the tiles, ladder and checks list are new sections, so the list of selectors and its count change. Any other test that pins the card order: stop first, name the test and the assertion, and wait for the user's answer. No other assertion changes.
     - Before editing, run the suite and list every test that pins the card order or the section count.
+    - Changed in group 9: the card order above no longer holds for items (4). Task 9.43 moves the assumptions list into the Stage under its button, and task 9.44 moves the Results, Charges, Break-even and Edge sections into the full-width below region under both columns. The Card keeps the warnings, the tiles, the price ladder and the checks list.
     - Depends on 5.7, 5.8, 5.9 and 5.10.
     - Close: full suite green, typecheck clean.
     - _Requirements: 24.1, 25.1, 26.1, 26.2, 22.4_
@@ -314,7 +315,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
 - [ ] 9. Polish
   - Group 9 runs after group 6 and before group 7. The execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Group 9 is not optional. The group number stays 9.
-  - Order inside group 9 (every decision is settled): first the shared shell tasks 9.1 to 9.6 and their checkpoint 9.7; then the bats tasks 9.28 and 9.29; then every Physics task in this order: 9.8, 9.9, 9.10, 9.11, 9.13, 9.14, 9.12, 9.30, 9.31, and the Physics checkpoint 9.15; then every Trade task: 9.17 first (it also touches `apps/physics/src/header/physics-header.tsx`, so it depends on the Physics checkpoint and runs first among the Trade tasks), then 9.16, 9.18, 9.26, 9.19, 9.20, 9.21, 9.22, 9.23, 9.24, 9.25, 9.32 and 9.33; and last the group 9 checkpoint 9.34. Tasks that edit the same file sit in different waves.
+  - Order inside group 9 (every decision is settled): first the shared shell tasks 9.1 to 9.6 and their checkpoint 9.7; then the bats tasks 9.28 and 9.29; then every Physics task in this order: 9.8, 9.9, 9.10, 9.11, 9.13, 9.14, 9.12, 9.30, 9.31, and the Physics checkpoint 9.15; then every Trade task: 9.17 first (it also touches `apps/physics/src/header/physics-header.tsx`, so it depends on the Physics checkpoint and runs first among the Trade tasks), then 9.16, 9.18, 9.26, 9.19, 9.20, 9.21, 9.22, 9.23, 9.24, 9.25, 9.32 and 9.33. Changed in group 9: then the Check tab layout tasks 9.43, 9.44, 9.45, 9.46, 9.47 and 9.48, in that order, after 9.33 and before the checkpoint; and last the group 9 checkpoint 9.34. Tasks that edit the same file sit in different waves.
   - Evidence limit: the running apps cannot be viewed. Layout statements come from the code, the CSS and the three Reference_Images (`design-ref/physics-practise.png`, `trade-check.png`, `trade-simulate.png`, 1440 by 1080, all three viewed). Every look-dependent check is a CSS-text test plus a hand check by the user, not a screenshot. The 360px behaviour is reasoned from the CSS and is not observed.
   - Where the Trade simulate image and the written requirements differ, the requirements win. Group 9 builds no account-over-time chart, no deepest-drop tile, no Runs input and no "half the runs" line, and shows no R figure on the Simulate tab. It does not copy the image subtitle wording "before you place it", because that can read as advice.
   - Rules for group 9:
@@ -685,7 +686,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
   - [ ] 9.32 Place of the long Trade statements
     - Settled: the scope statement, the 1R definition, the assumption statements and the Simulate independence statements sit in the Footer_Region under both columns, on the lines after the first line (sources and date at the start, "Not investment advice" at the end). They stay on screen with no button press. No new key and no catalogue edit.
-    - Change `apps/trade-checker/ui/trade-app.tsx`, `notes-panel.tsx`, `trade-footer.tsx`, `sim-footer.tsx` and `trade-checker.css` (no `order`, no `-reverse`): the statements leave the Check Card and the Stage and render in the Footer_Region slot of task 9.21. The Stage "Assumptions (M)" Details_Button and its list of rate assumptions stay where they are. No advice wording.
+    - Change `apps/trade-checker/ui/trade-app.tsx`, `notes-panel.tsx`, `trade-footer.tsx`, `sim-footer.tsx` and `trade-checker.css` (no `order`, no `-reverse`): the statements leave the Check Card and the Stage and render in the Footer_Region slot of task 9.21. The Stage "Assumptions (M)" Details_Button and its list of rate assumptions stay where they are. Changed in group 9: the button stays in the Stage, and the list of rate assumptions moves directly under it in task 9.43. No advice wording.
     - Tests that must stay green: `ui-charges-footer.test.tsx` (it reads the page text and `.trade-assumptions`), `ui-sim-footer.test.tsx`, the Trade shell test (no storage), the Trade UI stylesheet test.
     - Appearance-only tests that may change, only where a test reads a statement by its old parent element, each named in the task text with its assertion and reason: `tests/trade-checker/ui-charges-footer.test.tsx` and `tests/trade-checker/ui-sim-footer.test.tsx` (the statements moved to the Footer_Region).
     - Hand check for the user: the Card and the Stage differ in height by no more than one tile row at a laptop width.
@@ -703,9 +704,71 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 67.1-67.4, 68.1-68.4, 32.4, 32.6_
 
+  - [ ] 9.43 Assumptions list opens under its button
+    - Change `apps/trade-checker/ui/trade-app.tsx` only: the `DetailsBlock` that holds `AssumptionsList` moves into the `trade-details` wrapper, directly after the "Assumptions (M)" `DetailsButton`, inside the Stage. It leaves the `off(check)` div at the end of the Card. The `useId` id, the open state, `aria-controls`, the closed-on-load state, the list content, the rate statuses and the links stay unchanged. On other tabs the button and block stay hidden as today.
+    - New test: the block follows its button in the Stage, `aria-controls` equals the block `id`, and the block is closed on load.
+    - Tests that must stay green: `ui-details.test.tsx`, `ui-assumptions.test.tsx`, `ui-charges-footer.test.tsx`, the Trade shell storage test.
+    - Appearance-only test that changes (layout-only): `tests/trade-checker/ui-example-a11y.test.tsx`, the DOM-order test (its title was already renamed by 9.19), only the `.trade-assumptions` entry of the selector list: it moves from last to just after `fieldset.trade-form`. Reason: the Stage precedes the Card in the document. No other assertion changes.
+    - Hand check for the user: the list opens right under its button.
+    - Depends on 9.32 and 9.33.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 70.1-70.7, 69.4_
+
+  - [ ] 9.44 Full-width below region for Results, Charges, Break-even and Edge
+    - Before editing, run the suite and list every test that pins where these four sections sit. If a test other than `ui-example-a11y.test.tsx` pins it, stop and report its name and the assertion. If the work needs a change to the runtime export list of `skeleton/react`, stop under Requirement 2 criterion 1.
+    - Change `skeleton/src/ui/shell.tsx`: add the optional `below` prop, rendered as `div.hh-shell__below` between the Body and the footer region, and omitted when the prop is absent. The prop name, its type and every comment avoid the banned substrings (`bulb`, `light`, `dim`, `sound`, `audio`, `voltage`, `resistance`, `lamp`, `flicker`, `glow`, `color`, `colour`, `volume`, `ohm`). Change `skeleton/shell.css`: full-width row, `position: relative`, `z-index: 1`, one column at 360px, no `order`, no `-reverse`. Change `apps/trade-checker/ui/trade-app.tsx`: `.trade-outputs`, `.trade-charges-section`, `.trade-break-even-section` and `.trade-edge-section` move into `below` in that order, with the same elements, classes and `aria-labelledby`, hidden with `trade-tab-off` on other tabs; the Learn panel stays before them in document order. Change `apps/trade-checker/ui/trade-checker.css`: an `auto-fit` grid for the region in Trade-only selectors.
+    - New Shell test cases: the region renders between the Body and the footer region; with no `below` prop no element renders.
+    - Tests that must stay green: `tests/ui-shell.test.tsx` default cases and the footer case (children HEADER, MAIN, DIV, DIV, DIV), `ui-entry.test.ts`, `ui-shell-css.test.ts`, the Trade shell storage test, `ui-charges-footer.test.tsx`, the edge and charges tests, the shared UI source scan.
+    - Appearance-only test that changes (layout-only): `tests/trade-checker/ui-example-a11y.test.tsx`, the DOM-order test, the order of the selector list only: `.trade-learn-section` comes before `.trade-outputs`. Reason: the region follows the Body that holds the Learn panel. No other assertion changes.
+    - Hand check for the user: the Card and the Stage differ in height by no more than one tile row at a laptop width, and 360px has no sideways scroll. This is not verifiable without running the app.
+    - Depends on 9.43.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 71.1-71.10, 8.1, 69.4_
+
+  - [ ] 9.45 Tombstone grid
+    - Change `apps/trade-checker/ui/trade-checker.css` only: `.trade-tombstones` becomes a grid; `.trade-tombstone` drops `flex: 0 0 auto` and `width: min(100%, 13rem)` for `width: auto`; `.hh-shell__card` gets `container-type: inline-size` (Trade-only scope); an `@container` block gives three columns where the Card is wide enough, two columns below that with the last odd stone spanning both columns, and one column at the narrow width; the old `@media (max-width: 30rem)` column rule folds into these blocks. No `order`, no `-reverse`. Names, marks and text stay.
+    - New CSS-text test: grid display, no `flex: 0 0 auto` and no fixed 13rem width on `.trade-tombstone`, an `@container` block with three, two and one column rules, the odd-last-stone span rule, no `order`, no `-reverse`. Hand-worked comment: five stones in two columns fill two rows of two and one spanning row.
+    - Tests that must stay green: `ui-warnings.test.tsx`, `ui-verdict.test.tsx`, `ui-edge.test.tsx`, `ui-css.test.ts` (reduced-motion block, no `order`, no `-reverse`).
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: five fired warnings at a laptop width, 768px and 360px leave no single stone alone on a row except a last spanning stone.
+    - Depends on 9.22.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 72.1-72.8_
+
+  - [ ] 9.46 Price ladder aligned columns
+    - Change `apps/trade-checker/ui/trade-checker.css` only: the ladder list is a grid and every rung uses the same column template (name, price, result after costs); price and result cells are right-aligned with `font-variant-numeric: tabular-nums`; buy and break-even rungs leave the result cell empty. The markup, classes and text of `price-ladder.tsx` stay unchanged. No glyph is added.
+    - New CSS-text test: each rung sets the shared column template, the right alignment and tabular digits. Hand-worked comment: a rung "Target / 520.00 / +18.40" fills the name, price and result columns in that order.
+    - Tests that must stay green: `ui-price-ladder.test.tsx`, the Trade UI stylesheet test.
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: the price and result columns line up at a laptop width and at 360px.
+    - Depends on 9.45.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 73.1-73.6_
+
+  - [ ] 9.47 Checks list aligned columns and mark glyph
+    - Change `apps/trade-checker/ui/checks-list.tsx`: add one empty `span` with class `trade-check-glyph` and `aria-hidden="true"` inside the existing mark span. Keep the `{" "}` spaces and the visible text, so row `textContent` ("Position size 30.00% / 50.00% Pass") and the exact class string `trade-check trade-check-<id>` stay. No other element gets a class that starts `trade-check-name`. Change `apps/trade-checker/ui/trade-checker.css`: three aligned columns (name, "value / limit" right-aligned with tabular digits, mark); the glyph is drawn by CSS in the empty span, a check for pass and a cross for fail, different in form. Requirement 60 criteria 1, 2 and 6 apply: the state shows by shape and text, not colour alone.
+    - New tests: each row has one empty `aria-hidden` glyph span; the visible mark text stays Pass or Fail; the row `textContent` and class string are unchanged; a CSS-text check for the column template, the alignment and the two different glyph shapes.
+    - Tests that must stay green, unchanged: `ui-checks-list.test.tsx`. If it fails, stop and report the assertion (an accessible-name or exact-text test). Also `ui-verdict.test.tsx` and the Trade UI stylesheet test.
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: the pass and fail marks differ in shape at laptop width and 360px.
+    - Depends on 9.46.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 74.1-74.8, 60.1, 60.2, 60.6_
+
+  - [ ] 9.48 Assumptions button width
+    - First step: find and state the cause of the width difference between the "Assumptions (M)" button and the "Your trade" fieldset, checking the candidates of the design in order: `.trade-details-button { width: 100% }` against the outer width of the fieldset; the default `min-inline-size` of a fieldset; the `.hh-shell :is(button…)` tap-size rule; the border and padding of the shared `Button`. State the cause in the report.
+    - Change `apps/trade-checker/ui/trade-checker.css` only: the button gets the same outer width as `.trade-form` (`box-sizing: border-box`, `max-width: 100%`), and the fieldset gets `min-inline-size: 0` if the cause needs it. No number, text or palette value changes.
+    - New CSS-text case: the button and the fieldset share the box model and the outer width.
+    - Tests that must stay green: `ui-details.test.tsx`, `ui-assumptions.test.tsx`, the Trade UI stylesheet test.
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: at 360px, 768px and a laptop width the two edges line up. This is not verifiable without running the app.
+    - Depends on 9.47.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 75.1-75.5_
+
   - [ ] 9.34 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Changed in group 9: group 9 proves no text contrast under a moving bat. Text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and every static contrast rule stay green.
-    - Depends on 9.32 and 9.33.
+    - Depends on 9.48. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added.
 
 - [ ] 7. Sound and mute
   - Group 7 (sound) is optional.
@@ -747,11 +810,11 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 - A task that names an existing test never edits it. The only exception is `tests/ui-entry.test.ts` in task 1.3, with its two edits (add `Shell`; exports assertion from three mappings to four with `./tones`). Changed in group 9: group 9 tasks may change the appearance-only tests they name (test, assertion, reason), and no others; the group 9 rule block states the test rule.
 - Changed in group 9: group 9 is not optional. It runs after group 6 and before group 7. The optional checks 1.5 and 3.5 run after group 9, then group 7, then group 8. Every group 9 decision is settled and written as a normal task: the bats in tasks 9.28 and 9.29 (separate Shell bats above the Content, each with its own path and a duration from 15 to 30 seconds, replacing the single 60-second drift), the earlier hints in 9.30, the Assumptions_Button in 9.31, the circuit in 9.12, the Trade footer statements in 9.32 and the Bengali wording in 9.33.
 - Changed in group 9: the bats container is fixed and carries the stacking order (above the Body normally, below it under reduced motion); no single bat gets a `z-index`. Each bat is at most 4rem wide and always moves. Text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and every static contrast rule are unchanged, and no text-under-a-bat contrast test exists.
-- Within group 9 the order is the shared shell (9.1 to 9.7), the bats (9.28, 9.29), every Physics task and the Physics checkpoint 9.15, every Trade task (9.17 first, because it also touches a Physics file), then the final checkpoint 9.34.
+- Within group 9 the order is the shared shell (9.1 to 9.7), the bats (9.28, 9.29), every Physics task and the Physics checkpoint 9.15, every Trade task (9.17 first, because it also touches a Physics file), then the Check tab layout tasks 9.43 to 9.48 (after 9.33), then the final checkpoint 9.34.
 - Task 1.3 adds the `./tones` export and a minimal `skeleton/tones/index.ts`. Group 7 fills the folder.
 - Bug A and Bug B come right after group 1. The tile, ladder and checks outputs reuse the hidden-answer guard from 2.5 and the Bug A rule from 2.3.
 - Fix locations: Bug A logic in Trade_Logic as a pure flag; Bug A hiding and verdict text in Trade_UI; Bug B entirely in Trade_UI.
-- Task 5.11 sets the Check card order (verdict and tombstones, tiles, ladder next to checks list, then the existing sections). It may edit the DOM-order assertion in `tests/trade-checker/ui-example-a11y.test.tsx`, which is a second exception to the rule above, for order and section count only.
+- Task 5.11 sets the Check card order (verdict and tombstones, tiles, ladder next to checks list, then the existing sections). It may edit the DOM-order assertion in `tests/trade-checker/ui-example-a11y.test.tsx`, which is a second exception to the rule above, for order and section count only. Changed in group 9: the below region moves the Results, Charges, Break-even and Edge sections out of the Card (task 9.44), so the order described here no longer holds for them. The same test file allows two further edits to its DOM-order test and no others: task 9.43 moves the `.trade-assumptions` entry to just after `fieldset.trade-form`, and task 9.44 puts `.trade-learn-section` before `.trade-outputs`.
 - Task 6.1 moves the two simulator inputs, Run again and the win-rate box into the Simulate Stage. It may edit `tests/trade-checker/ui-simulator.test.tsx`, test "shows both errors when both inputs are invalid, then the result when they are fixed", for where the two errors are looked for (the Stage block instead of the simulator section), which is a third exception to the rule above. It also changes `trade-app.tsx`, `edge-panel.tsx` and `trade-checker.css`, and adds `win-rate-field.tsx`, `sim-stage.tsx` and `money-decimals.ts`. The win-rate box exists once at a time: in the Edge section on the Check and Learn tabs, in the Stage on the Simulate tab.
 - The tabs, tiles, ladder, checks list, histogram and Details_Buttons are app-local in the Trade app and are not exported from `skeleton/react`.
 
@@ -818,12 +881,18 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     { "id": 55, "tasks": ["9.24"] },
     { "id": 56, "tasks": ["9.25"] },
     { "id": 57, "tasks": ["9.32", "9.33"] },
-    { "id": 58, "tasks": ["9.34"] },
-    { "id": 59, "tasks": ["1.5", "3.5"] },
-    { "id": 60, "tasks": ["7.1"] },
-    { "id": 61, "tasks": ["7.2"] },
-    { "id": 62, "tasks": ["7.3", "7.4"] },
-    { "id": 63, "tasks": ["8"] }
+    { "id": 58, "tasks": ["9.43"] },
+    { "id": 59, "tasks": ["9.44"] },
+    { "id": 60, "tasks": ["9.45"] },
+    { "id": 61, "tasks": ["9.46"] },
+    { "id": 62, "tasks": ["9.47"] },
+    { "id": 63, "tasks": ["9.48"] },
+    { "id": 64, "tasks": ["9.34"] },
+    { "id": 65, "tasks": ["1.5", "3.5"] },
+    { "id": 66, "tasks": ["7.1"] },
+    { "id": 67, "tasks": ["7.2"] },
+    { "id": 68, "tasks": ["7.3", "7.4"] },
+    { "id": 69, "tasks": ["8"] }
   ]
 }
 ```

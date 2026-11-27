@@ -100,6 +100,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 - **Appearance_Only_Test**: An Existing_Test whose assertion reads a CSS value, an image count, a class list, a test title or a layout order, and no logic, key coverage or accessible name.
 - **Streak_Loss_Line**: The line that states that the loss over a bad-luck streak is more than the whole account.
 - **Settled_Decision**: A choice that the group 9 introduction note lists under "Decisions" and that the requirements state as a firm rule.
+- **Below_Region**: The optional full-width `div` of the Shell between the Body and the footer region. It holds app content given through a slot, and the Shell omits it when no content is given.
 
 ## Requirements
 
@@ -210,7 +211,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Shell SHALL render, in order, the Header, the Body and the Scene_Strip as separate regions inside the existing `AppRoot` element, and the Bats_Layer SHALL stay the existing layer of Theme_CSS. Changed in group 9: the Bats_Layer is a set of bat elements that the Shell renders, drawn above the Header, the Body and the Scene_Strip (Requirement 15).
+1. THE Shell SHALL render, in order, the Header, the Body and the Scene_Strip as separate regions inside the existing `AppRoot` element, and the Bats_Layer SHALL stay the existing layer of Theme_CSS. Changed in group 9: the Bats_Layer is a set of bat elements that the Shell renders, drawn above the Header, the Body and the Scene_Strip (Requirement 15). Changed in group 9: the Shell may also render one optional Below_Region, a `div` between the Body and the footer region, which the Shell omits when the app gives no content for it (Requirement 71).
 2. THE Shell SHALL accept the content of each region from the app through slots, with no app-specific text in the Shell.
 3. THE Shell SHALL keep the `lang` attribute that `AppRoot` already sets from the lesson language, and SHALL render no second root element.
 4. THE Shell SHALL keep the heading order sound: one `h1` for the app name, which keeps the existing `hh-pumpkin` class, then `h2` for each screen section.
@@ -935,7 +936,7 @@ Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against 
 1. THE Trade_App SHALL place the scope statement, the 1R definition and the assumption statements of Requirement 27 criterion 3, and the Simulate independence statements of Requirement 31 criterion 1, in the Footer_Region under both columns. Changed in group 9: this is the settled place and replaces the earlier choice between four places.
 2. THE Trade_App SHALL keep every one of these statements in the document, on screen with no button press.
 3. THE Footer_Region SHALL keep the charge sources and the date checked at its start and "Not investment advice" at its end on the first line, as Requirement 57 criterion 2 states, and SHALL show the long statements on the lines that follow.
-4. THE Check_Tab Card and THE Check_Tab Stage SHALL no longer hold these statements, and THE Stage "Assumptions (M)" Details_Button and its list of rate assumptions SHALL stay as Requirement 23 criterion 6 states.
+4. THE Check_Tab Card and THE Check_Tab Stage SHALL no longer hold these statements, and THE Stage "Assumptions (M)" Details_Button and its list of rate assumptions SHALL stay as Requirement 23 criterion 6 states. Changed in group 9: "stay" means stay in the Stage, and the list of rate assumptions sits directly under its button (Requirement 70).
 5. THE Card and THE Stage SHALL differ in height by no more than the height of one tile row at a laptop width. This is a hand check item and is not verifiable without running the app.
 6. THE tests `tests/trade-checker/ui-charges-footer.test.tsx` and `tests/trade-checker/ui-sim-footer.test.tsx` SHALL pass, with an edit only where a test reads a statement by its old parent element, and each such edit SHALL be named in its task with the assertion and the reason as an Appearance_Only_Test under Requirement 69.
 
@@ -956,7 +957,7 @@ Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against 
 9. THE Physics_App SHALL keep the text of each step name, the `aria-current="step"` mark of the current step and the existing key `physics.header.step-done` unchanged, and SHALL add no new key for criterion 8.
 10. THE `tests/physics/header.test.tsx` SHALL pass unchanged: it pins the app name, the lesson subtitle, four `.hh-physics-steps__item` elements, one `aria-current="step"` item and no counter before practise, and it does not read the text or the name of the check mark. THE test suite SHALL add a new test that renders a strip with at least one done step and checks, for each done step, that the strip holds one element whose accessible name equals the text of `physics.header.step-done` in English and in Bengali, and that no accessible name in the strip holds a check mark character.
 11. THE shared UI `skeleton/src/ui/icon.tsx` holds the glyph constants `ICON_CHECK` and `ICON_CORRECT` and draws each glyph inside a `span` with `aria-hidden="true"`, next to a text that carries the state (the language toggle, the correct-step result and the revealed-step marker). THE Redesign SHALL keep that `Icon` as it is and SHALL add no glyph to `skeleton/src/ui` that lacks an `aria-hidden` wrapper or a neighbouring text.
-12. THE search of `skeleton/` and `apps/physics/` for a literal or escaped check mark, cross mark, arrow or triangle character, and for generated content, found these places only: `skeleton/src/ui/icon.tsx` (criterion 11), the progress-strip mark (criterion 8), and the empty-string generated content of `.hh-pumpkin::before` in `skeleton/theme.css`, `.hh-root::before` and `.hh-root::after` in `skeleton/theme.css` and `.hh-scene--house::before` in `skeleton/shell.css`, which draw images and hold no character. THE multiplication and division signs (`×`, `÷`) in Physics catalogue text are formula content and are read as text, and are out of scope. IF a later change adds any other glyph, THEN THE Implementer SHALL apply criteria 1, 2 and 6 to it.
+12. THE search of `skeleton/` and `apps/physics/` for a literal or escaped check mark, cross mark, arrow or triangle character, and for generated content, found these places only: `skeleton/src/ui/icon.tsx` (criterion 11), the progress-strip mark (criterion 8), and the empty-string generated content of `.hh-pumpkin::before` in `skeleton/theme.css`, `.hh-root::before` and `.hh-root::after` in `skeleton/theme.css` and `.hh-scene--house::before` in `skeleton/shell.css`, which draw images and hold no character. THE multiplication and division signs (`×`, `÷`) in Physics catalogue text are formula content and are read as text, and are out of scope. IF a later change adds any other glyph, THEN THE Implementer SHALL apply criteria 1, 2 and 6 to it. Changed in group 9: Requirement 74 adds two glyph places in the Checks list, the pass shape and the fail shape, each drawn by CSS in an empty `aria-hidden` span, and criteria 1, 2 and 6 apply to both.
 
 ### Requirement 61: Headings for tiles, ladder and checks
 
@@ -1070,10 +1071,101 @@ Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against 
    - `tests/physics/label-fit.test.ts` and, in `tests/physics/theme-css.test.ts`, the 26rem and label-size assertions: they change because the 26rem circuit width goes, and they SHALL still prove circuit labels of 16px to 24px at every window width from 360px to 1400px (Requirement 51).
    - `tests/physics/visual-theme.test.tsx`: no change (Requirement 56.10), because both notes stay visible on Predict and Observe.
    - `tests/trade-checker/ui-example-a11y.test.tsx`, the test title only (Requirement 69 criterion 5).
+   - `tests/trade-checker/ui-example-a11y.test.tsx`, the DOM-order test, one assertion in two places: the `.trade-assumptions` entry moves from last to directly after `fieldset.trade-form`, because the assumptions list moves into the Stage under its button (Requirement 70); and `.trade-learn-section` comes before `.trade-outputs`, because the Results, Charges, Break-even and Edge sections move into the Below_Region, after the Body that holds the Learn panel (Requirement 71).
    - `tests/trade-checker/ui-simulator.test.tsx`, `ui-sim-stage.test.tsx` and `ui-sim-streak-figures.test.tsx`, where they read the removed sentences (Requirement 64).
    - `tests/trade-checker/ui-charges-footer.test.tsx` and `ui-sim-footer.test.tsx`, only where a test reads a statement by its old parent element, because the long statements moved to the Footer_Region (Requirement 59).
-5. THE title "lays the nine sections out in DOM order, with the learn panel before the notes" in `tests/trade-checker/ui-example-a11y.test.tsx` SHALL be renamed to match the real section count. THE selector list of that test SHALL change only if the count of sections changes.
+5. THE title "lays the nine sections out in DOM order, with the learn panel before the notes" in `tests/trade-checker/ui-example-a11y.test.tsx` SHALL be renamed to match the real section count. THE selector list of that test SHALL change only if the count of sections changes. Changed in group 9: the selector list of that test SHALL also change in exactly two places, and no other: the `.trade-assumptions` entry moves from last to directly after `fieldset.trade-form` (Requirement 70), and `.trade-learn-section` moves before `.trade-outputs` (Requirement 71). Each change is an Appearance_Only_Test change under criterion 1, and the task SHALL name the assertion and the reason.
 6. THE tests `tests/trade-checker/ui-market-toggle.test.tsx` and `tests/trade-checker/ui-inputs.test.tsx` SHALL pass unchanged, including the "✓ India ₹" `textContent` check.
 7. THE tests `tests/ui-keys.test.ts`, `tests/trade-checker/trade-keys.test.ts`, `tests/trade-checker/sim-keys.test.ts`, `tests/physics/content-assumptions.test.tsx`, the ghost tests, the candle tests, the hint-stack tests and the Trade shell storage test SHALL pass unchanged.
 8. THE Group_9 work SHALL add a CSS-text test for the wrapping rules of Requirement 49, a CSS-text test for the Scene_Strip rules of Requirement 46, and a test for each formula or boundary that Requirement 63 names, each with a hand-worked example in a comment.
 9. THE task list SHALL end each group 9 task with the full test suite passing and the typecheck clean, stated in the task text.
+
+### Group 9, Trade Check tab layout
+
+The findings of this part come from reading the code at a laptop width of 1440px. The running app was not viewed, so each statement about how the page looks is from the code and not observed.
+
+### Requirement 70: Assumptions list under its button
+
+**User Story:** As a trade checker user, I want the assumptions list to open directly under its button, so that I see it where I pressed.
+
+#### Acceptance Criteria
+
+1. THE Check_Tab Stage SHALL render the assumptions list directly after the "Assumptions (M)" Details_Button block, inside the Stage, and not at the end of the Card.
+2. WHEN a screen first loads, THE assumptions block SHALL be closed.
+3. WHEN the learner activates the "Assumptions (M)" button, THE Check_Tab SHALL open or close the block and SHALL set `aria-expanded` to match.
+4. THE "Assumptions (M)" button SHALL keep `aria-controls` naming the `id` of the block.
+5. WHILE the active tab is not the Check_Tab, THE Trade_App SHALL hide the button and the block, as it does today.
+6. THE assumptions list SHALL keep its content, its rate statuses and its source links unchanged.
+7. THE test suite SHALL check that the block follows its button in the Stage, that `aria-controls` names the block `id`, and that the block is closed on load.
+
+### Requirement 71: Full-width details area
+
+**User Story:** As a trade checker user, I want the detail sections under both columns, so that the Card does not run far below the Stage.
+
+#### Acceptance Criteria
+
+1. THE Shell SHALL accept one optional slot that fills the Below_Region, and SHALL render the Below_Region between the Body and the footer region.
+2. WHEN the app gives no content for the slot, THE Shell SHALL render no Below_Region.
+3. THE Below_Region SHALL hold no app text from the Shell.
+4. WHILE the active tab is the Check_Tab, THE Trade_App SHALL place the Results, Charges, Break-even and Edge check sections in the Below_Region, in that order, with each section keeping its existing heading, content and `aria-labelledby`.
+5. WHILE the active tab is not the Check_Tab, THE Trade_App SHALL hide those four sections, as it does today.
+6. THE Check_Tab Card SHALL keep the warnings, the tiles, the price ladder and the Checks list.
+7. THE Card and THE Stage SHALL differ in height by no more than the height of one tile row at a laptop width. This is a hand check item and is not verifiable without running the app.
+8. WHEN the window is 360px wide, THE Below_Region SHALL stay in one column with no sideways scrolling.
+9. THE Below_Region SHALL reach its layout by CSS with no `order` rule and no `-reverse` direction, and SHALL keep the Learn panel before the four sections in document order.
+10. IF the Shell change needs a change to the runtime export list of `skeleton/react`, THEN THE Implementer SHALL follow Requirement 2 criterion 1.
+
+### Requirement 72: Tombstone grid
+
+**User Story:** As a trade checker user, I want fired warnings in an even grid, so that no stone sits alone on a row.
+
+#### Acceptance Criteria
+
+1. THE `.trade-tombstones` list SHALL lay out its stones as a grid.
+2. WHERE the Card is wide enough for three stones, THE grid SHALL use three columns, chosen by a container query on the Card or an equivalent rule.
+3. WHILE the Card is narrower than the three-column width and wider than the narrow width, THE grid SHALL use two columns, and WHEN the number of stones is odd, THE last stone SHALL span both columns.
+4. WHILE the Card is at the narrow width, THE grid SHALL use one column.
+5. WHEN more than one warning has fired, THE grid SHALL leave no single stone alone on a row at a laptop width, apart from a last stone that spans the row.
+6. THE grid SHALL use no `order` rule and no `-reverse` direction.
+7. THE stone text, the state mark, the shape marks and the Tombstone class names SHALL stay as they are.
+8. THE test suite SHALL read `apps/trade-checker/ui/trade-checker.css` and check the grid display, the column counts and the span of the last odd stone, with a worked example in a comment: five stones in two columns fill two rows of two and one spanning row.
+
+### Requirement 73: Price ladder columns
+
+**User Story:** As a trade checker user, I want the price levels in aligned columns, so that I can compare them at a glance.
+
+#### Acceptance Criteria
+
+1. THE price ladder SHALL show each rung in three columns: name, price, and result after costs.
+2. THE price ladder SHALL use the same column template on every rung.
+3. THE price column and THE result column SHALL be right-aligned and SHALL use tabular digits.
+4. THE price ladder SHALL add no glyph.
+5. THE price ladder SHALL keep every number, the rung order and every text unchanged.
+6. THE test suite SHALL check in the CSS text that each rung sets the shared column template, the right alignment and tabular digits.
+
+### Requirement 74: Checks list columns and marks
+
+**User Story:** As a trade checker user, I want the five checks in aligned columns with a clear pass or fail mark, so that I see which checks failed.
+
+#### Acceptance Criteria
+
+1. THE Checks list SHALL show each row in three columns: name, "value / limit", and the pass or fail mark, with the same column template on every row.
+2. THE "value / limit" column SHALL be right-aligned and SHALL use tabular digits.
+3. THE pass or fail mark SHALL keep its existing text and SHALL add a decorative shape glyph, drawn by CSS in an empty span with `aria-hidden="true"`.
+4. THE pass shape and THE fail shape SHALL differ in form, so that the state does not show by colour alone.
+5. THE glyph span SHALL follow Requirement 60 criteria 1, 2 and 6.
+6. THE `textContent` of each row and the class string `trade-check trade-check-<id>` SHALL stay exactly as they are today.
+7. THE accessible name of each row SHALL hold no glyph character.
+8. THE test suite SHALL check that each row has one empty `aria-hidden` glyph span, that the row `textContent` and class string are unchanged, and that the CSS draws a different shape for pass and for fail.
+
+### Requirement 75: Assumptions button width
+
+**User Story:** As a trade checker user, I want the Assumptions button to line up with the "Your trade" box, so that the Stage looks tidy.
+
+#### Acceptance Criteria
+
+1. THE "Assumptions (M)" button SHALL have the same outer width as the "Your trade" fieldset box at every window width from 360px to 1400px.
+2. THE first task for this requirement SHALL find the cause of the width difference, which is not verified from the code (the button is `display: block; width: 100%` in a wrapper outside the fieldset), and SHALL state the cause in the task text.
+3. THE fix SHALL change CSS only, and SHALL change no number, text or palette value.
+4. THE test suite SHALL read the CSS text and check the rules that give the button and the fieldset the same box model and the same outer width.
+5. THE hand check SHALL confirm at 360px, 768px and a laptop width that the two edges line up. This is not verifiable without running the app.
