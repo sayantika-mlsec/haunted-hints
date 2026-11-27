@@ -25,16 +25,22 @@ export interface MoneyProps {
   readonly text: string;
   readonly currencySymbol: string;
   readonly t: (key: string) => string;
+  /** false where the symbol and the number are separate grid cells (the price ladder rung). Default true. */
+  readonly grouped?: boolean;
 }
 
-/** A money figure: the currency symbol is left out while the value is the hidden-answer placeholder. */
-export function Money({ text, currencySymbol, t }: MoneyProps): ReactNode {
-  return (
+/**
+ * A money figure: the currency symbol is left out while the value is the hidden-answer placeholder.
+ * The symbol and number sit in one trade-value element, which the stylesheet keeps on one line.
+ */
+export function Money({ text, currencySymbol, t, grouped = true }: MoneyProps): ReactNode {
+  const parts = (
     <>
       {symbolFor(text, currencySymbol, t) !== "" ? <span className="trade-currency">{currencySymbol}</span> : null}
       <span className="trade-number">{text}</span>
     </>
   );
+  return grouped ? <span className="trade-value">{parts}</span> : parts;
 }
 
 /** The four tiles of the Check tab. Every number comes from the existing result and goes through fmt. */

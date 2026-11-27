@@ -51,7 +51,7 @@ describe("Trade_UI money sign", () => {
     // Net target profit 9767.14474, net stop loss 5217.29417 (Fixture).
     // Edge at 30% = 0.3 x 9767.14474 - 0.7 x 5217.29417 = 2930.143422 - 3652.105919 = -721.962497 -> -721.96
     edit("trade.edge.win-rate", "30");
-    const spans = Array.from(edgeLine().querySelectorAll("span")).slice(1);
+    const spans = Array.from((edgeLine().querySelector(".trade-value") as HTMLElement).querySelectorAll("span"));
     expect(spans.map((s) => s.className)).toEqual(["trade-sign", "trade-currency", "trade-number"]);
     expect(spans[0].textContent).toBe("-");
     expect(spans[1].textContent).toBe("\u20B9");

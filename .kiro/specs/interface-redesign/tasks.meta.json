@@ -1305,6 +1305,18 @@
         "chatSessionId": "sess_4fbd74a6-2c72-44a0-9065-31d8681531e3",
         "timestamp": 1795792719181
       }
+    ],
+    "9.49 Values never split across lines": [
+      {
+        "executionId": "9653c5a3-66be-451a-81ed-83b4d790a659",
+        "chatSessionId": "sess_7095d6c2-0d1e-48d2-9101-ad88323310c9",
+        "timestamp": 1795798900522
+      },
+      {
+        "executionId": "d5d8b250-3c68-40f5-9148-30778614fcfc",
+        "chatSessionId": "sess_7095d6c2-0d1e-48d2-9101-ad88323310c9",
+        "timestamp": 1795799324106
+      }
     ]
   }
 }

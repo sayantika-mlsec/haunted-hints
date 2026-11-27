@@ -29,9 +29,11 @@ export function BreakEvenPanel({ profile, breakEven, winRate, currencySymbol, fm
         <>
           <p className="trade-break-even-price">
             <span>{t("trade.break-even.price")}</span>{" "}
-            {price.sign === "" ? null : <span className="trade-sign">{price.sign}</span>}
-            {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
-            <span className="trade-number">{price.digits}</span>
+            <span className="trade-value">
+              {price.sign === "" ? null : <span className="trade-sign">{price.sign}</span>}
+              {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
+              <span className="trade-number">{price.digits}</span>
+            </span>
           </p>
           <p>{t("trade.break-even.grid-note")}</p>
           {profile === "india-stock-delivery" ? <p>{t("trade.break-even.tick-note")}</p> : null}
@@ -42,8 +44,10 @@ export function BreakEvenPanel({ profile, breakEven, winRate, currencySymbol, fm
       {winRate.status === "ok" ? (
         <p className="trade-break-even-win-rate">
           <span>{t("trade.break-even-win-rate.label")}</span>{" "}
-          <span className="trade-number">{rateText}</span>
-          {isHiddenAnswer(rateText, t) ? null : <span>{PERCENT_SIGN}</span>}
+          <span className="trade-value">
+            <span className="trade-number">{rateText}</span>
+            {isHiddenAnswer(rateText, t) ? null : <span>{PERCENT_SIGN}</span>}
+          </span>
         </p>
       ) : (
         <p className="trade-break-even-unreachable">{t("trade.break-even-win-rate.unreachable")}</p>

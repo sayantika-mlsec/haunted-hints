@@ -49,9 +49,11 @@ export function EdgePanel({
       ) : (
         <p className="trade-edge-value">
           <span>{t("trade.edge.value")}</span>{" "}
-          {shown.sign === "" ? null : <span className="trade-sign">{shown.sign}</span>}
-          {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
-          <span className="trade-number">{shown.digits}</span>
+          <span className="trade-value">
+            {shown.sign === "" ? null : <span className="trade-sign">{shown.sign}</span>}
+            {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
+            <span className="trade-number">{shown.digits}</span>
+          </span>
         </p>
       )}
       <p>{t("trade.edge.assumption-identical")}</p>

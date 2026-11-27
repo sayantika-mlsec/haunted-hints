@@ -23,11 +23,11 @@ export function ChargesTable({ captionKey, side, currencySymbol, fmt, t }: Charg
     const shown = splitSign(text);
     const symbol = symbolFor(text, currencySymbol, t);
     return (
-      <>
+      <span className="trade-value">
         {shown.sign === "" ? null : <span className="trade-sign">{shown.sign}</span>}
         {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
         <span className="trade-number">{shown.digits}</span>
-      </>
+      </span>
     );
   };
   return (

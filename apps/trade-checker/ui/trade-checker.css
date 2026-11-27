@@ -92,6 +92,19 @@
   border-bottom: 1px solid var(--hh-color-border);
 }
 
+/*
+ * Values never split across lines: the element that holds a whole money, percent or R value does not wrap.
+ * .trade-value wraps a sign, symbol and number; the others already hold the whole value. Sentences around a value wrap normally.
+ */
+.trade-value,
+.trade-output-row dd,
+.trade-tile-value,
+.trade-sim-tile-value,
+.trade-sim-fact-value,
+.trade-check-value {
+  white-space: nowrap;
+}
+
 .trade-output-row dd {
   margin: 0;
   font-variant-numeric: tabular-nums;
