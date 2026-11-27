@@ -1139,10 +1139,14 @@ The findings of this part come from reading the code at a laptop width of 1440px
 
 1. THE price ladder SHALL show each rung in three columns: name, price, and result after costs.
 2. THE price ladder SHALL use the same column template on every rung.
-3. THE price column and THE result column SHALL be right-aligned and SHALL use tabular digits.
+3. THE price column and THE result column SHALL be right-aligned and SHALL use tabular digits. In the narrow layout (criterion 9), WHEN the result sits on its own line, THE result SHALL instead be left-aligned and SHALL start at the same left edge as the rung name, with no padding or margin offset; THE price SHALL stay right-aligned. The wide layout is unchanged.
 4. THE price ladder SHALL add no glyph.
 5. THE price ladder SHALL keep every number, the rung order and every text unchanged.
 6. THE test suite SHALL check in the CSS text that each rung sets the shared column template, the right alignment and tabular digits.
+7. THE Check_Tab Card SHALL place the price ladder above the Checks list, each using the full Card width, one under the other. This replaces the earlier side-by-side placement of the ladder next to the Checks list (Requirement 26). The DOM order stays the same, and the placement SHALL use no `order` and no `-reverse`.
+8. THE ladder columns SHALL have no fixed track widths. The columns SHALL be sized by content and shared by all rungs (for example by CSS subgrid), so that they line up on every rung and grow to fit large values.
+9. THE ladder SHALL keep every value (currency symbol and number) on one line, and WHEN the Card is too narrow for the result beside the price (for example at 360px), THE result SHALL move to its own line under the price by grid placement, left-aligned with the rung name (criterion 3). No value SHALL split, overflow or overlap another element, for amounts up to 10000000.00.
+10. THE test suite SHALL check in the CSS text the stacked placement, the absence of fixed track widths, the shared alignment, the no-wrap values, the narrow-width rule, and the absence of `order` and `-reverse`.
 
 ### Requirement 74: Checks list columns and marks
 

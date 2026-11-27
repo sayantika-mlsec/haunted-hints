@@ -550,10 +550,10 @@
   color: var(--hh-color-muted-text);
 }
 
-/* The price ladder sits next to the checks list, and they stack when the card is narrow. */
+/* The price ladder sits above the checks list, and each uses the full Card width. */
 .trade-ladder-checks {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--hh-space-unit) * 2);
   margin-top: calc(var(--hh-space-unit) * 2);
 }
@@ -563,6 +563,67 @@
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+/*
+ * Price ladder columns: name, currency symbol, number, result after costs.
+ * The list defines the tracks. Only the name track takes the free width; symbol, number and result are
+ * max-content, so they grow to fit large values and the symbol sits right beside its number.
+ * Each rung is a subgrid over all the tracks, so every rung lines up with the others.
+ * The buy and break-even rungs have no result paragraph, so their result cell stays empty.
+ */
+.trade-ladder-list {
+  --hh-ladder-columns: minmax(0, 1fr) max-content max-content max-content;
+  display: grid;
+  grid-template-columns: var(--hh-ladder-columns);
+  column-gap: var(--hh-space-unit);
+}
+.trade-ladder-rung {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: 0;
+  align-items: baseline;
+}
+.trade-ladder-rung .trade-currency,
+.trade-ladder-rung .trade-number {
+  white-space: nowrap;
+}
+.trade-ladder-rung > .trade-ladder-name {
+  grid-column: 1;
+  grid-row: 1;
+}
+.trade-ladder-rung > .trade-currency {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+}
+.trade-ladder-rung > .trade-number {
+  grid-column: 3;
+  grid-row: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.trade-ladder-rung > .trade-ladder-result {
+  grid-column: 4;
+  grid-row: 1;
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* In a narrow Card the result does not fit beside the price: three tracks, and the result takes its own row under the price. */
+@container (max-width: 40rem) {
+  .trade-ladder-list {
+    --hh-ladder-columns: minmax(0, 1fr) max-content max-content;
+  }
+  .trade-ladder-rung > .trade-ladder-result {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    justify-self: start;
+  }
 }
 
 /* Simulate verdict: one line, then a row of small stones, one per loss in the typical streak. */
