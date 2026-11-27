@@ -802,6 +802,18 @@
         "chatSessionId": "sess_34a0acb9-e8ab-42db-ab8f-10c03e2c25be",
         "timestamp": 1795754991240
       }
+    ],
+    "9.8 Physics header: one app name, subtitle line, steps only": [
+      {
+        "executionId": "5403e966-6cc2-4cae-bbe6-b96a8160c74c",
+        "chatSessionId": "sess_97665460-bb96-482e-b418-5295efec5601",
+        "timestamp": 1795755178030
+      },
+      {
+        "executionId": "5403e966-6cc2-4cae-bbe6-b96a8160c74c",
+        "chatSessionId": "sess_97665460-bb96-482e-b418-5295efec5601",
+        "timestamp": 1795755415673
+      }
     ]
   }
 }

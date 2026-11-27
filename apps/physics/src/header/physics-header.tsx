@@ -10,6 +10,13 @@ export interface PhysicsHeaderProps {
   catalogues: Catalogues;
   lesson: LessonConfig;
   slot: LessonId;
+  /** "steps" renders the progress strip alone. Off by default. */
+  only?: "steps";
+}
+
+/** Subtitle line: topic, lesson number and lesson title. */
+export function physicsSubtitle(t: (key: string) => string, slot: LessonId): string {
+  return `${t(KEYS.header.topic)} · ${t(KEYS.header.lessonNumber[slot])} · ${t(KEYS.header.lessonTitle[slot])}`;
 }
 
 const PHASE_TITLE_KEYS = {
@@ -20,16 +27,12 @@ const PHASE_TITLE_KEYS = {
 } as const;
 
 /** App name, lesson subtitle and four-step progress strip. Reads the engine phase only. */
-export function PhysicsHeader({ engine, catalogues, lesson, slot }: PhysicsHeaderProps): ReactNode {
+export function PhysicsHeader({ engine, catalogues, lesson, slot, only }: PhysicsHeaderProps): ReactNode {
   const { state } = useLessonEngine(engine);
   const t = useTranslate(engine, catalogues);
   const counter = problemCounter(state.problemId, lesson.problems);
-  return (
-    <div className="hh-physics-header">
-      <p className="hh-physics-header__name hh-pumpkin">{t(KEYS.header.name)}</p>
-      <p className="hh-physics-header__subtitle">
-        {t(KEYS.header.topic)} · {t(KEYS.header.lessonNumber[slot])} · {t(KEYS.header.lessonTitle[slot])}
-      </p>
+  const stepsOnly = only === "steps";
+  const steps = (
       <ol className="hh-physics-steps" aria-label={t(KEYS.header.progress)}>
         {STEP_PHASES.map((step) => {
           const status = stepStatus(step, state.phase);
@@ -49,6 +52,13 @@ export function PhysicsHeader({ engine, catalogues, lesson, slot }: PhysicsHeade
           );
         })}
       </ol>
+  );
+  if (stepsOnly) return steps;
+  return (
+    <div className="hh-physics-header">
+      <p className="hh-physics-header__name hh-pumpkin">{t(KEYS.header.name)}</p>
+      <p className="hh-physics-header__subtitle">{physicsSubtitle(t, slot)}</p>
+      {steps}
       {counter === null ? null : (
         <p className="hh-physics-header__counter">
           {t(KEYS.header.problem)} {counter.current} {t(KEYS.header.problemOf)} {counter.total}

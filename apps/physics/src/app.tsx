@@ -18,7 +18,7 @@ import type { PhysicsContent, Session } from "./content-types";
 import { ObserveSlot } from "./explore/observe-slot";
 import { PredictSlot } from "./explore/predict-slot";
 import { KEYS } from "./keys";
-import { PhysicsHeader } from "./header/physics-header";
+import { PhysicsHeader, physicsSubtitle } from "./header/physics-header";
 import { HintNote } from "./stage/hint-note";
 import { Stage } from "./stage/stage";
 import { startLessonId } from "./start-hash";
@@ -58,7 +58,8 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
         house
         moon
         title={title}
-        nav={<PhysicsHeader engine={engine} catalogues={content.catalogues} lesson={lesson} slot={slot} />}
+        subtitle={physicsSubtitle(t, slot)}
+        nav={<PhysicsHeader engine={engine} catalogues={content.catalogues} lesson={lesson} slot={slot} only="steps" />}
         navLabel={t(KEYS.shell.headerLabel)}
         toggles={<LanguageToggle engine={engine} catalogues={content.catalogues} />}
         stageLabel={t(KEYS.shell.stageLabel)}

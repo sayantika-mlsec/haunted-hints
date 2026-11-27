@@ -384,7 +384,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
   - [x] 9.35 Fix the hidden pumpkin and the invisible spider
     - Change `skeleton/shell.css`: move the five pumpkin layers off `.hh-scene` onto a new `.hh-scene::after` with `position: absolute`, `inset: 0` and `pointer-events: none`, with the matching two-pumpkin rule in the narrow media block. From 360px to 1400px every pumpkin stays whole and none overlaps a house window or the door.
-    - Change `apps/physics/src/physics.css`: `.hh-physics-spider` gets a light flat-colour body and legs with a thin flat outline on the body, so the whole spider shows on the dark circuit panel. Size, `pointer-events` and `z-index` stay, and it covers no text or circuit label.
+    - Change `skeleton/shell.css`: `.hh-physics-spider` gets a light flat-colour body and legs with a thin flat outline on the body, so the whole spider shows on the dark circuit panel. Size, `pointer-events` and `z-index` stay, and it covers no text or circuit label.
     - Tests that must stay green: `shell-svg.test.tsx`, `ui-shell-css.test.ts`.
     - Appearance-only tests that may change: none.
     - Hand check for the user: two whole pumpkins at 360px, and the whole spider is visible.
@@ -429,7 +429,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 48.4-48.6, 48.9, 48.11, 48.12_
 
-  - [ ] 9.8 Physics header: one app name, subtitle line, steps only
+  - [x] 9.8 Physics header: one app name, subtitle line, steps only
     - Change `apps/physics/src/header/physics-header.tsx`: add the optional prop `only` (value "steps" renders the progress strip alone), off by default, and export a subtitle builder that uses the existing `physics.header.*` keys; the default render stays the same, so the name is shown once only because `app.tsx` passes the prop. Change `apps/physics/src/app.tsx`: pass `subtitle`, and put only the steps in the nav slot, so the app name shows once, as the Shell `h1`. Reason: the Physics Reference_Image shows the name once with the lesson line under it, and the counter moves to the Card (task 9.9). Keep the progress-strip done mark exactly as it is (see task 9.17).
     - New test: the Physics app renders one element with the app name.
     - Tests that must stay green: `tests/physics/header.test.tsx` (default render, unchanged), the Physics language tests, `ui-shell.test.tsx`. If `header.test.tsx` fails, stop and report the test and the assertion.
