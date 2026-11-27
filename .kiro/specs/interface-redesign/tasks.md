@@ -456,6 +456,15 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 53.2-53.5, 53.7, 18.8_
 
+  - [x] 9.37 Givens above the question in the Physics Card
+    - Change `apps/physics/src/physics.css` only: by CSS `order`, the givens heading and list move from the bottom of the Card to directly under the top row and above the question, because a student needs these values to solve the step. This replaces the design line that places the givens below the timing line. The assumptions stay where they are. `PractisePanel` and its DOM order are unchanged. If CSS alone cannot order the givens apart from the assumptions, stop and report.
+    - Tests that must stay green: the Practise panel and screen tests, `visual-theme.test.tsx`, the Physics theme CSS test.
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: at 360px and a laptop width, in English and Bengali, the givens show between the top row and the question.
+    - Depends on 9.10.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 53.3-53.5_
+
   - [ ] 9.11 Balanced Predict and Observe layout
     - Change `apps/physics/src/explore/predict-slot.tsx` and `observe-slot.tsx`: add the optional prop `showCircuit`, default true. New `apps/physics/src/stage/explore-circuit.tsx`: draws the same circuit in the Stage during Predict and Observe from the same app state. Change `apps/physics/src/app.tsx` and `apps/physics/src/physics.css`: the explore wrapper moves into the Card, the circuit sits in the Stage, and the practise wrapper renders only in the practise phase so no empty wrapper takes a column. No reference image exists for these screens, so the layout is extended from the Practise image.
     - Tests that must stay green: the explore slot tests (default prop), the one-screen check of `visual-theme.test.tsx`, the prediction and observation tests. If a test pins `.hh-physics-practise` in another phase, stop and report.

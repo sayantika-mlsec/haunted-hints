@@ -58,8 +58,11 @@
    the hint note become items of the grid above. Row 1 is placed by line numbers:
    counter | step position | tries text | candles. Everything else spans all four
    columns and is ordered by the order property (DOM order breaks ties):
-   prompt 1, answer row 2, feedback 3, hint note (timing line) 4, result 5,
-   worked steps 6, advance button 7, assumptions and givens 8. */
+   givens heading and list 1 (directly under the top row, because the student needs
+   these values to solve the step), prompt 2, answer row 3, feedback 4, hint note
+   (timing line) 5, result 6, worked steps 7, advance button 8, assumptions 9.
+   The givens are the second h3 and the second ul among the children of .hh-practise;
+   the assumptions are the first of each. */
 .hh-physics-practise .hh-practise {
   display: contents;
 }
@@ -67,7 +70,7 @@
 .hh-physics-practise .hh-practise > * {
   grid-column: 1 / -1;
   margin: 0;
-  order: 8;
+  order: 9;
 }
 .hh-physics-practise .hh-physics-problem-counter {
   grid-column: 1;
@@ -108,28 +111,32 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.hh-physics-practise .hh-practise > .hh-prompt {
+.hh-physics-practise .hh-practise > h3.hh-subheading:nth-of-type(2),
+.hh-physics-practise .hh-practise > ul:nth-of-type(2) {
   order: 1;
+}
+.hh-physics-practise .hh-practise > .hh-prompt {
+  order: 2;
   margin-top: var(--hh-space-unit);
   font-size: 1.5rem;
 }
 .hh-physics-practise .hh-practise > .hh-form {
-  order: 2;
-}
-.hh-physics-practise .hh-practise > .hh-feedback {
   order: 3;
 }
-.hh-physics-practise > .hh-physics-hint-note {
+.hh-physics-practise .hh-practise > .hh-feedback {
   order: 4;
 }
-.hh-physics-practise .hh-practise > .hh-result {
+.hh-physics-practise > .hh-physics-hint-note {
   order: 5;
 }
-.hh-physics-practise .hh-practise > .hh-worked {
+.hh-physics-practise .hh-practise > .hh-result {
   order: 6;
 }
-.hh-physics-practise .hh-practise > .hh-button {
+.hh-physics-practise .hh-practise > .hh-worked {
   order: 7;
+}
+.hh-physics-practise .hh-practise > .hh-button {
+  order: 8;
   justify-self: start;
 }
 /* Inside the feedback box: misconception, current hint, earlier hints, then the message.
