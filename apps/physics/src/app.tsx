@@ -20,6 +20,7 @@ import { PredictSlot } from "./explore/predict-slot";
 import { KEYS } from "./keys";
 import { PhysicsHeader, physicsSubtitle } from "./header/physics-header";
 import { HintNote } from "./stage/hint-note";
+import { ProblemCounter } from "./stage/problem-counter";
 import { Stage } from "./stage/stage";
 import { startLessonId } from "./start-hash";
 import type { LessonId } from "./start-hash";
@@ -106,6 +107,7 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
           <>
       <ExplainScreen engine={engine} catalogues={content.catalogues} />
       <div className="hh-physics-practise">
+        <ProblemCounter engine={engine} catalogues={content.catalogues} lesson={lesson} />
         <PractisePanel
           engine={engine}
           catalogues={content.catalogues}

@@ -438,7 +438,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 43.2-43.4, 43.7, 43.8, 16.1, 16.2_
 
-  - [ ] 9.9 Problem counter in the Physics Card
+  - [x] 9.9 Problem counter in the Physics Card
     - New `apps/physics/src/stage/problem-counter.tsx`: renders "Problem X of Y" from the existing `problemCounter` of `header-model.ts` and the existing keys, and nothing while `problemId` is null. Change `apps/physics/src/app.tsx` to mount it in the Card. No `PractisePanel` change.
     - New test: `problemId` null shows nothing; the second of three problems shows "Problem 2 of 3" (working in a comment).
     - Tests that must stay green: the header model tests, `tests/physics/header.test.tsx`, the Practise panel tests.
