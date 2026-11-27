@@ -199,6 +199,12 @@
 .hh-physics-practise .hh-feedback__earlier {
   order: 3;
 }
+/* Larger lantern: the current hint only. The earlier hints keep the small lantern of theme.css. */
+.hh-physics-practise .hh-feedback__hint .hh-ghost {
+  width: 3rem;
+  height: 3rem;
+  vertical-align: top;
+}
 .hh-physics-practise .hh-feedback__message {
   order: 4;
 }

@@ -498,7 +498,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Also change `skeleton/shell.css`: at 1440px the four step buttons stay on one line in English and Bengali. The nav does not wrap there, and the brand cell shrinks instead.
     - _Requirements: 50.1-50.4_
 
-  - [ ] 9.13 Larger lantern
+  - [x] 9.13 Larger lantern
     - Change `apps/physics/src/physics.css`: a size rule scoped to the current hint only (`.hh-physics-practise .hh-feedback__hint .hh-ghost`, about 3rem) so the lantern sits at the start of the hint box; the small lanterns of the earlier hints (inside `.hh-feedback__earlier`) keep their size. `theme.css` keeps its 1.25rem box, so the Trade learning mode is unchanged. Class names, `boundGhostLevel` and the three levels stay.
     - Tests that must stay green: the ghost test, the hint stack test, the theme bounds test, the ghost image test.
     - Appearance-only tests that may change: none.
