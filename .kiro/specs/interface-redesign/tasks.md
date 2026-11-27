@@ -465,6 +465,16 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 53.3-53.5_
 
+  - [x] 9.38 Physics Card panel, spacing and top row
+    - Change `apps/physics/src/physics.css` only: `.hh-physics-practise` gets the panel look that was lost when `.hh-practise` became `display: contents` (panel background from the existing `--hh-*` variables, border, rounded corners, padding), as in the Practise image, so no Card text sits straight on the page background. Add a clear gap between the top row, the givens, the question, the answer row, the feedback, the timing line and the assumptions.
+    - Top row: the problem counter, the step position and the tries text are never split inside themselves. Where the row is too narrow, whole items wrap to a new line, from 360px to 1400px, in English and Bengali.
+    - Tests that must stay green: the Practise panel and screen tests, the empty-box test, `visual-theme.test.tsx`, the Physics theme CSS test.
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: at 360px and 1440px the Card has a panel and the top row reads cleanly.
+    - Depends on 9.37.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 53.1-53.5, 49.2_
+
   - [ ] 9.11 Balanced Predict and Observe layout
     - Change `apps/physics/src/explore/predict-slot.tsx` and `observe-slot.tsx`: add the optional prop `showCircuit`, default true. New `apps/physics/src/stage/explore-circuit.tsx`: draws the same circuit in the Stage during Predict and Observe from the same app state. Change `apps/physics/src/app.tsx` and `apps/physics/src/physics.css`: the explore wrapper moves into the Card, the circuit sits in the Stage, and the practise wrapper renders only in the practise phase so no empty wrapper takes a column. No reference image exists for these screens, so the layout is extended from the Practise image.
     - Tests that must stay green: the explore slot tests (default prop), the one-screen check of `visual-theme.test.tsx`, the prediction and observation tests. If a test pins `.hh-physics-practise` in another phase, stop and report.
