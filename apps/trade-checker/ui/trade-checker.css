@@ -131,17 +131,19 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
   gap: calc(var(--hh-space-unit) * 3) calc(var(--hh-space-unit) * 2);
+}
+/* The Card is the size container for the grid, so the columns follow the Card width. */
+.hh-shell__card {
+  container-type: inline-size;
 }
 .trade-tombstone {
   position: relative;
   box-sizing: border-box;
-  flex: 0 0 auto;
-  width: min(100%, 13rem);
+  width: auto;
   margin-bottom: var(--hh-space-unit);
   background: var(--hh-color-surface);
   color: var(--hh-color-text);
@@ -179,10 +181,25 @@
   height: 0;
   border-bottom: calc(var(--hh-border-width) * 2) solid var(--hh-color-border);
 }
-@media (max-width: 30rem) {
+/* One column is the base rule above. Two columns from 30rem: an odd last stone spans both. */
+@container (min-width: 30rem) {
   .trade-tombstones {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .trade-tombstones > .trade-tombstone:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+/* Three columns from 48rem: a last stone alone on its row spans all three. */
+@container (min-width: 48rem) {
+  .trade-tombstones {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .trade-tombstones > .trade-tombstone:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .trade-tombstones > .trade-tombstone:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
   }
 }
 

@@ -725,7 +725,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 71.1-71.10, 8.1, 69.4_
 
-  - [ ] 9.45 Tombstone grid
+  - [x] 9.45 Tombstone grid
     - Change `apps/trade-checker/ui/trade-checker.css` only: `.trade-tombstones` becomes a grid; `.trade-tombstone` drops `flex: 0 0 auto` and `width: min(100%, 13rem)` for `width: auto`; `.hh-shell__card` gets `container-type: inline-size` (Trade-only scope); an `@container` block gives three columns where the Card is wide enough, two columns below that with the last odd stone spanning both columns, and one column at the narrow width; the old `@media (max-width: 30rem)` column rule folds into these blocks. No `order`, no `-reverse`. Names, marks and text stay.
     - New CSS-text test: grid display, no `flex: 0 0 auto` and no fixed 13rem width on `.trade-tombstone`, an `@container` block with three, two and one column rules, the odd-last-stone span rule, no `order`, no `-reverse`. Hand-worked comment: five stones in two columns fill two rows of two and one spanning row.
     - Tests that must stay green: `ui-warnings.test.tsx`, `ui-verdict.test.tsx`, `ui-edge.test.tsx`, `ui-css.test.ts` (reduced-motion block, no `order`, no `-reverse`).
