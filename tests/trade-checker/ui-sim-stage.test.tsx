@@ -113,6 +113,45 @@ function expectedSentences(winRate: string, counter: number, trades: number, che
 
 const allShown = (sentences: readonly string[]): boolean => sentences.every((s) => resultsText().includes(s));
 
+const tileValue = (name: string): string => document.querySelector(`.trade-sim-tile-${name} .trade-sim-tile-value`)?.textContent ?? "";
+
+/**
+ * Every figure of the Card. The longest-streak, chance and runs-note sentences are read from
+ * `.trade-sim-results`. The median, the 95th percentile (high), the loss and the percent are read from
+ * their own tiles in `.trade-sim-tiles`, because their sentences were removed.
+ */
+interface CardFigures {
+  readonly kept: string[];
+  readonly median: string;
+  readonly high: string;
+  readonly loss: string;
+  readonly percent: string;
+}
+
+/** Recomputes the Card figures. This calls simulateStreaks, so call it before a test counts calls. */
+function cardFigures(winRate: string, counter: number, trades: number, checkLength: number): CardFigures {
+  const analysis = readyAnalysis(winRate);
+  const s = summarise(simulateStreaks(winBasisPoints(Number(winRate)), trades, RUN_COUNT, seedFor(counter)));
+  const loss = streakLoss(s.high, analysis.position.netStopLoss);
+  const percent = streakLossPercent(loss, analysis.trade.account);
+  const symbol = text(CURRENCY_KEY[analysis.trade.profile]);
+  const sentences = expectedSentences(winRate, counter, trades, checkLength);
+  return {
+    kept: [sentences[2], sentences[3], sentences[5]],
+    median: displayNumber(s.median, 0),
+    high: displayNumber(s.high, 0),
+    loss: symbol + displayNumber(loss, 2),
+    percent: fillTemplate(text("trade.sim.tile.percent.value"), { percent: displayNumber(percent, 2) }),
+  };
+}
+
+const allFiguresShown = (f: CardFigures): boolean =>
+  allShown(f.kept) &&
+  tileValue("median") === f.median &&
+  tileValue("high") === f.high &&
+  tileValue("loss") === f.loss &&
+  tileValue("percent") === f.percent;
+
 describe("Simulate Stage: one win-rate box", () => {
   it("renders exactly one box on each tab, in the Stage only on Simulate", () => {
     renderApp();
@@ -136,12 +175,11 @@ describe("Simulate Stage: one win-rate box", () => {
   it("keeps the typed value and the Edge and Card figures across tab changes", () => {
     renderApp();
     edit(WIN_RATE_LABEL, "50");
-    const sentences = expectedSentences("50", 0, 100, 5);
     for (const tab of ["simulate", "check", "learn", "simulate", "check"] as const) {
       openTab(tab);
       expect(winRateBoxes()).toHaveLength(1);
       expect(winRateBoxes()[0].value).toBe("50");
-      expect(allShown(sentences)).toBe(true);
+      expect(allFiguresShown(cardFigures("50", 0, 100, 5))).toBe(true);
       expect(query(".trade-edge-value").textContent).toContain(text("trade.edge.value"));
     }
   });
@@ -151,7 +189,7 @@ describe("Simulate Stage: one win-rate box", () => {
     openTab("simulate");
     edit(WIN_RATE_LABEL, "50");
     expect(query(".trade-sim-stage").textContent).toContain(text("trade.sim.field.trades"));
-    expect(allShown(expectedSentences("50", 0, 100, 5))).toBe(true);
+    expect(allFiguresShown(cardFigures("50", 0, 100, 5))).toBe(true);
     openTab("check");
     expect(winRateBoxes()[0].value).toBe("50");
   });
@@ -178,17 +216,19 @@ describe("Simulate Stage: Run again", () => {
     const first = expectedSentences("50", 0, 100, 5);
     const second = expectedSentences("50", 1, 100, 5);
     expect(second).not.toEqual(first);
+    const firstFigures = cardFigures("50", 0, 100, 5);
+    const secondFigures = cardFigures("50", 1, 100, 5);
     vi.mocked(simulateStreaks).mockClear();
 
     renderApp();
     openTab("simulate");
     edit(WIN_RATE_LABEL, "50");
-    expect(allShown(first)).toBe(true);
+    expect(allFiguresShown(firstFigures)).toBe(true);
     const calls = (): number => vi.mocked(simulateStreaks).mock.calls.length;
     const before = calls();
     expect(runAgain().closest(".trade-sim-stage")).not.toBeNull();
     fireEvent.click(runAgain());
-    expect(allShown(second)).toBe(true);
+    expect(allFiguresShown(secondFigures)).toBe(true);
     expect(calls()).toBe(before + 1);
   });
 });

@@ -666,7 +666,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 63.1-63.7_
 
-  - [ ] 9.24 Remove the three duplicate Simulate sentences
+  - [x] 9.24 Remove the three duplicate Simulate sentences
     - Confirmed decision: remove the median, 95th-percentile and loss sentences; keep the longest-streak sentence, the chance-of-check-length sentence and the runs note.
     - Change `apps/trade-checker/ui/simulator-panel.tsx`: remove the median, 95th-percentile and loss sentences from `.trade-sim-results`; keep the longest-streak sentence, the chance sentence and the runs note. The `trade.sim.result.*` keys stay in both catalogues and in `sim-keys.ts`.
     - Tests that must stay green: `sim-keys.test.ts` (placeholders), the Trade key tests, `ui-sim-footer.test.tsx`.

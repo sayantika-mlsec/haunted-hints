@@ -98,7 +98,6 @@ export function SimulatorResults({
     const loss = streakLoss(summary.high, analysis.position.netStopLoss);
     const lossPercent = streakLossPercent(loss, analysis.trade.account);
     const percentText = fmt(lossPercent, 2);
-    const amount = currencySymbol + fmt(loss, 2);
     const streakShown = fmt(summary.median, 0);
     // The stones would give away a hidden streak number, so none is drawn while it is hidden.
     const streakHidden = streakShown !== displayNumber(summary.median, 0);
@@ -138,25 +137,12 @@ export function SimulatorResults({
         <StreakHistogram list={list} fmt={fmt} t={t} />
       <div className="trade-sim-results">
         <p className="trade-sim-result">
-          {fillTemplate(t("trade.sim.result.median"), { streak: fmt(summary.median, 0) })}
-        </p>
-        <p className="trade-sim-result">
-          {fillTemplate(t("trade.sim.result.high"), { streak: fmt(summary.high, 0) })}
-        </p>
-        <p className="trade-sim-result">
           {fillTemplate(t("trade.sim.result.longest"), { streak: fmt(summary.max, 0) })}
         </p>
         <p className="trade-sim-result">
           {fillTemplate(t("trade.sim.result.chance"), {
             share: fmt(share, 1),
             length: fmt(checkLength, 0),
-          })}
-        </p>
-        <p className="trade-sim-result">
-          {fillTemplate(t("trade.sim.result.loss"), {
-            streak: fmt(summary.high, 0),
-            amount,
-            percent: fmt(lossPercent, 2),
           })}
         </p>
         <p className="trade-sim-note">

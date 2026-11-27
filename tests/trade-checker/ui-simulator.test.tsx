@@ -147,8 +147,27 @@ function expectedFigures(
   };
 }
 
-const sentencesShown = (expected: Expected): boolean[] =>
-  expected.sentences.map((s) => resultsText().includes(s));
+const tileValue = (name: string): string =>
+  document.querySelector(`.trade-sim-tile-${name} .trade-sim-tile-value`)?.textContent ?? "";
+
+/**
+ * Six checks, one per figure group. The longest-streak, chance and runs-note sentences are read from
+ * `.trade-sim-results`. The median, the 95th percentile (high) and the loss are read from their own tiles in
+ * `.trade-sim-tiles`; the loss check also reads the percent tile, which is the loss as a share of the account.
+ * The Starting_Example profile gives the currency symbol for every win rate.
+ */
+function figuresShown(expected: Expected, language: Language = "en"): boolean[] {
+  const symbol = text(CURRENCY_KEY[readyAnalysis("50").trade.profile], language);
+  const percentTile = fillTemplate(text("trade.sim.tile.percent.value", language), { percent: expected.percent });
+  return [
+    tileValue("median") === expected.median,
+    tileValue("high") === expected.high,
+    resultsText().includes(expected.sentences[2]),
+    resultsText().includes(expected.sentences[3]),
+    tileValue("loss") === symbol + expected.loss && tileValue("percent") === percentTile,
+    resultsText().includes(expected.sentences[5]),
+  ];
+}
 
 describe("Simulator section: presence and order", () => {
   it("has no simulator section with an invalid position", () => {
@@ -223,7 +242,7 @@ describe("Simulator inputs", () => {
     edit("trade.sim.field.trades", "\u09EB\u09E6");
     edit("trade.sim.field.streak", "\u09E9");
     expect(section().querySelector(".trade-field-error")).toBeNull();
-    expect(sentencesShown(expectedFigures("50", 0, 50, 3)).every(Boolean)).toBe(true);
+    expect(figuresShown(expectedFigures("50", 0, 50, 3)).every(Boolean)).toBe(true);
   });
 
   it("shows the trades error next to its input and no result", () => {
@@ -273,7 +292,7 @@ describe("Simulator figures", () => {
     renderApp();
     edit("trade.edge.win-rate", "50");
     const expected = expectedFigures("50", 0, 100, 5);
-    expect(sentencesShown(expected)).toEqual([true, true, true, true, true, true]);
+    expect(figuresShown(expected)).toEqual([true, true, true, true, true, true]);
   });
 
   it("shows 0 streaks, a 0 share and a zero loss at a win rate of 100", () => {
@@ -282,18 +301,14 @@ describe("Simulator figures", () => {
     renderApp();
     edit("trade.edge.win-rate", "100");
     const symbol = text(CURRENCY_KEY[readyAnalysis("100").trade.profile]);
-    expect(resultsText()).toContain(fillTemplate(text("trade.sim.result.median"), { streak: displayNumber(0, 0) }));
+    expect(tileValue("median")).toBe(displayNumber(0, 0));
+    expect(tileValue("high")).toBe(displayNumber(0, 0));
     expect(resultsText()).toContain(fillTemplate(text("trade.sim.result.longest"), { streak: displayNumber(0, 0) }));
     expect(resultsText()).toContain(
       fillTemplate(text("trade.sim.result.chance"), { share: displayNumber(0, 1), length: displayNumber(5, 0) }),
     );
-    expect(resultsText()).toContain(
-      fillTemplate(text("trade.sim.result.loss"), {
-        streak: displayNumber(0, 0),
-        amount: symbol + displayNumber(0, 2),
-        percent: displayNumber(0, 2),
-      }),
-    );
+    expect(tileValue("loss")).toBe(symbol + displayNumber(0, 2));
+    expect(tileValue("percent")).toBe(fillTemplate(text("trade.sim.tile.percent.value"), { percent: displayNumber(0, 2) }));
   });
 
   it("shows every run at the full length and a 100 share at a win rate of 0", () => {
@@ -305,17 +320,15 @@ describe("Simulator figures", () => {
     const analysis = readyAnalysis("0");
     const loss = 100 * analysis.position.netStopLoss;
     const symbol = text(CURRENCY_KEY[analysis.trade.profile]);
-    expect(resultsText()).toContain(fillTemplate(text("trade.sim.result.median"), { streak: displayNumber(100, 0) }));
+    expect(tileValue("median")).toBe(displayNumber(100, 0));
+    expect(tileValue("high")).toBe(displayNumber(100, 0));
     expect(resultsText()).toContain(fillTemplate(text("trade.sim.result.longest"), { streak: displayNumber(100, 0) }));
     expect(resultsText()).toContain(
       fillTemplate(text("trade.sim.result.chance"), { share: displayNumber(100, 1), length: displayNumber(5, 0) }),
     );
-    expect(resultsText()).toContain(
-      fillTemplate(text("trade.sim.result.loss"), {
-        streak: displayNumber(100, 0),
-        amount: symbol + displayNumber(loss, 2),
-        percent: displayNumber((loss / analysis.trade.account) * 100, 2),
-      }),
+    expect(tileValue("loss")).toBe(symbol + displayNumber(loss, 2));
+    expect(tileValue("percent")).toBe(
+      fillTemplate(text("trade.sim.tile.percent.value"), { percent: displayNumber((loss / analysis.trade.account) * 100, 2) }),
     );
   });
 
@@ -323,7 +336,7 @@ describe("Simulator figures", () => {
     renderApp();
     edit("trade.edge.win-rate", "50");
     edit("trade.sim.field.streak", "8");
-    expect(sentencesShown(expectedFigures("50", 0, 100, 8)).every(Boolean)).toBe(true);
+    expect(figuresShown(expectedFigures("50", 0, 100, 8)).every(Boolean)).toBe(true);
   });
 
   it("changes the figures on Run again and returns them to the first values after the example reset", () => {
@@ -335,16 +348,16 @@ describe("Simulator figures", () => {
     renderApp();
     edit("trade.edge.win-rate", "50");
     const before = resultsText();
-    expect(sentencesShown(first).every(Boolean)).toBe(true);
+    expect(figuresShown(first).every(Boolean)).toBe(true);
     fireEvent.click(runAgain());
-    expect(sentencesShown(second).every(Boolean)).toBe(true);
+    expect(figuresShown(second).every(Boolean)).toBe(true);
     expect(resultsText()).not.toBe(before);
     expect(control(text("trade.sim.field.trades")).value).toBe("100");
 
     fireEvent.click(mustButton(text("trade.example.reset")));
     expect(section().textContent).toContain(text("trade.sim.prompt"));
     edit("trade.edge.win-rate", "50");
-    expect(sentencesShown(first).every(Boolean)).toBe(true);
+    expect(figuresShown(first).every(Boolean)).toBe(true);
     expect(resultsText()).toBe(before);
   });
 
@@ -356,17 +369,17 @@ describe("Simulator figures", () => {
     fireEvent.click(runAgain());
     fireEvent.click(runAgain());
     const numbers = resultNumbers();
-    expect(sentencesShown(expectedFigures("50", 2, 60, 4)).every(Boolean)).toBe(true);
+    expect(figuresShown(expectedFigures("50", 2, 60, 4)).every(Boolean)).toBe(true);
 
     fireEvent.click(languageButton("bn"));
     expect(control(text("trade.sim.field.trades", "bn")).value).toBe("60");
     expect(control(text("trade.sim.field.streak", "bn")).value).toBe("4");
     expect(resultNumbers()).toEqual(numbers);
-    expect(sentencesShown(expectedFigures("50", 2, 60, 4, "bn")).every(Boolean)).toBe(true);
+    expect(figuresShown(expectedFigures("50", 2, 60, 4, "bn"), "bn").every(Boolean)).toBe(true);
 
     fireEvent.click(languageButton("en"));
     expect(resultNumbers()).toEqual(numbers);
-    expect(sentencesShown(expectedFigures("50", 2, 60, 4)).every(Boolean)).toBe(true);
+    expect(figuresShown(expectedFigures("50", 2, 60, 4)).every(Boolean)).toBe(true);
   });
 });
 
@@ -456,7 +469,10 @@ describe("Simulator under learning mode hiding", () => {
       new RegExp(`(^|[^0-9.,])${token.replace(/[.]/g, "\\.")}($|[^0-9]|\\.(?![0-9]))`).test(resultsText());
     for (const token of figureTexts) expect(shown(token)).toBe(false);
     expect(resultsText()).toContain(label);
-    expect(resultsText().split(label).length - 1).toBeGreaterThanOrEqual(6);
+    // The results now hold three sentences: longest (1 figure), chance (share and length) and runs note (runs) = 4 labels.
+    expect(resultsText().split(label).length - 1).toBeGreaterThanOrEqual(4);
+    // The removed median, 95th-percentile, loss and percent figures are each hidden in their own tile.
+    for (const name of ["median", "high", "loss", "percent"]) expect(tileValue(name)).toBe(label);
   });
 });
 
