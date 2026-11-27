@@ -648,7 +648,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 57.1-57.3, 57.5_
 
-  - [ ] 9.22 Tombstone fits its text
+  - [x] 9.22 Tombstone fits its text
     - Change `apps/trade-checker/ui/trade-checker.css`: `.trade-tombstone` drops `min-height: 16rem` and the 4.5rem top padding, and keeps enough top padding to clear the dagger, so a short text gives a small stone and a long text grows it. The Simulate stones keep their own size rule.
     - New CSS-text test: `.trade-tombstone` sets no `min-height` of 16rem.
     - Tests that must stay green: `ui-warnings.test.tsx`, `ui-verdict.test.tsx`, `ui-edge.test.tsx`, `ui-sim-verdict.test.tsx`, the Trade UI stylesheet test.

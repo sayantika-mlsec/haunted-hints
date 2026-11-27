@@ -142,13 +142,13 @@
   box-sizing: border-box;
   flex: 0 0 auto;
   width: min(100%, 13rem);
-  min-height: 16rem;
   margin-bottom: var(--hh-space-unit);
   background: var(--hh-color-surface);
   color: var(--hh-color-text);
   border: calc(var(--hh-border-width) * 2) solid var(--hh-color-border);
   border-radius: 50% 50% 0.25rem 0.25rem / 30% 30% 0 0;
-  padding: 4.5rem 1.25rem 1.25rem;
+  /* The top padding clears the 3rem dagger and its offset, so the stone grows with its text. */
+  padding: calc(3rem + var(--hh-space-unit) * 3) 1.25rem 1.25rem;
   font-size: 0.9rem;
   overflow-wrap: anywhere;
   text-align: center;
