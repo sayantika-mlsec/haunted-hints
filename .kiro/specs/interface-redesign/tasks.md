@@ -382,6 +382,15 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 49.1-49.4, 6.1-6.4_
 
+  - [x] 9.35 Fix the hidden pumpkin and the invisible spider
+    - Change `skeleton/shell.css`: move the five pumpkin layers off `.hh-scene` onto a new `.hh-scene::after` with `position: absolute`, `inset: 0` and `pointer-events: none`, with the matching two-pumpkin rule in the narrow media block. From 360px to 1400px every pumpkin stays whole and none overlaps a house window or the door.
+    - Change `apps/physics/src/physics.css`: `.hh-physics-spider` gets a light flat-colour body and legs with a thin flat outline on the body, so the whole spider shows on the dark circuit panel. Size, `pointer-events` and `z-index` stay, and it covers no text or circuit label.
+    - Tests that must stay green: `shell-svg.test.tsx`, `ui-shell-css.test.ts`.
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: two whole pumpkins at 360px, and the whole spider is visible.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 17.4, 46.5-46.9_
+
   - [ ] 9.7 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Depends on 9.6.
 

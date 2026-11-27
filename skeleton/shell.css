@@ -131,7 +131,7 @@
   background-repeat: no-repeat;
   background-position: right top;
   background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath d='M20 0L20 34' fill='none' stroke='%23b8b0c8' stroke-width='1'/%3E%3Cg fill='none' stroke='%2314101d' stroke-width='2'%3E%3Cpath d='M16 40L6 34L2 44M16 43L5 44L3 54M24 40L34 34L38 44M24 43L35 44L37 54'/%3E%3C/g%3E%3Cellipse cx='20' cy='38' rx='5' ry='4' fill='%2314101d'/%3E%3Cellipse cx='20' cy='47' rx='7' ry='9' fill='%2314101d'/%3E%3Ccircle cx='18' cy='37' r='1' fill='%23ffcf5a'/%3E%3Ccircle cx='22' cy='37' r='1' fill='%23ffcf5a'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath d='M20 0L20 34' fill='none' stroke='%23b8b0c8' stroke-width='1'/%3E%3Cg fill='none' stroke='%23d9d2ec' stroke-width='2'%3E%3Cpath d='M16 40L6 34L2 44M16 43L5 44L3 54M24 40L34 34L38 44M24 43L35 44L37 54'/%3E%3C/g%3E%3Cg fill='%23d9d2ec' stroke='%2314101d' stroke-width='0.8'%3E%3Cellipse cx='20' cy='38' rx='5' ry='4'/%3E%3Cellipse cx='20' cy='47' rx='7' ry='9'/%3E%3C/g%3E%3Ccircle cx='18' cy='37' r='1' fill='%2314101d'/%3E%3Ccircle cx='22' cy='37' r='1' fill='%2314101d'/%3E%3C/svg%3E");
 }
 
 /* Tap size: every control is at least 44px wide and tall. */
@@ -169,24 +169,14 @@
   pointer-events: none;
   height: 18.125rem;
   background-image:
-    var(--hh-scene-pumpkin),
-    var(--hh-scene-pumpkin),
-    var(--hh-scene-pumpkin),
-    var(--hh-scene-pumpkin),
-    var(--hh-scene-pumpkin),
     var(--hh-scene-stone-a),
     var(--hh-scene-stone-b),
     var(--hh-scene-stone-a),
     var(--hh-scene-tree),
     var(--hh-scene-tree),
     var(--hh-scene-fence);
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x;
   background-position:
-    left 14% bottom 0.5rem,
-    left 62% bottom 0.25rem,
-    right 4% bottom 0.5rem,
-    left 38% bottom 0.25rem,
-    right 30% bottom 0.25rem,
     left 28% bottom 0.5rem,
     left 46% bottom 0.25rem,
     right 16% bottom 0.5rem,
@@ -194,11 +184,6 @@
     right 8% bottom 0,
     left bottom;
   background-size:
-    4.5rem 4.5rem,
-    3.5rem 3.5rem,
-    5.5rem 5.5rem,
-    3rem 3rem,
-    3.25rem 3.25rem,
     4rem 5rem,
     3.5rem 4.5rem,
     3rem 3.75rem,
@@ -212,27 +197,64 @@
 @media (max-width: 40rem) {
   .hh-scene {
     background-image:
-      var(--hh-scene-pumpkin),
-      var(--hh-scene-pumpkin),
       var(--hh-scene-stone-a),
       var(--hh-scene-tree),
       var(--hh-scene-tree),
       var(--hh-scene-fence);
-    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat-x;
     background-position:
-      right 4% bottom 0.5rem,
-      left 50% bottom 0.25rem,
       left 30% bottom 0.5rem,
       left 2% bottom 0,
       right 1% bottom 0,
       left bottom;
     background-size:
-      4rem 4rem,
-      3rem 3rem,
       3.5rem 4.375rem,
       7rem 14rem,
       5rem 10rem,
       2.25rem 4.375rem;
+  }
+}
+
+/* Pumpkins: their own layer above the house, so the house never hides them. */
+/* Wide: the house spans from 26% + 15rem to 26% from the right edge. Pumpkins stay left of it (left 14% and 14% + 5rem, left 1%) or right of it (right 4%, and 4% + 5.75rem). At 641px the house starts 234px from the left and the left pumpkins end at 222px. */
+.hh-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    var(--hh-scene-pumpkin),
+    var(--hh-scene-pumpkin),
+    var(--hh-scene-pumpkin),
+    var(--hh-scene-pumpkin),
+    var(--hh-scene-pumpkin);
+  background-position:
+    left 14% bottom 0.5rem,
+    left 1% bottom 0.25rem,
+    right 4% bottom 0.5rem,
+    right calc(4% + 5.75rem) bottom 0.25rem,
+    left calc(14% + 5rem) bottom 0.25rem;
+  background-size:
+    4.5rem 4.5rem,
+    3.5rem 3.5rem,
+    5.5rem 5.5rem,
+    3rem 3rem,
+    3.25rem 3.25rem;
+}
+
+/* Narrow: the house is 9rem wide at 2% from the right, so it starts 209px from the left at 360px. Pumpkin 4rem at left 13% (47px to 111px) and 3rem at left 42% (151px to 199px) stay clear of it. */
+@media (max-width: 40rem) {
+  .hh-scene::after {
+    background-image:
+      var(--hh-scene-pumpkin),
+      var(--hh-scene-pumpkin);
+    background-position:
+      left 13% bottom 0.5rem,
+      left 42% bottom 0.25rem;
+    background-size:
+      4rem 4rem,
+      3rem 3rem;
   }
 }
 
