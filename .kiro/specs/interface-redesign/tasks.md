@@ -4,7 +4,7 @@
 
 The work gives both apps one shared frame (header, two-column body, bottom scene strip), a lantern helper, new Trade checker views, two display fixes and, last, soft sounds. It extends the existing pieces in place. New files are created only for the shell, the shared stylesheet, the scene strip, the app-local Trade pieces and the sound module.
 
-The order is: shared tokens and shell, the two Trade display fixes (reproduce first), scenery, Physics screens, Trade Check tab, Trade Simulate tab, sound, then the final hand check. Sound is the last coding group. The sound module is reached by package name as `skeleton/tones`, through a fourth `exports` entry that task 1.3 adds. Changed in group 9: group 9 (polish) runs after group 6 and before group 7, so the execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Inside group 9 the order is: the shared shell tasks (9.1 to 9.7), then the bats tasks (9.28 and 9.29), then every Physics task (9.8 to 9.14, 9.12, 9.30, 9.31) and the Physics checkpoint 9.15, then every Trade task (9.17 first, then 9.16, 9.18 to 9.26, 9.32, 9.33). Changed in group 9: then the Check tab layout tasks 9.43 to 9.48, then the final group 9 checkpoint 9.34.
+The order is: shared tokens and shell, the two Trade display fixes (reproduce first), scenery, Physics screens, Trade Check tab, Trade Simulate tab, sound, then the final hand check. Sound is the last coding group. The sound module is reached by package name as `skeleton/tones`, through a fourth `exports` entry that task 1.3 adds. Changed in group 9: group 9 (polish) runs after group 6 and before group 7, so the execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Inside group 9 the order is: the shared shell tasks (9.1 to 9.7), then the bats tasks (9.28 and 9.29), then every Physics task (9.8 to 9.14, 9.12, 9.30, 9.31) and the Physics checkpoint 9.15, then every Trade task (9.17 first, then 9.16, 9.18 to 9.26, 9.32, 9.33). Changed in group 9: then the Check tab layout tasks 9.43 to 9.48, then the three Trade follow-up tasks 9.49 to 9.51 (values never split, each footer source named once, the lone last tombstone), then the final group 9 checkpoint 9.34.
 
 All decisions are settled in the design (Resolved Decisions 1 to 17) and in the group 9 decisions of the requirements. Changed in group 9: the settled group 9 decisions are: the bats fly around the whole screen above the Content, each on its own path with its own duration from 15 to 30 seconds (Requirements 15, 47 and 48), at an opacity of at most 0.4, and text may fall below 4.5 to 1 only while a moving bat passes over it, with the palette and every static contrast rule unchanged; the earlier hints sit outside the hint box, below it; the long Trade statements sit in the Footer_Region; the ideal-battery statement stays on screen and every other Physics assumption text sits behind one Assumptions_Button; the circuit fills the Stage with width-dependent label sizes; only `SelectField` is removed and the market keys stay; the three duplicate Simulate sentences go; the ladder and checks headings are the existing `h3` promoted to `h2`; and the Bengali wording of task 9.33. Each is written as a normal task below.
 
@@ -71,7 +71,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
   - [ ]* 1.5 Check tap size and the wrapping layout in CSS text
     - New test reads `skeleton/shell.css`. Each control class has a minimum size of 44px, spacing of at least 8px, and no `order` or `-reverse`. Changed in group 9: runs after group 9 so it checks the final CSS.
-    - Depends on 1.3, 9.48 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added.
+    - Depends on 1.3, 9.51 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added.
     - Close: full suite green, typecheck clean.
     - _Requirements: 6.1-6.4, 10.3_
 
@@ -136,7 +136,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
   - [ ]* 3.5 Check scenery rules in CSS text
     - New test over `skeleton/shell.css`: every scenery class sets `pointer-events: none` and a lower stacking value than the Body, and every `@keyframes` name (the fog drift, the lantern flicker and each bat) is switched off inside a reduced-motion block. Changed in group 9: the bats are the one exception to the lower stacking value, because they sit above the Body while they move and below it under reduced motion (Requirement 48); this test checks the Scene_Strip classes for the lower value and the bat classes for pointer events off and the reduced-motion off rule. Changed in group 9: the stacking order of the bats sits on the fixed bats container only (above the Body normally, below the Body inside the reduced-motion block), and no single bat rule sets a `z-index`; task 9.29 holds the container checks.
-    - Depends on 3.3, 4.6, 9.48 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added. Changed in group 9: runs after group 9 so it checks the final CSS.
+    - Depends on 3.3, 4.6, 9.51 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added. Changed in group 9: runs after group 9 so it checks the final CSS.
     - Close: full suite green, typecheck clean.
     - _Requirements: 7.8, 14.6_
 
@@ -315,7 +315,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
 - [ ] 9. Polish
   - Group 9 runs after group 6 and before group 7. The execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Group 9 is not optional. The group number stays 9.
-  - Order inside group 9 (every decision is settled): first the shared shell tasks 9.1 to 9.6 and their checkpoint 9.7; then the bats tasks 9.28 and 9.29; then every Physics task in this order: 9.8, 9.9, 9.10, 9.11, 9.13, 9.14, 9.12, 9.30, 9.31, and the Physics checkpoint 9.15; then every Trade task: 9.17 first (it also touches `apps/physics/src/header/physics-header.tsx`, so it depends on the Physics checkpoint and runs first among the Trade tasks), then 9.16, 9.18, 9.26, 9.19, 9.20, 9.21, 9.22, 9.23, 9.24, 9.25, 9.32 and 9.33. Changed in group 9: then the Check tab layout tasks 9.43, 9.44, 9.45, 9.46, 9.47 and 9.48, in that order, after 9.33 and before the checkpoint; and last the group 9 checkpoint 9.34. Tasks that edit the same file sit in different waves.
+  - Order inside group 9 (every decision is settled): first the shared shell tasks 9.1 to 9.6 and their checkpoint 9.7; then the bats tasks 9.28 and 9.29; then every Physics task in this order: 9.8, 9.9, 9.10, 9.11, 9.13, 9.14, 9.12, 9.30, 9.31, and the Physics checkpoint 9.15; then every Trade task: 9.17 first (it also touches `apps/physics/src/header/physics-header.tsx`, so it depends on the Physics checkpoint and runs first among the Trade tasks), then 9.16, 9.18, 9.26, 9.19, 9.20, 9.21, 9.22, 9.23, 9.24, 9.25, 9.32 and 9.33. Changed in group 9: then the Check tab layout tasks 9.43, 9.44, 9.45, 9.46, 9.47 and 9.48, in that order, after 9.33, then 9.49, 9.50 and 9.51, in that order, before the checkpoint; and last the group 9 checkpoint 9.34. Tasks that edit the same file sit in different waves.
   - Evidence limit: the running apps cannot be viewed. Layout statements come from the code, the CSS and the three Reference_Images (`design-ref/physics-practise.png`, `trade-check.png`, `trade-simulate.png`, 1440 by 1080, all three viewed). Every look-dependent check is a CSS-text test plus a hand check by the user, not a screenshot. The 360px behaviour is reasoned from the CSS and is not observed.
   - Where the Trade simulate image and the written requirements differ, the requirements win. Group 9 builds no account-over-time chart, no deepest-drop tile, no Runs input and no "half the runs" line, and shows no R figure on the Simulate tab. It does not copy the image subtitle wording "before you place it", because that can read as advice.
   - Rules for group 9:
@@ -731,6 +731,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Tests that must stay green: `ui-warnings.test.tsx`, `ui-verdict.test.tsx`, `ui-edge.test.tsx`, `ui-css.test.ts` (reduced-motion block, no `order`, no `-reverse`).
     - Appearance-only tests that may change: none.
     - Hand check for the user: five fired warnings at a laptop width, 768px and 360px leave no single stone alone on a row except a last spanning stone.
+    - Changed in group 9: the span rule of this task (the odd last stone spanning both columns) is replaced by task 9.51, which makes a lone last stone one column wide and centred. This task stays as built; its status is unchanged.
     - Depends on 9.22.
     - Close: full suite green, typecheck clean.
     - _Requirements: 72.1-72.8_
@@ -766,9 +767,42 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 75.1-75.5_
 
+  - [ ] 9.49 Values never split across lines
+    - First step: reproduce and confirm the cause from the code, and state it in the report before any change. The suspected cause: in `apps/trade-checker/ui/edge-panel.tsx` the Edge value `p.trade-edge-value` holds the sign (`span.trade-sign`), the currency symbol (`span.trade-currency`) and the number (`span.trade-number`) as sibling inline elements, no element holds the whole value, and `trade-checker.css` has no `white-space: nowrap` rule for them, so at 360px a line break can fall between the minus sign and the amount ("-" ends one line, "₹18.01" starts the next). Check the other panels for the same pattern (outputs, charges, break-even, tiles, price ladder, checks list, warning texts, Simulate tiles and figures) and list each place found.
+    - Change: for each money, percent and R value, keep the sign, currency symbol, number and unit on one line. Use CSS in `apps/trade-checker/ui/trade-checker.css` (`white-space: nowrap` on the element that holds the whole value). Where no existing element holds the whole value (the Edge value is one), add one wrapper `span` with class `trade-value` around the sign, symbol and number in the Trade_UI file that renders it, keeping every existing class on the wrapped elements. The wrapper holds no text of its own. Insert no non-breaking space or other character. No `textContent`, accessible name, Catalogue key, value, rounding, formula or sign rule changes, and no file under `apps/trade-checker/src` changes (so `splitSign` and `createFormatter` in `display.ts` stay as they are). A sentence around a value still wraps normally.
+    - New tests: (1) a CSS-text test over `trade-checker.css`: the rule for the element that holds each value kind (money, percent, R) sets `white-space: nowrap`. (2) An Edge render test with a hand-worked comment: with an average result of -18.01 in the India profile, the parts are the sign "-", the symbol "₹" and the number "18.01"; they sit in one `trade-value` element that carries the no-break rule, so the wrap point can fall only before "-₹18.01" and never inside it. Name the new test files in the report.
+    - Tests that must stay green, unchanged: `tests/trade-checker/ui-edge.test.tsx`, `ui-market-toggle.test.tsx`, `ui-inputs.test.tsx`, and every test of the panels the wrapper touches (the tiles, price ladder, checks list, charges, outputs, break-even and Simulate tests). If one of them fails because of the wrapper, the task stops and reports the test and the assertion (Requirement 76.8 and Requirement 69 criterion 2); no logic, key-coverage or accessible-name test changes.
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: at 360px, in English and in Bengali, no value splits. This is not verifiable without running the app.
+    - Depends on 9.48.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 76.1-76.9_
+
+  - [ ] 9.50 Each charge source named once in the footer
+    - FIRST STEP (before any change): find the cause of the repeated names ("Charge sources: Zerodha, NSE and Zerodha, NSE.") and report it in the task text. `sourcesFor` in `apps/trade-checker/ui/trade-footer.tsx` already keeps each `source` string once, so check in order: (1) the `source` strings in `apps/trade-checker/fees/rates` (read only): do two entries name the same organisation with different strings, for example "Zerodha, NSE" and "Zerodha"; (2) the `trade.footer.sources` text and placeholder in `apps/trade-checker/i18n/en.json` and `bn.json`, and how the list is joined; (3) whether `TradeFooter` or its `statements` slot is mounted twice in `trade-app.tsx` or repeats the line; (4) any second place that builds a sources string, for example `sim-footer.tsx`.
+    - STOP RULE: do not change any fee data file, any engine logic or any file under `apps/trade-checker/src`. If the cause is in a fee data file (candidate 1) or in engine logic, the task stops after the first step and reports to the user (Requirement 77.4, Requirement 42.1, Requirement 58.4). Do not work around it silently.
+    - Change, only if the cause is in `apps/trade-checker/ui` or in a `trade.footer.sources` entry: fix the Trade_UI file (or the matching key in `apps/trade-checker/i18n`) so each organisation of the sources line shows once, for all three profiles, in English and in Bengali. A changed Bengali entry stays a Needs_Review_Entry, written with the editor tool only (UTF-8, no byte-order mark, no regular-expression rewrite), and addresses the reader as আপনি where it addresses the reader. The US sources (SEC, FINRA), the model note, the date checked and "Not investment advice" stay as they are.
+    - New test: render the footer for each India profile in English and in Bengali and check that each organisation name of the sources line appears exactly once, with a hand-worked comment: for linked sources Zerodha and NSE the line is "Charge sources: Zerodha, NSE." and the count of "Zerodha" is 1 and of "NSE" is 1.
+    - Tests that must stay green, unchanged: `tests/trade-checker/ui-charges-footer.test.tsx` (it calls `sourcesFor` itself), `ui-sim-footer.test.tsx`, the footer tests of task 9.20, `tests/trade-checker/trade-keys.test.ts`, `sim-keys.test.ts` and `tests/ui-keys.test.ts`. If one of them would need to change, the task stops and reports the test and the assertion.
+    - Appearance-only tests that may change: none.
+    - Depends on 9.49.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 77.1-77.7_
+
+  - [ ] 9.51 Lone last tombstone is one column wide and centred
+    - Replaces the span rule of task 9.45 (the odd last stone spanning both columns). Change `apps/trade-checker/ui/trade-checker.css` only. When the last stone is alone on its row, in the two-column layout (odd stone count) and in the three-column layout (stone count of 3n + 1), it has the same width as the other stones and is centred in the row. Keep the one-column layout, the grid, the size container, `width: auto` on `.trade-tombstone`, no `order` and no `-reverse`.
+    - FIRST STEP: before editing, state whether the CSS to be used places the stone across the row. The design reaches the result with `grid-column: 1 / -1` plus a `width` of one column (`calc((100% - var(--trade-stone-gap)) / 2)` in two columns, `calc((100% - 2 * var(--trade-stone-gap)) / 3)` in three columns) and `justify-self: center`. The stone is then one column wide on screen, but its grid area is the full row, so it is a row-spanning placement and Requirement 72.3 says the stone SHALL NOT span both columns. Check whether a layout without a row-spanning placement exists with the same grid and no `order` (for example a single-track placement `grid-column: 1` with an offset, which needs a computed margin or transform). IF the design's `grid-column: 1 / -1` approach is the only workable option, THEN the task stops here and reports to the user, so the user can say whether "does not span the row" means the visible width or the grid placement. Do not choose silently.
+    - Design approach, if the user accepts it or a non-spanning option is found and confirmed: a `--trade-stone-gap` custom property on `.trade-tombstones` read by the grid `gap` and by both `width` rules; two-column block: `.trade-tombstones > .trade-tombstone:last-child:nth-child(odd)` centred at one column width; three-column block: the odd rule is reset (`width: auto`, `justify-self: stretch`, `grid-column: auto`) and `.trade-tombstones > .trade-tombstone:last-child:nth-child(3n + 1)` is centred at one third width. A last stone at `3n + 2` leaves two stones on its row, so no rule applies.
+    - New and changed test: only `tests/trade-checker/ui-tombstone-grid.test.ts` changes. The one assertion that changes is the case "uses container queries for two and three columns and spans the odd last stone": it asserts `:last-child:nth-child(odd) { grid-column: 1 / -1 }` in the two-column block, which this task replaces, and its comment about the spanning fifth stone. Reason: the span rule is gone (Appearance_Only_Test, Requirement 69 criterion 1, Requirement 72.9). The new assertions check the lone-stone width and `justify-self: center` in the two-column and three-column blocks, and the case keeps checking that both `@container` blocks exist. Hand-worked comment: a Card row of 600px with a 16px column gap has two columns of (600 - 16) / 2 = 292px; the lone stone is 292px wide and its left edge is (600 - 292) / 2 = 154px. In three columns the columns are (600 - 32) / 3 = 189.33px; the lone stone is 189.33px wide, its left edge is (600 - 189.33) / 2 = 205.33px, which is the left edge of the middle column (189.33 + 16 = 205.33px). Five stones in two columns: two rows of two, the fifth alone in row three, one column wide and centred. Four stones in three columns: one row of three, the fourth alone in row two, centred in the middle column. Five stones in three columns: two stones on row two, so no rule applies.
+    - Other tests that stay unchanged: in `ui-tombstone-grid.test.ts` the cases "lays the list out as a grid with one column as the base", "keeps no fixed flex or 13rem width on .trade-tombstone", "makes the Card a size container" and "uses no order rule and no -reverse direction in the grid rules" (the custom property name `--trade-stone-gap` holds no `order` token); and `ui-warnings.test.tsx`, `ui-verdict.test.tsx`, `ui-edge.test.tsx`, `ui-css.test.ts`. If one of those fails, the task stops and reports the test and the assertion.
+    - Hand check for the user: five fired warnings at a laptop width, 768px and 360px: a lone last stone is as wide as the others and centred, and the one-column layout is unchanged.
+    - Depends on 9.50 (same CSS file as 9.49; 9.45 is the task whose span rule this replaces).
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 72.1-72.9_
+
   - [ ] 9.34 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Changed in group 9: group 9 proves no text contrast under a moving bat. Text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and every static contrast rule stay green.
-    - Depends on 9.48. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added.
+    - Depends on 9.51. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added.
 
 - [ ] 7. Sound and mute
   - Group 7 (sound) is optional.
@@ -810,7 +844,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 - A task that names an existing test never edits it. The only exception is `tests/ui-entry.test.ts` in task 1.3, with its two edits (add `Shell`; exports assertion from three mappings to four with `./tones`). Changed in group 9: group 9 tasks may change the appearance-only tests they name (test, assertion, reason), and no others; the group 9 rule block states the test rule.
 - Changed in group 9: group 9 is not optional. It runs after group 6 and before group 7. The optional checks 1.5 and 3.5 run after group 9, then group 7, then group 8. Every group 9 decision is settled and written as a normal task: the bats in tasks 9.28 and 9.29 (separate Shell bats above the Content, each with its own path and a duration from 15 to 30 seconds, replacing the single 60-second drift), the earlier hints in 9.30, the Assumptions_Button in 9.31, the circuit in 9.12, the Trade footer statements in 9.32 and the Bengali wording in 9.33.
 - Changed in group 9: the bats container is fixed and carries the stacking order (above the Body normally, below it under reduced motion); no single bat gets a `z-index`. Each bat is at most 4rem wide and always moves. Text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and every static contrast rule are unchanged, and no text-under-a-bat contrast test exists.
-- Within group 9 the order is the shared shell (9.1 to 9.7), the bats (9.28, 9.29), every Physics task and the Physics checkpoint 9.15, every Trade task (9.17 first, because it also touches a Physics file), then the Check tab layout tasks 9.43 to 9.48 (after 9.33), then the final checkpoint 9.34.
+- Within group 9 the order is the shared shell (9.1 to 9.7), the bats (9.28, 9.29), every Physics task and the Physics checkpoint 9.15, every Trade task (9.17 first, because it also touches a Physics file), then the Check tab layout tasks 9.43 to 9.48 (after 9.33), then the Trade follow-up tasks 9.49 to 9.51, then the final checkpoint 9.34.
 - Task 1.3 adds the `./tones` export and a minimal `skeleton/tones/index.ts`. Group 7 fills the folder.
 - Bug A and Bug B come right after group 1. The tile, ladder and checks outputs reuse the hidden-answer guard from 2.5 and the Bug A rule from 2.3.
 - Fix locations: Bug A logic in Trade_Logic as a pure flag; Bug A hiding and verdict text in Trade_UI; Bug B entirely in Trade_UI.
@@ -887,12 +921,15 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     { "id": 61, "tasks": ["9.46"] },
     { "id": 62, "tasks": ["9.47"] },
     { "id": 63, "tasks": ["9.48"] },
-    { "id": 64, "tasks": ["9.34"] },
-    { "id": 65, "tasks": ["1.5", "3.5"] },
-    { "id": 66, "tasks": ["7.1"] },
-    { "id": 67, "tasks": ["7.2"] },
-    { "id": 68, "tasks": ["7.3", "7.4"] },
-    { "id": 69, "tasks": ["8"] }
+    { "id": 64, "tasks": ["9.49"] },
+    { "id": 65, "tasks": ["9.50"] },
+    { "id": 66, "tasks": ["9.51"] },
+    { "id": 67, "tasks": ["9.34"] },
+    { "id": 68, "tasks": ["1.5", "3.5"] },
+    { "id": 69, "tasks": ["7.1"] },
+    { "id": 70, "tasks": ["7.2"] },
+    { "id": 71, "tasks": ["7.3", "7.4"] },
+    { "id": 72, "tasks": ["8"] }
   ]
 }
 ```

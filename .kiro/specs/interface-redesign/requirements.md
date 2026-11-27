@@ -1123,12 +1123,13 @@ The findings of this part come from reading the code at a laptop width of 1440px
 
 1. THE `.trade-tombstones` list SHALL lay out its stones as a grid.
 2. WHERE the Card is wide enough for three stones, THE grid SHALL use three columns, chosen by a container query on the Card or an equivalent rule.
-3. WHILE the Card is narrower than the three-column width and wider than the narrow width, THE grid SHALL use two columns, and WHEN the number of stones is odd, THE last stone SHALL span both columns.
+3. WHILE the Card is narrower than the three-column width and wider than the narrow width, THE grid SHALL use two columns, and WHEN the number of stones is odd, THE last stone SHALL sit alone on its row at the width of one column, centred in the row, and SHALL NOT span both columns. Changed in task 9.51: this replaces the span rule of task 9.45 (the last stone spanning both columns).
 4. WHILE the Card is at the narrow width, THE grid SHALL use one column.
-5. WHEN more than one warning has fired, THE grid SHALL leave no single stone alone on a row at a laptop width, apart from a last stone that spans the row.
+5. WHEN more than one warning has fired, THE grid SHALL leave no single stone alone on a row at a laptop width, apart from a last stone that sits alone on its row at the width of one column and centred, in the two-column and in the three-column layout, and SHALL NOT span the row. Changed in task 9.51: this replaces "apart from a last stone that spans the row".
 6. THE grid SHALL use no `order` rule and no `-reverse` direction.
 7. THE stone text, the state mark, the shape marks and the Tombstone class names SHALL stay as they are.
-8. THE test suite SHALL read `apps/trade-checker/ui/trade-checker.css` and check the grid display, the column counts and the span of the last odd stone, with a worked example in a comment: five stones in two columns fill two rows of two and one spanning row.
+8. THE test suite SHALL read `apps/trade-checker/ui/trade-checker.css` and check the grid display, the column counts and the width and centring of a last stone that is alone on its row, with a worked example in a comment. Changed in task 9.51: the worked example replaces "five stones in two columns fill two rows of two and one spanning row". The new example reads: in two columns, five stones fill two rows of two, and the fifth sits alone in the third row at the width of one column, centred. In three columns, four stones fill one row of three, and the fourth sits alone in the second row, one column wide and centred. In three columns, five stones leave two stones on the second row, so no stone is alone and no rule applies.
+9. THE only Existing_Test that SHALL change for task 9.51 is `tests/trade-checker/ui-tombstone-grid.test.ts`: the case "uses container queries for two and three columns and spans the odd last stone" asserts `:last-child:nth-child(odd) { grid-column: 1 / -1 }`, which the new rule replaces, and its comment about the spanning fifth stone changes to the worked example of criterion 8. The cases "lays the list out as a grid with one column as the base", "keeps no fixed flex or 13rem width on .trade-tombstone", "makes the Card a size container" and "uses no order rule and no -reverse direction in the grid rules" SHALL stay unchanged. This is an Appearance_Only_Test change under Requirement 69 criterion 1, and the task SHALL name the assertion and the reason.
 
 ### Requirement 73: Price ladder columns
 
@@ -1169,3 +1170,33 @@ The findings of this part come from reading the code at a laptop width of 1440px
 3. THE fix SHALL change CSS only, and SHALL change no number, text or palette value.
 4. THE test suite SHALL read the CSS text and check the rules that give the button and the fieldset the same box model and the same outer width.
 5. THE hand check SHALL confirm at 360px, 768px and a laptop width that the two edges line up. This is not verifiable without running the app.
+
+### Requirement 76: Values never split across lines
+
+**User Story:** As a trade checker user on a phone, I want a sign, a currency symbol, a number and a unit to stay together on one line, so that I never read "-" on one line and "₹18.01" on the next.
+
+#### Acceptance Criteria
+
+1. THE first task for this requirement (task 9.49) SHALL reproduce the break at a window width of 360px for the Edge check average (`.trade-edge-value` in `apps/trade-checker/ui/edge-panel.tsx`, where the sign, the currency symbol and the number are separate elements), and SHALL state in the task text the cause found in the code.
+2. THE Trade_UI SHALL keep every money value, percent value and R value on one line, so that the sign, the currency symbol, the number and the unit of one value never fall on two lines. THIS applies to every such value that the Trade_UI shows, including the Edge check average, the tiles, the price ladder, the Checks list, the charges tables, the warning texts and the Simulate tiles and figures.
+3. THE allowed approach SHALL be CSS in the Trade_UI stylesheets: `white-space: nowrap` on the element that holds the whole value, or an inline-flex or inline-block wrapper that keeps the parts together. THE Trade_UI MAY add a wrapper element around the parts of a value only where no existing element holds the whole value, and the wrapper SHALL keep every existing class name on the elements it wraps.
+4. THE fix SHALL NOT change any `textContent`, any accessible name, any Catalogue key or any Catalogue text. THE fix SHALL NOT insert a non-breaking space or any other character into the text, because existing tests read the `textContent` of these values.
+5. THE fix SHALL change no value, no rounding, no formula, no sign rule and no file under `apps/trade-checker/src`.
+6. THE value group SHALL still let a long sentence around the value wrap normally, so that only the value is kept together and no label or sentence is forced onto one line.
+7. THE test suite SHALL add a CSS-text test that reads `apps/trade-checker/ui/trade-checker.css` and checks that the rule for the element holding each value kind (money, percent, R) sets the no-break rule. THE test suite SHALL also add a render test of the Edge check at the 360px case. THE render test SHALL check that the sign, the symbol and the number sit in one element that carries the no-break rule, with a hand-worked example in a comment: with an average result of -18.01 in the India profile, the parts are the sign "-", the symbol "₹" and the number "18.01", and the three parts must stay on one line as "-₹18.01", so that the wrap point falls before the whole value and never inside it.
+8. THE tests `tests/trade-checker/ui-edge.test.tsx`, `tests/trade-checker/ui-market-toggle.test.tsx` and `tests/trade-checker/ui-inputs.test.tsx` SHALL pass unchanged. IF another Existing_Test fails because of the new wrapper, THEN THE task SHALL follow Requirement 2 criterion 1 and Requirement 69 criterion 2, naming the test and the assertion.
+9. THE hand check SHALL confirm at 360px, in English and in Bengali, that no value splits. This is not verifiable without running the app.
+
+### Requirement 77: Each charge source named once in the footer
+
+**User Story:** As an India trade checker user, I want each organisation named once in the footer, so that the line reads "Charge sources: Zerodha, NSE." and not "Zerodha, NSE and Zerodha, NSE."
+
+#### Acceptance Criteria
+
+1. THE first task for this requirement (task 9.50) SHALL find the cause of the repeated names and SHALL report the cause in the task text before any fix is made. THE places to check are: `sourcesFor` in `apps/trade-checker/ui/trade-footer.tsx` (it claims each name once); the key `trade.footer.sources` ("Charge sources: {sources}.") in `apps/trade-checker/i18n/en.json` and `apps/trade-checker/i18n/bn.json`; the way the list is joined (a list formatter, or a join that yields "A, B and A, B"); whether the sources string is built twice or the placeholder is filled with an already-joined value; the code that renders `TradeFooter` and its `statements` slot in `apps/trade-checker/ui`; and the `source` names of the entries in the rate data (`apps/trade-checker/fees/rates`), which are read and never changed.
+2. THE Trade_UI SHALL show each organisation of the sources line once, in English and in Bengali, for each of the three profiles.
+3. THE fix SHALL change only files under `apps/trade-checker/ui` and, only if the cause is a wrong placeholder or wording in a Catalogue entry, the matching key in `apps/trade-checker/i18n`. THE fix SHALL change no fee data file, no engine logic and no file under `apps/trade-checker/src`.
+4. IF the cause is in a fee data file or in engine logic, THEN THE Implementer SHALL stop and report, following Requirement 2 criterion 1, because Requirement 42 criterion 1 and Requirement 58 criterion 4 forbid that change.
+5. THE fix SHALL keep the SEC and FINRA sources of the US profile, the model note of Requirement 58 criterion 2, the date checked and "Not investment advice" as they are, and SHALL keep `tests/trade-checker/ui-charges-footer.test.tsx`, `tests/trade-checker/ui-sim-footer.test.tsx` and the footer tests of Requirement 58 criterion 5 passing without change.
+6. IF a Bengali entry is changed, THEN THE entry SHALL stay a Needs_Review_Entry and SHALL be written through the editor tool only, in UTF-8 with no byte-order mark.
+7. THE test suite SHALL add a test that renders the footer for each India profile, in English and in Bengali, and checks that each organisation name of the sources line appears exactly once in the footer text, with a hand-worked example in a comment: for an India profile whose linked sources are Zerodha and NSE, the sources line is "Charge sources: Zerodha, NSE." and the count of "Zerodha" in that line is 1 and the count of "NSE" is 1.
