@@ -199,6 +199,31 @@
 .hh-physics-practise .hh-feedback__earlier {
   order: 3;
 }
+/* The hint paragraph is a two-column grid: the lantern, then the heading over the hint text.
+   The old label and level spans are not shown in Physics. */
+.hh-physics-practise .hh-feedback__hint {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--hh-space-unit);
+  align-items: start;
+}
+.hh-physics-practise .hh-feedback__hint .hh-ghost {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.hh-physics-practise .hh-feedback__hint .hh-feedback__heading {
+  grid-column: 2;
+  grid-row: 1;
+  font-weight: bold;
+}
+.hh-physics-practise .hh-feedback__hint .hh-feedback__text {
+  grid-column: 2;
+  grid-row: 2;
+}
+.hh-physics-practise .hh-feedback__hint .hh-feedback__label,
+.hh-physics-practise .hh-feedback__hint .hh-feedback__level {
+  display: none;
+}
 /* Larger lantern: the current hint only. The earlier hints keep the small lantern of theme.css. */
 .hh-physics-practise .hh-feedback__hint .hh-ghost {
   width: 3rem;

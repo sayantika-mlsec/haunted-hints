@@ -34,6 +34,7 @@ export function FeedbackPanel({
   messageId,
   step,
   revealed,
+  hintHeading,
 }: {
   t: Translate;
   feedback: Feedback | null;
@@ -41,6 +42,7 @@ export function FeedbackPanel({
   messageId: string;
   step: StepConfig;
   revealed: boolean;
+  hintHeading?: string | null;
 }) {
   const levelLabel = t("ui.feedback.hint-level-label");
   // Hints already seen, read from the step config. While a hint is current,
@@ -72,6 +74,7 @@ export function FeedbackPanel({
       {feedback?.hintKey ? (
         <p className="hh-feedback__part hh-feedback__hint">
           <HintGhost hintLevel={hintLevel} />
+          {hintHeading ? <span className="hh-feedback__heading">{hintHeading}</span> : null}
           <span className="hh-feedback__label">{t("ui.feedback.hint-label")}</span>{" "}
           <span className="hh-feedback__text">{t(feedback.hintKey)}</span>{" "}
           <span className="hh-feedback__level">{`${levelLabel} ${displayNumber(hintLevel, 0)}`}</span>

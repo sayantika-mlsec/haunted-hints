@@ -506,7 +506,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 52.1-52.3, 19.7_
 
-  - [ ] 9.14 Hint heading and timing line inside the hint box
+  - [x] 9.14 Hint heading and timing line inside the hint box
     - Change `skeleton/src/ui/practise-panel.tsx` and `practise-parts.tsx` (one optional prop, default off, that renders a `span` heading node inside the existing `p.hh-feedback__hint`; no banned substring in the prop name or in any comment); `apps/physics/src/stage/hint-note.tsx` (one function builds the heading text "Hint N of 3" from the existing `physics.hint.*` keys and the engine hint level, and the optional prop `part`, default both, lets the app render the timing line alone); `apps/physics/src/app.tsx`; `apps/physics/src/physics.css` (the hint paragraph is a two-column grid: lantern, then heading over hint text; the old label and level spans are not shown in Physics). Reason: the Practise image shows the heading inside the hint box. No new key unless the existing keys cannot build the heading. The place of the earlier hints is task 9.30.
     - Tests that must stay green: `tests/physics/hint-note.test.tsx` (default part), the hint stack test, the ghost test, `ui-learn-hiding.test.tsx` (Trade learning mode shows its stack as today), the Practise panel tests.
     - Appearance-only tests that may change: none.

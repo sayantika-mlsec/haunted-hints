@@ -21,7 +21,7 @@ import { PredictSlot } from "./explore/predict-slot";
 import { KEYS } from "./keys";
 import { PhysicsHeader, physicsSubtitle } from "./header/physics-header";
 import { ExploreCircuit } from "./stage/explore-circuit";
-import { HintNote } from "./stage/hint-note";
+import { HintNote, hintHeadingText } from "./stage/hint-note";
 import { ProblemCounter } from "./stage/problem-counter";
 import { Stage } from "./stage/stage";
 import { startLessonId } from "./start-hash";
@@ -46,7 +46,8 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
   const [pressed, setPressed] = useState(false);
   const { slot, lesson, engine } = session;
   const t = useTranslate(engine, content.catalogues);
-  const phase = useLessonEngine(engine).state.phase;
+  const engineState = useLessonEngine(engine).state;
+  const phase = engineState.phase;
   const title = t(KEYS.app.title);
   useLayoutEffect(() => {
     applyTitle(title);
@@ -126,8 +127,9 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
             catalogues={content.catalogues}
             lesson={lesson}
             decimalsFor={content.decimalsFor}
+            hintHeading={hintHeadingText(t, engineState)}
           />
-          <HintNote engine={engine} catalogues={content.catalogues} />
+          <HintNote engine={engine} catalogues={content.catalogues} part="timing" />
         </div>
       ) : null}
       <CompletedScreen engine={engine} catalogues={content.catalogues}>

@@ -19,6 +19,8 @@ export interface PractisePanelProps {
   catalogues: Catalogues;
   lesson: LessonConfig;
   decimalsFor: DecimalsFor;
+  // Optional. Off when absent. When set, the text is shown as a span inside the current hint paragraph.
+  hintHeading?: string | null;
 }
 
 interface ActivePanelProps {
@@ -26,9 +28,10 @@ interface ActivePanelProps {
   t: Translate;
   lesson: LessonConfig;
   decimalsFor: DecimalsFor;
+  hintHeading?: string | null;
 }
 
-function ActivePanel({ binding, t, lesson, decimalsFor }: ActivePanelProps) {
+function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading }: ActivePanelProps) {
   // The step-count check runs here and is never skipped (R9.3).
   const problem = findProblem(lesson, readPractise(binding.state).problemId);
   const s = readPractise(binding.state, problem.steps.length);
@@ -106,6 +109,7 @@ function ActivePanel({ binding, t, lesson, decimalsFor }: ActivePanelProps) {
         messageId={messageId}
         step={step}
         revealed={s.answerState === "revealed"}
+        hintHeading={hintHeading}
       />
       <div className="hh-result" aria-live="polite" aria-atomic="true">
         {s.answerState === "correct" ? (
@@ -154,9 +158,9 @@ function ActivePanel({ binding, t, lesson, decimalsFor }: ActivePanelProps) {
   );
 }
 
-export function PractisePanel({ engine, catalogues, lesson, decimalsFor }: PractisePanelProps) {
+export function PractisePanel({ engine, catalogues, lesson, decimalsFor, hintHeading }: PractisePanelProps) {
   const binding = useLessonEngine(engine);
   const t = useTranslate(engine, catalogues);
   if (binding.state.phase !== "practise") return null;
-  return <ActivePanel binding={binding} t={t} lesson={lesson} decimalsFor={decimalsFor} />;
+  return <ActivePanel binding={binding} t={t} lesson={lesson} decimalsFor={decimalsFor} hintHeading={hintHeading} />;
 }
