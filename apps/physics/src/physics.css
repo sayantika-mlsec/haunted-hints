@@ -50,13 +50,32 @@
   flex-wrap: wrap;
   align-items: center;
   column-gap: var(--hh-space-unit);
-  row-gap: calc(var(--hh-space-unit) * 1.5);
+  /* No row-gap: each item keeps its own space below it (margin-block-end, set with the item rule).
+     That way the zero-height line break of the narrow top row (see below) adds no extra gap. */
+  row-gap: 0;
   position: relative;
   margin: var(--hh-space-unit) 0;
+  /* The last item brings 1.5 units of space below it, so the bottom padding is 2 - 1.5 = 0.5 units. */
   padding: calc(var(--hh-space-unit) * 2);
+  padding-block-end: calc(var(--hh-space-unit) * 0.5);
   background: var(--hh-color-surface);
   border: var(--hh-border-width) solid var(--hh-color-border);
   border-radius: var(--hh-radius);
+  /* Words that are too long break, so no text is cut off or reaches past the padding. */
+  overflow-wrap: anywhere;
+}
+/* Every box in the Card counts its padding and border inside its width. Without this, a full-width
+   box (hint box, feedback, worked step, assumptions) is wider than the panel's inner width by its own
+   padding and border. */
+.hh-physics-practise,
+.hh-physics-practise *,
+.hh-physics-practise *::before,
+.hh-physics-practise *::after {
+  box-sizing: border-box;
+}
+/* The Card is the query container for the top row, so the row can react to the width it really has. */
+.hh-shell__card {
+  container-type: inline-size;
 }
 /* Card layout like the Practise image. The DOM order of PractisePanel is unchanged.
    .hh-practise takes display: contents, so its children and the problem counter and
@@ -76,15 +95,19 @@
 .hh-physics-practise .hh-practise > * {
   flex: 0 0 100%;
   min-width: 0;
+  max-width: 100%;
   margin: 0;
+  margin-block-end: calc(var(--hh-space-unit) * 1.5);
   order: 9;
 }
-/* Top row: each item keeps its text on one line. Where the row is too narrow, whole
-   items wrap to a new line. */
+/* Top row, in two groups. Left group: the problem counter, then the step position. Right group:
+   the tries text, then the candles. The orders are negative so the DOM order (counter, tries text,
+   candles, ..., step position) is reordered: counter -4, step position -3, line break -2 (narrow
+   only), tries text -1, candles -1 (DOM order breaks the tie). Each item keeps its text on one line. */
 .hh-physics-practise .hh-physics-problem-counter {
   flex: 0 0 auto;
   white-space: nowrap;
-  order: 0;
+  order: -4;
   color: var(--hh-color-text);
 }
 /* The dot between the counter and the step position. Its alternative text is empty. */
@@ -94,17 +117,33 @@
 .hh-physics-practise .hh-practise > .hh-step-position {
   flex: 0 0 auto;
   white-space: nowrap;
-  order: 0;
+  order: -3;
 }
 .hh-physics-practise .hh-practise > .hh-budget {
   flex: 0 0 auto;
   white-space: nowrap;
-  order: 0;
+  order: -1;
   margin-inline-start: auto;
 }
 .hh-physics-practise .hh-practise > .hh-candles {
   flex: 0 0 auto;
-  order: 0;
+  order: -1;
+}
+/* Narrow Card: the right group wraps as a whole under the left group. The line break is an empty
+   item as wide as the row, so the tries text and the candles (which follow it) share the next line.
+   42rem is 672px. The right group is about 10.5rem of text plus up to 8 candles of about 16rem, and
+   the left group is about 13rem, so it needs about 42rem to share one row. Below that width the
+   groups stack, at every width from 360px to 1400px. */
+@container (max-width: 42rem) {
+  .hh-physics-practise::before {
+    content: "";
+    order: -2;
+    flex: 0 0 100%;
+    height: 0;
+  }
+  .hh-physics-practise .hh-practise > .hh-budget {
+    margin-inline-start: 0;
+  }
 }
 /* The Practise h2 stays in the document and is clipped from view. */
 .hh-physics-practise .hh-practise > h2 {

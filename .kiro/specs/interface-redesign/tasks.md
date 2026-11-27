@@ -475,6 +475,19 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 53.1-53.5, 49.2_
 
+  - [x] 9.39 Header fit and Card overflow
+    - Header at 360px, change `skeleton/shell.css`: the title and the subtitle wrap and nothing is cut off, in English and Bengali.
+    - Header at 1440px: the brand cell, moon, step buttons and language toggle sit on one row. The brand cell may shrink and its title may wrap to two lines.
+    - Card from 360px to 1400px, change `apps/physics/src/physics.css`: no box inside the Card (hint box, feedback, worked step, assumptions) reaches past the panel's inner padding, and no text is cut off.
+    - Card top row: the problem counter then the step position sit together on the left, and the candles with the tries text sit together on the right. When the row is too narrow, the second group wraps as a whole under the first. If CSS alone cannot do this, stop and report.
+    - Add CSS-text cases for the title wrapping and for the Card box widths.
+    - Tests that must stay green: `ui-shell.test.tsx`, `ui-shell-css.test.ts`, the Physics theme CSS test, the Practise panel tests, `visual-theme.test.tsx`.
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: the four points above at 360px and 1440px in both languages.
+    - Depends on 9.38.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 43.1, 43.6, 49.1-49.4, 53.1, 53.2_
+
   - [ ] 9.11 Balanced Predict and Observe layout
     - Change `apps/physics/src/explore/predict-slot.tsx` and `observe-slot.tsx`: add the optional prop `showCircuit`, default true. New `apps/physics/src/stage/explore-circuit.tsx`: draws the same circuit in the Stage during Predict and Observe from the same app state. Change `apps/physics/src/app.tsx` and `apps/physics/src/physics.css`: the explore wrapper moves into the Card, the circuit sits in the Stage, and the practise wrapper renders only in the practise phase so no empty wrapper takes a column. No reference image exists for these screens, so the layout is extended from the Practise image.
     - Tests that must stay green: the explore slot tests (default prop), the one-screen check of `visual-theme.test.tsx`, the prediction and observation tests. If a test pins `.hh-physics-practise` in another phase, stop and report.

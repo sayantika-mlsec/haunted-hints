@@ -32,14 +32,26 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+/* Brand cell: it may shrink, and the title and the subtitle wrap at spaces (and inside a long word),
+   so nothing is cut off at 360px or in Bengali. The cell never grows past its row. */
 .hh-shell__title {
   margin: 0;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .hh-shell__brand {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .hh-shell__subtitle {
   margin: 0;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 /* Moon: a grey crescent tilted about 20 degrees to the left. It is its own flex item, so it never sits under a control. */
 .hh-shell__moon {

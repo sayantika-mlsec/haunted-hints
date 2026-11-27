@@ -862,6 +862,18 @@
         "chatSessionId": "sess_ebb4887c-bd2a-4e1e-b452-9aa56cf31e7e",
         "timestamp": 1795757289146
       }
+    ],
+    "9.39 Header fit and Card overflow": [
+      {
+        "executionId": "8303cea4-fd02-4192-90dc-c59c1cddd45f",
+        "chatSessionId": "sess_f4682f6f-1d90-4eb9-bc99-36b8d12f4ecd",
+        "timestamp": 1795761742805
+      },
+      {
+        "executionId": "8303cea4-fd02-4192-90dc-c59c1cddd45f",
+        "chatSessionId": "sess_f4682f6f-1d90-4eb9-bc99-36b8d12f4ecd",
+        "timestamp": 1795762134925
+      }
     ]
   }
 }
