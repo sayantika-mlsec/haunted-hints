@@ -114,7 +114,7 @@ function precedes(a: Element, b: Element): boolean {
 }
 
 describe("Layout order and accessibility", () => {
-  it("lays the nine sections out in DOM order, with the learn panel before the notes", () => {
+  it("lays the fifteen sections out in DOM order, with the learn panel before the notes", () => {
     renderApp();
     const pick = (selector: string): Element => {
       const found = document.querySelector(selector);

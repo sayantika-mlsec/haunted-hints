@@ -623,7 +623,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 66.1-66.3, 42.1_
 
-  - [ ] 9.19 Rename the section-count test title
+  - [x] 9.19 Rename the section-count test title
     - Change `tests/trade-checker/ui-example-a11y.test.tsx` only: rename the title "lays the nine sections out in DOM order, with the learn panel before the notes" to match the real section count (count the selectors in the file; the design counts fifteen). The selector list changes only if the count of sections changes.
     - Tests that must stay green: every other test.
     - Appearance-only test that changes: `tests/trade-checker/ui-example-a11y.test.tsx`, the test title, because it says nine sections and the file lists more.
