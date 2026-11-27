@@ -124,6 +124,18 @@
   min-width: 0;
 }
 
+/* Below region: a full-width row under both columns, before the footer. One column at 360px.
+   The app lays out its own content inside it. */
+.hh-shell__below {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+  margin-block-end: 1rem;
+}
+
 /* Footer row under both columns. Start and end content share one line while the window is wide enough, and wrap below that. */
 .hh-shell__footer {
   display: flex;

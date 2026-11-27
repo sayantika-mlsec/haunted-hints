@@ -131,11 +131,11 @@ describe("Layout order and accessibility", () => {
       pick(".trade-tiles"),
       pick(".trade-ladder"),
       pick(".trade-checks"),
+      pick(".trade-learn-section"),
       pick(".trade-outputs"),
       pick(".trade-charges-section"),
       pick(".trade-break-even-section"),
       pick(".trade-edge-section"),
-      pick(".trade-learn-section"),
       pick(".trade-notes"),
     ];
     for (let i = 0; i + 1 < sections.length; i += 1) {

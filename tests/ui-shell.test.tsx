@@ -84,6 +84,31 @@ describe("Shell", () => {
     expect(kids[4]?.className).toBe("hh-bats");
   });
 
+  test("the below region is a div between the body and the footer region", () => {
+    const { container } = render(
+      <Shell
+        title="T"
+        stage="S"
+        card="C"
+        stageLabel="a"
+        cardLabel="b"
+        below={<p>B</p>}
+        footer={<footer>F</footer>}
+      />,
+    );
+    const kids = Array.from(container.querySelector(".hh-shell")?.children ?? []);
+    // Children in order: header, main (body), below region, footer slot, scene strip, bats container.
+    expect(kids.map((el) => el.tagName)).toEqual(["HEADER", "MAIN", "DIV", "DIV", "DIV", "DIV"]);
+    expect(kids[2]?.className).toBe("hh-shell__below");
+    expect(kids[2]?.textContent).toBe("B");
+    expect(kids[3]?.className).toBe("hh-shell__footer");
+  });
+
+  test("with no below prop no below element renders", () => {
+    const { container } = render(<Shell title="T" stage="S" card="C" stageLabel="a" cardLabel="b" />);
+    expect(container.querySelector(".hh-shell__below")).toBeNull();
+  });
+
   test("the bats container is decorative, holds no text and sits outside the scene strip", () => {
     const { container } = render(<Shell title="T" stage="S" card="C" stageLabel="a" cardLabel="b" />);
     const bats = container.querySelector(".hh-bats");

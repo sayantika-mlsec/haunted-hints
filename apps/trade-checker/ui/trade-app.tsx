@@ -215,68 +215,6 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
               </div>
             ) : null}
             {analysis.kind === "ready" ? (
-              <section className={cardOff(check, "trade-outputs")} aria-labelledby="trade-outputs-title">
-                <h2 id="trade-outputs-title">{t("trade.app.section.outputs")}</h2>
-                <OutputsPanel
-                  position={analysis.position}
-                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-                  fmt={fmt}
-                  stopTooTight={stopTooTight}
-                  t={t}
-                />
-              </section>
-            ) : null}
-            {analysis.kind === "ready" ? (
-              <section className={cardOff(check, "trade-charges-section")} aria-labelledby="trade-charges-title">
-                <h2 id="trade-charges-title">{t("trade.app.section.charges")}</h2>
-                <Details label={t("trade.details.show-charges")}>
-                  <ChargesTable
-                    captionKey="trade.output.charges-at-target"
-                    side={analysis.position.atTarget}
-                    currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-                    fmt={fmt}
-                    t={t}
-                  />
-                  <ChargesTable
-                    captionKey="trade.output.charges-at-stop"
-                    side={analysis.position.atStop}
-                    currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-                    fmt={fmt}
-                    t={t}
-                  />
-                </Details>
-              </section>
-            ) : null}
-            {analysis.kind === "ready" ? (
-              <section className={cardOff(check, "trade-break-even-section")} aria-labelledby="trade-break-even-title">
-                <h2 id="trade-break-even-title">{t("trade.app.section.break-even")}</h2>
-                <BreakEvenPanel
-                  profile={analysis.trade.profile}
-                  breakEven={analysis.breakEven}
-                  winRate={analysis.breakEvenWinRate}
-                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-                  fmt={fmt}
-                  t={t}
-                />
-              </section>
-            ) : null}
-            {analysis.kind === "ready" ? (
-              <section className={cardOff(check, "trade-edge-section")} aria-labelledby="trade-edge-title">
-                <h2 id="trade-edge-title">{t("trade.app.section.edge")}</h2>
-                <EdgePanel
-                  winRateText={form.winRate}
-                  winRateError={winRateError}
-                  edge={analysis.edge}
-                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-                  dispatch={dispatch}
-                  disabled={started}
-                  showWinRate={tab !== "simulate"}
-                  fmt={fmt}
-                  t={t}
-                />
-              </section>
-            ) : null}
-            {analysis.kind === "ready" ? (
               <section
                 className={cardOff(tab === "simulate", "trade-sim-section")}
                 aria-labelledby="trade-sim-title"
@@ -310,6 +248,66 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
               />
             </div>
           </>
+        }
+        below={
+          analysis.kind === "ready" ? (
+            <>
+              <section className={cardOff(check, "trade-outputs")} aria-labelledby="trade-outputs-title">
+                <h2 id="trade-outputs-title">{t("trade.app.section.outputs")}</h2>
+                <OutputsPanel
+                  position={analysis.position}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  fmt={fmt}
+                  stopTooTight={stopTooTight}
+                  t={t}
+                />
+              </section>
+              <section className={cardOff(check, "trade-charges-section")} aria-labelledby="trade-charges-title">
+                <h2 id="trade-charges-title">{t("trade.app.section.charges")}</h2>
+                <Details label={t("trade.details.show-charges")}>
+                  <ChargesTable
+                    captionKey="trade.output.charges-at-target"
+                    side={analysis.position.atTarget}
+                    currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                    fmt={fmt}
+                    t={t}
+                  />
+                  <ChargesTable
+                    captionKey="trade.output.charges-at-stop"
+                    side={analysis.position.atStop}
+                    currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                    fmt={fmt}
+                    t={t}
+                  />
+                </Details>
+              </section>
+              <section className={cardOff(check, "trade-break-even-section")} aria-labelledby="trade-break-even-title">
+                <h2 id="trade-break-even-title">{t("trade.app.section.break-even")}</h2>
+                <BreakEvenPanel
+                  profile={analysis.trade.profile}
+                  breakEven={analysis.breakEven}
+                  winRate={analysis.breakEvenWinRate}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  fmt={fmt}
+                  t={t}
+                />
+              </section>
+              <section className={cardOff(check, "trade-edge-section")} aria-labelledby="trade-edge-title">
+                <h2 id="trade-edge-title">{t("trade.app.section.edge")}</h2>
+                <EdgePanel
+                  winRateText={form.winRate}
+                  winRateError={winRateError}
+                  edge={analysis.edge}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  dispatch={dispatch}
+                  disabled={started}
+                  showWinRate={tab !== "simulate"}
+                  fmt={fmt}
+                  t={t}
+                />
+              </section>
+            </>
+          ) : undefined
         }
         footer={
           <>

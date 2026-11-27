@@ -714,7 +714,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 70.1-70.7, 69.4_
 
-  - [ ] 9.44 Full-width below region for Results, Charges, Break-even and Edge
+  - [x] 9.44 Full-width below region for Results, Charges, Break-even and Edge
     - Before editing, run the suite and list every test that pins where these four sections sit. If a test other than `ui-example-a11y.test.tsx` pins it, stop and report its name and the assertion. If the work needs a change to the runtime export list of `skeleton/react`, stop under Requirement 2 criterion 1.
     - Change `skeleton/src/ui/shell.tsx`: add the optional `below` prop, rendered as `div.hh-shell__below` between the Body and the footer region, and omitted when the prop is absent. The prop name, its type and every comment avoid the banned substrings (`bulb`, `light`, `dim`, `sound`, `audio`, `voltage`, `resistance`, `lamp`, `flicker`, `glow`, `color`, `colour`, `volume`, `ohm`). Change `skeleton/shell.css`: full-width row, `position: relative`, `z-index: 1`, one column at 360px, no `order`, no `-reverse`. Change `apps/trade-checker/ui/trade-app.tsx`: `.trade-outputs`, `.trade-charges-section`, `.trade-break-even-section` and `.trade-edge-section` move into `below` in that order, with the same elements, classes and `aria-labelledby`, hidden with `trade-tab-off` on other tabs; the Learn panel stays before them in document order. Change `apps/trade-checker/ui/trade-checker.css`: an `auto-fit` grid for the region in Trade-only selectors.
     - New Shell test cases: the region renders between the Body and the footer region; with no `below` prop no element renders.

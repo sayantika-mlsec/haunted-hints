@@ -199,7 +199,7 @@ describe("Simulator section: presence and order", () => {
     expect(document.querySelector(".trade-sim-results")).not.toBeNull();
   });
 
-  it("puts the edge section, the simulator section and the learn section in that order", () => {
+  it("puts the simulator section, the learn section and the edge section in that order", () => {
     renderApp();
     edit("trade.edge.win-rate", "50");
     const pick = (selector: string): Element => {
@@ -207,9 +207,11 @@ describe("Simulator section: presence and order", () => {
       if (found === null) throw new Error("missing " + selector);
       return found;
     };
-    const order = [pick(".trade-edge-section"), pick(".trade-sim-section"), pick(".trade-learn-section")];
-    expect(precedes(order[0], order[1])).toBe(true);
-    expect(precedes(order[1], order[2])).toBe(true);
+    const sim = pick(".trade-sim-section");
+    const learn = pick(".trade-learn-section");
+    const edge = pick(".trade-edge-section");
+    expect(precedes(sim, learn)).toBe(true);
+    expect(precedes(learn, edge)).toBe(true);
   });
 
   it("has no fieldset in the simulator section and none around its inputs", () => {

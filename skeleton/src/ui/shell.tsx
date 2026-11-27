@@ -24,10 +24,12 @@ export interface ShellProps {
   moon?: boolean;
   /** Full-width row under both columns. Rendered as a div, because the apps pass their own footer elements. */
   footer?: ReactNode;
+  /** Full-width region between the two columns and the footer. Left out when absent. */
+  below?: ReactNode;
 }
 
 // Mounted inside AppRoot, which stays the single root element and sets lang.
-export function Shell({ title, subtitle, nav, toggles, stage, card, stageLabel, cardLabel, navLabel, house, moon, footer }: ShellProps) {
+export function Shell({ title, subtitle, nav, toggles, stage, card, stageLabel, cardLabel, navLabel, house, moon, footer, below }: ShellProps) {
   return (
     <div className="hh-shell">
       <header className="hh-shell__header">
@@ -55,6 +57,7 @@ export function Shell({ title, subtitle, nav, toggles, stage, card, stageLabel, 
           {card}
         </div>
       </main>
+      {below ? <div className="hh-shell__below">{below}</div> : null}
       {footer ? <div className="hh-shell__footer">{footer}</div> : null}
       <div className={house ? "hh-scene hh-scene--house" : "hh-scene"} aria-hidden="true" />
       {/* Decorative bats: out of flow, after the strip, each bat its own empty element. */}
