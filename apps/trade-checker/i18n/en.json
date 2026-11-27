@@ -284,5 +284,6 @@
   "trade.sim.tile.percent.title": "Same loss as a share of the account",
   "trade.sim.tile.percent.value": "{percent}%",
   "trade.sim.tile.percent.note": "The loss divided by the account size.",
+  "trade.sim.streak-loss-line": "The loss over a bad-luck streak is {percent}% of the account. That is more than the whole account.",
   "trade.sim.footer.assumption": "Assumes every trade is independent and the win rate never changes. Real losses can cluster, so real streaks can be longer."
 }

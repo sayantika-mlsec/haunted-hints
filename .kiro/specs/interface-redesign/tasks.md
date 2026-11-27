@@ -657,7 +657,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 62.1-62.5_
 
-  - [ ] 9.23 Streak loss above the whole account
+  - [x] 9.23 Streak loss above the whole account
     - New `apps/trade-checker/ui/streak-loss-line.ts`: a pure helper that takes the unrounded `streakLossPercent` and the hidden flag and returns whether to show the line (only when not hidden and above 100). Change `apps/trade-checker/ui/simulator-panel.tsx`: the line under the tiles, with the same formatted percent as the fourth tile. Change `apps/trade-checker/i18n/en.json` and `bn.json`: new `trade.sim.streak-loss-line` (Bengali is a Needs_Review_Entry, আপনি). No `apps/trade-checker/src` change.
     - New boundary test with the working in a comment: account 10000 and net stop loss 500, a streak of 20 gives loss 10000 = 100% and no line; a streak of 21 gives 10500 = 105% and the line; 100.5% shows the line; a hidden figure shows no line and no number anywhere in the document.
     - Tests that must stay green: `sim-keys.test.ts`, the Trade key tests, `ui-simulator.test.tsx`, `ui-sim-verdict.test.tsx`. If a key test needs the new key listed in a file under `apps/trade-checker/src`, stop and report.

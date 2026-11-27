@@ -14,7 +14,9 @@ import { winBasisPoints } from "../src/simulator/win-rate";
 import type { Formatter } from "./display";
 import type { FormAction } from "./form-state";
 import { readCount } from "./sim-inputs";
+import { isHiddenAnswer } from "./hidden-answer";
 import { OneInTwentyLine, StreakTiles } from "./streak-figures";
+import { showStreakLossLine } from "./streak-loss-line";
 import { StreakHistogram } from "./streak-histogram";
 
 /** The most tombstones drawn in the verdict. A longer streak shows the rest as text. */
@@ -95,6 +97,7 @@ export function SimulatorResults({
     const share = hitShare(list, checkLength);
     const loss = streakLoss(summary.high, analysis.position.netStopLoss);
     const lossPercent = streakLossPercent(loss, analysis.trade.account);
+    const percentText = fmt(lossPercent, 2);
     const amount = currencySymbol + fmt(loss, 2);
     const streakShown = fmt(summary.median, 0);
     // The stones would give away a hidden streak number, so none is drawn while it is hidden.
@@ -127,6 +130,11 @@ export function SimulatorResults({
           fmt={fmt}
           t={t}
         />
+        {showStreakLossLine(lossPercent, isHiddenAnswer(percentText, t)) ? (
+          <p className="trade-sim-streak-loss-line">
+            {fillTemplate(t("trade.sim.streak-loss-line"), { percent: percentText })}
+          </p>
+        ) : null}
         <StreakHistogram list={list} fmt={fmt} t={t} />
       <div className="trade-sim-results">
         <p className="trade-sim-result">
