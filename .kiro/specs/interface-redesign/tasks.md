@@ -447,7 +447,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 53.1, 18.1, 43.4_
 
-  - [ ] 9.10 Physics Card layout like the Practise image
+  - [x] 9.10 Physics Card layout like the Practise image
     - Change `apps/physics/src/physics.css` only: the Card reads top to bottom as the Practise image shows: "Problem X of Y · Step A of B" at the top left, the candles at the right with the "N tries left" text, the question in large type, one row with Your answer, Unit and Check answer, the misconception box, the hint box, then the timing line. The visual order comes from CSS (`.hh-practise` as `display: contents`, `order` inside `.hh-feedback`); the `PractisePanel` DOM order is unchanged. The "Practise" `h2` stays in the document and is clipped by a CSS rule. No `transition`, no new `@keyframes`. If the order cannot be reached without a `PractisePanel` change, stop and report under Requirement 53 criterion 6.
     - Tests that must stay green: the Practise panel and screen tests, the hint stack test, the empty-box test of task 4.10, `visual-theme.test.tsx`, the Physics theme CSS test.
     - Appearance-only tests that may change: none.

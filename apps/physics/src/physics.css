@@ -46,8 +46,109 @@
   color: var(--hh-color-primary);
 }
 .hh-physics-practise {
-  display: block;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  column-gap: var(--hh-space-unit);
+  position: relative;
   margin: var(--hh-space-unit) 0;
+}
+/* Card layout like the Practise image. The DOM order of PractisePanel is unchanged.
+   .hh-practise takes display: contents, so its children and the problem counter and
+   the hint note become items of the grid above. Row 1 is placed by line numbers:
+   counter | step position | tries text | candles. Everything else spans all four
+   columns and is ordered by the order property (DOM order breaks ties):
+   prompt 1, answer row 2, feedback 3, hint note (timing line) 4, result 5,
+   worked steps 6, advance button 7, assumptions and givens 8. */
+.hh-physics-practise .hh-practise {
+  display: contents;
+}
+.hh-physics-practise > *,
+.hh-physics-practise .hh-practise > * {
+  grid-column: 1 / -1;
+  margin: 0;
+  order: 8;
+}
+.hh-physics-practise .hh-physics-problem-counter {
+  grid-column: 1;
+  grid-row: 1;
+  order: 0;
+  color: var(--hh-color-text);
+}
+/* The dot between the counter and the step position. Its alternative text is empty. */
+.hh-physics-practise .hh-physics-problem-counter::after {
+  content: " ·" / "";
+}
+.hh-physics-practise .hh-practise > .hh-step-position {
+  grid-column: 2;
+  grid-row: 1;
+  order: 0;
+}
+.hh-physics-practise .hh-practise > .hh-budget {
+  grid-column: 3;
+  grid-row: 1;
+  order: 0;
+  justify-self: end;
+}
+.hh-physics-practise .hh-practise > .hh-candles {
+  grid-column: 4;
+  grid-row: 1;
+  order: 0;
+  justify-self: end;
+}
+/* The Practise h2 stays in the document and is clipped from view. */
+.hh-physics-practise .hh-practise > h2 {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.hh-physics-practise .hh-practise > .hh-prompt {
+  order: 1;
+  margin-top: var(--hh-space-unit);
+  font-size: 1.5rem;
+}
+.hh-physics-practise .hh-practise > .hh-form {
+  order: 2;
+}
+.hh-physics-practise .hh-practise > .hh-feedback {
+  order: 3;
+}
+.hh-physics-practise > .hh-physics-hint-note {
+  order: 4;
+}
+.hh-physics-practise .hh-practise > .hh-result {
+  order: 5;
+}
+.hh-physics-practise .hh-practise > .hh-worked {
+  order: 6;
+}
+.hh-physics-practise .hh-practise > .hh-button {
+  order: 7;
+  justify-self: start;
+}
+/* Inside the feedback box: misconception, current hint, earlier hints, then the message.
+   :not(:empty) keeps the rule of shell.css that hides an empty feedback box. */
+.hh-physics-practise .hh-feedback:not(:empty) {
+  display: flex;
+  flex-direction: column;
+}
+.hh-physics-practise .hh-feedback__misconception {
+  order: 1;
+}
+.hh-physics-practise .hh-feedback__hint {
+  order: 2;
+}
+.hh-physics-practise .hh-feedback__earlier {
+  order: 3;
+}
+.hh-physics-practise .hh-feedback__message {
+  order: 4;
 }
 .hh-physics-stage {
   display: block;
