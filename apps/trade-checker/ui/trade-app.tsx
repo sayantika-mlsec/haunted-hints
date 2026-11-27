@@ -307,7 +307,6 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
               />
             </div>
             <div className={off(check)}>
-              {analysis.kind === "ready" ? <NotesPanel profile={analysis.trade.profile} t={t} /> : null}
               <DetailsBlock id={assumptionsId} open={assumptionsOpen}>
                 <AssumptionsList t={t} />
               </DetailsBlock>
@@ -316,7 +315,12 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
         }
         footer={
           <>
-            <TradeFooter profile={footerProfile} shown={check} t={t} />
+            <TradeFooter
+              profile={footerProfile}
+              shown={check}
+              t={t}
+              statements={analysis.kind === "ready" ? <NotesPanel profile={analysis.trade.profile} t={t} /> : null}
+            />
             <SimFooter profile={footerProfile} shown={tab === "simulate"} t={t} />
           </>
         }

@@ -450,12 +450,19 @@
 .trade-footer,
 .trade-sim-footer {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
+  flex-direction: column;
+  gap: var(--hh-space-unit);
   margin-block-start: calc(var(--hh-space-unit) * 2);
   color: var(--hh-color-muted-text);
   font-size: 0.875rem;
+}
+
+.trade-footer-line,
+.trade-sim-footer-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
 }
 
 .trade-footer p,
@@ -463,9 +470,21 @@
   margin: 0;
 }
 
-.trade-footer p:last-child,
-.trade-sim-footer p:last-child {
+.trade-footer-line p:last-child,
+.trade-sim-footer-line p:last-child {
   margin-inline-start: auto;
+}
+
+/* The long statements, on the lines after the first line. */
+.trade-footer .trade-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hh-space-unit);
+}
+
+.trade-footer .trade-notes h2 {
+  margin: 0;
+  font-size: 0.875rem;
 }
 
 /* Four tiles of the Check tab. */

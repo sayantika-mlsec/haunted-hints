@@ -684,7 +684,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 65.1-65.3, 30.1-30.6_
 
-  - [ ] 9.32 Place of the long Trade statements
+  - [x] 9.32 Place of the long Trade statements
     - Settled: the scope statement, the 1R definition, the assumption statements and the Simulate independence statements sit in the Footer_Region under both columns, on the lines after the first line (sources and date at the start, "Not investment advice" at the end). They stay on screen with no button press. No new key and no catalogue edit.
     - Change `apps/trade-checker/ui/trade-app.tsx`, `notes-panel.tsx`, `trade-footer.tsx`, `sim-footer.tsx` and `trade-checker.css` (no `order`, no `-reverse`): the statements leave the Check Card and the Stage and render in the Footer_Region slot of task 9.21. The Stage "Assumptions (M)" Details_Button and its list of rate assumptions stay where they are. Changed in group 9: the button stays in the Stage, and the list of rate assumptions moves directly under it in task 9.43. No advice wording.
     - Tests that must stay green: `ui-charges-footer.test.tsx` (it reads the page text and `.trade-assumptions`), `ui-sim-footer.test.tsx`, the Trade shell test (no storage), the Trade UI stylesheet test.

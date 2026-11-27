@@ -1137,6 +1137,18 @@
         "chatSessionId": "sess_263cae9a-214e-442d-a86b-a2919d59f40f",
         "timestamp": 1795782995585
       }
+    ],
+    "9.32 Place of the long Trade statements": [
+      {
+        "executionId": "f3725a32-088f-4928-a159-7dc2aa18886b",
+        "chatSessionId": "sess_e7d64d6b-e8dc-49e9-ad92-e3af3f43f55e",
+        "timestamp": 1795783686280
+      },
+      {
+        "executionId": "ff0c8845-224e-4b94-bdb6-a86d52146f13",
+        "chatSessionId": "sess_e7d64d6b-e8dc-49e9-ad92-e3af3f43f55e",
+        "timestamp": 1795784153131
+      }
     ]
   }
 }

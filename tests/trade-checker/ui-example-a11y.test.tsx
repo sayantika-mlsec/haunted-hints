@@ -135,8 +135,8 @@ describe("Layout order and accessibility", () => {
       pick(".trade-break-even-section"),
       pick(".trade-edge-section"),
       pick(".trade-learn-section"),
-      pick(".trade-notes"),
       pick(".trade-assumptions"),
+      pick(".trade-notes"),
     ];
     for (let i = 0; i + 1 < sections.length; i += 1) {
       expect(precedes(sections[i], sections[i + 1])).toBe(true);

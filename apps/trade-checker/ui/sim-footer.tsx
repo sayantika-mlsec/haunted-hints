@@ -15,10 +15,12 @@ export function SimFooter({ profile, shown, t }: SimFooterProps): ReactNode {
   const date = checkedOn(profile);
   return (
     <footer className={shown ? "trade-sim-footer" : "trade-sim-footer trade-tab-off"}>
-      <p>{fillTemplate(t("trade.footer.sources"), { sources: sourcesFor(profile).join(", ") })}</p>
-      {date === null ? null : <p>{fillTemplate(t("trade.footer.checked"), { date })}</p>}
+      <div className="trade-sim-footer-line">
+        <p>{fillTemplate(t("trade.footer.sources"), { sources: sourcesFor(profile).join(", ") })}</p>
+        {date === null ? null : <p>{fillTemplate(t("trade.footer.checked"), { date })}</p>}
+        <p>{t("trade.footer.not-advice")}</p>
+      </div>
       <p>{t("trade.sim.footer.assumption")}</p>
-      <p>{t("trade.footer.not-advice")}</p>
     </footer>
   );
 }

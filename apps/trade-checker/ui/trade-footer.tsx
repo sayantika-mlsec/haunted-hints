@@ -8,6 +8,8 @@ export interface TradeFooterProps {
   /** true on the Check tab. Elsewhere the footer stays mounted but hidden. */
   readonly shown: boolean;
   readonly t: (key: string) => string;
+  /** The long statements, shown on the lines after the first line. */
+  readonly statements?: ReactNode;
 }
 
 const INDIA_PROFILES: readonly Profile[] = ["india-stock-delivery", "india-etf-delivery"];
@@ -46,16 +48,19 @@ export function checkedOn(profile: Profile): string | null {
 }
 
 /** The footer line: charge sources, the date the rates were checked, the product, and the not-advice line. */
-export function TradeFooter({ profile, shown, t }: TradeFooterProps): ReactNode {
+export function TradeFooter({ profile, shown, t, statements }: TradeFooterProps): ReactNode {
   const date = checkedOn(profile);
   const notes = notesFor(profile);
   return (
     <footer className={shown ? "trade-footer" : "trade-footer trade-tab-off"}>
-      <p>{fillTemplate(t("trade.footer.sources"), { sources: sourcesFor(profile).join(", ") })}</p>
-      {notes.length === 0 ? null : <p>{fillTemplate(t("trade.footer.model-note"), { notes: notes.join(", ") })}</p>}
-      {date === null ? null : <p>{fillTemplate(t("trade.footer.checked"), { date })}</p>}
-      {INDIA_PROFILES.includes(profile) ? <p>{t("trade.footer.india-product")}</p> : null}
-      <p>{t("trade.footer.not-advice")}</p>
+      <div className="trade-footer-line">
+        <p>{fillTemplate(t("trade.footer.sources"), { sources: sourcesFor(profile).join(", ") })}</p>
+        {notes.length === 0 ? null : <p>{fillTemplate(t("trade.footer.model-note"), { notes: notes.join(", ") })}</p>}
+        {date === null ? null : <p>{fillTemplate(t("trade.footer.checked"), { date })}</p>}
+        {INDIA_PROFILES.includes(profile) ? <p>{t("trade.footer.india-product")}</p> : null}
+        <p>{t("trade.footer.not-advice")}</p>
+      </div>
+      {statements}
     </footer>
   );
 }
