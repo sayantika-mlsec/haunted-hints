@@ -1002,6 +1002,18 @@
         "chatSessionId": "sess_88c87b9d-5daa-44b9-88db-a418313e2b9a",
         "timestamp": 1795770025847
       }
+    ],
+    "9.16 Trade subtitle": [
+      {
+        "executionId": "0bd61eb6-5f0c-4451-b41d-a97916d6a212",
+        "chatSessionId": "sess_926943dc-2ccb-43f0-bd55-48bf92b596ac",
+        "timestamp": 1795771694659
+      },
+      {
+        "executionId": "0bd61eb6-5f0c-4451-b41d-a97916d6a212",
+        "chatSessionId": "sess_926943dc-2ccb-43f0-bd55-48bf92b596ac",
+        "timestamp": 1795771815441
+      }
     ]
   }
 }

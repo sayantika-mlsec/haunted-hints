@@ -598,7 +598,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 60.1-60.12_
 
-  - [ ] 9.16 Trade subtitle
+  - [x] 9.16 Trade subtitle
     - Change `apps/trade-checker/ui/trade-app.tsx`: pass `subtitle`, chosen by the active tab. Change `apps/trade-checker/i18n/en.json` and `bn.json`: new `trade.subtitle.check`, `trade.subtitle.learn` and `trade.subtitle.simulate`. English wording is neutral about taking a trade (for example "Check the costs and risk of one trade"). Bengali entries are Needs_Review_Entries.
     - Tests that must stay green: the Trade key tests, `ui-shell.test.tsx` of Trade (no storage), `ui-tabs.test.tsx`, the Trade UI stylesheet test.
     - Appearance-only tests that may change: none.

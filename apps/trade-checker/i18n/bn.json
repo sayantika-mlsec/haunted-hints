@@ -147,6 +147,18 @@
     "text": "শেখার মোড",
     "review": "needs-review"
   },
+  "trade.subtitle.check": {
+    "text": "একটি ট্রেডের খরচ ও ঝুঁকি যাচাই করুন",
+    "review": "needs-review"
+  },
+  "trade.subtitle.learn": {
+    "text": "খরচ ও ঝুঁকি কীভাবে জমে, ধাপে ধাপে শিখুন",
+    "review": "needs-review"
+  },
+  "trade.subtitle.simulate": {
+    "text": "টানা লোকসান কত লম্বা হতে পারে, দেখুন",
+    "review": "needs-review"
+  },
   "trade.tabs.label": {
     "text": "দেখার বিভাগ",
     "review": "needs-review"
