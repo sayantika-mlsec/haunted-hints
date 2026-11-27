@@ -533,6 +533,17 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 55.1-55.5, 18.6_
 
+  - [x] 9.40 Bigger lantern and a hint box around the current hint only
+    - Change `apps/physics/src/physics.css` only: the rule `.hh-physics-practise .hh-feedback__hint .hh-ghost` goes from 3rem to 4.5rem and keeps that exact selector. The lanterns of the earlier hints keep their size.
+    - In Physics, the box border, background and padding move from the whole `.hh-feedback` region to the current hint `.hh-feedback__hint`, so the earlier hints sit outside and below that box as plain text. The misconception and any other feedback message each keep a box of their own. An empty feedback region shows no border, background or padding.
+    - Add CSS-text cases for the lantern size and for where the box sits.
+    - Tests that must stay green: `header-card-fit-css.test.ts`, the hint stack test, the ghost test, the empty-box test, the Practise panel tests, the Physics theme CSS test.
+    - Appearance-only tests that may change: none.
+    - Hand check for the user: after two wrong answers, only the newest hint is boxed, with a clearly larger lantern.
+    - Depends on 9.30.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 52.1-52.3, 55.1-55.5_
+
   - [ ] 9.31 Assumptions behind one button in the Physics app
     - Settled: the ideal-battery statement stays visible on Predict, Observe and Practise. Every other assumption text of the current problem sits behind one Assumptions_Button, in the document and one press away. The energy problem has no ideal-battery statement, so all its assumption texts sit behind the button. No code stamps an id on shared markup from a layout effect.
     - New `apps/physics/src/stage/assumptions-button.tsx`, built on `Button`, closed on load, `aria-expanded` and `aria-controls`. Change `apps/physics/src/app.tsx`: the open state is `useState` in `PhysicsApp`, not stored; `PhysicsApp` makes one id with React's `useId` and passes it to the button, to the explore slots and to the panel prop; the button is mounted at the top right of the Stage on Predict, Observe and Practise. Change `apps/physics/src/explore/predict-slot.tsx` and `observe-slot.tsx` (app code): one optional prop, default off, folds the constant-resistance note into a block with the given id and the `hidden` attribute while closed; the ideal-battery paragraph renders as today. Both Physics catalogues: new `physics.*` keys (Needs_Review_Entries in Bengali, তুমি). The hiding is the `hidden` attribute on the block, so `physics.css` adds no hiding selector and the two note selectors pinned by `tests/physics/theme-css.test.ts` are not touched. Read the Stage Circuit_Note before editing and fold it the same way if it holds an assumption text.

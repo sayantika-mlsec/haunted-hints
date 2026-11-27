@@ -194,6 +194,19 @@
 .hh-physics-practise .hh-feedback:not(:empty) {
   display: flex;
   flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+/* The box sits on the current hint, the misconception and the message, each on its own.
+   The earlier hints stay outside, below the hint box, as plain text. */
+.hh-physics-practise .hh-feedback__hint,
+.hh-physics-practise .hh-feedback__misconception,
+.hh-physics-practise .hh-feedback__message {
+  padding: var(--hh-space-unit);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  background: var(--hh-color-background);
 }
 .hh-physics-practise .hh-feedback__misconception {
   order: 1;
@@ -231,8 +244,8 @@
 }
 /* Larger lantern: the current hint only. The earlier hints keep the small lantern of theme.css. */
 .hh-physics-practise .hh-feedback__hint .hh-ghost {
-  width: 3rem;
-  height: 3rem;
+  width: 4.5rem;
+  height: 4.5rem;
   vertical-align: top;
 }
 .hh-physics-practise .hh-feedback__message {

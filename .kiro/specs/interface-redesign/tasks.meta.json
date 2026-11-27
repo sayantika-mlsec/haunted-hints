@@ -954,6 +954,18 @@
         "chatSessionId": "sess_8bea13a4-458c-48da-a708-19491851458a",
         "timestamp": 1795765535795
       }
+    ],
+    "9.40 Bigger lantern and a hint box around the current hint only": [
+      {
+        "executionId": "b1a627c7-af28-4afb-9192-4294d4cd12fb",
+        "chatSessionId": "sess_575f1af5-56ed-4945-bc6f-00fa7ed28665",
+        "timestamp": 1795765870672
+      },
+      {
+        "executionId": "b1a627c7-af28-4afb-9192-4294d4cd12fb",
+        "chatSessionId": "sess_575f1af5-56ed-4945-bc6f-00fa7ed28665",
+        "timestamp": 1795766063655
+      }
     ]
   }
 }
