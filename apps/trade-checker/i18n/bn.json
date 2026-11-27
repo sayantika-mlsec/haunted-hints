@@ -172,7 +172,7 @@
     "review": "needs-review"
   },
   "trade.tabs.simulate": {
-    "text": "টানা লোকসানের অনুকরণ",
+    "text": "টানা লোকসানের সিমুলেশন",
     "review": "needs-review"
   },
   "trade.shell.stage-label": {
@@ -980,7 +980,7 @@
     "review": "needs-review"
   },
   "trade.app.section.simulator": {
-    "text": "টানা ক্ষতির সিমুলেটর",
+    "text": "টানা লোকসানের সিমুলেশন",
     "review": "needs-review"
   },
   "trade.sim.intro": {
@@ -1144,7 +1144,7 @@
     "review": "needs-review"
   },
   "trade.sim.footer.assumption": {
-    "text": "ধরা হয়েছে প্রতিটি ট্রেড স্বাধীন এবং জেতার হার কখনো বদলায় না। আসল ক্ষতি পরপর জমে যেতে পারে, তাই আসল টানা ক্ষতি আরও লম্বা হতে পারে।",
+    "text": "ধরা হয়েছে প্রতিটি ট্রেড স্বাধীন এবং জেতার হার কখনো বদলায় না। আসল ক্ষতি কাছাকাছি সময়ে বারবার আসতে পারে, তাই আসল টানা ক্ষতি আরও লম্বা হতে পারে।",
     "review": "needs-review"
   }
 }

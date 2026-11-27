@@ -694,7 +694,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 59.1-59.6, 27.3, 31.1_
 
-  - [ ] 9.33 Bengali wording for review (catalogue edit)
+  - [x] 9.33 Bengali wording for review (catalogue edit)
     - Change `apps/trade-checker/i18n/bn.json` with the editor tool only (UTF-8, no byte-order mark, no scripted or regular-expression write), writing each entry as `{ text, review: "needs-review" }`, addressing the reader as আপনি where it addresses the reader:
       - `trade.tabs.simulate` and `trade.app.section.simulator`: both become "টানা লোকসানের সিমুলেশন" (today "টানা লোকসানের অনুকরণ" and "টানা ক্ষতির সিমুলেটর").
       - `trade.sim.footer.assumption`: replace the phrase "জমে যেতে পারে" (for "can cluster") with "কাছাকাছি সময়ে বারবার আসতে পারে". The sentence keeps the meaning that real losses can come together, so real streaks can be longer.
