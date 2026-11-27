@@ -57,6 +57,13 @@ export function Shell({ title, subtitle, nav, toggles, stage, card, stageLabel, 
       </main>
       {footer ? <div className="hh-shell__footer">{footer}</div> : null}
       <div className={house ? "hh-scene hh-scene--house" : "hh-scene"} aria-hidden="true" />
+      {/* Decorative bats: out of flow, after the strip, each bat its own empty element. */}
+      <div className="hh-bats" aria-hidden="true">
+        <div className="hh-bat hh-bat--1" />
+        <div className="hh-bat hh-bat--2" />
+        <div className="hh-bat hh-bat--3" />
+        <div className="hh-bat hh-bat--4" />
+      </div>
     </div>
   );
 }

@@ -128,7 +128,7 @@ describe("backdrop images contrast", () => {
   });
 });
 
-// Bats: the .hh-root::after rule.
+// Bats: the .hh-bat--N rules in skeleton/shell.css.
 //
 // Hand-worked example, bat #8a63c7 (138, 99, 199) at 0.4 over #1a1423 (26, 20, 35):
 //   blend R = 26 * 0.6 + 138 * 0.4 = 70.8
@@ -140,13 +140,15 @@ describe("backdrop images contrast", () => {
 //   against the page: (0.04684 + 0.05) / (0.008413 + 0.05) = 1.66, which is above 1.5
 const MIN_VISIBLE = 1.5;
 
-const batRule = cssBlocks(raw).find((b) => b.selector === ".hh-root::after");
+const shellRaw = readTextFile("../skeleton/shell.css", import.meta.url);
+const batRules = cssBlocks(shellRaw).filter((b) => b.media === null && /^\.hh-bat--\d+$/.test(b.selector));
 
 function batImages(): string[] {
-  if (batRule === undefined) return [];
   const images: string[] = [];
-  for (const m of batRule.body.matchAll(/url\(\s*"data:image\/svg\+xml,([^"]*)"\s*\)/g)) {
-    images.push(decodeURIComponent(m[1]));
+  for (const rule of batRules) {
+    for (const m of rule.body.matchAll(/url\(\s*"data:image\/svg\+xml,([^"]*)"\s*\)/g)) {
+      images.push(decodeURIComponent(m[1]));
+    }
   }
   return images;
 }
@@ -154,8 +156,8 @@ function batImages(): string[] {
 describe("bat images contrast", () => {
   const images = batImages();
 
-  it("finds the .hh-root::after rule and its images", () => {
-    expect(batRule).toBeDefined();
+  it("finds the bat rules in shell.css and their images", () => {
+    expect(batRules.length).toBeGreaterThanOrEqual(3);
     expect(images.length).toBeGreaterThan(0);
   });
 

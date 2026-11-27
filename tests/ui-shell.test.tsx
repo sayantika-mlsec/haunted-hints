@@ -75,12 +75,24 @@ describe("Shell", () => {
       <Shell title="T" stage="S" card="C" stageLabel="a" cardLabel="b" footer={<footer>F</footer>} />,
     );
     const root = container.querySelector(".hh-shell");
-    // Children in order: header, main (body), footer slot, scene strip.
+    // Children in order: header, main (body), footer slot, scene strip, bats container (out of flow).
     const kids = Array.from(root?.children ?? []);
-    expect(kids.map((el) => el.tagName)).toEqual(["HEADER", "MAIN", "DIV", "DIV"]);
+    expect(kids.map((el) => el.tagName)).toEqual(["HEADER", "MAIN", "DIV", "DIV", "DIV"]);
     expect(kids[2]?.className).toBe("hh-shell__footer");
     expect(kids[2]?.textContent).toBe("F");
     expect(kids[3]?.className).toContain("hh-scene");
+    expect(kids[4]?.className).toBe("hh-bats");
+  });
+
+  test("the bats container is decorative, holds no text and sits outside the scene strip", () => {
+    const { container } = render(<Shell title="T" stage="S" card="C" stageLabel="a" cardLabel="b" />);
+    const bats = container.querySelector(".hh-bats");
+    expect(bats?.getAttribute("aria-hidden")).toBe("true");
+    expect(bats?.textContent).toBe("");
+    expect(bats?.querySelector("button, a, input, select, textarea, [tabindex]")).toBeNull();
+    expect(bats?.querySelectorAll(".hh-bat").length).toBeGreaterThanOrEqual(3);
+    expect(container.querySelector(".hh-scene")?.contains(bats ?? null)).toBe(false);
+    expect(bats?.closest(".hh-scene")).toBeNull();
   });
 
 });

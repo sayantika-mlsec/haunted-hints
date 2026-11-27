@@ -308,6 +308,52 @@
   }
 }
 
+/* Bats: four separate decorative elements in a fixed box over the whole window.
+   The box sets the stacking order. It sits above the Header, the Body and the Scene_Strip.
+   It ignores the pointer, so no click is blocked. No single bat rule sets a z-index. */
+.hh-bats {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.hh-bat {
+  position: absolute;
+  width: 3rem;
+  height: 1.5rem;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.hh-bat--1 {
+  top: 8vh;
+  left: 10vw;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M30 8L33 4L34 10Q40 6 48 4Q58 6 60 14Q54 12 50 16Q46 12 42 16Q38 14 34 16L30 24L26 16Q22 14 18 16Q14 12 10 16Q6 12 0 14Q2 6 12 4Q20 6 26 10L27 4Z' fill='%238a63c7' fill-opacity='0.4'/%3E%3C/svg%3E");
+}
+.hh-bat--2 {
+  top: 28vh;
+  left: 70vw;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M30 8L33 4L34 10Q40 6 48 4Q58 6 60 14Q54 12 50 16Q46 12 42 16Q38 14 34 16L30 24L26 16Q22 14 18 16Q14 12 10 16Q6 12 0 14Q2 6 12 4Q20 6 26 10L27 4Z' fill='%238a63c7' fill-opacity='0.4'/%3E%3C/svg%3E");
+}
+.hh-bat--3 {
+  top: 55vh;
+  left: 30vw;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M30 8L33 4L34 10Q40 6 48 4Q58 6 60 14Q54 12 50 16Q46 12 42 16Q38 14 34 16L30 24L26 16Q22 14 18 16Q14 12 10 16Q6 12 0 14Q2 6 12 4Q20 6 26 10L27 4Z' fill='%238a63c7' fill-opacity='0.4'/%3E%3C/svg%3E");
+}
+.hh-bat--4 {
+  top: 78vh;
+  left: 85vw;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M30 8L33 4L34 10Q40 6 48 4Q58 6 60 14Q54 12 50 16Q46 12 42 16Q38 14 34 16L30 24L26 16Q22 14 18 16Q14 12 10 16Q6 12 0 14Q2 6 12 4Q20 6 26 10L27 4Z' fill='%238a63c7' fill-opacity='0.4'/%3E%3C/svg%3E");
+}
+
+/* Reduced motion: the bats box drops below the Body, so the bats sit behind the content. */
+@media (prefers-reduced-motion: reduce) {
+  .hh-bats {
+    z-index: 0;
+  }
+}
+
 /* Lantern flame flicker: one dip per 0.5s cycle (2 flashes a second), 4 cycles, so it ends by itself after 2s. */
 .hh-ghost {
   animation: hh-lantern-flicker 0.5s ease-in-out 4;

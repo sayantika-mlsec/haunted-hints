@@ -150,13 +150,13 @@ describe("theme.css static rules", () => {
     expect(o1).toBeLessThan(o2);
     expect(o2).toBeLessThan(o3);
   });
-  it("has a prefers-reduced-motion block", () => {
+  it("has no prefers-reduced-motion block (the bats block moved to shell.css)", () => {
     const reduced = blocks.filter((b) => b.media !== null && /prefers-reduced-motion/i.test(b.media));
-    expect(reduced.length).toBeGreaterThan(0);
+    expect(reduced.length).toBe(0);
   });
 
-  it("has exactly one @keyframes rule", () => {
-    expect(css.match(/@keyframes\b/gi)?.length).toBe(1);
+  it("has no @keyframes rule (the bat keyframes left theme.css)", () => {
+    expect(css.match(/@keyframes\b/gi)?.length ?? 0).toBe(0);
   });
 
   it("has no text, links or scripts inside the decoded images", () => {
