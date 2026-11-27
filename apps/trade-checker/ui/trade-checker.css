@@ -626,6 +626,71 @@
   }
 }
 
+/*
+ * Checks list columns: name, "value / limit", pass or fail mark.
+ * The list defines the tracks. Only the name track takes the free width; the value and mark tracks are max-content.
+ * Each row is a subgrid over all the tracks, so every row lines up with the others.
+ */
+.trade-checks-list {
+  --hh-checks-columns: minmax(0, 1fr) max-content max-content;
+  display: grid;
+  grid-template-columns: var(--hh-checks-columns);
+  column-gap: var(--hh-space-unit);
+}
+.trade-check {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: 0;
+  align-items: baseline;
+}
+.trade-check > .trade-check-name {
+  grid-column: 1;
+  grid-row: 1;
+}
+.trade-check > .trade-check-value {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.trade-check > .trade-check-mark {
+  grid-column: 3;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hh-space-unit);
+  white-space: nowrap;
+}
+/* The mark text and its glyph take the state colour. The glyph draws with currentColor, which is set here. */
+.trade-check-mark.trade-check-pass {
+  color: var(--hh-color-correct);
+}
+.trade-check-mark.trade-check-fail {
+  color: var(--hh-color-wrong);
+}
+/* The glyph is an empty aria-hidden span. Pass is a tick (two borders, turned). Fail is a cross (two gradient bars). */
+.trade-check-glyph {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+}
+.trade-check-mark.trade-check-pass > .trade-check-glyph {
+  width: 0.5em;
+  height: 0.9em;
+  border-right: 0.15em solid currentColor;
+  border-bottom: 0.15em solid currentColor;
+  transform: rotate(45deg);
+}
+.trade-check-mark.trade-check-fail > .trade-check-glyph {
+  background:
+    linear-gradient(45deg, transparent 43%, currentColor 43%, currentColor 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, currentColor 43%, currentColor 57%, transparent 57%);
+}
+
 /* Simulate verdict: one line, then a row of small stones, one per loss in the typical streak. */
 .trade-sim-verdict {
   margin: 0 0 var(--hh-space-unit);

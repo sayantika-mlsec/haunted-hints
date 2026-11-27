@@ -47,6 +47,7 @@ export function ChecksList({ warnings, fmt, stopTooTight = false, t }: ChecksLis
               })}
             </span>{" "}
             <span className={`trade-check-mark trade-check-${warning.fired ? "fail" : "pass"}`}>
+              <span className="trade-check-glyph" aria-hidden="true" />
               {t(warning.fired ? "trade.checks.fail" : "trade.checks.pass")}
             </span>
           </li>

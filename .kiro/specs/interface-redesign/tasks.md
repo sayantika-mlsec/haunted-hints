@@ -751,15 +751,19 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 73.1-73.10_
 
-  - [ ] 9.47 Checks list aligned columns and mark glyph
+  - [x] 9.47 Checks list aligned columns and mark glyph
     - Change `apps/trade-checker/ui/checks-list.tsx`: add one empty `span` with class `trade-check-glyph` and `aria-hidden="true"` inside the existing mark span. Keep the `{" "}` spaces and the visible text, so row `textContent` ("Position size 30.00% / 50.00% Pass") and the exact class string `trade-check trade-check-<id>` stay. No other element gets a class that starts `trade-check-name`. Change `apps/trade-checker/ui/trade-checker.css`: three aligned columns (name, "value / limit" right-aligned with tabular digits, mark); the glyph is drawn by CSS in the empty span, a check for pass and a cross for fail, different in form. Requirement 60 criteria 1, 2 and 6 apply: the state shows by shape and text, not colour alone.
     - New tests: each row has one empty `aria-hidden` glyph span; the visible mark text stays Pass or Fail; the row `textContent` and class string are unchanged; a CSS-text check for the column template, the alignment and the two different glyph shapes.
     - Tests that must stay green, unchanged: `ui-checks-list.test.tsx`. If it fails, stop and report the assertion (an accessible-name or exact-text test). Also `ui-verdict.test.tsx` and the Trade UI stylesheet test.
     - Appearance-only tests that may change: none.
     - Hand check for the user: the pass and fail marks differ in shape at laptop width and 360px.
+    - Hand check FAILED: at a narrow width each Pass/Fail mark dropped onto its own line under the name, because a narrow-width container query moved the mark to a second row. Task reopened.
+    - Fix (CSS only, `trade-checker.css`): the container query and its two-track template are removed. Every row shows name, "value / limit" and mark on one line, in that order, at laptop width and at 360px. Tracks are `minmax(0, 1fr) max-content max-content`: only the name track takes the free width and may wrap its text. The subgrid alignment, no fixed track widths and the right-aligned, nowrap, tabular-nums value stay. Requirement 74 criterion 9 and design item 74 amended.
+    - Colour change (CSS only): the mark text and glyph are coloured `var(--hh-color-wrong)` for Fail and `var(--hh-color-correct)` for Pass; the glyph borders and gradients use `currentColor` set from those variables. The tick and cross shapes and the words stay, so colour only adds to shape and text. No new colour value; name and "value / limit" colour unchanged. Requirement 74 criteria 10 and 11 and design item 74 amended.
+    - Test `tests/trade-checker/ui-checks-list-glyph.test.tsx` (the only test that changes) now asserts no narrow-width rule moves the mark, the three tracks, the mark colour variables and no new colour literal in the checks block. Hand-worked: row "Position size / 30.00% / 50.00% / Pass" fills name, value and mark on one line.
     - Depends on 9.46.
     - Close: full suite green, typecheck clean.
-    - _Requirements: 74.1-74.8, 60.1, 60.2, 60.6_
+    - _Requirements: 74.1-74.11, 60.1, 60.2, 60.6_
 
   - [ ] 9.48 Assumptions button width
     - First step: find and state the cause of the width difference between the "Assumptions (M)" button and the "Your trade" fieldset, checking the candidates of the design in order: `.trade-details-button { width: 100% }` against the outer width of the fieldset; the default `min-inline-size` of a fieldset; the `.hh-shell :is(button…)` tap-size rule; the border and padding of the shared `Button`. State the cause in the report.

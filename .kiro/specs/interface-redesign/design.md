@@ -592,6 +592,7 @@ Every statement here comes from reading the code and the CSS at a laptop width o
 **74: checks list columns and marks.**
 - `checks-list.tsx` adds one empty `span` with class `trade-check-glyph` and `aria-hidden="true"` inside the existing mark span. The `{" "}` spaces and the visible text stay, so row `textContent` ("Position size 30.00% / 50.00% Pass") and the class string `trade-check trade-check-<id>` stay as `ui-checks-list.test.tsx` pins them.
 - CSS in `trade-checker.css`: three aligned columns (name, "value / limit" right-aligned with tabular digits, mark). The glyph is a check for pass and a cross for fail, drawn by CSS in the empty span, so the two shapes differ in form. The state is carried by the glyph shape and the text, and colour only adds to it. Requirement 60 criteria 1, 2 and 6 apply.
+- Changed after hand check: the three columns stay on one line at every width, with tracks `minmax(0, 1fr) max-content max-content`. Only the name wraps. There is no narrow-width rule, no container query and no second template. The mark (text and glyph) is coloured `var(--hh-color-wrong)` for Fail and `var(--hh-color-correct)` for Pass; the glyph draws with `currentColor`. No new colour value is added, and the name and value colours stay. Colour only adds to the shape and the text.
 - Stay green: `ui-checks-list.test.tsx`. New tests: one empty `aria-hidden` glyph span in each row, unchanged `textContent` and class string, and different pass and fail shapes in the CSS.
 
 **75: Assumptions button width.**

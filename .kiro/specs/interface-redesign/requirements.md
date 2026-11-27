@@ -1162,6 +1162,9 @@ The findings of this part come from reading the code at a laptop width of 1440px
 6. THE `textContent` of each row and the class string `trade-check trade-check-<id>` SHALL stay exactly as they are today.
 7. THE accessible name of each row SHALL hold no glyph character.
 8. THE test suite SHALL check that each row has one empty `aria-hidden` glyph span, that the row `textContent` and class string are unchanged, and that the CSS draws a different shape for pass and for fail.
+9. THE three columns (name, "value / limit", mark) SHALL stay on one line in every row at every width, including 360px. Only the name column takes the free width (`minmax(0, 1fr)`) and MAY wrap its text; the other two columns are `max-content`. No narrow-width rule or container query SHALL move the mark to another line, and the Checks list SHALL have no second track template.
+10. THE mark text and its glyph SHALL be coloured with `var(--hh-color-wrong)` for Fail and `var(--hh-color-correct)` for Pass, and the glyph SHALL draw with `currentColor` taken from that variable. The Checks list block SHALL add no new colour value. The name and "value / limit" text colour SHALL stay as it is. Colour only adds to the shape and the text (criterion 4).
+11. THE test suite SHALL check in the CSS text that no narrow-width rule moves the mark, the three tracks, the mark colour variables, and that the Checks list block holds no colour literal.
 
 ### Requirement 75: Assumptions button width
 
