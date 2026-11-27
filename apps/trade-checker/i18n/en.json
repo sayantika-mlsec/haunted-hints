@@ -138,6 +138,7 @@
   "trade.verdict.name.reward-multiple": "Reward after costs",
   "trade.verdict.name.size-of-account": "Position size",
   "trade.verdict.name.cost-of-risk": "Costs vs 1R",
+  "trade.tiles.title": "Trade figures",
   "trade.tile.shares": "Shares to buy",
   "trade.tile.position-value": "Position value:",
   "trade.tile.risk": "Risk (1R)",

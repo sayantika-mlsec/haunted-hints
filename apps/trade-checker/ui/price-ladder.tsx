@@ -40,7 +40,7 @@ export function PriceLadder({ position, breakEven, buyPrice, target, stop, curre
   rungs.sort((a, b) => b.price - a.price);
   return (
     <section className="trade-ladder">
-      <h3 className="trade-ladder-title">{t("trade.ladder.title")}</h3>
+      <h2 className="trade-ladder-title">{t("trade.ladder.title")}</h2>
       <ol className="trade-ladder-list">
         {rungs.map((rung) => (
           <li key={rung.id} className={`trade-ladder-rung trade-ladder-${rung.id}`}>

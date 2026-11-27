@@ -53,7 +53,9 @@ export function Tiles({ position, breakEven, buyPrice, currencySymbol, fmt, stop
         ? breakEvenText
         : fmt(breakEven.price - buyPrice, 2);
   return (
-    <ul className="trade-tiles">
+    <>
+      <h2 className="trade-tiles-title">{t("trade.tiles.title")}</h2>
+      <ul className="trade-tiles">
       <li className="trade-tile trade-tile-shares">
         <h3 className="trade-tile-title">{t("trade.tile.shares")}</h3>
         <p className="trade-tile-value">
@@ -98,6 +100,7 @@ export function Tiles({ position, breakEven, buyPrice, currencySymbol, fmt, stop
           <p className="trade-tile-note">{t("trade.tile.break-even-none")}</p>
         )}
       </li>
-    </ul>
+      </ul>
+    </>
   );
 }

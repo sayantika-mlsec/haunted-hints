@@ -35,7 +35,7 @@ export function ChecksList({ warnings, fmt, stopTooTight = false, t }: ChecksLis
     .sort((a, b) => WARNING_IDS.indexOf(a.id) - WARNING_IDS.indexOf(b.id));
   return (
     <section className="trade-checks">
-      <h3 className="trade-checks-title">{t("trade.checks.title")}</h3>
+      <h2 className="trade-checks-title">{t("trade.checks.title")}</h2>
       <ul className="trade-checks-list">
         {shown.map((warning) => (
           <li key={warning.id} className={`trade-check trade-check-${warning.id}`}>

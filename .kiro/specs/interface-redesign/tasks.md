@@ -606,7 +606,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 43.5, 32.1-32.6, 42.5_
 
-  - [ ] 9.18 Headings for tiles, price ladder and checks
+  - [x] 9.18 Headings for tiles, price ladder and checks
     - Change `apps/trade-checker/ui/tiles.tsx` (a new `h2` above the tiles from the one new key `trade.tiles.title`), `price-ladder.tsx` and `checks-list.tsx` (their existing `h3` titles, "Price levels" and "Checks", become `h2` in the same elements, keeping their classes and existing keys, so no heading text is duplicated), and `apps/trade-checker/i18n/en.json` and `bn.json` (the one new key; Bengali is a Needs_Review_Entry, আপনি). The four tile titles stay `h3` under the tiles `h2`.
     - New test: the heading order of the Check tab skips no level.
     - Tests that must stay green: the tiles, ladder and checks tests, the Trade key tests. If one reads the old heading level and fails, stop and report; that is an accessible-structure test.

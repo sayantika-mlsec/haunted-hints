@@ -555,6 +555,10 @@
     "text": "খরচ বনাম 1R",
     "review": "needs-review"
   },
+  "trade.tiles.title": {
+    "text": "আপনার ট্রেডের হিসাব",
+    "review": "needs-review"
+  },
   "trade.tile.shares": {
     "text": "কেনার শেয়ার",
     "review": "needs-review"
