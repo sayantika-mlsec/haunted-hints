@@ -990,6 +990,18 @@
         "chatSessionId": "sess_a9edbbf9-9af9-4b25-91e7-fc30c389f19e",
         "timestamp": 1795769627889
       }
+    ],
+    "9.17 Decorative glyphs hidden from assistive technology (Trade and Physics)": [
+      {
+        "executionId": "12b3acdc-20d5-4038-a7f6-f3eaeb5c3808",
+        "chatSessionId": "sess_88c87b9d-5daa-44b9-88db-a418313e2b9a",
+        "timestamp": 1795769762995
+      },
+      {
+        "executionId": "12b3acdc-20d5-4038-a7f6-f3eaeb5c3808",
+        "chatSessionId": "sess_88c87b9d-5daa-44b9-88db-a418313e2b9a",
+        "timestamp": 1795770025847
+      }
     ]
   }
 }

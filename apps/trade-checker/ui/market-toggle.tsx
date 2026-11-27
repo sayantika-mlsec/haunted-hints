@@ -37,7 +37,8 @@ function control(
         props.onSelect(target);
       }}
     >
-      {selected ? "✓ " + label : label}
+      {selected ? <span aria-hidden="true">{"✓ "}</span> : null}
+      {label}
     </Button>
   );
 }

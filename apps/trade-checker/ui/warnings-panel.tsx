@@ -32,12 +32,14 @@ export function WarningsPanel({ warnings, fmt, stopTooTight = false, t }: Warnin
         <ul className="trade-tombstones">
           {fired.map((warning, index) => (
             <li key={warning.id} className="trade-tombstone">
+              <span className="trade-tombstone-mark" aria-hidden="true" />
               {fillTemplate(t("trade.warning." + warning.id), {
                 observed: fmt(warning.observed, 2),
                 threshold: displayNumber(warning.threshold, 2),
               })}
               {" "}
-              <span className={"trade-tombstone-name trade-shape-" + warning.id}>
+              <span className="trade-tombstone-name">
+                <span className={"trade-shape trade-shape-" + warning.id} aria-hidden="true" />
                 {t("trade.verdict.name." + warning.id)}
               </span>
               {index === 0 ? (

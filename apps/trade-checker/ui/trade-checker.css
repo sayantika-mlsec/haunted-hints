@@ -153,8 +153,9 @@
   overflow-wrap: anywhere;
   text-align: center;
 }
-.trade-tombstone::before {
-  content: "\2020";
+/* The dagger is drawn by an aria-hidden span on a warning stone, and by generated content with an empty alternative text on a Simulate stone. */
+.trade-tombstone-mark,
+.trade-sim-stones .trade-tombstone::before {
   position: absolute;
   top: calc(var(--hh-space-unit) * 2);
   left: 50%;
@@ -162,6 +163,12 @@
   font-size: 3rem;
   line-height: 1;
   color: var(--hh-color-primary);
+}
+.trade-tombstone-mark::before {
+  content: "\2020";
+}
+.trade-sim-stones .trade-tombstone::before {
+  content: "\2020" / "";
 }
 .trade-tombstone::after {
   content: "";
@@ -200,7 +207,7 @@
 }
 
 /* One shape mark per warning, so the stones differ by shape as well as by text. */
-.trade-tombstone-name::before {
+.trade-shape {
   margin-inline-end: var(--hh-space-unit);
 }
 .trade-shape-risk-of-account::before {
@@ -295,11 +302,11 @@
   text-align: start;
 }
 
-.trade-details-button::after {
+.trade-details-arrow::before {
   content: " \25B8";
 }
 
-.trade-details-button[aria-expanded="true"]::after {
+.trade-details-button[aria-expanded="true"] .trade-details-arrow::before {
   content: " \25BE";
 }
 

@@ -16,6 +16,7 @@ export function DetailsButton({ label, open, controls, onToggle }: DetailsButton
   return (
     <Button variant="secondary" className="trade-details-button" aria-expanded={open} aria-controls={controls} onClick={onToggle}>
       {label}
+      <span className="trade-details-arrow" aria-hidden="true" />
     </Button>
   );
 }
