@@ -101,6 +101,11 @@ These decisions are settled. The requirements below state each one as a firm rul
 - **Streak_Loss_Line**: The line that states that the loss over a bad-luck streak is more than the whole account.
 - **Settled_Decision**: A choice that the group 9 introduction note lists under "Decisions" and that the requirements state as a firm rule.
 - **Below_Region**: The optional full-width `div` of the Shell between the Body and the footer region. It holds app content given through a slot, and the Shell omits it when no content is given.
+- **Group_10**: The visual-match work of Requirements 83 to 119.
+- **Mockup_Sources**: The three files `design-ref/physics-practise.html`, `design-ref/trade-check.html` and `design-ref/trade-simulate.html`, and the matching Reference_Images. They are the source for colours, sizes, spacing and artwork.
+- **Current_Screenshots**: The images in `design-ref/current`. They show the app as it looks today and are never a target.
+- **Mockup_Value**: A colour, size, spacing or shape that a Mockup_Source states for an item. Sizes in px are written in CSS as rem at 16px to the rem.
+- **Tile**: One of the boxes that show a label, a large figure and a note, on the Check_Tab and on the Simulate_Tab.
 
 ## Requirements
 
@@ -173,7 +178,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 3. THE Redesign SHALL keep a contrast ratio of at least 4.5 to 1 for the pumpkin orange used as text against the background and against the panel colour.
 4. THE Redesign SHALL keep a contrast ratio of at least 4.5 to 1 between the text of a filled orange button and the orange fill.
 5. THE Redesign SHALL keep a contrast ratio of at least 4.5 to 1 for the correct colour and for the wrong colour used as text against the panel colour.
-6. THE Redesign SHALL keep a contrast ratio of at least 3 to 1 for borders, focus rings and graphic parts that carry information, against the colour behind them.
+6. THE Redesign SHALL keep a contrast ratio of at least 3 to 1 for borders, focus rings and graphic parts that carry information, against the colour behind them. Changed in group 10: borders and graphic parts that carry information keep 3 to 1, and the control border (inputs, selects, buttons, toggles) uses `#706390`, which gives 3.5 to 1 on the field, 3.2 to 1 on the panel, 3.4 to 1 on `#17112a` and 3.7 to 1 on the stage panel. Panel borders (`#2f2547`) and stage borders (`#2a2140`) keep the mockup values, are decoration and not information, and are not held to 3 to 1, because every state they sit beside is also shown by text, shape or position.
 7. THE Redesign SHALL show every state that colour marks (correct, wrong, lit, dark, open, closed, active tab, active language) with a text, a shape or an icon change as well as a colour change.
 8. THE Redesign SHALL add a new contrast test file for the correct colour and the wrong colour, which computes each ratio of criterion 5 from the six-digit hexadecimal values with the WCAG 2.x formula and includes one hand-worked example in a comment.
 9. THE existing contrast tests for the existing palette SHALL stay unchanged and SHALL keep covering criteria 1 to 4.
@@ -282,7 +287,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 2. THE Scene_Strip SHALL draw dead trees, tilted gravestones, an iron fence, glowing pumpkins and drifting fog.
 3. WHERE the app is the Physics_App, THE Scene_Strip SHALL also draw a haunted house with lit windows.
 4. THE Scene_Strip SHALL draw its parts as original flat-colour SVG data images on empty elements, and SHALL draw each pumpkin with the existing `hh-pumpkin` class at a larger size and not with a second pumpkin drawing. Changed in group 9: the flat-colour limit is relaxed for the Scene_Strip images (Requirement 47), and the Scene_Strip is richer and pinned to the bottom edge (Requirement 46).
-5. THE Scene_Strip SHALL keep the existing mist as its static fog base, and THE drifting fog SHALL be an added moving layer.
+5. THE Scene_Strip SHALL keep the existing mist as its static fog base, and THE drifting fog SHALL be an added moving layer. Changed in group 10: the existing wave mist (the third image of the backdrop rule in `theme.css`) is removed, and the two ground-mist layers of Requirement 92 replace it.
 6. THE Scene_Strip SHALL be hidden from assistive technology, SHALL hold no text and SHALL ignore pointer events.
 7. WHEN the window is resized, THE Scene_Strip SHALL stay along the bottom edge.
 
@@ -1291,3 +1296,533 @@ The findings of this part come from reading the code at a laptop width of 1440px
 6. THE change SHALL edit only `apps/trade-checker/ui/trade-checker.css`, on the `.trade-tabs` rule: `width: fit-content; max-width: 100%; box-sizing: border-box;`. `skeleton/shell.css` SHALL NOT be edited. THE change SHALL add new test files, and SHALL change no existing test except the one Appearance_Only_Test exception named in Requirement 69 criterion 4 (`tests/ui-shell-css.test.ts`, `.trade-tabs` `width` and `max-width` in the wrapping test), no Catalogue entry, no palette value, no `order` rule and no `-reverse` direction. IF an existing test must change, THEN THE Implementer SHALL stop and report it (Requirement 2 criterion 1).
 7. THE test suite SHALL add CSS-text tests with hand-worked comments that check the three declarations on `.trade-tabs`, and that `skeleton/shell.css` is unchanged in `.hh-shell__nav`. Example: three tabs 6rem, 5rem and 9rem wide, two gaps of 0.5rem, padding 0.25rem on two sides, border 1px on two sides. The bar is 20rem + 1rem + 0.5rem + 2px, not the 40rem of the nav.
 8. THE hand check SHALL confirm at 360px and at tablet width, in English and in Bengali, and at 1440px, that the bar ends at its last tab. This is not verifiable without running the app.
+
+### Group 10 introduction note: visual match to the mockups
+
+Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of three screens (Physics Practise, Trade Check, Trade Simulate) close to the Mockup_Sources. It changes layout and look only. Each requirement holds one concern, in this order: shared look (83 to 91), shared scenery (92 to 97), Physics Practise (98 to 107), Trade Check (108 to 113), Trade Simulate (114 to 117). Requirement 118 is withdrawn and is not built. A task for one requirement can stop after that requirement and leave a working app.
+
+**Evidence limit.** The criteria come from reading the Mockup_Sources, the code and the Current_Screenshots. The running apps were not compared pixel by pixel, so every criterion that depends on how the page looks carries a CSS-text or markup test or a hand check item.
+
+**Settled decisions that override the Mockup_Sources.**
+
+- Group 10 adds no feature, no number, no text and no logic. The Mockup_Sources show an account-over-time chart, deepest-drop tiles, a Runs input, R figures for win and loss size, a "Half the runs" line, an advice sentence in the verdict body, a right-pushed "Not investment advice" and the Level_Chart price drawing. None of these is built. Requirements 28, 29, 30, 42 and 81 stay in force.
+- Every current control keeps its element and its type. Unselected tabs stay outlined. The words Pass and Fail stay.
+- "Not investment advice" follows the other footer lines (Requirement 81).
+- The current four bats stay (Requirements 15 and 48). The Mockup_Sources show five bats that flap.
+- Both languages, the 360px layout, Reduced_Motion and the contrast rules of Requirement 5 stay.
+- Text in the Mockup_Sources that the apps do not show today is not added.
+- The user decided to skip the price level chart. The current price ladder (Requirement 73) and its tests stay as they are.
+- Panel borders and stage borders keep the mockup values and are decoration, not information (see Requirement 5 criterion 6 and Requirement 85 criterion 4).
+
+**Open items.** Criteria that override an earlier requirement say so in their own text, so that each can be removed on its own: Requirement 85 criterion 5, Requirement 86 criterion 3 (the page glow only), Requirement 96 criterion 5 and Requirement 103 criterion 5 (the Physics Practise Card only). Changed in group 10: Requirement 4 criteria 1, 8 and 10, Requirement 5 criterion 6, Requirement 13 criteria 4 and 5, Requirement 18 criterion 2, Requirement 40 criterion 4 and Requirement 46 criterion 5 are altered only by the criteria named here.
+
+### Group 10, shared look
+
+### Requirement 83: Limits of group 10
+
+**User Story:** As a maintainer, I want group 10 limited to look and layout, so that the maths, the text and the controls stay as they are.
+
+#### Acceptance Criteria
+
+1. THE Group_10 work SHALL change layout and look only, and SHALL add no feature, no number, no sentence and no logic.
+2. THE Group_10 work SHALL keep every current control as the same element with the same type.
+3. THE Group_10 work SHALL write every size in rem, em or a Theme_Token, using 16px to the rem for each Mockup_Value given in px.
+4. THE Group_10 work SHALL write every colour as a `var(--hh-...)` reference outside the rule that defines the Theme_Tokens, and SHALL add no inline `style` attribute.
+5. THE Group_10 work SHALL treat the Current_Screenshots as a record of today and never as a target.
+6. THE Group_10 work SHALL change no file under `apps/trade-checker/src`, no Physics formula module and no Protected_File.
+7. WHEN a task of Group_10 is complete, THE full test suite SHALL pass with only the changes that Requirement 119 lists, THE typecheck SHALL report no error, and the task text SHALL say so.
+8. THE Group_10 work SHALL add no dependency.
+
+### Requirement 84: Self-hosted fonts
+
+**User Story:** As a learner, I want the two fonts of the mockups served from the app itself, so that the page loads no font from a network host.
+
+#### Acceptance Criteria
+
+1. THE apps SHALL load Inter at the weights 400, 500 and 600 and Space Grotesk at the weights 500, 600 and 700 from the existing `@fontsource` packages, imported in each app entry file.
+2. THE apps SHALL make no network request for a font, and the page SHALL carry no `<link>` to a font host and no `@import` of a font host.
+3. THE heading font variable SHALL name Space Grotesk and THE body font variable SHALL name Inter, each with the existing fallback stack that has a Bengali-capable family and a generic family.
+4. THE Space Grotesk face SHALL apply to the app name, the tile figures, the verdict headline and the question, and THE Inter face SHALL apply to every other text.
+5. THE test suite SHALL read each app entry file and `index.html` and check the weights of criterion 1 and the absence of a font host address.
+
+### Requirement 85: Mockup colour tokens
+
+**User Story:** As a learner, I want the colours of the mockups, so that the apps look like the design.
+
+#### Acceptance Criteria
+
+1. THE Theme_Tokens SHALL carry these Mockup_Values: page background `#120e1c`, page glow `#221a35`, text `#ece6f5`, muted text `#b6a9cc`, faint text `#8f83a8`, panel `#1c1530`, panel border `#2f2547`, stage panel `#0b0813`, stage border `#2a2140`, control border `#706390`, control text `#cfc4e2`, field background `#120e1c`, chip background `#2a2140`, button text `#1a1208`, selected tint `rgba(255,154,60,.15)` with text `#ffd0a0`, wrong text `#ff8f7a`, warm text `#ffb066`, wrong box `#2a1414` with border `#5a2620` and text `#ffb3a6`.
+2. THE Theme_Tokens SHALL keep the primary orange `#ff9a3c`, the correct colour `#7ee0b5` and the wrong colour `#ff6b5b` as they are.
+3. THE token values SHALL live in the places that define the palette today, with no further copy.
+4. THE Redesign SHALL keep every contrast ratio of Requirement 5 for each text pair and each information-carrying border that the new values form, and IF a Mockup_Value fails a ratio, THEN THE Implementer SHALL follow Requirement 2 criterion 1. THE control border SHALL be checked at 3 to 1 against the field, the panel, `#17112a` and the stage panel. THE panel border and THE stage border are decoration (Requirement 5 criterion 6) and SHALL NOT be checked at 3 to 1, and THE new contrast test SHALL state their ratios without failing on them.
+5. THIS requirement overrides Requirement 4 criteria 1 and 10 for the values of criterion 1.
+6. THE contrast tests SHALL compute each ratio of criterion 4 from the six-digit hexadecimal values with the WCAG 2.x formula and include one hand-worked example in a comment.
+
+### Requirement 86: Page background
+
+**User Story:** As a learner, I want the dark page with a soft glow, so that the page matches the mockups.
+
+#### Acceptance Criteria
+
+1. THE page background SHALL fill the window at every size and SHALL use the page background token.
+2. THE page SHALL show a soft glow of the page glow token, centred at 30% across and 20% down on the Physics_App and at 70% across and 10% down on the Trade_App, fading out by 60% of the radius.
+3. THE glow SHALL be an elliptical radial gradient on the page background, and THIS criterion overrides Requirement 4 criterion 8 for the page background only.
+4. THE page text colour SHALL be the text token.
+5. THE test suite SHALL read the CSS text and check the background token, the glow positions and that the background covers the window.
+
+### Requirement 87: Page width and spacing
+
+**User Story:** As a learner, I want the same page width and gaps as the mockups, so that the layout has the same rhythm.
+
+#### Acceptance Criteria
+
+1. THE Shell content column SHALL be at most 86rem (1376px) wide and centred.
+2. THE page SHALL have a block padding of 1.5rem and a side padding of 2rem at 1440px, and THE side padding SHALL shrink to the existing small-screen value below 40rem.
+3. THE Shell SHALL put a gap of 1.25rem between the Header, the Body and the footer.
+4. THE Body SHALL put a gap of 1.5rem between the Stage and the Card, and the two columns SHALL stretch to the same height.
+5. THE Stage SHALL take the flex basis of 35rem on the Physics_App and 23.75rem on the Trade_App Check_Tab and Simulate_Tab, and THE Card SHALL take about twice the Trade Stage share on the Trade_App, as the Mockup_Sources show.
+6. WHEN the window is 360px wide, THE Shell SHALL show every region without sideways scrolling.
+7. THE test suite SHALL read the CSS text of `skeleton/shell.css` and check the column width, the gaps and the flex bases.
+
+### Requirement 88: Panels, borders and corner radius
+
+**User Story:** As a learner, I want panels with the corners and borders of the mockups, so that the boxes look the same.
+
+#### Acceptance Criteria
+
+1. THE Stage panel and THE Card panel SHALL have a corner radius of 1.25rem (20px), a 1px border, a padding of 1.5rem (1.75rem for the Physics Card) and an inner gap of 1.125rem to 1.25rem.
+2. THE Tile, THE checks panel and THE histogram panel SHALL have a corner radius of 1rem (16px).
+3. THE inner boxes (misconception box, hint box, status box) SHALL have a corner radius of 0.875rem (14px).
+4. THE fields, the buttons and the toggle buttons SHALL have a corner radius of 0.625rem (10px), and THE large buttons and answer fields SHALL have 0.75rem (12px).
+5. THE Physics Stage panel SHALL use the stage panel token and stage border token, and every other panel SHALL use the panel token and panel border token.
+6. THE Physics Stage panel SHALL carry an inner shadow of 140px blur and 40px spread at 85% black, drawn on a decoration element that ignores pointer events and is hidden from assistive technology.
+7. THE thin border width SHALL be a new Theme_Token, `--hh-border-thin` of 1px, that the group 10 panels, tiles and fields read, and `--hh-border-width` SHALL stay 2px, so that the existing border-width tests and the pinned unselected tab and hint-box borders stay unchanged.
+8. THE test suite SHALL read the CSS text and check each radius, border width and padding.
+
+### Requirement 89: Header
+
+**User Story:** As a learner, I want the header of the mockups, so that the name, the moon and the controls sit in one row.
+
+#### Acceptance Criteria
+
+1. THE Header SHALL show the pumpkin icon at 2.25rem (36px), then the app name in the heading font at 1.375rem (22px) and weight 700, then the subtitle at 0.8125rem (13px) in the muted token.
+2. THE Header SHALL keep one `h1`, the existing subtitle text and the existing Header_Moon cell.
+3. THE Header_Moon SHALL be 5.5rem (88px) square and its crescent SHALL be `#57516a`, tilted 20 degrees to the left.
+4. THE Header SHALL sit in one row from 90rem and wrap by Requirement 49 below that width.
+5. THE Header SHALL leave a gap of 1rem between its cells.
+6. THE test suite SHALL read the CSS text and check the sizes, the weight and the gap.
+
+### Requirement 90: Tabs
+
+**User Story:** As a trade checker user, I want the tab bar of the mockups, so that the three views look like one control.
+
+#### Acceptance Criteria
+
+1. THE `.trade-tabs` bar SHALL have a padding of 0.25rem, a corner radius of 0.875rem (14px), the panel token as background and the panel border token as a 1px border.
+2. THE selected tab SHALL be filled with the primary orange, SHALL use the button text token, weight 600 and size 0.9375rem (15px), and SHALL have a corner radius of 0.625rem.
+3. THE unselected tab SHALL stay outlined with a border and a background from tokens, weight 500, the control text token, and the same radius, and SHALL NOT be borderless.
+4. FROM 40rem, THE tab padding SHALL be 0 1.375rem (22px), and BELOW 40rem THE existing padding of Requirement 80 SHALL stay.
+5. THE tab height SHALL stay at least 44px and the tab text SHALL stay at least 14px.
+6. THE test suite SHALL read the CSS text and check the values, with a hand-worked fit example in a comment.
+
+### Requirement 91: Language and market buttons
+
+**User Story:** As a learner, I want the toggle buttons of the mockups, so that the active choice is clear.
+
+#### Acceptance Criteria
+
+1. THE language buttons and the market buttons SHALL be 44px tall, with a padding of 0 1rem, a corner radius of 0.625rem and a gap of 0.375rem between buttons.
+2. THE selected button SHALL have a 1px primary border, the selected tint as background, the selected text token, weight 600 and size 0.875rem (14px).
+3. THE unselected button SHALL have a 1px control border, a transparent background, the control text token and weight 500.
+4. THE selected state SHALL keep its mark and its `aria-pressed` or `aria-current` value as today.
+5. THE test suite SHALL read the CSS text and check the values.
+
+### Group 10, shared scenery
+
+### Requirement 92: Scene base and ground mist
+
+**User Story:** As a learner, I want the hills, the ground and the mist of the mockups along the bottom, so that the scene looks the same.
+
+#### Acceptance Criteria
+
+1. THE Scene_Strip SHALL be 18.75rem (300px) tall and pinned to the bottom edge, as Requirement 46 states.
+2. THE Scene_Strip SHALL draw a far hill `#1a1329`, a near hill `#0f0a1a` and a ground band `#07050c`, over a faint orange sky tint that fades in from the top of the strip.
+3. THE Scene_Strip SHALL draw ground mist in two layers: one between the far and near hill and one near the ground, each a blurred pale ellipse. THESE two layers SHALL replace the old wave mist, which leaves `skeleton/theme.css` together with its drift on the backdrop. THE backdrop in `skeleton/theme.css` SHALL keep two cobweb images, and each app SHALL show one: top left on the Physics_App and top right on the Trade_App.
+4. THE two mist layers SHALL drift sideways with the existing drift animation, SHALL differ in duration and direction, and SHALL stop under Reduced_Motion.
+5. THE parts SHALL be original SVG data images on empty elements, with no text node, hidden from assistive technology, ignoring pointer events and behind the Body.
+6. THE soft glow and gradient of the parts SHALL follow Requirement 47 criterion 1.
+7. THE test suite SHALL read the CSS text and check the part colours, the drift and its reduced-motion off rule. THE test SHALL also read `skeleton/theme.css` and check that the backdrop rule holds no mist image and no `repeat-x`, and that each app sheet shows one cobweb.
+
+### Requirement 93: Dead trees
+
+**User Story:** As a learner, I want the bare trees of the mockups, so that the scene has a silhouette on both sides.
+
+#### Acceptance Criteria
+
+1. THE Scene_Strip SHALL draw a large dead tree at the left edge in `#07050c`, with a thick trunk and branches that thin out to twigs.
+2. THE Trade_App Scene_Strip SHALL draw a second dead tree on the right in `#0f0a1a`, standing at about 86% across.
+3. THE Physics_App Scene_Strip SHALL draw a second dead tree at about 70% across, beside the house.
+4. THE trees SHALL be flat shapes with rounded line ends and SHALL be cut off by no window width from 360px to 1400px, as Requirement 46 criterion 8 states.
+5. THE test suite SHALL read the image and check that the tree parts exist and hold no text.
+
+### Requirement 94: Gravestones
+
+**User Story:** As a learner, I want the tilted gravestones of the mockups, so that the graveyard reads clearly.
+
+#### Acceptance Criteria
+
+1. THE Scene_Strip SHALL draw tilted gravestones of five shapes: arched, cross, rounded, spire and jagged, filled `#0a0712` on the Physics_App and `#0f0a1a` on the Trade_App, with a 1.5px outline of `rgba(185,165,225,.28)`.
+2. THE Physics_App SHALL draw six to seven stones in the middle of the strip, and THE Trade_App SHALL draw three stones at the right of the strip.
+3. EACH stone SHALL tilt by its own angle between -8 and 6 degrees.
+4. THE arched stones MAY carry the letters RIP drawn as shapes, and the image SHALL hold no `<text>` element, as Requirement 46 criterion 7 states.
+5. THE test suite SHALL read the image and check the stone count, the outline and the absence of text.
+
+### Requirement 95: Iron gate
+
+**User Story:** As a learner, I want the iron fence of the mockups, so that the graveyard has a gate.
+
+#### Acceptance Criteria
+
+1. THE Scene_Strip SHALL draw an iron fence of about 240 units wide: two horizontal rails, 17 pointed pickets at alternating heights, and two end pillars topped with a ball, in `#07050c`.
+2. THE Physics_App and THE Trade_App fence SHALL sit in the middle of the strip, to the right of the gravestones.
+3. THE fence SHALL be part of the Scene_Strip image rules of Requirement 92 criterion 5.
+4. THE test suite SHALL read the image and check the rails, the picket count and the pillar balls.
+
+### Requirement 96: Scene pumpkins
+
+**User Story:** As a learner, I want the glowing pumpkins of the mockups, so that the scene has warm light.
+
+#### Acceptance Criteria
+
+1. THE Trade_App Scene_Strip SHALL draw four pumpkins, at about 36%, 40%, 67% and 97% across, and THE Physics_App Scene_Strip SHALL draw two, at about 41% and 67% across.
+2. EACH pumpkin SHALL have two outer lobes `#d9641a`, a body in an orange radial gradient from `#ffa64d` to `#d9641a`, ribs `#9c400c`, a green stem `#4d6b2a`, and a carved face `#ffe27a` with a soft glow, over an orange radial glow on the ground.
+3. THE pumpkins SHALL differ in size, between 1.5 and 2.75 times the size of the header pumpkin.
+4. THE pumpkin parts SHALL follow Requirement 92 criterion 5 and 6.
+5. THE scene pumpkins SHALL use this drawing and not the `hh-pumpkin` class, and THIS criterion overrides Requirement 13 criterion 4 and Requirement 46 criterion 5 for the Scene_Strip pumpkins only.
+6. THE header pumpkin SHALL keep the `hh-pumpkin` class.
+7. THE test suite SHALL read the image and check the pumpkin count of each app.
+
+### Requirement 97: Physics house
+
+**User Story:** As a physics learner, I want the haunted house of the mockup, so that the Physics scene stays distinct.
+
+#### Acceptance Criteria
+
+1. THE Physics_App Scene_Strip SHALL draw the haunted house at about 77% to 94% across, tilted 1.2 degrees to the left, in `#0e0918`.
+2. THE house SHALL have a main block, a roof, a tall tower with a spire and cross, a side wing with a gable, and a chimney.
+3. THE house SHALL have five windows in `#ffb347` with a soft glow, one of them dimmer, and one dark window, with window bars in the house colour.
+4. THE house SHALL have an arched door, and THE Trade_App Scene_Strip SHALL NOT draw the house.
+5. THE house SHALL follow Requirement 92 criterion 5.
+6. THE test suite SHALL read the Physics image and check the window count and that the Trade image has none.
+
+### Group 10, Physics Practise
+
+### Requirement 98: Physics Stage panel
+
+**User Story:** As a physics learner, I want the Stage panel of the mockup, so that the circuit sits in a dark framed room.
+
+#### Acceptance Criteria
+
+1. THE Stage panel SHALL follow Requirement 88 criteria 1, 5 and 6.
+2. THE Stage caption SHALL use the heading font at 0.9375rem (15px) in the muted token, at the top left.
+3. THE Assumptions_Button SHALL sit at the top right as a pill: radius 999px, 1px control border, background `#17112a`, control text token, weight 500, size 0.8125rem, and 44px tall.
+4. THE glyph before the button label SHALL be a decorative mark that follows Requirement 60 criteria 1, 2 and 6, and the label text SHALL stay as it is.
+5. THE Stage SHALL keep the DOM order and the behaviour of Requirement 56.
+6. THE test suite SHALL read the CSS text and check the values.
+
+### Requirement 99: Physics status chip
+
+**User Story:** As a physics learner, I want the bulb status as a chip under the circuit, so that I see at a glance what the bulbs are doing.
+
+#### Acceptance Criteria
+
+1. THE existing given values (battery and each bulb) SHALL stay in the Card where the Practise panel shows them today, and THE Group_10 work SHALL NOT move them into the Stage or restyle them as chips, because they sit in the Card and CSS order cannot move an element from one container to another.
+2. THE existing Stage status line (class `hh-physics-stage__status`) SHALL show as one chip under the circuit, with the background `#17112a`, a radius of 0.625rem, a padding of 0.5rem 0.75rem and a size of 0.875rem, as wide as its text.
+3. WHILE the answer state is wrong (the bulbs flicker and the line carries `data-state` "wrong"), THE chip SHALL use the wrong box background and the wrong box text token.
+4. THE chips SHALL add no text and no number.
+5. THE chips SHALL keep the colour contrast of Requirement 5.
+6. THE test suite SHALL read the CSS text and check the values.
+
+### Requirement 100: Physics circuit wires, battery and ammeter
+
+**User Story:** As a physics learner, I want the wires, the battery and the ammeter drawn as in the mockup, so that the circuit reads clearly.
+
+#### Acceptance Criteria
+
+1. THE circuit SHALL fill the width of the Stage with a 640 by 420 viewBox, as Requirement 51 states, and THE circuit drawing SHALL have no border and no background of its own, so that the Stage panel is the only box.
+2. THE wires SHALL be 3 units wide in `#8d80a8`, in a closed rectangle with a middle branch for a parallel circuit.
+3. THE battery SHALL show two long and two short plates in the text token, a plus and a minus mark, and the battery label in the control text token.
+4. THE ammeter SHALL be a circle of 24 units radius with a 3-unit text-token ring and the letter A in the heading font, with the answer label below it in the wrong text token while the answer is pending.
+5. THE circuit labels SHALL stay at least 16px and at most 24px tall on screen from 360px to 1400px, and THE circuit SHALL keep its accessible name and `role="img"`.
+6. THE circuit SHALL keep the current series and parallel layouts of the circuit types that exist today, drawn in this style.
+7. THE test suite SHALL read the markup and the CSS text and check the wire width, the plate count and the label size band.
+
+### Requirement 101: Physics bulbs
+
+**User Story:** As a physics learner, I want the bulbs of the mockup, so that lit and dark bulbs look like real glass bulbs.
+
+#### Acceptance Criteria
+
+1. EACH bulb SHALL be a glass globe of 30 units radius with a short neck, a highlight arc, two support wires, a coiled filament in `#ffb066`, a screw base `#a59a74` with two ridges and a dark tip.
+2. THE glass SHALL be a flat `#2d2840` with an outline of `#a79bc0`.
+3. THE glow SHALL be a flat `#ffc861` circle of 56 units radius at reduced opacity, shown at full strength for the lit states.
+4. THE existing mapping from answer state to dark, flickering, lit and bright SHALL stay, and each state SHALL keep its existing class name.
+5. THE flicker SHALL use the one existing flicker `@keyframes` rule of `physics.css`, SHALL flash no more than 3 times per second, and SHALL stop under Reduced_Motion with a steady look.
+6. THE bulb drawing SHALL use flat fills only, with no gradient and no `defs` block, and THIS criterion keeps Requirement 4 criterion 8 for the circuit drawing.
+7. THE test suite SHALL read the markup and check the parts and the state classes.
+
+### Requirement 102: Physics spider
+
+**User Story:** As a physics learner, I want the spider of the mockup, so that the Stage has its small scare.
+
+#### Acceptance Criteria
+
+1. THE spider SHALL hang at the top right of the circuit on a thread of 42 units that is `rgba(236,230,245,.45)`.
+2. THE spider SHALL have eight bent legs in `#6b5f85`, a body and head in `#1a1428` with a `#5e5378` outline, red eyes `#ff6b5b`, and an hourglass mark.
+3. THE spider SHALL be hidden from assistive technology and SHALL hold no text.
+4. THE spider SHALL not move.
+5. THE test suite SHALL read the markup and check the leg count and `aria-hidden`.
+
+### Requirement 103: Physics candle row and counter line
+
+**User Story:** As a physics learner, I want the counter and the candles on one line, so that I see my tries at once.
+
+#### Acceptance Criteria
+
+1. THE Card SHALL show the existing counter text at the left in 0.8125rem, uppercase, letter-spaced 0.4px, in the muted token.
+2. THE candles and the existing tries text SHALL sit at the right of the same line, with a gap of 0.625rem, aligned at the candle base.
+3. EACH lit candle SHALL be a 22 by 44 unit image: a flame `#ffc861` over a body `#f1e7d0`, and EACH out candle SHALL show a `#8a8299` body with a `#7d7396` smoke curve.
+4. THE candle row SHALL keep one candle for each budget try, the out candles after the lit candles, and the hidden-from-assistive-technology rule.
+5. WITHIN the Physics Practise Card (`.hh-physics-practise`), all candles SHALL be the same size, 1.375rem by 2.75rem, set in `physics.css` by a selector that out-ranks the growing sizes of `theme.css`. THE growing sizes in `skeleton/theme.css` SHALL stay unchanged and keep applying to the Trade learning mode. THIS criterion overrides Requirement 18 criterion 2 and Requirement 40 criterion 4 for the Physics Practise Card only.
+6. THE candle tests SHALL stay green and the line SHALL wrap by Requirement 49 below the one-row width.
+7. THE test suite SHALL read the CSS text and check the candle size and the line layout, and SHALL check that the growing `:nth-child` rules are still present in `theme.css`.
+
+### Requirement 104: Physics question
+
+**User Story:** As a physics learner, I want the question in large type, so that it is the first thing I read in the Card.
+
+#### Acceptance Criteria
+
+1. THE question SHALL use the heading font at 1.75rem (28px), weight 600 and line height 1.25.
+2. THE question SHALL keep its current element and heading level, so that the page keeps one `h1`.
+3. THE gap between the counter line and the question SHALL be 1.25rem.
+4. THE question text SHALL wrap inside the Card at 360px.
+5. THE test suite SHALL read the CSS text and check the values.
+
+### Requirement 105: Physics answer row
+
+**User Story:** As a physics learner, I want the answer row of the mockup, so that the three controls line up.
+
+#### Acceptance Criteria
+
+1. THE answer row SHALL hold the answer box, the unit dropdown and the Check answer button in one wrapping row with a gap of 0.75rem, aligned at the bottom.
+2. THE labels SHALL be 0.8125rem in the muted token, with 0.375rem between a label and its control.
+3. THE answer box SHALL be 8.75rem wide and 48px tall, with a radius of 0.75rem, the field background, the text token at weight 600 and size 1.25rem, and a 2px border.
+4. WHILE the last answer was wrong, THE answer box border SHALL use the wrong colour, and the wrong state SHALL keep its text mark.
+5. THE unit dropdown SHALL be 48px tall with a 1px control border, a radius of 0.75rem, weight 500 and size 1rem, built from the problem config units.
+6. THE Check answer button SHALL be 48px tall, with a padding of 0 1.375rem, a radius of 0.75rem, the primary orange fill, the button text token, weight 600 and size 1rem.
+7. THE controls SHALL keep their element and type, their accessible names and the typed answer handling.
+8. THE test suite SHALL read the CSS text and check the values.
+
+### Requirement 106: Physics misconception box
+
+**User Story:** As a physics learner, I want the misconception box of the mockup, so that the named mistake is easy to read.
+
+#### Acceptance Criteria
+
+1. THE misconception box SHALL have the wrong box background, a 1px wrong box border, a radius of 0.875rem and a padding of 1rem 1.125rem, with a gap of 0.375rem.
+2. THE misconception title SHALL be weight 600 in the wrong box text token.
+3. THE misconception body SHALL be 0.9375rem with line height 1.5 in `#f0d9d4`.
+4. THE box SHALL show no border, no background and no padding while it is empty, as Requirement 20 states.
+5. THE text pairs SHALL keep the contrast of Requirement 5.
+6. THE test suite SHALL read the CSS text and check the values and the empty state.
+
+### Requirement 107: Physics lantern hint box
+
+**User Story:** As a physics learner, I want the lantern hint box of the mockup, so that the hint looks like a friendly helper.
+
+#### Acceptance Criteria
+
+1. THE Hint_Box SHALL have a 1px dashed border of `rgba(126,224,181,.4)`, a background of `rgba(126,224,181,.07)`, a radius of 0.875rem, a padding of 1rem 1.125rem and a gap of 1rem between the lantern and the text.
+2. THE Lantern_Helper SHALL be 3.5rem by 4.75rem (56 by 76 units): a soft green glow circle, a hook line, a cap, a glass body with a `#5e5378` outline, a flame `#7ee0b5` with an inner `#dcfff1`, two small eyes `#120e1c`, and a base.
+3. THE hint heading SHALL be 0.75rem, uppercase, letter-spaced 0.4px, in the correct colour, and THE hint text SHALL be 1rem with line height 1.5.
+4. THE Lantern_Helper SHALL keep its three levels shown by shape or brightness, its class names, `boundGhostLevel` and its hidden-from-assistive-technology rule.
+5. THE earlier hints SHALL stay below the Hint_Box (Requirement 55) and THE timing line SHALL be 0.8125rem in the faint token, at the bottom of the Card.
+6. THE lantern flame SHALL not move under Reduced_Motion.
+7. THE test suite SHALL read the CSS text and the markup and check the values, the levels and the eyes.
+
+### Group 10, Trade Check
+
+### Requirement 108: Trade Check input rows
+
+**User Story:** As a trade checker user, I want the input rows of the mockup, so that each label sits left of its box.
+
+#### Acceptance Criteria
+
+1. EACH input row SHALL put the label at the left in 0.875rem in the control text token, and the box at the right, 130px wide and 44px tall, with the field background, a 1px control border, a radius of 0.625rem, weight 600, size 1rem, right-aligned text and tabular digits.
+2. EACH helper line under Stop-loss and Target SHALL be 0.75rem in the faint token.
+3. THE risk row SHALL show the label and the value at the two ends and the slider below it, with the orange accent colour and a gap of 0.5rem.
+4. THE rows SHALL keep their element and type, their parsing and their helper texts.
+5. THE rows SHALL wrap by the small-screen rules without sideways scrolling at 360px.
+6. THE test suite SHALL read the CSS text and check the values.
+
+### Requirement 109: Trade Check chips and Details buttons
+
+**User Story:** As a trade checker user, I want the chips and the two buttons of the mockup, so that the Stage reads the same.
+
+#### Acceptance Criteria
+
+1. THE instrument chips and the footer chips SHALL be pills with the chip background, a radius of 999px, a padding of 0.5rem 0.75rem and a size of 0.8125rem, in one wrapping row with a gap of 0.5rem.
+2. THE selected instrument chip SHALL keep its mark and its `aria-pressed` value.
+3. THE "Warning limits" and "Assumptions" buttons SHALL be 44px tall, left-aligned, with a 1px control border, a transparent background, the control text token, weight 500, size 0.875rem and a radius of 0.625rem, at the bottom of the Stage with a gap of 0.5rem.
+4. THE button glyphs SHALL be decorative marks that follow Requirement 60 criteria 1, 2 and 6, and the labels SHALL stay as they are.
+5. THE Assumptions button SHALL keep the equal width of Requirement 75.
+6. THE test suite SHALL read the CSS text and check the values.
+
+### Requirement 110: Trade Check verdict card
+
+**User Story:** As a trade checker user, I want the verdict card of the mockup, so that the main warning stands out.
+
+#### Acceptance Criteria
+
+Verified in the code: the verdict line is the paragraph `.trade-verdict`, above the warnings list. The warnings are one list `ul.trade-tombstones`. The first item of that list is the main warning (it holds the "main" marker). There is no separate card element.
+
+1. THE verdict card SHALL be the first tombstone of the existing warnings list, styled by CSS only to the full width of the Card, with a radius of 1.25rem, a padding of 1.5rem, a 1px border `#6b3a14`, a gap of 1.25rem, a flat background `#2b1a10` and the tombstone drawing at the left. THE Group_10 work SHALL add no element, no class, no text and no markup for the card.
+2. THE tombstone drawing SHALL be 4rem by 4.75rem (64 by 76 units): a `#4a4060` stone with a `#6b5f85` edge and a green ground strip `#2e6b3a`, with no letters. THE drawing SHALL be a CSS data image on the existing `aria-hidden` mark span of the first tombstone, replacing the dagger there, and SHALL hold no text element (Requirements 4.8 and 46.7 stay).
+3. THE verdict line (the existing `.trade-verdict` paragraph, kept above the card) SHALL be 0.8125rem, uppercase, letter-spaced 0.4px, in the warm text token. IN the card, THE warning name SHALL use the heading font at 1.625rem, weight 600 and line height 1.25, and THE explanation text SHALL be 0.9375rem in `#d8cde6` with line height 1.5. THE explanation, the name and the main marker SHALL keep their DOM order (explanation, then name, then the main marker), because CSS `order` is banned in Trade_UI stylesheets and the explanation is an unwrapped text node.
+4. THE card SHALL show only the existing explanation, warning name and main marker, THE verdict line SHALL stay above it, and THE Group_10 work SHALL add no sentence and no advice wording.
+5. THE other tombstones SHALL stay in the same list below the card, in the existing grid. BECAUSE the card spans every column, THE lone last tombstone SHALL still be centred at one column width, counted from the tombstones after the card. Hand-worked: with a Card row of 600px and a 16px gap, two columns give (600 - 16) / 2 = 292px, so the card plus one stone leaves that stone alone, 292px wide, at left (600 - 292) / 2 = 154px. Three columns give (600 - 32) / 3 = 189.33px, so the card plus one stone leaves that stone alone, centred at left (600 - 189.33) / 2 = 205.33px. A list of N tombstones (card included) has a lone last stone in two columns when N is even, and in three columns when N = 3k + 2. The existing rules centre for odd N and for N = 3k + 1, which is wrong once the card spans the row, so the CSS SHALL add rules for the new counts and cancel the old ones for this list. THE rules SHALL use no `order`, no `-reverse` and no span in a `grid-column` value.
+6. THE card background SHALL stay flat, and THE Group_10 work SHALL use no gradient on it (user decision).
+7. THE test suite SHALL read the CSS text and the markup and check the values and that no sentence was added, and SHALL check with jsdom `matches()` on lists of 1 to 7 tombstones which stone each lone-last rule selects.
+
+### Requirement 111: Tiles
+
+**User Story:** As a trade checker user, I want the tiles of the mockup, so that the key numbers are large and aligned.
+
+#### Acceptance Criteria
+
+1. THE Tile grid SHALL use as many columns as fit with a minimum of 10.625rem (170px) and a gap of 0.75rem.
+2. EACH Tile SHALL have the panel token, a 1px panel border, a radius of 1rem and a padding of 1rem.
+3. THE Tile label SHALL be 0.8125rem in the muted token, THE Tile figure SHALL use the heading font at 1.875rem (30px), weight 600 and tabular digits, and THE Tile note SHALL be 0.8125rem in the faint token.
+4. THE Tile figures SHALL keep every value on one line, as Requirement 76 states.
+5. THE Tile label, figure and note SHALL keep their existing text, order and numbers.
+6. THE test suite SHALL read the CSS text and check the values.
+
+### Requirement 112: Trade Check checks panel
+
+**User Story:** As a trade checker user, I want the checks panel of the mockup, so that the five checks read as one list.
+
+#### Acceptance Criteria
+
+1. THE checks panel SHALL have the panel token, a 1px panel border, a radius of 1rem, a padding of 1.125rem and a gap of 0.625rem.
+2. THE panel title SHALL be 0.8125rem in the muted token, and EACH row SHALL be 0.875rem with tabular digits in the value column.
+3. EACH row SHALL keep the words Pass and Fail, the pass and fail shapes and the mark colours of Requirement 74 criteria 4 and 10.
+4. THE Show every charge button SHALL sit at the bottom of the panel, 44px tall, with the style of Requirement 109 criterion 3.
+5. THE rows SHALL keep their three columns on one line at every width, as Requirement 74 criterion 9 states.
+6. THE test suite SHALL read the CSS text and check the values.
+
+### Requirement 113: Trade footer look
+
+**User Story:** As a trade checker user, I want the footer of the mockup, so that the notes are small and quiet.
+
+#### Acceptance Criteria
+
+1. THE Footer_Region text SHALL be 0.75rem in the faint token.
+2. THE footer lines SHALL wrap with a gap of 0.5rem, and "Not investment advice" SHALL follow the other lines with the same gap, as Requirement 81 states.
+3. THE footer SHALL keep every statement of Requirements 57 and 59.
+4. THE test suite SHALL read the CSS text and check the values and that no right push exists.
+
+### Group 10, Trade Simulate
+
+### Requirement 114: Simulate input panel
+
+**User Story:** As a trade checker user, I want the Simulate inputs in the style of the mockup, so that they match the Check inputs.
+
+#### Acceptance Criteria
+
+1. THE note about win and loss sizes SHALL be 0.8125rem in the muted token.
+2. THE win rate, Trades per run and Check length controls SHALL use the input rows of Requirement 108 and SHALL keep their element and type.
+3. THE Win size and Loss size SHALL show as boxes with the field background, a radius of 0.625rem, a padding of 0.625rem 0.75rem, weight 600 and tabular digits, in the correct colour for the win and the wrong text token for the loss, with money figures only.
+4. THE runs note SHALL stay plain text, and THE panel SHALL show no Runs input and no risk row.
+5. THE Run again button SHALL be 48px tall with a radius of 0.75rem, the primary orange fill, the button text token, weight 600 and size 1rem, at the bottom of the panel.
+6. THE test suite SHALL read the CSS text and check the values.
+
+### Requirement 115: Simulate verdict card with small tombstones
+
+**User Story:** As a trade checker user, I want the verdict card and the row of small tombstones of the mockup, so that I see the streak as a graveyard.
+
+#### Acceptance Criteria
+
+1. THE verdict card SHALL have a radius of 1.25rem, a padding of 1.5rem, a 1px border `#5a2640` and a gap of 0.875rem.
+2. THE card background SHALL be the flat `#2a1420`, and THE Group_10 work SHALL use no gradient on it (user decision).
+3. THE headline SHALL use the heading font at 1.625rem, weight 600 and line height 1.25, and SHALL be the existing verdict line.
+4. THE tombstone row SHALL show the existing small tombstones at 1.875rem by 2.375rem (30 by 38 units), each a `#4a4060` stone with a cross `#8d80a8`, with a gap of 0.375rem, aligned at the base and wrapping.
+5. THE row SHALL keep the rules of Requirement 29 criterion 2: at most 20 stones, a "more" text above 20, no stone while the number is hidden, and hidden from screen readers.
+6. THE card SHALL add no eyebrow, no "half the runs" line and no further sentence.
+7. THE test suite SHALL read the CSS text and the markup and check the stone size and the gap.
+
+### Requirement 116: Simulate tiles
+
+**User Story:** As a trade checker user, I want the Simulate tiles in the same style as the Check tiles, so that the numbers read the same way.
+
+#### Acceptance Criteria
+
+1. THE four Simulate tiles SHALL use the Tile style of Requirement 111.
+2. THE Bad-luck streak figure and THE loss figures SHALL use the wrong text token, and the tile text SHALL name the state, so that colour is not the only signal.
+3. THE tiles SHALL stay the existing four (typical streak, bad-luck streak, loss over a bad-luck streak, loss as a percent of the account), with no deepest-drop tile.
+4. THE Streak_Loss_Line of Requirement 63 SHALL keep its place under the tiles.
+5. THE test suite SHALL read the CSS text and check the values.
+
+### Requirement 117: Simulate histogram
+
+**User Story:** As a trade checker user, I want the histogram of the mockup, so that the spread of streaks is easy to see.
+
+#### Acceptance Criteria
+
+1. THE histogram panel SHALL have the stage panel token, a 1px stage border, a radius of 1rem and a padding of 1.125rem, with its title 0.8125rem in the muted token.
+2. THE axis line SHALL be `#3a2f52`, THE bars SHALL be 16 units wide with 6 units between them and a radius of 2 units, filled `#8d80a8`, and THE tick labels SHALL be 12 units in the muted token at every third value.
+3. THE bar of the most common streak SHALL be filled with the primary orange.
+4. THE bars at and above the bad-luck streak SHALL be filled with the wrong colour.
+5. THE histogram SHALL keep a text summary and the position and label of each bar, so that no value shows by colour alone.
+6. THE histogram SHALL fill the width of the Card, with no account-over-time panel beside it.
+7. THE histogram SHALL keep Requirement 65: it hides its bars, counts and summary while a revealed figure is hidden.
+8. THE histogram SHALL add no annotation text.
+9. THE test suite SHALL read the markup and the CSS text and check the bar size, the three fills and that no animation exists.
+
+### Group 10, last
+
+### Requirement 118: Withdrawn
+
+**User Story:** Withdrawn.
+
+#### Acceptance Criteria
+
+1. THE user decided not to build the price level chart, and THE Group_10 work SHALL build and test nothing from this requirement.
+2. THE current price ladder of Requirement 73 and its tests SHALL stay as they are.
+
+### Requirement 119: Test handling for group 10
+
+**User Story:** As a maintainer, I want one list of the tests that Group_10 may change, so that no logic test is weakened.
+
+#### Acceptance Criteria
+
+1. THE Group_10 work MAY change an Appearance_Only_Test, and THE task SHALL name the test, the assertion and the reason for each change.
+2. THE Group_10 work SHALL NOT change a logic test, a key-coverage test, an accessible-name test or a Protected_File.
+3. IF a logic test, a key-coverage test, an accessible-name test or a Protected_File fails, THEN THE task SHALL stop and report the test and the assertion.
+4. THE following Appearance_Only_Tests MAY change, each with its reason:
+   - `tests/ui-css.test.ts`, the case "the .hh-root block defines the fifteen Theme_Properties", only where it pins a palette value, because Requirement 85 changes those values.
+   - `tests/physics/theme-css.test.ts`, the cases "one .hh-root block defines the fifteen shared and five extra properties", "colour properties are six-digit hex" and "contrast: text pairs at least 4.5, border, focus ring and outline at least 3", only where they pin a palette value (Requirement 85). The case "border width is at least 2px" stays unchanged, because Requirement 88 criterion 7 adds a separate thin token. The cases "circuit labels step their size by container query and stay 16px to 24px from 360px to 1400px", "no px in any font-size" and "sizes outside .hh-root use rem, em or the space unit" stay unchanged.
+   - `tests/theme-contrast.test.ts`, `tests/theme-new-colours.test.ts` and `tests/header-moon-contrast.test.ts`, only where an assertion pins a worked figure for a value that Requirement 85 or 89 changes.
+   - `tests/theme-contrast.test.ts`, also the case "finds the .hh-root::before rule and its images", only the image count (3 becomes 2) and its comment, and the case "gives the worked mist blend", only its title and comment, because the wave mist leaves `theme.css` (Requirement 92). The blend arithmetic stays as a worked example. The other cases of that file stay unchanged.
+   - `tests/shell-svg.test.tsx`, the case "every expected image is found", because Requirements 92 to 97 change the list of scenery images.
+   - `tests/ui-shell-css.test.ts`, the Scene_Strip cases, only where an assertion reads a scenery class that Requirements 92 to 97 rename or add. The cases on `pointer-events`, `z-index` order, the flex column, the pinned strip and the bottom margin stay.
+   - `tests/header-card-fit-css.test.ts`, the cases "from 90rem (1440px) the header is one row, and the moon and toggles keep their size" and "counter, step position, tries text and candles read in that order, all before the givens", only where an assertion pins a size that Requirements 89 and 103 change.
+   - `tests/theme-ghost-eyes.test.ts` and `tests/theme-ghost-svg.test.tsx`, only where an assertion reads a path or colour of the lantern artwork (Requirement 107). The case "exactly three Ghost images are found" and the class names stay.
+   - `tests/physics/hint-box-style-css.test.ts`, the cases "dashed teal border and faint teal background" and "small uppercase teal heading", only where they pin a value that Requirement 107 changes.
+   - `tests/trade-checker/ui-tombstone-fit.test.ts`, the case "sets no min-height of 16rem on .trade-tombstone and keeps the Simulate stone size", only where it pins the stone size (Requirement 115).
+   - `tests/physics/label-fit.test.ts`, the layout model (Stage basis, Card basis, gap, Shell width) and the three container-query label sizes, only where they pin the widths that Requirements 87 and 100 change. It still proves that every circuit label is 16px to 24px tall at every window width from 360px to 1400px, with new hand-worked figures in a comment.
+   - `tests/trade-checker/ui-assumptions-scroll-css.test.ts`, the `@media (min-width: 51.5rem)` figure and its derivation, recomputed from the new column bases (Requirement 87). It still proves that the Assumptions scroll box applies only in the side-by-side layout.
+   - `tests/trade-checker/ui-streak-histogram.test.tsx`, only where an assertion reads a bar class or fill (Requirement 117).
+5. THE following tests SHALL pass unchanged: `tests/theme-static.test.tsx`, `tests/theme-candles.test.tsx`, `tests/theme-bounds.test.ts`, `tests/trade-checker/ui-css.test.ts`, `tests/trade-checker/ui-tab-bar-one-line-css.test.ts`, `tests/trade-checker/ui-streak-histogram-css.test.ts`, `tests/trade-checker/ui-tiles.test.tsx`, `tests/trade-checker/ui-footer-no-push-css.test.ts`, `tests/trade-checker/ui-values-nowrap-css.test.ts`, `tests/trade-checker/ui-price-ladder-columns.test.ts`, `tests/trade-checker/ui-price-ladder.test.tsx`, every key test, every accessible-name test, the Trade shell storage test and the Physics source scan.
+6. THE Group_10 work SHALL add a CSS-text or markup test for each requirement that names one, each with a hand-worked example in a comment where a formula or a fit is checked.
+7. THE task list SHALL end each Group_10 task with the full test suite passing and the typecheck clean, stated in the task text.

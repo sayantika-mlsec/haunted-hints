@@ -33,7 +33,7 @@ Each row says whether the item exists and what happens to it. Test names are the
 | Candle size | exists, must change: `skeleton/theme.css`, `.hh-candle` width and height (1.25rem by 2.25rem today). No existing test reads these values (`tests/theme-candles.test.tsx` checks counts and order). Stays green. "Each candle larger than the earlier one" is done by size rules in `shell.css` or `theme.css` on the existing candle classes, not by new markup. |
 | CandleRow | exists, reuse as is: `skeleton/src/ui/candle-row.tsx` and `boundBlownOut` unchanged. |
 | Bats | exists, must change: `skeleton/theme.css`, `.hh-root::after` `z-index` goes from `-1` to a positive value so the bats draw above the content. Count, 60-second drift, opacity 0.4 and `pointer-events: none` stay, so `tests/theme-contrast.test.ts` and `tests/theme-static.test.tsx` stay green. Changed in group 9: this row describes the state before group 9 and is superseded. The one box of three bats, its 60-second drift, its `.hh-root::after` rule and its `@keyframes` leave `theme.css`. Each bat becomes its own decorative element rendered by the Shell, drawn above the Content on its own looping path over the whole viewport with its own duration between 15 and 30 seconds, and the rules and one `@keyframes` for each bat live in `skeleton/shell.css` (Requirements 15, 47 and 48). `theme.css` keeps no bat image, no bat `@keyframes` and no bat reduced-motion entry. The bats keep flat fills, an opacity of at most 0.4, `pointer-events: none` and a width of at most 4rem. Changed in group 9: text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and the static contrast rules are unchanged (Requirement 48.7). The stacking order is set on the bats container only, and no single bat gets a `z-index` (Requirement 48.1 and 48.6). Appearance-only tests that change, each with its reason: in `tests/theme-static.test.tsx`, the case "has exactly one @keyframes rule" (the count in `theme.css` becomes zero) and the case "has a prefers-reduced-motion block" (only if no such block remains in `theme.css`); in `tests/theme-contrast.test.ts`, the suite "bat images contrast" with its cases (they look up the `.hh-root::after` rule, which leaves, so they read the bat rules in `shell.css`), the `::before` image count and the moon figures (the moon left). See Group 9: bats. |
-| Backdrop moon, cobwebs, mist | exists, reuse as is (`.hh-root::before`). The moon stays the only moon. The mist is the static fog base of the Scene_Strip. Changed in group 9: the backdrop moon is removed from `theme.css` and the Header_Moon in the Shell header row becomes the only moon (Requirement 44); the cobwebs and the mist stay as they are, and the bats are gone from `theme.css` (they live in the Shell and `skeleton/shell.css`). |
+| Backdrop moon, cobwebs, mist | exists, reuse as is (`.hh-root::before`). The moon stays the only moon. The mist is the static fog base of the Scene_Strip. Changed in group 9: the backdrop moon is removed from `theme.css` and the Header_Moon in the Shell header row becomes the only moon (Requirement 44); the cobwebs and the mist stay as they are (Changed in group 10: the wave mist is removed from `theme.css` and two ground-mist layers in the Scene_Strip replace it, and each app shows one of the two cobwebs; the cobweb contrast figures still hold), and the bats are gone from `theme.css` (they live in the Shell and `skeleton/shell.css`). |
 | Pumpkin | exists, reuse as is: `.hh-pumpkin::before` in `theme.css`, used at larger sizes in the Scene_Strip by a size rule only. |
 | Content column width | exists, must change in effect: the Shell Body is wider than 48rem. Done in `shell.css` (the Shell sets its own width inside `.hh-root`). `.hh-root` max-width of `theme.css` is not pinned by any test. |
 | PractisePanel | exists, must change: `skeleton/src/ui/practise-panel.tsx` and `practise-parts.tsx` keep their DOM order. The empty feedback and result regions lose border, background and padding while empty (CSS only, in `shell.css`; the `ui.css` rules are not edited). Tests touching it: `tests/ui-practise.test.tsx`, `tests/ui-screens.test.tsx`, `tests/hint-stack.test.tsx` stay green because the regions stay in the document. Changed in group 9: `practise-panel.tsx` and `practise-parts.tsx` gain two optional props, both default off: one renders a hint heading inside the current hint element (Requirement 54.6), and one folds the assumption texts other than one kept statement into a block that the app controls (Requirement 56.7). With both props absent the markup is identical to today, byte for byte, so the Trade learning mode and every test above are unaffected. Where the earlier hints sit needs no markup change (Requirement 55.3). |
@@ -395,7 +395,7 @@ flowchart TD
 - **Cell.** `moon` adds `<div class="hh-shell__moon" aria-hidden="true">` between the brand cell and the nav. It is a flex item with its own fixed size, so it can never sit under a control. The image is a crescent data image in `shell.css`, and `transform: rotate(-20deg)` tilts it about 20 degrees to the left. The Header_Moon is not animated.
 - **Colour.** The design does not fix a grey. The Implementer chooses a grey fill and opacity that stay visible against the background `#1a1423` at a contrast of at least 3 to 1, and shows the working in a comment of a new test in the style of `tests/theme-new-colours.test.ts`. No text sits on the moon, so the 4.5 to 1 text rule has nothing to apply to.
 - **Backdrop.** The first image of `.hh-root::before` in `theme.css` is removed. The three remaining entries of `background-repeat`, `background-position` and `background-size` become `no-repeat, no-repeat, repeat-x`, `left top, right top, left bottom` and `9rem 9rem, 9rem 9rem, 24rem 8rem`. The `hh-fog-drift` keyframes in `shell.css` list four positions today, so both of its `from` and `to` lists are cut to the same three entries in the same edit, or the animation would address a position that no longer exists.
-- **Contrast.** The cobwebs and the mist keep their images and their 0.2 opacity, so the existing contrast figures for text over them hold. The moon only ever added a lighter patch near the top right, so removing it cannot lower any text contrast.
+- **Contrast.** The cobwebs and the mist keep their images and their 0.2 opacity, so the existing contrast figures for text over them hold. Changed in group 10: the wave mist is removed from `theme.css` (Requirement 92), and the cobweb figures still hold. The moon only ever added a lighter patch near the top right, so removing it cannot lower any text contrast.
 - **Tests.** `theme-contrast.test.ts` changes its image count and drops the moon figures (appearance-only, reason: the moon moved out). `theme-static.test.tsx` changes only if an image-count assertion exists in it.
 - **Hand check.** At 360px, 768px and a laptop width, in English and Bengali, the moon covers no control.
 
@@ -720,3 +720,254 @@ Every earlier open item is a decision. Each is written as the design in the sect
 **Order of the group 9 work.** The shared shell, the scenery and the bats first; then every Physics concern (header, counter, card layout, Predict and Observe layout, lantern, hint heading, the larger circuit, the earlier hints, the Assumptions button); then every Trade concern.
 
 **Not verified in this pass.** The running apps were not viewed. The bat path coverage, the 360px behaviour, the column balance at a laptop width, and the 3.74 to 1 figure for orange text under a bat at 0.4 (a hand calculation) are reasoned, not observed. Whether `tests/ui-shell.test.tsx` pins the child count of the Shell root, were not checked.
+
+## Group 10: visual match
+
+Group 10 (Requirements 83 to 119) brings the Shell and three screens close to the Mockup_Sources (`design-ref/physics-practise.html`, `trade-check.html`, `trade-simulate.html`). It changes layout and look only. It adds no feature, number, sentence or logic, changes no file under `apps/trade-checker/src` and no Physics formula module, and adds no dependency (Requirement 83).
+
+**Evidence limit.** Every statement below comes from reading the requirements, the current CSS and TSX, the tests and the three mockup files. The running apps were not compared with the mockups. Each look criterion carries a CSS-text or markup test, and the visual comparison stays a hand check for the user.
+
+**How the mockup is used.** The mockup files are a source of values and artwork only. Their markup uses inline `style` attributes and, in the Trade Check mockup, `<text>` elements inside drawings (the verdict tombstone letters). The apps take the values and the drawing shapes, and write them as classes, `--hh-*` tokens and rem. Two mockup habits are not copied: inline styles (Requirement 4.7) and letters on the verdict tombstone. The verdict tombstone has no letters and no `<text>` (Requirement 110.2 and 46.7). The Trade Check mockup verdict body also holds an advice sentence ("Widen the stop or lower the risk ..."), which is not copied (Requirement 110.4).
+
+### Isolation rule for items that override an earlier requirement
+
+Four criteria override an earlier rule: Requirement 85 criterion 5 (palette), Requirement 86 criterion 3 (the page glow only), Requirement 96 criterion 5 (own scene pumpkin) and Requirement 103 criterion 5 (equal candles, Physics Practise Card only). Each is built so that one edit drops it and leaves the rest of its requirement in place. The bulb glass, the bulb glow and both verdict cards are decided as flat fills, so they need no isolation. The rule is the same everywhere:
+
+1. The overriding value sits in one declaration or one custom property, never mixed into a shorthand that other values share.
+2. A flat fallback is written first, so deleting the overriding declaration leaves a valid, readable result.
+3. Every other group 10 rule reads a semantic token name (`--hh-color-page`, `--hh-color-panel`, and so on), never a literal. The token name does not change if an override is dropped, so a later rule never depends on it.
+
+The answers are listed together in Group 10: decisions.
+
+### Fonts without a network request (Requirement 84)
+
+- **What exists.** `@fontsource/inter` and `@fontsource/space-grotesk` are root `devDependencies`, and both entry files (`apps/physics/src/main.tsx`, `apps/trade-checker/ui/main.tsx`) already import `inter/latin-400.css`, `inter/latin-700.css`, `space-grotesk/latin-500.css` and `space-grotesk/latin-700.css`. `theme.css` already defines `--hh-font-family-heading` with Space Grotesk first.
+- **What changes.** Weights required by Requirement 84.1: Inter 400, 500, 600 and Space Grotesk 500, 600, 700. The two entry files add `@fontsource/inter/latin-500.css`, `latin-600.css` and `@fontsource/space-grotesk/latin-600.css`. The existing Inter 700 import stays (the sheets use bold today), and no new package is added.
+- **No request.** Each `@fontsource` CSS file holds `@font-face` rules whose `src` points at font files in the package. Vite bundles and hashes those files into `dist`, so the browser fetches them from the same host as the page. No `<link>` and no `@import` of a font host exists, and a test reads both entry files and both `index.html` files to confirm that (Requirement 84.5).
+- **Body font.** `--hh-font-family` is set in `ui.css` to `system-ui, sans-serif` and in the app sheets. The body stack becomes `"Inter", "Nirmala UI", "Noto Sans Bengali", "Vrinda", sans-serif` in `theme.css` on `.hh-root`, because `theme.css` already owns the heading stack. The Bengali-capable families after Inter are system fonts. The `latin-*` subsets carry no Bengali glyphs, so Bengali text uses the fallback (this matches Requirement 4.4).
+- **Where each face applies (Requirement 84.4).** Heading face on: the Shell `h1`, tile figures, verdict headline, the Physics question, the stage caption and the histogram numbers. Body face everywhere else. Implemented as `font-family: var(--hh-font-family-heading)` on those classes in `shell.css`, `physics.css` and `trade-checker.css`.
+- **Tests.** New file for Requirement 84.5. No existing test changes.
+
+### Tokens, palette and borders (Requirements 85 and 88)
+
+**Where the palette lives.** `skeleton/src/ui/ui.css` defines the fifteen variables with light defaults (`--hh-color-background: #ffffff`, `--hh-color-surface: #f4f1fa`, `--hh-border-width: 2px`, `--hh-radius: 0.375rem`, and so on). Each app sheet (`physics.css`, `trade-checker.css`) redefines them with the dark palette. `theme.css` holds the fallbacks and the three variables added earlier (correct, wrong, heading font).
+
+**New tokens.** Roles in Requirement 85.1 that no variable carries are new tokens, defined once on `.hh-root` in `theme.css`, beside the existing `--hh-color-correct` and `--hh-color-wrong`:
+
+| Role (Requirement 85.1) | Token | Value |
+|---|---|---|
+| page glow | `--hh-color-page-glow` | `#221a35` |
+| faint text | `--hh-color-faint` | `#8f83a8` |
+| stage panel and stage border | `--hh-color-stage`, `--hh-color-stage-border` | `#0b0813`, `#2a2140` |
+| panel border | `--hh-color-panel-border` | `#2f2547` |
+| control border, control text | `--hh-color-control-border`, `--hh-color-control-text` | `#706390`, `#cfc4e2` |
+| thin border width | `--hh-border-thin` | `1px` |
+| field background | `--hh-color-field` | `#120e1c` |
+| chip background | `--hh-color-chip` | `#2a2140` |
+| button text | `--hh-color-button-text` | `#1a1208` |
+| selected tint, selected text | `--hh-color-selected-tint`, `--hh-color-selected-text` | `rgba(255,154,60,.15)`, `#ffd0a0` |
+| wrong text, warm text | `--hh-color-wrong-text`, `--hh-color-warm` | `#ff8f7a`, `#ffb066` |
+| wrong box, border, text | `--hh-color-wrong-box`, `--hh-color-wrong-box-border`, `--hh-color-wrong-box-text` | `#2a1414`, `#5a2620`, `#ffb3a6` |
+
+Page background `#120e1c`, text `#ece6f5`, muted `#b6a9cc` and panel `#1c1530` map onto the existing roles `--hh-color-background`, `--hh-color-text`, `--hh-color-muted-text` and `--hh-color-surface`. Primary `#ff9a3c`, correct `#7ee0b5` and wrong `#ff6b5b` stay. Decided (Q1 = A): the four existing roles take the mockup values, in `ui.css` fallbacks, `theme.css` fallbacks, `physics.css` and `trade-checker.css`.
+
+**Borders.** The mockup uses 1px borders. `--hh-border-width` is 2px today, `tests/physics/theme-css.test.ts` requires at least 2px, `tests/trade-checker/ui-tab-bar-one-line-css.test.ts` (unchanged under Requirement 119.5) requires the unselected tab border to be `var(--hh-border-width) solid var(--hh-color-border)`, and `tests/physics/hint-box-css.test.ts` requires `var(--hh-border-width) solid` on three boxes. The design therefore adds a thin-border token, `--hh-border-thin: 1px`, in `theme.css`, and every group 10 panel, tile and field border reads it. `--hh-border-width` stays 2px for the controls those tests pin. Decided (Q6 = A): `--hh-border-width` stays 2px and no border-width test changes.
+
+**Radius.** Requirement 88 needs 1.25rem, 1rem, 0.875rem, 0.75rem and 0.625rem. `--hh-radius` (0.375rem) stays for the shared controls. Five new tokens (`--hh-radius-panel`, `--hh-radius-tile`, `--hh-radius-box`, `--hh-radius-control-large`, `--hh-radius-control`) are defined once in `theme.css`.
+
+**Contrast (Requirement 85.4).** Text pairs were estimated by hand with the WCAG 2.x formula. Faint `#8f83a8` on panel `#1c1530` is about 5.0 to 1, and the muted, text, wrong text, warm and selected text values on the dark backgrounds are well above 4.5 to 1. Decided (Q5): the control border is `#706390`, which reaches 3 to 1 as Requirement 5.6 asks. Hand work: L(`#706390`) = 0.1438 and L(`#120e1c`) = 0.0053, so (0.1438 + 0.05) / (0.0053 + 0.05) = 3.5 to 1 on the field. The other ratios are 3.2 to 1 on the panel `#1c1530`, 3.4 to 1 on `#17112a` and 3.7 to 1 on the stage panel `#0b0813`. The panel border `#2f2547` (about 1.2 to 1) and the stage border `#2a2140` (about 1.3 to 1) keep the mockup values. They are decoration, not information, and are not held to 3 to 1 (Requirements 5.6 and 85.4). The new contrast test states every ratio.
+
+### Page background and glow (Requirement 86)
+
+- **File.** `skeleton/theme.css`, the existing `html, body` rule that paints the canvas.
+- **CSS.** The background colour stays a flat `var(--hh-color-background, ...)`. The glow is one separate declaration in a separate rule (`html`), written as `background-image: radial-gradient(ellipse at 30% 20%, var(--hh-color-page-glow), transparent 60%)`. The Trade position (70% across, 10% down) is set by one custom property each app sheet defines (`--hh-page-glow-at`), so the glow rule is shared and the apps differ by one value.
+- **Isolation.** Deleting the `html` glow rule leaves the flat dark page (decided: glow yes).
+- **Interaction with existing tests.** `tests/theme-contrast.test.ts` rejects the word `gradient` inside the SVG data images that it extracts from `.hh-root::before` and the bat rule. A CSS `radial-gradient()` on `html` is not an SVG data image and is not read by that test. The glow is never placed in `.hh-root::before`, so the cobweb figures are unaffected.
+- **Full window.** The existing rule that makes the canvas fill the window stays (Requirement 45).
+- **Tests.** New CSS-text test: background token, the two glow positions, flat colour present before the glow.
+
+### Page width, spacing, panels, header, tabs, toggles (Requirements 87 to 91)
+
+All CSS. TSX changes only where a hook is missing, and none is expected.
+
+| Concern | File | Change |
+|---|---|---|
+| Column 86rem, padding 1.5rem and 2rem, gaps 1.25rem and 1.5rem, Stage and Card bases (Requirement 87) | `skeleton/shell.css` for the shared values. `apps/physics/src/physics.css` sets the Stage basis 35rem. `apps/trade-checker/ui/trade-checker.css` sets the Stage basis 23.75rem and gives the Card about twice that share. | The shared rule today is `min(72rem, 100vw - 2rem)` with flex bases 28rem and 20rem. The bases move to a custom property (`--hh-stage-basis`, `--hh-card-basis`) that each app sheet sets, so the shared file holds no app value. |
+| Panels (Requirement 88.1 to 88.6) | `shell.css` (Stage and Card), `physics.css` (Stage `stage` token, inner shadow), `trade-checker.css` (tile, checks panel, histogram panel) | Radius, thin border, padding and gap from the tokens above. The Physics Stage inner shadow is drawn on one new empty decoration element (class `hh-physics-stage__shade`, `aria-hidden`, `pointer-events: none`) added to `apps/physics/src/stage/stage.tsx`. It is the only TSX change in this group, and it holds no text. |
+| Header (Requirement 89) | `shell.css` for the brand cell, moon size 5.5rem and gap 1rem. `physics.css` and `trade-checker.css` for nothing new. | The Header_Moon crescent fill `#57516a` is a change inside the existing moon image in `shell.css`. The moon figures test (`tests/header-moon-contrast.test.ts`) may need its worked figure changed (Requirement 119.4). |
+| Tabs (Requirement 90) | `trade-checker.css`, the existing `.trade-tabs` and `.trade-tab` rules | Radius, selected weight and size, `0 1.375rem` padding from 40rem. The width rules (`fit-content`, `max-width: 100%`) stay, because `tests/trade-checker/ui-tabs-width.test.ts` pins them. The unselected tab keeps `var(--hh-border-width) solid var(--hh-color-border)` for the same reason `ui-tab-bar-one-line-css.test.ts` pins it. |
+| Language and market buttons (Requirement 91) | `shell.css` (language toggle) and `trade-checker.css` (market toggle) | Height 44px, radius, selected tint, selected text. The `aria-pressed` and `aria-current` values stay. |
+
+**Decision (Q9 = A): two layout-model tests change.** Requirement 87.5 changes the flex bases, and Requirement 87.1 changes the Shell width from 72rem to 86rem. Both tests below are added to Requirement 119.4 and approved. Each keeps what it proves.
+- `tests/physics/label-fit.test.ts` models the layout with Stage basis 28rem (448px), Card basis 20rem (320px), gap 24px and Shell width 72rem (1152px). Both the column split and the circuit width `D` change, so the model and its three container-query label sizes change. It is on the Requirement 119.4 list and still proves labels of 16px to 24px at every width from 360px to 1400px (Requirement 100.5).
+- `tests/trade-checker/ui-assumptions-scroll-css.test.ts` hard-codes `@media (min-width: 51.5rem)`, derived from 28rem + 20rem + 1.5rem + 2rem. With a Trade Stage basis of 23.75rem and a Card of about twice that, the breakpoint moves, and so does the `@media` query in `trade-checker.css`.
+The second test is also on the Requirement 119.4 list. It still proves that the scroll box applies only in the side-by-side layout. Both are appearance-only changes, so the work does not stop.
+
+### Shared scenery (Requirements 92 to 97)
+
+- **File.** `skeleton/shell.css` (all the images and the layout) and `skeleton/src/ui/shell.tsx` only if a new decoration element is needed. The Scene_Strip is already pinned to the bottom and is `aria-hidden`, so no TSX change is expected for the base, hills, mist, trees, stones or fence, which are CSS custom-property data images on the existing `.hh-scene` layers.
+- **Height.** The strip grows from 290px (18.125rem) to 300px (18.75rem) (Requirement 92.1). The existing strip height value is one declaration.
+- **Artwork.** The mockup SVG shapes are copied as data images with the mockup colours (`#1a1329`, `#0f0a1a`, `#07050c`, `#0a0712`, `#0e0918`, `#ffb347`). Image names that `tests/shell-svg.test.tsx` expects today (`--hh-scene-tree`, `--hh-scene-stone-a`, `--hh-scene-stone-b`, `--hh-scene-fence`, `--hh-scene-pumpkin`, `.hh-scene--house::before`) are reused where the new image replaces the old one, and new names are added for the extra parts (far hill, near hill, ground, second mist layer, spire stone, jagged stone, cross stone). The test's list of expected images changes (Requirement 119.4).
+- **Mist.** Two mist layers drift with the existing `hh-fog-drift` keyframes in different durations and directions, each switched off in the existing `prefers-reduced-motion` block. No new `@keyframes` rule is needed if two animation declarations share the one keyframes with `animation-direction` and duration differing. If a second keyframes is needed it is added to `shell.css` and listed in the reduced-motion block, as Requirement 7.8 requires. The old wave mist (the third image of `.hh-root::before` in `skeleton/theme.css`) is removed. Verified in the code: `skeleton/shell.css` has a rule `.hh-root::before { animation: hh-fog-drift 90s ... }`, a `@keyframes hh-fog-drift` that moves the three `background-position` values of that rule, and an `animation: none` rule for `.hh-root::before` inside the reduced-motion block. The two rules on `.hh-root::before` are deleted. The one `@keyframes hh-fog-drift` is rewritten in place to drive the two new mist layers in the Scene_Strip, and the reduced-motion off rule is kept for those new layers.
+- **Backdrop cobwebs.** `.hh-root::before` keeps two cobweb images, and each app shows one: Physics top left, Trade top right. The rule's `background-size` reads two custom properties with defaults: `--hh-cobweb-left-size` (default `9rem 9rem`) and `--hh-cobweb-right-size` (default `0 0`). `trade-checker.css` sets the left to `0 0` and the right to `9rem 9rem`. Both cobweb images stay in `theme.css`, so the rule keeps its text. The images, their opacity and their colours are not changed, so the cobweb contrast figures still hold.
+- **Trees, stones, fence, house.** Positions as percentages and sizes with `min()` or `clamp()` in rem so nothing is cut at 360px to 1400px (Requirement 46.8). The Trade strip omits the house, and the Physics strip omits the second right-hand tree. The app difference is the existing `hh-scene--house` modifier plus one more modifier class (`hh-scene--trade`) that the Shell already receives through its `house` prop; if a second prop is needed it is an optional boolean on `shell.tsx`, default off.
+- **RIP letters.** Drawn as paths (Requirement 94.4). The mockup scene images are checked for `<text>` before copying. Stones in the scene may carry RIP as paths (Requirement 94.4).
+- **Pumpkins.** The scene pumpkin uses its own drawing as `--hh-scene-pumpkin` in `shell.css` (decided: own drawing). This conflicts with Requirement 3 criterion 2 (no second pumpkin drawing). Requirement 3 is not edited here; the user decides that separately. The header pumpkin keeps the `hh-pumpkin` class (Requirement 96.6).
+- **Scene images and gradients.** Requirement 47.1 already allows soft glows in the Scene_Strip images, so the pumpkin and window glows need no decision.
+- **Tests.** New CSS-text and image tests for each requirement (92.7, 93.5, 94.5, 95.4, 96.7, 97.6). Changes to existing tests are in the table below.
+
+### Physics Practise (Requirements 98 to 107)
+
+| Requirement | Files | CSS or TSX |
+|---|---|---|
+| 98 Stage panel, caption, Assumptions_Button pill | `apps/physics/src/physics.css`. The glyph before the label is drawn by a CSS `::before` inside an empty `aria-hidden` span inside `apps/physics/src/stage/assumptions-button.tsx` (one empty span added, no text). | CSS, plus one empty span |
+| 99 Status chip | `physics.css`. The given values stay in the Card. Verified: they are the second `h3` and the second `ul` among the children of `.hh-practise` inside `.hh-shell__card`, ordered by CSS `order` inside the Card. Only the existing Stage status line (`.hh-physics-stage__status`, which carries `data-state`) becomes a chip. No text or number is added. | CSS |
+| 100 Circuit wires, battery, ammeter | `apps/physics/src/circuit/parts.tsx`, `circuit.tsx`, `layout.ts` (the drawing), `physics.css` (label sizes) | TSX (drawing only) and CSS |
+| 101 Bulbs | `apps/physics/src/circuit/bulb.tsx` and `physics.css` | TSX and CSS |
+| 102 Spider | `apps/physics/src/stage/` (the existing spider component) | TSX (drawing only) |
+| 103 Candle row | `skeleton/theme.css` (`.hh-candle--lit`, `.hh-candle--out`) for the images only, `physics.css` for the equal size inside `.hh-physics-practise` and for the line layout | CSS |
+| 104, 105 Question, answer row | `physics.css` | CSS |
+| 106 Misconception box | `physics.css` | CSS |
+| 107 Lantern hint box | `physics.css` for the box, `skeleton/theme.css` for the three lantern images | CSS |
+
+- **Circuit drawing (Requirements 100 and 101).** The drawing code moves to a 640 by 420 viewBox. The present layout code (`layout.ts`, `circuit.tsx`) holds the node positions in a smaller viewBox with labels at a fixed size; the move scales those positions and keeps the series and parallel arrangements, the accessible name, `role="img"` and the existing bulb state classes. The drawing change is geometry only: no value, label text or state mapping changes. The label size container queries from group 9 (three width-dependent sizes) are recomputed for the new viewBox width and the new Stage width, with the worked figures in a comment. This work is the largest single change of group 10, and `label-fit.test.ts` changes with it (Q9 = A).
+- **Circuit box.** The `.hh-circuit` rule in `physics.css` loses its border and background, so the Stage panel is the only box. Verified: no existing test reads those two declarations. `tests/physics/label-fit.test.ts` reads only `box-sizing`, `width` and the absence of `max-width` on `.hh-circuit`, and those stay. The token `--hh-physics-circuit-background` stays, because the battery and ammeter body fill use it and `tests/physics/theme-css.test.ts` pins it and two contrast pairs against it, so those tests stay unchanged. The new test also checks the wire, outline and dim-outline colours against the stage token `#0b0813`. Hand-worked: wire `#8d80a8` 5.5 to 1, outline `#f5f0e8` 17.5 to 1, dim outline `#8a7aa3` 5.1 to 1. All circuits render inside the Stage panel (`ExploreCircuit` and `Stage`), so no circuit is left without a box.
+- **Bulb drawing.** Glass globe 30 units, neck, highlight arc, supports, coiled filament `#ffb066`, base `#a59a74`. Flat fills only (decided): the glass is a flat `#2d2840` with outline `#a79bc0`, and the glow is a flat `#ffc861` circle at reduced opacity. There is no `<defs>` block, no `url()` reference, no generated id and no `useId`.
+- **Flicker.** The one existing flicker `@keyframes` of `physics.css` is reused. The mapping from answer state to bulb state and every bulb class name stay (Requirement 101.4). No new `@keyframes` is added to `physics.css` (the existing test pins exactly one).
+- **Spider.** A drawing change in the existing spider element: thread 42 units `rgba(236,230,245,.45)`, eight legs, body, red eyes, hourglass. It stays `aria-hidden`, holds no text and does not move.
+- **Candle row.** The images become the mockup candles (22 by 44 units): lit candle flame `#ffc861` over body `#f1e7d0`, out candle body `#8a8299` with smoke `#7d7396`. The images keep flat fills and no text, and the three existing candle selectors stay. Decided (Q3): equal candles of 1.375rem by 2.75rem, set in `physics.css` and scoped to `.hh-physics-practise`. The selector `.hh-physics-practise .hh-candles .hh-candle` has three classes and out-ranks `.hh-candle:nth-child(n + 8)` (two). The eight growing size rules in `skeleton/theme.css` stay unchanged, so the Trade learning mode keeps growing candles. `tests/theme-candles.test.tsx`, `tests/theme-bounds.test.ts` and `tests/theme-static.test.tsx` stay unchanged.
+- **Counter line.** The counter text and the tries text already exist. The line layout (counter left, candles and tries right, aligned at the candle base, wrapping by Requirement 49) is CSS in `physics.css`. The counter text style (0.8125rem, uppercase, 0.4px letter spacing, muted) is CSS only, so the text itself is unchanged.
+- **Question, answer row.** The answer box is 8.75rem by 48px, the unit select and the button 48px. The wrong state of the answer box adds a wrong-colour border through the existing wrong-state class or attribute that the panel already sets (the design reads it first, and if none exists the task reports it; no TSX hook is added without a report). The wrong state keeps its text mark.
+- **Misconception box and empty state.** The box keeps the empty-region rule of Requirement 20: no border, background or padding while empty.
+- **Lantern box.** Dashed border `rgba(126,224,181,.4)`, background `rgba(126,224,181,.07)`. `tests/physics/hint-box-style-css.test.ts` pins `border` as `var(--hh-border-width) dashed var(--hh-color-correct)` and the background as `var(--hh-physics-hint-background)`. With the thin-border token the declaration changes to `var(--hh-border-thin) dashed var(--hh-hint-border)`, and the background token value changes. Both assertions are named in Requirement 119.4. The lantern image is rewritten in `theme.css` (three images, rising opacity 0.33, 0.66 and 1 kept), so `tests/theme-ghost-eyes.test.ts` and `tests/theme-ghost-svg.test.tsx` change only where they read a path or colour. The class names, the file name and `boundGhostLevel` stay.
+
+### Trade Check (Requirements 108 to 113)
+
+| Requirement | Files | CSS or TSX |
+|---|---|---|
+| 108 Input rows | `apps/trade-checker/ui/trade-checker.css`. The rows already exist in `fields.tsx` and `trade-app.tsx`. | CSS |
+| 109 Chips and Details buttons | `trade-checker.css`. A decorative glyph span exists in `details-button.tsx`; the chips are the market chips of `market-toggle.tsx`. | CSS |
+| 110 Verdict card, tombstone drawing | `trade-checker.css` only. The card is the first item of the existing `ul.trade-tombstones`, styled by CSS. Verified: `warnings-panel.tsx` renders `p.trade-verdict`, then `ul.trade-tombstones` whose first `li` holds the `.trade-tombstone-mark` span (`aria-hidden`), the explanation text, `.trade-tombstone-name` and the "main" marker. No markup change. | CSS |
+| 111 Tiles | `trade-checker.css`, existing `tiles.tsx` | CSS |
+| 112 Checks panel | `trade-checker.css`, existing `checks-list.tsx` | CSS |
+| 113 Footer | `trade-checker.css`, existing `trade-footer.tsx` and `sim-footer.tsx` | CSS |
+
+- **Verdict card.** The card is the first item of the existing `ul.trade-tombstones`, styled by CSS only (Requirement 110.1). It shows only the existing verdict line (the `p.trade-verdict` above the list), the existing warning name and the existing explanation (Requirement 110.4). The mockup eyebrow maps to the existing verdict line; the mockup headline and body map to the existing warning name and explanation. The headline and body keep the DOM order explanation, name, main marker, because CSS `order` is banned in Trade_UI stylesheets. The background is the flat `#2b1a10` (decided: no gradient). The tombstone drawing has no letters and no `<text>`. It is a CSS data image on the first item's `.trade-tombstone-mark`, with the dagger content removed for that item.
+- **Lone last tombstone with a full-width card.** In `trade-checker.css` the base rule is one column. Inside `@container (min-width: 30rem)` there are two columns, and `.trade-tombstones > .trade-tombstone:last-child:nth-child(odd)` centres a lone last stone at one column width. Inside `@container (min-width: 48rem)` there are three columns, the odd rule is reset, and `:last-child:nth-child(3n + 1)` centres it. These rules count the card as stone 1. With a full-width card they are wrong. For N tombstones (card included), a lone last stone occurs when N is even in two columns, and when N = 3k + 2 in three columns. The old rules also hit N = 1 (the card itself) and, for odd N and N = 3k + 1, force a stone that is not alone onto its own row. The fix is CSS only and additive:
+  - The card gets `grid-column: 1 / -1` (no `span`, because `tests/trade-checker/ui-tombstone-grid.test.ts` forbids `span` in a `grid-column` value), with `width: auto` and `justify-self: stretch`.
+  - New rules sit after the old ones, in the same two container blocks. Their selectors out-rank the old ones (they add `:not(:first-child)` or `:first-child:last-child`). They cancel the old lone rules for this list, and centre for the new counts: `:last-child:nth-child(even)` in the two-column block, and `:last-child:nth-child(3n + 2)` in the three-column block, where the two-column even rule is reset.
+  - The old rules are not edited, so `ui-tombstone-grid.test.ts` stays unchanged. It reads the first match of the old selectors, `width: auto` and no `13rem` on `.trade-tombstone`, no `order`, no `-reverse` and no `span` in `grid-column`. The case "sets no min-height of 16rem on .trade-tombstone ..." in `ui-tombstone-fit.test.ts` means the card sets no `min-height` of 16rem. `ui-verdict`, `ui-warnings` and `ui-edge` tests read DOM text and counts, which do not change.
+  - Hand-worked table, Card row 600px, gap 16px:
+
+    | Layout | Column width | N (card included) | Result |
+    |---|---|---|---|
+    | Two columns | (600 − 16) / 2 = 292px | 2 | lone stone, 292px wide, left edge (600 − 292) / 2 = 154px |
+    | Three columns | (600 − 32) / 3 = 189.33px | 2 | lone stone, left edge (600 − 189.33) / 2 = 205.33px |
+    | Three columns | 189.33px | 3 and 4 | no stone is alone, no centring |
+    | Three columns | 189.33px | 5 (card plus 4: one full row and one alone) | the fifth is centred |
+
+  - The test builds lists of 1 to 7 `li` in jsdom and uses `matches()` with the selectors read from the CSS.
+- **Tiles.** `auto-fill` grid with a 10.625rem minimum, 1rem radius, thin border. Figures use the heading face and tabular digits, and keep the `trade-value` no-break rule of Requirement 76.
+- **Checks panel.** Rows keep three tracks `minmax(0, 1fr) max-content max-content` and the pass and fail glyph shapes. Decided (Q7 = A): the Fail mark keeps `--hh-color-wrong`. `ui-checks-list-glyph.test.tsx` and Requirement 74.10 stay.
+- **Footer.** Typography only (0.75rem, faint token). The right-push rule stays removed (Requirement 81).
+- **Existing tests.** `tests/trade-checker/ui-tiles.test.tsx`, `ui-footer-no-push-css.test.ts` and `ui-values-nowrap-css.test.ts` stay unchanged (Requirement 119.5), so the tile markup, the footer rule and the no-break rule are not touched. `ui-checks-list-glyph.test.tsx` and `ui-checks-list.test.tsx` are not on either list; they read the glyph shape, `textContent` and class string, which this group keeps.
+
+### Trade Simulate (Requirements 114 to 117)
+
+| Requirement | Files | CSS or TSX |
+|---|---|---|
+| 114 Input panel, win and loss boxes, Run again | `trade-checker.css`, existing `simulator-panel.tsx` | CSS |
+| 115 Verdict card and small tombstones | `trade-checker.css`, existing `sim-verdict.tsx` or the simulator panel's verdict element, and the existing Simulate stones | CSS, plus the stone image as a CSS data image |
+| 116 Tiles | `trade-checker.css` (the Tile rules of Requirement 111 are shared by class) | CSS |
+| 117 Histogram | `apps/trade-checker/ui/streak-histogram.tsx` for bar size, tick spacing and the three fills; `trade-checker.css` for the panel | TSX (SVG attributes) and CSS |
+
+- **Verdict card.** The Simulate verdict card background is the flat `#2a1420` (decided: no gradient).
+- **Win and loss boxes.** The two values already render as money. The correct colour and wrong text token are CSS only. Their words ("Win size", "Loss size") already name the state, so colour is not the only signal (Requirement 116.2).
+- **Small tombstones.** The 1.875rem by 2.375rem size and 0.375rem gap come from the existing Simulate stones rule, which `tests/trade-checker/ui-tombstone-fit.test.ts` pins (the "keeps the Simulate stone size" case, which Requirement 119.4 allows to change). The stone drawing (`#4a4060` body, `#8d80a8` cross) is a CSS data image on the existing element. The at-most-20 rule, the "more" text, the hidden state and `aria-hidden` stay.
+- **Histogram.** The bars become 16 wide with 6 between and a 2 radius, fill `#8d80a8`, the most-common bar the primary orange, and bars at and above the bad-luck streak the wrong colour. The "most common" bar and the "at and above bad-luck" bars are decided from the existing summary values, which the component already receives for its text summary. No new figure is computed. Ticks are labelled at every third value, and the position and label of each bar stay so colour is not the only signal (Requirement 117.5). The SVG fills are written as attribute values that read custom properties through CSS classes on the bar elements, so no inline `style` is used (Requirement 4.7).
+- **Existing tests.** `tests/trade-checker/ui-streak-histogram.test.tsx` changes only where it reads a bar class or fill, and `ui-streak-histogram-css.test.ts` stays unchanged (Requirement 119.5). If a bar class that the unchanged test reads has to be renamed, the work stops and reports it.
+- **No R figures, no Runs input, no account chart, no deepest-drop tiles, no "half the runs" line.** None of these is built (Requirements 28, 29, 30 and 42 stay).
+
+### Price-level chart (Requirement 118)
+
+**Not built (decided).** The user skipped the price-level chart. The current price ladder, Requirement 73 and `tests/trade-checker/ui-price-ladder*.test.*` stay unchanged. There is no `level-chart-layout.ts`. Nothing in this section is built.
+
+### Group 10: decisions
+
+All ten questions are answered. Each entry gives the option chosen and what it does to the work.
+
+1. **Palette (Requirement 85), Q1 = A.** The four existing roles (background, text, muted text, panel) take the mockup values, in `ui.css` fallbacks, `theme.css` fallbacks, `physics.css` and `trade-checker.css`. Tests that pin a palette value change (see the table below). The worked cobweb and bat figures over `#1a1423` become figures over `#120e1c`.
+2. **Gradients (Requirements 86.3, 101.6, 110.6, 115.2).** Page glow: yes, as designed. Bulb glass and glow: no gradient, a flat `#2d2840` glass and a flat `#ffc861` glow circle at reduced opacity. Check verdict card: no gradient, flat `#2b1a10`. Simulate verdict card: no gradient, flat `#2a1420`.
+3. **Candle size (Requirement 103.5), Q3.** Equal candles of 1.375rem by 2.75rem, set in `physics.css` and scoped to `.hh-physics-practise`. The selector `.hh-physics-practise .hh-candles .hh-candle` (three classes) out-ranks `.hh-candle:nth-child(n + 8)` (two). The eight growing size rules in `skeleton/theme.css` stay, so the Trade learning mode keeps growing candles. `theme-candles`, `theme-bounds` and `theme-static` tests stay unchanged.
+4. **Scene pumpkin (Requirement 96.5), Q4 = A.** Own mockup drawing as `--hh-scene-pumpkin` in `shell.css`. This conflicts with Requirement 3 criterion 2. Requirement 3 is not edited here; the user decides that separately.
+5. **Border contrast (Requirement 85.4), Q5.** The control border is `#706390`: 3.5 to 1 on the field `#120e1c`, 3.2 on the panel `#1c1530`, 3.4 on `#17112a` and 3.7 on the stage `#0b0813`. The panel border `#2f2547` (about 1.2 to 1) and the stage border `#2a2140` (about 1.3 to 1) keep the mockup values and are decoration, not information (Requirements 5.6 and 85.4).
+6. **Border width token (Requirement 88.7), Q6 = A.** New `--hh-border-thin: 1px`. `--hh-border-width` stays 2px, and no border-width test changes.
+7. **Fail row colour (Requirement 112.3), Q7 = A.** The Fail mark keeps `--hh-color-wrong`. `ui-checks-list-glyph.test.tsx` and Requirement 74.10 stay.
+8. **Price-level chart (Requirement 118), Q8.** Skipped. The price ladder, Requirement 73 and its tests stay. There is no `level-chart-layout.ts`.
+9. **Layout-model tests, Q9 = A.** `tests/physics/label-fit.test.ts` and `tests/trade-checker/ui-assumptions-scroll-css.test.ts` are added to Requirement 119.4 and approved. Each keeps what it proves.
+10. **Verdict tombstone letters, Q10 = B.** The verdict tombstone has no letters and no `<text>`.
+
+What each answer closes:
+- Q2 closes the bulb gradient task, the Check verdict gradient task and the Simulate verdict gradient task.
+- Q7 closes the Fail colour task.
+- Q8 closes the helper task and the chart task.
+
+### Group 10: test changes
+
+**Rule.** Logic tests, key-coverage tests, accessible-name tests and Protected_Files never change (Requirement 119.2). A failure in any of them stops the work and is reported (Requirement 119.3). Each change below is an appearance-only change. Each task that makes one names the test, the assertion before and after, and the reason.
+
+**May change (Requirement 119.4):**
+
+| Test file | Case or assertion | Reason |
+|---|---|---|
+| `tests/ui-css.test.ts` | "the .hh-root block defines the fifteen Theme_Properties", only the palette value assertions | Q1 = A changes the palette values. |
+| `tests/physics/theme-css.test.ts` | "one .hh-root block defines the fifteen shared and five extra properties", "colour properties are six-digit hex", "contrast: text pairs at least 4.5, border, focus ring and outline at least 3", only where they pin a palette value. The case "border width is at least 2px" stays unchanged (Q6 = A). | Q1 = A and Q5 (control border `#706390`). |
+| `tests/theme-contrast.test.ts`, `tests/theme-new-colours.test.ts`, `tests/header-moon-contrast.test.ts` | worked figures that depend on the page background, the text colour or the moon colour | Q1 = A and Requirement 89.3 (moon crescent `#57516a`). |
+| `tests/theme-contrast.test.ts` | the case "finds the .hh-root::before rule and its images", only the image count (3 becomes 2) and its comment | The wave mist leaves `theme.css` (Requirement 92). |
+| `tests/theme-contrast.test.ts` | the case "gives the worked mist blend", only its title and comment | The wave mist leaves `theme.css`. The blend arithmetic stays as a worked example. |
+| `tests/physics/label-fit.test.ts` | the layout model (Stage basis, Card basis, gap, Shell width) and the three container-query label sizes | Requirements 87 and 100 change the widths. It keeps the proof of 16px to 24px labels at every width from 360px to 1400px (Q9 = A). |
+| `tests/trade-checker/ui-assumptions-scroll-css.test.ts` | the `@media (min-width: 51.5rem)` figure and its derivation, recomputed from the new bases | Requirement 87 changes the column bases. It keeps the proof that the scroll box applies only in the side-by-side layout (Q9 = A). |
+| `tests/shell-svg.test.tsx` | "every expected image is found" (the list of image names) | Requirements 92 to 97 add, rename and replace scenery images. |
+| `tests/ui-shell-css.test.ts` | the Scene_Strip cases, only where an assertion reads a scenery class that Requirements 92 to 97 rename or add. The `pointer-events`, `z-index`, flex column, pinned strip and bottom margin cases stay. | New scenery layers. |
+| `tests/header-card-fit-css.test.ts` | "from 90rem (1440px) the header is one row, and the moon and toggles keep their size", and "counter, step position, tries text and candles read in that order, all before the givens", only where an assertion pins a size | Requirements 89 (moon 5.5rem) and 103 (candle line). |
+| `tests/theme-ghost-eyes.test.ts`, `tests/theme-ghost-svg.test.tsx` | the assertions that read a path or colour of the lantern artwork. The case "exactly three Ghost images are found" and the class names stay. | Requirement 107 redraws the lantern. |
+| `tests/physics/hint-box-style-css.test.ts` | "dashed teal border and faint teal background" and "small uppercase teal heading", only the pinned values | Requirement 107 values and the thin-border token (Q6 = A). |
+| `tests/trade-checker/ui-tombstone-fit.test.ts` | "sets no min-height of 16rem on .trade-tombstone and keeps the Simulate stone size", only the stone size | Requirement 115.4 (1.875rem by 2.375rem). The Check verdict card is the first tombstone and sets no `min-height` of 16rem. |
+| `tests/trade-checker/ui-streak-histogram.test.tsx` | only where an assertion reads a bar class or fill | Requirement 117 (bar size and three fills). |
+
+**Tests read and found unaffected by the cobweb and mist removal:**
+- `tests/theme-contrast.test.ts`, the cases "uses no gradient, opacity= or style= in any image", "reads at least one paint from every image" and "keeps every opacity at most 0.4 and both text colours at 4.5 to 1 or more". They loop over the images that remain.
+- `tests/theme-static.test.tsx`: no `@keyframes`, no reduced-motion block, only data URLs. The change only removes an image.
+- `tests/ui-shell-css.test.ts`: no assertion reads `hh-fog-drift`, the backdrop animation or the reduced-motion `::before` rule.
+
+**Must pass unchanged (Requirement 119.5):** `tests/theme-static.test.tsx`, `tests/theme-candles.test.tsx`, `tests/theme-bounds.test.ts`, `tests/trade-checker/ui-css.test.ts`, `ui-tab-bar-one-line-css.test.ts`, `ui-streak-histogram-css.test.ts`, `ui-tiles.test.tsx`, `ui-footer-no-push-css.test.ts`, `ui-values-nowrap-css.test.ts`, `ui-price-ladder-columns.test.ts`, `ui-price-ladder.test.tsx`, every key test, every accessible-name test, the Trade shell storage test and the Physics source scan. The two price ladder tests are on that list because the chart is not built (Q8).
+
+**Kept unchanged by decision (not on the Requirement 119.5 list):** `tests/trade-checker/ui-tombstone-grid.test.ts`. The lone-tombstone fix is additive and leaves the old rules untouched, so it passes as it is.
+
+Consequences of the unchanged list that shape the design:
+- `ui-tab-bar-one-line-css.test.ts` pins the unselected tab border and background tokens, so the thin-border token never replaces `--hh-border-width` on `.trade-tab`.
+- `ui-streak-histogram-css.test.ts` pins the histogram CSS, so the new bar fills are set where the existing test does not read them, or the work stops (Requirement 119.3).
+- `theme-static.test.tsx` and `theme-candles.test.tsx` stay green: the candle count, order, blown-out rule and class names are kept, and the page glow is not an image in `theme.css`.
+- `ui-values-nowrap-css.test.ts` stays green: the tiles and the price ladder keep their value elements.
+- The Trade candles keep growing sizes, because `physics.css` sets the equal size only inside `.hh-physics-practise`.
+
+**New tests (Requirement 119.6).** One CSS-text or markup test per requirement that names one: fonts (84.5), page background and glow (86.5), widths and gaps (87.7), panel radii and borders (88.8), header values (89.6), tab values (90.6), toggle values (91.5), the scenery parts (92.7, 93.5, 94.5, 95.4, 96.7, 97.6), the Physics values (98.6, 99.6, 100.7, 101.7, 102.5, 103.7, 104.5, 105.8, 106.6, 107.7), the Trade values (108.6, 109.6, 110.7, 111.6, 112.6, 113.4), the Simulate values (114.6, 115.7, 116.5, 117.9), the new contrast test (85.6) (no chart test, because the chart is not built), each with a hand-worked example where a fit or a ratio is checked. Every task ends with the full suite and the typecheck passing, stated in the task text (Requirement 119.7).
+
+### Group 10: file list
+
+**New.**
+- One new test file per requirement group above, named by the Implementer.
+
+**Changed, CSS only.**
+- `skeleton/theme.css` (tokens, page glow, candle images (the growing size rules stay), lantern images, body font, wave mist and backdrop animation removal, cobweb size properties, fallback palette values under Q1 = A).
+- `skeleton/src/ui/ui.css` (fallback palette values, Q1 = A).
+- `skeleton/shell.css` (width, gaps, panels, header, moon, language toggle, all scenery, the rewritten `hh-fog-drift`).
+- `apps/physics/src/physics.css` (equal candles scoped to `.hh-physics-practise`, the `.hh-circuit` rule without border and background, and the Physics look), `apps/trade-checker/ui/trade-checker.css` (the Trade look, the cobweb size properties and the tombstone rules).
+
+**Changed, markup or drawing.**
+- `skeleton/src/ui/shell.tsx` (only if a scenery modifier or an extra decoration element is needed; optional props default off; no banned substring from the `skeleton/src/ui` scan).
+- `apps/physics/src/circuit/parts.tsx`, `circuit.tsx`, `layout.ts`, `bulb.tsx` (drawing); `apps/physics/src/stage/stage.tsx`, `assumptions-button.tsx` and the spider component (one empty decoration element each, or a drawing change).
+- `apps/trade-checker/ui/streak-histogram.tsx` (bar attributes). The verdict element: no TSX change (the verdict card is the first existing tombstone, styled by CSS).
+- `apps/physics/src/main.tsx`, `apps/trade-checker/ui/main.tsx` (three added font imports).
+
+**Unchanged.** Everything under `apps/trade-checker/src`, `apps/trade-checker/fees`, `apps/physics/src/physics`, `apps/physics/problems`, both Catalogues (group 10 adds no text and no key), `skeleton/i18n`, `apps/trade-checker/ui/price-ladder.tsx`, the Protected_Files, every `tsconfig` and the Vitest config, and every `package.json`.
