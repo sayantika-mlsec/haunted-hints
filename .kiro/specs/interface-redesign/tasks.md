@@ -918,7 +918,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 85.1-85.6, 119.4_
 
-  - [ ] 10.5 Page background, flat colour
+  - [x] 10.5 Page background, flat colour
     - Requirement 86.1, 86.4, 86.5 (the glow is 10.6). Change `skeleton/theme.css`: the `html, body` rule fills the window with the page background token and uses the text token for text. The existing full-window rule stays. Add one custom property per app for the glow position later (`--hh-page-glow-at`, set in `physics.css` to 30% 20% and in `trade-checker.css` to 70% 10%) so 10.6 is one declaration.
     - New test: background token, both glow positions and that the background covers the window.
     - Tests changed: none.

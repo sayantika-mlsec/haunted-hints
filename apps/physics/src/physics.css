@@ -1,6 +1,11 @@
 /* Theme and layout for the physics app. */
 /* The .hh-root block is the only place with a literal colour. */
 
+/* Where the page glow is centred (across and down). */
+:root {
+  --hh-page-glow-at: 30% 20%;
+}
+
 .hh-root {
   --hh-color-background: #120e1c;
   --hh-color-surface: #1c1530;

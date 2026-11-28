@@ -4,6 +4,7 @@ html,
 body {
   margin: 0;
   background: var(--hh-color-background, #120e1c);
+  color: var(--hh-color-text, #ece6f5);
   /* The full-width scene strip is 100vw, which can exceed the visible width by the scrollbar. */
   overflow-x: clip;
 }
