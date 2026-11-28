@@ -902,7 +902,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 85.1-85.4, 85.6, 88.2-88.4_
 
-  - [ ] 10.3 Border tokens and the thin border width
+  - [x] 10.3 Border tokens and the thin border width
     - Requirements 85.1, 85.4, 88.7, 5.6. In `skeleton/theme.css`, on the `.hh-root` rule, define `--hh-border-thin: 1px`, `--hh-color-panel-border: #2f2547`, `--hh-color-stage-border: #2a2140` and `--hh-color-control-border: #706390`. `--hh-border-width` stays 2px.
     - New test (new file): the control border against the field `#120e1c`, the panel `#1c1530`, `#17112a` and the stage panel `#0b0813` is at least 3 to 1. Hand work in a comment: L(`#706390`) = 0.1438 and L(`#120e1c`) = 0.0053, so (0.1438 + 0.05) / (0.0053 + 0.05) = 3.5; the other ratios are 3.2 on the panel, 3.4 on `#17112a` and 3.7 on the stage. The test also states the ratios of the panel border (about 1.2 to 1) and the stage border (about 1.3 to 1) and says they are decoration under Requirements 5.6 and 85.4; it does not fail on them.
     - Tests changed: none (Q6 = A, and the control border is a new token). These stay unchanged: `tests/physics/theme-css.test.ts` ("border width is at least 2px" and the contrast case), `tests/trade-checker/ui-tab-bar-one-line-css.test.ts` and `tests/physics/hint-box-css.test.ts`.

@@ -28,6 +28,11 @@ body {
   --hh-color-button-text: #1a1208;
   --hh-color-selected-tint: rgba(255, 154, 60, 0.15);
   --hh-color-selected-text: #ffd0a0;
+  /* Border tokens (Requirements 85.1, 85.4, 88.7). --hh-border-width stays 2px. */
+  --hh-border-thin: 1px;
+  --hh-color-panel-border: #2f2547;
+  --hh-color-stage-border: #2a2140;
+  --hh-color-control-border: #706390;
   --hh-color-wrong-text: #ff8f7a;
   --hh-color-warm: #ffb066;
   --hh-color-wrong-box: #2a1414;
