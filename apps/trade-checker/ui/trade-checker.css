@@ -455,11 +455,11 @@
   box-sizing: border-box;
   flex-wrap: wrap;
   gap: var(--hh-space-unit);
-  padding: calc(var(--hh-space-unit) / 2);
+  padding: 0.25rem;
   background: var(--hh-color-surface);
-  border: var(--hh-border-width) solid var(--hh-color-border);
-  /* A fixed radius: the one-line bar is 3.5rem high, so its old 3rem radius was capped to 1.75rem. Wrapped, the 3rem applied in full and cut into the first tab. */
-  border-radius: 1.75rem;
+  border: var(--hh-border-thin) solid var(--hh-color-panel-border);
+  /* A fixed radius (Requirement 90): 14px, at most half of the one-line bar, so it does not grow when the bar wraps and never cuts into the first tab. */
+  border-radius: 0.875rem;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -473,18 +473,20 @@
   background: var(--hh-color-secondary);
   color: var(--hh-color-on-secondary);
   border: var(--hh-border-width) solid var(--hh-color-border);
-  border-radius: calc(var(--hh-radius) * 8);
+  border-radius: 0.625rem;
   padding: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
   font: inherit;
+  font-weight: 500;
   cursor: pointer;
 }
 
-/* Active tab: a filled orange pill with bold text. Its border is orange, so the tab keeps the size of the others. */
+/* Active tab: filled orange with weight 600 at 15px. Its border is orange, so the tab keeps the size of the others. */
 .trade-tab-active {
   background: var(--hh-color-primary);
   color: var(--hh-color-on-primary);
   border-color: var(--hh-color-primary);
-  font-weight: bold;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 .trade-market-group {
   display: flex;
@@ -559,6 +561,13 @@
   }
   .trade-tab {
     padding-inline: var(--hh-space-unit);
+  }
+}
+
+/* From 40rem the tabs have more room: side padding 1.375rem (22px), no vertical padding. The tab keeps its 44px minimum height. */
+@media (min-width: 40rem) {
+  .trade-tab {
+    padding: 0 1.375rem;
   }
 }
 

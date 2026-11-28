@@ -32,7 +32,7 @@ describe("Tabs", () => {
     expect(active.className).toContain("trade-tab-active");
     const css = readFileSync("apps/trade-checker/ui/trade-checker.css", "utf8");
     const rule = /\.trade-tab-active\s*\{([^}]*)\}/.exec(css);
-    expect(rule?.[1]).toMatch(/font-weight\s*:\s*bold/);
+    expect(rule?.[1]).toMatch(/font-weight\s*:\s*600/);
     expect(rule?.[1]).toMatch(/background(-color)?\s*:/);
     const base = /\.trade-tab\s*\{([^}]*)\}/.exec(css);
     expect(base?.[1]).toMatch(/min-height\s*:\s*44px/);

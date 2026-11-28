@@ -54,11 +54,11 @@ describe("Trade tabs look like buttons (Requirement 80)", () => {
     expect(get(base, "color")).toMatch(/^var\(--hh-[a-z-]+\)$/);
   });
 
-  it("keeps the selected tab filled with the primary colour and bold", () => {
+  it("keeps the selected tab filled with the primary colour and weight 600", () => {
     const active = decls(".trade-tab-active", false);
     expect(get(active, "background")).toBe("var(--hh-color-primary)");
     expect(get(active, "color")).toBe("var(--hh-color-on-primary)");
-    expect(get(active, "font-weight")).toBe("bold");
+    expect(get(active, "font-weight")).toBe("600");
     expect(get(decls(".trade-tab", false), "background")).not.toBe(get(active, "background"));
   });
 

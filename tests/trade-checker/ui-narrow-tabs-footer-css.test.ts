@@ -13,14 +13,14 @@ function ruleBody(selector: string): string {
 
 describe("narrow-screen tab bar corner (Requirement 79)", () => {
   it("uses a fixed rem radius that does not depend on the bar height", () => {
-    // Hand-worked: one-line bar = 44px tab + 2*4px padding + 2*2px border = 56px = 3.5rem.
-    // The old radius 0.375rem * 8 = 3rem (48px) is capped to half the height, 28px = 1.75rem.
-    // Wrapped to two lines the bar is 44*2 + 8 gap + 8 + 4 = 108px, so the full 48px applied.
-    // A fixed 1.75rem is 28px on one line and on two lines, so the first tab stays inside.
+    // Hand-worked (Requirement 90): one-line bar = 44px tab + 2*4px padding + 2*1px border = 54px (the CSS has a 1px
+    // panel border; the tab's own 2px border is inside its 44px minimum height). Half of that is 27px.
+    // The fixed radius 0.875rem = 14px is at most 27px, so it is never capped and does not depend on wrapping.
+    // Wrapped to two lines the bar is 44*2 + 8 gap + 8 + 2 = 106px, and the radius stays 14px, so the first tab stays inside.
     const body = ruleBody(".trade-tabs");
     const radius = /border-radius:\s*([^;]+);/.exec(body);
     expect(radius).not.toBeNull();
-    expect(radius?.[1]).toBe("1.75rem");
+    expect(radius?.[1]).toBe("0.875rem");
     expect(body).not.toMatch(/999|9999|50%/);
   });
 

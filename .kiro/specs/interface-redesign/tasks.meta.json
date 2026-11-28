@@ -1546,6 +1546,28 @@
         "chatSessionId": "sess_a415251d-b7b4-4a41-878b-9a0fc3daf3d8",
         "timestamp": 1795874397095
       }
+    ],
+    "10.10 Trade tabs": [
+      {
+        "executionId": "8be52f05-f841-4589-8168-000bc9f9494e",
+        "chatSessionId": "sess_b2c8dc47-ee89-4e77-9296-62b2e2740255",
+        "timestamp": 1795874502825
+      },
+      {
+        "executionId": "8be52f05-f841-4589-8168-000bc9f9494e",
+        "chatSessionId": "sess_b2c8dc47-ee89-4e77-9296-62b2e2740255",
+        "timestamp": 1795874532372
+      },
+      {
+        "executionId": "f9d80717-74fc-408d-aad5-d1bb37cfdc75",
+        "chatSessionId": "sess_b2c8dc47-ee89-4e77-9296-62b2e2740255",
+        "timestamp": 1795874639655
+      },
+      {
+        "executionId": "f9d80717-74fc-408d-aad5-d1bb37cfdc75",
+        "chatSessionId": "sess_b2c8dc47-ee89-4e77-9296-62b2e2740255",
+        "timestamp": 1795874835194
+      }
     ]
   }
 }
