@@ -35,14 +35,20 @@ describe("Stage shade covers the whole panel (Requirement 88.6)", () => {
     expect(declarations(".hh-shell .hh-shell__stage").get("isolation")).toBe("isolate");
     expect(shade.get("pointer-events")).toBe("none");
   });
-  test("no inner box: inside the Stage the circuit drawing is transparent, with no visible border or radius", () => {
-    const circuit = declarations(".hh-physics-stage .hh-circuit");
-    expect(circuit.get("background")).toBe("transparent");
-    expect(circuit.get("border-color")).toBe("transparent");
-    expect(circuit.get("border-radius")).toBe("0");
-    // the border width is not overridden, so the drawn width (and the label sizes) stay the same
-    expect(circuit.has("border-width")).toBe(false);
-    expect(circuit.has("border")).toBe(false);
+  test("no inner box: the circuit drawing declares no border and no background, inside the Stage or anywhere", () => {
+    // Task 10.20 removed the circuit's own box, so the Stage-only override rule is gone too.
+    const circuit = declarations(".hh-circuit");
+    for (const p of circuit.keys()) {
+      expect(p === "border" || p.startsWith("border-") || p.startsWith("background"), p).toBe(false);
+    }
+    // No rule that targets .hh-circuit itself (not a .hh-circuit__ part) gives it a border or background.
+    const targets = physics.filter((b) => b.selector.split(",").some((s) => /\.hh-circuit$/.test(s.trim())));
+    expect(targets.length).toBeGreaterThan(0);
+    for (const b of targets) {
+      for (const [p] of declarationsOf(b.body)) {
+        expect(p === "border" || p.startsWith("border-") || p.startsWith("background"), b.selector + " " + p).toBe(false);
+      }
+    }
   });
   test("the battery and ammeter bodies take the panel colour, not the old circuit box colour", () => {
     expect(declarations(".hh-physics-stage .hh-circuit__battery-body").get("fill")).toBe("var(--hh-color-stage)");

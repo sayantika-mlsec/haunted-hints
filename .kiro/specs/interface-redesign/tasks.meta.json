@@ -1738,6 +1738,18 @@
         "chatSessionId": "sess_f73f1743-d02f-4ad6-b642-3c39f83f4988",
         "timestamp": 1795887409467
       }
+    ],
+    "10.20 Physics Stage caption and Assumptions pill": [
+      {
+        "executionId": "63a8d928-0f28-43d0-8efc-170a204743de",
+        "chatSessionId": "sess_6cebfc8e-a0e5-4e7f-ba34-3db966445a45",
+        "timestamp": 1795887764490
+      },
+      {
+        "executionId": "63a8d928-0f28-43d0-8efc-170a204743de",
+        "chatSessionId": "sess_6cebfc8e-a0e5-4e7f-ba34-3db966445a45",
+        "timestamp": 1795888353435
+      }
     ]
   }
 }

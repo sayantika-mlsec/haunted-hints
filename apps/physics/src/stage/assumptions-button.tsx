@@ -20,6 +20,7 @@ export function AssumptionsButton(props: {
       aria-controls={controlsId}
       onClick={onToggle}
     >
+      <span className="hh-physics-assumptions-button__mark" aria-hidden="true" />
       {label}
     </Button>
   );

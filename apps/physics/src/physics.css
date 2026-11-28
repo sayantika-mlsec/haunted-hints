@@ -30,6 +30,8 @@
   --hh-physics-bulb-outline-dim: #8a7aa3;
   --hh-physics-bulb-glass-off: #231a33;
   --hh-physics-bulb-glow-lit: #ffb347;
+  --hh-physics-pill-background: #17112a;
+  --hh-physics-pill-radius: 999px;
   --hh-physics-note-accent: #ff9a3c;
   --hh-physics-note-background: #312126;
   --hh-physics-hint-background: rgba(126, 224, 181, 0.08);
@@ -291,11 +293,44 @@
 .hh-physics-practise .hh-feedback__message {
   order: 4;
 }
-/* The Assumptions button sits at the top right of the Stage, on the Practise step. */
+/* The Assumptions button sits at the top right of the Stage panel (Requirement 98.3), on the Practise step.
+   The wrapper is taken out of the flow and placed at the panel padding from the top and right edges
+   (the panel .hh-shell__stage is positioned), so the caption stays at the top left on the same line. */
 .hh-physics-assumptions {
+  position: absolute;
+  top: var(--hh-panel-padding);
+  right: var(--hh-panel-padding);
+  z-index: 1;
   display: flex;
   justify-content: flex-end;
-  margin: var(--hh-space-unit) 0;
+  margin: 0;
+}
+/* Assumptions pill (Requirement 98.3): radius 999px, 1px control border, background #17112a (the token
+   --hh-physics-pill-background, the one place with the literal), control text token, weight 500, 0.8125rem
+   (13px), 2.75rem (44px at a 16px rem) tall. No transition. */
+.hh-physics-assumptions-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  height: 2.75rem;
+  padding-block: 0;
+  padding-inline: 1rem;
+  border: var(--hh-border-thin) solid var(--hh-color-control-border);
+  border-radius: var(--hh-physics-pill-radius);
+  background: var(--hh-physics-pill-background);
+  color: var(--hh-color-control-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+/* The mark before the label: an empty, aria-hidden span drawn by CSS as a small ring (Requirement 60). */
+.hh-physics-assumptions-button__mark {
+  box-sizing: border-box;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: var(--hh-border-thin) solid currentColor;
+  border-radius: 50%;
 }
 .hh-physics-stage {
   display: block;
@@ -313,16 +348,9 @@
   box-shadow: var(--hh-physics-stage-shadow);
   pointer-events: none;
 }
-/* Inside the Stage the circuit drawing has no box of its own. Its own background, border colour and radius
-   (the .hh-circuit block below) made a darker rounded box with hard edges on top of the shade. Here the
-   drawing is transparent, so the panel colour and the shade show through evenly. The border keeps its width
-   (transparent), so the drawn width and the label sizes do not change. The battery and ammeter bodies take the
-   panel colour, so they hide the wire behind them without a visible patch. */
-.hh-physics-stage .hh-circuit {
-  background: transparent;
-  border-color: transparent;
-  border-radius: 0;
-}
+/* The circuit drawing has no box of its own (the .hh-circuit block below declares no border and no background),
+   so the panel colour and the shade show through evenly. The battery and ammeter bodies take the panel colour,
+   so they hide the wire behind them without a visible patch. */
 .hh-physics-stage .hh-circuit__battery-body,
 .hh-physics-stage .hh-circuit__ammeter-body {
   fill: var(--hh-color-stage);
@@ -344,10 +372,16 @@
   margin: calc(var(--hh-space-unit) / 2) 0;
   color: var(--hh-color-text);
 }
-.hh-physics-stage__caption,
 .hh-physics-stage__status {
   margin: var(--hh-space-unit) 0;
   color: var(--hh-color-text);
+}
+/* Stage caption (Requirement 98.2): heading face, 0.9375rem (15px), muted token, top left. */
+.hh-physics-stage__caption {
+  margin: 0;
+  color: var(--hh-color-muted-text);
+  font-family: var(--hh-font-family-heading);
+  font-size: 0.9375rem;
 }
 /* Explore steps: the two assumption paragraphs print directly below the circuit.
    The slot box is removed so its children join the screen's flex layout. */
@@ -452,9 +486,6 @@
   display: block;
   width: 100%;
   height: auto;
-  background: var(--hh-physics-circuit-background);
-  border: var(--hh-border-width) solid var(--hh-color-border);
-  border-radius: var(--hh-radius);
 }
 .hh-circuit__wires,
 .hh-circuit__wire {
@@ -759,8 +790,7 @@
 .hh-physics-stage__status,
 .hh-physics-prediction,
 .hh-physics-observe__region,
-.hh-worked,
-.hh-circuit {
+.hh-worked {
   border-radius: var(--hh-radius-box);
 }
 .hh-physics-practise .hh-select,
