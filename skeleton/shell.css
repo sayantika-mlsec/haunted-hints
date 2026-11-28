@@ -131,6 +131,29 @@
   overflow-wrap: anywhere;
 }
 
+/* Language buttons (Requirement 91). The base rules are in ui.css; two classes here win over them.
+   44px minimum height, padding 0 1rem (0 16px), radius 0.625rem (10px), gap 0.375rem (6px), size 0.875rem (14px).
+   Unselected: 1px control border, transparent background, control text token, weight 500.
+   Selected: 1px primary border, selected tint, selected text token, weight 600. */
+.hh-shell .hh-language {
+  gap: 0.375rem;
+}
+.hh-shell .hh-language__button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: var(--hh-border-thin) solid var(--hh-color-control-border);
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--hh-color-control-text, #cfc4e2);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.hh-shell .hh-language__button--active {
+  border-color: var(--hh-color-primary);
+  background: var(--hh-color-selected-tint);
+  color: var(--hh-color-selected-text);
+  font-weight: 600;
+}
 /* Two columns by wrapping. Document order is Stage, then Card. */
 .hh-shell__body {
   display: flex;

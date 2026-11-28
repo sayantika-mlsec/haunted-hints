@@ -90,7 +90,7 @@ describe("market toggle display", () => {
     expect(screen.getByRole("button", { name: /US/ }).getAttribute("aria-pressed")).toBe("false");
   });
 
-  it("uses aria-pressed only, marks the selection by check mark and bold, and sizes controls at 44px", () => {
+  it("uses aria-pressed only, marks the selection by check mark and weight 600, and sizes controls at 44px", () => {
     setup("india-etf-delivery");
     for (const b of screen.getAllByRole("button")) {
       expect(b.tagName).toBe("BUTTON");
@@ -101,7 +101,7 @@ describe("market toggle display", () => {
     expect(etf.textContent).toBe("✓ ETF");
     expect(etf.className).toContain("trade-market-active");
     const css = readFileSync("apps/trade-checker/ui/trade-checker.css", "utf8");
-    expect(/\.trade-market-active\s*\{([^}]*)\}/.exec(css)?.[1]).toMatch(/font-weight\s*:\s*bold/);
+    expect(/\.trade-market-active\s*\{([^}]*)\}/.exec(css)?.[1]).toMatch(/font-weight\s*:\s*600/);
     const sized = /\.trade-market-button\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
     expect(sized).toMatch(/min-height\s*:\s*44px/);
     expect(sized).toMatch(/min-width\s*:\s*44px/);
