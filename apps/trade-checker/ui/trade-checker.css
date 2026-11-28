@@ -530,7 +530,11 @@
 .hh-root .trade-tab-off {
   display: none;
 }
-
+/* Repair under task 10.8: a Stage whose children are all hidden (the Learn tab, or Simulate with no ready
+   trade) draws no panel, so the Card takes the full width. */
+.hh-shell__stage:not(:has(> :not(.trade-tab-off))) {
+  display: none;
+}
 
 /* Below region: Results, Charges, Break-even and Edge sit side by side while there is room.
    Each cell is at least 16rem wide, so the grid is one column at 360px. Panels hidden with trade-tab-off take no cell. */

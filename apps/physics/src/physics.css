@@ -302,12 +302,14 @@
   margin: var(--hh-space-unit) 0;
 }
 /* Stage inner shadow (Requirement 88.6): 140px blur, 40px spread, 85% black, on one empty decoration element.
-   It covers the whole panel: the Stage box has the panel padding around it and a block margin of one unit. */
+   It covers the whole panel. .hh-physics-stage is not positioned, so the containing block is the panel
+   (.hh-shell__stage, position: relative): inset 0 fills its padding box, edge to edge inside the 1px border.
+   The radius is the panel radius less the border width (20px - 1px = 19px), the inner corner of the border. */
 .hh-physics-stage__shade {
   position: absolute;
-  inset: calc(-1 * (var(--hh-panel-padding) + var(--hh-space-unit))) calc(-1 * var(--hh-panel-padding));
+  inset: 0;
   z-index: -1;
-  border-radius: var(--hh-radius-panel);
+  border-radius: calc(var(--hh-radius-panel) - var(--hh-border-thin));
   box-shadow: var(--hh-physics-stage-shadow);
   pointer-events: none;
 }

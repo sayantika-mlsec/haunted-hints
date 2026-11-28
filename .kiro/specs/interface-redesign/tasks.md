@@ -952,6 +952,8 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Tests changed: none expected. If a Physics label or box test fails, stop under group 10 rule 1.
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
     - Close: full suite green, typecheck clean.
+    - Repair: removed the inner box (border, padding, background) of phase screens and the Practise panel inside the Card, both apps (`skeleton/shell.css`); an all-hidden Trade Stage (Learn tab) now shows no panel (`trade-checker.css`). Test: `tests/ui-panels-repair-css.test.ts`.
+    - Repair: the Physics Stage shade now covers the whole Stage panel (`apps/physics/src/physics.css`): `inset: 0` against the panel (`.hh-shell__stage`, the containing block), radius `calc(var(--hh-radius-panel) - var(--hh-border-thin))`, still behind the content with `pointer-events: none`. `apps/physics/src/stage/stage.tsx` is unchanged. Test: `tests/physics/stage-shade-panel.test.ts`.
     - _Requirements: 88.1-88.6, 88.8_
 
   - [x] 10.9 Header

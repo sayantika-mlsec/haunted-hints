@@ -192,6 +192,15 @@
   border-radius: var(--hh-radius-panel);
 }
 
+/* Repair under task 10.8: the Card is the only panel. The phase screens and the Practise panel inside it
+   draw no box of their own (no border, no padding, no background). Inner parts keep their own borders. */
+.hh-shell__card .hh-screen,
+.hh-shell__card .hh-practise {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
 /* Below region: a full-width row under both columns, before the footer. One column at 360px.
    The app lays out its own content inside it. */
 .hh-shell__below {
