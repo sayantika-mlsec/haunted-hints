@@ -233,16 +233,27 @@
 }
 .hh-physics-spider {
   position: absolute;
-  top: 0;
+  top: calc(2.75rem - var(--hh-space-unit));
   right: 0;
   z-index: 0;
-  width: 2rem;
-  height: 3rem;
+  width: 3rem;
+  height: 4rem;
   pointer-events: none;
   background-repeat: no-repeat;
   background-position: right top;
   background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath d='M20 0L20 34' fill='none' stroke='%23b8b0c8' stroke-width='1'/%3E%3Cg fill='none' stroke='%23d9d2ec' stroke-width='2'%3E%3Cpath d='M16 40L6 34L2 44M16 43L5 44L3 54M24 40L34 34L38 44M24 43L35 44L37 54'/%3E%3C/g%3E%3Cg fill='%23d9d2ec' stroke='%2314101d' stroke-width='0.8'%3E%3Cellipse cx='20' cy='38' rx='5' ry='4'/%3E%3Cellipse cx='20' cy='47' rx='7' ry='9'/%3E%3C/g%3E%3Ccircle cx='18' cy='37' r='1' fill='%2314101d'/%3E%3Ccircle cx='22' cy='37' r='1' fill='%2314101d'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cpath d='M30 0L30 42' fill='none' stroke='rgba(236,230,245,.45)' stroke-width='1'/%3E%3Cg fill='none' stroke='%236b5f85' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M25 55L13 46L5 54'/%3E%3Cpath d='M24 59L10 56L3 66'/%3E%3Cpath d='M24 63L10 66L5 77'/%3E%3Cpath d='M26 67L17 75L13 79'/%3E%3Cpath d='M35 55L47 46L55 54'/%3E%3Cpath d='M36 59L50 56L57 66'/%3E%3Cpath d='M36 63L50 66L55 77'/%3E%3Cpath d='M34 67L43 75L47 79'/%3E%3C/g%3E%3Cg fill='%231a1428' stroke='%235e5378' stroke-width='1'%3E%3Cellipse cx='30' cy='62' rx='9' ry='11'/%3E%3Ccircle cx='30' cy='48' r='6'/%3E%3C/g%3E%3Ccircle cx='28' cy='47' r='1.2' fill='%23ff6b5b'/%3E%3Ccircle cx='32' cy='47' r='1.2' fill='%23ff6b5b'/%3E%3Cpath d='M26 56H34L26 68H34Z' fill='%23ff6b5b'/%3E%3C/svg%3E");
+}
+
+/* At 40rem or less the caption starts below the Assumptions button and the spider is hidden.
+   The two-class selector beats the one-class margin: 0 in physics.css, whatever the load order. */
+@media (max-width: 40rem) {
+  .hh-physics-stage .hh-physics-stage__caption {
+    margin-top: 2.75rem;
+  }
+  .hh-physics-spider {
+    visibility: hidden;
+  }
 }
 
 /* Tap size: every control is at least 44px wide and tall. */

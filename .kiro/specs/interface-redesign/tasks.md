@@ -875,7 +875,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Depends on 9.51, 9.52, 9.53, 9.54, 9.55 and 9.56. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added, 9.48 before tasks 9.49 to 9.51 were added, and 9.52 before task 9.53 was added. Changed in group 9: this was 9.53 before task 9.54 was added. Changed in group 9: this was 9.54 before task 9.55 was added. Changed in group 9: this was 9.55 before task 9.56 was added.
 
 - [ ] 10. Visual match to the mockups
-  - Group 10 (Requirements 83 to 119, design section "Group 10: visual match") runs after group 9 and before the optional checks 1.5 and 3.5, group 7 and group 8. It changes layout and look only: no feature, number, sentence or logic, no file under `apps/trade-checker/src`, no Physics formula module, no catalogue entry, no dependency (Requirement 83).
+  - Group 10 (Requirements 83 to 121, design section "Group 10: visual match") runs after group 9 and before the optional checks 1.5 and 3.5, group 7 and group 8. It changes layout and look only: no feature, number, sentence or logic, no file under `apps/trade-checker/src`, no Physics formula module, no catalogue entry, no dependency (Requirement 83).
   - Evidence limit: the running apps were not compared with the mockups. Every look criterion has a CSS-text or markup test, and the visual comparison is a hand check for the user (task 8).
   - Rules for group 10 (they add to "Rules for every task"):
     - Group 10 rule 1 (tests): logic tests, key-coverage tests, accessible-name tests and Protected_Files never change (Requirement 119.2). A task changes only the appearance-only tests that it names, each with the assertion before and after and the reason. If any other test would need to change, the task stops and reports the test, the assertion and the reason (Requirement 119.3).
@@ -1091,13 +1091,32 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
   - [x] 10.24 Closed with no change: bulb glass and glow gradients
     - Q2 answered no gradient for the bulb. Requirements 101.2, 101.3 and 101.6 are flat, and 10.23 builds them. Nothing is built here.
 
-  - [ ] 10.25 Physics spider
-    - Requirement 102. Change the existing spider element in `apps/physics/src/stage/` and its rule in `apps/physics/src/physics.css`: a 42-unit thread `rgba(236,230,245,.45)` at the top right of the circuit, eight bent legs `#6b5f85`, a body and head `#1a1428` with a `#5e5378` outline, red eyes `#ff6b5b` and an hourglass mark. `aria-hidden`, no text, no movement.
+  - [x] 10.25 Physics spider
+    - Requirement 102. Keep the existing spider element in `apps/physics/src/stage/stage.tsx` as it is (`<div className="hh-physics-spider" aria-hidden="true" />`). Change only the data image of its rule `.hh-physics-spider` in `skeleton/shell.css` (the rule stays there, not in `apps/physics/src/physics.css`, because `tests/physics/theme-css.test.ts` and `bulb-flat-css.test.tsx` ban `url(` and literal colours in `physics.css`). The new test reads `skeleton/shell.css`. The image holds: a 42-unit thread `rgba(236,230,245,.45)` at the top right of the circuit, eight bent legs `#6b5f85`, a body and head `#1a1428` with a `#5e5378` outline, red eyes `#ff6b5b` and an hourglass mark. `aria-hidden`, no text, no movement.
     - New test: the leg count and `aria-hidden` (Requirement 102.5).
-    - Tests changed: none. `tests/shell-svg.test.tsx` image for `.hh-physics-spider` is checked; if it needs a new name, that is the "every expected image is found" assertion (Requirement 119.4).
+    - Tests changed: none. `tests/shell-svg.test.tsx` still finds `.hh-physics-spider` in `skeleton/shell.css`, so no test changes; if it needed a new name, that is the "every expected image is found" assertion (Requirement 119.4).
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
     - Close: full suite green, typecheck clean.
     - _Requirements: 102.1-102.5, 17.4_
+
+  - [x] 10.52 Repair: spider position below the Assumptions button
+    - Requirement 120. The task number is 10.52 because 10.51 is the last number used; the task runs right after 10.25 (see the dependency graph). On the Physics Practise screen the Assumptions button covers the spider's thread and the top of its head. Change only the position declarations of `.hh-physics-spider` in `skeleton/shell.css`: `top` becomes `calc(2.75rem - var(--hh-space-unit))` and `right` stays `0`. Do not change the button, the image, the `width` or `height`, or `apps/physics/src/stage/stage.tsx`.
+    - New test file `tests/shell-spider-position-css.test.ts`: reads `skeleton/shell.css` and checks the `top` and `right` of `.hh-physics-spider`. Hand-worked in a comment: button bottom from the panel top = panel padding 1.5rem + button height 2.75rem = 4.25rem = 68px; Stage top from the panel top = panel padding 1.5rem + Stage margin 0.5rem = 2rem = 32px; so top = 68 - 32 = 36px = 2.25rem = calc(2.75rem - 0.5rem) from the Stage top, so the thread starts at the button's bottom edge. `right: 0` matches the button's right edge, because both sit at the same panel padding.
+    - Tests changed: none.
+    - Stop rule: any existing test that would need to change stops the task and is reported (`tests/shell-svg.test.tsx` and the Physics theme tests are the ones to watch).
+    - Hand check for the user (not verifiable here, jsdom has no layout): at a wide window and at 400px, in English and in Bengali, the whole spider, thread included, is visible just below the Assumptions button, and it covers no caption, circuit or control. If the caption wraps under the spider at 400px, report it.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 120.1-120.9_
+
+  - [x] 10.53 Repair: caption and spider at 40rem or less
+    - Requirement 121. The task number is 10.53 because 10.52 is the last number used; the task runs right after 10.52 (see the dependency graph). At 400px in Bengali the Assumptions button covers the end of the Stage caption and the spider covers the top-right corner of the circuit. Change only `skeleton/shell.css`: add two rules inside one `@media (max-width: 40rem)` block (a new block is fine): `.hh-physics-stage .hh-physics-stage__caption { margin-top: 2.75rem }` (two classes, so it beats the one-class `margin: 0` in `physics.css` whatever the load order) and `.hh-physics-spider { visibility: hidden }`. Do not add a `.hh-shell` rule to this block, because `tests/ui-page-width-css.test.ts` picks the first `.hh-shell` rule in a media block.
+    - No rule outside the media query changes. Do not change the button, `apps/physics/src/stage/stage.tsx` or the spider image. The spider stays `aria-hidden` and its element stays in the markup. Do not use `display`, `order` or `-reverse`.
+    - New test file `tests/shell-spider-narrow-css.test.ts`: reads the `@media (max-width: 40rem)` block of `skeleton/shell.css` and checks both rules. Hand-worked in a comment: button bottom from the panel top = 24 + 44 = 68px; Stage top = 24 + 8 = 32px; caption top = 32 + 44 = 76px, and 76 >= 68, so the caption starts below the button with an 8px gap.
+    - Tests changed: none.
+    - Stop rule: any existing test that would need to change stops the task and is reported.
+    - Hand check for the user (not verifiable here, jsdom has no layout): at 400px in Bengali and in English the caption is fully visible below the Assumptions button and no spider shows; at wide width the layout and the spider are unchanged.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 121.1-121.10_
 
   - [ ] 10.26 Physics candle artwork and counter line
     - Requirement 103.1 to 103.4, 103.6, 103.7 (not 103.5). Change `skeleton/theme.css`: the lit candle image (flame `#ffc861` over body `#f1e7d0`) and the out candle image (body `#8a8299` with a `#7d7396` smoke curve), flat fills, no text. Change `apps/physics/src/physics.css`: the counter text at the left (0.8125rem, uppercase, letter spacing 0.4px, muted), and the candles with the existing tries text at the right of the same line, gap 0.625rem, aligned at the candle base, wrapping by Requirement 49. Candle count, order, blown-out rule, class names and hidden-from-assistive-technology rule stay; the candle size is not touched here: the Physics-scoped equal size is set in 10.27, and the growing `:nth-child` rules in `skeleton/theme.css` stay unchanged.
@@ -1418,36 +1437,38 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     { "id": 94, "tasks": ["10.23"] },
     { "id": 95, "tasks": ["10.24"] },
     { "id": 96, "tasks": ["10.25"] },
-    { "id": 97, "tasks": ["10.26"] },
-    { "id": 98, "tasks": ["10.27"] },
-    { "id": 99, "tasks": ["10.28"] },
-    { "id": 100, "tasks": ["10.29"] },
-    { "id": 101, "tasks": ["10.30"] },
-    { "id": 102, "tasks": ["10.31"] },
-    { "id": 103, "tasks": ["10.32"] },
-    { "id": 104, "tasks": ["10.33"] },
-    { "id": 105, "tasks": ["10.34"] },
-    { "id": 106, "tasks": ["10.35"] },
-    { "id": 107, "tasks": ["10.36"] },
-    { "id": 108, "tasks": ["10.37"] },
-    { "id": 109, "tasks": ["10.38"] },
-    { "id": 110, "tasks": ["10.39"] },
-    { "id": 111, "tasks": ["10.40"] },
-    { "id": 112, "tasks": ["10.41"] },
-    { "id": 113, "tasks": ["10.42"] },
-    { "id": 114, "tasks": ["10.43"] },
-    { "id": 115, "tasks": ["10.44"] },
-    { "id": 116, "tasks": ["10.45"] },
-    { "id": 117, "tasks": ["10.46"] },
-    { "id": 118, "tasks": ["10.47"] },
-    { "id": 119, "tasks": ["10.48"] },
-    { "id": 120, "tasks": ["10.49"] },
-    { "id": 122, "tasks": ["10.50"] },
-    { "id": 123, "tasks": ["1.5", "3.5"] },
-    { "id": 124, "tasks": ["7.1"] },
-    { "id": 125, "tasks": ["7.2"] },
-    { "id": 126, "tasks": ["7.3", "7.4"] },
-    { "id": 127, "tasks": ["8"] }
+    { "id": 97, "tasks": ["10.52"] },
+    { "id": 98, "tasks": ["10.53"] },
+    { "id": 99, "tasks": ["10.26"] },
+    { "id": 100, "tasks": ["10.27"] },
+    { "id": 101, "tasks": ["10.28"] },
+    { "id": 102, "tasks": ["10.29"] },
+    { "id": 103, "tasks": ["10.30"] },
+    { "id": 104, "tasks": ["10.31"] },
+    { "id": 105, "tasks": ["10.32"] },
+    { "id": 106, "tasks": ["10.33"] },
+    { "id": 107, "tasks": ["10.34"] },
+    { "id": 108, "tasks": ["10.35"] },
+    { "id": 109, "tasks": ["10.36"] },
+    { "id": 110, "tasks": ["10.37"] },
+    { "id": 111, "tasks": ["10.38"] },
+    { "id": 112, "tasks": ["10.39"] },
+    { "id": 113, "tasks": ["10.40"] },
+    { "id": 114, "tasks": ["10.41"] },
+    { "id": 115, "tasks": ["10.42"] },
+    { "id": 116, "tasks": ["10.43"] },
+    { "id": 117, "tasks": ["10.44"] },
+    { "id": 118, "tasks": ["10.45"] },
+    { "id": 119, "tasks": ["10.46"] },
+    { "id": 120, "tasks": ["10.47"] },
+    { "id": 121, "tasks": ["10.48"] },
+    { "id": 122, "tasks": ["10.49"] },
+    { "id": 123, "tasks": ["10.50"] },
+    { "id": 124, "tasks": ["1.5", "3.5"] },
+    { "id": 125, "tasks": ["7.1"] },
+    { "id": 126, "tasks": ["7.2"] },
+    { "id": 127, "tasks": ["7.3", "7.4"] },
+    { "id": 128, "tasks": ["8"] }
   ]
 }
 ```

@@ -101,7 +101,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 - **Streak_Loss_Line**: The line that states that the loss over a bad-luck streak is more than the whole account.
 - **Settled_Decision**: A choice that the group 9 introduction note lists under "Decisions" and that the requirements state as a firm rule.
 - **Below_Region**: The optional full-width `div` of the Shell between the Body and the footer region. It holds app content given through a slot, and the Shell omits it when no content is given.
-- **Group_10**: The visual-match work of Requirements 83 to 119.
+- **Group_10**: The visual-match work of Requirements 83 to 121.
 - **Mockup_Sources**: The three files `design-ref/physics-practise.html`, `design-ref/trade-check.html` and `design-ref/trade-simulate.html`, and the matching Reference_Images. They are the source for colours, sizes, spacing and artwork.
 - **Current_Screenshots**: The images in `design-ref/current`. They show the app as it looks today and are never a target.
 - **Mockup_Value**: A colour, size, spacing or shape that a Mockup_Source states for an item. Sizes in px are written in CSS as rem at 16px to the rem.
@@ -1299,7 +1299,7 @@ The findings of this part come from reading the code at a laptop width of 1440px
 
 ### Group 10 introduction note: visual match to the mockups
 
-Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of three screens (Physics Practise, Trade Check, Trade Simulate) close to the Mockup_Sources. It changes layout and look only. Each requirement holds one concern, in this order: shared look (83 to 91), shared scenery (92 to 97), Physics Practise (98 to 107), Trade Check (108 to 113), Trade Simulate (114 to 117). Requirement 118 is withdrawn and is not built. A task for one requirement can stop after that requirement and leave a working app.
+Group 10 (Requirements 83 to 121) brings the look of the shared Shell and of three screens (Physics Practise, Trade Check, Trade Simulate) close to the Mockup_Sources. It changes layout and look only. Each requirement holds one concern, in this order: shared look (83 to 91), shared scenery (92 to 97), Physics Practise (98 to 107), Trade Check (108 to 113), Trade Simulate (114 to 117). Requirement 118 is withdrawn and is not built. A task for one requirement can stop after that requirement and leave a working app.
 
 **Evidence limit.** The criteria come from reading the Mockup_Sources, the code and the Current_Screenshots. The running apps were not compared pixel by pixel, so every criterion that depends on how the page looks carries a CSS-text or markup test or a hand check item.
 
@@ -1865,3 +1865,36 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
    - `tests/ui-shell-css.test.ts`, the case "a narrow-window rule gives the strip a shorter image list" only, because the narrow image list goes away. The cases for `pointer-events: none`, `z-index` below the Body, the flex column, `margin-top: auto`, `flex: none`, no 18.5rem padding and the 1rem body margin stay unchanged.
    - IF any other Existing_Test must change, THEN THE task SHALL stop and report the test and the assertion. The survey found none.
    - Baseline before this correction: 198 test files and 2249 tests, all passing, typecheck clean.
+
+### Requirement 120: Physics spider below the Assumptions button
+
+**User Story:** As a physics learner, I want the whole spider to hang just below the Assumptions button, so that the button does not cover its thread or head.
+
+#### Acceptance Criteria
+
+1. WHILE the Physics Practise screen shows the Assumptions_Button, THE whole spider image, thread included, SHALL hang just below the Assumptions_Button and SHALL NOT be covered by it.
+2. THE spider SHALL NOT cover the Stage caption, the circuit or any control.
+3. THE rules of criteria 1 and 2 SHALL hold at wide windows and at a window width of 400px, in English and in Bengali.
+4. THE top edge of `.hh-physics-spider` SHALL lie at the bottom edge of the Assumptions_Button, that is the panel padding plus 2.75rem from the top of the Stage panel, measured from the top of the `.hh-physics-stage` element.
+5. THE right edge of `.hh-physics-spider` SHALL align with the right edge of the Assumptions_Button.
+6. THE change SHALL be to the position declarations of `.hh-physics-spider` in `skeleton/shell.css` only. The Assumptions_Button, the spider image, the `width` and `height` of the spider and `apps/physics/src/stage/stage.tsx` SHALL stay as they are.
+7. THE change SHALL alter no existing test. IF an existing test would need to change, THEN THE Implementer SHALL stop and follow Requirement 2 criterion 1.
+8. THE test suite SHALL add a CSS-text test that reads `skeleton/shell.css` and checks that the `top` of `.hh-physics-spider` is below the bottom edge of the Assumptions_Button and that its `right` aligns with the right edge of the Assumptions_Button, with a hand-worked example in a comment.
+9. THE hand check SHALL confirm at wide windows and at 400px, in English and in Bengali, that the whole spider is visible and that no caption, circuit or control is covered. This check is for the user, because jsdom has no layout and the test of criterion 8 reads CSS text only.
+
+### Requirement 121: Physics Practise caption and spider at 40rem or less
+
+**User Story:** As a physics learner on a narrow window, I want the Stage caption to start below the Assumptions button and no spider to cover the caption or the circuit, so that I can read the caption and see the whole circuit.
+
+#### Acceptance Criteria
+
+1. WHILE the window width is 40rem or less on the Physics Practise screen, THE `.hh-physics-stage__caption` SHALL start fully below the bottom edge of the Assumptions_Button, so that its top edge is at or below 68px from the top of the Stage panel.
+2. THE top offset of the caption from the Stage panel top SHALL be 36px or more, because the button bottom is 24px panel padding plus 44px button height = 68px, and the `.hh-physics-stage` top is 24px plus 8px = 32px, so 68 - 32 = 36px. The design uses `margin-top: 2.75rem` (44px), which puts the caption top at 32 + 44 = 76px, an 8px gap.
+3. WHILE the window width is 40rem or less on the Physics Practise screen, THE `.hh-physics-spider` SHALL have `visibility: hidden`, so that the spider covers neither the caption nor the circuit.
+4. THE rules of criteria 1 and 3 SHALL sit inside the `@media (max-width: 40rem)` block of `skeleton/shell.css` and nowhere else.
+5. THE styles outside that media query SHALL stay as they are, so that the wide layout, the base rules of the caption and the base rules of `.hh-physics-spider` do not change.
+6. THE Assumptions_Button, the markup in `apps/physics/src/stage/stage.tsx` and the spider image SHALL stay as they are.
+7. THE spider SHALL keep `aria-hidden` and its element SHALL stay in the markup.
+8. THE change SHALL alter no existing test. IF an existing test would need to change, THEN THE Implementer SHALL stop and follow Requirement 2 criterion 1.
+9. THE test suite SHALL add a CSS-text test that reads the `@media (max-width: 40rem)` block of `skeleton/shell.css` and checks the caption rule and the spider rule, with a hand-worked example in a comment.
+10. THE hand check SHALL confirm at a window width of 400px in Bengali and in English, and at wide width, that the caption is fully visible below the button at 400px and that the wide layout is unchanged. This check is for the user, because jsdom has no layout and the test of criterion 9 reads CSS text only.
