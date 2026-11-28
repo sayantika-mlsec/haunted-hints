@@ -1253,13 +1253,13 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
   - [ ] 10.50 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Group 10 ends here. Hand checks of the look against the mockups at 360px, 768px, a laptop width and 1440px, in English and in Bengali, stay with the user (task 8). List the tasks closed with no change (10.24, 10.35, 10.39, 10.44, 10.48, 10.49) in the report. None is blocked.
 
-  - [ ] 10.51 Mockup scenery from the exact SVG files (group 10 correction)
+  - [x] 10.51 Mockup scenery from the exact SVG files (group 10 correction)
     - Requirements 92.8 to 92.15 and 119.8 (the correction to the scenery of 10.13 to 10.19). The task number is 10.51 because 10.50 is the last number used; the task runs before the checkpoint 10.50 (see the dependency graph). The scenery is the mockup's own SVG, copied exactly, not redrawn.
-    - Step 1, asset script. Write `scripts/build-scene-assets.mjs`, a short Node script. It is the one allowed exception to the editor-tool rule, and only for the two asset files it writes. It copies the `<svg viewBox="0 0 1440 300">` element from `design-ref/physics-practise.html` and `design-ref/trade-check.html` into `skeleton/assets/scene-physics.svg` and `skeleton/assets/scene-trade.svg`, UTF-8 without BOM, with only these four edits: (a) add `xmlns`; (b) remove the outer `style` attribute; (c) replace the two RIP `<text>` elements with `<path>` elements in the same place and colour; (d) add the mockup's fog drift CSS in a `<style>` inside the SVG, with a `prefers-reduced-motion` off rule. Nothing else is redrawn, simplified or retyped. Run the script with `node`.
+    - Step 1, asset files. `skeleton/assets/scene-physics.svg` and `skeleton/assets/scene-trade.svg` are the committed source assets, UTF-8 without BOM. Each is the one scene `<svg viewBox="0 0 1440 300">` drawing with `xmlns`, no outer `style` attribute, the two RIP elements as `<path>` elements, and the fog drift CSS in a `<style>` inside the SVG with a `prefers-reduced-motion` off rule. They were first made from the mockups; the repo no longer depends on the mockup files or on a build script, and the two SVG files stay as they are.
     - Step 2, `skeleton/shell.css` (editor tools). Show the file on `.hh-scene`: the `.hh-scene--house` modifier selects `scene-physics.svg` and the base selects `scene-trade.svg`. The strip is full width, bottom-pinned, `aspect-ratio: 1440 / 300`, behind the content, `pointer-events: none`, `z-index: 0`, `margin-top: auto`, `flex: none`. Remove the old scenery images, layers and mist rules: the `--hh-scene-*` images and lists, `.hh-shell::before` and `::after`, the `hh-fog-drift` keyframes and its reduced-motion rule, `.hh-scene::after`, `.hh-scene--house::before`, the narrow-strip media blocks and the `.hh-shell` isolation. The moon, cobwebs, bats and spider do not change. `skeleton/src/ui/shell.tsx` does not change.
     - Step 3, tests. BEFORE editing, list every affected test. Delete `tests/scene-base.test.ts`, `tests/scene-fence.test.ts`, `tests/scene-house.test.ts`, `tests/scene-pumpkins.test.ts`, `tests/scene-stones.test.ts` and `tests/scene-trees.test.ts`. Add one new file `tests/scene-assets.test.ts`, which carries over the "Backdrop cobwebs" cases of `scene-base.test.ts`. Change only the scenery cases in `tests/shell-svg.test.tsx` ("every expected image is found") and `tests/ui-shell-css.test.ts` ("a narrow-window rule gives the strip a shorter image list"). Report each changed or removed assertion. If any other test must change, the task stops and reports it.
     - Step 4, finish. Run `vitest --run`, `npm run typecheck`, and a build of both apps (`npm run build -w physics` and `npm run build -w trade-checker`, or the workspace names in the `package.json` files). Report the files changed and the results, then stop.
-    - Depends on 10.19 (the scenery it corrects) and 10.47 (the last group 10 task before the closed tasks). Runs before 10.50. Overrides the scenery drawings of 10.13 to 10.19 where they differ.
+    - Depends on 10.19 (the scenery it corrects). Runs before 10.50. Overrides the scenery drawings of 10.13 to 10.19 where they differ.
     - Every group 10 task ends with the full suite passing and the typecheck clean.
     - _Requirements: 92.8-92.15, 119.8_
 
@@ -1409,7 +1409,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     { "id": 88, "tasks": ["10.17"] },
     { "id": 89, "tasks": ["10.18"] },
     { "id": 90, "tasks": ["10.19"] },
-    { "id": 91, "tasks": ["10.20"] },
+    { "id": 91, "tasks": ["10.20", "10.51"] },
     { "id": 92, "tasks": ["10.21"] },
     { "id": 93, "tasks": ["10.22"] },
     { "id": 94, "tasks": ["10.23"] },
@@ -1439,7 +1439,6 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     { "id": 118, "tasks": ["10.47"] },
     { "id": 119, "tasks": ["10.48"] },
     { "id": 120, "tasks": ["10.49"] },
-    { "id": 121, "tasks": ["10.51"] },
     { "id": 122, "tasks": ["10.50"] },
     { "id": 123, "tasks": ["1.5", "3.5"] },
     { "id": 124, "tasks": ["7.1"] },

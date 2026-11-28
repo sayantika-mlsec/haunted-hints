@@ -40,28 +40,16 @@ describe("Shell data images are well-formed XML", () => {
   test("every expected image is found", () => {
     const labels = images.map((i) => i.label);
     const expected = [
+      // Task 10.51: the scenery is now two asset files (skeleton/assets), so shell.css holds no scenery data image.
+      // The data images that remain are the spider, the moon and the four bats (body, and the two wings of each bat).
       ".hh-physics-spider",
-      "--hh-scene-tree-left",
-      "--hh-scene-tree-second",
-      "--hh-scene-stone-arched }",
-      "--hh-scene-stone-cross }",
-      "--hh-scene-stone-rounded }",
-      "--hh-scene-stone-spire }",
-      "--hh-scene-stone-jagged }",
-      "--hh-scene-stone-arched-b }",
-      "--hh-scene-stone-trade-arched }",
-      "--hh-scene-stone-trade-cross }",
-      "--hh-scene-stone-trade-jagged }",
-      "--hh-scene-stone-trade-rounded }",
-      "--hh-scene-stone-trade-spire }",
-      "--hh-scene-stone-trade-arched-b }",
-      "--hh-scene-fence",
-      "--hh-scene-pumpkin",
-      "--hh-scene-hill-far",
-      "--hh-scene-hill-near",
-      "--hh-scene-ground",
-      "--hh-scene-mist-2",
-      "--hh-scene-house",
+      ".hh-shell__moon",
+      ".hh-bat::before",
+      ".hh-bat::after",
+      ".hh-bat--1",
+      ".hh-bat--2",
+      ".hh-bat--3",
+      ".hh-bat--4",
     ];
     for (const e of expected) {
       expect(

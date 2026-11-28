@@ -1439,7 +1439,7 @@ Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of thr
 
 ### Group 10, shared scenery
 
-**Group 10 correction (scenery from the mockup SVG).** The scenery of both apps is now the exact artwork of the mockups: the one `<svg>` with viewBox "0 0 1440 300" in `design-ref/physics-practise.html` (Physics) and in `design-ref/trade-check.html` (Trade), stored as two asset files and shown on the Scene_Strip (Requirement 92 criteria 8 to 14). THE drawing of every part in Requirements 92 to 97 (hills, ground, mist, trees, gravestones, fence, pumpkins, house) therefore comes from that file, and the old per-part drawing criteria are superseded. THE superseded criteria keep their text below so that the history stays readable, each marked "Superseded (group 10 correction)". THE moon, the cobwebs and the bats do not change.
+**Group 10 correction (scenery from the mockup SVG).** The scenery of both apps is now the artwork of the mockups: one `<svg>` with viewBox "0 0 1440 300" for Physics and one for Trade, stored as two committed asset files and shown on the Scene_Strip (Requirement 92 criteria 8 to 14). THE drawing of every part in Requirements 92 to 97 (hills, ground, mist, trees, gravestones, fence, pumpkins, house) therefore comes from that file, and the old per-part drawing criteria are superseded. THE superseded criteria keep their text below so that the history stays readable, each marked "Superseded (group 10 correction)". THE moon, the cobwebs and the bats do not change.
 
 ### Requirement 92: Scene base and ground mist
 
@@ -1455,9 +1455,9 @@ Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of thr
 6. Superseded (group 10 correction). THE soft glow and gradient of the parts SHALL follow Requirement 47 criterion 1.
 7. Superseded (group 10 correction) except its cobweb check, which stays (criterion 14); the new test is in criterion 15. THE test suite SHALL read the CSS text and check the part colours, the drift and its reduced-motion off rule. THE test SHALL also read `skeleton/theme.css` and check that the backdrop rule holds no mist image and no `repeat-x`, and that each app sheet shows one cobweb.
 
-8. THE Implementer SHALL produce `skeleton/assets/scene-physics.svg` and `skeleton/assets/scene-trade.svg` by copying the one `<svg>` with viewBox "0 0 1440 300" from `design-ref/physics-practise.html` and from `design-ref/trade-check.html`, with nothing redrawn, simplified or retyped.
-9. THE two asset files SHALL differ from their source `<svg>` by these four edits only: (a) add the `xmlns` attribute; (b) remove the outer `style` attribute; (c) replace the two RIP `<text>` elements with paths in the same place and colour; (d) add the mockup's fog drift CSS inside the SVG, with a `prefers-reduced-motion` off rule.
-10. A short Node script SHALL write both asset files in UTF-8 with no byte-order mark. THIS script is the one allowed exception to the rule that files are edited with the editor tools, and the exception SHALL cover these two files only.
+8. THE files `skeleton/assets/scene-physics.svg` and `skeleton/assets/scene-trade.svg` SHALL be the committed source assets of the scenery, each the one `<svg>` drawing with viewBox "0 0 1440 300". THE repo SHALL NOT depend on the `design-ref` folder or on any build script for them.
+9. THE two asset files SHALL each hold: the `xmlns` attribute, no outer `style` attribute, the two RIP elements as paths and not as `<text>`, and the fog drift CSS inside the SVG with a `prefers-reduced-motion` off rule.
+10. THE two asset files SHALL be UTF-8 with no byte-order mark.
 11. THE Scene_Strip (`.hh-scene` in `skeleton/shell.css`; the house modifier selects the Physics file) SHALL show the asset file at the full width of the window, pinned to the bottom edge, with a height set by the 1440:300 ratio at every window width, so that the drawing is neither cropped nor stretched.
 12. THE Redesign SHALL remove the old scenery images, layers and mist rules from `skeleton/shell.css` and from `skeleton/theme.css` (the part images, the narrow-window shorter image list, the mist layers and their drift).
 13. THE Scene_Strip SHALL stay behind the Body, hidden from assistive technology and ignoring pointer events, and SHALL keep `pointer-events: none`, `z-index: 0`, `margin-top: auto` and `flex: none` in its base rule.

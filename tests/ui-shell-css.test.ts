@@ -103,9 +103,10 @@ describe("shell.css", () => {
     expect(decl(".hh-shell__body", "margin-block-end")).toBe("1rem");
   });
 
-  test("a narrow-window rule gives the strip a shorter image list", () => {
-    const narrow = blocks.find((b) => b.selector === ".hh-scene" && b.media !== null);
-    expect(narrow?.media).toContain("40rem");
-    expect(narrow?.body).toContain("background-image");
+  // Task 10.51: the strip shows one asset image at every width (Requirement 92 criterion 11), so the narrow-window image list is gone.
+  test("no narrow-window rule changes the strip image: one asset image at every width", () => {
+    expect(blocks.some((b) => b.selector === ".hh-scene" && b.media !== null)).toBe(false);
+    const base = blocks.find((b) => b.selector === ".hh-scene" && b.media === null);
+    expect(base?.body).toMatch(/background-image\s*:\s*url\("\.\/assets\/scene-trade\.svg"\)/);
   });
 });
