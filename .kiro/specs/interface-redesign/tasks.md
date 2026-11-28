@@ -1004,7 +1004,8 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - _Requirements: 93.1-93.5, 46.8_
 
   - [x] 10.15 Gravestones
-    - Requirement 94. Change `skeleton/shell.css`: five tilted stone shapes (arched, cross, rounded, spire, jagged) filled `#0a0712` on Physics and `#0f0a1a` on Trade with a 1.5px outline `rgba(185,165,225,.28)`, each tilted by its own angle from -8 to 6 degrees; six to seven stones in the middle of the Physics strip and three at the right of the Trade strip. The letters RIP, if drawn, are paths and never a `<text>` element; if they cannot be read at stone size, leave them off and report (Requirement 94.4 says "MAY").
+    - Requirement 94. Change `skeleton/shell.css`: five tilted stone shapes (arched, cross, rounded, spire, jagged) filled `#0a0712` on Physics and `#0f0a1a` on Trade with a 1.5px outline `rgba(185,165,225,.28)`, each tilted by its own angle from -8 to 6 degrees; a main group of six to seven stones from about 17% to 43% across the strip on both apps, and three smaller stones at about 74%, 76% and 93% across on Trade only. The letters RIP, if drawn, are paths and never a `<text>` element; if they cannot be read at stone size, leave them off and report (Requirement 94.4 says "MAY").
+    - Changed in group 10: placement repaired to match the mockups in `design-ref/`. Both apps draw the main group at about 17% to 43%; Trade also draws three smaller stones at about 74%, 76% and 93%; below 40rem each app shows one stone.
     - New test: stone count, outline and no text (Requirement 94.5).
     - Tests changed (Requirement 119.4): `tests/shell-svg.test.tsx`, "every expected image is found", only the stone image names.
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
@@ -1012,7 +1013,8 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - _Requirements: 94.1-94.5, 46.7_
 
   - [x] 10.16 Iron gate
-    - Requirement 95. Change `skeleton/shell.css`: an iron fence about 240 units wide with two rails, 17 pointed pickets at alternating heights and two end pillars topped with a ball, in `#07050c`, in the middle of the strip to the right of the stones, on both apps.
+    - Requirement 95. Change `skeleton/shell.css`: an iron fence about 240 units wide with two rails, 17 pointed pickets at alternating heights and two end pillars topped with a ball, in `#07050c`, from about 45% to 63% across the strip, to the right of the main stone group and not overlapping it at 1400px and 1024px, on both apps.
+    - Changed in group 10: placement repaired to match the mockups in `design-ref/`. The fence is about 18% of the strip wide, at about 45% to 63% across, on both apps.
     - New test: rails, picket count and pillar balls (Requirement 95.4).
     - Tests changed (Requirement 119.4): `tests/shell-svg.test.tsx`, "every expected image is found", only the fence image name.
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.

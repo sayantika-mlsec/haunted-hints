@@ -17,8 +17,15 @@ function value(name: string, from = 0): string {
 }
 
 const physics = ["arched", "cross", "rounded", "spire", "jagged", "arched-b"].map((s) => `--hh-scene-stone-${s}`);
-const trade = ["arched", "cross", "jagged"].map((s) => `--hh-scene-stone-trade-${s}`);
+const trade = ["arched", "cross", "jagged", "rounded", "spire", "arched-b"].map((s) => `--hh-scene-stone-trade-${s}`);
 const houseAt = css.indexOf(".hh-scene--house {");
+// Left edges (vw) and widths (vw) of every stone in a list, read from the position and size lists.
+function edges(from = 0): { left: number; width: number; bottom: string }[] {
+  const pos = [...value("--hh-scene-stones-pos", from).matchAll(/left ([\d.]+)vw bottom ([\d.]+rem)/g)];
+  const size = [...value("--hh-scene-stones-size", from).matchAll(/([\d.]+)vw [\d.]+vw/g)];
+  expect(pos.length).toBe(size.length);
+  return pos.map((p, i) => ({ left: Number(p[1]), width: Number(size[i][1]), bottom: p[2] }));
+}
 
 describe("Gravestones (Requirement 94)", () => {
   test("five shapes exist: arched, cross, rounded, spire and jagged (94.1)", () => {
@@ -31,29 +38,68 @@ describe("Gravestones (Requirement 94)", () => {
     expect(image("--hh-scene-stone-jagged")).toContain("L34 16L");
   });
 
-  test("count: six stones on Physics, three on Trade (94.2)", () => {
-    // Physics list has 6 images, 6 positions and 6 sizes; Trade has 3 of each. 6 is within "six to seven".
+  test("count: six stones on Physics, six plus three smaller on Trade (94.2)", () => {
+    // Physics list has 6 images, 6 positions and 6 sizes. Trade has 6 main stones plus 3 small ones, so 9 of each.
+    // 6 is within "six to seven".
     const pList = value("--hh-scene-stones", houseAt).split(/,\s*(?=var)/);
     const tList = value("--hh-scene-stones").split(/,\s*(?=var)/);
     expect(pList.length).toBe(6);
-    expect(tList.length).toBe(3);
+    expect(tList.length).toBe(9);
     expect(value("--hh-scene-stones-pos", houseAt).split(",").length).toBe(6);
     expect(value("--hh-scene-stones-size", houseAt).split(",").length).toBe(6);
     expect(value("--hh-scene-stones-repeat", houseAt).split(",").length).toBe(6);
-    expect(value("--hh-scene-stones-pos").split(",").length).toBe(3);
+    expect(value("--hh-scene-stones-pos").split(",").length).toBe(9);
+    expect(value("--hh-scene-stones-size").split(",").length).toBe(9);
+    expect(value("--hh-scene-stones-repeat").split(",").length).toBe(9);
     // Every listed image exists.
     for (const n of [...physics, ...trade]) expect(pList.concat(tList).join(" ")).toContain(`var(${n})`);
   });
 
-  test("Trade stones are at the right and Physics stones in the middle (94.2)", () => {
-    const t = value("--hh-scene-stones-pos");
-    expect(t.match(/right \d+%/g)?.length).toBe(3);
-    // Physics: 26% to 51% from the left, inside the middle 20% to 60% of the strip.
-    const p = [...value("--hh-scene-stones-pos", houseAt).matchAll(/left (\d+)%/g)].map((m) => Number(m[1]));
-    expect(p.length).toBe(6);
-    for (const x of p) {
-      expect(x).toBeGreaterThanOrEqual(20);
-      expect(x).toBeLessThanOrEqual(60);
+  test("the main group spans 17vw to 43vw on both apps, at 1400px and 1024px (94.2)", () => {
+    // Hand-worked: six stones, each 5.5vw wide, left edges 17 + 4.1k for k = 0..5, i.e. 17, 21.1, 25.2, 29.3, 33.4, 37.5.
+    // Step check: (26 - 5.5) / 5 = 4.1. Rightmost right edge: 37.5 + 5.5 = 43. Leftmost left edge: 17.
+    // At 1400px: 17vw = 238px, 43vw = 602px. At 1024px: 17vw = 174.08px, 43vw = 440.32px.
+    for (const from of [0, houseAt]) {
+      const main = edges(from).slice(0, 6);
+      expect(main.length).toBe(6);
+      main.forEach((s, k) => {
+        expect(s.width).toBe(5.5);
+        expect(s.left).toBeCloseTo(17 + 4.1 * k, 5);
+      });
+      const leftEdge = Math.min(...main.map((s) => s.left));
+      const rightEdge = Math.max(...main.map((s) => s.left + s.width));
+      expect(leftEdge).toBeCloseTo(17, 5);
+      expect(rightEdge).toBeCloseTo(43, 5);
+      for (const w of [1400, 1024]) {
+        expect(leftEdge * (w / 100)).toBeCloseTo(w === 1400 ? 238 : 174.08, 2);
+        expect(rightEdge * (w / 100)).toBeCloseTo(w === 1400 ? 602 : 440.32, 2);
+      }
+    }
+  });
+
+  test("only Trade draws three smaller stones, higher on the right hill (94.2)", () => {
+    // Trade stones 7 to 9: left edges 74, 76 and 93vw, 3.5vw wide (against 5.5vw), so the last ends at 93 + 3.5 = 96.5vw, inside 100vw.
+    // Raised 5rem, 5.25rem and 6rem, above the main group (0.5rem or 0.25rem).
+    const t = edges();
+    expect(t.length).toBe(9);
+    const small = t.slice(6);
+    expect(small.map((s) => s.left)).toEqual([74, 76, 93]);
+    for (const s of small) {
+      expect(s.width).toBe(3.5);
+      expect(s.width).toBeLessThan(5.5);
+      expect(s.left + s.width).toBeLessThanOrEqual(100);
+    }
+    expect(small.map((s) => s.bottom)).toEqual(["5rem", "5.25rem", "6rem"]);
+    // Physics has only the six main stones.
+    expect(edges(houseAt).length).toBe(6);
+  });
+
+  test("below 40rem each app shows one stone (94.2)", () => {
+    // The narrow lists hold one image, one position and one size, for the default (Trade) and for Physics.
+    for (const from of [0, houseAt]) {
+      expect(value("--hh-scene-stones-narrow", from).split(/,\s*(?=var)/).length).toBe(1);
+      expect(value("--hh-scene-stones-narrow-pos", from).split(",").length).toBe(1);
+      expect(value("--hh-scene-stones-narrow-size", from).split(",").length).toBe(1);
     }
   });
 

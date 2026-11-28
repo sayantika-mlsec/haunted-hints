@@ -332,27 +332,42 @@
   --hh-scene-stone-trade-arched: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-6 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 36Q14 14 30 14Q46 14 46 36L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
   --hh-scene-stone-trade-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(3 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M25 76L25 46L15 46L15 36L25 36L25 18L35 18L35 36L45 36L45 46L35 46L35 76Z'/%3E%3C/g%3E%3C/svg%3E");
   --hh-scene-stone-trade-jagged: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(5 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 30L22 24L26 32L34 16L40 28L46 26L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
-  /* The stone layers, as lists so each app sets its own. Default (Trade): three stones at the right, 16%, 22% and 28% from the right edge.
-     Narrow windows show one stone. The Physics lists are set in .hh-scene--house below. */
-  --hh-scene-stones: var(--hh-scene-stone-trade-arched), var(--hh-scene-stone-trade-cross), var(--hh-scene-stone-trade-jagged);
-  --hh-scene-stones-repeat: no-repeat, no-repeat, no-repeat;
-  --hh-scene-stones-pos: right 16% bottom 0.5rem, right 22% bottom 0.25rem, right 28% bottom 0.5rem;
-  --hh-scene-stones-size: 3.75rem 5rem, 3.75rem 5rem, 3.75rem 5rem;
+  /* Three more Trade stones, fill #0f0a1a, tilts -2, 1 and 6 degrees, so the six main-group stones each have their own tilt (-6, 3, -2, 1, 6, 5). */
+  --hh-scene-stone-trade-rounded: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-2 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 40Q14 28 22 28L38 28Q46 28 46 40L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-trade-spire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(1 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 40L30 10L46 40L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-trade-arched-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(6 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M16 76L16 42Q16 20 30 20Q44 20 44 42L44 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  /* The stone layers, as lists so each app sets its own. Positions are lengths in vw, not percentages: a background-position
+     percentage is relative to (strip width W minus image width), so only vw gives exact edges. The strip is 100vw wide, so 1vw = W / 100.
+     Main group (both apps): six stones, each 5.5vw wide and 7.3333vw tall (the 60 x 80 ratio), left edges at 17, 21.1, 25.2, 29.3, 33.4 and 37.5vw.
+     Hand-worked: step = (26 - 5.5) / 5 = 4.1vw. The leftmost left edge is 17vw. The rightmost right edge is 37.5 + 5.5 = 43vw. So the group spans 17vw to 43vw.
+       At 1400px: 238px to 602px (stone 77px by 103px). At 1024px: 174.1px to 440.3px (stone 56.3px by 75.1px).
+     Trade only: three smaller stones (3.5vw wide, 4.6667vw tall, against 5.5vw) higher on the right hill, left edges at 74vw, 76vw and 93vw,
+       raised 5rem, 5.25rem and 6rem from the strip bottom (the main group sits 0.25rem to 0.5rem up). The last one ends at 93 + 3.5 = 96.5vw, inside the strip.
+     Default (Trade): six main stones then three small ones. The Physics lists (six main stones only) are set in .hh-scene--house below.
+     Narrow windows (40rem and below) show one stone, see the narrow lists. */
+  --hh-scene-stones: var(--hh-scene-stone-trade-arched), var(--hh-scene-stone-trade-cross), var(--hh-scene-stone-trade-rounded), var(--hh-scene-stone-trade-spire), var(--hh-scene-stone-trade-arched-b), var(--hh-scene-stone-trade-jagged), var(--hh-scene-stone-trade-rounded), var(--hh-scene-stone-trade-cross), var(--hh-scene-stone-trade-rounded);
+  --hh-scene-stones-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  --hh-scene-stones-pos: left 17vw bottom 0.5rem, left 21.1vw bottom 0.25rem, left 25.2vw bottom 0.5rem, left 29.3vw bottom 0.25rem, left 33.4vw bottom 0.5rem, left 37.5vw bottom 0.25rem, left 74vw bottom 5rem, left 76vw bottom 5.25rem, left 93vw bottom 6rem;
+  --hh-scene-stones-size: 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 3.5vw 4.6667vw, 3.5vw 4.6667vw, 3.5vw 4.6667vw;
   --hh-scene-stones-narrow: var(--hh-scene-stone-trade-arched);
   --hh-scene-stones-narrow-repeat: no-repeat;
   --hh-scene-stones-narrow-pos: right 6% bottom 0.5rem;
   --hh-scene-stones-narrow-size: 3.5rem 4.667rem;
   /* Iron fence (Requirement 95): 240 x 70 units, fill #07050c, no text. Two rails (y 30 and 52, 4 high), 17 pointed pickets 4 wide at
      12.75 steps from x 18 to x 222 with tips alternating at y 8 and y 16, and two end pillars (x 0 to 12 and 228 to 240) topped with a ball of radius 6.
-     Size: width min(15rem, 30vw), height auto, so 240px at 800px and wider, and 30vw below that (192px at 641px, 108px at 360px); height is 7/24 of the width.
-     Position: left X% means X% of (strip width W - fence width w), so the fence never leaves the strip.
-     Trade, X = 40%: the fence ends at 0.4W + 0.6w, at most 0.58W. The three stones start at 0.72W - 43px, so 0.58W <= 0.72W - 43 holds from W = 307px.
-       At 641px: 256 + 115 = 372px against 418px. At 1400px: 560 + 144 = 704px against 965px. The narrow stone starts at 0.94W - 53px: 209px against 286px at 360px.
-     Physics, X = 80%: the fence starts at 0.8(W - w). The last stone ends at 0.51W + 29px (narrow: 0.30W + 39px, one stone).
-       At 641px: 0.8 x 449 = 359px against 356px. At 1400px: 0.8 x 1160 = 928px against 743px. At 360px: 0.8 x 252 = 202px against 147px.
-     The house is drawn above the strip, so where the fence meets the house it passes behind it. */
+     Wide windows (above 40rem), both apps: the fence is 18vw wide, height auto (7/24 of the width, so 5.25vw), and its left edge is at 45vw, so it spans 45vw to 63vw.
+       The main stone group ends at 43vw (see the stone lists above), so the gap is 45 - 43 = 2vw and the two never overlap.
+       At 1400px: group right edge 602px, fence 630px to 882px (252px wide, 73.5px tall), gap 28px.
+       At 1024px: group right edge 440.3px, fence 460.8px to 645.1px (184.3px wide, 53.8px tall), gap 20.5px.
+     Narrow windows (40rem and below): the fence is min(15rem, 30vw) wide (108px at 360px, 192px at 640px) at left X% of (W - w), X = 40% on Trade and 80% on Physics.
+       Trade (one stone at right 6%): the stone starts at 0.94 x (W - 56) and the fence ends at 0.4 x (W - w) + w.
+         At 360px: stone 285.8px to 341.8px, fence 100.8px to 208.8px (w = 108). At 640px: stone 549.0px to 605.0px, fence 179.2px to 371.2px (w = 192). Both clear of the stone.
+       Physics (one stone at left 30%): the stone ends at 0.3 x (W - 56) + 56 and the fence starts at 0.8 x (W - w).
+         At 360px: stone 91.2px to 147.2px, fence 201.6px to 309.6px. At 640px: stone 175.2px to 231.2px, fence 358.4px to 550.4px. Both clear of the stone.
+     The Physics house is drawn above the strip, so where the fence meets the house it passes behind it. Wide: the house spans 74vw - 15rem to 74vw.
+       At 1400px the fence (630px to 882px) meets the house (796px to 1036px) from 796px to 882px. At 1024px the fence (461px to 645px) meets the house (518px to 758px) from 518px to 645px. */
   --hh-scene-fence: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 70'%3E%3Cg fill='%2307050c'%3E%3Crect x='0' y='30' width='240' height='4'/%3E%3Crect x='0' y='52' width='240' height='4'/%3E%3Cpath d='M16 70L16 14L18 8L20 14L20 70Z'/%3E%3Cpath d='M28.75 70L28.75 22L30.75 16L32.75 22L32.75 70Z'/%3E%3Cpath d='M41.5 70L41.5 14L43.5 8L45.5 14L45.5 70Z'/%3E%3Cpath d='M54.25 70L54.25 22L56.25 16L58.25 22L58.25 70Z'/%3E%3Cpath d='M67 70L67 14L69 8L71 14L71 70Z'/%3E%3Cpath d='M79.75 70L79.75 22L81.75 16L83.75 22L83.75 70Z'/%3E%3Cpath d='M92.5 70L92.5 14L94.5 8L96.5 14L96.5 70Z'/%3E%3Cpath d='M105.25 70L105.25 22L107.25 16L109.25 22L109.25 70Z'/%3E%3Cpath d='M118 70L118 14L120 8L122 14L122 70Z'/%3E%3Cpath d='M130.75 70L130.75 22L132.75 16L134.75 22L134.75 70Z'/%3E%3Cpath d='M143.5 70L143.5 14L145.5 8L147.5 14L147.5 70Z'/%3E%3Cpath d='M156.25 70L156.25 22L158.25 16L160.25 22L160.25 70Z'/%3E%3Cpath d='M169 70L169 14L171 8L173 14L173 70Z'/%3E%3Cpath d='M181.75 70L181.75 22L183.75 16L185.75 22L185.75 70Z'/%3E%3Cpath d='M194.5 70L194.5 14L196.5 8L198.5 14L198.5 70Z'/%3E%3Cpath d='M207.25 70L207.25 22L209.25 16L211.25 22L211.25 70Z'/%3E%3Cpath d='M220 70L220 14L222 8L224 14L224 70Z'/%3E%3Crect x='0' y='24' width='12' height='46'/%3E%3Crect x='228' y='24' width='12' height='46'/%3E%3Ccircle cx='6' cy='18' r='6'/%3E%3Ccircle cx='234' cy='18' r='6'/%3E%3C/g%3E%3C/svg%3E");
-  --hh-scene-fence-x: 40%;
+  --hh-scene-fence-x: 45vw;
   /* Last in-flow child of the Shell, pinned to the bottom, full window width. */
   position: relative;
   z-index: 0;
@@ -384,7 +399,7 @@
     var(--hh-scene-stones-size),
     min(9rem, 28vw) auto,
     min(7.5rem, 24vw) auto,
-    min(15rem, 30vw) auto,
+    18vw auto,
     100% 100%,
     100% 100%;
 }
@@ -468,15 +483,13 @@
   position: relative;
   /* Physics: the second tree stands at 70% across, beside the house. */
   --hh-scene-tree-x: 70%;
-  /* Physics: the fence stands right of the stones (see --hh-scene-fence). */
-  --hh-scene-fence-x: 80%;
-  /* Physics: six stones in the middle, at 26%, 31%, 36%, 41%, 46% and 51% across. At 1400px a step is 5% of (1400 - 60) = 67px,
-     so the 60px stones nearly touch, and the last one ends near 51% x 1340 + 60 = 743px, left of the house at 796px.
+  /* Physics: the same main group as Trade, six stones from 17vw to 43vw (left edges 17, 21.1, 25.2, 29.3, 33.4, 37.5vw, each 5.5vw wide;
+     37.5 + 5.5 = 43). No small right-hand stones. The fence is the same as on Trade (45vw to 63vw, set in .hh-scene).
      Narrow windows show one stone (spire) at 30%, left of the house. */
   --hh-scene-stones: var(--hh-scene-stone-arched), var(--hh-scene-stone-cross), var(--hh-scene-stone-rounded), var(--hh-scene-stone-spire), var(--hh-scene-stone-jagged), var(--hh-scene-stone-arched-b);
   --hh-scene-stones-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-  --hh-scene-stones-pos: left 26% bottom 0.5rem, left 31% bottom 0.25rem, left 36% bottom 0.5rem, left 41% bottom 0.25rem, left 46% bottom 0.5rem, left 51% bottom 0.25rem;
-  --hh-scene-stones-size: 3.75rem 5rem, 3.75rem 5rem, 3.75rem 5rem, 3.75rem 5rem, 3.75rem 5rem, 3.75rem 5rem;
+  --hh-scene-stones-pos: left 17vw bottom 0.5rem, left 21.1vw bottom 0.25rem, left 25.2vw bottom 0.5rem, left 29.3vw bottom 0.25rem, left 33.4vw bottom 0.5rem, left 37.5vw bottom 0.25rem;
+  --hh-scene-stones-size: 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw;
   --hh-scene-stones-narrow: var(--hh-scene-stone-spire);
   --hh-scene-stones-narrow-repeat: no-repeat;
   --hh-scene-stones-narrow-pos: left 30% bottom 0.5rem;
@@ -502,6 +515,17 @@
     inset-inline-end: 2%;
     width: 9rem;
     height: 8.4rem;
+  }
+}
+
+/* Narrow fence position (40rem and below): a percent of (W - w) keeps the narrow fence where it was, clear of the one stone (arithmetic at 360px and 640px in the fence comment above).
+   Trade 40%, Physics 80%. This block comes after the house rule so it wins over the wide values. */
+@media (max-width: 40rem) {
+  .hh-scene {
+    --hh-scene-fence-x: 40%;
+  }
+  .hh-scene--house {
+    --hh-scene-fence-x: 80%;
   }
 }
 

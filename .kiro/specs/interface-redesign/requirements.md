@@ -1472,7 +1472,7 @@ Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of thr
 #### Acceptance Criteria
 
 1. THE Scene_Strip SHALL draw tilted gravestones of five shapes: arched, cross, rounded, spire and jagged, filled `#0a0712` on the Physics_App and `#0f0a1a` on the Trade_App, with a 1.5px outline of `rgba(185,165,225,.28)`.
-2. THE Physics_App SHALL draw six to seven stones in the middle of the strip, and THE Trade_App SHALL draw three stones at the right of the strip. Changed in group 10: below 40rem each app shows one gravestone.
+2. THE Physics_App and THE Trade_App SHALL each draw a main group of six to seven stones from about 17% to 43% across the strip, and THE Trade_App SHALL also draw three smaller stones higher on the right hill, at about 74%, 76% and 93% across. THE Physics_App SHALL NOT draw those three. Changed in group 10: below 40rem each app shows one gravestone. Changed in group 10: the placement now matches the mockups. The main group is on both apps, and the three smaller stones are on Trade only.
 3. EACH stone SHALL tilt by its own angle between -8 and 6 degrees.
 4. THE arched stones MAY carry the letters RIP drawn as shapes, and the image SHALL hold no `<text>` element, as Requirement 46 criterion 7 states.
 5. THE test suite SHALL read the image and check the stone count, the outline and the absence of text.
@@ -1484,7 +1484,7 @@ Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of thr
 #### Acceptance Criteria
 
 1. THE Scene_Strip SHALL draw an iron fence of about 240 units wide: two horizontal rails, 17 pointed pickets at alternating heights, and two end pillars topped with a ball, in `#07050c`.
-2. THE Physics_App and THE Trade_App fence SHALL sit in the middle of the strip, to the right of the gravestones.
+2. THE Physics_App and THE Trade_App fence SHALL sit from about 45% to 63% across the strip, to the right of the main group of gravestones, and SHALL NOT overlap that group at 1400px and 1024px. Changed in group 10: the fence position now matches the mockups and is the same on both apps.
 3. THE fence SHALL be part of the Scene_Strip image rules of Requirement 92 criterion 5.
 4. THE test suite SHALL read the image and check the rails, the picket count and the pillar balls.
 
