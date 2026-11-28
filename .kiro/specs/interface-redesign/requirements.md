@@ -1585,8 +1585,8 @@ Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of thr
 #### Acceptance Criteria
 
 1. EACH bulb SHALL be a glass globe of 30 units radius with a short neck, a highlight arc, two support wires, a coiled filament in `#ffb066`, a screw base `#a59a74` with two ridges and a dark tip.
-2. THE glass SHALL be a flat `#2d2840` with an outline of `#a79bc0`.
-3. THE glow SHALL be a flat `#ffc861` circle, hidden unless the bulb is lit. THE lit state SHALL use radius 46 at opacity 0.2, and THE bright state SHALL use radius 56 at opacity 0.4. THE base `.hh-bulb__glow` rule SHALL keep opacity 0.
+2. THE glass and neck SHALL be opaque, flat and drawn with fill opacity 1, with an outline of `#a79bc0`: `#2d2840` when dark or flickering, `#ffd98a` when lit and `#fff0b8` when bright. THE filament of a lit or bright bulb SHALL be dark enough to read on that glass, with a contrast ratio of at least 3 to 1 against both `#ffd98a` and `#fff0b8`.
+3. THE glow circle SHALL be flat `#ffc861` and SHALL be drawn behind the whole bulb, as the first children of the bulb group, so it never tints the glass. THE lit state SHALL use radius 46 at opacity 0.2, and THE bright state SHALL use radius 56 at opacity 0.4. THE base `.hh-bulb__glow` rule SHALL keep opacity 0. A lit or bright bulb SHALL also draw two flat halo circles with their own class `hh-bulb__halo`, larger and fainter than the glow, behind the bulb and not responding to the pointer. THE halos SHALL be shown only when the bulb is lit, and SHALL be stronger for bright than for lit. THE base halo opacity SHALL be 0.
 4. THE existing mapping from answer state to dark, flickering, lit and bright SHALL stay, and each state SHALL keep its existing class name.
 5. THE flicker SHALL use the one existing flicker `@keyframes` rule of `physics.css`, SHALL flash no more than 3 times per second, and SHALL stop under Reduced_Motion with a steady look.
 6. THE bulb drawing SHALL use flat fills only, with no gradient and no `defs` block, and THIS criterion keeps Requirement 4 criterion 8 for the circuit drawing.

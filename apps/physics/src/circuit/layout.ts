@@ -16,6 +16,10 @@ export interface BulbGeometry {
   glowR: number;
   /** Radius of the glow circle for a bright bulb. Larger than glowR. */
   brightGlowR: number;
+  /** Radii of the two lit halos, inner then outer. Both larger than glowR. */
+  haloR: [number, number];
+  /** Radii of the two halos for a bright bulb, inner then outer. Both larger than brightGlowR. */
+  brightHaloR: [number, number];
   base: { x: number; y: number; width: number; height: number };
   /** The short neck between the glass and the screw base, as one closed path. */
   neck: string;
@@ -97,6 +101,9 @@ const GLASS_R = 30;
 const GLOW_R = 46;
 /** Bright glow radius (Requirement 101.3). */
 const BRIGHT_GLOW_R = 56;
+/** Halo radii, inner then outer. The widest, 76, stays inside the 640 by 420 drawing. */
+const HALO_R: [number, number] = [54, 62];
+const BRIGHT_HALO_R: [number, number] = [66, 76];
 /** The screw base starts this far below the glass bottom, so a short neck fits between. */
 const NECK_LEN = 4;
 const AMMETER_R = 24;
@@ -148,6 +155,8 @@ function bulbAt(cx: number, cy: number, label: LabelSpot): BulbGeometry {
     r: GLASS_R,
     glowR: GLOW_R,
     brightGlowR: BRIGHT_GLOW_R,
+    haloR: HALO_R,
+    brightHaloR: BRIGHT_HALO_R,
     base: { x: cx - BASE_W / 2, y: baseTop, width: BASE_W, height: BASE_H },
     neck:
       "M " + (cx - 9) + " " + neckTop + " L " + (cx - 8) + " " + baseTop +

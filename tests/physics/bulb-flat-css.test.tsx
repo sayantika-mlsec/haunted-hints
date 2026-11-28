@@ -5,7 +5,7 @@ import { Circuit } from "../../apps/physics/src/circuit/circuit";
 import { layoutFor } from "../../apps/physics/src/circuit/layout";
 import type { CircuitModel } from "../../apps/physics/src/circuit/types";
 import { markerT } from "../fixtures/physics";
-import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
+import { contrastRatio, cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
 // Requirement 101.7: the parts, the state classes and the flat look of the bulb.
 
@@ -117,6 +117,125 @@ describe("bulb flat look", () => {
     const stripped = css.replace(/\/\*[\s\S]*?\*\//g, "");
     expect(stripped.match(/@keyframes/g) ?? []).toHaveLength(1);
     expect(stripped).not.toMatch(/transition|url\(|gradient/i);
+  });
+});
+
+const ALL = [
+  ["dark", "normal"],
+  ["flicker", "normal"],
+  ["lit", "normal"],
+  ["lit", "bright"],
+] as const;
+
+/** The computed glass fill: the last matching rule among the base and state rules wins. */
+function glassFill(state: string, bright: boolean): string {
+  const token = (name: string): string => rootDecls.get(name) ?? "";
+  const ref = (v: string | undefined): string => token((v ?? "").replace(/^var\((.*)\)$/, "$1"));
+  if (bright) return ref(decl(".hh-bulb--bright .hh-bulb__glass,\n.hh-bulb--bright .hh-bulb__neck", "fill"));
+  if (state === "lit") return ref(decl(".hh-bulb--lit .hh-bulb__glass,\n.hh-bulb--lit .hh-bulb__neck", "fill"));
+  if (state === "dark") return ref(decl(".hh-bulb--dark .hh-bulb__glass", "fill"));
+  return ref(decl(".hh-bulb__glass", "fill"));
+}
+
+const orderOf = (bulb: Element, cls: string): number =>
+  Array.from(bulb.children).findIndex((c) => c.classList.contains(cls));
+
+describe("bulb repair: glow behind, opaque glass, halos", () => {
+  it("draws the glow and halos before the neck, glass and everything else", () => {
+    for (const [state, brightness] of [["flicker", "normal"], ["lit", "normal"], ["lit", "bright"]] as const) {
+      const bulb = bulbOf(state, brightness);
+      const behind = Array.from(bulb.children).filter(
+        (c) => c.classList.contains("hh-bulb__glow") || c.classList.contains("hh-bulb__halo"),
+      );
+      expect(behind.length, state).toBeGreaterThan(0);
+      // The first children of the group are exactly the glow and halo circles.
+      expect(Array.from(bulb.children).slice(0, behind.length), state).toEqual(behind);
+      for (const cls of ["hh-bulb__neck", "hh-bulb__glass", "hh-bulb__highlight", "hh-bulb__filament", "hh-bulb__base", "hh-bulb__label"]) {
+        const at = orderOf(bulb, cls);
+        if (at >= 0) expect(at, state + " " + cls).toBeGreaterThanOrEqual(behind.length);
+      }
+      cleanup();
+    }
+  });
+
+  it("gives glass flat opaque colours per state", () => {
+    expect(glassFill("dark", false)).toBe("#2d2840");
+    expect(glassFill("flicker", false)).toBe("#2d2840");
+    expect(glassFill("lit", false)).toBe("#ffd98a");
+    expect(glassFill("lit", true)).toBe("#fff0b8");
+    expect(decl(".hh-bulb__neck", "fill")).toBe("var(--hh-physics-bulb-glass-dark)");
+    expect(decl(".hh-bulb--dark .hh-bulb__neck", "fill")).toBe("var(--hh-physics-bulb-glass-dark)");
+  });
+
+  it("uses no fill-opacity in the bulb rules and none below 1 anywhere on the glass", () => {
+    const bulbRules = blocks.filter((b) => b.selector.includes(".hh-bulb"));
+    for (const b of bulbRules) expect(b.body, b.selector).not.toMatch(/fill-opacity/);
+  });
+
+  it("reads the lit filament clearly on the lit and bright glass", () => {
+    // Relative luminance L = 0.2126 R + 0.7152 G + 0.0722 B, with each channel linearised.
+    // Filament #5a2d00: R 90/255 = 0.353 -> 0.102; G 45/255 = 0.176 -> 0.026; B 0.
+    //   L = 0.2126 * 0.102 + 0.7152 * 0.026 = 0.0405.
+    // Glass #ffd98a: R 1 -> 1; G 217/255 = 0.851 -> 0.694; B 138/255 = 0.541 -> 0.254.
+    //   L = 0.2126 + 0.4964 + 0.0184 = 0.7274. Ratio = (0.7274 + 0.05) / (0.0405 + 0.05) = 8.6.
+    // Glass #fff0b8: G 240/255 = 0.941 -> 0.871; B 184/255 = 0.722 -> 0.479.
+    //   L = 0.2126 + 0.6232 + 0.0346 = 0.8704. Ratio = (0.8704 + 0.05) / (0.0405 + 0.05) = 10.2.
+    const filament = rootDecls.get("--hh-physics-bulb-filament-lit") ?? "";
+    expect(decl(".hh-bulb--lit .hh-bulb__filament", "stroke")).toBe("var(--hh-physics-bulb-filament-lit)");
+    expect(contrastRatio(filament, "#ffd98a")).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(filament, "#fff0b8")).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(filament, "#ffd98a")).toBeCloseTo(8.6, 0);
+    // The dark filament stroke (#8a7aa3) stays readable on the flat dark glass (#2d2840).
+    expect(contrastRatio("#8a7aa3", "#2d2840")).toBeGreaterThanOrEqual(3);
+    // The highlight arc stays visible on the lit glass.
+    const highlight = rootDecls.get("--hh-physics-bulb-highlight-lit") ?? "";
+    expect(contrastRatio(highlight, "#ffd98a")).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(highlight, "#fff0b8")).toBeGreaterThanOrEqual(3);
+  });
+
+  it("draws two halos only when lit, larger than the glow", () => {
+    expect(count(bulbOf("dark", "normal"), "hh-bulb__halo")).toBe(0);
+    cleanup();
+    expect(count(bulbOf("flicker", "normal"), "hh-bulb__halo")).toBe(0);
+    cleanup();
+    for (const brightness of ["normal", "bright"] as const) {
+      const bulb = bulbOf("lit", brightness);
+      expect(count(bulb, "hh-bulb__halo"), brightness).toBe(2);
+      const glowR = Number(bulb.querySelector(".hh-bulb__glow")?.getAttribute("r"));
+      for (const halo of Array.from(bulb.querySelectorAll(".hh-bulb__halo"))) {
+        expect(Number(halo.getAttribute("r")), brightness).toBeGreaterThan(glowR);
+      }
+      cleanup();
+    }
+    const radii = (b: Element): number[] =>
+      Array.from(b.querySelectorAll(".hh-bulb__halo")).map((h) => Number(h.getAttribute("r")));
+    expect(radii(bulbOf("lit", "normal"))).toEqual([62, 54]);
+    cleanup();
+    expect(radii(bulbOf("lit", "bright"))).toEqual([76, 66]);
+  });
+
+  it("makes halos fainter than the glow, with bright halos stronger than lit ones", () => {
+    const op = (s: string): number => Number(decl(s, "opacity"));
+    expect(decl(".hh-bulb__halo", "opacity")).toBe("0");
+    expect(decl(".hh-bulb__halo", "pointer-events")).toBe("none");
+    for (const part of ["inner", "outer"]) {
+      const lit = op(".hh-bulb--lit .hh-bulb__halo--" + part);
+      const bright = op(".hh-bulb--bright .hh-bulb__halo--" + part);
+      expect(lit).toBeGreaterThan(0);
+      expect(lit).toBeLessThan(op(".hh-bulb--lit .hh-bulb__glow"));
+      expect(bright).toBeLessThan(op(".hh-bulb--bright .hh-bulb__glow"));
+      expect(bright).toBeGreaterThan(lit);
+    }
+  });
+
+  it("uses no gradient, defs, url(), filter or id in the bulb markup and bulb rules", () => {
+    for (const [state, brightness] of ALL) {
+      expect(bulbOf(state, brightness).outerHTML, state).not.toMatch(/<defs|url\(|\bid=|Gradient|<filter/i);
+      cleanup();
+    }
+    for (const b of blocks.filter((x) => x.selector.includes(".hh-bulb"))) {
+      expect(b.body, b.selector).not.toMatch(/gradient|url\(|filter/i);
+    }
   });
 });
 

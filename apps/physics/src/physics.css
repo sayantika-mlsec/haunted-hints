@@ -33,6 +33,10 @@
   --hh-physics-bulb-glow-lit: #ffc861;
   --hh-physics-bulb-glass-outline: #a79bc0;
   --hh-physics-bulb-highlight: #d9d0ea;
+  --hh-physics-bulb-glass-lit-flat: #ffd98a;
+  --hh-physics-bulb-glass-bright-flat: #fff0b8;
+  --hh-physics-bulb-filament-lit: #5a2d00;
+  --hh-physics-bulb-highlight-lit: #a8702a;
   --hh-physics-bulb-filament: #ffb066;
   --hh-physics-bulb-base: #a59a74;
   --hh-physics-bulb-ridge: #6e6648;
@@ -651,12 +655,48 @@
 .hh-bulb--bright .hh-bulb__glow {
   opacity: 0.4;
 }
+.hh-bulb__glow {
+  pointer-events: none;
+}
+/* Two flat halos behind the glow, shown only when lit (Requirement 101.3). */
+.hh-bulb__halo {
+  fill: var(--hh-physics-bulb-glow-lit);
+  opacity: 0;
+  pointer-events: none;
+}
+.hh-bulb--lit .hh-bulb__halo--inner {
+  opacity: 0.12;
+}
+.hh-bulb--lit .hh-bulb__halo--outer {
+  opacity: 0.06;
+}
+.hh-bulb--bright .hh-bulb__halo--inner {
+  opacity: 0.24;
+}
+.hh-bulb--bright .hh-bulb__halo--outer {
+  opacity: 0.12;
+}
+/* Glass is opaque and flat. Dark and flicker keep the base fill. */
+.hh-bulb--lit .hh-bulb__glass,
+.hh-bulb--lit .hh-bulb__neck {
+  fill: var(--hh-physics-bulb-glass-lit-flat);
+}
+.hh-bulb--bright .hh-bulb__glass,
+.hh-bulb--bright .hh-bulb__neck {
+  fill: var(--hh-physics-bulb-glass-bright-flat);
+}
+.hh-bulb--lit .hh-bulb__filament {
+  stroke: var(--hh-physics-bulb-filament-lit);
+}
+.hh-bulb--lit .hh-bulb__highlight {
+  stroke: var(--hh-physics-bulb-highlight-lit);
+}
 .hh-bulb--dark .hh-bulb__glass {
-  fill: var(--hh-physics-bulb-glass-off);
+  fill: var(--hh-physics-bulb-glass-dark);
   stroke: var(--hh-physics-bulb-outline-dim);
 }
 .hh-bulb--dark .hh-bulb__neck {
-  fill: var(--hh-physics-bulb-glass-off);
+  fill: var(--hh-physics-bulb-glass-dark);
   stroke: var(--hh-physics-bulb-outline-dim);
 }
 .hh-bulb--dark .hh-bulb__filament,

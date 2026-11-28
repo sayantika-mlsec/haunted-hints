@@ -58,13 +58,27 @@ export function Bulb(props: {
   );
   const filament = <path className="hh-bulb__filament" d={g.filament} />;
 
+  // Every glow and halo circle is drawn first, so it sits behind the whole bulb.
+  let behind: ReactNode = null;
+  if (model.state === "flicker") {
+    behind = <circle className="hh-bulb__glow" cx={g.cx} cy={g.cy} r={g.glowR} />;
+  } else if (model.state === "lit") {
+    const [inner, outer] = bright ? g.brightHaloR : g.haloR;
+    behind = (
+      <>
+        <circle className="hh-bulb__halo hh-bulb__halo--outer" cx={g.cx} cy={g.cy} r={outer} />
+        <circle className="hh-bulb__halo hh-bulb__halo--inner" cx={g.cx} cy={g.cy} r={inner} />
+        <circle className="hh-bulb__glow" cx={g.cx} cy={g.cy} r={bright ? g.brightGlowR : g.glowR} />
+      </>
+    );
+  }
+
   let middle: ReactNode;
   if (model.state === "dark") {
     middle = filament;
   } else if (model.state === "flicker") {
     middle = (
       <>
-        <circle className="hh-bulb__glow" cx={g.cx} cy={g.cy} r={g.glowR} />
         <path className="hh-bulb__filament-half" d={g.filamentHalves[0]} />
         <path className="hh-bulb__filament-half" d={g.filamentHalves[1]} />
       </>
@@ -72,7 +86,6 @@ export function Bulb(props: {
   } else {
     middle = (
       <>
-        <circle className="hh-bulb__glow" cx={g.cx} cy={g.cy} r={bright ? g.brightGlowR : g.glowR} />
         {filament}
         {g.rays.map((ray) => (
           <Ray key={"in-" + String(ray.x2) + "-" + String(ray.y2)} ray={ray} outer={false} />
@@ -88,6 +101,7 @@ export function Bulb(props: {
 
   return (
     <g className={className} aria-hidden="true">
+      {behind}
       {neck}
       {glass}
       {highlight}
