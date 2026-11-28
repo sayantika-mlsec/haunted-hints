@@ -926,9 +926,11 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 86.1, 86.4, 86.5, 45.1-45.3_
 
-  - [ ] 10.6 Page glow
+  - [x] 10.6 Page glow
     - Requirement 86.2, 86.3, overrides Requirement 4.8 for the page background only (the one gradient allowed outside Scene_Strip images). In `skeleton/theme.css`, one separate `html` rule with `background-image: radial-gradient(ellipse at var(--hh-page-glow-at), var(--hh-color-page-glow), transparent 60%)`, so deleting that one rule leaves the flat page of 10.5. The glow is never placed in `.hh-root::before`.
-    - New test: the glow rule, both positions and that the flat colour is declared separately.
+    - User-approved fixes, three more rules in `skeleton/theme.css` (no existing declaration edited): (1) `body { background: transparent; }` after the `html, body` rule, so the flat colour stays on `html`; (2) `html .hh-root { background: transparent; }`, which wins over the `.hh-root` rules in `ui.css`, `physics.css` and `trade-checker.css` whatever the load order; (3) `--hh-color-page-glow: #221a35` on a new `:root` rule, because `html` is outside `.hh-root` (the `.hh-root` declaration stays).
+    - Stacking finding: `.hh-root` has `isolation: isolate` and `.hh-root::before` is `position: fixed` with `z-index: -1`, so it paints inside the `.hh-root` stacking context, above the `.hh-root` background and below its content. A transparent `.hh-root` background paints nothing, so the cobwebs, mist, scene and bats paint where they did and now sit over the glow.
+    - New test (new file `tests/theme-page-glow.test.ts`): the glow rule, both positions, the flat colour declared separately, the three fix rules and the unchanged `.hh-root::before` stacking.
     - Tests changed: none expected. `tests/theme-contrast.test.ts` rejects `gradient` only inside the SVG images of `.hh-root::before`, which this rule is not.
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
     - Close: full suite green, typecheck clean.

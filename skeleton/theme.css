@@ -9,6 +9,26 @@ body {
   overflow-x: clip;
 }
 
+/* The flat colour is painted by html only, so the glow on html is not covered by the body. */
+body {
+  background: transparent;
+}
+
+/* The glow token must exist on html, which is outside .hh-root. The .hh-root declaration stays. */
+:root {
+  --hh-color-page-glow: #221a35;
+}
+
+/* The column paints no background, whatever the load order of ui.css and the app sheets. */
+html .hh-root {
+  background: transparent;
+}
+
+/* Page glow (Requirement 86.2). Delete this one rule to leave the flat page above. */
+html {
+  background-image: radial-gradient(ellipse at var(--hh-page-glow-at), var(--hh-color-page-glow), transparent 60%);
+}
+
 /* The content column. */
 .hh-root {
   box-sizing: border-box;
