@@ -438,6 +438,10 @@
 }
 .trade-tabs {
   display: flex;
+  /* The bar is only as wide as its tabs plus its own padding and border, never wider than the nav. */
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
   flex-wrap: wrap;
   gap: var(--hh-space-unit);
   padding: calc(var(--hh-space-unit) / 2);

@@ -35,7 +35,10 @@ describe("narrow-window and Bengali wrapping", () => {
         expect(value("overflow-wrap")).toBe("anywhere");
         if (FLEX_CONTAINERS.has(selector)) expect(value("flex-wrap")).toBe("wrap");
         for (const p of ["width", "height", "max-width", "max-height", "overflow", "overflow-x", "overflow-y"]) {
-          expect(value(p)).toBeUndefined();
+          // Task 9.56: only .trade-tabs may size itself, to fit-content capped at 100%.
+          if (selector === ".trade-tabs" && p === "width") expect(value(p)).toBe("fit-content");
+          else if (selector === ".trade-tabs" && p === "max-width") expect(value(p)).toBe("100%");
+          else expect(value(p)).toBeUndefined();
         }
         const minHeight = value("min-height");
         if (minHeight !== undefined) expect(minHeight).toBe("44px");

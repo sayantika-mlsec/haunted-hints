@@ -443,7 +443,7 @@ The bats fly around the whole screen, above the Content. Each bat has its own lo
 
 ### Narrow windows and Bengali (Requirement 49)
 
-- Header controls (`.hh-shell__header`, `.hh-shell__nav`, `.hh-shell__toggles`, `.trade-tabs`, `.trade-tab`, `.trade-market-group`, `.trade-market-button`, `.hh-physics-steps`, `.hh-physics-steps__item`) allow wrapping with `flex-wrap: wrap`, set no fixed `width` or `height`, and never `overflow: hidden`. They keep only the `min-width` and `min-height` of 44px that exist.
+- Header controls (`.hh-shell__header`, `.hh-shell__nav`, `.hh-shell__toggles`, `.trade-tabs`, `.trade-tab`, `.trade-market-group`, `.trade-market-button`, `.hh-physics-steps`, `.hh-physics-steps__item`) allow wrapping with `flex-wrap: wrap`, set no fixed `width` or `height`, and never `overflow: hidden`. They keep only the `min-width` and `min-height` of 44px that exist. Changed in group 9: Requirement 82 gives `.trade-tabs` `width: fit-content` with `max-width: 100%`. That is not a fixed width: the bar still follows its tabs, grows when they wrap, and never exceeds its container.
 - Tab and toggle labels use `white-space: normal` and `overflow-wrap: anywhere`, so a long Bengali label grows the control and wraps inside it.
 - The brand cell and the nav can shrink (`min-width: 0`), and the toggles move to a new row as one group.
 - A CSS-text test reads `shell.css` and the two app sheets and checks, for each class above, that it allows wrapping and sets no fixed width and no clipping.
@@ -627,7 +627,7 @@ Every statement here comes from reading the code and the CSS at a laptop width o
 All of this is read from code, not observed. The running app cannot be viewed.
 
 - **Suspected cause (tab bar).** A full-round radius (999px, 9999px or a pill value) on the bar grows with the bar's height. When the tabs wrap to two lines, the top-left corner rounds far more than on one line, and the first tab ("Check") pokes out past it. Task 9.53 reads the CSS and states the verified cause before any change.
-- **Fix direction.** Use a fixed radius in rem that is the same on one line and on two lines, set equal to today's rendered one-line corner so the one-line look stays identical. Clip nothing.
+- **Fix direction.** Use a fixed radius in rem that is the same on one line and on two lines, set equal to today's rendered one-line corner so the one-line look stays identical. Clip nothing. Changed in group 9: Requirement 82 adds width rules to `.trade-tabs` in the same file, so the bar no longer fills the nav; the corner, the left edge and the tabs stay as they are.
 - **Shared CSS.** If the rule sits in shared skeleton CSS, check the Physics tab bar or equivalent too, at 360px in English and Bengali.
 - **Footer.** The cause is to be found in the CSS. Likely candidates: `margin-left: auto`, `justify-content: space-between` or `text-align: right` on the "Not investment advice" element. The fix goes inside a `@media (max-width: 40rem)` block only, so 40rem and wider is unchanged. Changed in group 9: task 9.55 removes the right-push rule and its 40rem reset, so the footer line is the same at every width (Group 9: footer line and Bengali tab label).
 - **Hand-worked example (for the test comment).** A bar 3.5rem high on one line with a full-round radius has a 1.75rem radius (half the height). Wrapped to two lines it is 7rem high and the radius becomes 3.5rem, which eats 3.5rem of the first tab corner. A fixed 1.75rem radius stays 1.75rem on both.
@@ -641,6 +641,7 @@ All of this is read from code, not observed. The running app cannot be viewed.
 - **Selected tab.** `.trade-tab-active` keeps its filled orange background and bold text, so it stays clearly different. No numbers, arrows or ticks, and no label changes.
 - **Bengali.** The Bengali labels may be too long for one line at 360px within the floors. If so they wrap with every tab inside the bar (the Requirement 79 radius rule stays), and the report says so.
 - **Scope.** CSS only, in `trade-checker.css`, plus new CSS-text tests. No existing test, no Catalogue entry, no `order`, no `-reverse`. The result is reasoned from the CSS and not observed; the hand check at 360px in English and Bengali is the user's.
+- Changed in group 9: the current CSS above describes `.trade-tabs` before task 9.56. Requirement 82 adds `width: fit-content`, `max-width: 100%` and `box-sizing: border-box` to that rule, so the bar is only as wide as its tabs.
 
 ### Group 9: footer line and Bengali tab label (Requirement 81)
 
@@ -652,6 +653,18 @@ Read from code, not observed. The running app cannot be viewed.
 - **One-line fit.** No font size changes. The fit is reasoned from the CSS (the padding, the gap and the 14px floor of Requirement 80) and measured if a measurement is possible.
 - **Tests.** Existing assertions change only where they require the right-push rule or the 40rem footer reset, or find a CSS block through that reset, or spell out the old Bengali label (Requirement 69, appearance-only). Each is listed before and after in the task report. Any other existing test that must change stops the task. New tests go in new files.
 - **Hand check.** At 360px, 768px and a laptop width, in English and in Bengali; not verifiable without running the app.
+
+### Group 9: Trade tab bar width (Requirement 82)
+
+Read from code, not observed. The running app cannot be viewed.
+
+- **Cause.** `.hh-shell__nav` in `skeleton/shell.css` has `flex: 1 1 auto`, so in the wrapping header the nav grows to the full free width of its row. Below 90rem the nav sits on a row of its own at 360px in English and Bengali, and at tablet width in Bengali. `.trade-tabs` is `display: flex`, which is block-level, with auto width and no `box-sizing`, so the bar fills the nav. The bar is wider than its three tabs and leaves an empty gap after the last tab. Task 9.56 reads both rules again and names them in its report before any change.
+- **Fix.** In `apps/trade-checker/ui/trade-checker.css`, on `.trade-tabs` only: `width: fit-content; max-width: 100%; box-sizing: border-box;`. `skeleton/shell.css` is not edited.
+- **Why these three.** `fit-content` makes the bar as wide as its tabs plus the padding and border, and as wide as the available space when the tabs wrap. `max-width: 100%` stops the bar from passing its container. `border-box` makes that 100% include the padding and the 1px border, so the bar cannot overflow by those amounts. This is a content-sized width, not a fixed width (see Narrow windows and Bengali).
+- **Hand-worked example.** Three tabs 6rem, 5rem and 9rem wide, two gaps of 0.5rem, padding 0.25rem on two sides, border 1px on two sides: 20rem + 1rem + 0.5rem + 2px = 21.5rem + 2px. The nav row is 40rem, so the bar no longer fills it.
+- **The bar does not move.** Below 90rem the nav is a block-level flex item that starts at the left, and the bar's left edge stays at the nav's left edge. At 90rem and wider the nav centres its content, and a content-sized bar sits in the same centred place, because the nav's own width and centring rule are unchanged.
+- **Wrapping.** On a very narrow screen the tabs wrap inside the bar. The bar then takes the full container width (`max-width: 100%`) and every tab stays inside the border (Requirement 79 criterion 1). Labels, font size, tab padding, the 44px tab height and the 14px floor do not change.
+- **Scope.** One CSS rule in `trade-checker.css`, plus new CSS-text tests in new files. One Appearance_Only_Test edit (Requirement 69 criterion 4): in `tests/ui-shell-css.test.ts`, the wrapping test for `.trade-tabs` required `width` and `max-width` to be `undefined`; it now requires `width` to be `fit-content` and `max-width` to be `100%`, and every other property stays `undefined`. No other existing test, no Catalogue entry, no palette value, no `order`, no `-reverse`. The hand check at 360px and tablet width in English and Bengali, and at 1440px, is the user's.
 
 ### Bengali wording for review (Requirements 67 and 68)
 
