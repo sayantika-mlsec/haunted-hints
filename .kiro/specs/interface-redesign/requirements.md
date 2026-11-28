@@ -1630,6 +1630,8 @@ Group 10 (Requirements 83 to 121) brings the look of the shared Shell and of thr
 4. THE question text SHALL wrap inside the Card at 360px.
 5. THE test suite SHALL read the CSS text and check the values.
 
+Note: deferred and not built in task 10.28, because it needs a panel markup change and edits to existing layout tests.
+
 ### Requirement 105: Physics answer row
 
 **User Story:** As a physics learner, I want the answer row of the mockup, so that the three controls line up.
@@ -1644,6 +1646,8 @@ Group 10 (Requirements 83 to 121) brings the look of the shared Shell and of thr
 6. THE Check answer button SHALL be 48px tall, with a padding of 0 1.375rem, a radius of 0.75rem, the primary orange fill, the button text token, weight 600 and size 1rem.
 7. THE controls SHALL keep their element and type, their accessible names and the typed answer handling.
 8. THE test suite SHALL read the CSS text and check the values.
+
+Note: deferred and not built in task 10.28, because it needs a panel markup change and edits to existing layout tests.
 
 ### Requirement 106: Physics misconception box
 

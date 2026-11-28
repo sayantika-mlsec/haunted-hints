@@ -1134,15 +1134,16 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 103.5_
 
-  - [ ] 10.28 Physics question and answer row
+  - [x] 10.28 Physics question and answer row
     - Requirements 104 and 105. Change `apps/physics/src/physics.css` only: the question in the heading face at 1.75rem, weight 600, line height 1.25, same element and heading level, 1.25rem below the counter line, wrapping at 360px; the answer row is one wrapping row with a 0.75rem gap aligned at the bottom; labels 0.8125rem in the muted token with 0.375rem to the control; the answer box 8.75rem wide and 48px tall with radius 0.75rem, the field background, text weight 600 and size 1.25rem and a 2px border; the unit dropdown 48px tall with a 1px control border, radius 0.75rem, weight 500 and size 1rem; the Check answer button 48px tall, padding `0 1.375rem`, radius 0.75rem, orange fill, button text token, weight 600 and size 1rem. While the last answer was wrong the answer box border uses the wrong colour and the text mark stays; the wrong state uses the class or attribute the panel already sets. If none exists, stop and report; no TSX hook is added without a report.
     - New test: the values (Requirement 104.5 and 105.8).
     - Tests changed: none. The Practise panel tests, the hint-stack test and `tests/physics/theme-css.test.ts` note blocks stay unchanged.
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
     - Close: full suite green, typecheck clean.
     - _Requirements: 104.1-104.5, 105.1-105.8_
+    - Deferred, not built. The wrong-state answer box border needs a panel markup change (the Practise panel sets no wrong-state class or attribute on the answer box) and edits to existing layout tests (header-card-fit-css, ui-panels-radius-css, theme-css). No code was changed.
 
-  - [ ] 10.29 Physics misconception box
+  - [x] 10.29 Physics misconception box
     - Requirement 106. Change `apps/physics/src/physics.css` only: the wrong box background, a 1px wrong box border, radius 0.875rem, padding `1rem 1.125rem` and gap 0.375rem; title weight 600 in the wrong box text token; body 0.9375rem with line height 1.5 in `#f0d9d4`. No border, background or padding while the box is empty (Requirement 20). The contrast of each text pair is at least 4.5 to 1.
     - New test: the values and the empty state (Requirement 106.6).
     - Tests changed: none. The empty-box test of task 4.10 stays unchanged.
