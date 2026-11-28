@@ -311,8 +311,13 @@
 .hh-scene {
   /* Glowing pumpkin: a soft orange halo behind the body, and a lit yellow face. */
   --hh-scene-pumpkin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0.45' stop-color='%23ffb347' stop-opacity='0.55'/%3E%3Cstop offset='1' stop-color='%23ffb347' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='54' r='46' fill='url(%23g)'/%3E%3Cpath d='M46 22Q46 10 56 6L60 12Q54 16 54 22Z' fill='%23558b2f'/%3E%3Cellipse cx='30' cy='58' rx='24' ry='32' fill='%23e8791a'/%3E%3Cellipse cx='70' cy='58' rx='24' ry='32' fill='%23e8791a'/%3E%3Cellipse cx='50' cy='58' rx='20' ry='34' fill='%23ff9a3c'/%3E%3Cpath d='M36 48L44 58L28 58ZM64 48L72 58L56 58ZM34 72Q50 86 66 72L60 68L50 76L40 68Z' fill='%23ffd45a'/%3E%3C/svg%3E");
-  /* Dead tree: a bare trunk with extra twigs on both sides. */
-  --hh-scene-tree: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Cpath d='M44 200L47 118L36 96L22 90L26 84L38 88L30 66L18 58L22 52L34 60L38 40L32 24L37 22L43 36L46 12L51 12L52 50L64 34L70 38L58 62L62 84L76 70L82 74L66 96L60 118L62 200Z' fill='%23241a33'/%3E%3Cpath d='M30 66L12 70L6 62M70 38L84 30L90 20M36 96L16 108L10 100M62 84L88 96L94 88M38 40L24 38L18 28' fill='none' stroke='%23241a33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* Dead trees (Requirement 93): flat shapes, thick trunk, branches thinning to twigs, round line ends. */
+  /* Left tree #07050c: the large one at the left edge. */
+  --hh-scene-tree-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Cpath d='M30 200L38 130L42 70L46 14L52 14L56 70L62 130L70 200Z' fill='%2307050c' stroke='%2307050c' stroke-width='2' stroke-linejoin='round'/%3E%3Cg fill='none' stroke='%2307050c' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 120L20 96L8 70M58 100L82 78L92 50' stroke-width='6'/%3E%3Cpath d='M20 96L6 100M44 60L28 40M56 50L70 30' stroke-width='4'/%3E%3Cpath d='M8 70L2 56M8 70L16 58M92 50L98 38M92 50L84 40M28 40L24 24M70 30L74 16' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  /* Second tree #0f0a1a: Trade at 86% across, Physics at 70% across (see --hh-scene-tree-x below). */
+  --hh-scene-tree-second: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Cpath d='M38 200L43 120L46 40L50 14L54 40L58 120L63 200Z' fill='%230f0a1a' stroke='%230f0a1a' stroke-width='2' stroke-linejoin='round'/%3E%3Cg fill='none' stroke='%230f0a1a' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M44 110L24 90L12 64M57 90L78 70L90 44' stroke-width='5'/%3E%3Cpath d='M24 90L8 94M46 50L32 34M54 40L66 24' stroke-width='3.5'/%3E%3Cpath d='M12 64L6 50M12 64L20 52M90 44L96 32M90 44L82 34M32 34L28 20M66 24L70 12' stroke-width='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  /* A percent position puts the point at p% of the image on p% of the strip, so the tree never leaves the strip. */
+  --hh-scene-tree-x: 86%;
   /* Gravestone A tilts left. R, I and P are drawn as stroked shapes, with no text element. */
   --hh-scene-stone-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 70'%3E%3Cg transform='rotate(-9 28 66)'%3E%3Cpath d='M10 66L10 26Q10 8 28 8Q46 8 46 26L46 66Z' fill='%23544575'/%3E%3Cpath d='M14 66L14 26Q14 12 28 12' fill='none' stroke='%236a5a8c' stroke-width='2'/%3E%3Cg fill='none' stroke='%231a1423' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M15 34L15 22L19 22Q22 22 22 25.5Q22 29 19 29L15 29M19 29L22 34'/%3E%3Cpath d='M25 22L29 22M27 22L27 34M25 34L29 34'/%3E%3Cpath d='M32 34L32 22L36 22Q39 22 39 25.5Q39 29 36 29L32 29'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   /* Gravestone B tilts right, with moss at the foot. */
@@ -333,8 +338,8 @@
     var(--hh-scene-stone-a),
     var(--hh-scene-stone-b),
     var(--hh-scene-stone-a),
-    var(--hh-scene-tree),
-    var(--hh-scene-tree),
+    var(--hh-scene-tree-left),
+    var(--hh-scene-tree-second),
     var(--hh-scene-fence),
     var(--hh-scene-ground),
     var(--hh-scene-hill-near);
@@ -343,17 +348,18 @@
     left 28% bottom 0.5rem,
     left 46% bottom 0.25rem,
     right 16% bottom 0.5rem,
-    left 3% bottom 0,
-    right 8% bottom 0,
+    left 1% bottom 0,
+    left var(--hh-scene-tree-x) bottom 0,
     left bottom,
     0 0,
     0 0;
+  /* Trees: width is min(9rem, 28vw) and min(7.5rem, 24vw), height auto (the image is 1:2). At 1400px: 144px by 288px, and 120px by 240px, inside the 300px strip. At 360px: 28vw = 100.8px, 24vw = 86.4px. */
   background-size:
     4rem 5rem,
     3.5rem 4.5rem,
     3rem 3.75rem,
-    9rem 18rem,
-    7.5rem 15rem,
+    min(9rem, 28vw) auto,
+    min(7.5rem, 24vw) auto,
     2.25rem 4.375rem,
     100% 100%,
     100% 100%;
@@ -365,23 +371,24 @@
   .hh-scene {
     background-image:
       var(--hh-scene-stone-a),
-      var(--hh-scene-tree),
-      var(--hh-scene-tree),
+      var(--hh-scene-tree-left),
+      var(--hh-scene-tree-second),
       var(--hh-scene-fence),
       var(--hh-scene-ground),
       var(--hh-scene-hill-near);
     background-repeat: no-repeat, no-repeat, no-repeat, repeat-x, no-repeat, no-repeat;
     background-position:
       left 30% bottom 0.5rem,
-      left 2% bottom 0,
-      right 1% bottom 0,
+      left 1% bottom 0,
+      left var(--hh-scene-tree-x) bottom 0,
       left bottom,
       0 0,
       0 0;
+    /* Trees: min(7rem, 30vw) and min(5rem, 22vw) wide, height auto. At 360px: 7rem = 112px is above 30vw = 108px, so 108px (216px tall); 5rem = 80px is above 22vw = 79.2px, so 79.2px (158.4px tall). */
     background-size:
       3.5rem 4.375rem,
-      7rem 14rem,
-      5rem 10rem,
+      min(7rem, 30vw) auto,
+      min(5rem, 22vw) auto,
       2.25rem 4.375rem,
       100% 100%,
       100% 100%;
@@ -435,6 +442,8 @@
 /* One flat-fill data image on a pseudo-element of the strip. Lit windows are the yellow squares. */
 .hh-scene--house {
   position: relative;
+  /* Physics: the second tree stands at 70% across, beside the house. */
+  --hh-scene-tree-x: 70%;
 }
 .hh-scene--house::before {
   content: "";

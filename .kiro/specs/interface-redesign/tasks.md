@@ -995,7 +995,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 92.1-92.7, 13.5, 46.9, 119.4_
 
-  - [ ] 10.14 Dead trees
+  - [x] 10.14 Dead trees
     - Requirement 93. Change `skeleton/shell.css`: a large left tree `#07050c`; on the Trade_App a second tree `#0f0a1a` at about 86% across; on the Physics_App a second tree at about 70% across beside the house. Flat shapes with rounded line ends, positions in percent and sizes with `min()` or `clamp()` so nothing is cut off from 360px to 1400px. The app difference uses the existing `hh-scene--house` modifier and, if needed, one optional boolean prop on `skeleton/src/ui/shell.tsx`, default off, with no banned substring from the `skeleton/src/ui` scan.
     - New test: the tree parts exist and hold no text (Requirement 93.5).
     - Tests changed (Requirement 119.4): `tests/shell-svg.test.tsx`, "every expected image is found", only the tree image names. `tests/ui-shell.test.tsx` stays unchanged: with no new prop the Shell output is identical.

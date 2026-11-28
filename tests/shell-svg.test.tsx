@@ -41,7 +41,8 @@ describe("Shell data images are well-formed XML", () => {
     const labels = images.map((i) => i.label);
     const expected = [
       ".hh-physics-spider",
-      "--hh-scene-tree",
+      "--hh-scene-tree-left",
+      "--hh-scene-tree-second",
       "--hh-scene-stone-a",
       "--hh-scene-stone-b",
       "--hh-scene-fence",
