@@ -313,7 +313,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
   - [x] 6.6 Checkpoint - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 9. Polish
+- [x] 9. Polish
   - Group 9 runs after group 6 and before group 7. The execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Group 9 is not optional. The group number stays 9.
   - Order inside group 9 (every decision is settled): first the shared shell tasks 9.1 to 9.6 and their checkpoint 9.7; then the bats tasks 9.28 and 9.29; then every Physics task in this order: 9.8, 9.9, 9.10, 9.11, 9.13, 9.14, 9.12, 9.30, 9.31, and the Physics checkpoint 9.15; then every Trade task: 9.17 first (it also touches `apps/physics/src/header/physics-header.tsx`, so it depends on the Physics checkpoint and runs first among the Trade tasks), then 9.16, 9.18, 9.26, 9.19, 9.20, 9.21, 9.22, 9.23, 9.24, 9.25, 9.32 and 9.33. Changed in group 9: then the Check tab layout tasks 9.43, 9.44, 9.45, 9.46, 9.47 and 9.48, in that order, after 9.33, then 9.49, 9.50 and 9.51, in that order, before the checkpoint; then 9.52 (assumptions list height), after 9.51 and before 9.34; then 9.53 (narrow-screen tab bar corner and footer alignment), after 9.52 and before 9.34; then 9.54 (Trade tab bar), after 9.53 and before 9.34; then 9.55 (footer line and Bengali Simulate tab label), after 9.54 and before 9.34; then 9.56 (Trade tab bar width), after 9.55 and before 9.34; and last the group 9 checkpoint 9.34. Tasks that edit the same file sit in different waves.
   - Evidence limit: the running apps cannot be viewed. Layout statements come from the code, the CSS and the three Reference_Images (`design-ref/physics-practise.png`, `trade-check.png`, `trade-simulate.png`, 1440 by 1080, all three viewed). Every look-dependent check is a CSS-text test plus a hand check by the user, not a screenshot. The 360px behaviour is reasoned from the CSS and is not observed.
@@ -866,7 +866,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 82.1-82.8_
 
-  - [ ] 9.34 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 9.34 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Changed in group 9: group 9 proves no text contrast under a moving bat. Text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and every static contrast rule stay green.
     - Depends on 9.51, 9.52, 9.53, 9.54, 9.55 and 9.56. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added, 9.48 before tasks 9.49 to 9.51 were added, and 9.52 before task 9.53 was added. Changed in group 9: this was 9.53 before task 9.54 was added. Changed in group 9: this was 9.54 before task 9.55 was added. Changed in group 9: this was 9.55 before task 9.56 was added.
 
