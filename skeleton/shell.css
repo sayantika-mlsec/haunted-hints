@@ -260,8 +260,8 @@
 /* Scene base (Requirement 92). The strip is 18.75rem (300px) tall at the bottom edge and is drawn in four layers,
    from the back to the front:
    1. .hh-shell::before: orange sky tint, far hill #1a1329 and the high mist layer (between the far and near hill).
-   2. .hh-scene: near hill #0f0a1a, ground band #07050c, then the stones, trees and fence on top.
-   3. .hh-shell::after: the low mist layer, near the ground.
+   2. .hh-shell::after: the low mist layer, also behind the near hill. Both mist layers are behind the strip.
+   3. .hh-scene: near hill #0f0a1a, ground band #07050c, then the stones, trees and fence on top.
    All are SVG data images on empty elements with no text, with pointer events off, below the Body (z-index 1).
    Soft glows and a blur are allowed here (Requirement 47.1). The hills and the sky stretch to the window width.
    They live on .hh-shell so the strip and the two mist pseudo-elements all read them. */
@@ -269,19 +269,28 @@
   /* Sky tint: a vertical fade from nothing at the top to orange #ff9a3c at 0.14 at the bottom of the strip. */
   --hh-scene-sky: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff9a3c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23ff9a3c' stop-opacity='0.14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='0' width='1440' height='300' fill='url(%23s)'/%3E%3C/svg%3E");
   --hh-scene-hill-far: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300L0 150Q200 70 420 125T860 105T1440 135L1440 300Z' fill='%231a1329'/%3E%3C/svg%3E");
-  --hh-scene-hill-near: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300L0 220Q300 160 620 205T1180 190T1440 210L1440 300Z' fill='%230f0a1a'/%3E%3C/svg%3E");
+  --hh-scene-hill-near: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300L0 220Q300 160 620 205Q900 245 1200 212L1440 186L1440 300Z' fill='%230f0a1a'/%3E%3C/svg%3E");
   --hh-scene-ground: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Crect x='0' y='276' width='1440' height='24' fill='%2307050c'/%3E%3C/svg%3E");
-  /* Mist tiles: three blurred pale ellipses, 480 units wide, kept 21 or more units from both side edges so the tile repeats with no seam. */
-  --hh-scene-mist-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120'%3E%3Cdefs%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='0' y='0' width='480' height='120'%3E%3CfeGaussianBlur stdDeviation='8'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23b)' fill='%23cbb8e8' fill-opacity='0.3'%3E%3Cellipse cx='110' cy='62' rx='70' ry='20'/%3E%3Cellipse cx='250' cy='54' rx='80' ry='18'/%3E%3Cellipse cx='390' cy='66' rx='60' ry='20'/%3E%3C/g%3E%3C/svg%3E");
-  --hh-scene-mist-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 96'%3E%3Cdefs%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='0' y='0' width='480' height='96'%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23b)' fill='%23e0d4f2' fill-opacity='0.22'%3E%3Cellipse cx='90' cy='50' rx='60' ry='16'/%3E%3Cellipse cx='230' cy='44' rx='85' ry='14'/%3E%3Cellipse cx='380' cy='52' rx='70' ry='16'/%3E%3C/g%3E%3C/svg%3E");
+  /* Mist tiles: a faint continuous haze, 480 units wide. Each tile is wide overlapping ellipses blurred by 14 units, drawn in one group
+     at group opacity .12 (so the overlaps do not add up), the same as the mockup haze (fill .08 to .10, blur 14). The filter region runs from
+     x -100 to 580, and each ellipse that crosses an edge has a copy 480 units over (cx 80 and 560, cx 300 and -180), so the blur is
+     the same on both sides of the seam and the tile repeats with no seam and no ellipse edge. */
+  --hh-scene-mist-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120'%3E%3Cdefs%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-100' y='0' width='680' height='120'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23b)' fill='%23cbb8e8' opacity='.12'%3E%3Cellipse cx='80' cy='60' rx='150' ry='20'/%3E%3Cellipse cx='560' cy='60' rx='150' ry='20'/%3E%3Cellipse cx='300' cy='56' rx='170' ry='18'/%3E%3Cellipse cx='-180' cy='56' rx='170' ry='18'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-mist-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 96'%3E%3Cdefs%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-100' y='0' width='680' height='96'%3E%3CfeGaussianBlur stdDeviation='12'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23b)' fill='%23e0d4f2' opacity='.1'%3E%3Cellipse cx='200' cy='48' rx='160' ry='16'/%3E%3Cellipse cx='400' cy='46' rx='140' ry='14'/%3E%3Cellipse cx='-80' cy='46' rx='140' ry='14'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Back layer and front mist layer: full window width, bottom of the Shell, no pointer events. */
+/* Back layer and mist layer: full window width, bottom of the Shell, no pointer events.
+   Both sit at z-index -1 inside the Shell (isolation: isolate on .hh-shell keeps them in the Shell), so they are painted before every
+   in-flow child. The strip (.hh-scene, z-index 0) and its stones, trees, fence, house and pumpkins are therefore always in front of the mist.
+   ::before comes first in the tree, so ::after (the low mist) is painted over it. */
+.hh-shell {
+  isolation: isolate;
+}
 .hh-shell::before,
 .hh-shell::after {
   content: "";
   position: absolute;
-  z-index: 0;
+  z-index: -1;
   left: calc(50% - 50vw);
   bottom: 0;
   width: 100vw;
@@ -297,11 +306,12 @@
   background-size: 30rem 7.5rem, 100% 100%, 100% 100%;
   animation: hh-fog-drift 90s linear infinite;
 }
-/* Front mist: 30rem x 6rem, 0.5rem above the bottom edge. It drifts the other way and faster. */
+/* Low mist: 30rem x 6rem, 8rem from the top of the same 18.75rem strip (y 128 to 224px), over the far hill and under the near hill.
+   It drifts the other way and faster. */
 .hh-shell::after {
-  height: 6.5rem;
+  height: 18.75rem;
   background-image: var(--hh-scene-mist-2);
-  background-position: 0 0;
+  background-position: 0 8rem;
   background-size: 30rem 6rem;
   animation: hh-fog-drift 55s linear infinite reverse;
 }
@@ -324,23 +334,27 @@
   /* A percent position puts the point at p% of the image on p% of the strip, so the tree never leaves the strip. */
   --hh-scene-tree-x: 86%;
   /* Gravestones (Requirement 94): flat shapes in a 60 x 80 box, each tilted about its foot (30, 76) by its own angle.
-     Fill #0a0712 (Physics) or #0f0a1a (Trade), outline 1.5 wide in rgb(185,165,225) at opacity .28. No text element: the letters RIP
-     would be about 8 units tall, so 8 / 80 x 5rem = 0.5rem (8px) at stone size, too small to read, so they are left off. */
+     Fill #0a0712 (Physics) or #0f0a1a (Trade), outline 1.5 wide in rgb(185,165,225) at opacity .28. No text element.
+     Two arched stones per app (Physics: arched and arched-b, Trade: trade-arched and trade-arched-b) carry RIP drawn as paths (stroke 1.6,
+     opacity .8) and two short engraved lines (stroke 1.2, opacity .45). The letters are 10 units tall (the first label area was 8 units, too small).
+     Hand-worked: a 60 x 80 box drawn 5.5vw wide is 77px by 102.7px at 1400px, so 1 unit = 1.283px and a letter is 12.8px tall.
+     At 1024px: 56.3px wide, 1 unit = 0.939px, a letter is 9.4px tall and the stroke is 1.5px. The narrow Trade stone (3.5rem = 56px wide): 1 unit = 0.933px, letter 9.3px.
+     RIP is 21 units wide (x 19.5 to 40.5), centred on x 30, inside the 28 to 32 wide stone body. */
   /* Physics stones, tilts -8, -5, -2, 1, 4 and 6 degrees. */
-  --hh-scene-stone-arched: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-8 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 36Q14 14 30 14Q46 14 46 36L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-arched: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-8 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 36Q14 14 30 14Q46 14 46 36L46 76Z'/%3E%3Cg fill='none' stroke-opacity='.8' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M19.5 34V24H24Q26 24 26 26.5Q26 29 24 29H19.5M22.5 29L26 34M28.8 24H31.2M30 24V34M28.8 34H31.2M34 34V24H38.5Q40.5 24 40.5 26.5Q40.5 29 38.5 29H34'/%3E%3C/g%3E%3Cg fill='none' stroke-opacity='.45' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M21 41H39M24 46.5H36'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   --hh-scene-stone-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-5 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M25 76L25 46L15 46L15 36L25 36L25 18L35 18L35 36L45 36L45 46L35 46L35 76Z'/%3E%3C/g%3E%3C/svg%3E");
   --hh-scene-stone-rounded: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-2 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 40Q14 28 22 28L38 28Q46 28 46 40L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
   --hh-scene-stone-spire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(1 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 40L30 10L46 40L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
   --hh-scene-stone-jagged: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(4 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 30L22 24L26 32L34 16L40 28L46 26L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
-  --hh-scene-stone-arched-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(6 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M16 76L16 42Q16 20 30 20Q44 20 44 42L44 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-arched-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(6 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M16 76L16 42Q16 20 30 20Q44 20 44 42L44 76Z'/%3E%3Cg fill='none' stroke-opacity='.8' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M19.5 40V30H24Q26 30 26 32.5Q26 35 24 35H19.5M22.5 35L26 40M28.8 30H31.2M30 30V40M28.8 40H31.2M34 40V30H38.5Q40.5 30 40.5 32.5Q40.5 35 38.5 35H34'/%3E%3C/g%3E%3Cg fill='none' stroke-opacity='.45' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M22 47H38M25 52.5H35'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   /* Trade stones, fill #0f0a1a, tilts -6, 3 and 5 degrees. */
-  --hh-scene-stone-trade-arched: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-6 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 36Q14 14 30 14Q46 14 46 36L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-trade-arched: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-6 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 36Q14 14 30 14Q46 14 46 36L46 76Z'/%3E%3Cg fill='none' stroke-opacity='.8' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M19.5 34V24H24Q26 24 26 26.5Q26 29 24 29H19.5M22.5 29L26 34M28.8 24H31.2M30 24V34M28.8 34H31.2M34 34V24H38.5Q40.5 24 40.5 26.5Q40.5 29 38.5 29H34'/%3E%3C/g%3E%3Cg fill='none' stroke-opacity='.45' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M21 41H39M24 46.5H36'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   --hh-scene-stone-trade-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(3 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M25 76L25 46L15 46L15 36L25 36L25 18L35 18L35 36L45 36L45 46L35 46L35 76Z'/%3E%3C/g%3E%3C/svg%3E");
   --hh-scene-stone-trade-jagged: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(5 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 30L22 24L26 32L34 16L40 28L46 26L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
   /* Three more Trade stones, fill #0f0a1a, tilts -2, 1 and 6 degrees, so the six main-group stones each have their own tilt (-6, 3, -2, 1, 6, 5). */
   --hh-scene-stone-trade-rounded: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-2 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 40Q14 28 22 28L38 28Q46 28 46 40L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
   --hh-scene-stone-trade-spire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(1 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 40L30 10L46 40L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
-  --hh-scene-stone-trade-arched-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(6 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M16 76L16 42Q16 20 30 20Q44 20 44 42L44 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-trade-arched-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(6 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M16 76L16 42Q16 20 30 20Q44 20 44 42L44 76Z'/%3E%3Cg fill='none' stroke-opacity='.8' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M19.5 40V30H24Q26 30 26 32.5Q26 35 24 35H19.5M22.5 35L26 40M28.8 30H31.2M30 30V40M28.8 40H31.2M34 40V30H38.5Q40.5 30 40.5 32.5Q40.5 35 38.5 35H34'/%3E%3C/g%3E%3Cg fill='none' stroke-opacity='.45' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M22 47H38M25 52.5H35'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   /* The stone layers, as lists so each app sets its own. Positions are lengths in vw, not percentages: a background-position
      percentage is relative to (strip width W minus image width), so only vw gives exact edges. The strip is 100vw wide, so 1vw = W / 100.
      Main group (both apps): six stones, each 5.5vw wide and 7.3333vw tall (the 60 x 80 ratio), left edges at 17, 21.1, 25.2, 29.3, 33.4 and 37.5vw.
@@ -352,11 +366,11 @@
      Narrow windows (40rem and below) show one stone, see the narrow lists. */
   --hh-scene-stones: var(--hh-scene-stone-trade-arched), var(--hh-scene-stone-trade-cross), var(--hh-scene-stone-trade-rounded), var(--hh-scene-stone-trade-spire), var(--hh-scene-stone-trade-arched-b), var(--hh-scene-stone-trade-jagged), var(--hh-scene-stone-trade-rounded), var(--hh-scene-stone-trade-cross), var(--hh-scene-stone-trade-rounded);
   --hh-scene-stones-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-  --hh-scene-stones-pos: left 17vw bottom 0.5rem, left 21.1vw bottom 0.25rem, left 25.2vw bottom 0.5rem, left 29.3vw bottom 0.25rem, left 33.4vw bottom 0.5rem, left 37.5vw bottom 0.25rem, left 74vw bottom 5rem, left 76vw bottom 5.25rem, left 93vw bottom 6rem;
+  --hh-scene-stones-pos: left 17vw bottom 1.25rem, left 21.1vw bottom 1.375rem, left 25.2vw bottom 1.25rem, left 29.3vw bottom 1.375rem, left 33.4vw bottom 1.25rem, left 37.5vw bottom 1.375rem, left 74vw bottom 5rem, left 76vw bottom 5.25rem, left 93vw bottom 6rem;
   --hh-scene-stones-size: 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 3.5vw 4.6667vw, 3.5vw 4.6667vw, 3.5vw 4.6667vw;
   --hh-scene-stones-narrow: var(--hh-scene-stone-trade-arched);
   --hh-scene-stones-narrow-repeat: no-repeat;
-  --hh-scene-stones-narrow-pos: right 6% bottom 0.5rem;
+  --hh-scene-stones-narrow-pos: right 6% bottom 1.25rem;
   --hh-scene-stones-narrow-size: 3.5rem 4.667rem;
   /* Iron fence (Requirement 95): 240 x 70 units, fill #07050c, no text. Two rails (y 30 and 52, 4 high), 17 pointed pickets 4 wide at
      12.75 steps from x 18 to x 222 with tips alternating at y 8 and y 16, and two end pillars (x 0 to 12 and 228 to 240) topped with a ball of radius 6.
@@ -399,7 +413,9 @@
   margin-inline: calc(50% - 50vw);
   pointer-events: none;
   height: 18.75rem;
-  /* The ground band and the near hill are the last two layers, so they sit behind the stones, trees and fence. */
+  /* The ground band and the near hill are the last two layers, so they sit behind the stones, trees and fence.
+     The ground band is 1.5rem tall, so the trees and the fence stand on its top edge (bottom 1.5rem) and no trunk shows below the ground line.
+     The main stones stand at 1.25rem and 1.375rem: the foot is 4 units above the image bottom (about 0.31rem at 1400px), so it lands on the top edge. */
   background-image:
     var(--hh-scene-stones),
     var(--hh-scene-tree-left),
@@ -410,9 +426,9 @@
   background-repeat: var(--hh-scene-stones-repeat), no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
   background-position:
     var(--hh-scene-stones-pos),
-    left 1% bottom 0,
-    left var(--hh-scene-tree-x) bottom 0,
-    left var(--hh-scene-fence-x) bottom 0,
+    left 1% bottom 1.5rem,
+    left var(--hh-scene-tree-x) bottom 1.5rem,
+    left var(--hh-scene-fence-x) bottom 1.5rem,
     0 0,
     0 0;
   /* Trees: width is min(9rem, 28vw) and min(7.5rem, 24vw), height auto (the image is 1:2). At 1400px: 144px by 288px, and 120px by 240px, inside the 300px strip. At 360px: 28vw = 100.8px, 24vw = 86.4px. */
@@ -439,9 +455,9 @@
     background-repeat: var(--hh-scene-stones-narrow-repeat), no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
     background-position:
       var(--hh-scene-stones-narrow-pos),
-      left 1% bottom 0,
-      left var(--hh-scene-tree-x) bottom 0,
-      left var(--hh-scene-fence-x) bottom 0,
+      left 1% bottom 1.5rem,
+      left var(--hh-scene-tree-x) bottom 1.5rem,
+      left var(--hh-scene-fence-x) bottom 1.5rem,
       0 0,
       0 0;
     /* Trees: min(7rem, 30vw) and min(5rem, 22vw) wide, height auto. At 360px: 7rem = 112px is above 30vw = 108px, so 108px (216px tall); 5rem = 80px is above 22vw = 79.2px, so 79.2px (158.4px tall). */
@@ -489,11 +505,11 @@
      Narrow windows show one stone (spire) at 30%, left of the house. */
   --hh-scene-stones: var(--hh-scene-stone-arched), var(--hh-scene-stone-cross), var(--hh-scene-stone-rounded), var(--hh-scene-stone-spire), var(--hh-scene-stone-jagged), var(--hh-scene-stone-arched-b);
   --hh-scene-stones-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-  --hh-scene-stones-pos: left 17vw bottom 0.5rem, left 21.1vw bottom 0.25rem, left 25.2vw bottom 0.5rem, left 29.3vw bottom 0.25rem, left 33.4vw bottom 0.5rem, left 37.5vw bottom 0.25rem;
+  --hh-scene-stones-pos: left 17vw bottom 1.25rem, left 21.1vw bottom 1.375rem, left 25.2vw bottom 1.25rem, left 29.3vw bottom 1.375rem, left 33.4vw bottom 1.25rem, left 37.5vw bottom 1.375rem;
   --hh-scene-stones-size: 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw, 5.5vw 7.3333vw;
   --hh-scene-stones-narrow: var(--hh-scene-stone-spire);
   --hh-scene-stones-narrow-repeat: no-repeat;
-  --hh-scene-stones-narrow-pos: left 30% bottom 0.5rem;
+  --hh-scene-stones-narrow-pos: left 30% bottom 1.25rem;
   --hh-scene-stones-narrow-size: 3.5rem 4.667rem;
   /* Physics: two pumpkins, at 41vw (box 4.5rem = 2.0x the header pumpkin, centre 590px at 1440px) and 67vw (box 3.5rem = 1.56x, centre 965px).
      Narrow windows show one, 3.5rem at left 6%. */

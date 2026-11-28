@@ -1439,23 +1439,36 @@ Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of thr
 
 ### Group 10, shared scenery
 
+**Group 10 correction (scenery from the mockup SVG).** The scenery of both apps is now the exact artwork of the mockups: the one `<svg>` with viewBox "0 0 1440 300" in `design-ref/physics-practise.html` (Physics) and in `design-ref/trade-check.html` (Trade), stored as two asset files and shown on the Scene_Strip (Requirement 92 criteria 8 to 14). THE drawing of every part in Requirements 92 to 97 (hills, ground, mist, trees, gravestones, fence, pumpkins, house) therefore comes from that file, and the old per-part drawing criteria are superseded. THE superseded criteria keep their text below so that the history stays readable, each marked "Superseded (group 10 correction)". THE moon, the cobwebs and the bats do not change.
+
 ### Requirement 92: Scene base and ground mist
 
 **User Story:** As a learner, I want the hills, the ground and the mist of the mockups along the bottom, so that the scene looks the same.
 
 #### Acceptance Criteria
 
-1. THE Scene_Strip SHALL be 18.75rem (300px) tall and pinned to the bottom edge, as Requirement 46 states.
-2. THE Scene_Strip SHALL draw a far hill `#1a1329`, a near hill `#0f0a1a` and a ground band `#07050c`, over a faint orange sky tint that fades in from the top of the strip.
-3. THE Scene_Strip SHALL draw ground mist in two layers: one between the far and near hill and one near the ground, each a blurred pale ellipse. THESE two layers SHALL replace the old wave mist, which leaves `skeleton/theme.css` together with its drift on the backdrop. THE backdrop in `skeleton/theme.css` SHALL keep two cobweb images, and each app SHALL show one: top left on the Physics_App and top right on the Trade_App.
-4. THE two mist layers SHALL drift sideways with the existing drift animation, SHALL differ in duration and direction, and SHALL stop under Reduced_Motion.
-5. THE parts SHALL be original SVG data images on empty elements, with no text node, hidden from assistive technology, ignoring pointer events and behind the Body.
-6. THE soft glow and gradient of the parts SHALL follow Requirement 47 criterion 1.
-7. THE test suite SHALL read the CSS text and check the part colours, the drift and its reduced-motion off rule. THE test SHALL also read `skeleton/theme.css` and check that the backdrop rule holds no mist image and no `repeat-x`, and that each app sheet shows one cobweb.
+1. Superseded (group 10 correction) in its height: the height now follows the 1440:300 ratio (criterion 11). THE Scene_Strip SHALL be 18.75rem (300px) tall and pinned to the bottom edge, as Requirement 46 states.
+2. Superseded (group 10 correction). THE Scene_Strip SHALL draw a far hill `#1a1329`, a near hill `#0f0a1a` and a ground band `#07050c`, over a faint orange sky tint that fades in from the top of the strip.
+3. Superseded (group 10 correction) for the mist layers and their removal from the backdrop (criterion 12); the cobweb sentence stays in force (criterion 14). THE Scene_Strip SHALL draw ground mist in two layers: one between the far and near hill and one near the ground, each a blurred pale ellipse. THESE two layers SHALL replace the old wave mist, which leaves `skeleton/theme.css` together with its drift on the backdrop. THE backdrop in `skeleton/theme.css` SHALL keep two cobweb images, and each app SHALL show one: top left on the Physics_App and top right on the Trade_App.
+4. Superseded (group 10 correction): the fog drift now lives inside the asset files (criterion 9). THE two mist layers SHALL drift sideways with the existing drift animation, SHALL differ in duration and direction, and SHALL stop under Reduced_Motion.
+5. Superseded (group 10 correction): the asset files replace the part images (criteria 8 and 11 to 13). THE parts SHALL be original SVG data images on empty elements, with no text node, hidden from assistive technology, ignoring pointer events and behind the Body.
+6. Superseded (group 10 correction). THE soft glow and gradient of the parts SHALL follow Requirement 47 criterion 1.
+7. Superseded (group 10 correction) except its cobweb check, which stays (criterion 14); the new test is in criterion 15. THE test suite SHALL read the CSS text and check the part colours, the drift and its reduced-motion off rule. THE test SHALL also read `skeleton/theme.css` and check that the backdrop rule holds no mist image and no `repeat-x`, and that each app sheet shows one cobweb.
+
+8. THE Implementer SHALL produce `skeleton/assets/scene-physics.svg` and `skeleton/assets/scene-trade.svg` by copying the one `<svg>` with viewBox "0 0 1440 300" from `design-ref/physics-practise.html` and from `design-ref/trade-check.html`, with nothing redrawn, simplified or retyped.
+9. THE two asset files SHALL differ from their source `<svg>` by these four edits only: (a) add the `xmlns` attribute; (b) remove the outer `style` attribute; (c) replace the two RIP `<text>` elements with paths in the same place and colour; (d) add the mockup's fog drift CSS inside the SVG, with a `prefers-reduced-motion` off rule.
+10. A short Node script SHALL write both asset files in UTF-8 with no byte-order mark. THIS script is the one allowed exception to the rule that files are edited with the editor tools, and the exception SHALL cover these two files only.
+11. THE Scene_Strip (`.hh-scene` in `skeleton/shell.css`; the house modifier selects the Physics file) SHALL show the asset file at the full width of the window, pinned to the bottom edge, with a height set by the 1440:300 ratio at every window width, so that the drawing is neither cropped nor stretched.
+12. THE Redesign SHALL remove the old scenery images, layers and mist rules from `skeleton/shell.css` and from `skeleton/theme.css` (the part images, the narrow-window shorter image list, the mist layers and their drift).
+13. THE Scene_Strip SHALL stay behind the Body, hidden from assistive technology and ignoring pointer events, and SHALL keep `pointer-events: none`, `z-index: 0`, `margin-top: auto` and `flex: none` in its base rule.
+14. THE moon, the cobwebs and the bats SHALL stay unchanged, including the two cobweb images in the `.hh-root::before` rule of `skeleton/theme.css` and the Trade and Physics cobweb size custom properties.
+15. THE test suite SHALL add one new test file that replaces the six `tests/scene-*.test.ts` files and checks criteria 8 to 14, including the "Backdrop cobwebs" cases that `tests/scene-base.test.ts` holds today, with a hand-worked example in a comment: at a window width of 1000px the strip is 1000 × 300 / 1440 = 208.33px tall.
 
 ### Requirement 93: Dead trees
 
 **User Story:** As a learner, I want the bare trees of the mockups, so that the scene has a silhouette on both sides.
+
+**Group 10 correction:** every criterion below is superseded. The trees now come from the mockup SVG file (Requirement 92 criteria 8 to 15).
 
 #### Acceptance Criteria
 
@@ -1469,6 +1482,8 @@ Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of thr
 
 **User Story:** As a learner, I want the tilted gravestones of the mockups, so that the graveyard reads clearly.
 
+**Group 10 correction:** every criterion below is superseded. The gravestones, with RIP drawn as paths, now come from the mockup SVG file (Requirement 92 criteria 8 to 15).
+
 #### Acceptance Criteria
 
 1. THE Scene_Strip SHALL draw tilted gravestones of five shapes: arched, cross, rounded, spire and jagged, filled `#0a0712` on the Physics_App and `#0f0a1a` on the Trade_App, with a 1.5px outline of `rgba(185,165,225,.28)`.
@@ -1481,6 +1496,8 @@ Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of thr
 
 **User Story:** As a learner, I want the iron fence of the mockups, so that the graveyard has a gate.
 
+**Group 10 correction:** every criterion below is superseded. The fence now comes from the mockup SVG file (Requirement 92 criteria 8 to 15).
+
 #### Acceptance Criteria
 
 1. THE Scene_Strip SHALL draw an iron fence of about 240 units wide: two horizontal rails, 17 pointed pickets at alternating heights, and two end pillars topped with a ball, in `#07050c`.
@@ -1491,6 +1508,8 @@ Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of thr
 ### Requirement 96: Scene pumpkins
 
 **User Story:** As a learner, I want the glowing pumpkins of the mockups, so that the scene has warm light.
+
+**Group 10 correction:** every criterion below is superseded. The scene pumpkins now come from the mockup SVG file (Requirement 92 criteria 8 to 15). Criterion 6 (the header pumpkin keeps the `hh-pumpkin` class) stays in force.
 
 #### Acceptance Criteria
 
@@ -1505,6 +1524,8 @@ Group 10 (Requirements 83 to 119) brings the look of the shared Shell and of thr
 ### Requirement 97: Physics house
 
 **User Story:** As a physics learner, I want the haunted house of the mockup, so that the Physics scene stays distinct.
+
+**Group 10 correction:** every criterion below is superseded. The house now comes from the Physics mockup SVG file only (Requirement 92 criteria 8 to 15).
 
 #### Acceptance Criteria
 
@@ -1831,3 +1852,9 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 5. THE following tests SHALL pass unchanged: `tests/theme-static.test.tsx`, `tests/theme-candles.test.tsx`, `tests/theme-bounds.test.ts`, `tests/trade-checker/ui-css.test.ts`, `tests/trade-checker/ui-streak-histogram-css.test.ts`, `tests/trade-checker/ui-tiles.test.tsx`, `tests/trade-checker/ui-footer-no-push-css.test.ts`, `tests/trade-checker/ui-values-nowrap-css.test.ts`, `tests/trade-checker/ui-price-ladder-columns.test.ts`, `tests/trade-checker/ui-price-ladder.test.tsx`, every key test, every accessible-name test, the Trade shell storage test and the Physics source scan.
 6. THE Group_10 work SHALL add a CSS-text or markup test for each requirement that names one, each with a hand-worked example in a comment where a formula or a fit is checked.
 7. THE task list SHALL end each Group_10 task with the full test suite passing and the typecheck clean, stated in the task text.
+8. FOR the scenery correction of Requirement 92 criteria 8 to 15, THE following test changes SHALL be allowed, and the task result SHALL report each changed or removed assertion:
+   - `tests/scene-base.test.ts`, `scene-fence.test.ts`, `scene-house.test.ts`, `scene-pumpkins.test.ts`, `scene-stones.test.ts` and `scene-trees.test.ts` were all added in group 10 and MAY be deleted, replaced by one new test file that keeps the "Backdrop cobwebs" cases of `scene-base.test.ts` (the two cobweb images in the `.hh-root::before` rule of `skeleton/theme.css`, and the Trade and Physics cobweb size custom properties).
+   - `tests/shell-svg.test.tsx`, the scenery cases only: in "every expected image is found" the expected list drops every `--hh-scene-*` name (trees, stones, fence, pumpkin, hill-far, hill-near, ground, mist-2, house), and `.hh-physics-spider` stays. The case "every image parses as XML" stays unchanged.
+   - `tests/ui-shell-css.test.ts`, the case "a narrow-window rule gives the strip a shorter image list" only, because the narrow image list goes away. The cases for `pointer-events: none`, `z-index` below the Body, the flex column, `margin-top: auto`, `flex: none`, no 18.5rem padding and the 1rem body margin stay unchanged.
+   - IF any other Existing_Test must change, THEN THE task SHALL stop and report the test and the assertion. The survey found none.
+   - Baseline before this correction: 198 test files and 2249 tests, all passing, typecheck clean.

@@ -146,3 +146,89 @@ describe("Gravestones (Requirement 94)", () => {
     expect(css).not.toMatch(/--hh-scene-stone-[ab]\b/);
   });
 });
+
+describe("RIP and engraved lines (repair A)", () => {
+  // Two arched stones per app carry RIP as paths and two short engraved lines. Physics: arched and arched-b. Trade: trade-arched and trade-arched-b.
+  const carrying = ["--hh-scene-stone-arched", "--hh-scene-stone-arched-b", "--hh-scene-stone-trade-arched", "--hh-scene-stone-trade-arched-b"];
+  const others = [
+    "--hh-scene-stone-cross",
+    "--hh-scene-stone-rounded",
+    "--hh-scene-stone-spire",
+    "--hh-scene-stone-jagged",
+    "--hh-scene-stone-trade-cross",
+    "--hh-scene-stone-trade-jagged",
+    "--hh-scene-stone-trade-rounded",
+    "--hh-scene-stone-trade-spire",
+  ];
+  // The RIP path is the one with stroke-width 1.6, the engraved lines are the one with stroke-width 1.2.
+  function parts(svg: string): { rip: string; lines: string } {
+    const rip = /<g [^>]*stroke-width='1\.6'[^>]*><path d='([^']*)'\/><\/g>/.exec(svg);
+    const lines = /<g [^>]*stroke-width='1\.2'[^>]*><path d='([^']*)'\/><\/g>/.exec(svg);
+    expect(rip, "RIP path").not.toBeNull();
+    expect(lines, "engraved lines").not.toBeNull();
+    return { rip: (rip as RegExpExecArray)[1], lines: (lines as RegExpExecArray)[1] };
+  }
+  test("two arched stones in each app carry RIP drawn as paths, and no text element (repair A.4)", () => {
+    // Physics list holds arched and arched-b, Trade list holds trade-arched and trade-arched-b.
+    const pList = value("--hh-scene-stones", houseAt);
+    const tList = value("--hh-scene-stones");
+    expect(pList).toContain("var(--hh-scene-stone-arched)");
+    expect(pList).toContain("var(--hh-scene-stone-arched-b)");
+    expect(tList).toContain("var(--hh-scene-stone-trade-arched)");
+    expect(tList).toContain("var(--hh-scene-stone-trade-arched-b)");
+    for (const n of carrying) {
+      const svg = image(n);
+      const { rip } = parts(svg);
+      // RIP is three letters: R, I and P. Hand-worked, counted as M commands: R 2 (outline, leg), I 3 (top serif, stem, bottom serif), P 1, so 2 + 3 + 1 = 6.
+      expect(rip.match(/M/g)?.length).toBe(6);
+      expect(svg).not.toMatch(/<text|<tspan/);
+    }
+  });
+  test("RIP is readable at stone size: letters 10 units tall, at least 9px at 1024px (repair A.4)", () => {
+    // The stone box is 5.5vw wide with the 60 x 80 ratio, so 1 unit = 5.5vw / 60. At 1024px: 56.32 / 60 = 0.9387px. At 1400px: 77 / 60 = 1.2833px.
+    for (const n of carrying) {
+      const { rip } = parts(image(n));
+      // Letter height: the stem of the first letter runs from y1 to y2 (the R stem "M19.5 34V24" is 10 long).
+      const stem = /^M19\.5 (\d+)V(\d+)/.exec(rip);
+      expect(stem).not.toBeNull();
+      const height = Number((stem as RegExpExecArray)[1]) - Number((stem as RegExpExecArray)[2]);
+      expect(height).toBe(10);
+      expect(height * ((5.5 * 1024) / 100 / 60)).toBeGreaterThanOrEqual(9);
+      expect(height * ((5.5 * 1400) / 100 / 60)).toBeGreaterThanOrEqual(12);
+      // Letters stay inside the stone body: x 19.5 to 40.5 is inside 16 to 44 (the narrowest stone, arched-b). The last letter P ends with "H34" and its bowl reaches 40.5.
+      expect(rip).toContain("Q40.5");
+      expect(rip.startsWith("M19.5 ")).toBe(true);
+    }
+  });
+  test("each of those stones has two short engraved lines below RIP (repair A.4)", () => {
+    for (const n of carrying) {
+      const { rip, lines } = parts(image(n));
+      const segs = [...lines.matchAll(/M([\d.]+) ([\d.]+)H([\d.]+)/g)].map((m) => ({ x1: Number(m[1]), y: Number(m[2]), x2: Number(m[3]) }));
+      expect(segs.length).toBe(2);
+      // Short: under 20 units wide. The second line is shorter than the first. Both lie below the bottom of RIP (the largest y in RIP).
+      // The bottom of RIP is the start y of the first letter stem, "M19.5 34" or "M19.5 40".
+      const ripBottom = Number(/^M19\.5 (\d+)/.exec(rip)?.[1]);
+      expect(ripBottom).toBeGreaterThanOrEqual(34);
+      for (const s of segs) {
+        expect(s.x2 - s.x1).toBeLessThan(20);
+        expect(s.y).toBeGreaterThan(ripBottom);
+      }
+      expect(segs[1].x2 - segs[1].x1).toBeLessThan(segs[0].x2 - segs[0].x1);
+    }
+  });
+  test("the other stones carry no RIP or engraved lines", () => {
+    for (const n of others) expect(image(n)).not.toMatch(/stroke-width='1\.6'|stroke-width='1\.2'/);
+  });
+  test("stones are opaque: the body fill has no fill-opacity and no opacity (repair A.2)", () => {
+    for (const n of [...physics, ...trade]) expect(image(n)).not.toMatch(/fill-opacity|[^-]opacity='(?!\.28)/);
+  });
+  test("stones and fence stand on the ground band: every main stone sits at or above 1.25rem, trees and fence at 1.5rem (repair A.2)", () => {
+    // The ground band is 1.5rem (24px) tall. A main stone foot is 4 / 80 of its height above the image bottom (0.3667vw), about 5px at 1400px.
+    // Hand-worked at 1400px: bottom 1.25rem = 20px, foot at 25px, which is at or above the 24px ground top. At 1024px: 20 + 3.75 = 23.75px, within 0.25px.
+    for (const from of [0, houseAt]) {
+      for (const s of edges(from).slice(0, 6)) expect(Number.parseFloat(s.bottom)).toBeGreaterThanOrEqual(1.25);
+    }
+    expect(css.match(/left var\(--hh-scene-fence-x\) bottom 1\.5rem,/g)?.length).toBe(2);
+    expect(css).not.toMatch(/right 6% bottom 0\.5rem|left 30% bottom 0\.5rem/);
+  });
+});

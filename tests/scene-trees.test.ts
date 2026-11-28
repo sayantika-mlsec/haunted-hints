@@ -44,9 +44,22 @@ describe("Dead trees (Requirement 93)", () => {
     expect(css).toMatch(/--hh-scene-tree-x:\s*86%/);
     expect(css).toMatch(/\.hh-scene--house\s*\{[^}]*--hh-scene-tree-x:\s*70%/);
     // Both image lists place the second tree with the variable, and the left tree at 1% from the left.
-    const uses = css.match(/left var\(--hh-scene-tree-x\) bottom 0/g) ?? [];
+    const uses = css.match(/left var\(--hh-scene-tree-x\) bottom 1\.5rem/g) ?? [];
     expect(uses.length).toBe(2); // wide list and narrow list
-    expect(css.match(/left 1% bottom 0,/g)?.length).toBe(2);
+    expect(css.match(/left 1% bottom 1\.5rem,/g)?.length).toBe(2);
+  });
+  test("the trunks stand on the ground line: both trees at bottom 1.5rem, the height of the ground band (repair A.2)", () => {
+    // The ground band is 24 units of 300 tall, and the strip is 18.75rem = 300px, so the band is 24px = 1.5rem.
+    // A trunk that ended at bottom 0 would show its #0f0a1a base over the darker #07050c band. At bottom 1.5rem the trunk base is at the ground top.
+    // Hand-worked at 1400px: left tree 288px tall + 24px = 312px, but the drawing starts 14 / 200 x 288 = 20px below its top, so the top ink is at 292px, inside 300px.
+    expect(css).toMatch(/--hh-scene-ground:[^;]*y='276' width='1440' height='24'/);
+    const lists = [...css.matchAll(/left 1% bottom ([\d.]+)rem,\s+left var\(--hh-scene-tree-x\) bottom ([\d.]+)rem/g)];
+    expect(lists.length).toBe(2);
+    for (const l of lists) {
+      expect(Number(l[1])).toBeGreaterThanOrEqual(1.5);
+      expect(Number(l[2])).toBeGreaterThanOrEqual(1.5);
+    }
+    expect(288 + 24 - 20).toBeLessThanOrEqual(300);
   });
 
   test("sizes use min() so no window width cuts a tree off (93.4)", () => {

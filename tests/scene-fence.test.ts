@@ -45,7 +45,7 @@ describe("Iron fence (Requirement 95)", () => {
 
   test("the fence is placed once, no-repeat, in both strip lists (95.2, 95.3)", () => {
     expect(css.match(/var\(--hh-scene-fence\),/g)?.length).toBe(2);
-    expect(css.match(/left var\(--hh-scene-fence-x\) bottom 0,/g)?.length).toBe(2);
+    expect(css.match(/left var\(--hh-scene-fence-x\) bottom 1\.5rem,/g)?.length).toBe(2);
     expect(css.match(/-repeat\), no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;/g)?.length).toBe(2);
   });
 

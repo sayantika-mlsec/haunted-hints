@@ -313,6 +313,20 @@
   box-shadow: var(--hh-physics-stage-shadow);
   pointer-events: none;
 }
+/* Inside the Stage the circuit drawing has no box of its own. Its own background, border colour and radius
+   (the .hh-circuit block below) made a darker rounded box with hard edges on top of the shade. Here the
+   drawing is transparent, so the panel colour and the shade show through evenly. The border keeps its width
+   (transparent), so the drawn width and the label sizes do not change. The battery and ammeter bodies take the
+   panel colour, so they hide the wire behind them without a visible patch. */
+.hh-physics-stage .hh-circuit {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+}
+.hh-physics-stage .hh-circuit__battery-body,
+.hh-physics-stage .hh-circuit__ammeter-body {
+  fill: var(--hh-color-stage);
+}
 /* Shell columns: a column with nothing in it takes no room. The nav row holds the progress strip. */
 .hh-physics-explore:empty,
 .hh-shell__stage:empty,

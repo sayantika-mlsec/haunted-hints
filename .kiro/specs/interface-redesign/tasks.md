@@ -1039,8 +1039,15 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 97.1-97.6, 13.3_
 
-  - [ ] 10.19 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 10.19 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Part 2 (shared scenery) ends here.
+    - Repair pass (scenery and Physics Stage):
+      - (a) Mist is now a faint continuous haze behind all standing objects. The mist pseudo-elements use z-index -1, and `.hh-shell` has `isolation: isolate`.
+      - (b) Stones, fence and trees stand at bottom 1.25rem to 1.5rem on the ground band. The second tree trunk is no longer below the ground line.
+      - (c) The near hill path ends smoothly at the right edge. There is no T curve.
+      - (d) RIP paths and two engraved lines are on two arched stones in both apps: `stone-arched` and `stone-arched-b` on Physics, `stone-trade-arched` and `stone-trade-arched-b` on Trade.
+      - (e) Physics Practise inner dark box: the cause was that `.hh-circuit` had its own opaque background, 2px border and radius inside the Stage. Fixed with a transparent background, transparent border-color and zero radius inside `.hh-physics-stage`. The battery and ammeter bodies use `--hh-color-stage`. The shade rule and state mapping are unchanged.
+      - (f) Tests changed: `tests/scene-fence.test.ts` (bottom 0 to bottom 1.5rem, count 2) and `tests/scene-trees.test.ts` (bottom 0 to bottom 1.5rem; left 1% bottom 0 to left 1% bottom 1.5rem). Tests added in `tests/scene-base.test.ts`, `tests/scene-stones.test.ts`, `tests/scene-trees.test.ts` and `tests/physics/stage-shade-panel.test.ts`. No older test changed.
 
   - [ ] 10.20 Physics Stage caption and Assumptions pill
     - Requirement 98. Change `apps/physics/src/physics.css`: the Stage panel follows 10.8; the caption is in the heading face at 0.9375rem in the muted token at the top left; the Assumptions_Button is a pill (radius 999px, 1px control border, background `#17112a`, control text token, weight 500, size 0.8125rem, 44px tall) at the top right. Change `apps/physics/src/stage/assumptions-button.tsx`: one empty `span` with `aria-hidden="true"` before the label, drawn by CSS (Requirement 60.1, 60.2, 60.6). The label text and Requirement 56 behaviour stay.
@@ -1246,6 +1253,16 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
   - [ ] 10.50 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Group 10 ends here. Hand checks of the look against the mockups at 360px, 768px, a laptop width and 1440px, in English and in Bengali, stay with the user (task 8). List the tasks closed with no change (10.24, 10.35, 10.39, 10.44, 10.48, 10.49) in the report. None is blocked.
 
+  - [ ] 10.51 Mockup scenery from the exact SVG files (group 10 correction)
+    - Requirements 92.8 to 92.15 and 119.8 (the correction to the scenery of 10.13 to 10.19). The task number is 10.51 because 10.50 is the last number used; the task runs before the checkpoint 10.50 (see the dependency graph). The scenery is the mockup's own SVG, copied exactly, not redrawn.
+    - Step 1, asset script. Write `scripts/build-scene-assets.mjs`, a short Node script. It is the one allowed exception to the editor-tool rule, and only for the two asset files it writes. It copies the `<svg viewBox="0 0 1440 300">` element from `design-ref/physics-practise.html` and `design-ref/trade-check.html` into `skeleton/assets/scene-physics.svg` and `skeleton/assets/scene-trade.svg`, UTF-8 without BOM, with only these four edits: (a) add `xmlns`; (b) remove the outer `style` attribute; (c) replace the two RIP `<text>` elements with `<path>` elements in the same place and colour; (d) add the mockup's fog drift CSS in a `<style>` inside the SVG, with a `prefers-reduced-motion` off rule. Nothing else is redrawn, simplified or retyped. Run the script with `node`.
+    - Step 2, `skeleton/shell.css` (editor tools). Show the file on `.hh-scene`: the `.hh-scene--house` modifier selects `scene-physics.svg` and the base selects `scene-trade.svg`. The strip is full width, bottom-pinned, `aspect-ratio: 1440 / 300`, behind the content, `pointer-events: none`, `z-index: 0`, `margin-top: auto`, `flex: none`. Remove the old scenery images, layers and mist rules: the `--hh-scene-*` images and lists, `.hh-shell::before` and `::after`, the `hh-fog-drift` keyframes and its reduced-motion rule, `.hh-scene::after`, `.hh-scene--house::before`, the narrow-strip media blocks and the `.hh-shell` isolation. The moon, cobwebs, bats and spider do not change. `skeleton/src/ui/shell.tsx` does not change.
+    - Step 3, tests. BEFORE editing, list every affected test. Delete `tests/scene-base.test.ts`, `tests/scene-fence.test.ts`, `tests/scene-house.test.ts`, `tests/scene-pumpkins.test.ts`, `tests/scene-stones.test.ts` and `tests/scene-trees.test.ts`. Add one new file `tests/scene-assets.test.ts`, which carries over the "Backdrop cobwebs" cases of `scene-base.test.ts`. Change only the scenery cases in `tests/shell-svg.test.tsx` ("every expected image is found") and `tests/ui-shell-css.test.ts` ("a narrow-window rule gives the strip a shorter image list"). Report each changed or removed assertion. If any other test must change, the task stops and reports it.
+    - Step 4, finish. Run `vitest --run`, `npm run typecheck`, and a build of both apps (`npm run build -w physics` and `npm run build -w trade-checker`, or the workspace names in the `package.json` files). Report the files changed and the results, then stop.
+    - Depends on 10.19 (the scenery it corrects) and 10.47 (the last group 10 task before the closed tasks). Runs before 10.50. Overrides the scenery drawings of 10.13 to 10.19 where they differ.
+    - Every group 10 task ends with the full suite passing and the typecheck clean.
+    - _Requirements: 92.8-92.15, 119.8_
+
 - [ ] 7. Sound and mute
   - Group 7 (sound) is optional.
   - Every task in this group imports the sound module as `skeleton/tones`, through the fourth `exports` entry added in task 1.3. No alias, `tsconfig` edit or Vitest config edit is used or needed.
@@ -1422,12 +1439,13 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     { "id": 118, "tasks": ["10.47"] },
     { "id": 119, "tasks": ["10.48"] },
     { "id": 120, "tasks": ["10.49"] },
-    { "id": 121, "tasks": ["10.50"] },
-    { "id": 122, "tasks": ["1.5", "3.5"] },
-    { "id": 123, "tasks": ["7.1"] },
-    { "id": 124, "tasks": ["7.2"] },
-    { "id": 125, "tasks": ["7.3", "7.4"] },
-    { "id": 126, "tasks": ["8"] }
+    { "id": 121, "tasks": ["10.51"] },
+    { "id": 122, "tasks": ["10.50"] },
+    { "id": 123, "tasks": ["1.5", "3.5"] },
+    { "id": 124, "tasks": ["7.1"] },
+    { "id": 125, "tasks": ["7.2"] },
+    { "id": 126, "tasks": ["7.3", "7.4"] },
+    { "id": 127, "tasks": ["8"] }
   ]
 }
 ```

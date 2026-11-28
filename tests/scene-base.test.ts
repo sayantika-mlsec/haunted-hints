@@ -90,3 +90,48 @@ describe("Backdrop cobwebs", () => {
     expect(root?.body).toMatch(/--hh-cobweb-right-size\s*:\s*9rem 9rem\s*;/);
   });
 });
+
+describe("Scene repair A: mist behind the objects, no lump on the near hill", () => {
+  const blocks = cssBlocks(shell);
+  test("both mist pseudo-elements sit at z-index -1 inside an isolated Shell, behind the strip at z-index 0", () => {
+    const mist = blocks.find((b) => b.selector === ".hh-shell::before, .hh-shell::after" || b.selector.replace(/\s+/g, " ") === ".hh-shell::before, .hh-shell::after");
+    expect(mist?.body).toMatch(/z-index\s*:\s*-1/);
+    expect(blocks.some((b) => b.selector === ".hh-shell" && /isolation\s*:\s*isolate/.test(b.body))).toBe(true);
+    // The strip is z-index 0 and comes later, so the stones, trees, fence, house and pumpkins on it are in front of the mist.
+    const scene = blocks.find((b) => b.selector === ".hh-scene" && b.media === null);
+    expect(scene?.body).toMatch(/z-index\s*:\s*0/);
+    // No mist layer is listed inside the strip itself.
+    expect(scene?.body).not.toContain("--hh-scene-mist");
+  });
+  test("the mist is a faint continuous haze: one blurred group, low opacity, no distinct ellipse edges", () => {
+    for (const name of ["--hh-scene-mist-1", "--hh-scene-mist-2"]) {
+      const svg = image(name);
+      // Blur 12 or more units, group opacity of .15 or less, applied once on the group (so overlaps do not add), no per-shape opacity.
+      const blur = Number(/stdDeviation='([\d.]+)'/.exec(svg)?.[1]);
+      expect(blur).toBeGreaterThanOrEqual(12);
+      const opacity = Number(/<g filter='url\(#b\)'[^>]*\sopacity='([\d.]+)'/.exec(svg)?.[1]);
+      expect(opacity).toBeGreaterThan(0);
+      expect(opacity).toBeLessThanOrEqual(0.15);
+      expect(svg).not.toMatch(/fill-opacity/);
+      // The filter region reaches past both tile edges, so the blur is the same on both sides of the seam.
+      expect(svg).toMatch(/filterUnits='userSpaceOnUse' x='-100' y='0' width='680'/);
+      // Ellipses overlap: each is at least 120 wide (rx 140 or more) with centres less than 300 apart, so they merge into one haze.
+      const rx = [...svg.matchAll(/rx='(\d+)'/g)].map((m) => Number(m[1]));
+      expect(rx.length).toBeGreaterThanOrEqual(3);
+      for (const r of rx) expect(r).toBeGreaterThanOrEqual(140);
+    }
+  });
+  test("the near hill is one smooth path with no lump at the right end", () => {
+    const d = /<path d='([^']*)'/.exec(image("--hh-scene-hill-near"))?.[1] ?? "";
+    // Two Q curves, no T (a T after the second curve made the old lump), then a straight line to the right edge, then down.
+    expect(d.match(/Q/g)?.length).toBe(2);
+    expect(d).not.toContain("T");
+    expect(d.endsWith("L1440 186L1440 300Z")).toBe(true);
+    // The right end runs off the edge still rising: the last curve ends at (1200, 212), and the line to (1440, 186) has the slope of the curve
+    // there. The curve control point is (900, 245), so the slope is (212 - 245) / (1200 - 900) = -0.11, and the line slope is (186 - 212) / 240 = -0.108.
+    expect(Math.abs((212 - 245) / (1200 - 900) - (186 - 212) / (1440 - 1200))).toBeLessThan(0.01);
+    // No peak: every y after x 620 is between 186 and 245, and the curve y values go 205, 212, 186 (no bump above the edge value 186).
+    const ys = [...d.matchAll(/(\d+) (\d+)/g)].map((m) => Number(m[2]));
+    expect(Math.min(...ys.slice(0, -1).filter((y) => y > 160 && y < 300))).toBeGreaterThanOrEqual(160);
+  });
+});

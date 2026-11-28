@@ -35,6 +35,24 @@ describe("Stage shade covers the whole panel (Requirement 88.6)", () => {
     expect(declarations(".hh-shell .hh-shell__stage").get("isolation")).toBe("isolate");
     expect(shade.get("pointer-events")).toBe("none");
   });
+  test("no inner box: inside the Stage the circuit drawing is transparent, with no visible border or radius", () => {
+    const circuit = declarations(".hh-physics-stage .hh-circuit");
+    expect(circuit.get("background")).toBe("transparent");
+    expect(circuit.get("border-color")).toBe("transparent");
+    expect(circuit.get("border-radius")).toBe("0");
+    // the border width is not overridden, so the drawn width (and the label sizes) stay the same
+    expect(circuit.has("border-width")).toBe(false);
+    expect(circuit.has("border")).toBe(false);
+  });
+  test("the battery and ammeter bodies take the panel colour, not the old circuit box colour", () => {
+    expect(declarations(".hh-physics-stage .hh-circuit__battery-body").get("fill")).toBe("var(--hh-color-stage)");
+    expect(declarations(".hh-physics-stage .hh-circuit__ammeter-body").get("fill")).toBe("var(--hh-color-stage)");
+  });
+  test("the shade is the only darkening layer in the Stage and uses the one 85% black shadow token", () => {
+    expect(shade.get("box-shadow")).toBe("var(--hh-physics-stage-shadow)");
+    expect(shade.has("background")).toBe(false);
+    expect(declarations(".hh-physics-stage").has("background")).toBe(false);
+  });
   test("the element stays aria-hidden and empty", () => {
     const src = readTextFile("../../apps/physics/src/stage/stage.tsx", import.meta.url);
     expect(src).toContain('<div className="hh-physics-stage__shade" aria-hidden="true" />');
