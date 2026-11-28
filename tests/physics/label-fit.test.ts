@@ -356,7 +356,7 @@ function overlapProblems(
   const b = layout.battery;
   const symbols: Box[] = [
     { x0: b.x, y0: b.y, x1: b.x + b.width, y1: b.y + b.height },
-    ...layout.bulbs.map((g) => ({ x0: g.cx - 36, y0: g.cy - 36, x1: g.cx + 36, y1: g.cy + 36 })),
+    ...layout.bulbs.map((g) => ({ x0: g.cx - 48, y0: g.cy - 48, x1: g.cx + 48, y1: g.cy + 48 })),
   ];
   const a = layout.ammeter;
   const circle: Box = { x0: a.cx - a.r, y0: a.cy - a.r, x1: a.cx + a.r, y1: a.cy + a.r };
@@ -397,14 +397,14 @@ describe("label overlap", () => {
     { timeout: 120_000 },
     () => {
       // Hand-worked, series with one bulb, label "12 Ω" and a reading "2 A":
-      // the bulb is at x 320, y 80. Its label is at baseline 148, so the box runs from
-      // 148 - 0.95 x 32 = 148 - 30.4 = 117.6 to 148 + 0.35 x 32 = 148 + 11.2 = 159.2, and from
+      // the bulb is at x 320, y 80. Its label is at baseline 160, so the box runs from
+      // 160 - 0.95 x 32 = 160 - 30.4 = 129.6 to 160 + 0.35 x 32 = 160 + 11.2 = 171.2, and from
       // 320 - 33.6 to 320 + 33.6 in x (2.1 em x 32 = 67.2 wide).
-      // The bulb square ends at y 80 + 36 = 116, so 117.6 > 116 and they do not touch.
+      // The bulb (glass 30, neck 4, base 10, tip 4) ends at y 80 + 48 = 128, so 129.6 > 128 and they do not touch.
       const sample = layoutFor("series", 1, { idealLines: 1, ammeter: false });
       const box = textBox("12 Ω", sample.bulbs[0]!.label);
-      expect(box.y0).toBeCloseTo(117.6, 10);
-      expect(box.y1).toBeCloseTo(159.2, 10);
+      expect(box.y0).toBeCloseTo(129.6, 10);
+      expect(box.y1).toBeCloseTo(171.2, 10);
       expect(box.x0).toBeCloseTo(286.4, 10);
       expect(box.x1).toBeCloseTo(353.6, 10);
 

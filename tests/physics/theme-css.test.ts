@@ -397,8 +397,8 @@ describe("physics.css bright glow [static]", () => {
     const bright = opacityOf(".hh-bulb--bright .hh-bulb__glow");
     expect(lit).toBeGreaterThan(0);
     expect(bright).toBeGreaterThan(lit);
-    expect(lit).toBe(0.3);
-    expect(bright).toBe(0.85);
+    expect(lit).toBe(0.2);
+    expect(bright).toBe(0.4);
   });
 });
 

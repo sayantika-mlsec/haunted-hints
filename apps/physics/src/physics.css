@@ -25,12 +25,18 @@
   --hh-physics-circuit-background: #0f0b16;
   --hh-physics-wire: #8d80a8;
   --hh-physics-bulb-outline: #f5f0e8;
-  --hh-physics-bulb-glass-dark: #3d2f52;
+  --hh-physics-bulb-glass-dark: #2d2840;
   --hh-physics-bulb-glass-lit: #ffe9a8;
-  --hh-physics-bulb-glow: #ffd23f;
+  --hh-physics-bulb-glow: #ffc861;
   --hh-physics-bulb-outline-dim: #8a7aa3;
   --hh-physics-bulb-glass-off: #231a33;
-  --hh-physics-bulb-glow-lit: #ffb347;
+  --hh-physics-bulb-glow-lit: #ffc861;
+  --hh-physics-bulb-glass-outline: #a79bc0;
+  --hh-physics-bulb-highlight: #d9d0ea;
+  --hh-physics-bulb-filament: #ffb066;
+  --hh-physics-bulb-base: #a59a74;
+  --hh-physics-bulb-ridge: #6e6648;
+  --hh-physics-bulb-tip: #2a2418;
   --hh-physics-pill-background: #17112a;
   --hh-physics-pill-radius: 999px;
   --hh-physics-note-accent: #ff9a3c;
@@ -609,28 +615,47 @@
 /* Bulb */
 .hh-bulb__glass {
   fill: var(--hh-physics-bulb-glass-dark);
-  stroke: var(--hh-physics-bulb-outline);
+  stroke: var(--hh-physics-bulb-glass-outline);
   stroke-width: 0.1875rem;
   stroke-linejoin: round;
 }
-.hh-bulb--lit .hh-bulb__glass {
-  fill: var(--hh-physics-bulb-glass-lit);
+.hh-bulb__neck {
+  fill: var(--hh-physics-bulb-glass-dark);
+  stroke: var(--hh-physics-bulb-glass-outline);
+  stroke-width: 0.125rem;
+  stroke-linejoin: round;
+}
+.hh-bulb__highlight {
+  fill: none;
+  stroke: var(--hh-physics-bulb-highlight);
+  stroke-width: 0.1875rem;
+  stroke-linecap: round;
+}
+.hh-bulb__support {
+  fill: none;
+  stroke: var(--hh-physics-bulb-glass-outline);
+  stroke-width: 0.0625rem;
 }
 .hh-bulb--flicker .hh-bulb__glass {
   stroke-dasharray: 4 3;
 }
+/* The glow is a flat circle, hidden unless the bulb is lit (Requirement 101.3). */
 .hh-bulb__glow {
   fill: var(--hh-physics-bulb-glow);
   opacity: 0;
 }
 .hh-bulb--lit .hh-bulb__glow {
   fill: var(--hh-physics-bulb-glow-lit);
-  opacity: 0.3;
+  opacity: 0.2;
 }
 .hh-bulb--bright .hh-bulb__glow {
-  opacity: 0.85;
+  opacity: 0.4;
 }
 .hh-bulb--dark .hh-bulb__glass {
+  fill: var(--hh-physics-bulb-glass-off);
+  stroke: var(--hh-physics-bulb-outline-dim);
+}
+.hh-bulb--dark .hh-bulb__neck {
   fill: var(--hh-physics-bulb-glass-off);
   stroke: var(--hh-physics-bulb-outline-dim);
 }
@@ -644,8 +669,9 @@
 .hh-bulb__filament,
 .hh-bulb__filament-half {
   fill: none;
-  stroke: var(--hh-physics-bulb-outline);
+  stroke: var(--hh-physics-bulb-filament);
   stroke-width: 0.125rem;
+  stroke-linejoin: round;
 }
 .hh-bulb__ray {
   stroke: var(--hh-physics-bulb-outline);
@@ -658,12 +684,18 @@
   stroke-width: 0.25rem;
 }
 .hh-bulb__base {
-  fill: var(--hh-physics-bulb-glass-dark);
-  stroke: var(--hh-physics-bulb-outline);
-  stroke-width: 0.125rem;
-  stroke-dasharray: 5 2;
-  stroke-linejoin: round;
+  fill: var(--hh-physics-bulb-base);
+  stroke: none;
   rx: 0.125rem;
+}
+.hh-bulb__ridge {
+  fill: none;
+  stroke: var(--hh-physics-bulb-ridge);
+  stroke-width: 0.125rem;
+}
+.hh-bulb__tip {
+  fill: var(--hh-physics-bulb-tip);
+  stroke: none;
 }
 .hh-bulb__label {
   fill: var(--hh-physics-bulb-outline);

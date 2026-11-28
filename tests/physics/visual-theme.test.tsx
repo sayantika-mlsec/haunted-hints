@@ -173,9 +173,9 @@ describe("Bright glow is larger and stronger [fixture]", () => {
   }
 
   it("draws a larger glow circle for a bright bulb", () => {
-    // Glass radius 22: normal glow 22 + 6 = 28, bright glow 22 + 14 = 36.
-    expect(glowRadius("normal")).toBe(28);
-    expect(glowRadius("bright")).toBe(36);
+    // Requirement 101.3: lit glow radius 46, bright glow radius 56 (glass radius 30).
+    expect(glowRadius("normal")).toBe(46);
+    expect(glowRadius("bright")).toBe(56);
     expect(glowRadius("bright")).toBeGreaterThan(glowRadius("normal"));
   });
 });

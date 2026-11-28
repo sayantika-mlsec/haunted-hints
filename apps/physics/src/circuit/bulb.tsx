@@ -28,15 +28,28 @@ export function Bulb(props: {
   const className = "hh-bulb hh-bulb--" + model.state + (bright ? " hh-bulb--bright" : "");
   const labelText = model.label.kind === "text" ? model.label.text : t(KEYS.circuit.unknownMarker);
 
+  const neck = <path className="hh-bulb__neck" d={g.neck} />;
   const glass = <circle className="hh-bulb__glass" cx={g.cx} cy={g.cy} r={g.r} />;
+  const highlight = <path className="hh-bulb__highlight" d={g.highlight} />;
+  const supports = (
+    <>
+      <path className="hh-bulb__support" d={g.supports[0]} />
+      <path className="hh-bulb__support" d={g.supports[1]} />
+    </>
+  );
   const base = (
-    <rect
-      className="hh-bulb__base"
-      x={g.base.x}
-      y={g.base.y}
-      width={g.base.width}
-      height={g.base.height}
-    />
+    <>
+      <rect
+        className="hh-bulb__base"
+        x={g.base.x}
+        y={g.base.y}
+        width={g.base.width}
+        height={g.base.height}
+      />
+      <path className="hh-bulb__ridge" d={g.ridges[0]} />
+      <path className="hh-bulb__ridge" d={g.ridges[1]} />
+      <path className="hh-bulb__tip" d={g.tip} />
+    </>
   );
   const label = (
     <text className={"hh-bulb__label " + anchorClass(g.label)} x={g.label.x} y={g.label.y}>
@@ -75,7 +88,10 @@ export function Bulb(props: {
 
   return (
     <g className={className} aria-hidden="true">
+      {neck}
       {glass}
+      {highlight}
+      {supports}
       {middle}
       {base}
       {label}

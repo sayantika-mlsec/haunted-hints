@@ -17,7 +17,17 @@ export interface BulbGeometry {
   /** Radius of the glow circle for a bright bulb. Larger than glowR. */
   brightGlowR: number;
   base: { x: number; y: number; width: number; height: number };
-  /** Zigzag filament as one path. */
+  /** The short neck between the glass and the screw base, as one closed path. */
+  neck: string;
+  /** The highlight arc on the glass. */
+  highlight: string;
+  /** The two support wires from the base up to the filament ends. */
+  supports: [string, string];
+  /** The two ridges across the screw base. */
+  ridges: [string, string];
+  /** The dark tip under the screw base. */
+  tip: string;
+  /** Coiled filament as one path. */
   filament: string;
   /** The two halves of a broken filament. */
   filamentHalves: [string, string];
@@ -82,10 +92,18 @@ const BOTTOM = 250;
 const SERIES_TOP = 80;
 const PARALLEL_TOP = 64;
 const PARALLEL_BULB_Y = (PARALLEL_TOP + BOTTOM) / 2;
-const GLASS_R = 22;
+const GLASS_R = 30;
+/** Lit glow radius (Requirement 101.3). */
+const GLOW_R = 46;
+/** Bright glow radius (Requirement 101.3). */
+const BRIGHT_GLOW_R = 56;
+/** The screw base starts this far below the glass bottom, so a short neck fits between. */
+const NECK_LEN = 4;
 const AMMETER_R = 24;
 const BASE_W = 16;
 const BASE_H = 10;
+/** The dark tip is 4 units tall under the base. */
+const TIP_H = 4;
 /** Half the width of the battery body: the outer plates sit at 21 with a 3-unit stroke, so 22.5. */
 const BATTERY_HALF = 22.5;
 /** Plate offsets from the battery centre, with their half heights: long, short, long, short. */
@@ -117,26 +135,47 @@ function diagonalRays(cx: number, cy: number, near: number, far: number): RayGeo
 }
 
 function bulbAt(cx: number, cy: number, label: LabelSpot): BulbGeometry {
-  const left = cx - 8;
-  const right = cx + 8;
-  const low = cy + 8;
-  const high = cy - 4;
+  const left = cx - 12;
+  const right = cx + 12;
+  const low = cy + 4;
+  const high = cy - 6;
+  const baseTop = cy + GLASS_R + NECK_LEN;
+  const baseBottom = baseTop + BASE_H;
+  const neckTop = cy + GLASS_R - 3;
   return {
     cx,
     cy,
     r: GLASS_R,
-    glowR: GLASS_R + 6,
-    brightGlowR: GLASS_R + 14,
-    base: { x: cx - BASE_W / 2, y: cy + GLASS_R, width: BASE_W, height: BASE_H },
-    filament:
-      "M " + left + " " + low + " L " + (cx - 4) + " " + high + " L " + cx + " " + low +
-      " L " + (cx + 4) + " " + high + " L " + right + " " + low,
-    filamentHalves: [
-      "M " + left + " " + low + " L " + (cx - 4) + " " + high + " L " + (cx - 1) + " " + (cy + 4),
-      "M " + (cx + 1) + " " + (cy + 4) + " L " + (cx + 4) + " " + high + " L " + right + " " + low,
+    glowR: GLOW_R,
+    brightGlowR: BRIGHT_GLOW_R,
+    base: { x: cx - BASE_W / 2, y: baseTop, width: BASE_W, height: BASE_H },
+    neck:
+      "M " + (cx - 9) + " " + neckTop + " L " + (cx - 8) + " " + baseTop +
+      " L " + (cx + 8) + " " + baseTop + " L " + (cx + 9) + " " + neckTop + " Z",
+    highlight: "M " + (cx - 21) + " " + (cy - 6) + " A 22 22 0 0 1 " + (cx - 9) + " " + (cy - 20),
+    supports: [
+      "M " + left + " " + low + " L " + (cx - 5) + " " + neckTop,
+      "M " + right + " " + low + " L " + (cx + 5) + " " + neckTop,
     ],
-    rays: diagonalRays(cx, cy, 18, 26),
-    outerRays: diagonalRays(cx, cy, 30, 36),
+    ridges: [
+      "M " + (cx - BASE_W / 2) + " " + (baseTop + 3.5) + " L " + (cx + BASE_W / 2) + " " + (baseTop + 3.5),
+      "M " + (cx - BASE_W / 2) + " " + (baseTop + 7) + " L " + (cx + BASE_W / 2) + " " + (baseTop + 7),
+    ],
+    tip:
+      "M " + (cx - 4) + " " + baseBottom + " L " + (cx - 3) + " " + (baseBottom + TIP_H) +
+      " L " + (cx + 3) + " " + (baseBottom + TIP_H) + " L " + (cx + 4) + " " + baseBottom + " Z",
+    filament:
+      "M " + left + " " + low + " L " + (cx - 8) + " " + high + " L " + (cx - 4) + " " + low +
+      " L " + cx + " " + high + " L " + (cx + 4) + " " + low + " L " + (cx + 8) + " " + high +
+      " L " + right + " " + low,
+    filamentHalves: [
+      "M " + left + " " + low + " L " + (cx - 8) + " " + high + " L " + (cx - 4) + " " + low +
+        " L " + (cx - 2) + " " + (cy - 1),
+      "M " + (cx + 2) + " " + (cy - 1) + " L " + (cx + 4) + " " + low + " L " + (cx + 8) + " " + high +
+        " L " + right + " " + low,
+    ],
+    rays: diagonalRays(cx, cy, 22, 30),
+    outerRays: diagonalRays(cx, cy, 36, 42),
     label,
   };
 }
@@ -236,7 +275,7 @@ export function layoutFor(
   const bulbs = xs.map((x) =>
     parallel
       ? bulbAt(x, PARALLEL_BULB_Y, { x, y: PARALLEL_TOP - 20, anchor: "middle" })
-      : bulbAt(x, SERIES_TOP, { x, y: SERIES_TOP + 68, anchor: "middle" }),
+      : bulbAt(x, SERIES_TOP, { x, y: SERIES_TOP + 80, anchor: "middle" }),
   );
   return {
     width: WIDTH,
