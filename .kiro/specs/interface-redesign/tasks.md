@@ -1003,7 +1003,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 93.1-93.5, 46.8_
 
-  - [ ] 10.15 Gravestones
+  - [x] 10.15 Gravestones
     - Requirement 94. Change `skeleton/shell.css`: five tilted stone shapes (arched, cross, rounded, spire, jagged) filled `#0a0712` on Physics and `#0f0a1a` on Trade with a 1.5px outline `rgba(185,165,225,.28)`, each tilted by its own angle from -8 to 6 degrees; six to seven stones in the middle of the Physics strip and three at the right of the Trade strip. The letters RIP, if drawn, are paths and never a `<text>` element; if they cannot be read at stone size, leave them off and report (Requirement 94.4 says "MAY").
     - New test: stone count, outline and no text (Requirement 94.5).
     - Tests changed (Requirement 119.4): `tests/shell-svg.test.tsx`, "every expected image is found", only the stone image names.

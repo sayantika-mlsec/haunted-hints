@@ -318,10 +318,30 @@
   --hh-scene-tree-second: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Cpath d='M38 200L43 120L46 40L50 14L54 40L58 120L63 200Z' fill='%230f0a1a' stroke='%230f0a1a' stroke-width='2' stroke-linejoin='round'/%3E%3Cg fill='none' stroke='%230f0a1a' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M44 110L24 90L12 64M57 90L78 70L90 44' stroke-width='5'/%3E%3Cpath d='M24 90L8 94M46 50L32 34M54 40L66 24' stroke-width='3.5'/%3E%3Cpath d='M12 64L6 50M12 64L20 52M90 44L96 32M90 44L82 34M32 34L28 20M66 24L70 12' stroke-width='2.2'/%3E%3C/g%3E%3C/svg%3E");
   /* A percent position puts the point at p% of the image on p% of the strip, so the tree never leaves the strip. */
   --hh-scene-tree-x: 86%;
-  /* Gravestone A tilts left. R, I and P are drawn as stroked shapes, with no text element. */
-  --hh-scene-stone-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 70'%3E%3Cg transform='rotate(-9 28 66)'%3E%3Cpath d='M10 66L10 26Q10 8 28 8Q46 8 46 26L46 66Z' fill='%23544575'/%3E%3Cpath d='M14 66L14 26Q14 12 28 12' fill='none' stroke='%236a5a8c' stroke-width='2'/%3E%3Cg fill='none' stroke='%231a1423' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M15 34L15 22L19 22Q22 22 22 25.5Q22 29 19 29L15 29M19 29L22 34'/%3E%3Cpath d='M25 22L29 22M27 22L27 34M25 34L29 34'/%3E%3Cpath d='M32 34L32 22L36 22Q39 22 39 25.5Q39 29 36 29L32 29'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  /* Gravestone B tilts right, with moss at the foot. */
-  --hh-scene-stone-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 70'%3E%3Cg transform='rotate(11 28 66)'%3E%3Cpath d='M12 66L12 30Q12 12 28 12Q44 12 44 30L44 66Z' fill='%234a3d6b'/%3E%3Cpath d='M20 32L36 32M20 40L36 40' fill='none' stroke='%231a1423' stroke-width='3'/%3E%3Cpath d='M12 66L12 58Q18 54 24 60Q30 55 36 60Q40 56 44 58L44 66Z' fill='%23355a2c'/%3E%3C/g%3E%3C/svg%3E");
+  /* Gravestones (Requirement 94): flat shapes in a 60 x 80 box, each tilted about its foot (30, 76) by its own angle.
+     Fill #0a0712 (Physics) or #0f0a1a (Trade), outline 1.5 wide in rgb(185,165,225) at opacity .28. No text element: the letters RIP
+     would be about 8 units tall, so 8 / 80 x 5rem = 0.5rem (8px) at stone size, too small to read, so they are left off. */
+  /* Physics stones, tilts -8, -5, -2, 1, 4 and 6 degrees. */
+  --hh-scene-stone-arched: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-8 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 36Q14 14 30 14Q46 14 46 36L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-5 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M25 76L25 46L15 46L15 36L25 36L25 18L35 18L35 36L45 36L45 46L35 46L35 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-rounded: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-2 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 40Q14 28 22 28L38 28Q46 28 46 40L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-spire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(1 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 40L30 10L46 40L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-jagged: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(4 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 30L22 24L26 32L34 16L40 28L46 26L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-arched-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(6 30 76)' fill='%230a0712' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M16 76L16 42Q16 20 30 20Q44 20 44 42L44 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  /* Trade stones, fill #0f0a1a, tilts -6, 3 and 5 degrees. */
+  --hh-scene-stone-trade-arched: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(-6 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 36Q14 14 30 14Q46 14 46 36L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-trade-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(3 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M25 76L25 46L15 46L15 36L25 36L25 18L35 18L35 36L45 36L45 46L35 46L35 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-stone-trade-jagged: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Cg transform='rotate(5 30 76)' fill='%230f0a1a' stroke='rgb(185,165,225)' stroke-opacity='.28' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M14 76L14 30L22 24L26 32L34 16L40 28L46 26L46 76Z'/%3E%3C/g%3E%3C/svg%3E");
+  /* The stone layers, as lists so each app sets its own. Default (Trade): three stones at the right, 16%, 22% and 28% from the right edge.
+     Narrow windows show one stone. The Physics lists are set in .hh-scene--house below. */
+  --hh-scene-stones: var(--hh-scene-stone-trade-arched), var(--hh-scene-stone-trade-cross), var(--hh-scene-stone-trade-jagged);
+  --hh-scene-stones-repeat: no-repeat, no-repeat, no-repeat;
+  --hh-scene-stones-pos: right 16% bottom 0.5rem, right 22% bottom 0.25rem, right 28% bottom 0.5rem;
+  --hh-scene-stones-size: 3.75rem 5rem, 3.75rem 5rem, 3.75rem 5rem;
+  --hh-scene-stones-narrow: var(--hh-scene-stone-trade-arched);
+  --hh-scene-stones-narrow-repeat: no-repeat;
+  --hh-scene-stones-narrow-pos: right 6% bottom 0.5rem;
+  --hh-scene-stones-narrow-size: 3.5rem 4.667rem;
   --hh-scene-fence: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 70'%3E%3Cg fill='%2314101d'%3E%3Cpath d='M4 70L4 14L6.5 2L9 14L9 70Z'/%3E%3Cpath d='M22 70L22 14L24.5 2L27 14L27 70Z'/%3E%3Crect x='0' y='30' width='36' height='4'/%3E%3Crect x='0' y='52' width='36' height='4'/%3E%3C/g%3E%3C/svg%3E");
   /* Last in-flow child of the Shell, pinned to the bottom, full window width. */
   position: relative;
@@ -335,19 +355,15 @@
   height: 18.75rem;
   /* The ground band and the near hill are the last two layers, so they sit behind the stones, trees and fence. */
   background-image:
-    var(--hh-scene-stone-a),
-    var(--hh-scene-stone-b),
-    var(--hh-scene-stone-a),
+    var(--hh-scene-stones),
     var(--hh-scene-tree-left),
     var(--hh-scene-tree-second),
     var(--hh-scene-fence),
     var(--hh-scene-ground),
     var(--hh-scene-hill-near);
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-x, no-repeat, no-repeat;
+  background-repeat: var(--hh-scene-stones-repeat), no-repeat, no-repeat, repeat-x, no-repeat, no-repeat;
   background-position:
-    left 28% bottom 0.5rem,
-    left 46% bottom 0.25rem,
-    right 16% bottom 0.5rem,
+    var(--hh-scene-stones-pos),
     left 1% bottom 0,
     left var(--hh-scene-tree-x) bottom 0,
     left bottom,
@@ -355,9 +371,7 @@
     0 0;
   /* Trees: width is min(9rem, 28vw) and min(7.5rem, 24vw), height auto (the image is 1:2). At 1400px: 144px by 288px, and 120px by 240px, inside the 300px strip. At 360px: 28vw = 100.8px, 24vw = 86.4px. */
   background-size:
-    4rem 5rem,
-    3.5rem 4.5rem,
-    3rem 3.75rem,
+    var(--hh-scene-stones-size),
     min(9rem, 28vw) auto,
     min(7.5rem, 24vw) auto,
     2.25rem 4.375rem,
@@ -370,15 +384,15 @@
 @media (max-width: 40rem) {
   .hh-scene {
     background-image:
-      var(--hh-scene-stone-a),
+      var(--hh-scene-stones-narrow),
       var(--hh-scene-tree-left),
       var(--hh-scene-tree-second),
       var(--hh-scene-fence),
       var(--hh-scene-ground),
       var(--hh-scene-hill-near);
-    background-repeat: no-repeat, no-repeat, no-repeat, repeat-x, no-repeat, no-repeat;
+    background-repeat: var(--hh-scene-stones-narrow-repeat), no-repeat, no-repeat, repeat-x, no-repeat, no-repeat;
     background-position:
-      left 30% bottom 0.5rem,
+      var(--hh-scene-stones-narrow-pos),
       left 1% bottom 0,
       left var(--hh-scene-tree-x) bottom 0,
       left bottom,
@@ -386,7 +400,7 @@
       0 0;
     /* Trees: min(7rem, 30vw) and min(5rem, 22vw) wide, height auto. At 360px: 7rem = 112px is above 30vw = 108px, so 108px (216px tall); 5rem = 80px is above 22vw = 79.2px, so 79.2px (158.4px tall). */
     background-size:
-      3.5rem 4.375rem,
+      var(--hh-scene-stones-narrow-size),
       min(7rem, 30vw) auto,
       min(5rem, 22vw) auto,
       2.25rem 4.375rem,
@@ -444,6 +458,17 @@
   position: relative;
   /* Physics: the second tree stands at 70% across, beside the house. */
   --hh-scene-tree-x: 70%;
+  /* Physics: six stones in the middle, at 26%, 31%, 36%, 41%, 46% and 51% across. At 1400px a step is 5% of (1400 - 60) = 67px,
+     so the 60px stones nearly touch, and the last one ends near 51% x 1340 + 60 = 743px, left of the house at 796px.
+     Narrow windows show one stone (spire) at 30%, left of the house. */
+  --hh-scene-stones: var(--hh-scene-stone-arched), var(--hh-scene-stone-cross), var(--hh-scene-stone-rounded), var(--hh-scene-stone-spire), var(--hh-scene-stone-jagged), var(--hh-scene-stone-arched-b);
+  --hh-scene-stones-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  --hh-scene-stones-pos: left 26% bottom 0.5rem, left 31% bottom 0.25rem, left 36% bottom 0.5rem, left 41% bottom 0.25rem, left 46% bottom 0.5rem, left 51% bottom 0.25rem;
+  --hh-scene-stones-size: 3.75rem 5rem, 3.75rem 5rem, 3.75rem 5rem, 3.75rem 5rem, 3.75rem 5rem, 3.75rem 5rem;
+  --hh-scene-stones-narrow: var(--hh-scene-stone-spire);
+  --hh-scene-stones-narrow-repeat: no-repeat;
+  --hh-scene-stones-narrow-pos: left 30% bottom 0.5rem;
+  --hh-scene-stones-narrow-size: 3.5rem 4.667rem;
 }
 .hh-scene--house::before {
   content: "";
