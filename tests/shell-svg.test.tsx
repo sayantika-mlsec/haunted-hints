@@ -61,7 +61,7 @@ describe("Shell data images are well-formed XML", () => {
       "--hh-scene-hill-near",
       "--hh-scene-ground",
       "--hh-scene-mist-2",
-      ".hh-scene--house::before",
+      "--hh-scene-house",
     ];
     for (const e of expected) {
       expect(

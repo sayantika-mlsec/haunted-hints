@@ -1692,6 +1692,18 @@
         "chatSessionId": "sess_d4d6fd58-c678-4dd4-ae12-a4725b2d8221",
         "timestamp": 1795880240694
       }
+    ],
+    "10.18 Haunted house, Physics only": [
+      {
+        "executionId": "c56a6552-23fd-49e7-a52c-26146f845282",
+        "chatSessionId": "sess_7c562406-a422-4d29-9368-02148cc3ddab",
+        "timestamp": 1795880338425
+      },
+      {
+        "executionId": "c56a6552-23fd-49e7-a52c-26146f845282",
+        "chatSessionId": "sess_7c562406-a422-4d29-9368-02148cc3ddab",
+        "timestamp": 1795880681826
+      }
     ]
   }
 }

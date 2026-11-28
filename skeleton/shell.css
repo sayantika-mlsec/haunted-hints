@@ -369,8 +369,9 @@
          At 360px: stone 285.8px to 341.8px, fence 100.8px to 208.8px (w = 108). At 640px: stone 549.0px to 605.0px, fence 179.2px to 371.2px (w = 192). Both clear of the stone.
        Physics (one stone at left 30%): the stone ends at 0.3 x (W - 56) + 56 and the fence starts at 0.8 x (W - w).
          At 360px: stone 91.2px to 147.2px, fence 201.6px to 309.6px. At 640px: stone 175.2px to 231.2px, fence 358.4px to 550.4px. Both clear of the stone.
-     The Physics house is drawn above the strip, so where the fence meets the house it passes behind it. Wide: the house spans 74vw - 15rem to 74vw.
-       At 1400px the fence (630px to 882px) meets the house (796px to 1036px) from 796px to 882px. At 1024px the fence (461px to 645px) meets the house (518px to 758px) from 518px to 645px. */
+     The Physics house (Requirement 97) starts at 76.3889vw and is min(18.0556vw, 15.875rem) wide, so it does not meet the fence or the 67vw pumpkin.
+       At 1400px the house box is 1069.4px to 1322.2px, the fence ends at 882px and the pumpkin box (67vw - 1.75rem, 3.5rem wide) ends at 966px.
+       At 1024px the house box is 782.2px to 967.1px, the fence ends at 645.1px and the pumpkin box ends at 714.1px. */
   --hh-scene-fence: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 70'%3E%3Cg fill='%2307050c'%3E%3Crect x='0' y='30' width='240' height='4'/%3E%3Crect x='0' y='52' width='240' height='4'/%3E%3Cpath d='M16 70L16 14L18 8L20 14L20 70Z'/%3E%3Cpath d='M28.75 70L28.75 22L30.75 16L32.75 22L32.75 70Z'/%3E%3Cpath d='M41.5 70L41.5 14L43.5 8L45.5 14L45.5 70Z'/%3E%3Cpath d='M54.25 70L54.25 22L56.25 16L58.25 22L58.25 70Z'/%3E%3Cpath d='M67 70L67 14L69 8L71 14L71 70Z'/%3E%3Cpath d='M79.75 70L79.75 22L81.75 16L83.75 22L83.75 70Z'/%3E%3Cpath d='M92.5 70L92.5 14L94.5 8L96.5 14L96.5 70Z'/%3E%3Cpath d='M105.25 70L105.25 22L107.25 16L109.25 22L109.25 70Z'/%3E%3Cpath d='M118 70L118 14L120 8L122 14L122 70Z'/%3E%3Cpath d='M130.75 70L130.75 22L132.75 16L134.75 22L134.75 70Z'/%3E%3Cpath d='M143.5 70L143.5 14L145.5 8L147.5 14L147.5 70Z'/%3E%3Cpath d='M156.25 70L156.25 22L158.25 16L160.25 22L160.25 70Z'/%3E%3Cpath d='M169 70L169 14L171 8L173 14L173 70Z'/%3E%3Cpath d='M181.75 70L181.75 22L183.75 16L185.75 22L185.75 70Z'/%3E%3Cpath d='M194.5 70L194.5 14L196.5 8L198.5 14L198.5 70Z'/%3E%3Cpath d='M207.25 70L207.25 22L209.25 16L211.25 22L211.25 70Z'/%3E%3Cpath d='M220 70L220 14L222 8L224 14L224 70Z'/%3E%3Crect x='0' y='24' width='12' height='46'/%3E%3Crect x='228' y='24' width='12' height='46'/%3E%3Ccircle cx='6' cy='18' r='6'/%3E%3Ccircle cx='234' cy='18' r='6'/%3E%3C/g%3E%3C/svg%3E");
   --hh-scene-fence-x: 45vw;
   /* Pumpkin layers (Requirement 96), as lists so each app sets its own, in the same units as the stones and the fence.
@@ -502,27 +503,39 @@
   --hh-scene-pumpkins-narrow: var(--hh-scene-pumpkin);
   --hh-scene-pumpkins-narrow-pos: left 6% bottom 1.5rem;
   --hh-scene-pumpkins-narrow-size: 3.5rem 3.5rem;
+  /* Physics house (Requirement 97), fill #0e0918, tilted 1.2 degrees to the left about (1220, 208). Main block, roof, tower with spire and cross,
+     side wing with gable, chimney. Five lit windows #ffb347 with a soft glow (the one right of the dark window is dimmer, opacity .75),
+     one dark window #1c1428, bars in #0e0918, and an arched door. No text. Only the Physics strip holds this property, so the Trade strip draws no house. */
+  --hh-scene-house: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1100 -7 260 221'%3E%3Cdefs%3E%3Cfilter id='g' x='-100%25' y='-100%25' width='300%25' height='300%25'%3E%3CfeGaussianBlur stdDeviation='2.5' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg transform='rotate(-1.2 1220 208)'%3E%3Cg fill='%230e0918'%3E%3Crect x='1120' y='122' width='172' height='86'/%3E%3Cpath d='M1108 124L1206 60L1304 124Z'/%3E%3Crect x='1128' y='72' width='44' height='136'/%3E%3Cpath d='M1120 74L1150 8L1180 74Z'/%3E%3Crect x='1290' y='150' width='54' height='58'/%3E%3Cpath d='M1283 152L1317 118L1351 152Z'/%3E%3Crect x='1252' y='70' width='13' height='34'/%3E%3C/g%3E%3Cpath d='M1150 8V-6M1144 -2H1156' stroke='%230e0918' stroke-width='2.5' fill='none'/%3E%3Cg fill='%23ffb347' filter='url(%23g)'%3E%3Cpath d='M1143 102v-14a7 7 0 0 1 14 0v14Z'/%3E%3Crect x='1144' y='128' width='12' height='16'/%3E%3Crect x='1186' y='138' width='17' height='24'/%3E%3Crect x='1258' y='138' width='17' height='24' opacity='.75'/%3E%3Crect x='1306' y='166' width='15' height='19'/%3E%3C/g%3E%3Crect x='1222' y='138' width='17' height='24' fill='%231c1428'/%3E%3Cpath d='M1150 128V144M1144 136H1156M1194 140V162M1186 150H1203M1266 140V162M1258 150H1275M1313 166V185' stroke='%230e0918' stroke-width='2' fill='none'/%3E%3Cpath d='M1218 140L1226 136M1222 158L1240 152' stroke='%232a2140' stroke-width='2' fill='none'/%3E%3Cpath d='M1199 208V186a12 12 0 0 1 24 0V208Z' fill='%231c1428' stroke='%23ffb347' stroke-opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
 }
 .hh-scene--house::before {
   content: "";
   position: absolute;
-  inset-inline-end: 26%;
-  bottom: 0.5rem;
-  width: 15rem;
-  height: 14rem;
+  /* Requirement 97. Wide windows, in the units of the stones, fence and pumpkins: left is a percent across the strip (the strip is 100vw wide),
+     width is a percent of the strip capped in rem, bottom is rem from the strip bottom.
+     The image is the mockup house (1440 x 300 drawing), cropped to x 1100 to 1360 and y -7 to 214: 260 x 221 units, so the ratio is 260 / 221.
+     Hand-worked: left 1100 / 1440 = 76.3889%. Width 260 / 1440 = 18.0556%. The visible house runs from x 1108 (roof left) to x 1351 (gable right),
+     which is 1108 / 1440 = 76.9% to 1351 / 1440 = 93.8%, so "about 77% to 94%".
+     Height = width x 221 / 260. The strip is 300px, bottom 5.25rem = 84px, so the room above the house is 300 - 84 = 216px, so the width
+     may not pass 216 x 260 / 221 = 254.1px, and the cap is 15.875rem = 254px. At 1400px: 18.0556% = 252.8px, under the cap, height 214.9px, top at 298.9px.
+     The house is drawn above the near hill and the stones, and under the pumpkins (the ::after layer comes later). */
+  left: 76.3889%;
+  bottom: 5.25rem;
+  width: min(18.0556%, 15.875rem);
+  aspect-ratio: 260 / 221;
   pointer-events: none;
   background-repeat: no-repeat;
   background-position: center bottom;
-  background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 140'%3E%3Cg fill='%2314101d'%3E%3Crect x='20' y='60' width='110' height='80'/%3E%3Cpath d='M10 62L75 14L140 62Z'/%3E%3Crect x='104' y='20' width='14' height='34'/%3E%3Cpath d='M60 14L75 0L90 14Z'/%3E%3C/g%3E%3Cg fill='%23ffcf5a' fill-opacity='0.3'%3E%3Crect x='28' y='70' width='24' height='30'/%3E%3Crect x='98' y='70' width='24' height='30'/%3E%3Crect x='63' y='36' width='24' height='26'/%3E%3Crect x='28' y='104' width='24' height='28'/%3E%3C/g%3E%3Cg fill='%23ffcf5a'%3E%3Crect x='32' y='74' width='16' height='22'/%3E%3Crect x='102' y='74' width='16' height='22'/%3E%3Crect x='67' y='40' width='16' height='18'/%3E%3Crect x='32' y='108' width='16' height='20'/%3E%3C/g%3E%3Cpath d='M64 140L64 112Q75 100 86 112L86 140Z' fill='%23332747'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-image: var(--hh-scene-house);
 }
 
-/* Narrow windows: a smaller house (9rem = 144px) that stays inside 360px. It comes after the house rule so it wins. */
+/* Narrow windows: a smaller house (9rem = 144px, 144 x 221 / 260 = 122.4px tall) that stays inside 360px, 2% from the right edge. It comes after the house rule so it wins. */
 @media (max-width: 40rem) {
   .hh-scene--house::before {
-    inset-inline-end: 2%;
+    left: auto;
+    right: 2%;
     width: 9rem;
-    height: 8.4rem;
   }
 }
 

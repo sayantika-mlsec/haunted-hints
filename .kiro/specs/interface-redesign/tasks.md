@@ -1031,7 +1031,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 96.1-96.7_
 
-  - [ ] 10.18 Haunted house, Physics only
+  - [x] 10.18 Haunted house, Physics only
     - Requirement 97. Change `skeleton/shell.css`: the house at about 77% to 94% across, tilted 1.2 degrees to the left, in `#0e0918`, with a main block, roof, tall tower with spire and cross, side wing with gable, chimney, five windows `#ffb347` with a soft glow (one dimmer), one dark window, window bars in the house colour and an arched door. The Trade_App draws no house.
     - New test: the Physics image has the windows, the Trade image has none (Requirement 97.6).
     - Tests changed (Requirement 119.4): `tests/shell-svg.test.tsx`, "every expected image is found", only the house image name.
