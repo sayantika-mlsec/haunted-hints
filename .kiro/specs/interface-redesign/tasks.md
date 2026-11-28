@@ -1021,7 +1021,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 95.1-95.4_
 
-  - [ ] 10.17 Glowing scene pumpkins (Q4 = A)
+  - [x] 10.17 Glowing scene pumpkins (Q4 = A)
     - Requirement 96, overrides Requirement 13.4 and 46.5. Draw the scene pumpkin with its own mockup drawing (two outer lobes `#d9641a`, body gradient `#ffa64d` to `#d9641a`, ribs `#9c400c`, stem `#4d6b2a`, face `#ffe27a` with a soft glow, orange ground glow) as `--hh-scene-pumpkin` in `skeleton/shell.css`. This second pumpkin drawing is the one exception to Requirement 3 criterion 2; the user approved it and Requirement 3 criterion 2 now names it. The header pumpkin keeps `hh-pumpkin`.
     - Four pumpkins at about 36%, 40%, 67% and 97% on Trade, two at about 41% and 67% on Physics, each 1.5 to 2.75 times the header pumpkin. The pumpkin gradients are inside a Scene_Strip image, which Requirement 47.1 allows.
     - New test: pumpkin count for each app (Requirement 96.7).

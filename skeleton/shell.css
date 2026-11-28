@@ -309,8 +309,13 @@
 /* Scene strip: static scenery on one empty element, 18.75rem tall, at the bottom edge. */
 /* SVG data images with no text element. Soft glows are allowed here (Requirement 47.1). */
 .hh-scene {
-  /* Glowing pumpkin: a soft orange halo behind the body, and a lit yellow face. */
-  --hh-scene-pumpkin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0.45' stop-color='%23ffb347' stop-opacity='0.55'/%3E%3Cstop offset='1' stop-color='%23ffb347' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='54' r='46' fill='url(%23g)'/%3E%3Cpath d='M46 22Q46 10 56 6L60 12Q54 16 54 22Z' fill='%23558b2f'/%3E%3Cellipse cx='30' cy='58' rx='24' ry='32' fill='%23e8791a'/%3E%3Cellipse cx='70' cy='58' rx='24' ry='32' fill='%23e8791a'/%3E%3Cellipse cx='50' cy='58' rx='20' ry='34' fill='%23ff9a3c'/%3E%3Cpath d='M36 48L44 58L28 58ZM64 48L72 58L56 58ZM34 72Q50 86 66 72L60 68L50 76L40 68Z' fill='%23ffd45a'/%3E%3C/svg%3E");
+  /* Glowing pumpkin (Requirement 96), the mockup drawing in a 100 x 100 box. It is the mockup pumpkin at scale 1.4:
+     two outer lobes #d9641a, a body in a radial gradient from #ffa64d to #d9641a, ribs #9c400c, a stem #4d6b2a,
+     a carved face #ffe27a with a soft blur glow, and an orange radial glow on the ground (ellipse at y 92) and around the body (circle, radius 47.6).
+     Hand-worked: body ry 13.5 x 1.4 = 18.9, lobes rx 11 x 1.4 = 15.4, lobe centres 9 x 1.4 = 12.6 either side of x 50, body centre y 92 - 13 x 1.4 = 73.8.
+     The visible pumpkin is 2 x (12.6 + 15.4) = 56 units wide, so 0.56 of the box. The box is the size measured against the header pumpkin (see the lists below).
+     It holds no text and no percent sign, and the face glow filter uses user-space units. */
+  --hh-scene-pumpkin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23ff9a3c' stop-opacity='.45'/%3E%3Cstop offset='1' stop-color='%23ff9a3c' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b' cx='.4' cy='.35'%3E%3Cstop offset='0' stop-color='%23ffa64d'/%3E%3Cstop offset='1' stop-color='%23d9641a'/%3E%3C/radialGradient%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='20' y='50' width='60' height='40'%3E%3CfeGaussianBlur stdDeviation='1.5' result='k'/%3E%3CfeMerge%3E%3CfeMergeNode in='k'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='50' cy='92' rx='50' ry='11' fill='url(%23h)'/%3E%3Ccircle cx='50' cy='73.8' r='47.6' fill='url(%23h)' opacity='.7'/%3E%3Cpath d='M50 57Q52.8 45.8 59.8 43' stroke='%234d6b2a' stroke-width='5.6' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='37.4' cy='73.8' rx='15.4' ry='17.5' fill='%23d9641a'/%3E%3Cellipse cx='62.6' cy='73.8' rx='15.4' ry='17.5' fill='%23d9641a'/%3E%3Cellipse cx='50' cy='73.8' rx='14' ry='18.9' fill='url(%23b)'/%3E%3Cpath d='M37.4 57Q31.8 73.8 37.4 90.6M62.6 57Q68.2 73.8 62.6 90.6' stroke='%239c400c' stroke-width='1.68' fill='none'/%3E%3Cg fill='%23ffe27a' filter='url(%23f)'%3E%3Cpath d='M34.6 71L43 62.6L45.8 72.4ZM65.4 71L57 62.6L54.2 72.4ZM47.9 75.2L50 71L52.1 75.2Z'/%3E%3Cpath d='M33.2 78Q50 92 66.8 78L61.2 80.8L58.4 78.7L54.2 82.9L50 80.1L45.8 82.9L41.6 78.7L38.8 80.8Z'/%3E%3C/g%3E%3C/svg%3E");
   /* Dead trees (Requirement 93): flat shapes, thick trunk, branches thinning to twigs, round line ends. */
   /* Left tree #07050c: the large one at the left edge. */
   --hh-scene-tree-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Cpath d='M30 200L38 130L42 70L46 14L52 14L56 70L62 130L70 200Z' fill='%2307050c' stroke='%2307050c' stroke-width='2' stroke-linejoin='round'/%3E%3Cg fill='none' stroke='%2307050c' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 120L20 96L8 70M58 100L82 78L92 50' stroke-width='6'/%3E%3Cpath d='M20 96L6 100M44 60L28 40M56 50L70 30' stroke-width='4'/%3E%3Cpath d='M8 70L2 56M8 70L16 58M92 50L98 38M92 50L84 40M28 40L24 24M70 30L74 16' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E");
@@ -368,6 +373,21 @@
        At 1400px the fence (630px to 882px) meets the house (796px to 1036px) from 796px to 882px. At 1024px the fence (461px to 645px) meets the house (518px to 758px) from 518px to 645px. */
   --hh-scene-fence: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 70'%3E%3Cg fill='%2307050c'%3E%3Crect x='0' y='30' width='240' height='4'/%3E%3Crect x='0' y='52' width='240' height='4'/%3E%3Cpath d='M16 70L16 14L18 8L20 14L20 70Z'/%3E%3Cpath d='M28.75 70L28.75 22L30.75 16L32.75 22L32.75 70Z'/%3E%3Cpath d='M41.5 70L41.5 14L43.5 8L45.5 14L45.5 70Z'/%3E%3Cpath d='M54.25 70L54.25 22L56.25 16L58.25 22L58.25 70Z'/%3E%3Cpath d='M67 70L67 14L69 8L71 14L71 70Z'/%3E%3Cpath d='M79.75 70L79.75 22L81.75 16L83.75 22L83.75 70Z'/%3E%3Cpath d='M92.5 70L92.5 14L94.5 8L96.5 14L96.5 70Z'/%3E%3Cpath d='M105.25 70L105.25 22L107.25 16L109.25 22L109.25 70Z'/%3E%3Cpath d='M118 70L118 14L120 8L122 14L122 70Z'/%3E%3Cpath d='M130.75 70L130.75 22L132.75 16L134.75 22L134.75 70Z'/%3E%3Cpath d='M143.5 70L143.5 14L145.5 8L147.5 14L147.5 70Z'/%3E%3Cpath d='M156.25 70L156.25 22L158.25 16L160.25 22L160.25 70Z'/%3E%3Cpath d='M169 70L169 14L171 8L173 14L173 70Z'/%3E%3Cpath d='M181.75 70L181.75 22L183.75 16L185.75 22L185.75 70Z'/%3E%3Cpath d='M194.5 70L194.5 14L196.5 8L198.5 14L198.5 70Z'/%3E%3Cpath d='M207.25 70L207.25 22L209.25 16L211.25 22L211.25 70Z'/%3E%3Cpath d='M220 70L220 14L222 8L224 14L224 70Z'/%3E%3Crect x='0' y='24' width='12' height='46'/%3E%3Crect x='228' y='24' width='12' height='46'/%3E%3Ccircle cx='6' cy='18' r='6'/%3E%3Ccircle cx='234' cy='18' r='6'/%3E%3C/g%3E%3C/svg%3E");
   --hh-scene-fence-x: 45vw;
+  /* Pumpkin layers (Requirement 96), as lists so each app sets its own, in the same units as the stones and the fence.
+     Wide: the centre of each pumpkin is at P vw, so the left edge is calc(P vw - half the box). The strip is 100vw wide, so P vw is P percent across.
+     Sizes are rem, like the fence and tree sizes, so the ratio to the header pumpkin (2.25rem = 36px) does not change with the window.
+     Hand-worked Trade (box, multiple of 2.25rem, centre at 1440px): 5rem = 2.22x at 36vw (518px), 3.5rem = 1.56x at 40vw (576px),
+       4.25rem = 1.89x at 67vw (965px), 3.75rem = 1.67x at 97vw (1397px, right edge 1397 + 30 = 1427px). All between 1.5x and 2.75x.
+     The ground ellipse is at 92 of 100 in the image, so its centre is 0.08 x box above the box bottom. The ground band is 1.5rem tall (24px), so the
+       pumpkin foot sits on its top edge: bottom = 1.5rem for the first two, 1.65rem and 1.8rem for the others (the mockup feet are 30, 28, 32 and 34px up).
+     Trade: four pumpkins. The Physics lists (two pumpkins) are set in .hh-scene--house below.
+     Narrow windows (40rem and below): Trade shows two, at left 13% and 62% of (W - w), see the narrow block for ::after. */
+  --hh-scene-pumpkins: var(--hh-scene-pumpkin), var(--hh-scene-pumpkin), var(--hh-scene-pumpkin), var(--hh-scene-pumpkin);
+  --hh-scene-pumpkins-pos: left calc(36vw - 2.5rem) bottom 1.5rem, left calc(40vw - 1.75rem) bottom 1.5rem, left calc(67vw - 2.125rem) bottom 1.65rem, left calc(97vw - 1.875rem) bottom 1.8rem;
+  --hh-scene-pumpkins-size: 5rem 5rem, 3.5rem 3.5rem, 4.25rem 4.25rem, 3.75rem 3.75rem;
+  --hh-scene-pumpkins-narrow: var(--hh-scene-pumpkin), var(--hh-scene-pumpkin);
+  --hh-scene-pumpkins-narrow-pos: left 13% bottom 1.5rem, left 62% bottom 1.5rem;
+  --hh-scene-pumpkins-narrow-size: 4rem 4rem, 3.5rem 3.5rem;
   /* Last in-flow child of the Shell, pinned to the bottom, full window width. */
   position: relative;
   z-index: 0;
@@ -405,7 +425,7 @@
 }
 
 /* Narrow windows: a shorter image list, so nothing is cut off at 360px. */
-/* 360px: left tree 7rem (112px) at 2%, stone 3.5rem at 30%, pumpkin 3rem at 50%, pumpkin 4rem at 4% from the right, right tree 5rem (80px) at 1% from the right, all inside 360px. */
+/* Narrow lists hold one stone, the trees and the fence. The pumpkins are their own layer (see .hh-scene::after below). */
 @media (max-width: 40rem) {
   .hh-scene {
     background-image:
@@ -435,45 +455,25 @@
 }
 
 /* Pumpkins: their own layer above the house, so the house never hides them. */
-/* Wide: the house spans from 26% + 15rem to 26% from the right edge. Pumpkins stay left of it (left 14% and 14% + 5rem, left 1%) or right of it (right 4%, and 4% + 5.75rem). At 641px the house starts 234px from the left and the left pumpkins end at 222px. */
+/* The lists are set per app in .hh-scene (Trade, four pumpkins) and .hh-scene--house (Physics, two pumpkins). */
 .hh-scene::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-repeat: no-repeat;
-  background-image:
-    var(--hh-scene-pumpkin),
-    var(--hh-scene-pumpkin),
-    var(--hh-scene-pumpkin),
-    var(--hh-scene-pumpkin),
-    var(--hh-scene-pumpkin);
-  background-position:
-    left 14% bottom 0.5rem,
-    left 1% bottom 0.25rem,
-    right 4% bottom 0.5rem,
-    right calc(4% + 5.75rem) bottom 0.25rem,
-    left calc(14% + 5rem) bottom 0.25rem;
-  background-size:
-    4.5rem 4.5rem,
-    3.5rem 3.5rem,
-    5.5rem 5.5rem,
-    3rem 3rem,
-    3.25rem 3.25rem;
+  background-image: var(--hh-scene-pumpkins);
+  background-position: var(--hh-scene-pumpkins-pos);
+  background-size: var(--hh-scene-pumpkins-size);
 }
 
-/* Narrow: the house is 9rem wide at 2% from the right, so it starts 209px from the left at 360px. Pumpkin 4rem at left 13% (47px to 111px) and 3rem at left 42% (151px to 199px) stay clear of it. */
+/* Narrow: a percent position is a share of (W - w). At 360px, Trade: 4rem at 13% is 38px to 102px, 3.5rem at 62% is 188px to 244px, clear of the stone at 286px.
+   Physics: one 3.5rem pumpkin at 6% is 18px to 74px, clear of the stone at 91px and of the house, which starts at 209px (9rem wide at 2% from the right). */
 @media (max-width: 40rem) {
   .hh-scene::after {
-    background-image:
-      var(--hh-scene-pumpkin),
-      var(--hh-scene-pumpkin);
-    background-position:
-      left 13% bottom 0.5rem,
-      left 42% bottom 0.25rem;
-    background-size:
-      4rem 4rem,
-      3rem 3rem;
+    background-image: var(--hh-scene-pumpkins-narrow);
+    background-position: var(--hh-scene-pumpkins-narrow-pos);
+    background-size: var(--hh-scene-pumpkins-narrow-size);
   }
 }
 
@@ -494,6 +494,14 @@
   --hh-scene-stones-narrow-repeat: no-repeat;
   --hh-scene-stones-narrow-pos: left 30% bottom 0.5rem;
   --hh-scene-stones-narrow-size: 3.5rem 4.667rem;
+  /* Physics: two pumpkins, at 41vw (box 4.5rem = 2.0x the header pumpkin, centre 590px at 1440px) and 67vw (box 3.5rem = 1.56x, centre 965px).
+     Narrow windows show one, 3.5rem at left 6%. */
+  --hh-scene-pumpkins: var(--hh-scene-pumpkin), var(--hh-scene-pumpkin);
+  --hh-scene-pumpkins-pos: left calc(41vw - 2.25rem) bottom 1.5rem, left calc(67vw - 1.75rem) bottom 1.7rem;
+  --hh-scene-pumpkins-size: 4.5rem 4.5rem, 3.5rem 3.5rem;
+  --hh-scene-pumpkins-narrow: var(--hh-scene-pumpkin);
+  --hh-scene-pumpkins-narrow-pos: left 6% bottom 1.5rem;
+  --hh-scene-pumpkins-narrow-size: 3.5rem 3.5rem;
 }
 .hh-scene--house::before {
   content: "";
