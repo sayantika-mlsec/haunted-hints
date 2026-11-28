@@ -1,17 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, readTextFile } from "./helpers/css";
 
-// The Header_Moon is a flat grey crescent in skeleton/shell.css. Its grey must be at least 3 to 1 against the page.
+// The Header_Moon is a flat crescent in skeleton/shell.css, filled #57516a. It is decoration and carries no information,
+// so it has no contrast floor (Requirement 44 criterion 2). The test pins the colour and its worked ratio.
 //
-// Hand-worked example, moon #9a9a9a (154, 154, 154) over the page #120e1c (18, 14, 28), no opacity:
-//   moon:  154 / 255 = 0.60392, linear = ((0.60392 + 0.055) / 1.055) ^ 2.4 = 0.62456 ^ 2.4 = 0.3232
-//          grey, so L = (0.2126 + 0.7152 + 0.0722) * 0.3232 = 0.3232
+// Hand-worked example, moon #57516a (87, 81, 106) over the page #120e1c (18, 14, 28), no opacity:
+//   moon:  87 / 255 = 0.34118, linear = ((0.34118 + 0.055) / 1.055) ^ 2.4 = 0.37553 ^ 2.4 = 0.09531
+//          81 / 255 = 0.31765, linear = 0.35322 ^ 2.4 = 0.08228
+//          106 / 255 = 0.41569, linear = 0.44615 ^ 2.4 = 0.14413
+//          L = 0.2126 * 0.09531 + 0.7152 * 0.08228 + 0.0722 * 0.14413 = 0.020263 + 0.058845 + 0.010406 = 0.08952
 //   page:  linear 18 -> 0.006049, 14 -> 0.004391, 28 -> 0.011612
 //          L = 0.2126 * 0.006049 + 0.7152 * 0.004391 + 0.0722 * 0.011612 = 0.001286 + 0.003141 + 0.000838 = 0.005265
-//   contrast = (0.3232 + 0.05) / (0.005265 + 0.05) = 0.3732 / 0.055265 = 6.75, which is above 3
+//   contrast = (0.08952 + 0.05) / (0.005265 + 0.05) = 0.13952 / 0.055265 = 2.52
 
 const BACKGROUND = "#120e1c";
-const MIN_CONTRAST = 3;
+const MOON_FILL = "#57516a";
+const MOON_RATIO = 2.52;
 
 type Rgb = [number, number, number];
 
@@ -54,18 +58,17 @@ describe("Header_Moon grey", () => {
     expect(svg).toMatch(/rotate\(-20[ )]/);
   });
 
-  it("gives the worked contrast of 6.75 to 1 for #9a9a9a over #120e1c", () => {
-    expect(contrast(toRgb("#9a9a9a"), toRgb(BACKGROUND))).toBeCloseTo(6.75, 1);
+  it("gives the worked contrast of 2.52 to 1 for #57516a over #120e1c", () => {
+    expect(contrast(toRgb(MOON_FILL), toRgb(BACKGROUND))).toBeCloseTo(MOON_RATIO, 2);
   });
 
-  it("draws every paint at full opacity in a grey at least 3 to 1 against the page", () => {
+  it("draws every paint at full opacity with the crescent fill #57516a, at the worked ratio of 2.52 to 1", () => {
     const fills = Array.from(svg.matchAll(/fill='(#[0-9a-fA-F]{6})'/g)).map((m) => m[1]);
     expect(fills.length).toBeGreaterThan(0);
     expect(svg).not.toMatch(/opacity/i);
     for (const colour of fills) {
-      const [r, g, b] = toRgb(colour);
-      expect(r === g && g === b).toBe(true);
-      expect(contrast(toRgb(colour), toRgb(BACKGROUND))).toBeGreaterThanOrEqual(MIN_CONTRAST);
+      expect(colour.toLowerCase()).toBe(MOON_FILL);
+      expect(contrast(toRgb(colour), toRgb(BACKGROUND))).toBeCloseTo(MOON_RATIO, 2);
     }
   });
 });

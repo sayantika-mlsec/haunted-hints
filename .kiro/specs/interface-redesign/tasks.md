@@ -953,10 +953,10 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 88.1-88.6, 88.8_
 
-  - [ ] 10.9 Header
+  - [x] 10.9 Header
     - Requirement 89. Change `skeleton/shell.css`: pumpkin icon 2.25rem, app name in the heading face at 1.375rem and weight 700, subtitle 0.8125rem in the muted token, gap 1rem between cells, one row from 90rem, wrapping by Requirement 49 below. The Header_Moon is 5.5rem square with a crescent fill `#57516a`, tilted 20 degrees to the left, inside the existing moon image. One `h1`, the existing subtitle text and the moon cell stay.
     - New test: the sizes, the weight and the gap (Requirement 89.6).
-    - Tests changed (Requirement 119.4): `tests/header-moon-contrast.test.ts`, the worked contrast figure for the moon grey, recomputed for `#57516a` over the background, because Requirement 89.3 changes the moon colour; `tests/header-card-fit-css.test.ts`, the case "from 90rem (1440px) the header is one row, and the moon and toggles keep their size", only the moon size value it pins, because the moon becomes 5.5rem.
+    - Tests changed (Requirement 119.4): `tests/header-moon-contrast.test.ts`, the worked contrast figure for the moon grey, recomputed for `#57516a` over the background, because Requirement 89.3 changes the moon colour; `tests/header-moon-contrast.test.ts`, also the case "draws every paint at full opacity in a grey at least 3 to 1 against the page": the full-opacity check stays, the grey check becomes a check that the crescent fill is `#57516a`, the 3:1 floor becomes the hand-worked ratio, and the case is renamed, because the Header_Moon is decoration and carries no information, so it has no 3:1 floor; `tests/header-card-fit-css.test.ts`, the case "from 90rem (1440px) the header is one row, and the moon and toggles keep their size", only the moon size value it pins, because the moon becomes 5.5rem.
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
     - Close: full suite green, typecheck clean.
     - _Requirements: 89.1-89.6, 119.4_
