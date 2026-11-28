@@ -29,21 +29,3 @@ describe("narrow-screen tab bar corner (Requirement 79)", () => {
     expect(body).not.toMatch(/\border\s*:|-reverse/);
   });
 });
-
-describe("narrow-screen Trade footer alignment (Requirement 79)", () => {
-  it("resets the auto start margin only inside a max-width 40rem media query", () => {
-    // Hand-worked: below 40rem the three footer paragraphs wrap, one per row.
-    // `margin-inline-start: auto` on the last one pushes it to the right edge of its own row.
-    // Setting it to 0 in the narrow block puts it at the left edge, like the other lines.
-    const media = css.indexOf("@media (max-width: 40rem) {");
-    expect(media).toBeGreaterThanOrEqual(0);
-    const block = css.slice(media, css.indexOf("\n}\n", media));
-    expect(block).toContain(".trade-footer-line p:last-child");
-    expect(block).toContain(".trade-sim-footer-line p:last-child");
-    expect(block).toMatch(/margin-inline-start:\s*0;/);
-    // The wide rule is outside every media query and still auto.
-    const wide = css.slice(0, media);
-    expect(wide).toMatch(/\.trade-footer-line p:last-child,\s*\.trade-sim-footer-line p:last-child \{\s*margin-inline-start: auto;/);
-    expect(css.slice(media + block.length)).not.toMatch(/\.trade-footer-line p:last-child[^{]*\{[^}]*margin-inline-start:\s*0/);
-  });
-});

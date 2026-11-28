@@ -1036,8 +1036,8 @@ Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against 
 
 #### Acceptance Criteria
 
-1. THE Trade_App Bengali text SHALL use one shared term for the Simulate view in the tab text (`trade.tabs.simulate`, today "টানা লোকসানের অনুকরণ") and in the panel title (`trade.app.section.simulator`, today "টানা ক্ষতির সিমুলেটর").
-2. THE text of both keys SHALL be "টানা লোকসানের সিমুলেশন". This is the chosen wording, and it needs review by a fluent speaker.
+1. THE Trade_App Bengali text SHALL use one shared term for the Simulate view in the tab text (`trade.tabs.simulate`, today "টানা লোকসানের অনুকরণ") and in the panel title (`trade.app.section.simulator`, today "টানা ক্ষতির সিমুলেটর"). Changed in group 9: after task 9.33 both keys read "টানা লোকসানের সিমুলেশন"; after task 9.55 the tab key reads the shorter "টানা লোকসান" and the panel title keeps "টানা লোকসানের সিমুলেশন" (Requirement 81 criterion 3).
+2. THE text of both keys SHALL be "টানা লোকসানের সিমুলেশন". This is the chosen wording, and it needs review by a fluent speaker. Changed in group 9: this holds for the panel title `trade.app.section.simulator` only. The tab key `trade.tabs.simulate` now reads "টানা লোকসান" (Requirement 81 criterion 3).
 3. THE entry for each key SHALL be a Needs_Review_Entry until a fluent speaker checks it, and SHALL address the reader as আপনি where the text addresses the reader.
 4. THE Implementer SHALL write the two entries in `apps/trade-checker/i18n/bn.json` through the editor tool only, in UTF-8 with no byte-order mark and with no scripted or regular-expression rewrite. THIS requirement text writes no Catalogue entry.
 
@@ -1240,10 +1240,10 @@ The findings of this part come from reading the code at a laptop width of 1440px
 2. WHEN the tabs fit on one line, THE tab bar SHALL look the same as before this change.
 3. THE task SHALL verify the cause before the fix. The suspected cause: a fully rounded corner (a very large `border-radius`, such as 999px or 9999px, or a pill radius) on the bar grows with the bar's height, so when the bar wraps to two lines the rounded top-left corner cuts into the first tab. THE task SHALL state the verified cause, or the corrected one, in its report before changing CSS.
 4. IF the tab bar CSS is shared (in skeleton CSS used by Physics), THEN THE Physics tab bar or equivalent SHALL be checked, SHALL also be correct at 360px in English and in Bengali, and SHALL keep its one-line look.
-5. WHILE the viewport is narrower than 40rem, THE "Not investment advice" text of the Trade footer SHALL start at the same left edge as the other footer lines, and SHALL NOT sit alone at the right.
-6. WHILE the viewport is 40rem or wider, THE Trade footer layout SHALL stay unchanged.
-7. THE change SHALL touch CSS only, SHALL add new tests only, and SHALL change no existing test, no text, no Catalogue entry, no palette value, no `order` rule and no `-reverse` direction. IF an existing test must change, THEN THE Implementer SHALL stop and report it (Requirement 2 criterion 1).
-8. THE test suite SHALL add tests that read the CSS text and check the corner rule (the radius no longer grows with height, and the wrapped bar keeps the tabs inside) and the footer rule (inside a `max-width: 40rem` media query and nowhere outside it), with hand-worked comments.
+5. WHILE the viewport is narrower than 40rem, THE "Not investment advice" text of the Trade footer SHALL start at the same left edge as the other footer lines, and SHALL NOT sit alone at the right. Changed in group 9: this now holds at every width, with no 40rem limit (Requirement 81 criterion 1).
+6. WHILE the viewport is 40rem or wider, THE Trade footer layout SHALL stay unchanged. Changed in group 9: replaced by Requirement 81 criterion 1. At 40rem and wider the "Not investment advice" text no longer sits at the right either.
+7. THE change SHALL touch CSS only, SHALL add new tests only, and SHALL change no existing test, no text, no Catalogue entry, no palette value, no `order` rule and no `-reverse` direction. IF an existing test must change, THEN THE Implementer SHALL stop and report it (Requirement 2 criterion 1). Changed in group 9: this covers the tab bar corner only. Task 9.55 changes the footer CSS and one Catalogue entry under Requirement 81.
+8. THE test suite SHALL add tests that read the CSS text and check the corner rule (the radius no longer grows with height, and the wrapped bar keeps the tabs inside) and the footer rule (inside a `max-width: 40rem` media query and nowhere outside it), with hand-worked comments. Changed in group 9: the footer rule is no longer checked inside a `max-width: 40rem` media query. Task 9.55 deletes the right-push rule and its 40rem reset (Requirement 81 criterion 1), and the new-test-only rule of criterion 7 does not stop it.
 9. THE hand check SHALL confirm at 360px, 768px and a laptop width, in English and in Bengali, the tab bar on one line and on two lines, and the footer alignment. This is not verifiable without running the app.
 
 ### Requirement 80: Trade tab bar on one line and tabs that look like buttons
@@ -1259,3 +1259,19 @@ The findings of this part come from reading the code at a laptop width of 1440px
 5. THE change SHALL touch only `apps/trade-checker/ui/trade-checker.css`, SHALL add new tests, and SHALL change no existing test, no Catalogue entry and no Catalogue text. IF an existing test must change, THEN THE Implementer SHALL stop and report it (Requirement 2 criterion 1).
 6. THE test suite SHALL add CSS-text tests that check: a font size of at least 14px and a `min-height` of at least 44px on the tabs at 360px; a border and a background written as `var(--hh-...)` on the unselected tab; the selected tab rule kept; no `order` and no `-reverse`; and no colour literal in the new rules.
 7. THE hand check SHALL confirm at 360px, in English and in Bengali, the one-line bar (or, for Bengali, the wrap inside the bar) and the button look. This is not verifiable without running the app.
+
+### Requirement 81: Footer line without right push and a shorter Bengali Simulate tab label
+
+**User Story:** As a trade checker user, I want "Not investment advice" to follow the other footer lines with the same gap, and I want the Bengali Simulate tab to fit on one line, so that the footer reads evenly and the three Bengali tabs sit on one line on a phone.
+
+#### Acceptance Criteria
+
+1. THE "Not investment advice" line of the Check_Tab footer (`.trade-footer-line`) and of the Simulate_Tab footer (`.trade-sim-footer-line`) in `apps/trade-checker/ui/trade-checker.css` SHALL, at every viewport width, follow the other footer lines with the same gap as the gap between those other lines. WHEN the line wraps, THE line SHALL start at the left edge.
+2. THE right-push rule (`margin-inline-start: auto` on `p:last-child` of the footer line) and the `max-width: 40rem` reset that undoes it SHALL be removed from `apps/trade-checker/ui/trade-checker.css`. THE existing flex gap SHALL space the lines.
+3. THE Bengali text of `trade.tabs.simulate` SHALL change from "টানা লোকসানের সিমুলেশন" to "টানা লোকসান". THE entry SHALL stay a Needs_Review_Entry with the review flag "needs-review". THE text of `trade.app.section.simulator` SHALL stay "টানা লোকসানের সিমুলেশন". THE change SHALL alter the text of `trade.tabs.simulate` only and no other key, flag or file.
+4. IF `trade.tabs.simulate` is used anywhere other than as the tab text, THEN THE Implementer SHALL stop part (b) of task 9.55 and report where.
+5. THE three Bengali tabs SHALL be checked to fit on one line at 360px, reasoned from the CSS and measured where a measurement is possible. THE change SHALL alter no font size and SHALL keep the limits of Requirement 80 criterion 2.
+6. THE Implementer SHALL write `apps/trade-checker/i18n/bn.json` through the editor tool only, in UTF-8 with no byte-order mark and with no scripted or regular-expression rewrite.
+7. WHERE an existing test must change for criteria 1 and 2, THE change SHALL be limited to assertions that require the right-push rule or the `max-width: 40rem` footer reset, or that find a CSS block through that reset (Requirement 69, Appearance_Only_Test). WHERE an existing test must change for criterion 3, THE change SHALL be limited to assertions that spell out the old Bengali label. THE task report SHALL list each changed assertion before and after. IF any other existing test must change, THEN THE Implementer SHALL stop and report it (Requirement 2 criterion 1).
+8. THE test suite SHALL add new test files that check the footer lines carry no `margin-inline-start: auto` and no `max-width: 40rem` footer reset, and that `trade.tabs.simulate` reads "টানা লোকসান" with the flag "needs-review" while `trade.app.section.simulator` still reads "টানা লোকসানের সিমুলেশন", with hand-worked comments.
+9. THE hand check SHALL confirm at 360px, 768px and a laptop width, in English and in Bengali, the footer spacing and the Bengali tab bar on one line. This is not verifiable without running the app.

@@ -1375,6 +1375,18 @@
         "chatSessionId": "sess_b8db83d7-3c59-47d7-a608-f2622c76fc0c",
         "timestamp": 1795803195932
       }
+    ],
+    "9.55 Footer line without right push, shorter Bengali Simulate tab label": [
+      {
+        "executionId": "cf05113d-883c-4c20-a5dc-c6f2571a9634",
+        "chatSessionId": "sess_c4a7b077-dd69-473a-bf9f-be7e58217544",
+        "timestamp": 1795845172367
+      },
+      {
+        "executionId": "cf05113d-883c-4c20-a5dc-c6f2571a9634",
+        "chatSessionId": "sess_c4a7b077-dd69-473a-bf9f-be7e58217544",
+        "timestamp": 1795845432533
+      }
     ]
   }
 }

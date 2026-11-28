@@ -536,19 +536,6 @@
   margin: 0;
 }
 
-.trade-footer-line p:last-child,
-.trade-sim-footer-line p:last-child {
-  margin-inline-start: auto;
-}
-
-/* Narrow screens: a wrapped last line starts at the left edge like the other lines. */
-@media (max-width: 40rem) {
-  .trade-footer-line p:last-child,
-  .trade-sim-footer-line p:last-child {
-    margin-inline-start: 0;
-  }
-}
-
 /* Narrow screens: less side padding and a smaller gap, so the three English tabs sit on one line at 360px.
    Text stays 16px (font: inherit) and each tab stays 44px tall. Bengali labels are longer and wrap inside the bar. */
 @media (max-width: 40rem) {

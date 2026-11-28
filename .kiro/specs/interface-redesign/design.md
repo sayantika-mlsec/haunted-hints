@@ -452,7 +452,7 @@ The bats fly around the whole screen, above the Content. Each bat has its own lo
 ### Footer region and the long statements (Requirements 57 and 59)
 
 - **Slot.** `footer` renders `<div class="hh-shell__footer">` between the Body and the strip. It is a `div`, not a `footer`, because a `footer` element may not contain another `footer`. The apps pass their own `<footer>` elements, so `footer.trade-footer` and `footer.trade-sim-footer`, which the footer tests select, keep their tags and classes. `Shell` is already in the runtime export list, so no export changes.
-- **Check tab.** `TradeFooter` is mounted in the slot. Charge sources and the date checked sit at the start, "Delivery (CNC)" and "Zerodha" as plain text, and "Not investment advice" at the end, in the same space-between layout that `.trade-sim-footer` already uses.
+- **Check tab.** `TradeFooter` is mounted in the slot. Charge sources and the date checked sit at the start, "Delivery (CNC)" and "Zerodha" as plain text, and "Not investment advice" at the end, in the same space-between layout that `.trade-sim-footer` already uses. Changed in group 9: "at the end" now means the last line. It is no longer pushed to the right edge (Requirement 81).
 - **Simulate tab.** `SimFooter` is mounted in the slot: the independence and cluster statement at the start, "Not investment advice" at the end.
 - **Learn tab.** No footer, as today. Both footers stay mounted and are hidden with the existing `trade-tab-off` class when their tab is not showing.
 - **Long statements.** `NotesPanel` (the scope statement and the 1R definition), the assumption statements of Requirement 27 criterion 3 and the Simulate independence statements move into the same Footer_Region, on the lines after the first line (Requirement 59.1 and 59.3). They stay on screen with no button press, so the "keeps the scope, 1R and assumptions statements on screen" test in `ui-charges-footer.test.tsx` (it reads the page text and `.trade-assumptions`) stays green. The Stage "Assumptions (M)" Details_Button and its list of rate assumptions stay where they are (Requirement 59.4). The cost of this choice: the footer grows tall and the sources line is no longer the only line. The tests `ui-charges-footer.test.tsx` and `ui-sim-footer.test.tsx` change only where a test reads a statement by its old parent element, each named in its task as an appearance-only change (Requirement 59.6).
@@ -629,9 +629,9 @@ All of this is read from code, not observed. The running app cannot be viewed.
 - **Suspected cause (tab bar).** A full-round radius (999px, 9999px or a pill value) on the bar grows with the bar's height. When the tabs wrap to two lines, the top-left corner rounds far more than on one line, and the first tab ("Check") pokes out past it. Task 9.53 reads the CSS and states the verified cause before any change.
 - **Fix direction.** Use a fixed radius in rem that is the same on one line and on two lines, set equal to today's rendered one-line corner so the one-line look stays identical. Clip nothing.
 - **Shared CSS.** If the rule sits in shared skeleton CSS, check the Physics tab bar or equivalent too, at 360px in English and Bengali.
-- **Footer.** The cause is to be found in the CSS. Likely candidates: `margin-left: auto`, `justify-content: space-between` or `text-align: right` on the "Not investment advice" element. The fix goes inside a `@media (max-width: 40rem)` block only, so 40rem and wider is unchanged.
+- **Footer.** The cause is to be found in the CSS. Likely candidates: `margin-left: auto`, `justify-content: space-between` or `text-align: right` on the "Not investment advice" element. The fix goes inside a `@media (max-width: 40rem)` block only, so 40rem and wider is unchanged. Changed in group 9: task 9.55 removes the right-push rule and its 40rem reset, so the footer line is the same at every width (Group 9: footer line and Bengali tab label).
 - **Hand-worked example (for the test comment).** A bar 3.5rem high on one line with a full-round radius has a 1.75rem radius (half the height). Wrapped to two lines it is 7rem high and the radius becomes 3.5rem, which eats 3.5rem of the first tab corner. A fixed 1.75rem radius stays 1.75rem on both.
-- **Nothing else changes.** CSS and new tests only. No text, no Catalogue entry, no palette value, no `order`, no `-reverse`.
+- **Nothing else changes.** CSS and new tests only. No text, no Catalogue entry, no palette value, no `order`, no `-reverse`. Changed in group 9: this holds for task 9.53 only. Task 9.55 changes the footer CSS and one Catalogue entry.
 
 **80: Trade tab bar (task 9.54).** Read from code, not observed. The running app cannot be viewed.
 
@@ -642,11 +642,22 @@ All of this is read from code, not observed. The running app cannot be viewed.
 - **Bengali.** The Bengali labels may be too long for one line at 360px within the floors. If so they wrap with every tab inside the bar (the Requirement 79 radius rule stays), and the report says so.
 - **Scope.** CSS only, in `trade-checker.css`, plus new CSS-text tests. No existing test, no Catalogue entry, no `order`, no `-reverse`. The result is reasoned from the CSS and not observed; the hand check at 360px in English and Bengali is the user's.
 
+### Group 9: footer line and Bengali tab label (Requirement 81)
+
+Read from code, not observed. The running app cannot be viewed.
+
+- **Footer cause.** In `apps/trade-checker/ui/trade-checker.css` the rule `.trade-footer-line p:last-child { margin-inline-start: auto }` pushes "Not investment advice" to the right edge of the footer line. A `max-width: 40rem` block resets it below that width. Task 9.55 reads both rules again before any change and names them in its report.
+- **Footer fix.** Delete the right-push rule and the 40rem reset (and the same pair for `.trade-sim-footer-line` if it has one). The existing flex gap spaces the lines, so "Not investment advice" follows the other lines with the same gap at every width and starts at the left edge when it wraps. No new rule is added, no `order`, no `-reverse`.
+- **Bengali label.** `trade.tabs.simulate` is shortened from "টানা লোকসানের সিমুলেশন" to "টানা লোকসান", so the three Bengali tabs fit on one line at 360px. Only the text changes. The review flag "needs-review" stays, and `trade.app.section.simulator` keeps "টানা লোকসানের সিমুলেশন". The task first greps every use of `trade.tabs.simulate`. If it is used other than as the tab text, the Bengali part stops and reports where.
+- **One-line fit.** No font size changes. The fit is reasoned from the CSS (the padding, the gap and the 14px floor of Requirement 80) and measured if a measurement is possible.
+- **Tests.** Existing assertions change only where they require the right-push rule or the 40rem footer reset, or find a CSS block through that reset, or spell out the old Bengali label (Requirement 69, appearance-only). Each is listed before and after in the task report. Any other existing test that must change stops the task. New tests go in new files.
+- **Hand check.** At 360px, 768px and a laptop width, in English and in Bengali; not verifiable without running the app.
+
 ### Bengali wording for review (Requirements 67 and 68)
 
 This section writes no catalogue entry; the entries are written in a normal catalogue task, through the editor tool, as Needs_Review_Entries. The final wording below needs review by a fluent speaker.
 
-- **One term for the Simulate view (Requirement 67).** The tab key `trade.tabs.simulate` reads "টানা লোকসানের অনুকরণ" and the panel key `trade.app.section.simulator` reads "টানা ক্ষতির সিমুলেটর". Both keys take the same text, "টানা লোকসানের সিমুলেশন".
+- **One term for the Simulate view (Requirement 67).** The tab key `trade.tabs.simulate` reads "টানা লোকসানের অনুকরণ" and the panel key `trade.app.section.simulator` reads "টানা ক্ষতির সিমুলেটর". Both keys take the same text, "টানা লোকসানের সিমুলেশন". Changed in group 9: after task 9.55 the tab key reads "টানা লোকসান" and the panel key keeps "টানা লোকসানের সিমুলেশন" (Requirement 81).
 - **"Can cluster" (Requirement 68).** In `trade.sim.footer.assumption` the phrase "জমে যেতে পারে" reads oddly and is replaced by "কাছাকাছি সময়ে বারবার আসতে পারে". The sentence keeps the meaning that real losses can come together, so real streaks can be longer.
 - New Bengali entries for group 9 address the Trade reader as আপনি and the Physics reader as তুমি. Western digits are used in both languages and the unit symbols are unchanged.
 
@@ -691,7 +702,7 @@ Every earlier open item is a decision. Each is written as the design in the sect
 - **Circuit label band:** three width-dependent label sizes by container queries; `label-fit.test.ts` and the 26rem and label-size assertions of `theme-css.test.ts` change and still prove 16px to 24px at every width from 360px to 1400px.
 - **Headings:** one new key, `trade.tiles.title`; the ladder and checks headings are the existing `h3` elements promoted to `h2`.
 - **Physics header:** the default-on `only` prop approach is approved; `tests/physics/header.test.tsx` is not edited.
-- **Bengali:** "টানা লোকসানের সিমুলেশন" for both `trade.tabs.simulate` and `trade.app.section.simulator`; "কাছাকাছি সময়ে বারবার আসতে পারে" in place of the "cluster" phrase of `trade.sim.footer.assumption`. Both stay Needs_Review_Entries, written through the editor tool as a normal catalogue task.
+- **Bengali:** "টানা লোকসানের সিমুলেশন" for both `trade.tabs.simulate` and `trade.app.section.simulator` (Changed in group 9: after task 9.55 the tab key reads "টানা লোকসান" and the panel key keeps the longer text); "কাছাকাছি সময়ে বারবার আসতে পারে" in place of the "cluster" phrase of `trade.sim.footer.assumption`. Both stay Needs_Review_Entries, written through the editor tool as a normal catalogue task.
 
 **Order of the group 9 work.** The shared shell, the scenery and the bats first; then every Physics concern (header, counter, card layout, Predict and Observe layout, lantern, hint heading, the larger circuit, the earlier hints, the Assumptions button); then every Trade concern.
 

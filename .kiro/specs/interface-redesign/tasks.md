@@ -4,7 +4,7 @@
 
 The work gives both apps one shared frame (header, two-column body, bottom scene strip), a lantern helper, new Trade checker views, two display fixes and, last, soft sounds. It extends the existing pieces in place. New files are created only for the shell, the shared stylesheet, the scene strip, the app-local Trade pieces and the sound module.
 
-The order is: shared tokens and shell, the two Trade display fixes (reproduce first), scenery, Physics screens, Trade Check tab, Trade Simulate tab, sound, then the final hand check. Sound is the last coding group. The sound module is reached by package name as `skeleton/tones`, through a fourth `exports` entry that task 1.3 adds. Changed in group 9: group 9 (polish) runs after group 6 and before group 7, so the execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Inside group 9 the order is: the shared shell tasks (9.1 to 9.7), then the bats tasks (9.28 and 9.29), then every Physics task (9.8 to 9.14, 9.12, 9.30, 9.31) and the Physics checkpoint 9.15, then every Trade task (9.17 first, then 9.16, 9.18 to 9.26, 9.32, 9.33). Changed in group 9: then the Check tab layout tasks 9.43 to 9.48, then the three Trade follow-up tasks 9.49 to 9.51 (values never split, each footer source named once, the lone last tombstone), then task 9.52 (assumptions list height), then task 9.53 (narrow-screen tab bar corner and footer alignment), then task 9.54 (Trade tab bar on one line, tabs that look like buttons), then the final group 9 checkpoint 9.34.
+The order is: shared tokens and shell, the two Trade display fixes (reproduce first), scenery, Physics screens, Trade Check tab, Trade Simulate tab, sound, then the final hand check. Sound is the last coding group. The sound module is reached by package name as `skeleton/tones`, through a fourth `exports` entry that task 1.3 adds. Changed in group 9: group 9 (polish) runs after group 6 and before group 7, so the execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Inside group 9 the order is: the shared shell tasks (9.1 to 9.7), then the bats tasks (9.28 and 9.29), then every Physics task (9.8 to 9.14, 9.12, 9.30, 9.31) and the Physics checkpoint 9.15, then every Trade task (9.17 first, then 9.16, 9.18 to 9.26, 9.32, 9.33). Changed in group 9: then the Check tab layout tasks 9.43 to 9.48, then the three Trade follow-up tasks 9.49 to 9.51 (values never split, each footer source named once, the lone last tombstone), then task 9.52 (assumptions list height), then task 9.53 (narrow-screen tab bar corner and footer alignment), then task 9.54 (Trade tab bar on one line, tabs that look like buttons), then task 9.55 (footer line without right push, shorter Bengali Simulate tab label), then the final group 9 checkpoint 9.34.
 
 All decisions are settled in the design (Resolved Decisions 1 to 17) and in the group 9 decisions of the requirements. Changed in group 9: the settled group 9 decisions are: the bats fly around the whole screen above the Content, each on its own path with its own duration from 15 to 30 seconds (Requirements 15, 47 and 48), at an opacity of at most 0.4, and text may fall below 4.5 to 1 only while a moving bat passes over it, with the palette and every static contrast rule unchanged; the earlier hints sit outside the hint box, below it; the long Trade statements sit in the Footer_Region; the ideal-battery statement stays on screen and every other Physics assumption text sits behind one Assumptions_Button; the circuit fills the Stage with width-dependent label sizes; only `SelectField` is removed and the market keys stay; the three duplicate Simulate sentences go; the ladder and checks headings are the existing `h3` promoted to `h2`; and the Bengali wording of task 9.33. Each is written as a normal task below.
 
@@ -71,7 +71,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
   - [ ]* 1.5 Check tap size and the wrapping layout in CSS text
     - New test reads `skeleton/shell.css`. Each control class has a minimum size of 44px, spacing of at least 8px, and no `order` or `-reverse`. Changed in group 9: runs after group 9 so it checks the final CSS.
-    - Depends on 1.3, 9.53 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added. Changed in group 9: this was 9.51 before task 9.53 was added.
+    - Depends on 1.3, 9.55 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added. Changed in group 9: this was 9.51 before task 9.53 was added. Changed in group 9: this was 9.53 before task 9.55 was added.
     - Close: full suite green, typecheck clean.
     - _Requirements: 6.1-6.4, 10.3_
 
@@ -136,7 +136,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
   - [ ]* 3.5 Check scenery rules in CSS text
     - New test over `skeleton/shell.css`: every scenery class sets `pointer-events: none` and a lower stacking value than the Body, and every `@keyframes` name (the fog drift, the lantern flicker and each bat) is switched off inside a reduced-motion block. Changed in group 9: the bats are the one exception to the lower stacking value, because they sit above the Body while they move and below it under reduced motion (Requirement 48); this test checks the Scene_Strip classes for the lower value and the bat classes for pointer events off and the reduced-motion off rule. Changed in group 9: the stacking order of the bats sits on the fixed bats container only (above the Body normally, below the Body inside the reduced-motion block), and no single bat rule sets a `z-index`; task 9.29 holds the container checks.
-    - Depends on 3.3, 4.6, 9.53 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added. Changed in group 9: this was 9.51 before task 9.53 was added. Changed in group 9: runs after group 9 so it checks the final CSS.
+    - Depends on 3.3, 4.6, 9.55 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added. Changed in group 9: this was 9.51 before task 9.53 was added. Changed in group 9: this was 9.53 before task 9.55 was added. Changed in group 9: runs after group 9 so it checks the final CSS.
     - Close: full suite green, typecheck clean.
     - _Requirements: 7.8, 14.6_
 
@@ -315,7 +315,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
 - [ ] 9. Polish
   - Group 9 runs after group 6 and before group 7. The execution order is groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Group 9 is not optional. The group number stays 9.
-  - Order inside group 9 (every decision is settled): first the shared shell tasks 9.1 to 9.6 and their checkpoint 9.7; then the bats tasks 9.28 and 9.29; then every Physics task in this order: 9.8, 9.9, 9.10, 9.11, 9.13, 9.14, 9.12, 9.30, 9.31, and the Physics checkpoint 9.15; then every Trade task: 9.17 first (it also touches `apps/physics/src/header/physics-header.tsx`, so it depends on the Physics checkpoint and runs first among the Trade tasks), then 9.16, 9.18, 9.26, 9.19, 9.20, 9.21, 9.22, 9.23, 9.24, 9.25, 9.32 and 9.33. Changed in group 9: then the Check tab layout tasks 9.43, 9.44, 9.45, 9.46, 9.47 and 9.48, in that order, after 9.33, then 9.49, 9.50 and 9.51, in that order, before the checkpoint; then 9.52 (assumptions list height), after 9.51 and before 9.34; then 9.53 (narrow-screen tab bar corner and footer alignment), after 9.52 and before 9.34; then 9.54 (Trade tab bar), after 9.53 and before 9.34; and last the group 9 checkpoint 9.34. Tasks that edit the same file sit in different waves.
+  - Order inside group 9 (every decision is settled): first the shared shell tasks 9.1 to 9.6 and their checkpoint 9.7; then the bats tasks 9.28 and 9.29; then every Physics task in this order: 9.8, 9.9, 9.10, 9.11, 9.13, 9.14, 9.12, 9.30, 9.31, and the Physics checkpoint 9.15; then every Trade task: 9.17 first (it also touches `apps/physics/src/header/physics-header.tsx`, so it depends on the Physics checkpoint and runs first among the Trade tasks), then 9.16, 9.18, 9.26, 9.19, 9.20, 9.21, 9.22, 9.23, 9.24, 9.25, 9.32 and 9.33. Changed in group 9: then the Check tab layout tasks 9.43, 9.44, 9.45, 9.46, 9.47 and 9.48, in that order, after 9.33, then 9.49, 9.50 and 9.51, in that order, before the checkpoint; then 9.52 (assumptions list height), after 9.51 and before 9.34; then 9.53 (narrow-screen tab bar corner and footer alignment), after 9.52 and before 9.34; then 9.54 (Trade tab bar), after 9.53 and before 9.34; then 9.55 (footer line and Bengali Simulate tab label), after 9.54 and before 9.34; and last the group 9 checkpoint 9.34. Tasks that edit the same file sit in different waves.
   - Evidence limit: the running apps cannot be viewed. Layout statements come from the code, the CSS and the three Reference_Images (`design-ref/physics-practise.png`, `trade-check.png`, `trade-simulate.png`, 1440 by 1080, all three viewed). Every look-dependent check is a CSS-text test plus a hand check by the user, not a screenshot. The 360px behaviour is reasoned from the CSS and is not observed.
   - Where the Trade simulate image and the written requirements differ, the requirements win. Group 9 builds no account-over-time chart, no deepest-drop tile, no Runs input and no "half the runs" line, and shows no R figure on the Simulate tab. It does not copy the image subtitle wording "before you place it", because that can read as advice.
   - Rules for group 9:
@@ -696,7 +696,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
   - [x] 9.33 Bengali wording for review (catalogue edit)
     - Change `apps/trade-checker/i18n/bn.json` with the editor tool only (UTF-8, no byte-order mark, no scripted or regular-expression write), writing each entry as `{ text, review: "needs-review" }`, addressing the reader as আপনি where it addresses the reader:
-      - `trade.tabs.simulate` and `trade.app.section.simulator`: both become "টানা লোকসানের সিমুলেশন" (today "টানা লোকসানের অনুকরণ" and "টানা ক্ষতির সিমুলেটর").
+      - `trade.tabs.simulate` and `trade.app.section.simulator`: both become "টানা লোকসানের সিমুলেশন" (today "টানা লোকসানের অনুকরণ" and "টানা ক্ষতির সিমুলেটর"). Changed in group 9: task 9.55 shortens the text of `trade.tabs.simulate` to "টানা লোকসান"; `trade.app.section.simulator` keeps "টানা লোকসানের সিমুলেশন".
       - `trade.sim.footer.assumption`: replace the phrase "জমে যেতে পারে" (for "can cluster") with "কাছাকাছি সময়ে বারবার আসতে পারে". The sentence keeps the meaning that real losses can come together, so real streaks can be longer.
     - Tests that must stay green: the Trade key tests, `sim-keys.test.ts`, `tests/ui-keys.test.ts`.
     - Appearance-only tests that may change: none.
@@ -823,8 +823,8 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
   - [x] 9.53 Narrow-screen tab bar corner and Trade footer alignment
     - FIRST STEP (a): before any change, read the Trade tab bar CSS (`apps/trade-checker/ui/trade-checker.css`, and any shared CSS it uses such as `skeleton/shell.css` or `skeleton/src/ui/ui.css`) and verify the user's guess: a fully rounded corner (a large `border-radius`) grows with the bar's height and makes the "Check" tab stick out past the top-left corner when the tabs wrap to two lines. State the verified cause (or the corrected one) in the report, with the rule and the file name, before changing anything.
     - Change (a): fix it so every tab stays fully inside the bar's border at 360px in English and in Bengali. The one-line bar looks the same as now. If the rule is shared CSS, also check Physics at 360px in English and in Bengali and report the result. CSS only.
-    - Change (b): below 40rem the "Not investment advice" footer text starts at the same left edge as the other footer lines. At 40rem and wider nothing changes. First find the cause in the footer CSS and name it in the report. The fix sits inside a `max-width: 40rem` media block only. CSS only.
-    - New tests (new files only): CSS-text tests for the corner rule and the footer media rule, with hand-worked comments as in the design note (a 3.5rem bar has a 1.75rem full-round radius; wrapped to 7rem it would be 3.5rem; a fixed 1.75rem stays the same). No `order`, no `-reverse`.
+    - Change (b): below 40rem the "Not investment advice" footer text starts at the same left edge as the other footer lines. At 40rem and wider nothing changes. First find the cause in the footer CSS and name it in the report. The fix sits inside a `max-width: 40rem` media block only. CSS only. Changed in group 9: task 9.55 deletes the right-push rule and the 40rem reset, so the footer text follows the other lines at every width (Requirement 81).
+    - New tests (new files only): CSS-text tests for the corner rule and the footer media rule (Changed in group 9: task 9.55 replaces the footer media rule test with its own new test, and the footer test of this task is one of the assertions it may change, listed before and after), with hand-worked comments as in the design note (a 3.5rem bar has a 1.75rem full-round radius; wrapped to 7rem it would be 3.5rem; a fixed 1.75rem stays the same). No `order`, no `-reverse`.
     - Tests that must stay green, unchanged: all existing tests, in particular the Trade UI stylesheet test, `ui-tabs.test.tsx`, `ui-css.test.ts`, `ui-tombstone-grid.test.ts` (changed only by task 9.51) and the shell CSS tests. If any other existing test must change, the task stops and reports the test, the assertion and the reason. Appearance-only tests that may change: none.
     - Hand check for the user: at 360px, 768px and a laptop width, in English and in Bengali, the tab bar on one and two lines and the footer alignment. This is not verifiable without running the app.
     - Depends on 9.52 (and 9.51, the other CSS task on the same file).
@@ -842,9 +842,21 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     - Close: full suite green, typecheck clean.
     - _Requirements: 80.1-80.7_
 
+  - [x] 9.55 Footer line without right push, shorter Bengali Simulate tab label
+    - FIRST STEP: grep every use of `trade.tabs.simulate` in `apps/`, `skeleton/` and `tests/`, and report each place. If it is used anywhere other than as the tab text, stop part (b) and report where. Also read the footer rules in `apps/trade-checker/ui/trade-checker.css` (`.trade-footer-line`, `.trade-sim-footer-line`) and name the right-push rule (`margin-inline-start: auto` on `p:last-child`) and the `max-width: 40rem` reset in the report before any change.
+    - Change (a): in `apps/trade-checker/ui/trade-checker.css`, delete the right-push rule and the `max-width: 40rem` reset that undoes it, for `.trade-footer-line` and `.trade-sim-footer-line`. The existing flex gap spaces the lines, so "Not investment advice" follows the other footer lines with the same gap at every width, and starts at the left edge when it wraps. Add no new rule, no `order`, no `-reverse`.
+    - Change (b): in `apps/trade-checker/i18n/bn.json`, change only the text of `trade.tabs.simulate` from "টানা লোকসানের সিমুলেশন" to "টানা লোকসান". The review flag "needs-review" stays. `trade.app.section.simulator` is unchanged. Edit with the editor tool only (UTF-8, no byte-order mark, no scripted or regular-expression write).
+    - Allowed files: `apps/trade-checker/ui/trade-checker.css`, `apps/trade-checker/i18n/bn.json`, new test files, and only the existing tests that assert as follows. For (a): assertions that require the right-push rule or the 40rem footer reset, or that find a CSS block through that reset (this includes the footer media rule test added by task 9.53). For (b): assertions that spell out the old Bengali label. List each changed assertion before and after in the task report. If any other existing test must change, stop and report the test and the assertion.
+    - New tests (new files only): CSS-text tests that the footer lines carry no `margin-inline-start: auto` and no `max-width: 40rem` footer reset, and a catalogue test that `trade.tabs.simulate` reads "টানা লোকসান" with the flag "needs-review" while `trade.app.section.simulator` still reads "টানা লোকসানের সিমুলেশন". Hand-worked comments: three lines with a 16px gap sit 16px apart, and the last line starts at the same left edge as the first.
+    - Font sizes stay untouched. Check that the three Bengali tabs fit on one line at 360px: reason from the CSS (padding, gap, 14px text, the 44px floor of task 9.54) and measure if a measurement is possible. Report the result, and report if they still wrap.
+    - Hand check for the user: at 360px, 768px and a laptop width, in English and in Bengali, the footer spacing and the Bengali tab bar on one line. This is not verifiable without running the app.
+    - Depends on 9.54.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 81.1-81.9_
+
   - [ ] 9.34 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Changed in group 9: group 9 proves no text contrast under a moving bat. Text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and every static contrast rule stay green.
-    - Depends on 9.51, 9.52, 9.53 and 9.54. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added, 9.48 before tasks 9.49 to 9.51 were added, and 9.52 before task 9.53 was added. Changed in group 9: this was 9.53 before task 9.54 was added.
+    - Depends on 9.51, 9.52, 9.53, 9.54 and 9.55. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added, 9.48 before tasks 9.49 to 9.51 were added, and 9.52 before task 9.53 was added. Changed in group 9: this was 9.53 before task 9.54 was added. Changed in group 9: this was 9.54 before task 9.55 was added.
 
 - [ ] 7. Sound and mute
   - Group 7 (sound) is optional.
@@ -968,12 +980,13 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
     { "id": 66, "tasks": ["9.51"] },
     { "id": 67, "tasks": ["9.53"] },
     { "id": 68, "tasks": ["9.54"] },
-    { "id": 69, "tasks": ["9.34"] },
-    { "id": 70, "tasks": ["1.5", "3.5"] },
-    { "id": 71, "tasks": ["7.1"] },
-    { "id": 72, "tasks": ["7.2"] },
-    { "id": 73, "tasks": ["7.3", "7.4"] },
-    { "id": 74, "tasks": ["8"] }
+    { "id": 69, "tasks": ["9.55"] },
+    { "id": 70, "tasks": ["9.34"] },
+    { "id": 71, "tasks": ["1.5", "3.5"] },
+    { "id": 72, "tasks": ["7.1"] },
+    { "id": 73, "tasks": ["7.2"] },
+    { "id": 74, "tasks": ["7.3", "7.4"] },
+    { "id": 75, "tasks": ["8"] }
   ]
 }
 ```
