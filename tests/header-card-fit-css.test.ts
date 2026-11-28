@@ -95,6 +95,7 @@ describe("Card box widths (physics.css)", () => {
         if (b.selector === ".hh-physics-practise .hh-practise > h2") continue;
         // The current hint's lantern is a 3rem decorative icon, not a text box.
         if (b.selector === ".hh-physics-practise .hh-feedback__hint .hh-ghost" && p === "width") continue;
+        if (b.selector === ".hh-physics-practise .hh-candles .hh-candle" && p === "width") continue;
         expect(names, `${b.selector} ${p}`).not.toContain(p);
       }
     }

@@ -178,6 +178,12 @@
   order: -1;
   align-self: flex-end;
 }
+/* Requirement 103.5: every candle in the Practise Card is the same size. Three classes out-rank the
+   growing :nth-child rules in theme.css, which stay for the Trade learning mode. */
+.hh-physics-practise .hh-candles .hh-candle {
+  width: 1.375rem;
+  height: 2.75rem;
+}
 /* Narrow Card: the right group wraps as a whole under the left group. The line break is an empty
    item as wide as the row, so the tries text and the candles (which follow it) share the next line.
    42rem is 672px. The right group is about 10.5rem of text plus up to 8 candles of about 16rem, and

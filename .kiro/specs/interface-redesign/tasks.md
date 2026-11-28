@@ -1126,10 +1126,10 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 103.1-103.4, 103.6, 103.7_
 
-  - [ ] 10.27 Equal candles in the Physics Practise Card only (Q3)
+  - [x] 10.27 Equal candles in the Physics Practise Card only (Q3)
     - Requirement 103.5, overrides Requirement 18.2 and 40.4 for the Physics Practise Card only. Change only `apps/physics/src/physics.css`: a rule such as `.hh-physics-practise .hh-candles .hh-candle` with width 1.375rem and height 2.75rem (three classes, so it out-ranks `.hh-candle:nth-child(n + 8)` with two). The eight growing `:nth-child` rules in `skeleton/theme.css` stay unchanged, so the Trade learning mode keeps growing candles.
     - New test: the equal size in `physics.css`, the selector scope, and that the `:nth-child` size rules are still present in `theme.css`.
-    - Tests changed: none expected. `tests/theme-candles.test.tsx`, `tests/theme-bounds.test.ts` and `tests/theme-static.test.tsx` must pass unchanged (the `theme.css` sizes are not touched). If `tests/header-card-fit-css.test.ts` pins a candle size, change only that value (Requirement 119.4).
+    - Tests changed: `tests/header-card-fit-css.test.ts`, the case "the Card has no fixed width, no clipping and no inline size on its boxes": one added exemption line for the candle width (`.hh-physics-practise .hh-candles .hh-candle`, property `width`), next to the lantern (`.hh-ghost`) exemption, because the candle is a small decoration, not a Card box (Requirement 119.4). `tests/theme-candles.test.tsx`, `tests/theme-bounds.test.ts` and `tests/theme-static.test.tsx` must pass unchanged (the `theme.css` sizes are not touched).
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
     - Close: full suite green, typecheck clean.
     - _Requirements: 103.5_

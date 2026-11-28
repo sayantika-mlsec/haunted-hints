@@ -1844,6 +1844,18 @@
         "chatSessionId": "sess_424bb695-8390-4351-a9ea-3250a1767668",
         "timestamp": 1795895470729
       }
+    ],
+    "10.27 Equal candles in the Physics Practise Card only (Q3)": [
+      {
+        "executionId": "6b9d887d-effc-42ee-9d87-6d22854f3f82",
+        "chatSessionId": "sess_b904d34a-8faf-491d-82b0-713c212a7bcb",
+        "timestamp": 1795895760248
+      },
+      {
+        "executionId": "08dfa788-3ab9-464c-9414-21b512179a51",
+        "chatSessionId": "sess_b904d34a-8faf-491d-82b0-713c212a7bcb",
+        "timestamp": 1795896275437
+      }
     ]
   }
 }
