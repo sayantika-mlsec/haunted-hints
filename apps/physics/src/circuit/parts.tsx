@@ -22,6 +22,9 @@ export function Battery(props: {
   return (
     <g className="hh-circuit__battery" aria-hidden="true">
       <rect className="hh-circuit__battery-body" x={b.x} y={b.y} width={b.width} height={b.height} />
+      {b.plates.map((p) => (
+        <line key={String(p.x1)} className="hh-circuit__battery-plate" x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} />
+      ))}
       <g className="hh-circuit__battery-plus">
         <line x1={b.plus.h.x1} y1={b.plus.h.y1} x2={b.plus.h.x2} y2={b.plus.h.y2} />
         <line x1={b.plus.v.x1} y1={b.plus.v.y1} x2={b.plus.v.x2} y2={b.plus.v.y2} />

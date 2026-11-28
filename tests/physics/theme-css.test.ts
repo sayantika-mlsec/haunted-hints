@@ -187,13 +187,13 @@ describe("physics.css theme", () => {
   });
 
   test("circuit labels step their size by container query and stay 16px to 24px from 360px to 1400px", () => {
-    // Base 16 units (1rem), above a 484px Stage 11 units (0.6875rem), above 687px 7.5 units (0.46875rem).
+    // Base 32 units (2rem), above a 480px Stage 22 units (1.375rem), above 698px 15 units (0.9375rem).
     const labelUnits = (body: string): number => {
       const d = declarationsOf(body).find(([p]) => p === "font-size");
       return Number((d?.[1] ?? "").replace("rem", "")) * 16;
     };
     const base = blocks.find((b) => b.selector.split(",").some((s) => s.trim() === ".hh-bulb__label"));
-    expect(labelUnits(base?.body ?? "")).toBe(16);
+    expect(labelUnits(base?.body ?? "")).toBe(32);
     const steps = blocks
       .filter((b) => /^@container \(width > [\d.]+rem\)$/.test(b.selector))
       .map((b) => ({
@@ -202,22 +202,22 @@ describe("physics.css theme", () => {
       }))
       .sort((a, b) => a.above - b.above);
     expect(steps).toEqual([
-      { above: 484, units: 11 },
-      { above: 687, units: 7.5 },
+      { above: 480, units: 22 },
+      { above: 698, units: 15 },
     ]);
     expect(css).not.toContain("26rem");
     expect(new Map(declarationsOf(blocks.find((b) => b.selector === ".hh-shell__stage")?.body ?? "")).get("container-type")).toBe("inline-size");
     // Stage width: S = min(1376, w - 32) up to w = 640, min(1376, w - 64) above; one column below
     // S = 1004 (560 + 24 + 420), else 560 + (S - 1004) / 2.
-    // Label height = units x (Stage - 4) / 320. Example, w = 360: S 328, Stage 328, 16 x 324 / 320 = 16.2.
-    // Example, w = 1400: S 1336, Stage 560 + 166 = 726, 7.5 x 722 / 320 = 16.921875.
-    // Example, w = 516: Stage 484 (not above 484), 16 x 480 / 320 = 24. w = 752: Stage 688, 7.5 x 684 / 320 = 16.03125.
+    // The circuit has no border, so label height = units x Stage / 640. Example, w = 360: S 328, Stage 328,
+    // 32 x 328 / 640 = 16.4. Example, w = 1400: S 1336, Stage 560 + 166 = 726, 15 x 726 / 640 = 17.015625.
+    // Example, w = 512: Stage 480 (not above 480), 32 x 480 / 640 = 24. w = 763: Stage 699, 15 x 699 / 640 = 16.3828125.
     for (let w = 360; w <= 1400; w += 1) {
       const s = Math.min(1376, w - (w <= 640 ? 32 : 64));
       const stage = s < 1004 ? s : 560 + (s - 1004) / 2;
-      let units = 16;
+      let units = 32;
       for (const step of steps) if (stage > step.above) units = step.units;
-      const height = (units * (stage - 4)) / 320;
+      const height = (units * stage) / 640;
       expect(height, "w = " + String(w)).toBeGreaterThanOrEqual(16);
       expect(height, "w = " + String(w)).toBeLessThanOrEqual(24);
     }

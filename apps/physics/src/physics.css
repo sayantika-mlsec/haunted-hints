@@ -23,6 +23,7 @@
   --hh-radius: 0.375rem;
   --hh-border-width: 2px;
   --hh-physics-circuit-background: #0f0b16;
+  --hh-physics-wire: #8d80a8;
   --hh-physics-bulb-outline: #f5f0e8;
   --hh-physics-bulb-glass-dark: #3d2f52;
   --hh-physics-bulb-glass-lit: #ffe9a8;
@@ -499,29 +500,43 @@
   width: 100%;
   height: auto;
 }
+/* Wires are 3 units wide in the wire token. A CSS length on an SVG shape counts in drawing units,
+   at 16 units to the rem, so 3 units = 3 ÷ 16 = 0.1875rem. */
 .hh-circuit__wires,
 .hh-circuit__wire {
   fill: none;
-  stroke: var(--hh-physics-bulb-outline);
-  stroke-width: 0.125rem;
+  stroke: var(--hh-physics-wire);
+  stroke-width: 0.1875rem;
 }
 .hh-circuit__battery,
 .hh-circuit__ammeter {
   fill: none;
-  stroke: var(--hh-physics-bulb-outline);
-  stroke-width: 0.125rem;
+  stroke: var(--hh-color-text);
+  stroke-width: 0.1875rem;
+}
+/* The four plates are 3 units wide. The plus and minus marks are thinner. */
+.hh-circuit__battery-plate {
+  fill: none;
+  stroke: var(--hh-color-text);
+  stroke-width: 0.1875rem;
 }
 .hh-circuit__battery-plus line,
 .hh-circuit__battery-minus {
   fill: none;
-  stroke: var(--hh-physics-bulb-outline);
+  stroke: var(--hh-color-text);
   stroke-width: 0.125rem;
 }
+/* The battery body has no outline; the ammeter body is the 3-unit ring. */
 .hh-circuit__battery-body,
 .hh-circuit__ammeter-body {
   fill: var(--hh-physics-circuit-background);
-  stroke: var(--hh-physics-bulb-outline);
-  stroke-width: 0.125rem;
+}
+.hh-circuit__battery-body {
+  stroke: none;
+}
+.hh-circuit__ammeter-body {
+  stroke: var(--hh-color-text);
+  stroke-width: 0.1875rem;
 }
 .hh-circuit__battery-label,
 .hh-circuit__battery-voltage,
@@ -533,25 +548,25 @@
   fill: var(--hh-physics-bulb-outline);
   stroke: none;
   font-weight: bold;
+  font-family: var(--hh-font-family-heading);
 }
 
 /* Label size: three sizes, one shared declaration for all five label classes in each.
-   The circuit fills the Stage, so its drawn width follows the Stage. The 2px borders are inside the
-   circuit's width (border-box), so drawn = Stage width - 4. On screen a label is
-   F_units × drawn ÷ 320 px high, where 320 is the viewBox width. It must stay from 16px to 24px.
-   Base size, drawn 324 to 480:
-     F_units = ceil(16 × 320 ÷ 324) = ceil(15.80) = 16, so font-size is 16 ÷ 16 = 1rem.
-     16 × 324 ÷ 320 = 16.2px and 16 × 480 ÷ 320 = 24px.
-   Middle size, drawn above 480 to 683:
-     F_units = 11, so font-size is 11 ÷ 16 = 0.6875rem.
-     11 × 480 ÷ 320 = 16.5px and 11 × 683 ÷ 320 = 23.478px.
-   Large size, drawn above 683 to 999:
-     F_units = 7.5, so font-size is 7.5 ÷ 16 = 0.46875rem.
-     7.5 × 683 ÷ 320 = 16.008px and 7.5 × 999 ÷ 320 = 23.414px.
-   The container queries test the Stage width (drawn + 4): above 480 + 4 = 484px = 30.25rem, and
-   above 683 + 4 = 687px = 42.9375rem. The Stage is 560 + (S - 1004) ÷ 2 wide in two columns, or S wide
+   The circuit has no border and fills the Stage, so drawn(w) = stageWidth(w). On screen a label is
+   F_units × drawn ÷ 640 px high, where 640 is the viewBox width. It must stay from 16px to 24px.
+   Base size, drawn 328 to 480:
+     F_units = ceil(16 × 640 ÷ 328) = ceil(31.22) = 32, so font-size is 32 ÷ 16 = 2rem.
+     32 × 328 ÷ 640 = 16.4px and 32 × 480 ÷ 640 = 24px.
+   Middle size, drawn above 480 to 698:
+     F_units = ceil(16 × 640 ÷ 480) = ceil(21.33) = 22, so font-size is 22 ÷ 16 = 1.375rem.
+     22 × 480 ÷ 640 = 16.5px and 22 × 698 ÷ 640 = 23.994px.
+   Large size, drawn above 698 to 1003:
+     F_units = ceil(16 × 640 ÷ 698) = ceil(14.67) = 15, so font-size is 15 ÷ 16 = 0.9375rem.
+     15 × 698 ÷ 640 = 16.36px and 15 × 1003 ÷ 640 = 23.508px.
+   The container queries test the Stage width, which is the drawn width: above 480px = 30rem, and
+   above 698px = 43.625rem. The Stage is 560 + (S - 1004) ÷ 2 wide in two columns, or S wide
    in one column, where S = min(1376, viewport - 64) above 640px and min(1376, viewport - 32) at or below
-   640px. At 360px the circuit is drawn 324 wide, and at 1400px it is drawn 722 wide. A browser without
+   640px. At 360px the circuit is drawn 328 wide, and at 1400px it is drawn 726 wide. A browser without
    container queries keeps the base size.
    This assumes a 16px root font size. */
 .hh-bulb__label,
@@ -559,24 +574,24 @@
 .hh-circuit__battery-voltage,
 .hh-circuit__ammeter-text,
 .hh-circuit__ammeter-symbol {
-  font-size: 1rem;
+  font-size: 2rem;
 }
-@container (width > 30.25rem) {
+@container (width > 30rem) {
   .hh-bulb__label,
   .hh-circuit__battery-label,
   .hh-circuit__battery-voltage,
   .hh-circuit__ammeter-text,
   .hh-circuit__ammeter-symbol {
-    font-size: 0.6875rem;
+    font-size: 1.375rem;
   }
 }
-@container (width > 42.9375rem) {
+@container (width > 43.625rem) {
   .hh-bulb__label,
   .hh-circuit__battery-label,
   .hh-circuit__battery-voltage,
   .hh-circuit__ammeter-text,
   .hh-circuit__ammeter-symbol {
-    font-size: 0.46875rem;
+    font-size: 0.9375rem;
   }
 }
 

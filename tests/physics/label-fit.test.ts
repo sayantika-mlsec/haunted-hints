@@ -97,20 +97,20 @@ describe("text model", () => {
 });
 
 describe("label size in physics.css", () => {
-  test("three label sizes: 16, 11 and 7.5 units, in rem with no px", () => {
-    // Base: the narrowest drawn width is 324 (360px window), F_units = ceil(16 x 320 / 324) = ceil(15.80) = 16,
-    // so 16 / 16 = 1rem.
-    expect(Math.ceil((16 * 320) / 324)).toBe(16);
-    expect(FONT_SIZE).toBe("1rem");
-    expect(BASE_UNITS).toBe(16);
-    // Middle: 11 / 16 = 0.6875rem, used above a Stage of 480 + 4 = 484px = 30.25rem.
-    // Large: 7.5 / 16 = 0.46875rem, used above a Stage of 683 + 4 = 687px = 42.9375rem.
-    expect(STEPS.map((s) => s.query)).toEqual(["(width > 30.25rem)", "(width > 42.9375rem)"]);
-    expect(STEPS.map((s) => s.aboveStage)).toEqual([484, 687]);
-    expect(STEPS.map((s) => s.units)).toEqual([11, 7.5]);
-    expect(F_UNITS).toBe(16);
+  test("three label sizes: 32, 22 and 15 units, in rem with no px", () => {
+    // Base: the narrowest Stage is 328 (360px window) and the circuit has no border, so it is drawn 328 wide.
+    // F_units = ceil(16 x 640 / 328) = ceil(31.22) = 32, so 32 / 16 = 2rem.
+    expect(Math.ceil((16 * 640) / 328)).toBe(32);
+    expect(FONT_SIZE).toBe("2rem");
+    expect(BASE_UNITS).toBe(32);
+    // Middle: ceil(16 x 640 / 480) = ceil(21.33) = 22, 22 / 16 = 1.375rem, used above a Stage of 480px = 30rem.
+    // Large: ceil(16 x 640 / 698) = ceil(14.67) = 15, 15 / 16 = 0.9375rem, used above a Stage of 698px = 43.625rem.
+    expect(STEPS.map((s) => s.query)).toEqual(["(width > 30rem)", "(width > 43.625rem)"]);
+    expect(STEPS.map((s) => s.aboveStage)).toEqual([480, 698]);
+    expect(STEPS.map((s) => s.units)).toEqual([22, 15]);
+    expect(F_UNITS).toBe(32);
     expect(css).not.toMatch(/font-size:\s*[\d.]+px/);
-    expect(css).toContain("F_units = ceil(16 × 320 ÷ 324) = ceil(15.80) = 16");
+    expect(css).toContain("F_units = ceil(16 × 640 ÷ 328) = ceil(31.22) = 32");
   });
 
   test("one shared declaration covers the five label classes at each of the three sizes", () => {
@@ -174,9 +174,9 @@ function stageWidth(w: number): number {
   return STAGE_BASIS + (s - GAP - STAGE_BASIS - CARD_BASIS) / 2;
 }
 
-/** Drawn width of the circuit at viewport width w: the Stage less the two 2px borders. */
+/** Drawn width of the circuit at viewport width w: the Stage width, because the circuit has no border. */
 function drawn(w: number): number {
-  return stageWidth(w) - 4;
+  return stageWidth(w);
 }
 
 describe("label height on screen", () => {
@@ -189,45 +189,45 @@ describe("label height on screen", () => {
       const px = (units: number, d: number): number => (units * d) / VIEWBOX_WIDTH;
       const sizeAt = (w: number): number => unitsForStage(stageWidth(w));
 
-      // Hand-worked, the two ends. At w = 360: S = min(1376, 360 - 32) = 328 (360 <= 640, so 1rem
-      // each side), below 1004 so one column, Stage 328, drawn 328 - 4 = 324, base size 16 (328 is
-      // not above 484), and 16 x 324 / 320 = 16.2px.
+      // Hand-worked, the two ends. The circuit has no border, so drawn = Stage and label px = units x drawn / 640.
+      // At w = 360: S = min(1376, 360 - 32) = 328 (360 <= 640, so 1rem each side), below 1004 so one
+      // column, Stage 328, drawn 328, base size 32 (328 is not above 480), and 32 x 328 / 640 = 16.4px.
       expect(shellWidth(360)).toBe(328);
       expect(twoColumns(360)).toBe(false);
-      expect(drawn(360)).toBe(324);
-      expect(sizeAt(360)).toBe(16);
-      expect(px(16, 324)).toBeCloseTo(16.2, 10);
+      expect(drawn(360)).toBe(328);
+      expect(sizeAt(360)).toBe(32);
+      expect(px(32, 328)).toBeCloseTo(16.4, 10);
       // At w = 1400: S = min(1376, 1400 - 64) = 1336, two columns, Stage 560 + (1336 - 24 - 980) / 2
-      // = 560 + 166 = 726, drawn 722, large size 7.5 (726 > 687), and 7.5 x 722 / 320 = 16.921875px.
+      // = 560 + 166 = 726, drawn 726, large size 15 (726 > 698), and 15 x 726 / 640 = 17.015625px.
       expect(shellWidth(1400)).toBe(1336);
       expect(twoColumns(1400)).toBe(true);
-      expect(drawn(1400)).toBe(722);
-      expect(sizeAt(1400)).toBe(7.5);
-      expect(px(7.5, 722)).toBeCloseTo(16.921875, 10);
+      expect(drawn(1400)).toBe(726);
+      expect(sizeAt(1400)).toBe(15);
+      expect(px(15, 726)).toBeCloseTo(17.015625, 10);
 
       // Hand-worked, the widths where the size or the column layout changes (S = w - 32 up to 640,
       // w - 64 above, in one column Stage = S; in two columns Stage = 560 + (S - 1004) / 2):
-      //  w = 516: S 484, Stage 484 (not above 484), drawn 480, size 16, 16 x 480 / 320 = 24.
-      //  w = 517: S 485, drawn 481 (Stage 485 > 484), size 11, 11 x 481 / 320 = 16.534375.
-      //  w = 640: S 608, drawn 604, size 11, 11 x 604 / 320 = 20.7625.
-      //  w = 641: S 577 (side padding grows to 2rem), drawn 573, size 11, 11 x 573 / 320 = 19.696875.
-      //  w = 751: S 687 (not above 687), drawn 683, size 11, 11 x 683 / 320 = 23.478125.
-      //  w = 752: S 688, drawn 684 (Stage 688 > 687), size 7.5, 7.5 x 684 / 320 = 16.03125.
-      //  w = 1067: S 1003 < 1004, one column, drawn 999, size 7.5, 7.5 x 999 / 320 = 23.4140625.
-      //  w = 1068: S 1004, two columns, Stage 560, drawn 556, size 11, 11 x 556 / 320 = 19.1125.
-      //  w = 1322: S 1258, Stage 560 + (1258 - 1004) / 2 = 687, drawn 683, size 11, 23.478125.
-      //  w = 1323: S 1259, Stage 687.5, drawn 683.5, size 7.5, 7.5 x 683.5 / 320 = 16.01953125.
+      //  w = 512: S 480, Stage 480 (not above 480), drawn 480, size 32, 32 x 480 / 640 = 24.
+      //  w = 513: S 481, drawn 481 (Stage 481 > 480), size 22, 22 x 481 / 640 = 10582 / 640 = 16.534375.
+      //  w = 640: S 608, drawn 608, size 22, 22 x 608 / 640 = 20.9.
+      //  w = 641: S 577 (side padding grows to 2rem), drawn 577, size 22, 22 x 577 / 640 = 19.834375.
+      //  w = 762: S 698 (not above 698), drawn 698, size 22, 22 x 698 / 640 = 23.99375.
+      //  w = 763: S 699, drawn 699 (Stage 699 > 698), size 15, 15 x 699 / 640 = 16.3828125.
+      //  w = 1067: S 1003 < 1004, one column, drawn 1003, size 15, 15 x 1003 / 640 = 23.5078125.
+      //  w = 1068: S 1004, two columns, Stage 560, drawn 560, size 22, 22 x 560 / 640 = 19.25.
+      //  w = 1344: S 1280, Stage 560 + (1280 - 1004) / 2 = 698, drawn 698, size 22, 23.99375.
+      //  w = 1345: S 1281, Stage 698.5, drawn 698.5, size 15, 15 x 698.5 / 640 = 16.37109375.
       const worked: Array<[number, number, number, number, boolean]> = [
-        [516, 480, 16, 24, false],
-        [517, 481, 11, 16.534375, false],
-        [640, 604, 11, 20.7625, false],
-        [641, 573, 11, 19.696875, false],
-        [751, 683, 11, 23.478125, false],
-        [752, 684, 7.5, 16.03125, false],
-        [1067, 999, 7.5, 23.4140625, false],
-        [1068, 556, 11, 19.1125, true],
-        [1322, 683, 11, 23.478125, true],
-        [1323, 683.5, 7.5, 16.01953125, true],
+        [512, 480, 32, 24, false],
+        [513, 481, 22, 16.534375, false],
+        [640, 608, 22, 20.9, false],
+        [641, 577, 22, 19.834375, false],
+        [762, 698, 22, 23.99375, false],
+        [763, 699, 15, 16.3828125, false],
+        [1067, 1003, 15, 23.5078125, false],
+        [1068, 560, 22, 19.25, true],
+        [1344, 698, 22, 23.99375, true],
+        [1345, 698.5, 15, 16.37109375, true],
       ];
       for (const [w, d, units, height, columns] of worked) {
         expect(drawn(w), "drawn at " + String(w)).toBe(d);
@@ -237,7 +237,7 @@ describe("label height on screen", () => {
       }
 
       // Every width from 360 to 1400: labels are 16px to 24px, and the size or the columns change
-      // at exactly the widths listed above (517, 752, 1068 and 1323).
+      // at exactly the widths listed above (513, 763, 1068 and 1345).
       let checked = 0;
       const changes: number[] = [];
       for (let w = 360; w <= 1400; w += 1) {
@@ -248,18 +248,18 @@ describe("label height on screen", () => {
         checked += 1;
       }
       expect(checked).toBe(1041);
-      expect(changes).toEqual([517, 752, 1068, 1323]);
+      expect(changes).toEqual([513, 763, 1068, 1345]);
 
-      // The three sizes also keep their drawn widths in the stated bands: 324 to 480 at 16,
-      // above 480 to 683 at 11, above 683 to 999 at 7.5, each 16px to 24px at both ends.
-      for (let d = 324; d <= 999; d += 1) {
-        const units = unitsForStage(d + 4);
-        expect(units, "drawn " + String(d)).toBe(d <= 480 ? 16 : d <= 683 ? 11 : 7.5);
+      // The three sizes also keep their drawn widths in the stated bands: 328 to 480 at 32,
+      // above 480 to 698 at 22, above 698 to 1003 at 15, each 16px to 24px at both ends.
+      for (let d = 328; d <= 1003; d += 1) {
+        const units = unitsForStage(d);
+        expect(units, "drawn " + String(d)).toBe(d <= 480 ? 32 : d <= 698 ? 22 : 15);
         expect(px(units, d), "drawn " + String(d)).toBeGreaterThanOrEqual(16);
         expect(px(units, d), "drawn " + String(d)).toBeLessThanOrEqual(24);
       }
-      expect(px(16, 324)).toBeCloseTo(16.2, 10);
-      expect(px(7.5, 999)).toBeCloseTo(23.4140625, 10);
+      expect(px(32, 328)).toBeCloseTo(16.4, 10);
+      expect(px(15, 1003)).toBeCloseTo(23.5078125, 10);
     },
   );
 });
@@ -390,23 +390,23 @@ describe("label overlap", () => {
   // jsdom has no layout, so this checks the model: the boxes come from layoutFor and the text
   // width model. The drawing scales uniformly, so overlap in drawing units does not depend on
   // the viewport width and is checked once per case. The real look in the real fonts is a hand
-  // check. The largest label size (16 units) is used here: a smaller size fits wherever 16 fits.
+  // check. The largest label size (32 units) is used here: a smaller size fits wherever 32 fits.
   // Property 15 checks the sizes at every width from 360 to 1400.
   test(
     "Feature: physics-app, Property 16: No label touches a wire, a symbol or another label",
     { timeout: 120_000 },
     () => {
       // Hand-worked, series with one bulb, label "12 Ω" and a reading "2 A":
-      // the bulb is at x 160, y 44. Its label is at baseline 102, so the box runs from
-      // 102 - 0.95 x 16 = 102 - 15.2 = 86.8 to 102 + 0.35 x 16 = 102 + 5.6 = 107.6, and from
-      // 160 - 16.8 to 160 + 16.8 in x (2.1 em x 16 = 33.6 wide).
-      // The bulb square ends at y 80, so 86.8 > 80 and they do not touch.
+      // the bulb is at x 320, y 80. Its label is at baseline 148, so the box runs from
+      // 148 - 0.95 x 32 = 148 - 30.4 = 117.6 to 148 + 0.35 x 32 = 148 + 11.2 = 159.2, and from
+      // 320 - 33.6 to 320 + 33.6 in x (2.1 em x 32 = 67.2 wide).
+      // The bulb square ends at y 80 + 36 = 116, so 117.6 > 116 and they do not touch.
       const sample = layoutFor("series", 1, { idealLines: 1, ammeter: false });
       const box = textBox("12 Ω", sample.bulbs[0]!.label);
-      expect(box.y0).toBeCloseTo(86.8, 10);
-      expect(box.y1).toBeCloseTo(107.6, 10);
-      expect(box.x0).toBeCloseTo(143.2, 10);
-      expect(box.x1).toBeCloseTo(176.8, 10);
+      expect(box.y0).toBeCloseTo(117.6, 10);
+      expect(box.y1).toBeCloseTo(159.2, 10);
+      expect(box.x0).toBeCloseTo(286.4, 10);
+      expect(box.x1).toBeCloseTo(353.6, 10);
 
       let checked = 0;
       const failures: string[] = [];
@@ -443,9 +443,9 @@ describe("label overlap", () => {
       expect(failures).toEqual([]);
       expect(checked).toBeGreaterThan(0);
 
-      // A second ideal line moves the second line 25 lower and the viewBox 25 taller.
+      // A second ideal line moves the second line 44 lower and the viewBox 44 taller.
       const tall = layoutFor("series", 1, { idealLines: 2, ammeter: false });
-      expect(tall.height).toBe(228 + 25);
+      expect(tall.height).toBe(420 + 44);
       expect(overlapProblems(tall, { bulb: "12 Ω", voltage: "12 V", reading: "", ideal: ["Ideal", "battery"], ammeter: false })).toEqual([]);
     },
   );

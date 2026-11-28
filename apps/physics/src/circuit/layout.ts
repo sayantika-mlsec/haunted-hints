@@ -61,6 +61,8 @@ export interface Layout {
     y: number;
     width: number;
     height: number;
+    /** Four plates, long, short, long, short. */
+    plates: Segment[];
     plus: { h: Segment; v: Segment };
     minus: Segment;
     voltage: LabelSpot;
@@ -71,23 +73,39 @@ export interface Layout {
 }
 
 
-const WIDTH = 320;
-const BASE_HEIGHT = 228;
-const LINE_STEP = 25;
-const LEFT = 40;
-const RIGHT = 280;
-const BOTTOM = 144;
-const SERIES_TOP = 44;
-const PARALLEL_TOP = 36;
-const PARALLEL_BULB_Y = 84;
+const WIDTH = 640;
+const BASE_HEIGHT = 420;
+const LINE_STEP = 44;
+const LEFT = 60;
+const RIGHT = 580;
+const BOTTOM = 250;
+const SERIES_TOP = 80;
+const PARALLEL_TOP = 64;
+const PARALLEL_BULB_Y = (PARALLEL_TOP + BOTTOM) / 2;
 const GLASS_R = 22;
-const AMMETER_R = 13;
+const AMMETER_R = 24;
 const BASE_W = 16;
 const BASE_H = 10;
-const BATTERY_HALF = 20;
-const VOLTAGE_Y = 188;
-const IDEAL_Y = 213;
+/** Half the width of the battery body: the outer plates sit at 21 with a 3-unit stroke, so 22.5. */
+const BATTERY_HALF = 22.5;
+/** Plate offsets from the battery centre, with their half heights: long, short, long, short. */
+const PLATE_OFFSETS = [-21, -7, 7, 21];
+const PLATE_HALF_HEIGHTS = [22, 12, 22, 12];
+const BODY_ABOVE = 46;
+const BODY_BELOW = 30;
+/** Baseline of the voltage label below the battery body: 30 + 34. */
+const VOLTAGE_DROP = 64;
 const MAX_BULBS = 3;
+const SERIES_BATTERY_X = 320;
+const SERIES_AMMETER_X = 470;
+const PARALLEL_BATTERY_X = 170;
+const PARALLEL_AMMETER_X = 270;
+const PARALLEL_FIRST_X = 350;
+const PARALLEL_STEP = 105;
+/** Baseline of the reading below the ammeter circle: 24 + 34. */
+const READING_DROP = AMMETER_R + 34;
+/** The letter A sits 10.5 below the circle centre, so a 32-unit capital looks centred. */
+const SYMBOL_DROP = 10.5;
 
 function diagonalRays(cx: number, cy: number, near: number, far: number): RayGeometry[] {
   return [
@@ -132,10 +150,11 @@ function toPath(s: Segment): string {
 }
 
 /**
- * Pure geometry for a circuit drawing, in drawing units (viewBox 320 wide,
- * 228 high plus 25 for each ideal-label line after the first). A `single`
- * circuit is laid out like a `series` one. The battery sits on the bottom wire
- * with its two labels in a column below it. Throws for a bulb count outside 1 to 3.
+ * Pure geometry for a circuit drawing, in drawing units (viewBox 640 wide,
+ * 420 high plus 44 for each ideal-label line after the first). A `single`
+ * circuit is laid out like a `series` one. The battery and the ammeter sit on the
+ * bottom wire. The battery has its two labels in a column below it, and the
+ * ammeter has its reading below it. Throws for a bulb count outside 1 to 3.
  */
 export function layoutFor(
   arrangement: Arrangement,
@@ -152,75 +171,72 @@ export function layoutFor(
   const top = parallel ? PARALLEL_TOP : SERIES_TOP;
   const xs: number[] = [];
   for (let i = 0; i < bulbCount; i += 1) {
-    xs.push(parallel ? 160 + 60 * i : LEFT + ((i + 1) * (RIGHT - LEFT)) / (bulbCount + 1));
+    xs.push(parallel ? PARALLEL_FIRST_X + PARALLEL_STEP * i : LEFT + ((i + 1) * (RIGHT - LEFT)) / (bulbCount + 1));
   }
   const lastX = xs[xs.length - 1] as number;
-  const bx = parallel ? 100 : 160;
+  const bx = parallel ? PARALLEL_BATTERY_X : SERIES_BATTERY_X;
   const by = BOTTOM;
 
   const idealLines: LabelSpot[] = [];
   for (let i = 0; i < options.idealLines; i += 1) {
-    idealLines.push({ x: bx, y: IDEAL_Y + i * LINE_STEP, anchor: "middle" });
+    idealLines.push({ x: bx, y: by + VOLTAGE_DROP + LINE_STEP * (i + 1), anchor: "middle" });
   }
   const battery = {
     x: bx - BATTERY_HALF,
-    y: by - BATTERY_HALF,
+    y: by - BODY_ABOVE,
     width: 2 * BATTERY_HALF,
-    height: 2 * BATTERY_HALF,
+    height: BODY_ABOVE + BODY_BELOW,
+    plates: PLATE_OFFSETS.map((dx, i) => seg(bx + dx, by - (PLATE_HALF_HEIGHTS[i] as number), bx + dx, by + (PLATE_HALF_HEIGHTS[i] as number))),
     plus: {
-      h: seg(bx - 15, by, bx - 5, by),
-      v: seg(bx - 10, by - 5, bx - 10, by + 5),
+      h: seg(bx - 22, by - 34, bx - 14, by - 34),
+      v: seg(bx - 18, by - 38, bx - 18, by - 30),
     },
-    minus: seg(bx + 5, by, bx + 15, by),
-    voltage: { x: bx, y: VOLTAGE_Y, anchor: "middle" as const },
+    minus: seg(bx + 14, by - 34, bx + 22, by - 34),
+    voltage: { x: bx, y: by + VOLTAGE_DROP, anchor: "middle" as const },
     idealLines,
   };
 
-  const ammeter = parallel
-    ? {
-        cx: LEFT,
-        cy: 90,
-        r: AMMETER_R,
-        symbol: { x: LEFT, y: 96.5, anchor: "middle" as const },
-        reading: { x: LEFT + 19, y: 96.5, anchor: "start" as const },
-      }
-    : {
-        cx: RIGHT,
-        cy: 122,
-        r: AMMETER_R,
-        symbol: { x: RIGHT, y: 128.5, anchor: "middle" as const },
-        reading: { x: RIGHT - 20, y: 128.5, anchor: "end" as const },
-      };
+  // The ammeter sits on the bottom wire, so its reading can go straight below it.
+  const acx = parallel ? PARALLEL_AMMETER_X : SERIES_AMMETER_X;
+  const ammeter = {
+    cx: acx,
+    cy: by,
+    r: AMMETER_R,
+    symbol: { x: acx, y: by + SYMBOL_DROP, anchor: "middle" as const },
+    reading: { x: acx, y: by + READING_DROP, anchor: "middle" as const },
+  };
 
   const wireSegments: Segment[] = [];
+  const left = bx - BATTERY_HALF;
+  const right = bx + BATTERY_HALF;
   if (parallel) {
-    wireSegments.push(seg(bx - BATTERY_HALF, by, LEFT, by));
-    if (options.ammeter) {
-      wireSegments.push(seg(LEFT, by, LEFT, ammeter.cy + AMMETER_R));
-      wireSegments.push(seg(LEFT, ammeter.cy - AMMETER_R, LEFT, top));
-    } else {
-      wireSegments.push(seg(LEFT, by, LEFT, top));
-    }
+    wireSegments.push(seg(left, by, LEFT, by));
+    wireSegments.push(seg(LEFT, by, LEFT, top));
     wireSegments.push(seg(LEFT, top, lastX, top));
-    wireSegments.push(seg(bx + BATTERY_HALF, by, lastX, by));
+    if (options.ammeter) {
+      wireSegments.push(seg(right, by, acx - AMMETER_R, by));
+      wireSegments.push(seg(acx + AMMETER_R, by, lastX, by));
+    } else {
+      wireSegments.push(seg(right, by, lastX, by));
+    }
     for (const x of xs) wireSegments.push(seg(x, top, x, by));
   } else {
-    wireSegments.push(seg(bx - BATTERY_HALF, by, LEFT, by));
+    wireSegments.push(seg(left, by, LEFT, by));
     wireSegments.push(seg(LEFT, by, LEFT, top));
     wireSegments.push(seg(LEFT, top, RIGHT, top));
+    wireSegments.push(seg(RIGHT, top, RIGHT, by));
     if (options.ammeter) {
-      wireSegments.push(seg(RIGHT, top, RIGHT, ammeter.cy - AMMETER_R));
-      wireSegments.push(seg(RIGHT, ammeter.cy + AMMETER_R, RIGHT, by));
+      wireSegments.push(seg(RIGHT, by, acx + AMMETER_R, by));
+      wireSegments.push(seg(acx - AMMETER_R, by, right, by));
     } else {
-      wireSegments.push(seg(RIGHT, top, RIGHT, by));
+      wireSegments.push(seg(RIGHT, by, right, by));
     }
-    wireSegments.push(seg(RIGHT, by, bx + BATTERY_HALF, by));
   }
 
   const bulbs = xs.map((x) =>
     parallel
-      ? bulbAt(x, PARALLEL_BULB_Y, { x, y: PARALLEL_TOP - 12, anchor: "middle" })
-      : bulbAt(x, SERIES_TOP, { x, y: SERIES_TOP + 58, anchor: "middle" }),
+      ? bulbAt(x, PARALLEL_BULB_Y, { x, y: PARALLEL_TOP - 20, anchor: "middle" })
+      : bulbAt(x, SERIES_TOP, { x, y: SERIES_TOP + 68, anchor: "middle" }),
   );
   return {
     width: WIDTH,
