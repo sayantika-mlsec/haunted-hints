@@ -462,16 +462,16 @@ describe("physics.css assumption note emphasis [static]", () => {
     }
   });
   test("note text on the tinted background is at least 4.5", () => {
-    // Text #f5f0e8 (unchanged, --hh-color-text) on note background #312126.
+    // Text #ece6f5 (--hh-color-text) on note background #312126.
     // Linear channel = ((c / 255 + 0.055) / 1.055) ^ 2.4.
-    // Text: R 245 -> 0.913, G 240 -> 0.871, B 232 -> 0.807.
-    //   L = 0.2126 * 0.913 + 0.7152 * 0.871 + 0.0722 * 0.807 = 0.194 + 0.623 + 0.058 = 0.876.
+    // Text: R 236 -> 0.839, G 230 -> 0.791, B 245 -> 0.913.
+    //   L = 0.2126 * 0.839 + 0.7152 * 0.791 + 0.0722 * 0.913 = 0.178 + 0.566 + 0.066 = 0.810.
     // Background: R 49 -> 0.031, G 33 -> 0.015, B 38 -> 0.019.
     //   L = 0.2126 * 0.031 + 0.7152 * 0.015 + 0.0722 * 0.019 = 0.0066 + 0.0108 + 0.0014 = 0.019.
-    // Ratio = (0.876 + 0.05) / (0.019 + 0.05) = 0.926 / 0.069 = 13.4, which is at least 4.5.
+    // Ratio = (0.810 + 0.05) / (0.019 + 0.05) = 0.860 / 0.069 = 12.5 (12.46 from the rounded figures, 12.50 unrounded), which is at least 4.5.
     const ratio = contrastRatio(value("--hh-color-text"), value("--hh-physics-note-background"));
     expect(ratio).toBeGreaterThanOrEqual(4.5);
-    expect(ratio).toBeCloseTo(13.4, 0);
+    expect(ratio).toBeCloseTo(12.5, 0);
   });
   test("the accent border is at least 3 against the page background", () => {
     expect(contrastRatio(value("--hh-physics-note-accent"), value("--hh-color-background"))).toBeGreaterThanOrEqual(3);

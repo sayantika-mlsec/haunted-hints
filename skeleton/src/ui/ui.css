@@ -2,10 +2,10 @@
 /* The .hh-root block is the only place with a literal value for a theme property. */
 
 .hh-root {
-  --hh-color-background: #ffffff;
-  --hh-color-surface: #f4f1fa;
-  --hh-color-text: #1b1b1f;
-  --hh-color-muted-text: #4a4a55;
+  --hh-color-background: #120e1c;
+  --hh-color-surface: #1c1530;
+  --hh-color-text: #ece6f5;
+  --hh-color-muted-text: #b6a9cc;
   --hh-color-primary: #4b2e83;
   --hh-color-on-primary: #ffffff;
   --hh-color-secondary: #e6e0f2;

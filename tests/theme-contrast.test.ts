@@ -9,8 +9,8 @@ import { cssBlocks, readTextFile } from "./helpers/css";
 //
 // The moon is in the Shell header now. Its grey is checked in header-moon-contrast.test.ts.
 
-const BACKGROUND = "#1a1423";
-const TEXT = "#f5f0e8";
+const BACKGROUND = "#120e1c";
+const TEXT = "#ece6f5";
 const ORANGE = "#ff9a3c";
 const MAX_OPACITY = 0.4;
 const MIN_CONTRAST = 4.5;
@@ -116,28 +116,29 @@ describe("backdrop images contrast", () => {
     }
   });
 
-  it("gives the worked mist blend (48.4, 35.8, 67.8)", () => {
-    // Mist #8a63c7 (138, 99, 199) at 0.2 over #1a1423 (26, 20, 35):
-    //   blend R = 26 * 0.8 + 138 * 0.2 = 48.4
-    //   blend G = 20 * 0.8 + 99 * 0.2 = 35.8
-    //   blend B = 35 * 0.8 + 199 * 0.2 = 67.8
+  it("gives the worked mist blend (42, 31, 62.2)", () => {
+    // Mist #8a63c7 (138, 99, 199) at 0.2 over #120e1c (18, 14, 28):
+    //   blend R = 18 * 0.8 + 138 * 0.2 = 42
+    //   blend G = 14 * 0.8 + 99 * 0.2 = 31
+    //   blend B = 28 * 0.8 + 199 * 0.2 = 62.2
     const mixed = blend(toRgb("#8a63c7"), 0.2, toRgb(BACKGROUND));
-    expect(mixed[0]).toBeCloseTo(48.4, 5);
-    expect(mixed[1]).toBeCloseTo(35.8, 5);
-    expect(mixed[2]).toBeCloseTo(67.8, 5);
+    expect(mixed[0]).toBeCloseTo(42, 5);
+    expect(mixed[1]).toBeCloseTo(31, 5);
+    expect(mixed[2]).toBeCloseTo(62.2, 5);
   });
 });
 
 // Bats: the .hh-bat--N rules in skeleton/shell.css.
 //
-// Hand-worked example, bat #8a63c7 (138, 99, 199) at 0.4 over #1a1423 (26, 20, 35):
-//   blend R = 26 * 0.6 + 138 * 0.4 = 70.8
-//   blend G = 20 * 0.6 + 99 * 0.4 = 51.6
-//   blend B = 35 * 0.6 + 199 * 0.4 = 100.6
-//   L = 0.04684
-//   text   #f5f0e8: (0.87559 + 0.05) / (0.04684 + 0.05) = 9.56
-//   orange #ff9a3c: (0.44697 + 0.05) / (0.04684 + 0.05) = 5.13
-//   against the page: (0.04684 + 0.05) / (0.008413 + 0.05) = 1.66, which is above 1.5
+// Hand-worked example, bat #8a63c7 (138, 99, 199) at 0.4 over #120e1c (18, 14, 28):
+//   blend R = 18 * 0.6 + 138 * 0.4 = 66
+//   blend G = 14 * 0.6 + 99 * 0.4 = 48
+//   blend B = 28 * 0.6 + 199 * 0.4 = 96.4
+//   linear 0.05448, 0.02956, 0.11799, so L = 0.011583 + 0.021139 + 0.008519 = 0.04124
+//   page #120e1c: linear 0.006049, 0.004391, 0.011612, so L = 0.001286 + 0.003141 + 0.000838 = 0.005265
+//   text   #ece6f5 (L 0.81019): (0.81019 + 0.05) / (0.04124 + 0.05) = 9.43
+//   orange #ff9a3c (L 0.44697): (0.44697 + 0.05) / (0.04124 + 0.05) = 5.45
+//   against the page: (0.04124 + 0.05) / (0.005265 + 0.05) = 1.65, which is above 1.5
 const MIN_VISIBLE = 1.5;
 
 const shellRaw = readTextFile("../skeleton/shell.css", import.meta.url);
@@ -198,15 +199,15 @@ describe("bat images contrast", () => {
     }
   });
 
-  it("gives the worked bat figures: blend (70.8, 51.6, 100.6), L 0.04684, text 9.56, orange 5.13, page 1.66", () => {
+  it("gives the worked bat figures: blend (66, 48, 96.4), L 0.04124, text 9.43, orange 5.45, page 1.65", () => {
     const bg = toRgb(BACKGROUND);
     const mixed = blend(toRgb("#8a63c7"), 0.4, bg);
-    expect(mixed[0]).toBeCloseTo(70.8, 5);
-    expect(mixed[1]).toBeCloseTo(51.6, 5);
-    expect(mixed[2]).toBeCloseTo(100.6, 5);
-    expect(luminanceOf(mixed)).toBeCloseTo(0.04684, 4);
-    expect(contrast(toRgb(TEXT), mixed)).toBeCloseTo(9.56, 2);
-    expect(contrast(toRgb(ORANGE), mixed)).toBeCloseTo(5.13, 2);
-    expect(contrast(mixed, bg)).toBeCloseTo(1.66, 2);
+    expect(mixed[0]).toBeCloseTo(66, 5);
+    expect(mixed[1]).toBeCloseTo(48, 5);
+    expect(mixed[2]).toBeCloseTo(96.4, 5);
+    expect(luminanceOf(mixed)).toBeCloseTo(0.04124, 4);
+    expect(contrast(toRgb(TEXT), mixed)).toBeCloseTo(9.43, 2);
+    expect(contrast(toRgb(ORANGE), mixed)).toBeCloseTo(5.45, 2);
+    expect(contrast(mixed, bg)).toBeCloseTo(1.65, 2);
   });
 });

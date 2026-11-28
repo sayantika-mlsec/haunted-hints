@@ -2,10 +2,10 @@
 /* The .hh-root block is the only place with a literal colour. */
 
 .hh-root {
-  --hh-color-background: #1a1423;
-  --hh-color-surface: #2a2036;
-  --hh-color-text: #f5f0e8;
-  --hh-color-muted-text: #c9bfd6;
+  --hh-color-background: #120e1c;
+  --hh-color-surface: #1c1530;
+  --hh-color-text: #ece6f5;
+  --hh-color-muted-text: #b6a9cc;
   --hh-color-primary: #ff9a3c;
   --hh-color-on-primary: #1a1423;
   --hh-color-secondary: #3d2f52;
@@ -251,7 +251,7 @@
 }
 /* The current hint box matches design-ref/physics-practise.png: dashed teal border, faint teal
    background, small uppercase teal heading, upright text. Teal is --hh-color-correct (#7ee0b5);
-   text stays #f5f0e8 on #1a1423 with 8% teal (--hh-physics-hint-background), far above 4.5 to 1. */
+   text stays #ece6f5 on #120e1c with 8% teal (--hh-physics-hint-background), far above 4.5 to 1. */
 .hh-physics-practise .hh-feedback__hint {
   border: var(--hh-border-width) dashed var(--hh-color-correct);
   background: var(--hh-physics-hint-background);

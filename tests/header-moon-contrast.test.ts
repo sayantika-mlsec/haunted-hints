@@ -3,14 +3,14 @@ import { cssBlocks, readTextFile } from "./helpers/css";
 
 // The Header_Moon is a flat grey crescent in skeleton/shell.css. Its grey must be at least 3 to 1 against the page.
 //
-// Hand-worked example, moon #9a9a9a (154, 154, 154) over the page #1a1423 (26, 20, 35), no opacity:
+// Hand-worked example, moon #9a9a9a (154, 154, 154) over the page #120e1c (18, 14, 28), no opacity:
 //   moon:  154 / 255 = 0.60392, linear = ((0.60392 + 0.055) / 1.055) ^ 2.4 = 0.62456 ^ 2.4 = 0.3232
 //          grey, so L = (0.2126 + 0.7152 + 0.0722) * 0.3232 = 0.3232
-//   page:  linear 26 -> 0.01033, 20 -> 0.00699, 35 -> 0.01688
-//          L = 0.2126 * 0.01033 + 0.7152 * 0.00699 + 0.0722 * 0.01688 = 0.002196 + 0.004999 + 0.001219 = 0.008414
-//   contrast = (0.3232 + 0.05) / (0.008414 + 0.05) = 0.3732 / 0.058414 = 6.39, which is above 3
+//   page:  linear 18 -> 0.006049, 14 -> 0.004391, 28 -> 0.011612
+//          L = 0.2126 * 0.006049 + 0.7152 * 0.004391 + 0.0722 * 0.011612 = 0.001286 + 0.003141 + 0.000838 = 0.005265
+//   contrast = (0.3232 + 0.05) / (0.005265 + 0.05) = 0.3732 / 0.055265 = 6.75, which is above 3
 
-const BACKGROUND = "#1a1423";
+const BACKGROUND = "#120e1c";
 const MIN_CONTRAST = 3;
 
 type Rgb = [number, number, number];
@@ -54,8 +54,8 @@ describe("Header_Moon grey", () => {
     expect(svg).toMatch(/rotate\(-20[ )]/);
   });
 
-  it("gives the worked contrast of 6.39 to 1 for #9a9a9a over #1a1423", () => {
-    expect(contrast(toRgb("#9a9a9a"), toRgb(BACKGROUND))).toBeCloseTo(6.39, 1);
+  it("gives the worked contrast of 6.75 to 1 for #9a9a9a over #120e1c", () => {
+    expect(contrast(toRgb("#9a9a9a"), toRgb(BACKGROUND))).toBeCloseTo(6.75, 1);
   });
 
   it("draws every paint at full opacity in a grey at least 3 to 1 against the page", () => {
