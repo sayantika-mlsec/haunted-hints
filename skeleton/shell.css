@@ -342,7 +342,17 @@
   --hh-scene-stones-narrow-repeat: no-repeat;
   --hh-scene-stones-narrow-pos: right 6% bottom 0.5rem;
   --hh-scene-stones-narrow-size: 3.5rem 4.667rem;
-  --hh-scene-fence: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 70'%3E%3Cg fill='%2314101d'%3E%3Cpath d='M4 70L4 14L6.5 2L9 14L9 70Z'/%3E%3Cpath d='M22 70L22 14L24.5 2L27 14L27 70Z'/%3E%3Crect x='0' y='30' width='36' height='4'/%3E%3Crect x='0' y='52' width='36' height='4'/%3E%3C/g%3E%3C/svg%3E");
+  /* Iron fence (Requirement 95): 240 x 70 units, fill #07050c, no text. Two rails (y 30 and 52, 4 high), 17 pointed pickets 4 wide at
+     12.75 steps from x 18 to x 222 with tips alternating at y 8 and y 16, and two end pillars (x 0 to 12 and 228 to 240) topped with a ball of radius 6.
+     Size: width min(15rem, 30vw), height auto, so 240px at 800px and wider, and 30vw below that (192px at 641px, 108px at 360px); height is 7/24 of the width.
+     Position: left X% means X% of (strip width W - fence width w), so the fence never leaves the strip.
+     Trade, X = 40%: the fence ends at 0.4W + 0.6w, at most 0.58W. The three stones start at 0.72W - 43px, so 0.58W <= 0.72W - 43 holds from W = 307px.
+       At 641px: 256 + 115 = 372px against 418px. At 1400px: 560 + 144 = 704px against 965px. The narrow stone starts at 0.94W - 53px: 209px against 286px at 360px.
+     Physics, X = 80%: the fence starts at 0.8(W - w). The last stone ends at 0.51W + 29px (narrow: 0.30W + 39px, one stone).
+       At 641px: 0.8 x 449 = 359px against 356px. At 1400px: 0.8 x 1160 = 928px against 743px. At 360px: 0.8 x 252 = 202px against 147px.
+     The house is drawn above the strip, so where the fence meets the house it passes behind it. */
+  --hh-scene-fence: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 70'%3E%3Cg fill='%2307050c'%3E%3Crect x='0' y='30' width='240' height='4'/%3E%3Crect x='0' y='52' width='240' height='4'/%3E%3Cpath d='M16 70L16 14L18 8L20 14L20 70Z'/%3E%3Cpath d='M28.75 70L28.75 22L30.75 16L32.75 22L32.75 70Z'/%3E%3Cpath d='M41.5 70L41.5 14L43.5 8L45.5 14L45.5 70Z'/%3E%3Cpath d='M54.25 70L54.25 22L56.25 16L58.25 22L58.25 70Z'/%3E%3Cpath d='M67 70L67 14L69 8L71 14L71 70Z'/%3E%3Cpath d='M79.75 70L79.75 22L81.75 16L83.75 22L83.75 70Z'/%3E%3Cpath d='M92.5 70L92.5 14L94.5 8L96.5 14L96.5 70Z'/%3E%3Cpath d='M105.25 70L105.25 22L107.25 16L109.25 22L109.25 70Z'/%3E%3Cpath d='M118 70L118 14L120 8L122 14L122 70Z'/%3E%3Cpath d='M130.75 70L130.75 22L132.75 16L134.75 22L134.75 70Z'/%3E%3Cpath d='M143.5 70L143.5 14L145.5 8L147.5 14L147.5 70Z'/%3E%3Cpath d='M156.25 70L156.25 22L158.25 16L160.25 22L160.25 70Z'/%3E%3Cpath d='M169 70L169 14L171 8L173 14L173 70Z'/%3E%3Cpath d='M181.75 70L181.75 22L183.75 16L185.75 22L185.75 70Z'/%3E%3Cpath d='M194.5 70L194.5 14L196.5 8L198.5 14L198.5 70Z'/%3E%3Cpath d='M207.25 70L207.25 22L209.25 16L211.25 22L211.25 70Z'/%3E%3Cpath d='M220 70L220 14L222 8L224 14L224 70Z'/%3E%3Crect x='0' y='24' width='12' height='46'/%3E%3Crect x='228' y='24' width='12' height='46'/%3E%3Ccircle cx='6' cy='18' r='6'/%3E%3Ccircle cx='234' cy='18' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  --hh-scene-fence-x: 40%;
   /* Last in-flow child of the Shell, pinned to the bottom, full window width. */
   position: relative;
   z-index: 0;
@@ -361,12 +371,12 @@
     var(--hh-scene-fence),
     var(--hh-scene-ground),
     var(--hh-scene-hill-near);
-  background-repeat: var(--hh-scene-stones-repeat), no-repeat, no-repeat, repeat-x, no-repeat, no-repeat;
+  background-repeat: var(--hh-scene-stones-repeat), no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
   background-position:
     var(--hh-scene-stones-pos),
     left 1% bottom 0,
     left var(--hh-scene-tree-x) bottom 0,
-    left bottom,
+    left var(--hh-scene-fence-x) bottom 0,
     0 0,
     0 0;
   /* Trees: width is min(9rem, 28vw) and min(7.5rem, 24vw), height auto (the image is 1:2). At 1400px: 144px by 288px, and 120px by 240px, inside the 300px strip. At 360px: 28vw = 100.8px, 24vw = 86.4px. */
@@ -374,7 +384,7 @@
     var(--hh-scene-stones-size),
     min(9rem, 28vw) auto,
     min(7.5rem, 24vw) auto,
-    2.25rem 4.375rem,
+    min(15rem, 30vw) auto,
     100% 100%,
     100% 100%;
 }
@@ -390,12 +400,12 @@
       var(--hh-scene-fence),
       var(--hh-scene-ground),
       var(--hh-scene-hill-near);
-    background-repeat: var(--hh-scene-stones-narrow-repeat), no-repeat, no-repeat, repeat-x, no-repeat, no-repeat;
+    background-repeat: var(--hh-scene-stones-narrow-repeat), no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
     background-position:
       var(--hh-scene-stones-narrow-pos),
       left 1% bottom 0,
       left var(--hh-scene-tree-x) bottom 0,
-      left bottom,
+      left var(--hh-scene-fence-x) bottom 0,
       0 0,
       0 0;
     /* Trees: min(7rem, 30vw) and min(5rem, 22vw) wide, height auto. At 360px: 7rem = 112px is above 30vw = 108px, so 108px (216px tall); 5rem = 80px is above 22vw = 79.2px, so 79.2px (158.4px tall). */
@@ -403,7 +413,7 @@
       var(--hh-scene-stones-narrow-size),
       min(7rem, 30vw) auto,
       min(5rem, 22vw) auto,
-      2.25rem 4.375rem,
+      min(15rem, 30vw) auto,
       100% 100%,
       100% 100%;
   }
@@ -458,6 +468,8 @@
   position: relative;
   /* Physics: the second tree stands at 70% across, beside the house. */
   --hh-scene-tree-x: 70%;
+  /* Physics: the fence stands right of the stones (see --hh-scene-fence). */
+  --hh-scene-fence-x: 80%;
   /* Physics: six stones in the middle, at 26%, 31%, 36%, 41%, 46% and 51% across. At 1400px a step is 5% of (1400 - 60) = 67px,
      so the 60px stones nearly touch, and the last one ends near 51% x 1340 + 60 = 743px, left of the house at 796px.
      Narrow windows show one stone (spire) at 30%, left of the house. */

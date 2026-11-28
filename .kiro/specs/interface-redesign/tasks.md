@@ -1011,7 +1011,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 94.1-94.5, 46.7_
 
-  - [ ] 10.16 Iron gate
+  - [x] 10.16 Iron gate
     - Requirement 95. Change `skeleton/shell.css`: an iron fence about 240 units wide with two rails, 17 pointed pickets at alternating heights and two end pillars topped with a ball, in `#07050c`, in the middle of the strip to the right of the stones, on both apps.
     - New test: rails, picket count and pillar balls (Requirement 95.4).
     - Tests changed (Requirement 119.4): `tests/shell-svg.test.tsx`, "every expected image is found", only the fence image name.
