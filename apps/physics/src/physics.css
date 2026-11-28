@@ -70,7 +70,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: var(--hh-space-unit);
+  /* 0.625rem between the tries text and the candles (Requirement 103.2). */
+  column-gap: 0.625rem;
   /* No row-gap: each item keeps its own space below it (margin-block-end, set with the item rule).
      That way the zero-height line break of the narrow top row (see below) adds no extra gap. */
   row-gap: 0;
@@ -149,7 +150,11 @@
   flex: 0 0 auto;
   white-space: nowrap;
   order: -4;
-  color: var(--hh-color-text);
+  /* Requirement 103.1: 0.8125rem, uppercase, letter spacing 0.4px (0.025rem), muted. */
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025rem;
+  color: var(--hh-color-muted-text);
 }
 /* The dot between the counter and the step position. Its alternative text is empty. */
 .hh-physics-practise .hh-physics-problem-counter::after {
@@ -165,10 +170,13 @@
   white-space: nowrap;
   order: -1;
   margin-inline-start: auto;
+  /* Aligned at the candle base: both items sit at the bottom of the line. */
+  align-self: flex-end;
 }
 .hh-physics-practise .hh-practise > .hh-candles {
   flex: 0 0 auto;
   order: -1;
+  align-self: flex-end;
 }
 /* Narrow Card: the right group wraps as a whole under the left group. The line break is an empty
    item as wide as the row, so the tries text and the candles (which follow it) share the next line.

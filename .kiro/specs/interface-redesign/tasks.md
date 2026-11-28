@@ -1118,7 +1118,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 121.1-121.10_
 
-  - [ ] 10.26 Physics candle artwork and counter line
+  - [x] 10.26 Physics candle artwork and counter line
     - Requirement 103.1 to 103.4, 103.6, 103.7 (not 103.5). Change `skeleton/theme.css`: the lit candle image (flame `#ffc861` over body `#f1e7d0`) and the out candle image (body `#8a8299` with a `#7d7396` smoke curve), flat fills, no text. Change `apps/physics/src/physics.css`: the counter text at the left (0.8125rem, uppercase, letter spacing 0.4px, muted), and the candles with the existing tries text at the right of the same line, gap 0.625rem, aligned at the candle base, wrapping by Requirement 49. Candle count, order, blown-out rule, class names and hidden-from-assistive-technology rule stay; the candle size is not touched here: the Physics-scoped equal size is set in 10.27, and the growing `:nth-child` rules in `skeleton/theme.css` stay unchanged.
     - New test: the candle size values that remain and the line layout (Requirement 103.7).
     - Tests changed (Requirement 119.4): `tests/header-card-fit-css.test.ts`, the case "counter, step position, tries text and candles read in that order, all before the givens", only where an assertion pins a size that Requirement 103 changes. `tests/theme-candles.test.tsx`, `tests/theme-bounds.test.ts` and `tests/theme-static.test.tsx` must pass unchanged.
