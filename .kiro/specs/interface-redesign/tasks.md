@@ -945,7 +945,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 87.1-87.7, 119.3, 119.4_
 
-  - [ ] 10.8 Panels, borders and corner radius
+  - [x] 10.8 Panels, borders and corner radius
     - Requirement 88.1 to 88.6 (not 88.7). Change `skeleton/shell.css` (Stage and Card panels: radius `--hh-radius-panel`, 1px border, padding 1.5rem and gap 1.125rem to 1.25rem), `apps/physics/src/physics.css` (Stage on the stage token with `var(--hh-color-stage-border)`, Card padding 1.75rem, inner boxes and fields on the radius tokens), `apps/trade-checker/ui/trade-checker.css` (tile, checks panel and histogram panel radius `--hh-radius-tile`). Borders read `var(--hh-border-thin) solid var(--hh-color-panel-border)` (defined by 10.3, which runs earlier). Add the Physics Stage inner shadow (140px blur, 40px spread, 85% black) on one new empty element `hh-physics-stage__shade` in `apps/physics/src/stage/stage.tsx` (`aria-hidden`, no text, `pointer-events: none`).
     - New test: each radius, border width and padding (Requirement 88.8).
     - Tests changed: none expected. If a Physics label or box test fails, stop under group 10 rule 1.

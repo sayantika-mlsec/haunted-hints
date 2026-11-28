@@ -33,6 +33,8 @@
   --hh-physics-note-accent: #ff9a3c;
   --hh-physics-note-background: #312126;
   --hh-physics-hint-background: rgba(126, 224, 181, 0.08);
+  /* Stage inner shadow: 140px blur, 40px spread, 85% black (Requirement 88.6). */
+  --hh-physics-stage-shadow: inset 0 0 140px 40px rgba(0, 0, 0, 0.85);
   background: var(--hh-color-background);
   color: var(--hh-color-text);
   font-family: var(--hh-font-family);
@@ -61,12 +63,10 @@
   row-gap: 0;
   position: relative;
   margin: var(--hh-space-unit) 0;
-  /* The last item brings 1.5 units of space below it, so the bottom padding is 2 - 1.5 = 0.5 units. */
-  padding: calc(var(--hh-space-unit) * 2);
-  padding-block-end: calc(var(--hh-space-unit) * 0.5);
-  background: var(--hh-color-surface);
-  border: var(--hh-border-width) solid var(--hh-color-border);
-  border-radius: var(--hh-radius);
+  /* The Card panel (shell.css) carries the padding, 1.75rem for Physics. */
+  padding: 0;
+  /* The Card panel itself is .hh-shell__card (shell.css), so this inner box draws no second panel. */
+  border: 0;
   /* Words that are too long break, so no text is cut off or reaches past the padding. */
   overflow-wrap: anywhere;
 }
@@ -87,6 +87,18 @@
 /* The Card is the query container for the top row, so the row can react to the width it really has. */
 .hh-shell__card {
   container-type: inline-size;
+}
+/* Physics Card padding is 1.75rem (Requirement 88.1). */
+.hh-shell .hh-shell__card {
+  --hh-panel-padding: 1.75rem;
+}
+/* Physics Stage panel: the stage token and the stage border token (Requirement 88.5). The Stage makes its own
+   stacking context so the shade can sit behind the circuit and above the panel colour. */
+.hh-shell .hh-shell__stage {
+  position: relative;
+  isolation: isolate;
+  background: var(--hh-color-stage);
+  border-color: var(--hh-color-stage-border);
 }
 /* The Stage is a size container too, so the circuit labels can step their size with the width the
    circuit really has (see the label size note below). */
@@ -288,6 +300,16 @@
 .hh-physics-stage {
   display: block;
   margin: var(--hh-space-unit) 0;
+}
+/* Stage inner shadow (Requirement 88.6): 140px blur, 40px spread, 85% black, on one empty decoration element.
+   It covers the whole panel: the Stage box has the panel padding around it and a block margin of one unit. */
+.hh-physics-stage__shade {
+  position: absolute;
+  inset: calc(-1 * (var(--hh-panel-padding) + var(--hh-space-unit))) calc(-1 * var(--hh-panel-padding));
+  z-index: -1;
+  border-radius: var(--hh-radius-panel);
+  box-shadow: var(--hh-physics-stage-shadow);
+  pointer-events: none;
 }
 /* Shell columns: a column with nothing in it takes no room. The nav row holds the progress strip. */
 .hh-physics-explore:empty,
@@ -712,4 +734,23 @@
 }
 .hh-physics-steps__check {
   margin-inline-end: calc(var(--hh-space-unit) / 2);
+}
+
+/* Corner radius on the tokens (Requirement 88.3, 88.4). Inner boxes 0.875rem, answer fields 0.75rem, buttons 0.625rem. */
+.hh-physics-practise .hh-feedback__message,
+.hh-physics-practise .hh-feedback__hint,
+.hh-physics-practise .hh-feedback__misconception,
+.hh-physics-stage__status,
+.hh-physics-prediction,
+.hh-physics-observe__region,
+.hh-worked,
+.hh-circuit {
+  border-radius: var(--hh-radius-box);
+}
+.hh-physics-practise .hh-select,
+.hh-physics-practise input:not([type="checkbox"], [type="radio"], [type="range"]) {
+  border-radius: var(--hh-radius-control-large);
+}
+.hh-physics-practise .hh-button {
+  border-radius: var(--hh-radius-control);
 }

@@ -142,6 +142,20 @@
   flex: var(--hh-card-grow, 1) 1 var(--hh-card-basis, 20rem);
   min-width: 0;
 }
+/* Stage and Card panels (Requirement 88.1, 88.5): radius 1.25rem, a 1px border, padding 1.5rem and an inner gap of 1.125rem.
+   The apps set the panel colours and may change the padding through --hh-panel-padding. */
+.hh-shell__stage,
+.hh-shell__card {
+  --hh-panel-padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  box-sizing: border-box;
+  padding: var(--hh-panel-padding);
+  background: var(--hh-color-surface);
+  border: var(--hh-border-thin) solid var(--hh-color-panel-border);
+  border-radius: var(--hh-radius-panel);
+}
 
 /* Below region: a full-width row under both columns, before the footer. One column at 360px.
    The app lays out its own content inside it. */

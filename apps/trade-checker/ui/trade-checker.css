@@ -587,8 +587,8 @@
 .trade-tile {
   background: var(--hh-color-surface);
   color: var(--hh-color-text);
-  border: var(--hh-border-width) solid var(--hh-color-border);
-  border-radius: var(--hh-radius);
+  border: var(--hh-border-thin) solid var(--hh-color-panel-border);
+  border-radius: var(--hh-radius-tile);
   padding: calc(var(--hh-space-unit) * 2);
   font-variant-numeric: tabular-nums;
 }
@@ -617,6 +617,10 @@
   grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--hh-space-unit) * 2);
   margin-top: calc(var(--hh-space-unit) * 2);
+  /* The checks panel (Requirement 88.2). */
+  padding: calc(var(--hh-space-unit) * 2);
+  border: var(--hh-border-thin) solid var(--hh-color-panel-border);
+  border-radius: var(--hh-radius-tile);
 }
 
 .trade-ladder-list,
@@ -785,8 +789,8 @@
   margin-block: calc(var(--hh-space-unit) * 2);
   padding: calc(var(--hh-space-unit) * 2);
   background: var(--hh-color-surface);
-  border: var(--hh-border-width) solid var(--hh-color-border);
-  border-radius: var(--hh-radius);
+  border: var(--hh-border-thin) solid var(--hh-color-panel-border);
+  border-radius: var(--hh-radius-tile);
 }
 .trade-histogram-title {
   margin: 0 0 var(--hh-space-unit);
