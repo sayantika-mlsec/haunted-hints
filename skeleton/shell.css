@@ -144,7 +144,7 @@
   border: var(--hh-border-thin) solid var(--hh-color-control-border);
   border-radius: 0.625rem;
   background: transparent;
-  color: var(--hh-color-control-text, #cfc4e2);
+  color: var(--hh-color-control-text);
   font-size: 0.875rem;
   font-weight: 500;
 }

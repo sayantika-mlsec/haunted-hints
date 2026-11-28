@@ -900,6 +900,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Tests changed: none. Tests that must stay green: `tests/ui-css.test.ts` (the fifteen properties on `.hh-root` in `ui.css` are untouched), `tests/physics/theme-css.test.ts`, `tests/theme-contrast.test.ts`, `tests/theme-new-colours.test.ts`.
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
     - Close: full suite green, typecheck clean.
+    - Repair: the Requirement 85.1 token `--hh-color-control-text: #cfc4e2` was missing from `skeleton/theme.css` and is now on the `.hh-root` rule. The hex fallbacks `var(--hh-color-control-text, #cfc4e2)` in `skeleton/shell.css` and `apps/trade-checker/ui/trade-checker.css` are now `var(--hh-color-control-text)`. New test file `tests/theme-85-1-tokens.test.ts` checks the value and the 4.5 to 1 contrast on the panel and page.
     - _Requirements: 85.1-85.4, 85.6, 88.2-88.4_
 
   - [x] 10.3 Border tokens and the thin border width
@@ -977,7 +978,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 91.1-91.5_
 
-  - [ ] 10.12 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 10.12 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Part 1 (shared look) ends here.
 
   - [ ] 10.13 Scene base: hills, ground, sky tint and two mist layers
