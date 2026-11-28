@@ -20,6 +20,7 @@ body {
   --hh-color-correct: #7ee0b5;
   --hh-color-wrong: #ff6b5b;
   --hh-font-family-heading: "Space Grotesk", "Nirmala UI", "Noto Sans Bengali", "Vrinda", sans-serif;
+  font-family: "Inter", "Nirmala UI", "Noto Sans Bengali", "Vrinda", sans-serif;
 }
 
 /* Form controls. */

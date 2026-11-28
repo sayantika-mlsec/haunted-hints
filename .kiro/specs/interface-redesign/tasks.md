@@ -886,7 +886,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Group 10 rule 6 (new tests): each task adds a CSS-text or markup test for the requirement it cites, in a new file, with a hand-worked example in a comment where a fit or a ratio is checked.
     - Every group 10 task ends with the full suite passing and the typecheck clean, stated in the task text.
 
-  - [ ] 10.1 Self-hosted fonts
+  - [x] 10.1 Self-hosted fonts
     - Requirement 84. Add the three missing weights (Inter 500 and 600, Space Grotesk 600) as imports of the existing `@fontsource` packages in `apps/physics/src/main.tsx` and `apps/trade-checker/ui/main.tsx`. In `skeleton/theme.css`, set the body font stack on `.hh-root` to Inter first with the existing Bengali-capable and generic fallbacks, and apply the heading face (`--hh-font-family-heading`) to the Shell `h1` in `skeleton/shell.css`. Tile figures, verdict headline, question and histogram numbers get the heading face in their own tasks.
     - New test: both entry files import Inter 400, 500, 600 and Space Grotesk 500, 600, 700, and neither entry file nor either `index.html` holds a font host address, `<link>` to a font host or `@import` of one (Requirement 84.5).
     - Tests changed: none.

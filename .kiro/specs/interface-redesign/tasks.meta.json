@@ -1418,6 +1418,18 @@
         "chatSessionId": "sess_d1699443-7043-4fd3-8a50-5bc0ab4c0bfd",
         "timestamp": 1795847110964
       }
+    ],
+    "10.1 Self-hosted fonts": [
+      {
+        "executionId": "2f883707-1a2c-4b94-9a11-56eba9a1fa0b",
+        "chatSessionId": "sess_94eb635c-16db-4029-83fb-308ff004fe40",
+        "timestamp": 1795853465437
+      },
+      {
+        "executionId": "2f883707-1a2c-4b94-9a11-56eba9a1fa0b",
+        "chatSessionId": "sess_94eb635c-16db-4029-83fb-308ff004fe40",
+        "timestamp": 1795853640991
+      }
     ]
   }
 }

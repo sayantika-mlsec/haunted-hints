@@ -35,6 +35,7 @@
 /* Brand cell: it may shrink, and the title and the subtitle wrap at spaces (and inside a long word),
    so nothing is cut off at 360px or in Bengali. The cell never grows past its row. */
 .hh-shell__title {
+  font-family: var(--hh-font-family-heading);
   margin: 0;
   min-width: 0;
   white-space: normal;
