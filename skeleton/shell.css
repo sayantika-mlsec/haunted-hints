@@ -10,16 +10,29 @@
   background: none;
 }
 
+/* Page width (Requirement 87). The column is at most 86rem (1376px) wide and centred. The side padding is
+   2rem (--hh-shell-side), so at 1440px the column is 1440 - 2 x 32 = 1376px. At 40rem (640px) and below the
+   side padding shrinks to the old small-screen value, 1rem. The block padding is 1.5rem at the top; the
+   bottom edge belongs to the Scene_Strip, so no bottom padding is set. */
 .hh-shell {
+  --hh-shell-side: 2rem;
   position: relative;
-  /* Wider than the 48rem root column, never wider than the window. */
-  width: min(72rem, calc(100vw - 2rem));
-  margin-inline: calc(50% - min(36rem, 50vw - 1rem));
+  /* Wider than the 48rem root column, never wider than the window less the side padding. */
+  width: min(86rem, calc(100vw - 2 * var(--hh-shell-side)));
+  margin-inline: calc(50% - min(43rem, 50vw - var(--hh-shell-side)));
+  padding-block: 1.5rem 0;
   /* Flex column: the Scene_Strip is the last child and margin-top: auto pins it to the bottom edge. */
   display: flex;
   flex-direction: column;
+  /* 1.25rem between the Header, the Body and the footer. */
+  gap: 1.25rem;
   min-height: 100vh;
   min-height: 100dvh;
+}
+@media (max-width: 40rem) {
+  .hh-shell {
+    --hh-shell-side: 1rem;
+  }
 }
 
 .hh-shell__header {
@@ -110,18 +123,23 @@
 .hh-shell__body {
   display: flex;
   flex-wrap: wrap;
-  gap: calc(var(--hh-space-unit) * 3);
+  /* The two columns stretch to the same height. */
+  align-items: stretch;
+  /* 1.5rem between the Stage and the Card. */
+  gap: 1.5rem;
   position: relative;
   z-index: 1;
   /* The last content keeps clear space above the strip. */
   margin-block-end: 1rem;
 }
+/* The flex bases are set per app: Physics Stage 35rem and Card 26.25rem, Trade Stage 23.75rem and Card 38.75rem.
+   --hh-card-grow is 1 here and 2 in the Trade app. The fallbacks are the old shared bases. */
 .hh-shell__stage {
-  flex: 1 1 28rem;
+  flex: 1 1 var(--hh-stage-basis, 28rem);
   min-width: 0;
 }
 .hh-shell__card {
-  flex: 1 1 20rem;
+  flex: var(--hh-card-grow, 1) 1 var(--hh-card-basis, 20rem);
   min-width: 0;
 }
 

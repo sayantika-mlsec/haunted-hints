@@ -79,6 +79,11 @@
 .hh-physics-practise *::after {
   box-sizing: border-box;
 }
+/* Column bases (Requirement 87.5): Stage 35rem = 560px, Card 26.25rem = 420px. Both grow equally. */
+.hh-shell {
+  --hh-stage-basis: 35rem;
+  --hh-card-basis: 26.25rem;
+}
 /* The Card is the query container for the top row, so the row can react to the width it really has. */
 .hh-shell__card {
   container-type: inline-size;
@@ -453,43 +458,44 @@
    The circuit fills the Stage, so its drawn width follows the Stage. The 2px borders are inside the
    circuit's width (border-box), so drawn = Stage width - 4. On screen a label is
    F_units × drawn ÷ 320 px high, where 320 is the viewBox width. It must stay from 16px to 24px.
-   Base size, drawn 288 to 420:
-     F_units = ceil(16 × 320 ÷ 288) = 18, so font-size is 18 ÷ 16 = 1.125rem.
-     18 × 288 ÷ 320 = 16.2px and 18 × 420 ÷ 320 = 23.625px.
-   Middle size, drawn above 420 to 600:
-     F_units = 12.5, so font-size is 12.5 ÷ 16 = 0.78125rem.
-     12.5 × 420 ÷ 320 = 16.40625px and 12.5 × 600 ÷ 320 = 23.4375px.
-   Large size, drawn above 600 to 800:
-     F_units = 9, so font-size is 9 ÷ 16 = 0.5625rem.
-     9 × 600 ÷ 320 = 16.875px and 9 × 800 ÷ 320 = 22.5px.
-   The container queries test the Stage width (drawn + 4): above 420 + 4 = 424px = 26.5rem, and
-   above 600 + 4 = 604px = 37.75rem. The Stage is S ÷ 2 + 52 wide in two columns, or S wide in one
-   column, where S = min(1152, viewport - 32). At 360px the circuit is drawn 324 wide, and at 1400px it
-   is drawn 624 wide. A browser without container queries keeps the base size.
+   Base size, drawn 324 to 480:
+     F_units = ceil(16 × 320 ÷ 324) = ceil(15.80) = 16, so font-size is 16 ÷ 16 = 1rem.
+     16 × 324 ÷ 320 = 16.2px and 16 × 480 ÷ 320 = 24px.
+   Middle size, drawn above 480 to 683:
+     F_units = 11, so font-size is 11 ÷ 16 = 0.6875rem.
+     11 × 480 ÷ 320 = 16.5px and 11 × 683 ÷ 320 = 23.478px.
+   Large size, drawn above 683 to 999:
+     F_units = 7.5, so font-size is 7.5 ÷ 16 = 0.46875rem.
+     7.5 × 683 ÷ 320 = 16.008px and 7.5 × 999 ÷ 320 = 23.414px.
+   The container queries test the Stage width (drawn + 4): above 480 + 4 = 484px = 30.25rem, and
+   above 683 + 4 = 687px = 42.9375rem. The Stage is 560 + (S - 1004) ÷ 2 wide in two columns, or S wide
+   in one column, where S = min(1376, viewport - 64) above 640px and min(1376, viewport - 32) at or below
+   640px. At 360px the circuit is drawn 324 wide, and at 1400px it is drawn 722 wide. A browser without
+   container queries keeps the base size.
    This assumes a 16px root font size. */
 .hh-bulb__label,
 .hh-circuit__battery-label,
 .hh-circuit__battery-voltage,
 .hh-circuit__ammeter-text,
 .hh-circuit__ammeter-symbol {
-  font-size: 1.125rem;
+  font-size: 1rem;
 }
-@container (width > 26.5rem) {
+@container (width > 30.25rem) {
   .hh-bulb__label,
   .hh-circuit__battery-label,
   .hh-circuit__battery-voltage,
   .hh-circuit__ammeter-text,
   .hh-circuit__ammeter-symbol {
-    font-size: 0.78125rem;
+    font-size: 0.6875rem;
   }
 }
-@container (width > 37.75rem) {
+@container (width > 42.9375rem) {
   .hh-bulb__label,
   .hh-circuit__battery-label,
   .hh-circuit__battery-voltage,
   .hh-circuit__ammeter-text,
   .hh-circuit__ammeter-symbol {
-    font-size: 0.5625rem;
+    font-size: 0.46875rem;
   }
 }
 

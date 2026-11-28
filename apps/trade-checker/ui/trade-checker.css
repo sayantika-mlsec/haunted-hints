@@ -157,6 +157,12 @@
   --trade-stone-gap: calc(var(--hh-space-unit) * 2);
   gap: calc(var(--hh-space-unit) * 3) var(--trade-stone-gap);
 }
+/* Column bases (Requirement 87.5): Stage 23.75rem = 380px, Card 38.75rem = 620px, and the Card grows twice as fast. */
+.hh-shell {
+  --hh-stage-basis: 23.75rem;
+  --hh-card-basis: 38.75rem;
+  --hh-card-grow: 2;
+}
 /* The Card is the size container for the grid, so the columns follow the Card width. */
 .hh-shell__card {
   container-type: inline-size;
@@ -360,9 +366,9 @@
   margin-block-start: var(--hh-space-unit);
 }
 
-/* Side by side (Stage 28rem + Card 20rem + gap 1.5rem + 2rem window margin = 51.5rem, see skeleton/shell.css):
+/* Side by side (Stage 23.75rem + Card 38.75rem + gap 1.5rem + 4rem window margin = 68rem, see skeleton/shell.css):
    the open assumptions list scrolls in its own box. Stacked, the class has no rule and the list keeps its full height. */
-@media (min-width: 51.5rem) {
+@media (min-width: 68rem) {
   .trade-assumptions-scroll {
     max-height: 24rem;
     overflow-y: auto;

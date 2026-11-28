@@ -5,8 +5,9 @@ import { describe, expect, it } from "vitest";
 const path = fileURLToPath(new URL("../../apps/trade-checker/ui/trade-checker.css", import.meta.url));
 const css = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
-// Side by side from 51.5rem: Stage 28rem + Card 20rem + gap 1.5rem = 49.5rem, plus 2rem window margin = 51.5rem.
-const QUERY = "@media (min-width: 51.5rem)";
+// Side by side from 68rem: Stage 23.75rem + Card 38.75rem + gap 1.5rem = 64rem, plus 4rem window margin
+// (2rem each side) = 68rem. In px: 380 + 620 + 24 = 1024, plus 64 = 1088 = 68 x 16.
+const QUERY = "@media (min-width: 68rem)";
 
 function mediaBody(): string {
   const start = css.indexOf(QUERY);
