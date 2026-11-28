@@ -67,10 +67,11 @@ describe("Physics panels (Requirement 88.1, 88.3 to 88.6)", () => {
       ".hh-physics-practise .hh-feedback__message",
       ".hh-physics-practise .hh-feedback__hint",
       ".hh-physics-practise .hh-feedback__misconception",
-      ".hh-physics-stage__status",
     ]) {
       expect(declarations(physics, s).get("border-radius"), s).toBe("var(--hh-radius-box)");
     }
+    // Task 10.21, Requirement 99.2: the status chip leaves the box-radius group and has the control radius, 0.625rem.
+    expect(declarations(physics, ".hh-physics-stage__status").get("border-radius")).toBe("var(--hh-radius-control)");
   });
   test("answer fields use 0.75rem and buttons 0.625rem", () => {
     expect(declarations(physics, ".hh-physics-practise .hh-select").get("border-radius")).toBe("var(--hh-radius-control-large)");

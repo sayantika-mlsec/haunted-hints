@@ -372,9 +372,21 @@
   margin: calc(var(--hh-space-unit) / 2) 0;
   color: var(--hh-color-text);
 }
+/* Status chip (Requirement 99.2, 99.3): one chip under the circuit, as wide as its text. The background is the
+   token --hh-physics-pill-background (#17112a). Radius 0.625rem (10px), padding 0.5rem 0.75rem (8px 12px),
+   size 0.875rem (14px). While the answer is wrong it uses the wrong box background and text tokens. */
 .hh-physics-stage__status {
+  width: fit-content;
   margin: var(--hh-space-unit) 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--hh-radius-control);
+  background: var(--hh-physics-pill-background);
   color: var(--hh-color-text);
+  font-size: 0.875rem;
+}
+.hh-physics-stage__status[data-state="wrong"] {
+  background: var(--hh-color-wrong-box);
+  color: var(--hh-color-wrong-box-text);
 }
 /* Stage caption (Requirement 98.2): heading face, 0.9375rem (15px), muted token, top left. */
 .hh-physics-stage__caption {
@@ -787,7 +799,6 @@
 .hh-physics-practise .hh-feedback__message,
 .hh-physics-practise .hh-feedback__hint,
 .hh-physics-practise .hh-feedback__misconception,
-.hh-physics-stage__status,
 .hh-physics-prediction,
 .hh-physics-observe__region,
 .hh-worked {

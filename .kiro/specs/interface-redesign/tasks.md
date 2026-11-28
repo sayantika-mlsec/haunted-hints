@@ -1058,14 +1058,15 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 98.1-98.6, 100.1, 56.3, 119.4_
 
-  - [ ] 10.21 Physics status chip
+  - [x] 10.21 Physics status chip
     - Requirement 99. Verified: the given values are the second `h3` and the second `ul` among the children of `.hh-practise` inside the Card (`.hh-shell__card`), ordered by CSS `order` inside the Card; the Stage is another container, so CSS `order` cannot move them. The givens stay in the Card and are not restyled as chips.
     - Change `apps/physics/src/physics.css` only: style the existing `.hh-physics-stage__status` as one chip under the circuit (background `#17112a`, radius 0.625rem, padding `0.5rem 0.75rem`, size 0.875rem, width fits the text), and for `[data-state="wrong"]` use the wrong box background and the wrong box text token. No text and no number is added.
     - New test: the values (Requirement 99.6), the contrast of each chip text pair (text token on `#17112a`, wrong box text `#ffb3a6` on `#2a1414`), and that the givens rules are not changed.
-    - Tests changed: none. `tests/physics/visual-theme.test.tsx`, the Practise panel tests and `tests/header-card-fit-css.test.ts` (givens order) stay unchanged.
-    - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
+    - Tests changed (approved, Requirement 119.4): `tests/ui-panels-radius-css.test.ts`, the case "inner boxes use the box radius": `.hh-physics-stage__status` is removed from the box-radius list and asserted separately to have `border-radius` `var(--hh-radius-control)` (0.625rem, Requirement 99.2). The other three selectors and every other assertion stay. Reason: Requirement 99.2 sets the chip radius to 0.625rem, so the chip leaves the box-radius group. The grouped box-radius rule in `physics.css` loses `.hh-physics-stage__status`, so no rule is overridden.
+    - Unchanged: `tests/physics/visual-theme.test.tsx`, the Practise panel tests and `tests/header-card-fit-css.test.ts` (givens order).
+    - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any test change other than the one above stops the task and is reported.
     - Close: full suite green, typecheck clean.
-    - _Requirements: 99.1-99.6_
+    - _Requirements: 99.1-99.6, 119.4_
 
   - [ ] 10.22 Circuit wires, battery and ammeter in the 640 by 420 view box
     - Requirement 100. The new view box and Stage width change `tests/physics/label-fit.test.ts`; the user approved it and it is on the Requirement 119.4 list (Q9 = A).
