@@ -983,7 +983,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
   - [x] 10.12 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Part 1 (shared look) ends here.
 
-  - [ ] 10.13 Scene base: hills, ground, sky tint and two mist layers
+  - [x] 10.13 Scene base: hills, ground, sky tint and two mist layers
     - Requirement 92. Change `skeleton/shell.css`: the Scene_Strip is 18.75rem tall, bottom-pinned as now; far hill `#1a1329`, near hill `#0f0a1a`, ground band `#07050c`, a faint orange sky tint fading in from the top of the strip; two ground-mist layers (blurred pale ellipses) that drift with the existing `hh-fog-drift` keyframes at different durations and directions and stop under reduced motion. New images are SVG data images on empty elements, `aria-hidden`, no text, pointer events off, behind the Body. Soft glows are allowed (Requirement 47.1). If a second `@keyframes` is needed it goes in `shell.css` and in the reduced-motion block.
     - Files of this task: `skeleton/shell.css`, `skeleton/theme.css` and `apps/trade-checker/ui/trade-checker.css`.
     - Backdrop cleanup in `skeleton/theme.css`, rule `.hh-root::before`: remove the third image (the wave mist: viewBox 0 0 240 80, fill `#8a63c7` at 0.2) and its `repeat-x`, `left bottom` and `24rem 8rem` entries. Keep the two cobweb images and their text unchanged. Show one cobweb per app: `background-size` reads two custom properties with defaults, `--hh-cobweb-left-size` (default `9rem 9rem`) and `--hh-cobweb-right-size` (default `0 0`); `apps/trade-checker/ui/trade-checker.css` sets the left to `0 0` and the right to `9rem 9rem`. Result: Physics shows the cobweb top left, Trade shows it top right.

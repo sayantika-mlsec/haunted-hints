@@ -20,6 +20,9 @@
   --hh-space-unit: 0.5rem;
   --hh-radius: 0.375rem;
   --hh-border-width: 2px;
+  /* One cobweb per app (Requirement 92.3): Trade shows the cobweb at the top right only. */
+  --hh-cobweb-left-size: 0 0;
+  --hh-cobweb-right-size: 9rem 9rem;
   background: var(--hh-color-background);
   color: var(--hh-color-text);
   font-family: var(--hh-font-family);

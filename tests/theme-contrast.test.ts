@@ -85,8 +85,8 @@ describe("backdrop images contrast", () => {
 
   it("finds the .hh-root::before rule and its images", () => {
     expect(rule).toBeDefined();
-    // Two cobwebs and mist. The moon moved to the Shell header.
-    expect(images.length).toBe(3);
+    // Two cobwebs. The moon moved to the Shell header and the mist moved to the Scene_Strip.
+    expect(images.length).toBe(2);
   });
 
   it("uses no gradient, opacity= or style= in any image", () => {
@@ -116,8 +116,8 @@ describe("backdrop images contrast", () => {
     }
   });
 
-  it("gives the worked mist blend (42, 31, 62.2)", () => {
-    // Mist #8a63c7 (138, 99, 199) at 0.2 over #120e1c (18, 14, 28):
+  it("gives the worked purple blend (42, 31, 62.2)", () => {
+    // Purple #8a63c7 (138, 99, 199) at 0.2 over #120e1c (18, 14, 28):
     //   blend R = 18 * 0.8 + 138 * 0.2 = 42
     //   blend G = 14 * 0.8 + 99 * 0.2 = 31
     //   blend B = 28 * 0.8 + 199 * 0.2 = 62.2
