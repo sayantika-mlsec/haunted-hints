@@ -1430,6 +1430,18 @@
         "chatSessionId": "sess_94eb635c-16db-4029-83fb-308ff004fe40",
         "timestamp": 1795853640991
       }
+    ],
+    "10.2 Mockup role tokens (new tokens only)": [
+      {
+        "executionId": "7a99cd58-6ce7-4e16-9c51-03ee3a786863",
+        "chatSessionId": "sess_0c1c1c2d-63d2-4897-9570-02a7ee7dced8",
+        "timestamp": 1795853763192
+      },
+      {
+        "executionId": "7a99cd58-6ce7-4e16-9c51-03ee3a786863",
+        "chatSessionId": "sess_0c1c1c2d-63d2-4897-9570-02a7ee7dced8",
+        "timestamp": 1795854123740
+      }
     ]
   }
 }

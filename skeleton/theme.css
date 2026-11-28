@@ -19,6 +19,26 @@ body {
   isolation: isolate;
   --hh-color-correct: #7ee0b5;
   --hh-color-wrong: #ff6b5b;
+  /* Mockup role tokens (Requirement 85.1). */
+  --hh-color-page-glow: #221a35;
+  --hh-color-faint: #8f83a8;
+  --hh-color-stage: #0b0813;
+  --hh-color-chip: #2a2140;
+  --hh-color-field: #120e1c;
+  --hh-color-button-text: #1a1208;
+  --hh-color-selected-tint: rgba(255, 154, 60, 0.15);
+  --hh-color-selected-text: #ffd0a0;
+  --hh-color-wrong-text: #ff8f7a;
+  --hh-color-warm: #ffb066;
+  --hh-color-wrong-box: #2a1414;
+  --hh-color-wrong-box-border: #5a2620;
+  --hh-color-wrong-box-text: #ffb3a6;
+  /* Corner radius tokens (Requirement 88.1 to 88.4). */
+  --hh-radius-panel: 1.25rem;
+  --hh-radius-tile: 1rem;
+  --hh-radius-box: 0.875rem;
+  --hh-radius-control-large: 0.75rem;
+  --hh-radius-control: 0.625rem;
   --hh-font-family-heading: "Space Grotesk", "Nirmala UI", "Noto Sans Bengali", "Vrinda", sans-serif;
   font-family: "Inter", "Nirmala UI", "Noto Sans Bengali", "Vrinda", sans-serif;
 }

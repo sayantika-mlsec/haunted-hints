@@ -894,7 +894,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 84.1-84.5, 83.1, 83.8_
 
-  - [ ] 10.2 Mockup role tokens (new tokens only)
+  - [x] 10.2 Mockup role tokens (new tokens only)
     - Requirement 85.1 to 85.3, Requirement 88.2 to 88.4. In `skeleton/theme.css`, on the `.hh-root` rule, add the tokens that no variable carries: `--hh-color-page-glow`, `--hh-color-faint`, `--hh-color-stage`, `--hh-color-chip`, `--hh-color-field`, `--hh-color-button-text`, `--hh-color-selected-tint`, `--hh-color-selected-text`, `--hh-color-wrong-text`, `--hh-color-warm`, `--hh-color-wrong-box`, `--hh-color-wrong-box-border`, `--hh-color-wrong-box-text`, and the five radius tokens (`--hh-radius-panel` 1.25rem, `--hh-radius-tile` 1rem, `--hh-radius-box` 0.875rem, `--hh-radius-control-large` 0.75rem, `--hh-radius-control` 0.625rem). Existing palette values, `ui.css` and the app sheets do not change. The border colour tokens and the border width token are not part of this task (see 10.3).
     - New test (new file, Requirement 85.6): computes each text pair that the new colour tokens form against the panel and page colours with the WCAG 2.x formula from the six-digit values, with one hand-worked example in a comment. If a pair fails 4.5 to 1, the task stops and reports it under Requirement 2 criterion 1 (Requirement 85.4).
     - Tests changed: none. Tests that must stay green: `tests/ui-css.test.ts` (the fifteen properties on `.hh-root` in `ui.css` are untouched), `tests/physics/theme-css.test.ts`, `tests/theme-contrast.test.ts`, `tests/theme-new-colours.test.ts`.
