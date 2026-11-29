@@ -861,6 +861,27 @@
   font-weight: 500;
 }
 
+/* Mute button (task 7.2): looks like an unselected language button. Same values as the language buttons in
+   shell.css: padding 0 1rem (0 16px), radius 0.625rem (10px), 1px control border, transparent background,
+   control text token, weight 500, size 0.875rem (14px), 44px minimum height and width. Two classes beat the
+   one-class .hh-button--secondary rule of ui.css. The label may wrap and has no fixed size. */
+.hh-shell .trade-mute-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 1rem;
+  border: var(--hh-border-thin) solid var(--hh-color-control-border);
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--hh-color-control-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* Selected market or chip: a 1px primary border, the selected tint, the selected text token, weight 600
    and the check mark, so the choice is not shown by colour alone. */
 .trade-market-active {

@@ -72,7 +72,7 @@ describe("PhysicsApp route [fixture]", () => {
       clickNamed(startLesson2Name(content, language));
       expect(document.querySelector(".hh-root")?.getAttribute("lang")).toBe(language);
       driveLesson(content, "l2");
-      expect(screen.getAllByRole("button")).toHaveLength(2);
+      expect(screen.getAllByRole("button")).toHaveLength(3);
       expect(errorSpy).not.toHaveBeenCalled();
     });
   }
@@ -109,7 +109,7 @@ describe("PhysicsApp route [fixture]", () => {
     render(content, "", false);
     const name = startLesson2Name(content, "en");
     expect(screen.queryByRole("button", { name })).toBeNull();
-    expect(screen.getAllByRole("button")).toHaveLength(3);
+    expect(screen.getAllByRole("button")).toHaveLength(4);
     expect(document.querySelector("a, [href]")).toBeNull();
     driveLesson(content, "l1");
     expect(screen.getByRole("button", { name })).toBeTruthy();
@@ -153,11 +153,11 @@ describe("PhysicsApp route [fixture]", () => {
     ).toBe(true);
   });
 
-  it("shows only the language buttons on the completed screen of Lesson 2", () => {
+  it("shows only the language buttons and the mute button on the completed screen of Lesson 2", () => {
     const content = makeFixtureContent();
     render(content, "#lesson-2", false);
     driveLesson(content, "l2");
-    expect(screen.getAllByRole("button")).toHaveLength(2);
+    expect(screen.getAllByRole("button")).toHaveLength(3);
     expect(screen.queryByRole("button", { name: startLesson2Name(content, "en") })).toBeNull();
   });
 });
@@ -219,11 +219,11 @@ describe("hash start [fixture]", () => {
     expect(handle.readStartHash.mock.calls.length).toBe(calls);
   });
 
-  it("has only the language buttons and Next on the Lesson 1 predict screen", () => {
+  it("has only the language buttons, the mute button and Next on the Lesson 1 predict screen", () => {
     const content = makeFixtureContent();
     render(content, "", false);
     const names = screen.getAllByRole("button").map((b) => b.textContent);
-    expect(names).toHaveLength(3);
+    expect(names).toHaveLength(4);
     expect(document.querySelectorAll(".hh-language button")).toHaveLength(2);
     expect(document.querySelector("a")).toBeNull();
     expect(document.querySelector("[href]")).toBeNull();
@@ -340,7 +340,7 @@ describe("PhysicsApp route [content]", () => {
       clickNamed(startLesson2Name(PHYSICS_CONTENT, language));
       expect(document.querySelector(".hh-root")?.getAttribute("lang")).toBe(language);
       driveLesson(PHYSICS_CONTENT, "l2");
-      expect(screen.getAllByRole("button")).toHaveLength(2);
+      expect(screen.getAllByRole("button")).toHaveLength(3);
       expect(errorSpy).not.toHaveBeenCalled();
     });
   }

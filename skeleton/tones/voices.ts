@@ -1,4 +1,4 @@
-// The five sound recipes. Each sound is a short list of voices. A voice is one oscillator with
+// The four sound recipes. Each sound is a short list of voices. A voice is one oscillator with
 // a fast fade-in and a fade-out. Times are in seconds from the moment the sound starts.
 
 export type SoundName = "wrong" | "correct" | "solved" | "warning";

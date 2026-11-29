@@ -227,6 +227,10 @@
     "text": "বাজারের দেশ",
     "review": "needs-review"
   },
+  "trade.mute.label": {
+    "text": "শব্দ বন্ধ করুন",
+    "review": "needs-review"
+  },
   "trade.market-toggle.us": {
     "text": "মার্কিন $",
     "review": "needs-review"

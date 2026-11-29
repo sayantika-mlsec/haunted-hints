@@ -35,6 +35,7 @@ import { SimFooter } from "./sim-footer";
 import { Sliders } from "./sliders";
 import { PROFILES } from "../fees/types";
 import { MarketToggle, US_PROFILE } from "./market-toggle";
+import { MuteButton } from "./mute-button";
 import { TradeFooter } from "./trade-footer";
 import { Tiles } from "./tiles";
 import { PriceChart } from "./price-chart";
@@ -115,6 +116,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
               t={t}
             />
             <LanguageToggle engine={engine} catalogues={catalogues} />
+            <MuteButton t={t} />
           </>
         }
         stageLabel={t("trade.shell.stage-label")}

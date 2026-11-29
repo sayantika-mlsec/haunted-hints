@@ -85,4 +85,7 @@ export const KEYS = {
   completed: {
     startLesson2: "physics.completed.start-lesson-2",
   },
+  mute: {
+    label: "physics.mute.label",
+  },
 } as const;

@@ -58,6 +58,7 @@
   "trade.hint.stop": "{percent}% below the buy price",
   "trade.hint.target": "{reward}R above the buy price",
   "trade.market-toggle.label": "Market country",
+  "trade.mute.label": "Mute sounds",
   "trade.market-toggle.us": "US $",
   "trade.market-toggle.india": "India ₹",
   "trade.market-toggle.instrument-label": "Instrument",

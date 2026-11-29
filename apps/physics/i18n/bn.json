@@ -1,6 +1,7 @@
 {
   "physics.app.title": { "text": "Haunted Hints: তড়িৎ প্রবাহ", "review": "needs-review" },
   "physics.completed.start-lesson-2": { "text": "দ্বিতীয় পাঠ শুরু করো", "review": "needs-review" },
+  "physics.mute.label": { "text": "শব্দ বন্ধ করো", "review": "needs-review" },
   "physics.header.name": { "text": "Haunted Hints", "review": "needs-review" },
   "physics.header.topic": { "text": "তড়িৎ প্রবাহ", "review": "needs-review" },
   "physics.header.lesson-number.l1": { "text": "পাঠ 1", "review": "needs-review" },

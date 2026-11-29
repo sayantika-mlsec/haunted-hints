@@ -19,6 +19,7 @@ import type { PhysicsContent, Session } from "./content-types";
 import { ObserveSlot } from "./explore/observe-slot";
 import { PredictSlot } from "./explore/predict-slot";
 import { KEYS } from "./keys";
+import { MuteButton } from "./mute-button";
 import { PhysicsHeader, physicsSubtitle } from "./header/physics-header";
 import { AssumptionsButton } from "./stage/assumptions-button";
 import { ExploreCircuit } from "./stage/explore-circuit";
@@ -69,7 +70,12 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
         subtitle={physicsSubtitle(t, slot)}
         nav={<PhysicsHeader engine={engine} catalogues={content.catalogues} lesson={lesson} slot={slot} only="steps" />}
         navLabel={t(KEYS.shell.headerLabel)}
-        toggles={<LanguageToggle engine={engine} catalogues={content.catalogues} />}
+        toggles={
+          <>
+            <LanguageToggle engine={engine} catalogues={content.catalogues} />
+            <MuteButton t={t} />
+          </>
+        }
         stageLabel={t(KEYS.shell.stageLabel)}
         cardLabel={t(KEYS.shell.cardLabel)}
         stage={

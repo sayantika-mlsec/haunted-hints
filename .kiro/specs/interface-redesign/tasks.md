@@ -1563,7 +1563,7 @@ Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `desi
     - Close: npm test, npm run typecheck and the trade-checker build all pass; report each changed assertion before and after; stop.
     - _Requirements: 132-145_
 
-- [ ] 7. Sound and mute
+- [x] 7. Sound and mute
   - Group 7 (sound) is optional.
   - Every task in this group imports the sound module as `skeleton/tones`, through the fourth `exports` entry added in task 1.3. No alias, `tsconfig` edit or Vitest config edit is used or needed.
   - Rules for the group: the muted state is in memory only, starts unmuted, and uses no storage. Sounds play only after a user action. The Mute_Button and every sound call live in app code, and `skeleton/src/ui` holds no sound code. The warning sound plays once when a warning goes from not fired to fired, after a user input event only, and never on page load.
@@ -1575,7 +1575,7 @@ Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `desi
     - Close: full suite green, typecheck clean.
     - _Requirements: 3.8, 35.1-35.4, 35.6-35.12_
 
-  - [ ]* 7.2 Mute button
+  - [x]* 7.2 Mute button
     - A small component in each app (`apps/physics/src/` and `apps/trade-checker/ui/`), built on `Button`: text label plus icon, `aria-pressed`, 44px target, placed in the Shell `toggles` slot at the end of the row. Memory only, no storage. The mute label is a `physics.*` key and a `trade.*` key (both catalogues, both languages). Test at risk: the Trade shell test (no storage use).
     - Depends on 7.1.
     - Close: full suite green, typecheck clean.
