@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "cost-rate-guard",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[/\\\\])apps[/\\\\]trade-checker[/\\\\]fees[/\\\\].*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/run-tests.mjs tests/trade-checker/rate-file.test.ts tests/trade-checker/rate-table.test.ts tests/trade-checker/rate-literals.test.ts tests/trade-checker/assumptions.test.ts"
+      },
+      "timeout": 180
+    }
+  ]
+}

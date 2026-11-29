@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "answer-check",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[/\\\\])apps[/\\\\]physics[/\\\\](problems|src[/\\\\]physics)[/\\\\].*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/run-tests.mjs tests/physics/content-formulas.test.ts tests/physics/content-structure.test.ts tests/physics/content-properties.test.ts"
+      },
+      "timeout": 180
+    }
+  ]
+}

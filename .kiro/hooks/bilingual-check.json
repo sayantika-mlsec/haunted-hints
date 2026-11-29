@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "bilingual-check",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[/\\\\])(apps|skeleton)[/\\\\](.*[/\\\\])?i18n[/\\\\](en|bn|bn-overrides)\\.json$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/run-tests.mjs tests/catalogue-parity.test.ts tests/i18n.test.ts tests/physics/catalogue.test.ts tests/trade-checker/catalogues.test.ts tests/trade-checker/bn-overrides.test.ts"
+      },
+      "timeout": 180
+    }
+  ]
+}
