@@ -36,6 +36,8 @@ import { Sliders } from "./sliders";
 import { PROFILES } from "../fees/types";
 import { MarketToggle, US_PROFILE } from "./market-toggle";
 import { MuteButton } from "./mute-button";
+import { useLearningSounds } from "./use-learning-sounds";
+import { useWarningBell } from "./use-warning-bell";
 import { TradeFooter } from "./trade-footer";
 import { Tiles } from "./tiles";
 import { PriceChart } from "./price-chart";
@@ -55,8 +57,10 @@ export interface TradeAppProps {
 }
 
 export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
-  const [form, dispatch] = useReducer(formReducer, undefined, initialForm);
+  const [form, dispatchForm] = useReducer(formReducer, undefined, initialForm);
   const analysis = useMemo(() => analyseTrade(toRaw(form)), [form]);
+  // Every input goes through this dispatch, which decides the warning bell in the input path.
+  const dispatch = useWarningBell(form, analysis, dispatchForm);
   const errors = useMemo(() => errorMap(analysis.kind === "invalid" ? analysis.errors : []), [analysis]);
 
   const [session, setSession] = useState<Session>(() => createSession(analysis, "en"));
@@ -68,6 +72,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
   const moreId = useId();
   const { engine, catalogues } = session;
   const engineState = useLessonEngine(engine).state;
+  useLearningSounds(engine);
   const started = learning && !isEnded(engineState);
 
   // Rebuild when a learning input changed. Never while started, and not when a problem ends.

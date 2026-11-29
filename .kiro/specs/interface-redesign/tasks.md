@@ -1587,7 +1587,7 @@ Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `desi
     - Close: full suite green, typecheck clean.
     - _Requirements: 35.2-35.4, 35.7, 35.8_
 
-  - [ ]* 7.4 Wire sound into the Trade app
+  - [x]* 7.4 Wire sound into the Trade app
     - Learning mode wrong, correct and solved sounds. The warning bell plays once on not fired to fired, compared inside the input event path, never on page load and never on a render with no new input.
     - Depends on 7.2.
     - Close: full suite green, typecheck clean.
