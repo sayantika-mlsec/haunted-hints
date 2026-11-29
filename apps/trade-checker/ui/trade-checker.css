@@ -246,6 +246,24 @@
     width: calc((100% - var(--trade-stone-gap)) / 2);
     justify-self: center;
   }
+  /* Requirement 110.5: the card is stone 1 and spans the row. A card alone keeps the full width. */
+  .trade-tombstones > .trade-tombstone:first-child:last-child {
+    grid-column: 1 / -1;
+    width: auto;
+    justify-self: stretch;
+  }
+  /* After the card, an odd last stone sits in a row with another stone, so the old centring is cancelled. */
+  .trade-tombstones > .trade-tombstone:not(:first-child):last-child:nth-child(odd) {
+    grid-column: auto;
+    width: auto;
+    justify-self: stretch;
+  }
+  /* An even last stone (N even, card included) is alone in its row: one column wide, centred. */
+  .trade-tombstones > .trade-tombstone:not(:first-child):last-child:nth-child(even) {
+    grid-column: 1 / -1;
+    width: calc((100% - var(--trade-stone-gap)) / 2);
+    justify-self: center;
+  }
 }
 /* Three columns from 48rem: a last stone alone on its row (3n + 1) is one third wide and centred, in the middle column. */
 @container (min-width: 48rem) {
@@ -262,15 +280,60 @@
     width: calc((100% - 2 * var(--trade-stone-gap)) / 3);
     justify-self: center;
   }
+  /* Requirement 110.5: with the card spanning the row, the lone last stone is N = 3k + 2. */
+  .trade-tombstones > .trade-tombstone:first-child:last-child {
+    grid-column: 1 / -1;
+    width: auto;
+    justify-self: stretch;
+  }
+  .trade-tombstones > .trade-tombstone:not(:first-child):last-child:nth-child(even),
+  .trade-tombstones > .trade-tombstone:not(:first-child):last-child:nth-child(3n + 1) {
+    grid-column: auto;
+    width: auto;
+    justify-self: stretch;
+  }
+  .trade-tombstones > .trade-tombstone:not(:first-child):last-child:nth-child(3n + 2) {
+    grid-column: 1 / -1;
+    width: calc((100% - 2 * var(--trade-stone-gap)) / 3);
+    justify-self: center;
+  }
 }
 
 /* Verdict line: a small muted label above the tombstones. */
 .trade-verdict {
   margin: 0 0 var(--hh-space-unit);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: var(--hh-color-primary);
+  color: var(--hh-color-warm);
+}
+
+/* Verdict card (Requirement 110): the first tombstone, full width, flat background, no arch and no ground line. */
+.trade-tombstones > .trade-tombstone:first-child {
+  display: grid;
+  gap: 1.25rem;
+  grid-column: 1 / -1;
+  width: auto;
+  justify-self: stretch;
+  padding: 1.5rem;
+  border: 1px solid #6b3a14;
+  border-radius: 1.25rem;
+  background: #2b1a10;
+  text-align: start;
+  font-family: var(--hh-font-family-heading);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #d8cde6;
+}
+.trade-tombstones > .trade-tombstone:first-child::after {
+  display: none;
+}
+.trade-tombstones > .trade-tombstone:first-child .trade-tombstone-name,
+.trade-tombstones > .trade-tombstone:first-child .trade-tombstone-main {
+  margin-top: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 /* The name and the main marker sit under the explanation, so each stone reads by text. */
@@ -282,6 +345,25 @@
 }
 .trade-tombstone-main {
   color: var(--hh-color-primary);
+}
+
+/* Verdict tombstone drawing (Requirement 110.2): the first stone only. The aria-hidden mark span becomes a 4rem by 4.75rem
+   data image (stone, edge, ground strip) in place of the dagger. Shapes only, no text element and no letters. */
+.trade-tombstones > .trade-tombstone:first-child > .trade-tombstone-mark {
+  position: static;
+  transform: none;
+  display: block;
+  flex: none;
+  width: 4rem;
+  height: 4.75rem;
+  font-size: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 76' width='64' height='76'%3E%3Cpath d='M8 66V28Q8 4 32 4Q56 4 56 28V66Z' fill='%234a4060' stroke='%236b5f85' stroke-width='3'/%3E%3Crect x='0' y='66' width='64' height='10' fill='%232e6b3a'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.trade-tombstones > .trade-tombstone:first-child > .trade-tombstone-mark::before {
+  content: none;
 }
 
 /* One shape mark per warning, so the stones differ by shape as well as by text. */
@@ -389,12 +471,20 @@
 
 /* Full-width native button. The arrow is drawn here and turns down when open. */
 .trade-details-button {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
   min-height: 44px;
   text-align: start;
+  border: var(--hh-border-thin) solid var(--hh-color-control-border);
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--hh-color-control-text);
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .trade-details-arrow::before {
@@ -569,6 +659,26 @@
   color: var(--hh-color-selected-text);
 }
 
+/* Instrument chips (Requirement 109.1): pills in a wrapping row. 0.8125rem = 13px, 0.5rem = 8px gap and
+   vertical padding, 0.75rem = 12px side padding, radius 999px. Scoped to .trade-group, so the header
+   market toggle keeps its own rules. The 44px minimum height stays. */
+.trade-group .trade-market-group {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.trade-group .trade-market-button {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: var(--hh-color-chip);
+  font-size: 0.8125rem;
+}
+
+.trade-group .trade-market-active {
+  background: var(--hh-color-selected-tint);
+}
+
 .trade-learn-section .hh-form {
   align-items: flex-end;
 }
@@ -612,16 +722,16 @@
   flex-direction: column;
   gap: var(--hh-space-unit);
   margin-block-start: calc(var(--hh-space-unit) * 2);
-  color: var(--hh-color-muted-text);
-  font-size: 0.875rem;
+  color: var(--hh-color-faint);
+  font-size: 0.75rem;
 }
 
 .trade-footer-line,
 .trade-sim-footer-line {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
+  justify-content: flex-start;
+  gap: var(--hh-space-unit);
 }
 
 .trade-footer p,
@@ -665,8 +775,8 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: calc(var(--hh-space-unit) * 2);
+  grid-template-columns: repeat(auto-fit, minmax(10.625rem, 1fr));
+  gap: 0.75rem;
 }
 
 .trade-tile {
@@ -674,36 +784,41 @@
   color: var(--hh-color-text);
   border: var(--hh-border-thin) solid var(--hh-color-panel-border);
   border-radius: var(--hh-radius-tile);
-  padding: calc(var(--hh-space-unit) * 2);
+  padding: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
 .trade-tile-title {
   margin: 0;
-  font-size: 0.8rem;
+  color: var(--hh-color-muted-text);
+  font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
 .trade-tile-value {
   margin: var(--hh-space-unit) 0;
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-family: var(--hh-font-family-heading);
+  font-size: 1.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .trade-tile-note {
   margin: 0;
-  color: var(--hh-color-muted-text);
+  color: var(--hh-color-faint);
+  font-size: 0.8125rem;
 }
 
 /* The price ladder sits above the checks list, and each uses the full Card width. */
 .trade-ladder-checks {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: calc(var(--hh-space-unit) * 2);
+  gap: 0.625rem;
   margin-top: calc(var(--hh-space-unit) * 2);
-  /* The checks panel (Requirement 88.2). */
-  padding: calc(var(--hh-space-unit) * 2);
+  /* The checks panel (Requirements 88.2 and 112.1): panel token, padding 1.125rem, gap 0.625rem. */
+  padding: 1.125rem;
+  background: var(--hh-color-surface);
   border: var(--hh-border-thin) solid var(--hh-color-panel-border);
   border-radius: var(--hh-radius-tile);
 }
@@ -787,7 +902,14 @@
   grid-template-columns: var(--hh-checks-columns);
   column-gap: var(--hh-space-unit);
 }
+/* The panel title (Requirement 112.2). */
+.trade-checks-title {
+  margin: 0 0 var(--hh-space-unit);
+  font-size: 0.8125rem;
+  color: var(--hh-color-muted-text);
+}
 .trade-check {
+  font-size: 0.875rem;
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;

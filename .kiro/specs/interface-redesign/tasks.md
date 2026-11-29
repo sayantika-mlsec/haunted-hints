@@ -1170,7 +1170,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 108.1-108.6_
 
-  - [ ] 10.33 Trade chips and Details buttons
+  - [x] 10.33 Trade chips and Details buttons
     - Requirement 109. Change `apps/trade-checker/ui/trade-checker.css`: instrument and footer chips are pills (chip background, radius 999px, padding `0.5rem 0.75rem`, size 0.8125rem) in a wrapping row with a 0.5rem gap, the selected chip keeps its mark and `aria-pressed`; the "Warning limits" and "Assumptions" buttons are 44px tall, left-aligned, 1px control border, transparent background, control text token, weight 500, size 0.875rem, radius 0.625rem, gap 0.5rem. Their glyphs stay decorative `aria-hidden` spans (Requirement 60.1, 60.2, 60.6); labels stay. The Assumptions button keeps the equal width of Requirement 75.
     - New test: the values (Requirement 109.6).
     - Tests changed: none. `ui-details.test.tsx` and `ui-market-toggle.test.tsx` stay unchanged. Changed in group 10: this test keeps the 10.11 change (weight 600) and changes no further.
@@ -1178,7 +1178,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 109.1-109.6, 75.1_
 
-  - [ ] 10.34 Trade Check verdict card (first tombstone), flat background
+  - [x] 10.34 Trade Check verdict card (first tombstone), flat background
     - Requirement 110.1, 110.3 to 110.5, 110.7. Facts (verified): the verdict line is `p.trade-verdict` above `ul.trade-tombstones`; the first `li` (index 0) is the main warning, with the mark span (`aria-hidden`), the explanation text, `.trade-tombstone-name` and the `.trade-tombstone-main` marker. The card is that first `li`, styled by CSS only in `apps/trade-checker/ui/trade-checker.css`: full width through `grid-column: 1 / -1` (no `span`), `width: auto`, `justify-self: stretch`; radius 1.25rem, padding 1.5rem, 1px border `#6b3a14`, gap 1.25rem, flat background `#2b1a10`, text aligned to the start, the arch shape and the `::after` ground line of the normal stone switched off for the first item, and no `min-height` of 16rem. The verdict line stays above it (0.8125rem, uppercase, letter spacing 0.4px, warm token). Explanation (the card headline): heading face, 1.375rem, weight 600, line height 1.25, colour `#d8cde6` kept. Warning name and main marker: 0.9375rem, line height 1.5. The DOM order (explanation, name, main marker) stays; no `order`, no `-reverse`, no `span` in a `grid-column` value, no markup change. The other tombstones stay below in the grid. The tombstone drawing on the card is task 10.36.
     - Lone last tombstone centring. The existing rules (`:last-child:nth-child(odd)` in the 30rem block and `:last-child:nth-child(3n + 1)` in the 48rem block) count the card as stone 1, so with a full-width card they do not keep working: they centre a stone that is not alone (odd N, and N = 3k + 1) and they hit N = 1 (the card itself). For N tombstones, card included, the remaining stones are M = N - 1, and the last stone is alone when M mod columns = 1: in two columns when N is even, in three columns when N = 3k + 2. Fix, additive, CSS only: add rules after the old ones in the same two `@container` blocks, with selectors that out-rank them (`:not(:first-child)` or `:first-child:last-child`), that cancel the old lone rules for this list (`grid-column: auto`, `width: auto`, `justify-self: stretch`) and centre for the new counts (`:last-child:nth-child(even)` at one-column width in the 30rem block; `:last-child:nth-child(3n + 2)` at one-third width in the 48rem block, where the even rule is reset). The card keeps `grid-column: 1 / -1` and `width: auto` in both blocks. The old rules are not edited, so `tests/trade-checker/ui-tombstone-grid.test.ts` passes unchanged (it reads the first match of the old selectors, `width: auto` and no 13rem on `.trade-tombstone`, no `order`, no `-reverse`, no `span` in a `grid-column` value).
     - Hand-worked example for the test (Card row 600px, gap 16px): two columns are (600 - 16) / 2 = 292px; card plus one stone leaves that stone alone, 292px wide, left edge (600 - 292) / 2 = 154px. Three columns are (600 - 32) / 3 = 189.33px; card plus one stone leaves it alone, left edge (600 - 189.33) / 2 = 205.33px. N in two columns: N = 1 card only, no lone stone; N = 2 centred; N = 3 two stones in one row, no centring; N = 4 last centred; N = 5 two full rows, none; N = 6 last centred. N in three columns: N = 2 centred; N = 3 and N = 4 none; N = 5 last centred; N = 6 and N = 7 none.
@@ -1191,7 +1191,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
   - [x] 10.35 Closed with no change: Trade Check verdict card gradient
     - Q2 answered no gradient on the Check verdict card. The flat `#2b1a10` of 10.34 stays. Nothing is built here.
 
-  - [ ] 10.36 Verdict tombstone drawing (no letters)
+  - [x] 10.36 Verdict tombstone drawing (no letters)
     - Requirement 110.2, 46.7, 4.8 (Q10 = B). Verified: no new element is needed. In `apps/trade-checker/ui/trade-checker.css`, for the first tombstone only, style the existing `aria-hidden` `.trade-tombstone-mark` span as a 4rem by 4.75rem box with a CSS data image (`#4a4060` stone, `#6b5f85` edge, `#2e6b3a` ground strip), with no letters and no `<text>`, and remove the dagger there only (`::before` content none). The other tombstones keep the dagger. No TSX change.
     - New test: the image exists, holds no `<text>` element and no letters, the dagger is removed for the first item only, and the mark span is still `aria-hidden`.
     - Tests changed: none. `ui-verdict.test.tsx` and `ui-warnings.test.tsx` stay unchanged.
@@ -1199,7 +1199,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 110.2, 46.7, 4.8_
 
-  - [ ] 10.37 Trade Check tiles
+  - [x] 10.37 Trade Check tiles
     - Requirement 111. Change `apps/trade-checker/ui/trade-checker.css` only: the tile grid uses as many columns as fit with a minimum of 10.625rem and a 0.75rem gap; each tile has the panel token, a 1px panel border, radius 1rem and padding 1rem; label 0.8125rem in the muted token; figure in the heading face at 1.875rem, weight 600, tabular digits, every value on one line (Requirement 76); note 0.8125rem in the faint token. Label, figure and note keep their text, order and numbers. These rules are shared by class with the Simulate tiles (10.45).
     - New test: the values (Requirement 111.6).
     - Tests changed: none. `ui-tiles.test.tsx` and `ui-values-nowrap-css.test.ts` must pass unchanged.
@@ -1207,7 +1207,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 111.1-111.6, 76.2_
 
-  - [ ] 10.38 Trade Check checks panel
+  - [x] 10.38 Trade Check checks panel
     - Requirement 112.1, 112.2, 112.4 to 112.6. Change `apps/trade-checker/ui/trade-checker.css` only: the panel has the panel token, a 1px panel border, radius 1rem, padding 1.125rem and gap 0.625rem; the title is 0.8125rem in the muted token; each row is 0.875rem with tabular digits in the value column; the Show every charge button sits at the bottom of the panel, 44px tall, in the style of 10.33. The words Pass and Fail, the pass and fail shapes, the mark colours of Requirement 74.10 (`--hh-color-wrong` for Fail, `--hh-color-correct` for Pass) and the three tracks `minmax(0, 1fr) max-content max-content` on one line at every width stay as they are.
     - New test: the values (Requirement 112.6).
     - Tests changed: none. `ui-checks-list.test.tsx` and `ui-checks-list-glyph.test.tsx` stay unchanged.
@@ -1218,7 +1218,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
   - [x] 10.39 Closed with no change: Fail row colour
     - Q7 = A: the Fail mark stays on `--hh-color-wrong`. `ui-checks-list-glyph.test.tsx` and Requirement 74.10 stay unchanged. Nothing is built here.
 
-  - [ ] 10.40 Trade footer look
+  - [x] 10.40 Trade footer look
     - Requirement 113. Change `apps/trade-checker/ui/trade-checker.css` only: footer text 0.75rem in the faint token; lines wrap with a 0.5rem gap; "Not investment advice" follows the other lines with the same gap and no right push. Every statement of Requirements 57 and 59 stays.
     - New test: the values and that no right push exists (Requirement 113.4).
     - Tests changed: none. `ui-footer-no-push-css.test.ts`, `ui-charges-footer.test.tsx` and `ui-sim-footer.test.tsx` must pass unchanged.

@@ -1942,6 +1942,78 @@
         "chatSessionId": "sess_e0236d7b-3c57-4406-8280-a89f03a0df4d",
         "timestamp": 1795932540726
       }
+    ],
+    "10.33 Trade chips and Details buttons": [
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795933271302
+      },
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795933658370
+      }
+    ],
+    "10.34 Trade Check verdict card (first tombstone), flat background": [
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795933662062
+      },
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795933918606
+      }
+    ],
+    "10.36 Verdict tombstone drawing (no letters)": [
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795933949672
+      },
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795934173824
+      }
+    ],
+    "10.37 Trade Check tiles": [
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795934183294
+      },
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795934429955
+      }
+    ],
+    "10.38 Trade Check checks panel": [
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795934441568
+      },
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795935066660
+      }
+    ],
+    "10.40 Trade footer look": [
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795935074368
+      },
+      {
+        "executionId": "9fb0df82-f775-4673-8232-7ae0ced8d997",
+        "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
+        "timestamp": 1795935315024
+      }
     ]
   }
 }
