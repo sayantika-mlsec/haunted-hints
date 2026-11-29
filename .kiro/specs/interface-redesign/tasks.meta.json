@@ -2074,6 +2074,81 @@
         "chatSessionId": "sess_0507f3b3-9dd1-45eb-becd-88a1597e13d4",
         "timestamp": 1795938268163
       }
+    ],
+    "10.60 Tile labels in normal case": [
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795939901979
+      },
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795940140728
+      },
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795940342035
+      }
+    ],
+    "10.61 Histogram text no larger than 14px at 1440px": [
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795939902821
+      },
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795940342402
+      },
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795940813916
+      }
+    ],
+    "10.62 Physics counter line at wide width": [
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795939903985
+      },
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795940816163
+      },
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795941362104
+      }
+    ],
+    "10.63 Check tombstone beside the headline": [
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795939905701
+      },
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795941367173
+      },
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795941688029
+      }
+    ],
+    "10.59 Run again button at the bottom of the left panel": [
+      {
+        "executionId": "f5f2e48c-c437-4d07-9bf2-f7079f753056",
+        "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
+        "timestamp": 1795940140239
+      }
     ]
   }
 }

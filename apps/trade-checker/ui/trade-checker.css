@@ -366,6 +366,20 @@
   content: none;
 }
 
+/* From 40rem the drawing sits at the left of the headline, the name and the main marker. The mark spans three rows in
+   column 1. The other items fill column 2 in source order. Below 40rem the card stays one stacked column. */
+@media (min-width: 40rem) {
+  .trade-tombstones > .trade-tombstone:first-child {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+  .trade-tombstones > .trade-tombstone:first-child > .trade-tombstone-mark {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+  }
+}
+
 /* One shape mark per warning, so the stones differ by shape as well as by text. */
 .trade-shape {
   margin-inline-end: var(--hh-space-unit);
@@ -588,6 +602,12 @@
 
 .trade-sim-loss-size {
   color: var(--hh-color-wrong-text);
+}
+
+/* Requirement 127: the inner column fills the Stage panel, so the free space is inside it and the
+   margin-top: auto on the button moves the button to the bottom, one panel padding above the edge. */
+.hh-shell__stage > .trade-sim-stage {
+  flex: 1 1 auto;
 }
 
 .trade-sim-stage button {
@@ -836,8 +856,6 @@
   margin: 0;
   color: var(--hh-color-muted-text);
   font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
 .trade-tile-value,
@@ -1124,6 +1142,23 @@
 }
 .trade-histogram-note {
   fill: var(--hh-color-primary);
+}
+/* Chart text size follows the Card width. The drawing is 320 units wide and scales to its box, so the size on screen is
+   font size x (Card content width - 38) / 320 (38 = box border 2 + box padding 36). The base 11 keeps the text at
+   9.6px or more on a phone. From 28rem the size drops to 7.4, and from 40rem to 5.8, so the text stays at 14px or less. */
+@container (min-width: 28rem) {
+  .trade-histogram-tick,
+  .trade-histogram-axis,
+  .trade-histogram-note {
+    font-size: 7.4px;
+  }
+}
+@container (min-width: 40rem) {
+  .trade-histogram-tick,
+  .trade-histogram-axis,
+  .trade-histogram-note {
+    font-size: 5.8px;
+  }
 }
 .trade-histogram-summary,
 .trade-histogram-hidden {

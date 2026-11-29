@@ -189,8 +189,8 @@
 /* Narrow Card: the right group wraps as a whole under the left group. The line break is an empty
    item as wide as the row, so the tries text and the candles (which follow it) share the next line.
    42rem is 672px. The right group is about 10.5rem of text plus up to 8 candles of about 16rem, and
-   the left group is about 13rem, so it needs about 42rem to share one row. Below that width the
-   groups stack, at every width from 360px to 1400px. */
+   the left group is about 13rem, so it needs about 42rem to share one row in the worst case. Below
+   33rem (528px) the groups always stack, so the line wraps at 400px (Card content 310px). */
 @container (max-width: 42rem) {
   .hh-physics-practise::before {
     content: "";
@@ -200,6 +200,22 @@
   }
   .hh-physics-practise .hh-practise > .hh-budget {
     margin-inline-start: 0;
+  }
+}
+/* Wide Card: from 33rem (528px) the break item is removed and the tries text goes back to the right
+   edge, so the counter and step position sit at the left and the tries text and candles at the right
+   of one line. Measured widths (px): counter 110.19 (English) or 64.48 (Bengali), step position 67.81
+   or 62.95, tries text 146.45 or 131.47, 5 candles 142, 8 candles 232 (22px each, 8px gaps), plus
+   three 10px column gaps. Bengali with 8 candles is 520.9px and fits; English with 8 candles is
+   586.45px and does not, so there the candles wrap to a second line. At 1440px the Card content is
+   548px, at 400px it is 310px. This block comes after the 42rem block and repeats its selector, so it
+   wins at equal specificity. */
+@container (min-width: 33rem) {
+  .hh-physics-practise::before {
+    display: none;
+  }
+  .hh-physics-practise .hh-practise > .hh-budget {
+    margin-inline-start: auto;
   }
 }
 /* The Practise h2 stays in the document and is clipped from view. */

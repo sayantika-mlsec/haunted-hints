@@ -1971,3 +1971,79 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 5. THE change SHALL be appearance only, in `apps/trade-checker/ui/trade-checker.css`, SHALL use neither the `order` property nor any `-reverse` direction, and SHALL change no markup, text, translation key or logic.
 6. THE change SHALL be covered by a CSS-text test that checks a 48px minimum height, no fixed height, symmetric block padding and a one-line height of 48px.
 7. Existing requirement change, named here (Requirement 2 criterion 1): the check in `tests/trade-checker/ui-sim-input-panel-css.test.ts` that the Run again height is exactly 48px (Requirement 114 criterion 5) changes to a 48px minimum height with no fixed height, as an Appearance_Only_Test under Requirement 69.
+
+### Requirement 127: Simulate Run again button sits at the bottom of the left panel
+
+**User Story:** As a trade checker user on a wide window, I want the Run again button at the bottom of the left Simulate panel, so that it lines up with the panel and does not float in the middle.
+
+#### Acceptance Criteria
+
+1. WHILE the two Simulate panels sit side by side, THE Run again button SHALL sit at the bottom of the left panel, inside the panel padding, so that its bottom edge lies one panel padding above the bottom edge of the left panel. This is the intent of Requirement 114 criterion 5, which is not met today.
+2. WHILE the two Simulate panels are stacked, THE Run again button SHALL stay where it is now.
+3. THE first step of the task SHALL be to find why the current rule and its passing test did not achieve criterion 1. THE task SHALL read the CSS in `apps/trade-checker/ui/trade-checker.css` and the test `tests/trade-checker/ui-sim-input-panel-css.test.ts`, SHALL report the cause in plain words (for example which parent rule does not stretch or lay out the panel, or what the test checks instead of the result), and SHALL record the cause in the task notes before any code change.
+4. THE task SHALL take into account that task 10.58 already changed the same rule (Requirement 126: `min-height` 48px and symmetric block padding), and THE change SHALL keep those declarations, so that Requirement 126 still holds.
+5. THE change SHALL be appearance only, in `apps/trade-checker/ui/trade-checker.css`, SHALL use neither the `order` property nor any `-reverse` direction, and SHALL change no markup, text, translation key or logic.
+6. THE change SHALL work in English and in Bengali at 400px and at 1440px.
+7. THE test suite SHALL add a CSS-text test that checks the parent layout rules the result depends on, not only the button rule. THE test SHALL check the side-by-side container rule, the left panel rule (its display, its direction and that it fills the row height) and the rule that pushes the button to the bottom, plus the stacked case, with a hand-worked example in a comment.
+8. THE hand check SHALL confirm at 1440px and at 400px, in English and in Bengali, that the button sits at the bottom of the left panel when the panels are side by side and is unchanged when they stack. This check is for the user, because jsdom has no layout and the test of criterion 7 reads CSS text only.
+9. BINDING RULES for the task and every sub-agent: do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never `Set-Content`, `Out-File` or shell redirection. Before editing any code, check every existing test that reads the files the task changes, including generic tests that scan every CSS rule for banned properties or values, and check each planned declaration against them. IF a task would need an existing test changed, THEN THE Implementer SHALL NOT change the test or that task's code, SHALL report all its conflicts, SHALL skip the task and SHALL go on to the next task. After the task, THE Implementer SHALL run the full tests and the typecheck.
+
+### Requirement 128: Tile labels in normal case
+
+**User Story:** As a trade checker user, I want the labels on the Check and Simulate tiles in normal case with normal spacing, so that they read like the mockup.
+
+#### Acceptance Criteria
+
+1. THE labels on the Check tiles and on the Simulate tiles SHALL show in normal case, so that the tile label rules have no `text-transform` declaration (or `text-transform: none`).
+2. THE tile label rules SHALL have `letter-spacing` of `normal` or `0`, or no `letter-spacing` declaration, as the design-ref (`design-ref/trade-check.html`, `design-ref/trade-simulate.html`) shows: 13px label text with no extra spacing and no uppercase.
+3. THE change SHALL be appearance only, SHALL change no markup, text, number, translation key or logic, and SHALL use neither the `order` property nor any `-reverse` direction.
+4. THE change SHALL work in English and in Bengali at 400px and at 1440px.
+5. THE test suite SHALL add a CSS-text test that checks the tile label rule and the parent rules its result depends on. THE test SHALL check that no rule that applies to the tile label (the tile rule, the tile group rule and any inherited rule on a parent) sets `text-transform: uppercase` or a non-zero `letter-spacing` that reaches the label, with a hand-worked example in a comment.
+6. Existing requirement change, named here (Requirement 2 criterion 1): where an existing requirement or test of Requirement 111 or Requirement 116 requires uppercase or letter spacing on the tile labels, that requirement no longer holds and the task SHALL report the test instead of changing it, under the binding rules of Requirement 127 criterion 9.
+7. THE hand check SHALL confirm at 1440px and at 400px, in English and in Bengali, that the tile labels show in normal case with normal spacing. This check is for the user, because jsdom has no layout and the test of criterion 5 reads CSS text only.
+8. THE binding rules of Requirement 127 criterion 9 SHALL apply to this task.
+
+### Requirement 129: Simulate histogram text size
+
+**User Story:** As a trade checker user on a wide window, I want the histogram's peak label, tick numbers and axis title to be no larger than 14px on screen, so that the chart text matches the other text.
+
+#### Acceptance Criteria
+
+1. THE histogram is an SVG scaled to its container, so THE on-screen text size SHALL equal the `font-size` in the SVG multiplied by the container width and divided by the `viewBox` width. THE requirement and the test SHALL use this relationship.
+2. WHEN the window is 1440px wide, THE peak label, the tick numbers and the axis title SHALL look no larger than 14px on screen.
+3. WHEN the window is 400px wide, THE peak label, the tick numbers and the axis title SHALL look no smaller on screen than they do now.
+4. THE change SHALL keep the bar width, the bar spacing, the drawing box (`viewBox`), the chosen tick labels and the full width of the Card.
+5. THE width arithmetic SHALL be shown in the task and in the test comment. THE test SHALL work out the on-screen size at 1440px and at 400px from the font size, the container width and the `viewBox` width, for example: container width W, `viewBox` width 400, font size F, on-screen size = F x W / 400, and SHALL show that the result is at most 14px at 1440px and at least the current size at 400px. THE container width at each window width SHALL be worked out from the shell and Card rules (shell side padding, Card padding, any maximum width), with each step written out.
+6. THE change SHALL be appearance only, SHALL change no markup, text, number, translation key or logic, and SHALL use neither the `order` property nor any `-reverse` direction. IF the font size must change in the SVG markup to meet criterion 2, THEN THE task SHALL prefer CSS, and SHALL stop and report under criterion 8 when CSS cannot do it.
+7. THE change SHALL work in English and in Bengali at 400px and at 1440px.
+8. THE test suite SHALL add a CSS-text test that checks the chart text rule and the parent layout rules its result depends on (the Card width rule, the container rule of the SVG and the shell width rule), not only the text rule. THE binding rules of Requirement 127 criterion 9 SHALL apply to this task.
+9. THE hand check SHALL confirm at 1440px and at 400px, in English and in Bengali, that the chart text looks no larger than 14px at 1440px, is no smaller than now at 400px, and that the bars, ticks and Card width are unchanged. This check is for the user, because jsdom has no layout and the test of criterion 8 reads CSS text only.
+
+### Requirement 130: Physics counter line at wide width
+
+**User Story:** As a physics learner on a wide window, I want the counter and step position at the left and the tries text and candles at the right of one line, so that the line reads as a status bar (Requirement 103).
+
+#### Acceptance Criteria
+
+1. WHEN the window is 1440px wide, THE counter and the step position SHALL sit at the left, and THE tries text and the candles SHALL sit at the right, of the same line.
+2. WHILE the window is narrow, THE line SHALL wrap with no overflow, so that no part of the line is wider than its container at 400px, in English and in Bengali.
+3. THE change SHALL be appearance only, in the Physics stylesheet, SHALL change no markup, text, number, translation key or logic, and SHALL use neither the `order` property nor any `-reverse` direction. THE DOM order SHALL stay as it is.
+4. THE change SHALL work in English and in Bengali at 400px and at 1440px.
+5. THE test suite SHALL add a CSS-text test that checks the line rule (its display, wrapping, `justify-content` and gap) and the parent layout rules its result depends on (the width of the parent container and the rule that lets the line fill it), not only the line's own rule, with a hand-worked example in a comment.
+6. THE binding rules of Requirement 127 criterion 9 SHALL apply to this task.
+7. THE hand check SHALL confirm at 1440px and at 400px, in English and in Bengali, that the counter and step position sit at the left and the tries text and candles at the right at 1440px, and that the line wraps without overflow at 400px. This check is for the user, because jsdom has no layout and the test of criterion 5 reads CSS text only.
+
+### Requirement 131: Check tombstone beside the headline
+
+**User Story:** As a trade checker user on a wide window, I want the first card's tombstone drawing to the left of the headline, warning name and main marker, so that the card matches the mockup (Requirement 110 criterion 1).
+
+#### Acceptance Criteria
+
+1. WHILE the window is 40rem wide or wider, THE tombstone drawing of the first Check card SHALL sit to the left of the headline, the warning name and the main marker.
+2. WHILE the window is narrower than 40rem, THE first Check card SHALL stay as it is now.
+3. THE DOM order SHALL stay as it is. THE change SHALL use no CSS `order` property and no `-reverse` direction.
+4. THE change SHALL be appearance only, in `apps/trade-checker/ui/trade-checker.css`, SHALL change no markup, text, number, translation key or logic, and SHALL put the new rules inside a `@media (min-width: 40rem)` block (or the container query that the file already uses for 40rem, if the card sits in a container).
+5. THE change SHALL work in English and in Bengali at 400px and at 1440px.
+6. THE test suite SHALL add a CSS-text test that checks the card layout rule (display, columns or flex direction, and the placement of the drawing) and the parent layout rules its result depends on (the media or container query, the card container and the grid or flex rule that places the drawing), not only the drawing's own rule, with a hand-worked example in a comment.
+7. THE binding rules of Requirement 127 criterion 9 SHALL apply to this task.
+8. THE hand check SHALL confirm at 1440px and at 400px, in English and in Bengali, that the drawing sits left of the headline, warning name and main marker at 1440px and that the card is unchanged at 400px. This check is for the user, because jsdom has no layout and the test of criterion 6 reads CSS text only.
