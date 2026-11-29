@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
-// Task 9.41: in each lantern image both eyes lie inside the flame.
-// Hand-worked, flame path: M10 6.2 Q13.2 9.6 12.2 11.8 Q11.4 13.3 10 13.3 Q8.6 13.3 7.8 11.8 Q6.8 9.6 10 6.2 Z.
-// At y = 11 the flame spans about x = 8.0 to 12.0, and the eyes sit at x = 9.3 and 10.7 with r = 0.5,
-// so each eye spans 8.8 to 9.8 and 10.2 to 11.2. Both are inside.
+// Task 9.41, updated by task 10.30 (Requirement 107): in each lantern image both eyes lie inside the flame.
+// Hand-worked, flame path: M28 25 Q39 36 36 44 Q34 50 28 50 Q22 50 20 44 Q17 36 28 25 Z.
+// On the right curve at u = 0.9: x = 0.01*28 + 0.18*39 + 0.81*36 = 36.46, y = 0.01*25 + 0.18*36 + 0.81*44 = 42.37.
+// So at y = 42 the flame spans about x = 19.5 to 36.5. The eyes sit at x = 25.5 and 30.5 with r = 1.6,
+// so each eye spans 23.9 to 27.1 and 28.9 to 32.1. Both are inside.
 
 const css = readFileSync("skeleton/theme.css", "utf8");
 
@@ -73,7 +74,7 @@ describe("lantern eyes", () => {
     const flame = /<path d='([^']*)' fill='#7ee0b5'/.exec(svg);
     expect(flame).not.toBeNull();
     const poly = polygonOf(flame?.[1] ?? "");
-    const eyes = Array.from(svg.matchAll(/<circle cx='([\d.]+)' cy='([\d.]+)' r='([\d.]+)' fill='#1a1423'/g));
+    const eyes = Array.from(svg.matchAll(/<circle cx='([\d.]+)' cy='([\d.]+)' r='([\d.]+)' fill='#120e1c'/g));
     expect(eyes).toHaveLength(2);
     const [left, right] = eyes.map((m) => ({ x: Number(m[1]), y: Number(m[2]), r: Number(m[3]) }));
     expect(left?.x).toBeLessThan(right?.x ?? 0);

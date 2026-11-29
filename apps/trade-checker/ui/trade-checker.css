@@ -529,6 +529,19 @@
   align-items: flex-end;
 }
 
+/* Learn tab hint lantern: 3.5rem x 4.75rem (56px x 76px) instead of the small shared size, in the Learn section only.
+   It sits at the start of the hint and the text wraps beside it. The hint box contains the lantern. */
+.trade-learn-section .hh-feedback__hint .hh-ghost {
+  width: 3.5rem;
+  height: 4.75rem;
+  float: inline-start;
+}
+
+.trade-learn-section .hh-feedback__hint {
+  display: flow-root;
+  overflow-wrap: anywhere;
+}
+
 /* Panels of the tabs that are not showing stay in the page and take no room. */
 .hh-root .trade-tab-off {
   display: none;

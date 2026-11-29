@@ -3,7 +3,8 @@ import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
 // Task 9.40: a larger lantern, and the box on the current hint only. jsdom has no layout, so the CSS text is read.
 //
-// Hand-worked: the current hint lantern was 3rem. 3 x 1.5 = 4.5rem, so width and height are both 4.5rem.
+// Hand-worked (task 10.30, Requirement 107): the lantern artwork is 56 by 76 units, and 16 units make 1rem,
+// so 56 / 16 = 3.5rem wide and 76 / 16 = 4.75rem high. (Task 9.40 had 4.5rem by 4.5rem.)
 // The earlier-hint lanterns come from theme.css and are not matched by the selector below, so they keep their size.
 
 const blocks = cssBlocks(readTextFile("../../apps/physics/src/physics.css", import.meta.url));
@@ -24,10 +25,10 @@ const BOXED = [
 ];
 
 describe("Physics current-hint lantern", () => {
-  test("is 4.5rem wide and high, under the exact selector", () => {
+  test("is 3.5rem wide and 4.75rem high, under the exact selector", () => {
     const d = declarations(".hh-physics-practise .hh-feedback__hint .hh-ghost");
-    expect(d.get("width")).toBe("4.5rem");
-    expect(d.get("height")).toBe("4.5rem");
+    expect(d.get("width")).toBe("3.5rem");
+    expect(d.get("height")).toBe("4.75rem");
   });
 
   test("the earlier hints get no Physics lantern size", () => {

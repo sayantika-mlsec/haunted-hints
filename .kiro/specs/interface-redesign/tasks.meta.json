@@ -1880,6 +1880,25 @@
         "chatSessionId": "sess_75107530-c69a-4a4e-955c-449721ab37ec",
         "timestamp": 1795897383492
       }
+    ],
+    "10.30 Physics lantern and hint box": [
+      {
+        "executionId": "2714e183-ac7c-4f73-b30a-ac5167dce54c",
+        "chatSessionId": "sess_afb0bf62-6b76-49c1-81ca-b391e199c98e",
+        "timestamp": 1795926736252
+      },
+      {
+        "executionId": "2714e183-ac7c-4f73-b30a-ac5167dce54c",
+        "chatSessionId": "sess_afb0bf62-6b76-49c1-81ca-b391e199c98e",
+        "timestamp": 1795927014870
+      }
+    ],
+    "10.54 Trade Learn tab hint lantern size": [
+      {
+        "executionId": "c3a3c675-b176-4f3a-935f-a3638648b53a",
+        "chatSessionId": "sess_1472580c-fc2c-465b-95e7-86d5bbb26b45",
+        "timestamp": 1795928357365
+      }
     ]
   }
 }

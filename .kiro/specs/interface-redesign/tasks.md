@@ -1151,10 +1151,10 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 106.1-106.6, 20.1-20.5_
 
-  - [ ] 10.30 Physics lantern and hint box
+  - [x] 10.30 Physics lantern and hint box
     - Requirement 107. Change `skeleton/theme.css`: the three `.hh-ghost--1` to `.hh-ghost--3` images become the mockup lantern, 56 by 76 units (soft green glow circle, hook line, cap, glass body with a `#5e5378` outline, flame `#7ee0b5` with an inner `#dcfff1`, two small eyes `#120e1c`, base), flat fills, no text, `fill-opacity` rising 0.33, 0.66 and 1, eyes visible at all three levels. Change `apps/physics/src/physics.css`: the Hint_Box has a 1px dashed border `rgba(126,224,181,.4)`, background `rgba(126,224,181,.07)`, radius 0.875rem, padding `1rem 1.125rem` and a 1rem gap; heading 0.75rem, uppercase, letter spacing 0.4px, correct colour; hint text 1rem, line height 1.5; the lantern is 3.5rem by 4.75rem; the timing line is 0.8125rem in the faint token. Class names, `hint-ghost.tsx` and `boundGhostLevel` stay. The flame does not move under reduced motion.
     - New test: the values, the three levels and the two eyes inside the flame at each level (Requirement 107.7).
-    - Tests changed (Requirement 119.4), each only where it pins a value that Requirement 107 changes: `tests/theme-ghost-eyes.test.ts` and `tests/theme-ghost-svg.test.tsx`, the assertions that read a path or colour of the lantern artwork (the case "exactly three Ghost images are found" and the class names stay); `tests/physics/hint-box-style-css.test.ts`, the cases "dashed teal border and faint teal background" and "small uppercase teal heading", the pinned border, background and heading values. The border declaration becomes `var(--hh-border-thin) dashed var(--hh-hint-border)` (10.3 defines the thin token and runs earlier) and the background token value changes.
+    - Tests changed (Requirement 119.4), each only where it pins a value that Requirement 107 changes: `tests/theme-ghost-eyes.test.ts` and `tests/theme-ghost-svg.test.tsx`, the assertions that read a path or colour of the lantern artwork (the case "exactly three Ghost images are found" and the class names stay); `tests/physics/hint-box-style-css.test.ts`, the cases "dashed teal border and faint teal background" and "small uppercase teal heading", the pinned border, background and heading values; `tests/physics/hint-box-css.test.ts`, the case "is 4.5rem wide and high, under the exact selector", renamed "is 3.5rem wide and 4.75rem high, under the exact selector", only its expected width and height (4.5rem becomes 3.5rem by 4.75rem; user approved). The border declaration becomes `var(--hh-border-thin) dashed var(--hh-hint-border)` (10.3 defines the thin token and runs earlier) and the background token value changes.
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
     - Close: full suite green, typecheck clean.
     - _Requirements: 107.1-107.7, 119.4_
@@ -1285,6 +1285,19 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Depends on 10.19 (the scenery it corrects). Runs before 10.50. Overrides the scenery drawings of 10.13 to 10.19 where they differ.
     - Every group 10 task ends with the full suite passing and the typecheck clean.
     - _Requirements: 92.8-92.15, 119.8_
+
+  - [x] 10.54 Trade Learn tab hint lantern size
+    - Requirement 122 (design subsection "Trade Learn tab hint lantern"). The task number is 10.54 because 10.53 is the last number used. This is a stand-alone repair: it depends on nothing beyond 10.53 having been done, it does not block any other task, it does not change the status of any other task, and it is not a dependency of any checkpoint task (10.50 and the others stay as they are). On the Trade Learn tab the hint lantern shows at the small shared `.hh-ghost` size (1.25rem), so it is hard to see. Make it larger inside the Learn section only.
+    - Rules for this task (binding): do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never `Set-Content` or shell redirection. Change no existing test. Change no file under `skeleton` or `apps/physics`. Change no markup, no lantern image and no opacity. The working tree has uncommitted edits that must not be clobbered.
+    - Step 1, check first, edit nothing yet. Before editing any code, re-check every existing test that reads `apps/trade-checker/ui/trade-checker.css` (including the whole-sheet scanners) against each declaration below, and report all conflicts at once. If there is any conflict, stop, report, and edit nothing.
+    - Step 2, change only `apps/trade-checker/ui/trade-checker.css`: right after the existing `.trade-learn-section .hh-form { align-items: flex-end; }` rule and before the Streak histogram comment, add a short comment (no `order:`, no `-reverse`, no private-list words) and these two rules: `.trade-learn-section .hh-feedback__hint .hh-ghost { width: 3.5rem; height: 4.75rem; float: inline-start; }` and `.trade-learn-section .hh-feedback__hint { display: flow-root; overflow-wrap: anywhere; }`.
+    - Step 3, new test file `tests/trade-checker/ui-learn-lantern-css.test.ts` (CSS text only). Hand-worked in a comment: 400px page, Card about 320px; lantern 56px + 8px margin leaves 256px for text; 3.5rem x 16 = 56px, 4.75rem x 16 = 76px. It checks: both rules with the exact values above; their placement between the `.hh-form` rule and the Streak histogram comment; that no selector matches `.hh-feedback__earlier-hint`; that `skeleton/theme.css` `.hh-ghost` is still 1.25rem; and that `apps/physics/src/physics.css` is untouched by this task.
+    - Tests that must stay green, none edited: all `tests/trade-checker/ui-*css*` tests, `ui-css.test.ts`, `ui-streak-histogram-css.test.ts`, `ui-tabs-width.test.ts`, `ui-assumptions-scroll-css.test.ts`, `ui-price-ladder-columns.test.ts`, `ui-tombstone-*.test.ts`, `tests/ui-shell-css.test.ts`, `tests/ui-toggle-buttons-css.test.ts`, `tests/header-card-fit-css.test.ts`, `tests/hint-stack.test.tsx`, `tests/theme-ghost*.test.*`, `tests/trade-checker/planning-words.test.ts`.
+    - Appearance-only tests that may change: none. Tests changed: none.
+    - Stop rule: any existing test that would need to change stops the task and is reported.
+    - Hand check for the user (not verifiable here, jsdom has no layout): the lantern is visible, and the label, the text and the level stay readable, at 400px and at a wide window, in English and in Bengali.
+    - Close: full suite green, typecheck clean, then report the files changed and stop.
+    - _Requirements: 122.1-122.7_
 
 - [ ] 7. Sound and mute
   - Group 7 (sound) is optional.
@@ -1465,11 +1478,12 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     { "id": 121, "tasks": ["10.48"] },
     { "id": 122, "tasks": ["10.49"] },
     { "id": 123, "tasks": ["10.50"] },
-    { "id": 124, "tasks": ["1.5", "3.5"] },
-    { "id": 125, "tasks": ["7.1"] },
-    { "id": 126, "tasks": ["7.2"] },
-    { "id": 127, "tasks": ["7.3", "7.4"] },
-    { "id": 128, "tasks": ["8"] }
+    { "id": 124, "tasks": ["10.54"] },
+    { "id": 125, "tasks": ["1.5", "3.5"] },
+    { "id": 126, "tasks": ["7.1"] },
+    { "id": 127, "tasks": ["7.2"] },
+    { "id": 128, "tasks": ["7.3", "7.4"] },
+    { "id": 129, "tasks": ["8"] }
   ]
 }
 ```
