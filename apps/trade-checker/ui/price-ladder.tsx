@@ -48,7 +48,7 @@ export function PriceLadder({ position, breakEven, buyPrice, target, stop, curre
             <Money text={fmt(rung.price, 2)} currencySymbol={currencySymbol} t={t} grouped={false} />
             {rung.resultKey === undefined || rung.resultValue === undefined ? null : (
               <p className="trade-ladder-result">
-                {t(rung.resultKey)} <Money text={fmt(rung.resultValue, 2)} currencySymbol={currencySymbol} t={t} />
+                {t(rung.resultKey)} <Money text={fmt(rung.resultValue, 2)} currencySymbol={currencySymbol} t={t} grouped={false} />
               </p>
             )}
           </li>

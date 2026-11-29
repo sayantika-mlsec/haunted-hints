@@ -540,7 +540,7 @@
     "review": "needs-review"
   },
   "trade.verdict.name.risk-of-account": {
-    "text": "স্টপে ক্ষতি",
+    "text": "স্টপে ক্ষতি (খরচের আগে)",
     "review": "needs-review"
   },
   "trade.verdict.name.cost-of-target-profit": {

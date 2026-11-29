@@ -65,21 +65,43 @@
   margin-block: calc(var(--hh-space-unit) * 2);
 }
 
+/* Input row: label at the left, 130px box at the right. The label column shrinks and wraps, so 360px needs no media query. */
 .trade-field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--hh-space-unit);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px;
+  align-items: center;
+  column-gap: var(--hh-space-unit);
+  row-gap: var(--hh-space-unit);
   margin-block: var(--hh-space-unit);
+}
+
+.trade-field label {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  color: var(--hh-color-control-text);
 }
 
 .trade-field input,
 .trade-field select {
-  background: var(--hh-color-surface);
+  grid-column: 2;
+  grid-row: 1;
+  box-sizing: border-box;
+  width: 130px;
+  max-width: 100%;
+  height: 44px;
+  background: var(--hh-color-field);
   color: var(--hh-color-text);
-  border: var(--hh-border-width) solid var(--hh-color-border);
-  border-radius: var(--hh-radius);
-  padding: var(--hh-space-unit);
+  border: var(--hh-border-thin) solid var(--hh-color-control-border);
+  border-radius: 0.625rem;
+  padding: 0 0.75rem;
   font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .trade-field input[aria-invalid="true"],
@@ -88,6 +110,9 @@
 }
 
 .trade-field-error {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--hh-color-primary);
 }
@@ -322,8 +347,16 @@
   outline-offset: 3px;
 }
 
+/* Slider row: label and value at the two ends of row 1, the range below on row 2, gap 0.5rem. */
+.trade-slider {
+  row-gap: 0.5rem;
+}
+
 .trade-slider input[type="range"] {
+  grid-column: 1 / -1;
+  grid-row: 2;
   width: 100%;
+  height: auto;
   padding: 0;
   border: 0;
   background: transparent;
@@ -335,12 +368,19 @@
 }
 
 .trade-slider-value {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
   font-variant-numeric: tabular-nums;
 }
 
 .trade-field-hint {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0;
-  color: var(--hh-color-muted-text);
+  font-size: 0.75rem;
+  color: var(--hh-color-faint);
 }
 
 .trade-details {
@@ -384,6 +424,10 @@
 }
 
 .trade-slider-reason {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--hh-color-muted-text);
 }
@@ -679,7 +723,7 @@
  * The buy and break-even rungs have no result paragraph, so their result cell stays empty.
  */
 .trade-ladder-list {
-  --hh-ladder-columns: minmax(0, 1fr) max-content max-content max-content;
+  --hh-ladder-columns: minmax(0, 1fr) max-content max-content;
   display: grid;
   grid-template-columns: var(--hh-ladder-columns);
   column-gap: var(--hh-space-unit);
@@ -710,26 +754,26 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.trade-ladder-rung > .trade-ladder-result {
-  grid-column: 4;
-  grid-row: 1;
+/* The result is a subgrid on row 2 of the rung: its text sits in track 1, its symbol in track 2 and its number in track 3. */
+.trade-ladder-result {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: subgrid;
   margin: 0;
+  padding: 0;
+  align-items: baseline;
+}
+.trade-ladder-result > .trade-currency {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+}
+.trade-ladder-result > .trade-number {
+  grid-column: 3;
+  grid-row: 1;
   text-align: right;
   font-variant-numeric: tabular-nums;
-}
-/* In a narrow Card the result does not fit beside the price: three tracks, and the result takes its own row under the price. */
-@container (max-width: 40rem) {
-  .trade-ladder-list {
-    --hh-ladder-columns: minmax(0, 1fr) max-content max-content;
-  }
-  .trade-ladder-rung > .trade-ladder-result {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    margin: 0;
-    padding: 0;
-    text-align: left;
-    justify-self: start;
-  }
 }
 
 /*
@@ -795,6 +839,25 @@
   background:
     linear-gradient(45deg, transparent 43%, currentColor 43%, currentColor 57%, transparent 57%),
     linear-gradient(-45deg, transparent 43%, currentColor 43%, currentColor 57%, transparent 57%);
+}
+/* Narrow screens: the name takes the full first line. The value and the mark sit together on the second line. */
+@media (max-width: 40rem) {
+  .trade-check {
+    row-gap: calc(var(--hh-space-unit) / 2);
+  }
+  .trade-check > .trade-check-name {
+    grid-column: 1 / -1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .trade-check > .trade-check-value {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    text-align: start;
+  }
+  .trade-check > .trade-check-mark {
+    grid-row: 2;
+  }
 }
 
 /* Simulate verdict: one line, then a row of small stones, one per loss in the typical streak. */

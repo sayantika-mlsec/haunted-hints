@@ -1162,7 +1162,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
   - [ ] 10.31 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Part 3 (Physics Practise) ends here.
 
-  - [ ] 10.32 Trade Check input rows
+  - [x] 10.32 Trade Check input rows
     - Requirement 108. Change `apps/trade-checker/ui/trade-checker.css` only: each row has the label at the left (0.875rem, control text token) and the box at the right (130px wide, 44px tall, field background, 1px control border, radius 0.625rem, weight 600, size 1rem, right-aligned tabular digits); helper lines under Stop-loss and Target 0.75rem in the faint token; the risk row shows label and value at the two ends with the slider below it in the orange accent colour with a gap of 0.5rem. Rows keep their element, type, parsing and helper texts, and wrap without sideways scrolling at 360px.
     - New test: the values (Requirement 108.6).
     - Tests changed: none. `ui-inputs.test.tsx` and the Trade UI stylesheet test stay unchanged.
@@ -1299,6 +1299,41 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean, then report the files changed and stop.
     - _Requirements: 122.1-122.7_
 
+  - [x] 10.55 Check label: risk of account counts price risk only
+    - Requirement 123. Files changed: `apps/trade-checker/i18n/en.json`, `apps/trade-checker/i18n/bn.json` (only the value of `trade.verdict.name.risk-of-account`; keep the key, the `needs-review` flag and any other field of that entry) and `tests/trade-checker/ui-checks-list.test.tsx` (lines 41 and 100 only, expected English label only).
+    - English value: "Loss at stop, before costs". Bengali value: "স্টপে ক্ষতি (খরচের আগে)" (the existing label, a space, then "(খরচের আগে)").
+    - Test edits, old to new: line 41 "Loss at stop 3.00% / 2.00% Fail" becomes "Loss at stop, before costs 3.00% / 2.00% Fail"; line 100 `toBe("Loss at stop")` becomes `toBe("Loss at stop, before costs")`. Hand-worked comment in the test: label = "Loss at stop" + ", before costs".
+    - Leave `trade.output.net-stop-loss` and the other "Loss at stop" texts alone. Change no calculation and no warning limit.
+    - RULES (binding): Do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never Set-Content or shell redirection. Change no calculation and no warning limit. Do not use the CSS order property or any -reverse direction. Change no key name. Do not overwrite uncommitted edits.
+    - If any other test fails, stop and report.
+    - Close: full suite green, typecheck clean, report each changed assertion before and after.
+    - _Requirements: 123.1-123.6_
+  - [x] 10.56 Price ladder result rows
+    - Requirement 124. Depends on 10.55 (runs after it, one at a time). Files changed: `apps/trade-checker/ui/trade-checker.css` (ladder rules only), `apps/trade-checker/ui/price-ladder.tsx` (only add `grouped={false}` to the result `Money`; nothing else) and `tests/trade-checker/ui-price-ladder-columns.test.ts` (only the assertions named in Requirement 124.5, each with a hand-worked comment, none deleted or loosened).
+    - Exact CSS: `--hh-ladder-columns: minmax(0, 1fr) max-content max-content;`. The result rule: `display: grid; grid-column: 1 / -1; grid-row: 2; grid-template-columns: subgrid; margin: 0; padding: 0; align-items: baseline;`. Then `.trade-ladder-result > .trade-currency { grid-column: 2; grid-row: 1; text-align: right; }` and `.trade-ladder-result > .trade-number { grid-column: 3; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums; }`.
+    - Remove the ladder's `@container (max-width: 40rem)` block. First check that the block holds only ladder rules; if it holds anything else, stop and report.
+    - Do not use `order` or `-reverse`. Change no text, no shown amount and no reading order. `tests/trade-checker/ui-price-ladder.test.tsx` stays unchanged and green.
+    - RULES (binding): Do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never Set-Content or shell redirection. Change no calculation and no warning limit. Do not use the CSS order property or any -reverse direction. Change no key name. Do not overwrite uncommitted edits.
+    - If any other test fails, stop and report.
+    - Hand check for the user (jsdom has no layout): at a wide window and at 400px, in English and in Bengali, "Profit after costs" sits under Target, "Loss after costs" under Stop, and the amounts line up with the prices.
+    - Close: full suite green, typecheck clean, report each changed assertion before and after.
+    - _Requirements: 124.1-124.6_
+
+  - [x] 10.57 Checks list rows at narrow width
+    - Requirement 125 (design subsection "Checks list rows at narrow width"). The task number is 10.57 because 10.56 is the last number used. Depends on 10.56 (runs after it, one at a time, before the optional checks 1.5 and 3.5 and group 7). At 400px a check row holds the name, the value and the Pass or Fail mark on one line, and a long name (Bengali especially) overlaps the value. At 40rem or less the name takes the full first line and the value and mark sit together on a second line.
+    - Rules for this task (binding): do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never `Set-Content`, `Out-File` or shell redirection. Do not edit a protected file: the scan helpers, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` or the Vitest config. Do not overwrite uncommitted edits.
+    - FIRST STEP, edit nothing yet: read the checks rules in `apps/trade-checker/ui/trade-checker.css` and the three test files `tests/trade-checker/ui-checks-list-glyph.test.tsx`, `tests/trade-checker/ui-footer-no-push-css.test.ts` and `tests/trade-checker/ui-price-ladder-columns.test.ts`. Report the cause before changing anything: each check is a one-line 3-track subgrid row (name in track 1, value in track 2, mark in track 3, all on row 1), so a long name shares the line with the value and the mark.
+    - Change, `apps/trade-checker/ui/trade-checker.css` only: add ONE `@media (max-width: 40rem)` block right after the `.trade-check-mark.trade-check-fail > .trade-check-glyph` rule and before `.trade-sim-verdict`, with exactly these four rules: `.trade-check { row-gap: calc(var(--hh-space-unit) / 2); }`, `.trade-check > .trade-check-name { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }`, `.trade-check > .trade-check-value { grid-column: 1 / 3; grid-row: 2; text-align: start; }` and `.trade-check > .trade-check-mark { grid-row: 2; }`. No `order`, no `-reverse`, no inline style, no colour literal, no `@container`. No change to the base rules, to `checks-list.tsx`, to any i18n text or to any calculation. Any CSS comment avoids the words that `tests/trade-checker/planning-words.test.ts` scans for.
+    - Approved edits to existing tests (the user approved exactly these two and nothing else; each edit is narrow, deletes no case, keeps every wide-layout, footer, ladder and no-order assertion, and carries a comment saying why; report each assertion before and after):
+      - `tests/trade-checker/ui-checks-list-glyph.test.tsx`, case "has no narrow-width rule or container query that moves the mark": narrow the `expect(block).not.toMatch(/@container|@media/)` assertion so it allows exactly the new block (the four exact selectors and values, compared as parsed rules) and still forbids any other `@media` or `@container` in that slice. Keep the `--hh-checks-columns` count of 1 and the base-mark-rule assertions. Check that the sibling cases in the same file that use the same slice (including "adds no colour literal in the checks block") still pass with no edit.
+      - `tests/trade-checker/ui-footer-no-push-css.test.ts`, case "has no max-width 40rem block that touches the footer lines": the exact sorted selector list becomes `[".trade-check", ".trade-check > .trade-check-mark", ".trade-check > .trade-check-name", ".trade-check > .trade-check-value", ".trade-tab", ".trade-tabs"]`, in the order the test sorts them. The "no footer selector" loop stays.
+    - `tests/trade-checker/ui-price-ladder-columns.test.ts` is NOT edited: the new form is `@media`, so its `@container` block stays empty. Requirement 74 criteria 9 and 11 become appearance-only for this one block (the checks row layout at 40rem or less); every other part of Requirement 74 is unchanged.
+    - New test file `tests/trade-checker/ui-checks-narrow-css.test.ts`, reading the CSS text with the `cssBlocks` helper. It checks: exactly one `(max-width: 40rem)` block set for the four checks selectors, with the exact values above; the wide-layout base rules are unchanged (template declared once, name column 1 row 1, value column 2 row 1, mark column 3 row 1); no `order` and no `-reverse` in the checks rules. Hand-worked in a comment: 400px wide page, Card row about 330px; the name takes the full width on row 1; on row 2 the value "30.00% / 50.00%" takes about 120px in tracks 1 to 2 and the mark "Pass" about 60px in track 3; 120 + 60 = 180, which is at most 330, so nothing overlaps; Bengali labels wrap inside the full-width line.
+    - Tests that must stay green, none else edited: all `tests/trade-checker/ui-*css*` tests, `ui-checks-list*.test.*`, `ui-price-ladder*.test.*`, `ui-tombstone-*.test.ts`, `ui-example-a11y.test.tsx` and `tests/trade-checker/planning-words.test.ts`.
+    - Stop rule: if any other existing test fails, the task stops, reports the test and the assertion, and does not edit it.
+    - Hand check for the user (jsdom has no layout): at 400px, in English and in Bengali, each check name is on its own line and the value and the mark sit together on the line below; at a wide window the row is one line as before.
+    - Close: full suite green (`npm test`, single run) and typecheck clean (the root typecheck), both in PowerShell. Then report the files changed and each changed assertion before and after, and stop.
+    - _Requirements: 125.1-125.7, 74.9, 74.11_
 - [ ] 7. Sound and mute
   - Group 7 (sound) is optional.
   - Every task in this group imports the sound module as `skeleton/tones`, through the fourth `exports` entry added in task 1.3. No alias, `tsconfig` edit or Vitest config edit is used or needed.
@@ -1348,6 +1383,8 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
 - The tabs, tiles, ladder, checks list, histogram and Details_Buttons are app-local in the Trade app and are not exported from `skeleton/react`.
 - Changed in group 10: group 10 is not optional and no task is blocked. Tasks 10.24, 10.35, 10.39, 10.44, 10.48 and 10.49 are closed with no change by the answers to Q2, Q7 and Q8, and nothing is built for them.
 - Changed in group 10: the group 10 tests that may change are only those named in each task, from the Requirement 119.4 table. `tests/physics/label-fit.test.ts` and `tests/trade-checker/ui-assumptions-scroll-css.test.ts` are approved by the user and are on the Requirement 119.4 list (tasks 10.7 and 10.22).
+
+- Changed in group 10: tasks 10.55, 10.56 and 10.57 run after 10.54 and before group 7, one at a time, in that order (10.56 depends on 10.55, 10.57 depends on 10.56). They are in the Task Dependency Graph below as waves 125, 126 and 127.
 
 ## Task Dependency Graph
 
@@ -1479,11 +1516,14 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     { "id": 122, "tasks": ["10.49"] },
     { "id": 123, "tasks": ["10.50"] },
     { "id": 124, "tasks": ["10.54"] },
-    { "id": 125, "tasks": ["1.5", "3.5"] },
-    { "id": 126, "tasks": ["7.1"] },
-    { "id": 127, "tasks": ["7.2"] },
-    { "id": 128, "tasks": ["7.3", "7.4"] },
-    { "id": 129, "tasks": ["8"] }
+    { "id": 125, "tasks": ["10.55"] },
+    { "id": 126, "tasks": ["10.56"] },
+    { "id": 127, "tasks": ["10.57"] },
+    { "id": 128, "tasks": ["1.5", "3.5"] },
+    { "id": 129, "tasks": ["7.1"] },
+    { "id": 130, "tasks": ["7.2"] },
+    { "id": 131, "tasks": ["7.3", "7.4"] },
+    { "id": 132, "tasks": ["8"] }
   ]
 }
 ```

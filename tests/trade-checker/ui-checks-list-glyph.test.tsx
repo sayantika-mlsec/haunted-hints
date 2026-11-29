@@ -8,6 +8,7 @@ import { ChecksList } from "../../apps/trade-checker/ui/checks-list";
 import { createFormatter } from "../../apps/trade-checker/ui/display";
 import { WARNING_IDS } from "../../apps/trade-checker/src/trade-types";
 import type { WarningResult } from "../../apps/trade-checker/src/warnings";
+import { cssBlocks, declarationsOf } from "../helpers/css";
 
 afterEach(() => {
   cleanup();
@@ -103,7 +104,30 @@ describe("Checks list CSS", () => {
   // on one line at every width, because no rule changes the template or moves the mark to row 2.
   it("has no narrow-width rule or container query that moves the mark", () => {
     const block = css.slice(css.indexOf("--hh-checks-columns"), css.indexOf(".trade-sim-verdict"));
-    expect(block).not.toMatch(/@container|@media/);
+    // Task 10.57 allows exactly one block: @media (max-width: 40rem) with the four checks rules below.
+    // It is removed from the slice, then no other @media or @container may remain.
+    const narrow = /@media \(max-width: 40rem\)\s*\{(?:[^{}]*\{[^}]*\})*\s*\}/.exec(block);
+    expect(narrow).not.toBeNull();
+    const narrowRules = cssBlocks(narrow?.[0] ?? "").map((b) => ({
+      selector: b.selector,
+      media: b.media,
+      declarations: declarationsOf(b.body),
+    }));
+    expect(narrowRules).toEqual([
+      { selector: ".trade-check", media: "(max-width: 40rem)", declarations: [["row-gap", "calc(var(--hh-space-unit) / 2)"]] },
+      {
+        selector: ".trade-check > .trade-check-name",
+        media: "(max-width: 40rem)",
+        declarations: [["grid-column", "1 / -1"], ["min-width", "0"], ["overflow-wrap", "anywhere"]],
+      },
+      {
+        selector: ".trade-check > .trade-check-value",
+        media: "(max-width: 40rem)",
+        declarations: [["grid-column", "1 / 3"], ["grid-row", "2"], ["text-align", "start"]],
+      },
+      { selector: ".trade-check > .trade-check-mark", media: "(max-width: 40rem)", declarations: [["grid-row", "2"]] },
+    ]);
+    expect(block.replace(narrow?.[0] ?? "", "")).not.toMatch(/@container|@media/);
     expect((css.match(/--hh-checks-columns\s*:/g) ?? []).length).toBe(1);
     const mark = rule(".trade-check > .trade-check-mark");
     expect(mark).toMatch(/grid-row:\s*1\b/);

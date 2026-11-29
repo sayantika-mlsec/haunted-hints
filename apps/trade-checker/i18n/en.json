@@ -134,7 +134,7 @@
   "trade.warning.which-exit": "The two cost warnings use different sale prices. The profit warning uses the target. The risk warning uses the stop.",
   "trade.verdict.line": "Warnings fired: {fired}. Checks passed: {passed}.",
   "trade.verdict.main": "Main warning.",
-  "trade.verdict.name.risk-of-account": "Loss at stop",
+  "trade.verdict.name.risk-of-account": "Loss at stop, before costs",
   "trade.verdict.name.cost-of-target-profit": "Costs vs target profit",
   "trade.verdict.name.reward-multiple": "Reward after costs",
   "trade.verdict.name.size-of-account": "Position size",

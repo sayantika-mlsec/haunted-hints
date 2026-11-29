@@ -35,17 +35,19 @@ const ladderRules = (): string =>
     ".trade-ladder-rung > .trade-ladder-name",
     ".trade-ladder-rung > .trade-currency",
     ".trade-ladder-rung > .trade-number",
-    ".trade-ladder-rung > .trade-ladder-result",
+    ".trade-ladder-result",
+    ".trade-ladder-result > .trade-currency",
+    ".trade-ladder-result > .trade-number",
   ]
     .map((s) => rule(s))
     .join("\n") + block("@container (max-width: 40rem)");
 
 describe("price ladder aligned columns", () => {
-  // Hand-worked: a rung "Target / 135000.00 / +…" fills the name, price and result columns in order.
-  // The list has four content-sized tracks: 1 name, 2 currency symbol, 3 number, 4 result. Each rung is a subgrid
-  // over all four, so "Target", "₹", "135000.00" and "Profit after costs ₹…" land in tracks 1, 2, 3 and 4 on every
-  // rung and the tracks grow to the widest value (up to 10000000.00). At 360px the Card is under 40rem, the list drops
-  // to three tracks, and the result moves to row 2 of the rung, spanning all tracks, so it sits under the price.
+  // Hand-worked: a rung "Target / ₹ / 135000.00" and its result "Profit after costs / ₹ / 18.40" share three tracks
+  // at every width: 1 name (takes the free width), 2 currency symbol, 3 number (both max-content). Each rung is a
+  // subgrid over the three. On row 2 of the rung the result is a subgrid too, spanning 1 / -1, so "Profit after costs"
+  // starts in track 1 under "Target", its "₹" lands in track 2 and "18.40" in track 3, right-aligned under "135000.00".
+  // The tracks grow to the widest value (up to 10000000.00). There is no width-dependent layout change.
   it("places the ladder above the Checks list, each at the full Card width", () => {
     const wrap = rule(".trade-ladder-checks");
     expect(wrap).toMatch(/display:\s*grid/);
@@ -60,11 +62,12 @@ describe("price ladder aligned columns", () => {
   // and the number track only as wide as the widest number. The rest goes to the name, so "₹" sits directly before "135000.00".
   it("gives only the name track the free space; the other tracks are max-content", () => {
     const list = rule(".trade-ladder-list");
-    expect(list).toMatch(
-      /--hh-ladder-columns:\s*minmax\(0,\s*1fr\) max-content max-content max-content\s*;/,
-    );
-    const narrow = rule(".trade-ladder-list", block("@container (max-width: 40rem)"));
-    expect(narrow).toMatch(/--hh-ladder-columns:\s*minmax\(0,\s*1fr\) max-content max-content\s*;/);
+    // Hand-worked: three tracks (name, symbol, number) at every width, so the old four-track value is replaced.
+    expect(list).toMatch(/--hh-ladder-columns:\s*minmax\(0,\s*1fr\) max-content max-content\s*;/);
+    // The container query no longer changes the tracks or moves the result.
+    const narrow = block("@container (max-width: 40rem)");
+    expect(rule(".trade-ladder-list", narrow)).not.toMatch(/--hh-ladder-columns/);
+    expect(rule(".trade-ladder-result", narrow)).toBe("");
   });
 
   it("uses no fixed track widths", () => {
@@ -72,8 +75,9 @@ describe("price ladder aligned columns", () => {
     expect(list).toMatch(/--hh-ladder-columns:/);
     expect(list).toMatch(/display:\s*grid/);
     expect(list).toMatch(/grid-template-columns:\s*var\(--hh-ladder-columns\)/);
+    // Hand-worked: one track template (the list's), where there were two (list + narrow block).
     const tracks = [...(list + block("@container (max-width: 40rem)")).matchAll(/--hh-ladder-columns:([^;]*);/g)];
-    expect(tracks.length).toBe(2);
+    expect(tracks.length).toBe(1);
     for (const [, value] of tracks) {
       expect(value).not.toMatch(/\d(rem|px|em|%)|calc|fit-content/);
       expect(value.replace(/minmax\(0,\s*1fr\)/, "")).not.toMatch(/\d|minmax|fr/);
@@ -88,11 +92,18 @@ describe("price ladder aligned columns", () => {
     expect(rule(".trade-ladder-rung > .trade-ladder-name")).toMatch(/grid-column:\s*1\b/);
     expect(rule(".trade-ladder-rung > .trade-currency")).toMatch(/grid-column:\s*2\b/);
     expect(rule(".trade-ladder-rung > .trade-number")).toMatch(/grid-column:\s*3\b/);
-    expect(rule(".trade-ladder-rung > .trade-ladder-result")).toMatch(/grid-column:\s*4\b/);
+    // Hand-worked: the result spans all three tracks (1 / -1) on row 2 and re-uses them by subgrid; it was track 4.
+    const result = rule(".trade-ladder-result");
+    expect(result).toMatch(/grid-column:\s*1 \/ -1/);
+    expect(result).toMatch(/grid-row:\s*2\b/);
+    expect(result).toMatch(/grid-template-columns:\s*subgrid/);
+    expect(rule(".trade-ladder-result > .trade-currency")).toMatch(/grid-column:\s*2\b/);
+    expect(rule(".trade-ladder-result > .trade-number")).toMatch(/grid-column:\s*3\b/);
   });
 
   it("right-aligns the price and result cells with tabular digits", () => {
-    for (const selector of [".trade-ladder-rung > .trade-number", ".trade-ladder-rung > .trade-ladder-result"]) {
+    // Hand-worked: the result's number cell (track 3) carries the right-align and tabular digits, not the result row.
+    for (const selector of [".trade-ladder-rung > .trade-number", ".trade-ladder-result > .trade-number"]) {
       const body = rule(selector);
       expect(body).toMatch(/text-align:\s*right/);
       expect(body).toMatch(/font-variant-numeric:\s*tabular-nums/);
@@ -104,28 +115,23 @@ describe("price ladder aligned columns", () => {
     expect(body).toMatch(/white-space:\s*nowrap/);
   });
 
-  it("moves the result under the price in a narrow Card, by grid placement", () => {
-    const narrow = block("@container (max-width: 40rem)");
-    expect(narrow).toMatch(/--hh-ladder-columns:\s*minmax\(0,\s*1fr\) max-content max-content\s*;/);
-    const result = rule(".trade-ladder-rung > .trade-ladder-result", narrow);
+  // Hand-worked at 360px and at 1200px alike: the result is on row 2 of the rung, start-aligned in track 1 under
+  // "Target" (no margin, no padding, no justify-self, no text-align on the row), and the container query holds no rule.
+  it("places the result under the price at every width", () => {
+    const result = rule(".trade-ladder-result");
     expect(result).toMatch(/grid-column:\s*1 \/ -1/);
     expect(result).toMatch(/grid-row:\s*2\b/);
+    expect(block("@container (max-width: 40rem)")).toBe("");
   });
 
-  // Hand-worked at 360px: the Card is under 40rem, so the rung has two lines. Line 1: "Target" starts at the left
-  // edge (track 1), price right-aligned at the right. Line 2: the result "+18.40" spans all tracks and is
-  // start-aligned with no margin or padding, so it starts at the same left edge as "Target".
-  it("left-aligns the result with the rung name in the narrow layout only", () => {
-    const narrow = rule(".trade-ladder-rung > .trade-ladder-result", block("@container (max-width: 40rem)"));
-    expect(narrow).toMatch(/text-align:\s*(left|start)/);
-    expect(narrow).toMatch(/justify-self:\s*start/);
-    expect(narrow).toMatch(/margin:\s*0\s*;/);
-    expect(narrow).toMatch(/padding:\s*0\s*;/);
-    expect(narrow).not.toMatch(/text-align:\s*right/);
-    // Wide layout unchanged: result and price stay right-aligned.
-    const wideResult = rule(".trade-ladder-rung > .trade-ladder-result");
-    expect(wideResult).toMatch(/text-align:\s*right/);
-    expect(wideResult).not.toMatch(/justify-self/);
+  // Hand-worked: the result row starts at the left edge of track 1 with no offset, like "Target". Only its number
+  // cell is right-aligned, so "18.40" ends where "135000.00" ends.
+  it("starts the result in track 1 at every width, with its number right-aligned", () => {
+    const result = rule(".trade-ladder-result");
+    expect(result).toMatch(/margin:\s*0\s*;/);
+    expect(result).toMatch(/padding:\s*0\s*;/);
+    expect(result).not.toMatch(/text-align|justify-self/);
+    expect(rule(".trade-ladder-result > .trade-number")).toMatch(/text-align:\s*right/);
     expect(rule(".trade-ladder-rung > .trade-number")).toMatch(/text-align:\s*right/);
     // The name has no offset, so both start at the rung's left edge.
     expect(rule(".trade-ladder-rung > .trade-ladder-name")).not.toMatch(/margin|padding/);

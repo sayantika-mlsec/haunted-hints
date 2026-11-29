@@ -1917,3 +1917,43 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 5. THE Trade_UI stylesheet change SHALL add no `order`, no `-reverse`, no motion and no inline style, and SHALL use no word from the private word list.
 6. THE test suite SHALL add one new test file, and no existing test SHALL change. THE new test SHALL read the CSS text and check the rule of criterion 1, the unchanged earlier-hint size and the unchanged 1.25rem box in `skeleton/theme.css`, with a hand-worked example in a comment: at 400px the Card is about 400 - 2 x 16 (shell side) - 2 x 24 (Card padding) = 320px wide, and the lantern of 3.5rem = 56px plus a margin of 0.5rem = 8px leaves 320 - 56 - 8 = 256px for the text.
 7. THE hand check SHALL confirm at a window width of 400px and at a wide window, in English and in Bengali, that the lantern is easy to see and that the hint text is fully visible beside it. This check is for the user, because jsdom has no layout and the test of criterion 6 reads CSS text only.
+
+### Requirement 123: Risk-of-account check label counts price risk only
+
+**User Story:** As a trade checker user, I want the check's name to say that it ignores costs, so that I do not read it as a loss after costs.
+
+#### Acceptance Criteria
+
+1. THE catalogue key `trade.verdict.name.risk-of-account` SHALL read "Loss at stop, before costs" in English.
+2. THE same key SHALL read "স্টপে ক্ষতি (খরচের আগে)" in Bengali (the existing Bengali label, then a space and "(খরচের আগে)"), and SHALL keep the review status `needs-review`.
+3. THE Checks list row and the Tombstone for the risk-of-account warning SHALL show this label, because both read that key. No key name and no other text SHALL change.
+4. THE two other texts that contain "Loss at stop" (`trade.output.net-stop-loss`, "Loss at stop, after costs", and the Bengali learn and simulator sentences) SHALL stay as they are.
+5. No calculation and no warning limit SHALL change.
+6. Existing test change, named here (Requirement 2 criterion 1): in `tests/trade-checker/ui-checks-list.test.tsx` line 41 the expected row text changes from "Loss at stop 3.00% / 2.00% Fail" to "Loss at stop, before costs 3.00% / 2.00% Fail", and line 100 changes from `toBe("Loss at stop")` to `toBe("Loss at stop, before costs")`. No other assertion changes.
+
+### Requirement 124: Price ladder result rows sit in the ladder columns
+
+**User Story:** As a trade checker user, I want "Profit after costs" under Target and "Loss after costs" under Stop, lined up with the other rows, so that I can compare the numbers.
+
+#### Acceptance Criteria
+
+1. THE ladder SHALL show "Profit after costs" directly under the Target row and "Loss after costs" directly under the Stop row, each on its own row inside the same rung.
+2. THE result text SHALL start in the same left column as Target, Break-even, Buy price and Stop (track 1), and the result amount SHALL line up with the prices: its symbol in the price symbol track (track 2) and its number in the price number track (track 3), right-aligned, at wide width and at 400px, in English and in Bengali.
+3. THE ladder SHALL have three tracks, `minmax(0, 1fr) max-content max-content`, at every width. The container query at 40rem SHALL no longer change the tracks or move the result.
+4. THE change SHALL be CSS only in `apps/trade-checker/ui/trade-checker.css`, plus one allowed markup change in `apps/trade-checker/ui/price-ladder.tsx`: the result's `Money` gets `grouped={false}`, so its symbol and number become separate cells. Shown amounts, reading order and hidden-answer behaviour SHALL stay the same. No text SHALL change. The CSS `order` property and `-reverse` SHALL NOT be used.
+5. Existing test changes, named here (Requirement 2 criterion 1), all in `tests/trade-checker/ui-price-ladder-columns.test.ts`, none deleted or loosened, each old value replaced by the new exact value with a hand-worked comment: (a) the wide track template changes from four tracks to three tracks; (b) the narrow template assertion changes to: the narrow block no longer sets `--hh-ladder-columns` and no longer has a `.trade-ladder-result` rule; (c) the `tracks.length toBe(2)` count changes to 1; (d) the result placement `grid-column 4` changes to `1 / -1`, with `grid-row 2` and `grid-template-columns` `subgrid`; (e) the right-align and tabular-digits check moves from the result cell to the result's number cell; (f) the narrow "result under the price" and "left-aligns the result in the narrow layout only" cases and the "wide layout unchanged" cases change to: the result is start-aligned in track 1 with margin 0 and padding 0 at every width, and its number cell is right-aligned; (g) the header comment is rewritten for the three-track layout. `tests/trade-checker/ui-price-ladder.test.tsx` stays unchanged and green.
+6. THE hand check SHALL confirm at a wide window and at 400px, in English and in Bengali, that the layout matches. This check is for the user, because jsdom has no layout.
+
+### Requirement 125: Checks list rows at narrow width
+
+**User Story:** As a trade checker user on a phone, I want each check to show its label on its own full-width line with the value and mark below it, so that the label does not wrap one word per line and "Position size" does not overlap its value.
+
+#### Acceptance Criteria
+
+1. WHEN the viewport is 40rem or narrower, THE Checks list SHALL show the label of each check on its own line, spanning the full row width.
+2. WHEN the viewport is 40rem or narrower, THE Checks list SHALL show the "value / limit" text and the pass or fail mark together on the line below the label, with the value at the start of that line and the mark at the end of that line.
+3. WHEN the viewport is 40rem or narrower, THE Checks list SHALL show no label, value or mark overlapping another, in English and in Bengali, and long Bengali labels SHALL wrap inside the full-width line.
+4. WHEN the viewport is wider than 40rem, THE Checks list SHALL keep the current look: the three-track template, one line per check, and the base rules unchanged.
+5. THE change SHALL be CSS only, in `apps/trade-checker/ui/trade-checker.css`, inside one `@media (max-width: 40rem)` block, SHALL use neither the `order` property nor any `-reverse` direction, and SHALL change no markup, text, translation key or calculation.
+6. WHILE the viewport is 40rem or narrower, THE Checks list SHALL keep each "value / limit" text on one line, and THE pass and fail marks SHALL keep their glyphs and colours.
+7. Existing requirement change, named here (Requirement 2 criterion 1): Requirement 74 criteria 9 and 11 (no narrow-width rule moves the mark, one track template) no longer hold at 40rem or narrower, and their tests change as Appearance_Only_Tests under Requirement 69.

@@ -38,7 +38,7 @@ describe("ChecksList", () => {
     render(<ChecksList warnings={warnings} fmt={fmt} t={t} />);
     expect(document.querySelectorAll(".trade-check-name")).toHaveLength(5);
     expect(row("size-of-account")).toBe("Position size 30.00% / 50.00% Pass");
-    expect(row("risk-of-account")).toBe("Loss at stop 3.00% / 2.00% Fail");
+    expect(row("risk-of-account")).toBe("Loss at stop, before costs 3.00% / 2.00% Fail"); // label = "Loss at stop" + ", before costs"
     expect(row("reward-multiple")).toBe("Reward after costs 1.50R / 2.00R Fail");
     expect(row("cost-of-risk")).toBe("Costs vs 1R 12.00% / 25.00% Pass");
     expect(row("cost-of-target-profit")).toBe("Costs vs target profit 30.00% / 20.00% Fail");
@@ -97,6 +97,6 @@ describe("ChecksList", () => {
     render(<ChecksList warnings={warnings} fmt={fmt} t={t} />);
     const names = Array.from(document.querySelectorAll(".trade-check-name")).map((el) => el.textContent);
     expect(names).toEqual(WARNING_IDS.map((id) => t("trade.verdict.name." + id)));
-    expect(t("trade.verdict.name.risk-of-account")).toBe("Loss at stop");
+    expect(t("trade.verdict.name.risk-of-account")).toBe("Loss at stop, before costs");
   });
 });

@@ -1014,3 +1014,41 @@ Consequences of the unchanged list that shape the design:
 - `apps/physics/src/main.tsx`, `apps/trade-checker/ui/main.tsx` (three added font imports).
 
 **Unchanged.** Everything under `apps/trade-checker/src`, `apps/trade-checker/fees`, `apps/physics/src/physics`, `apps/physics/problems`, both Catalogues (group 10 adds no text and no key), `skeleton/i18n`, `apps/trade-checker/ui/price-ladder.tsx`, the Protected_Files, every `tsconfig` and the Vitest config, and every `package.json`.
+
+## Group 10 addendum: check label and ladder result rows
+
+### Check label
+
+- The key `trade.verdict.name.risk-of-account` is read by `checks-list.tsx` and `warnings-panel.tsx`. Only `apps/trade-checker/i18n/en.json` and `apps/trade-checker/i18n/bn.json` change, and only the value of that key. The key name and the `needs-review` flag stay.
+- The check counts price risk only (`priceRisk / account`), with no costs. That is why "before costs" is correct. English becomes "Loss at stop, before costs". Bengali becomes the existing label, a space, then "(খরচের আগে)".
+- `trade.output.net-stop-loss` ("Loss at stop, after costs") and the other "Loss at stop" texts stay as they are.
+- Test edits, both in `tests/trade-checker/ui-checks-list.test.tsx` (Requirement 123.6): line 41 changes from "Loss at stop 3.00% / 2.00% Fail" to "Loss at stop, before costs 3.00% / 2.00% Fail", and line 100 changes from `toBe("Loss at stop")` to `toBe("Loss at stop, before costs")`. Hand-worked: label = "Loss at stop" + ", before costs". Other tests build their text with `t()` and stay green.
+
+### Ladder result rows
+
+- Each rung `li` is a subgrid over three tracks: `minmax(0, 1fr) max-content max-content` (`--hh-ladder-columns`). This holds at every width.
+- The result `p` becomes a subgrid on row 2 of the rung: `display: grid; grid-column: 1 / -1; grid-row: 2; grid-template-columns: subgrid; margin: 0; padding: 0; align-items: baseline`. Its text is an anonymous item in track 1.
+- With `Money grouped={false}`, the symbol span is `grid-column: 2; grid-row: 1; text-align: right`, and the number span is `grid-column: 3; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums`.
+- The existing nowrap rule for `.trade-ladder-rung .trade-currency` and `.trade-number` already covers the nested spans.
+- When the answer is hidden, the symbol is absent and the number stays in track 3.
+- The container query block for the ladder (`@container (max-width: 40rem)`) is removed, after checking that it holds only ladder rules. No `order` and no `-reverse`.
+- Hand-worked example: the Target row shows 650.00 in track 3. The result row shows "Profit after costs:" in track 1 and 1200.00 in track 3. Both numbers sit in the same track and are right-aligned, so their right edges are equal.
+- Only `apps/trade-checker/ui/trade-checker.css` (ladder rules) and `apps/trade-checker/ui/price-ladder.tsx` (add `grouped={false}` to the result `Money`) change. Shown amounts, reading order and hidden-answer behaviour stay the same.
+- Exact test edits, all in `tests/trade-checker/ui-price-ladder-columns.test.ts` (Requirement 124.5): (a) wide track template, four tracks to three tracks; (b) narrow template assertion becomes "the narrow block no longer sets `--hh-ladder-columns` and has no `.trade-ladder-result` rule"; (c) `tracks.length toBe(2)` becomes 1; (d) result placement `grid-column 4` becomes `1 / -1`, with `grid-row 2` and `grid-template-columns subgrid`; (e) right-align and tabular-digits check moves from the result cell to the result's number cell; (f) the narrow "result under the price", "left-aligns the result in the narrow layout only" and "wide layout unchanged" cases become "the result is start-aligned in track 1 with margin 0 and padding 0 at every width, and its number cell is right-aligned"; (g) the header comment is rewritten for the three-track layout. `tests/trade-checker/ui-price-ladder.test.tsx` stays unchanged.
+
+### Checks list rows at narrow width (Requirement 125)
+
+- **Query form.** ONE `@media (max-width: 40rem)` block, not `@container`. It sits in `apps/trade-checker/ui/trade-checker.css` right after the `.trade-check-mark.trade-check-fail > .trade-check-glyph` rule and before `.trade-sim-verdict`. It comes after the base rules, so it wins by source order at equal specificity. `@media` is used because the existing `@container (max-width: 40rem)` prelude is read by the price-ladder tests, which expect that block to be empty. `@media` leaves them untouched. Only the footer test and the checks glyph test are affected.
+- **Rules inside the block (exact selectors and values, nothing else).**
+  - `.trade-check { row-gap: calc(var(--hh-space-unit) / 2); }`
+  - `.trade-check > .trade-check-name { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; }`
+  - `.trade-check > .trade-check-value { grid-column: 1 / 3; grid-row: 2; text-align: start; }`
+  - `.trade-check > .trade-check-mark { grid-row: 2; }`
+- **Everything else comes from the base rules.** The name stays in grid row 1, the mark stays in grid column 3, the value keeps nowrap and tabular digits, and the mark keeps nowrap, its glyphs and its colours. The three-track template `--hh-checks-columns` is declared once and is not overridden. No `order`, no `-reverse`, no inline style, no colour literal, and no markup, text or calculation change.
+- **Hand-worked example.** At 400px the Card row is about 330px wide. The name spans all of it. Row 2 holds "30.00% / 50.00%" (about 120px, nowrap) in tracks 1 to 2 and "Pass" (about 60px) in track 3 at the right edge. 120 + 60 = 180, which is at most 330, so nothing overlaps. A Bengali label wraps inside the full-width line.
+- **Test impact.**
+  - (a) `tests/trade-checker/ui-checks-list-glyph.test.tsx`, case "has no narrow-width rule or container query that moves the mark". The assertion that the slice from the first `--hh-checks-columns` to `.trade-sim-verdict` contains no `@container|@media` is narrowed. It allows exactly the block above (exact selectors and values) and still forbids any other `@media` or `@container` there. Its other assertions stay: one declaration of `--hh-checks-columns`, the base mark rule has `grid-row: 1` and no `grid-row: 2`, no `grid-column: 1 / -1`, and no `justify-self`.
+  - (b) `tests/trade-checker/ui-footer-no-push-css.test.ts`, case "has no max-width 40rem block that touches the footer lines". The exact list of selectors in `(max-width: 40rem)` blocks grows from `.trade-tab, .trade-tabs` to those two plus the four checks selectors above. The no-footer-selector assertion stays.
+  - (c) `tests/trade-checker/ui-price-ladder-columns.test.ts` is not changed, because `@media` is used and its `@container` block stays empty.
+  - Requirement 74 criteria 9 and 11 become appearance-only for the narrow block.
+- **New test.** `tests/trade-checker/ui-checks-narrow-css.test.ts` reads the CSS text and checks the block above. The hand-worked example sits in a comment.
