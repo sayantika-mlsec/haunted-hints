@@ -1568,7 +1568,7 @@ Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `desi
   - Every task in this group imports the sound module as `skeleton/tones`, through the fourth `exports` entry added in task 1.3. No alias, `tsconfig` edit or Vitest config edit is used or needed.
   - Rules for the group: the muted state is in memory only, starts unmuted, and uses no storage. Sounds play only after a user action. The Mute_Button and every sound call live in app code, and `skeleton/src/ui` holds no sound code. The warning sound plays once when a warning goes from not fired to fired, after a user input event only, and never on page load.
 
-  - [ ]* 7.1 Sound module
+  - [x]* 7.1 Sound module
     - Fill the folder `skeleton/tones/` that task 1.3 created with its minimal `index.ts` (outside `skeleton/src`, with no banned substring in its path). Add the sound files and export the API from `index.ts`. Web Audio only, no audio file. `createSoundModule()`, `playWrong()` (under 0.6 seconds, soft candle-snuff), `playCorrect()` (soft chime), `playSolved()` (short brighter flourish), `playWarning()` (low bell), `setMuted(muted)`, `isMuted()`. A fixed gain ceiling with no volume parameter. Creates or resumes the audio context only inside a user event. Silent with no error when Web Audio is missing. Tests use a fake audio context for each duration limit and the ceiling.
     - Add a test that `skeleton/tones` resolves by package name from a test file. Confirm that no existing scan reads the folder and that no `tsconfig` or Vitest config edit is needed.
     - Depends on 1.3.
