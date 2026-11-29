@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "new-problem-draft",
+      "trigger": "PostFileCreate",
+      "matcher": "(^|[/\\\\])problem-ideas[/\\\\][^/\\\\]+\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "A new problem idea file was just created in problem-ideas/. Turn it into a draft physics problem.\n\n1. Read that file. It must give the problem type, the formula, and the given values in plain words. If any of these is missing, ask the user for it and write nothing.\n\n2. Follow the rules in .kiro/steering and the patterns in apps/physics/problems. If problem-drafts/<name>/ already exists, ask before writing.\n\n3. Let <name> be the idea file's name without the .md extension. Write problem-drafts/<name>/ containing:\n- The problem config: the given values with units, one calculation per step, the correct answer for each step with its unit, an answer tolerance, the demo budget, three escalating hints per step (nudge, concept, almost the answer) that never give the final answer, and misconception checks whose wrong answers all fall outside the tolerance.\n- en.json and bn.json with the same keys. Bengali uses তুমি and is marked needs-review.\n\n4. Write tests/drafts/<name>.test.ts. It must recompute every answer and every wrong answer from its formula, call assertMisconceptionsMatch, and check that English and Bengali keys match.\n\n5. Run that test and npm run typecheck, then report the results.\n\nChange nothing in apps or skeleton, and change no existing test. Never commit or push."
+      }
+    }
+  ]
+}
