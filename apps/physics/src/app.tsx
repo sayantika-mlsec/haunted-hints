@@ -28,6 +28,7 @@ import { ProblemCounter } from "./stage/problem-counter";
 import { Stage } from "./stage/stage";
 import { startLessonId } from "./start-hash";
 import type { LessonId } from "./start-hash";
+import { useSound } from "./use-sound";
 
 export interface PhysicsAppProps {
   content: PhysicsContent;
@@ -52,6 +53,7 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
   const t = useTranslate(engine, content.catalogues);
   const engineState = useLessonEngine(engine).state;
   const phase = engineState.phase;
+  useSound(engine);
   const title = t(KEYS.app.title);
   useLayoutEffect(() => {
     applyTitle(title);

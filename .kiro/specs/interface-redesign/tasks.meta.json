@@ -2564,6 +2564,18 @@
         "chatSessionId": "sess_8a3f8017-9c5c-4ad1-99fa-acb9b85bd4c4",
         "timestamp": 1795972476783
       }
+    ],
+    "7.3 Wire sound into the Physics app": [
+      {
+        "executionId": "b64895ee-163f-42b8-b79d-4fc61652719e",
+        "chatSessionId": "sess_5e37d13d-269b-4c77-8565-781c8be9bd64",
+        "timestamp": 1795972932894
+      },
+      {
+        "executionId": "b64895ee-163f-42b8-b79d-4fc61652719e",
+        "chatSessionId": "sess_5e37d13d-269b-4c77-8565-781c8be9bd64",
+        "timestamp": 1795973189881
+      }
     ]
   }
 }

@@ -1581,7 +1581,7 @@ Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `desi
     - Close: full suite green, typecheck clean.
     - _Requirements: 9.3, 9.6, 36.1-36.6, 36.9, 32.10_
 
-  - [ ]* 7.3 Wire sound into the Physics app
+  - [x]* 7.3 Wire sound into the Physics app
     - Wrong answer, correct step and solved problem, each called from the submit handler. Nothing on load. Test at risk: the Physics source scan.
     - Depends on 7.2.
     - Close: full suite green, typecheck clean.
