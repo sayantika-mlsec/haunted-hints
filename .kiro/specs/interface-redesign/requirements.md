@@ -12,6 +12,8 @@ This spec changes layout, look and sound only. Engine logic, the hint ladder, th
 
 Changed in group 9: the work runs in the order groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Within group 9, the shared-shell and scenery work runs first, then every Physics task (including 9.12, 9.30 and 9.31, which do not depend on the bats), then every Trade task. Every decision of group 9 is settled and is listed under "Decisions" in the group 9 introduction note.
 
+Changed in group 12: the sounds become haunted (Requirement 146), and the wrong sound of Requirement 35 changes.
+
 ### Facts found in the existing code
 
 - **Shared theme file.** `skeleton/theme.css` draws, on two pseudo-elements of `.hh-root`, one moon, two cobwebs and one strip of mist (`::before`, fixed, behind the content), and one box that holds three bats (`::after`, fixed, behind the content, drifting across in 60 seconds). The bat drift is the only `@keyframes` in the file, and a `prefers-reduced-motion` block stops it. The file also defines the class `hh-pumpkin` (a small pumpkin before a title), the candle classes `hh-candles`, `hh-candle`, `hh-candle--lit`, `hh-candle--out` (each candle 1.25rem by 2.25rem), and the ghost classes `hh-ghost`, `hh-ghost--1`, `hh-ghost--2`, `hh-ghost--3`. All images are flat-colour SVG data URIs on empty elements. Its fallback palette is background `#1a1423`, text `#f5f0e8`, orange `#ff9a3c`, focus ring `#ffd23f`. The `.hh-root` rule fixes a centred column of at most 48rem. Changed in group 9: the moon leaves the backdrop and moves into the Header row (Requirement 44), and the flat-fill and opacity limits are relaxed for the moon and the Scene_Strip images only (Requirement 47). Changed in group 9: the one box of three bats and its single 60-second drift leave Theme_CSS and are replaced by separately moving bats that live in the Shell (Requirements 15, 47 and 48), so the `.hh-root::after` bat rule and the bat `@keyframes` no longer live in this file.
@@ -585,7 +587,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 #### Acceptance Criteria
 
 1. THE Sound_Module SHALL make every sound with the Web Audio API in TypeScript and SHALL load no audio file.
-2. WHEN the learner submits a wrong answer, THE Sound_Module SHALL play a soft candle-snuff or low "whoo" sound that lasts under 0.6 seconds.
+2. WHEN the learner submits a wrong answer, THE Sound_Module SHALL play a soft candle-snuff or low "whoo" sound that lasts under 0.6 seconds. Changed in group 12: the wrong sound is a soft wavering ghost "whoo" of 0.55 seconds (see Requirement 146).
 3. WHEN a step is answered correctly, THE Sound_Module SHALL play a soft chime.
 4. WHEN a problem is solved, THE Sound_Module SHALL play a short, brighter flourish.
 5. WHEN a trade warning goes from not fired to fired after a user input event, THE Trade_App SHALL ask the Sound_Module to play a low bell once, and THE Trade_App SHALL play no warning sound on page load.
@@ -2389,3 +2391,22 @@ Group 11 (Requirements 132 to 145) makes the Trade checker Check tab at a window
 4. The sentence that says the two cost warnings use different sale prices is 0.8125rem and in the muted colour.
 5. The "Trade figures" heading is hidden visually only and stays available to screen readers.
 6. The first footer line groups the sources, the date checked, the product and the broker at the left, and "Not investment advice" at the right, and wraps on narrow screens.
+
+### Requirement 146: Haunted sounds
+
+**User Story:** As a learner, I want the sounds to feel haunted but stay soft, so that the Halloween mood is stronger and nothing is harsh.
+
+#### Acceptance Criteria
+
+1. THE Sound_Module SHALL play, as the wrong sound, a soft wavering ghost "whoo" that lasts 0.55 seconds, which is under the 0.6 second limit of Requirement 35 criterion 2.
+2. WHEN a submit shows a step because the hints or the tries ran out, THE Sound_Module SHALL play one ghost wail of 1.6 seconds instead of the wrong sound.
+3. WHEN a submit shows several steps, THE Sound_Module SHALL play the ghost wail once, and THE Sound_Module SHALL play the wrong sound and the ghost wail never together for the same submit.
+4. WHEN the learner makes the first click on the page, THE Sound_Module SHALL play one opening sound of 2.4 seconds, once for each page load.
+5. IF the Mute_Button has muted sound by the action of the first click itself, THEN THE Sound_Module SHALL skip the opening sound for the rest of the page load.
+6. WHEN the learner makes the first click on the page, THE Sound_Module SHALL start a very quiet eerie drone that fades in over 3 seconds and then keeps playing.
+7. IF sound is muted at the first click, THEN THE Sound_Module SHALL start the drone when the learner unmutes.
+8. WHEN the learner activates the Mute_Button to mute, THE Sound_Module SHALL silence every sound at once, including sounds that are already playing.
+9. WHILE the browser tab is hidden, THE Sound_Module SHALL be silent.
+10. WHEN the browser tab becomes visible again, THE Sound_Module SHALL bring sound back unless the Mute_Button has muted it.
+11. THE Sound_Module SHALL keep every rule of Requirements 35 and 36 that this requirement does not change, namely: no audio file, no storage, a volume cap of 0.25, no sound before a user action, and silence with no error to the learner when the browser has no Web Audio API.
+12. THE test suite SHALL check criteria 1 to 11 with a fake audio context, including each duration, the once-only rules, the mute and hidden-tab behaviour and the volume cap.

@@ -1593,6 +1593,32 @@ Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `desi
     - Close: full suite green, typecheck clean.
     - _Requirements: 35.2-35.5, 35.7, 35.8_
 
+- [ ] 12. Haunted sounds
+  - Group 12 implements Requirement 146 and the design note "Changed in group 12" under Sound Module API. It runs after group 7 (after task 7.4) and before task 8, one task at a time, in order (12.2 depends on 12.1). Tasks 7.1 to 7.4 stay `[x]`.
+  - Every task in this group imports the sound module as `skeleton/tones`. Rules of Requirements 35 and 36 that Requirement 146 does not change stay: no audio file, no storage, a volume cap of 0.25, no sound before a user action, and silence with no error when Web Audio is missing. The Mute_Button and every sound call live in app code, and `skeleton/src/ui` holds no sound code.
+
+  - [x] 12.1 Sound module
+    - Edit only files in `skeleton/tones/` and tests. Update the comments in `skeleton/tones/voices.ts` to match the new sounds (the wrong sound now ends at 0.55 s, and so on for each voice).
+    - Voices (type, from -> bends -> to in Hz, start s, length s, attack s, peak): wrong: sine, 330 -> 392@0.14, 311@0.30 -> 262, 0, 0.55, 0.08, 0.7. reveal 1: sine, 440 -> 554@0.35, 415@0.70, 494@1.05 -> 277, 0, 1.6, 0.15, 0.5. reveal 2: triangle, 220 -> 277@0.35, 208@0.70, 247@1.05 -> 139, 0.05, 1.55, 0.2, 0.3. opening 1: triangle, 98 -> 147, 0, 2.4, 0.6, 0.5. opening 2: sine, 330 -> 440@0.6, 370@1.0 -> 247, 0.5, 1.7, 0.3, 0.35. drone (continuous sines, 3 s fade-in): 146.8 peak 0.1, 148.2 peak 0.1, 220 peak 0.04.
+    - A Voice gets optional `bends` (`{hz, at}`, `at` = seconds after the voice starts) and optional `attack` (default `ATTACK`). New module methods `playReveal`, `playOpening`, `startDrone`, `setHidden`. Master gain is 0 while muted or hidden, else `GAIN_CEILING`, including when the context is first created. The drone is never started twice.
+    - New export `startAmbience()` from `skeleton/tones/index.ts` returns a cleanup function. It adds a click listener on `window` (bubble phase) that calls `playOpening` and `startDrone` once, and a `visibilitychange` listener on `document` that calls `setHidden`. It does nothing where `window` or `document` is missing. No new DOM lib requirement.
+    - New tests go in NEW files, using a fake audio context: durations of wrong, reveal and opening; volume cap including the drone; mute and hidden set master gain to 0 and restore it; drone not started while muted, starts on unmute, never doubled; opening plays once; `startAmbience` in jsdom (first click only, click on a mute control that mutes first, visibility change, cleanup). `tests/ui-entry.test.ts` requires that top-level `tests/*.test.ts` files do NOT carry the jsdom docblock and that every `tests/ui-*.test.tsx` does. So the jsdom `startAmbience` test goes in a `.test.tsx` file whose name does not start with `ui-` and does not contain "main", or in a subfolder, and carries the jsdom docblock.
+    - Named existing test change: `tests/tones.test.ts`, test "wrong ends at 0.45 s, under 0.6 s": its title, comment and expected length change from 0.45 to 0.55. Nothing else in that file changes. No other existing test changes.
+    - Before editing any code: check every existing test that reads the files this task changes (including generic tests that scan every file for banned words) against the planned changes. Report all unnamed conflicts at once. If there are any, stop. Report each changed assertion before and after.
+    - Depends on 7.4.
+    - Close: full suite (`npm test`, single run, PowerShell) and the root typecheck pass. Report the files changed and stop.
+    - _Requirements: 35.1, 35.2, 35.6-35.12, 36.3-36.5, 146.1-146.12_
+
+  - [ ] 12.2 Wire the haunted sounds into the apps
+    - `apps/physics/src/use-sound.ts` and `apps/trade-checker/ui/use-learning-sounds.ts` play `playReveal` instead of `playWrong` when a step is shown. Record flags from events and choose in the `subscribeState` callback. The reveal plays once even if several steps are shown, and never together with the wrong sound.
+    - Each app calls `startAmbience` once from a mount effect in app code and returns its cleanup.
+    - Named existing test change in `tests/physics/sound-wiring.test.tsx`: add `playReveal` to the mock and a reveal count to `Counts`, `counts()` and `SILENT`. Test "a wrong answer that shows the step plays the wrong sound only": expect wrong 3, reveal 1, and update its title and comment. Test "a wrong answer that uses the last try and ends the problem plays the wrong sound only": expect wrong 3, reveal 2, and update its title and comment.
+    - Named existing test change in `tests/trade-checker/sound-learning.test.tsx`: add `playReveal` to the mock and a reveal count to `Counts`, `counts()` and `SILENT`. No expected number changes.
+    - Before editing any code: check every existing test that reads the files this task changes against the planned changes. Report all unnamed conflicts at once. If there are any, stop. Report each changed assertion before and after.
+    - Depends on 12.1.
+    - Close: full suite (`npm test`, single run, PowerShell) and the root typecheck pass. Report the files changed and stop.
+    - _Requirements: 35.2-35.5, 35.7, 35.8, 36.3-36.5, 146.2-146.12_
+
 - [ ] 8. Final hand check of the running apps (for the user)
   - This is for the user, not a coding agent, and it stays last. The user runs both apps and checks, at 360px, 768px and a laptop width, in English and Bengali: no scenery covers text or a control, bats do not block clicks, circuit labels stay readable, the lantern shows three levels, tabs and the language toggle keep keyboard focus, reduced motion stops the bats, fog and flames, and no empty box shows on the Practise screen. Also check that the mute button works.
   - _Requirements: 14.7_
@@ -1617,6 +1643,7 @@ Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `desi
 - Changed in group 10: task 10.58 runs after 10.57 and before group 7, as wave 128 (10.58 depends on 10.57). The optional checks 1.5 and 3.5 and groups 7 and 8 moved up by one wave id (now 129 to 133).
 - Changed in group 10: tasks 10.59 to 10.63 run after 10.58 and before group 7, one at a time, as waves 129 to 133 (10.59 depends on 10.58, 10.60 on 10.59, 10.61 on 10.60, 10.62 on 10.61, 10.63 on 10.62). The optional checks 1.5 and 3.5 and groups 7 and 8 moved up by five wave ids (now 134 to 138). The note above that says "now 129 to 133" was true when 10.58 was added and is kept as history.
 - Changed in group 11: tasks 11.1 to 11.16 run after 10.63 and before the optional checks 1.5 and 3.5 and groups 7 and 8, one at a time, in order, as waves 134 to 149. The optional checks 1.5 and 3.5 and groups 7 and 8 moved up by sixteen wave ids (now 150 to 154). Group 11 builds the price level chart that group 10 skipped (Q8), and keeps tasks 10.48 and 10.49 closed.
+- Changed in group 12: tasks 12.1 and 12.2 run after 7.4 and before 8, one at a time, as waves 155 and 156. Task 8 moved to wave 157 and stays last.
 
 ## Task Dependency Graph
 
@@ -1778,7 +1805,9 @@ Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `desi
     { "id": 152, "tasks": ["7.1"] },
     { "id": 153, "tasks": ["7.2"] },
     { "id": 154, "tasks": ["7.3", "7.4"] },
-    { "id": 155, "tasks": ["8"] }
+    { "id": 155, "tasks": ["12.1"] },
+    { "id": 156, "tasks": ["12.2"] },
+    { "id": 157, "tasks": ["8"] }
   ]
 }
 ```

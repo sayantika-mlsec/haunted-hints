@@ -67,11 +67,11 @@ const withFake = (state?: string) => {
 const length = (f: Fake): number => Math.max(...f.stops);
 
 describe("sound module durations (fake audio context)", () => {
-  it("wrong ends at 0.45 s, under 0.6 s", () => {
-    // One voice: start 0 + length 0.45 = 0.45 s. 0.45 < 0.6.
+  it("wrong ends at 0.55 s, under 0.6 s", () => {
+    // One voice: start 0 + length 0.55 = 0.55 s. 0.55 < 0.6.
     const { fake, sound } = withFake();
     sound.playWrong();
-    expect(length(fake)).toBeCloseTo(0.45, 10);
+    expect(length(fake)).toBeCloseTo(0.55, 10);
     expect(length(fake)).toBeLessThan(0.6);
   });
 

@@ -235,11 +235,27 @@ The module is in `skeleton/tones/`, reached as `skeleton/tones` through the four
 
 - Import path for app code: `skeleton/tones`.
 - `createSoundModule(): SoundModule` builds the audio graph lazily and is safe to call before any user gesture.
-- `playWrong()` (under 0.6 seconds), `playCorrect()`, `playSolved()`, `playWarning()`. Each creates or resumes the audio context only inside a user event handler, and does nothing if Web Audio is missing.
+- `playWrong()` (0.55 seconds, under 0.6), `playReveal()`, `playOpening()`, `playCorrect()`, `playSolved()`, `playWarning()`, and `startDrone()`. Each creates or resumes the audio context only inside a user event handler, and does nothing if Web Audio is missing.
 - `setMuted(muted)` and `isMuted()`. The state is in memory only, starts unmuted, and no storage is used.
 - A fixed gain ceiling caps the volume. No caller can pass a volume.
 - The Mute_Button and every `play*` call live in app code. `skeleton/src/ui` holds no sound code.
-- Call sites: `playWrong` on a wrong submit, `playCorrect` on a correct step, `playSolved` on problem completion, `playWarning` once when a warning goes from not fired to fired inside a user input handler. Nothing plays on load or on a render with no new input.
+- Call sites: `playWrong` on a wrong submit that shows no step, `playReveal` on a submit that shows a step, `playCorrect` on a correct step, `playSolved` on problem completion, `playWarning` once when a warning goes from not fired to fired inside a user input handler. `playOpening` and `startDrone` are called through `startAmbience` on the first click only. Nothing plays on load or on a render with no new input.
+
+### Changed in group 12 (Requirement 146): haunted sounds
+
+- **Voice**: in `skeleton/tones/voices.ts`, a Voice gets optional `bends`, a list of pitch points `{hz, at}` where `at` is seconds after the voice starts (used for the waver), and optional `attack` (default ATTACK).
+- **Voice table** (type, from -> bends -> to in Hz, start s, length s, attack s, peak):
+  - wrong: sine, 330 -> 392@0.14, 311@0.30 -> 262, 0, 0.55, 0.08, 0.7
+  - reveal 1: sine, 440 -> 554@0.35, 415@0.70, 494@1.05 -> 277, 0, 1.6, 0.15, 0.5
+  - reveal 2: triangle, 220 -> 277@0.35, 208@0.70, 247@1.05 -> 139, 0.05, 1.55, 0.2, 0.3
+  - opening 1: triangle, 98 -> 147, 0, 2.4, 0.6, 0.5
+  - opening 2: sine, 330 -> 440@0.6, 370@1.0 -> 247, 0.5, 1.7, 0.3, 0.35
+  - drone (continuous sines, 3 s fade-in): 146.8 peak 0.1, 148.2 peak 0.1, 220 peak 0.04
+  - Lengths: wrong ends at 0.55 s (under 0.6). Reveal ends at max(1.6, 0.05 + 1.55) = 1.6 s. Opening ends at max(2.4, 0.5 + 1.7) = 2.4 s.
+- **New module methods**: `playReveal`, `playOpening`, `startDrone`, `setHidden`. The master gain is 0 while muted or hidden, otherwise GAIN_CEILING (0.25), including when the context is first created. The drone is never started twice. Mute and hidden silence sounds already playing, because the master gain goes to 0.
+- **Mute order**: if sound is muted after the first click's own action, the opening is skipped for good. If it is muted at the first click, the drone starts when the learner unmutes (`setMuted(false)` starts a pending drone).
+- **`startAmbience()`**: a new export from `skeleton/tones/index.ts` that returns a cleanup function. It adds a `click` listener on `window` (bubble phase, so the Mute button's own click runs first) that calls `playOpening` and `startDrone` once. It also adds a `visibilitychange` listener on `document` that calls `setHidden`. It does nothing where `window` or `document` is missing. All of this stays inside `skeleton/tones`, using local structural types and `globalThis`, with no new DOM lib requirement.
+- **App hooks** (`apps/physics/src/use-sound.ts` and `apps/trade-checker/ui/use-learning-sounds.ts`): record flags from events (wrong, step shown), then choose `playReveal` or `playWrong` in the `subscribeState` callback. If a step was shown in the submit, play the reveal once (even if several steps are shown) and not the wrong sound. Otherwise play wrong. Each app calls `startAmbience` once from a mount effect in app code and returns its cleanup.
 
 ## Error Handling
 

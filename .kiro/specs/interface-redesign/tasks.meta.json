@@ -1,6 +1,14 @@
 {
   "pbtResults": {},
   "executionHistory": {
+    "12.1 Sound module": [
+      {
+        "executionId": "f3153878-b59e-48a8-9e2a-edaff6bd1dc6",
+        "chatSessionId": "sess_b408ae54-82c3-4c34-af74-77159b33119c",
+        "timestamp": 1795976092347
+      }
+    ],
+    "12.2 Wire the haunted sounds into the apps": [],
     "1.1 Add the correct colour, wrong colour and heading font variables": [
       {
         "executionId": "9623f739-ea50-4e12-88a7-1f3e37abb049",
