@@ -562,6 +562,47 @@
   cursor: pointer;
 }
 
+/* Simulate input panel (Requirement 114). The win rate, Trades per run and Check length use the .trade-field rows above.
+   Only the Stage note takes the small size, so the runs note in the Card stays plain text. */
+.trade-sim-stage > .trade-sim-note {
+  font-size: 0.8125rem;
+  color: var(--hh-color-muted-text);
+}
+
+.trade-sim-win-size,
+.trade-sim-loss-size {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--hh-space-unit);
+  background: var(--hh-color-field);
+  border-radius: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-sim-win-size {
+  color: var(--hh-color-correct);
+}
+
+.trade-sim-loss-size {
+  color: var(--hh-color-wrong-text);
+}
+
+.trade-sim-stage button {
+  box-sizing: border-box;
+  min-height: 48px;
+  padding-block: var(--hh-space-unit);
+  margin-top: auto;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--hh-color-primary);
+  color: var(--hh-color-button-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
 .trade-sim button:disabled,
 .trade-sim-stage button:disabled {
   opacity: 0.6;
@@ -769,8 +810,9 @@
   font-size: 0.875rem;
 }
 
-/* Four tiles of the Check tab. */
-.trade-tiles {
+/* Four tiles of the Check tab. The four Simulate tiles share these rules by class (Requirement 116.1). */
+.trade-tiles,
+.trade-sim-tiles {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -779,7 +821,8 @@
   gap: 0.75rem;
 }
 
-.trade-tile {
+.trade-tile,
+.trade-sim-tile {
   background: var(--hh-color-surface);
   color: var(--hh-color-text);
   border: var(--hh-border-thin) solid var(--hh-color-panel-border);
@@ -788,7 +831,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-.trade-tile-title {
+.trade-tile-title,
+.trade-sim-tile-title {
   margin: 0;
   color: var(--hh-color-muted-text);
   font-size: 0.8125rem;
@@ -796,7 +840,8 @@
   letter-spacing: 0.08em;
 }
 
-.trade-tile-value {
+.trade-tile-value,
+.trade-sim-tile-value {
   margin: var(--hh-space-unit) 0;
   font-family: var(--hh-font-family-heading);
   font-size: 1.875rem;
@@ -804,7 +849,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-.trade-tile-note {
+.trade-tile-note,
+.trade-sim-tile-note {
   margin: 0;
   color: var(--hh-color-faint);
   font-size: 0.8125rem;
@@ -982,11 +1028,25 @@
   }
 }
 
-/* Simulate verdict: one line, then a row of small stones, one per loss in the typical streak. */
+/* Simulate verdict card (Requirement 115): flat background, no gradient. The headline, then a row of small stones,
+   one per loss in the typical streak. */
+.trade-sim-verdict-box {
+  display: grid;
+  gap: 0.875rem;
+  padding: 1.5rem;
+  border: 1px solid #5a2640;
+  border-radius: 1.25rem;
+  background: #2a1420;
+}
+.trade-sim-verdict-box > p {
+  margin: 0;
+}
 .trade-sim-verdict {
   margin: 0 0 var(--hh-space-unit);
-  font-size: 1.25rem;
-  font-weight: bold;
+  font-family: var(--hh-font-family-heading);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 .trade-sim-stones {
   list-style: none;
@@ -994,18 +1054,21 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: calc(var(--hh-space-unit) * 2);
+  align-items: flex-end;
+  gap: 0.375rem;
 }
+/* Each stone is a 30 by 38 unit data image: a #4a4060 stone with a #8d80a8 cross. Shapes only, no text. */
 .trade-sim-stones .trade-tombstone {
-  width: 2rem;
-  min-height: 2.75rem;
+  width: 1.875rem;
+  height: 2.375rem;
   margin: 0;
   padding: 0;
-  border-width: var(--hh-border-width);
+  border: 0;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cpath d='M2 38V14a13 13 0 0 1 26 0v24z' fill='%234a4060'/%3E%3Cpath d='M15 12v14M9 18h12' stroke='%238d80a8' stroke-width='3' fill='none'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
 }
 .trade-sim-stones .trade-tombstone::before {
-  top: calc(var(--hh-space-unit) * 0.5);
-  font-size: 1.25rem;
+  display: none;
 }
 .trade-sim-stones .trade-tombstone::after {
   display: none;
@@ -1013,14 +1076,15 @@
 /* Streak histogram. Bars are told apart by height and by their labels, never by colour alone. No motion. */
 .trade-histogram {
   margin-block: calc(var(--hh-space-unit) * 2);
-  padding: calc(var(--hh-space-unit) * 2);
-  background: var(--hh-color-surface);
+  padding: 1.125rem;
+  background: var(--hh-color-stage);
   border: var(--hh-border-thin) solid var(--hh-color-panel-border);
+  border-color: var(--hh-color-stage-border);
   border-radius: var(--hh-radius-tile);
 }
 .trade-histogram-title {
   margin: 0 0 var(--hh-space-unit);
-  font-size: 1rem;
+  font-size: 0.8125rem;
   color: var(--hh-color-muted-text);
 }
 .trade-histogram-svg {
@@ -1029,14 +1093,17 @@
   height: auto;
 }
 .trade-histogram-base {
-  stroke: var(--hh-color-border);
+  stroke: #3a2f52;
   stroke-width: 1;
 }
 .trade-histogram-bar {
-  fill: var(--hh-color-border);
+  fill: #8d80a8;
 }
 .trade-histogram-bar-top {
   fill: var(--hh-color-primary);
+}
+.trade-histogram-bar-bad {
+  fill: var(--hh-color-wrong);
 }
 .trade-histogram-tick,
 .trade-histogram-axis,
@@ -1069,39 +1136,19 @@
   font-size: 0.9rem;
 }
 
-/* Simulate card: the "1 in 20" line and the four streak tiles. Own classes, so the Check tab tiles are not touched. */
+/* Simulate card: the "1 in 20" line and the four streak tiles. The tile look is the shared rule of the Check tiles above
+   (Requirement 116.1). Only the spacing and the figure colour are set here. The Bad-luck streak figure and the two loss
+   figures use the wrong text token. The tile titles ("Bad-luck streak", "Loss over a bad-luck streak", "Same loss as a
+   share of the account") name the state in words, so colour is not the only signal (Requirement 116.2). */
 .trade-sim-one-in-20 {
   margin: var(--hh-space-unit) 0 0;
   color: var(--hh-color-muted-text);
 }
 .trade-sim-tiles {
-  list-style: none;
   margin: calc(var(--hh-space-unit) * 2) 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: calc(var(--hh-space-unit) * 2);
 }
-.trade-sim-tile {
-  background: var(--hh-color-surface);
-  color: var(--hh-color-text);
-  border: var(--hh-border-width) solid var(--hh-color-border);
-  border-radius: var(--hh-radius);
-  padding: calc(var(--hh-space-unit) * 2);
-  font-variant-numeric: tabular-nums;
-}
-.trade-sim-tile-title {
-  margin: 0;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.trade-sim-tile-value {
-  margin: var(--hh-space-unit) 0;
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-.trade-sim-tile-note {
-  margin: 0;
-  color: var(--hh-color-muted-text);
+.trade-sim-tile-high .trade-sim-tile-value,
+.trade-sim-tile-loss .trade-sim-tile-value,
+.trade-sim-tile-percent .trade-sim-tile-value {
+  color: var(--hh-color-wrong-text);
 }

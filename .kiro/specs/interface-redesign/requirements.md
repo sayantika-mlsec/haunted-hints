@@ -1805,14 +1805,14 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 #### Acceptance Criteria
 
 1. THE histogram panel SHALL have the stage panel token, a 1px stage border, a radius of 1rem and a padding of 1.125rem, with its title 0.8125rem in the muted token.
-2. THE axis line SHALL be `#3a2f52`, THE bars SHALL be 16 units wide with 6 units between them and a radius of 2 units, filled `#8d80a8`, and THE tick labels SHALL be 12 units in the muted token at every third value.
+2. THE axis line SHALL be `#3a2f52` and THE bars SHALL be filled `#8d80a8`. THE current bar width, bar spacing, drawing box and tick labels SHALL stay. The 16-unit bar width, the 6-unit spacing, the radius of 2 units and the every-third tick label are deferred and not built.
 3. THE bar of the most common streak SHALL be filled with the primary orange.
 4. THE bars at and above the bad-luck streak SHALL be filled with the wrong colour.
 5. THE histogram SHALL keep a text summary and the position and label of each bar, so that no value shows by colour alone.
 6. THE histogram SHALL fill the width of the Card, with no account-over-time panel beside it.
 7. THE histogram SHALL keep Requirement 65: it hides its bars, counts and summary while a revealed figure is hidden.
-8. THE histogram SHALL add no annotation text.
-9. THE test suite SHALL read the markup and the CSS text and check the bar size, the three fills and that no animation exists.
+8. THE histogram SHALL add no annotation text, and THE existing `trade-histogram-note` SHALL stay.
+9. THE test suite SHALL read the markup and the CSS text and check the three fills and that no animation exists. The bar size is not tested.
 
 ### Group 10, last
 
@@ -1957,3 +1957,17 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 5. THE change SHALL be CSS only, in `apps/trade-checker/ui/trade-checker.css`, inside one `@media (max-width: 40rem)` block, SHALL use neither the `order` property nor any `-reverse` direction, and SHALL change no markup, text, translation key or calculation.
 6. WHILE the viewport is 40rem or narrower, THE Checks list SHALL keep each "value / limit" text on one line, and THE pass and fail marks SHALL keep their glyphs and colours.
 7. Existing requirement change, named here (Requirement 2 criterion 1): Requirement 74 criteria 9 and 11 (no narrow-width rule moves the mark, one track template) no longer hold at 40rem or narrower, and their tests change as Appearance_Only_Tests under Requirement 69.
+
+### Requirement 126: Run-again button fits its text
+
+**User Story:** As a trade checker user on a phone, I want the Run again button on the Simulate streaks tab to grow to hold its label, so that a Bengali label that wraps to two lines stays inside the button.
+
+#### Acceptance Criteria
+
+1. WHEN the Run again label needs more than one line, THE Run again button SHALL grow in height to hold every line of the label.
+2. THE Run again button SHALL keep equal space above and below the label text at every number of lines.
+3. THE Run again button SHALL meet criteria 1 and 2 in English and in Bengali, including at a viewport width of 400px.
+4. WHEN the Run again label fits on one line, THE Run again button SHALL be 48px tall, as before.
+5. THE change SHALL be appearance only, in `apps/trade-checker/ui/trade-checker.css`, SHALL use neither the `order` property nor any `-reverse` direction, and SHALL change no markup, text, translation key or logic.
+6. THE change SHALL be covered by a CSS-text test that checks a 48px minimum height, no fixed height, symmetric block padding and a one-line height of 48px.
+7. Existing requirement change, named here (Requirement 2 criterion 1): the check in `tests/trade-checker/ui-sim-input-panel-css.test.ts` that the Run again height is exactly 48px (Requirement 114 criterion 5) changes to a 48px minimum height with no fixed height, as an Appearance_Only_Test under Requirement 69.

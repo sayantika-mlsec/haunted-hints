@@ -2014,6 +2014,66 @@
         "chatSessionId": "sess_48ff2c74-7e1b-4d93-b5ba-6fddd4e5f698",
         "timestamp": 1795935315024
       }
+    ],
+    "10.42 Simulate input panel": [
+      {
+        "executionId": "fdb31b73-706a-496f-9961-4052f268162f",
+        "chatSessionId": "sess_0507f3b3-9dd1-45eb-becd-88a1597e13d4",
+        "timestamp": 1795936239855
+      },
+      {
+        "executionId": "fdb31b73-706a-496f-9961-4052f268162f",
+        "chatSessionId": "sess_0507f3b3-9dd1-45eb-becd-88a1597e13d4",
+        "timestamp": 1795936446707
+      }
+    ],
+    "10.43 Simulate verdict card and small tombstones": [
+      {
+        "executionId": "fdb31b73-706a-496f-9961-4052f268162f",
+        "chatSessionId": "sess_0507f3b3-9dd1-45eb-becd-88a1597e13d4",
+        "timestamp": 1795936451324
+      },
+      {
+        "executionId": "fdb31b73-706a-496f-9961-4052f268162f",
+        "chatSessionId": "sess_0507f3b3-9dd1-45eb-becd-88a1597e13d4",
+        "timestamp": 1795936768405
+      }
+    ],
+    "10.45 Simulate tiles": [
+      {
+        "executionId": "fdb31b73-706a-496f-9961-4052f268162f",
+        "chatSessionId": "sess_0507f3b3-9dd1-45eb-becd-88a1597e13d4",
+        "timestamp": 1795936773220
+      },
+      {
+        "executionId": "fdb31b73-706a-496f-9961-4052f268162f",
+        "chatSessionId": "sess_0507f3b3-9dd1-45eb-becd-88a1597e13d4",
+        "timestamp": 1795937092430
+      }
+    ],
+    "10.46 Simulate histogram": [
+      {
+        "executionId": "fdb31b73-706a-496f-9961-4052f268162f",
+        "chatSessionId": "sess_0507f3b3-9dd1-45eb-becd-88a1597e13d4",
+        "timestamp": 1795937096063
+      },
+      {
+        "executionId": "19e5d1db-f5f2-405d-8bc0-b2628dba32d7",
+        "chatSessionId": "sess_0507f3b3-9dd1-45eb-becd-88a1597e13d4",
+        "timestamp": 1795937466973
+      }
+    ],
+    "10.58 Run-again button fits its text": [
+      {
+        "executionId": "9ac71cce-713c-4e18-bc36-e39de9b2e108",
+        "chatSessionId": "sess_0507f3b3-9dd1-45eb-becd-88a1597e13d4",
+        "timestamp": 1795938033770
+      },
+      {
+        "executionId": "9ac71cce-713c-4e18-bc36-e39de9b2e108",
+        "chatSessionId": "sess_0507f3b3-9dd1-45eb-becd-88a1597e13d4",
+        "timestamp": 1795938268163
+      }
     ]
   }
 }

@@ -64,6 +64,13 @@ export function binStreaks(list: readonly number[]): StreakBin[] {
   });
 }
 
+/** Class of one bar: the most common bar adds the top class, a bar at or above the bad-luck streak adds the bad class. */
+function barClass(isTop: boolean, isBad: boolean): string {
+  return ["trade-histogram-bar", isTop ? "trade-histogram-bar-top" : "", isBad ? "trade-histogram-bar-bad" : ""]
+    .filter(Boolean)
+    .join(" ");
+}
+
 export interface StreakHistogramProps {
   /** The streak list from simulateStreaks. */
   readonly list: readonly number[];
@@ -144,7 +151,7 @@ export function StreakHistogram({ list, fmt, t }: StreakHistogramProps): ReactNo
           return (
             <rect
               key={bin.from}
-              className={index === top ? "trade-histogram-bar trade-histogram-bar-top" : "trade-histogram-bar"}
+              className={barClass(index === top, bin.to >= figures.high)}
               x={centre(index) - barWidth / 2}
               y={BASE - height}
               width={barWidth}

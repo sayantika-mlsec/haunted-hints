@@ -1229,7 +1229,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
   - [ ] 10.41 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Part 4 (Trade Check) ends here.
 
-  - [ ] 10.42 Simulate input panel
+  - [x] 10.42 Simulate input panel
     - Requirement 114. Change `apps/trade-checker/ui/trade-checker.css` only: the note about win and loss sizes 0.8125rem in the muted token; win rate, Trades per run and Check length use the input rows of 10.32; Win size and Loss size are boxes with the field background, radius 0.625rem, padding `0.625rem 0.75rem`, weight 600 and tabular digits, in the correct colour for the win and the wrong text token for the loss, money figures only; the runs note stays plain text; no Runs input and no risk row; the Run again button is 48px tall, radius 0.75rem, orange fill, button text token, weight 600, size 1rem, at the bottom of the panel.
     - New test: the values (Requirement 114.6).
     - Tests changed: none. `ui-simulator.test.tsx`, `ui-sim-stage.test.tsx` and `ui-sim-form-state.test.tsx` stay unchanged.
@@ -1237,7 +1237,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 114.1-114.6, 28.1-28.6_
 
-  - [ ] 10.43 Simulate verdict card and small tombstones
+  - [x] 10.43 Simulate verdict card and small tombstones
     - Requirement 115.1, 115.3 to 115.7. Change `apps/trade-checker/ui/trade-checker.css`: the card has radius 1.25rem, padding 1.5rem, a 1px border `#5a2640`, gap 0.875rem and a flat background `#2a1420`; the headline is the existing verdict line in the heading face at 1.625rem, weight 600, line height 1.25; the small tombstones are 1.875rem by 2.375rem (`#4a4060` stone with a `#8d80a8` cross, as a CSS data image) with a 0.375rem gap, aligned at the base and wrapping. At most 20 stones, the "more" text above 20, no stone while the number is hidden and `aria-hidden` stay. No eyebrow, no "half the runs" line and no further sentence.
     - New test: the stone size, the gap and the markup rules (Requirement 115.7).
     - Tests changed (Requirement 119.4): `tests/trade-checker/ui-tombstone-fit.test.ts`, the case "sets no min-height of 16rem on .trade-tombstone and keeps the Simulate stone size", the pinned Simulate stone size value, changed to 1.875rem by 2.375rem, because Requirement 115.4 sets that size.
@@ -1248,7 +1248,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
   - [x] 10.44 Closed with no change: Simulate verdict card gradient
     - Q2 answered no gradient on the Simulate verdict card. The flat `#2a1420` of 10.43 stays. Nothing is built here.
 
-  - [ ] 10.45 Simulate tiles
+  - [x] 10.45 Simulate tiles
     - Requirement 116. Change `apps/trade-checker/ui/trade-checker.css` only: the four Simulate tiles use the tile rules of 10.37 by shared class; the Bad-luck streak figure and the loss figures use the wrong text token, and the tile text names the state so colour is not the only signal; the Streak_Loss_Line keeps its place under the tiles. The four tiles stay; no deepest-drop tile.
     - New test: the shared tile classes and the wrong text token on the named figures (Requirement 116.5).
     - Tests changed: none. `ui-sim-streak-figures.test.tsx` and `ui-sim-verdict.test.tsx` stay unchanged.
@@ -1256,10 +1256,10 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Close: full suite green, typecheck clean.
     - _Requirements: 116.1-116.5, 63.1_
 
-  - [ ] 10.46 Simulate histogram
-    - Requirement 117. Change `apps/trade-checker/ui/streak-histogram.tsx` (SVG attributes through classes, no inline `style`) and `apps/trade-checker/ui/trade-checker.css`: the panel uses the stage token, a 1px stage border, radius 1rem and padding 1.125rem with its title 0.8125rem in the muted token; the axis line is `#3a2f52`; bars are 16 units wide with 6 between and a radius of 2, fill `#8d80a8`; tick labels are 12 units in the muted token at every third value; the bar of the most common streak is orange and the bars at and above the bad-luck streak use the wrong colour, decided from the summary values the component already receives (no new figure). The histogram fills the Card width, keeps its text summary and the position and label of each bar, hides while a revealed figure is hidden (Requirement 65), adds no annotation text and has no animation.
-    - New test: bar size, the three fills and no animation (Requirement 117.9).
-    - Tests changed (Requirement 119.4): `tests/trade-checker/ui-streak-histogram.test.tsx`, only where an assertion reads a bar class or fill, changed to the new class or fill, because Requirement 117 sets the bar size and the three fills. `ui-streak-histogram-css.test.ts` must pass unchanged; if a bar class that it reads has to be renamed, the task stops and reports.
+  - [x] 10.46 Simulate histogram
+    - Requirement 117. Change `apps/trade-checker/ui/streak-histogram.tsx` (SVG attributes through classes, no inline `style`) and `apps/trade-checker/ui/trade-checker.css`: the panel uses the stage token, a 1px stage border, radius 1rem and padding 1.125rem with its title 0.8125rem in the muted token; the axis line is `#3a2f52`; bars are filled `#8d80a8`; the bar of the most common streak is orange (the existing `trade-histogram-bar-top`) and the bars at and above the bad-luck streak use the wrong colour through a new class `trade-histogram-bar-bad`, decided from the summary values the component already receives (`bin.to` at least `figures.high`, no new figure). The current bar width, bar spacing, drawing box and every tick label stay. The 16-unit bar width, the 6-unit spacing and the every-third tick label are deferred and not built. The existing `trade-histogram-note` stays. The histogram fills the Card width, keeps its text summary and the position and label of each bar, hides while a revealed figure is hidden (Requirement 65), adds no annotation text and has no animation.
+    - New test: the three fills and no animation (Requirement 117.9). Bar size is not tested.
+    - Tests changed (Requirement 119.4): `tests/trade-checker/ui-streak-histogram.test.tsx`, only where an assertion reads a bar class or fill, changed to the new class or fill, because Requirement 117 sets the three fills. `ui-streak-histogram-css.test.ts` must pass unchanged; if a bar class that it reads has to be renamed, the task stops and reports.
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
     - Close: full suite green, typecheck clean.
     - _Requirements: 117.1-117.9, 65.1-65.3, 30.1-30.6_
@@ -1334,6 +1334,19 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     - Hand check for the user (jsdom has no layout): at 400px, in English and in Bengali, each check name is on its own line and the value and the mark sit together on the line below; at a wide window the row is one line as before.
     - Close: full suite green (`npm test`, single run) and typecheck clean (the root typecheck), both in PowerShell. Then report the files changed and each changed assertion before and after, and stop.
     - _Requirements: 125.1-125.7, 74.9, 74.11_
+
+  - [x] 10.58 Run-again button fits its text
+    - Requirement 126 (design subsection "Run-again button fits its text"). The task number is 10.58 because 10.57 is the last number used. Depends on 10.57 (runs after it, one at a time, before the optional checks 1.5 and 3.5 and group 7). On the Simulate streaks tab at 400px in Bengali, the Run again label wraps to two lines and the second line spills past the bottom of the button, because the rule `.trade-sim-stage button` in `apps/trade-checker/ui/trade-checker.css` sets a fixed `height: 48px` (task 10.42). The button must grow to hold every line, with equal space above and below the text, in both languages. A one-line label stays 48px tall.
+    - Rules for this task (binding): do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never `Set-Content`, `Out-File` or shell redirection. Do not edit a protected file: the scan helpers, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` or the Vitest config. Do not overwrite uncommitted edits. No sub-agent may break any of these rules.
+    - FIRST STEP, edit nothing yet: before editing any code, check every existing test that reads `apps/trade-checker/ui/trade-checker.css`, including the whole-sheet scanners for banned properties or values (for example `tests/ui-css.test.ts`, the tap-size tests and `planning-words.test.ts`), against each planned declaration: `min-height: 48px`, `padding-block: var(--hh-space-unit)`, and the removal of `height: 48px`. Report ALL conflicts that this task does not name, at once. If there is any, stop and edit nothing. Known and named: only `tests/trade-checker/ui-sim-input-panel-css.test.ts` reads `height` of this rule (see the approved edit below).
+    - Change, `apps/trade-checker/ui/trade-checker.css` only, in the rule `.trade-sim-stage button` (the one that has `box-sizing: border-box` and `margin-top: auto`): replace `height: 48px;` with `min-height: 48px;` and add `padding-block: var(--hh-space-unit);`. Keep `box-sizing: border-box`, `border: 0` and every other declaration. No change to text, markup, logic or i18n, no `order`, no `-reverse`, no inline style, no colour literal. Any CSS comment avoids the words that `tests/trade-checker/planning-words.test.ts` scans for.
+    - Approved edit to an existing test (the user approved exactly this one and nothing else; it is narrow, deletes no case, keeps every other assertion, and carries a comment saying why; report the assertion before and after): `tests/trade-checker/ui-sim-input-panel-css.test.ts`, case "styles Run again 48px tall, radius 0.75rem, orange fill, button text token, 600, 1rem, at the bottom (114.5)": `expect(button.get("height")).toBe("48px");` becomes `expect(button.get("min-height")).toBe("48px");` followed by `expect(button.has("height")).toBe(false);`. The header comment line "Button 48px tall (3rem x 16px)" becomes "Button at least 48px tall (3rem x 16px)". If the FIRST STEP finds any other test that pins this height, it is not covered by this approval: stop and report it.
+    - New test file `tests/trade-checker/ui-sim-rerun-fit-css.test.ts`, reading the CSS text with the `cssBlocks` helper (as `ui-sim-input-panel-css.test.ts` does). It checks, for the non-media rule `.trade-sim-stage button`: `min-height` is `48px`; there is no `height` declaration; `padding-block` is `var(--hh-space-unit)` and no `padding-top` or `padding-bottom` is set on the rule; `box-sizing` is `border-box`; the rule has no `order`. Hand-worked in a comment: one line = line-height + 2 x padding-block + 2 x border. With text 1rem = 16px, a normal line height of about 19px, padding-block 0.5rem = 8px and border 0: 19 + 16 + 0 = 35px, which is below the 48px minimum, so the one-line button is 48px, as now. Two Bengali lines add one more line height: 38 + 16 + 0 = 54px, which is above 48px, so the button grows to 54px and the text keeps 8px above and below.
+    - Tests that must stay green, none else edited: `tests/trade-checker/ui-sim-input-panel-css.test.ts` (with the one approved edit), all `tests/trade-checker/ui-*css*` tests, `tests/ui-css.test.ts`, the tap-size tests (the button stays at least 44px), `tests/ui-shell-css.test.ts` and `tests/trade-checker/planning-words.test.ts`.
+    - Stop rule: if any other existing test fails, the task stops, reports the test and the assertion, and does not edit it.
+    - Hand check for the user (jsdom has no layout): at 400px, in Bengali and in English, on the Simulate streaks tab, the Run again label sits inside the button with equal space above and below, also when the Bengali label wraps to two lines; with a one-line label the button looks as before (48px tall). This cannot be verified without running the app.
+    - Close: full suite green (`npm test`, single run) and typecheck clean (the root typecheck), both in PowerShell. Then report the files changed and each changed assertion before and after, and stop.
+    - _Requirements: 126.1-126.7_
 - [ ] 7. Sound and mute
   - Group 7 (sound) is optional.
   - Every task in this group imports the sound module as `skeleton/tones`, through the fourth `exports` entry added in task 1.3. No alias, `tsconfig` edit or Vitest config edit is used or needed.
@@ -1385,6 +1398,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
 - Changed in group 10: the group 10 tests that may change are only those named in each task, from the Requirement 119.4 table. `tests/physics/label-fit.test.ts` and `tests/trade-checker/ui-assumptions-scroll-css.test.ts` are approved by the user and are on the Requirement 119.4 list (tasks 10.7 and 10.22).
 
 - Changed in group 10: tasks 10.55, 10.56 and 10.57 run after 10.54 and before group 7, one at a time, in that order (10.56 depends on 10.55, 10.57 depends on 10.56). They are in the Task Dependency Graph below as waves 125, 126 and 127.
+- Changed in group 10: task 10.58 runs after 10.57 and before group 7, as wave 128 (10.58 depends on 10.57). The optional checks 1.5 and 3.5 and groups 7 and 8 moved up by one wave id (now 129 to 133).
 
 ## Task Dependency Graph
 
@@ -1519,11 +1533,12 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
     { "id": 125, "tasks": ["10.55"] },
     { "id": 126, "tasks": ["10.56"] },
     { "id": 127, "tasks": ["10.57"] },
-    { "id": 128, "tasks": ["1.5", "3.5"] },
-    { "id": 129, "tasks": ["7.1"] },
-    { "id": 130, "tasks": ["7.2"] },
-    { "id": 131, "tasks": ["7.3", "7.4"] },
-    { "id": 132, "tasks": ["8"] }
+    { "id": 128, "tasks": ["10.58"] },
+    { "id": 129, "tasks": ["1.5", "3.5"] },
+    { "id": 130, "tasks": ["7.1"] },
+    { "id": 131, "tasks": ["7.2"] },
+    { "id": 132, "tasks": ["7.3", "7.4"] },
+    { "id": 133, "tasks": ["8"] }
   ]
 }
 ```
