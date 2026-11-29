@@ -109,6 +109,59 @@
   border-color: var(--hh-color-primary);
 }
 
+/* Price rows (Requirement 135.5): the 130px box is a span that holds the currency symbol and the input.
+   The box carries the border, background and size; the input inside has none, so the symbol sits in the frame.
+   Hand-worked: a 360px Card of about 320px wide leaves 320 - 130 = 190px for the label column. */
+.trade-field-box {
+  grid-column: 2;
+  grid-row: 1;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: 130px;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--hh-color-field);
+  color: var(--hh-color-text);
+  border: var(--hh-border-thin) solid var(--hh-color-control-border);
+  border-radius: 0.625rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-field-box:has(input[aria-invalid="true"]) {
+  border-color: var(--hh-color-primary);
+}
+
+.trade-field-box:focus-within {
+  outline: 3px solid var(--hh-color-focus-ring);
+  outline-offset: 3px;
+}
+
+.trade-field-symbol {
+  flex: none;
+}
+
+.trade-field-box input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.hh-root .trade-field-box input:focus-visible {
+  outline: none;
+}
+
 .trade-field-error {
   grid-column: 1 / -1;
   min-width: 0;
@@ -175,13 +228,17 @@
 }
 
 /* Tombstone: a gravestone outline and a cross marker, so the cue is not colour alone. */
+/* The warning stones (task 11.17) are thin and tall, about 10rem wide each, in a centred wrapping row. Every stone in a
+   row has the same height (align-items: stretch). A stone is never wider than half the row less half the gap, so two
+   stones always fit side by side, also at 400px. */
 .trade-tombstones {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
   --trade-stone-gap: calc(var(--hh-space-unit) * 2);
   gap: calc(var(--hh-space-unit) * 3) var(--trade-stone-gap);
 }
@@ -194,6 +251,9 @@
 /* The Card is the size container for the grid, so the columns follow the Card width. */
 .hh-shell__card {
   container-type: inline-size;
+  /* Page rhythm (Requirement 137.3): the Verdict_Card, tiles, chart row and Stone_Area sit 1.25rem apart.
+     The mockup Card column is a flex column with gap 20px = 1.25rem. */
+  gap: 1.25rem;
 }
 .trade-tombstone {
   position: relative;
@@ -210,23 +270,8 @@
   overflow-wrap: anywhere;
   text-align: center;
 }
-/* The dagger is drawn by an aria-hidden span on a warning stone, and by generated content with an empty alternative text on a Simulate stone. */
-.trade-tombstone-mark,
-.trade-sim-stones .trade-tombstone::before {
-  position: absolute;
-  top: calc(var(--hh-space-unit) * 2);
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 3rem;
-  line-height: 1;
-  color: var(--hh-color-primary);
-}
-.trade-tombstone-mark::before {
-  content: "\2020";
-}
-.trade-sim-stones .trade-tombstone::before {
-  content: "\2020" / "";
-}
+/* No stone carries a dagger (Requirement 140.5): the Check stones use their mark span as the art layer further down,
+   and the Simulate stones draw the Simulate sprite on their ::before further down. */
 .trade-tombstone::after {
   content: "";
   position: absolute;
@@ -236,66 +281,11 @@
   height: 0;
   border-bottom: calc(var(--hh-border-width) * 2) solid var(--hh-color-border);
 }
-/* One column is the base rule above. Two columns from 30rem: an odd last stone is one column wide and centred in its row. */
-@container (min-width: 30rem) {
+/* Below 30rem the list keeps 0.5rem at each side, so a tilted stone stays inside the Card (Requirement 141.8). The
+   old one, two and three column grid rules and the lone last stone rules are gone: the flex row centres every row. */
+@container (width < 30rem) {
   .trade-tombstones {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .trade-tombstones > .trade-tombstone:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    width: calc((100% - var(--trade-stone-gap)) / 2);
-    justify-self: center;
-  }
-  /* Requirement 110.5: the card is stone 1 and spans the row. A card alone keeps the full width. */
-  .trade-tombstones > .trade-tombstone:first-child:last-child {
-    grid-column: 1 / -1;
-    width: auto;
-    justify-self: stretch;
-  }
-  /* After the card, an odd last stone sits in a row with another stone, so the old centring is cancelled. */
-  .trade-tombstones > .trade-tombstone:not(:first-child):last-child:nth-child(odd) {
-    grid-column: auto;
-    width: auto;
-    justify-self: stretch;
-  }
-  /* An even last stone (N even, card included) is alone in its row: one column wide, centred. */
-  .trade-tombstones > .trade-tombstone:not(:first-child):last-child:nth-child(even) {
-    grid-column: 1 / -1;
-    width: calc((100% - var(--trade-stone-gap)) / 2);
-    justify-self: center;
-  }
-}
-/* Three columns from 48rem: a last stone alone on its row (3n + 1) is one third wide and centred, in the middle column. */
-@container (min-width: 48rem) {
-  .trade-tombstones {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .trade-tombstones > .trade-tombstone:last-child:nth-child(odd) {
-    grid-column: auto;
-    width: auto;
-    justify-self: stretch;
-  }
-  .trade-tombstones > .trade-tombstone:last-child:nth-child(3n + 1) {
-    grid-column: 1 / -1;
-    width: calc((100% - 2 * var(--trade-stone-gap)) / 3);
-    justify-self: center;
-  }
-  /* Requirement 110.5: with the card spanning the row, the lone last stone is N = 3k + 2. */
-  .trade-tombstones > .trade-tombstone:first-child:last-child {
-    grid-column: 1 / -1;
-    width: auto;
-    justify-self: stretch;
-  }
-  .trade-tombstones > .trade-tombstone:not(:first-child):last-child:nth-child(even),
-  .trade-tombstones > .trade-tombstone:not(:first-child):last-child:nth-child(3n + 1) {
-    grid-column: auto;
-    width: auto;
-    justify-self: stretch;
-  }
-  .trade-tombstones > .trade-tombstone:not(:first-child):last-child:nth-child(3n + 2) {
-    grid-column: 1 / -1;
-    width: calc((100% - 2 * var(--trade-stone-gap)) / 3);
-    justify-self: center;
+    padding-inline: 0.5rem;
   }
 }
 
@@ -308,29 +298,52 @@
   color: var(--hh-color-warm);
 }
 
-/* Verdict card (Requirement 110): the first tombstone, full width, flat background, no arch and no ground line. */
-.trade-tombstones > .trade-tombstone:first-child {
+/* Verdict card (Requirement 110) as changed by Requirement 136: its own element above the list, a warm gradient, no arch and no ground line.
+   It has the stone class only while a warning fired. Without one it is the eyebrow alone in the same box. */
+.trade-verdict-card {
+  box-sizing: border-box;
   display: grid;
   gap: 1.25rem;
+  align-items: center;
   grid-column: 1 / -1;
   width: auto;
   justify-self: stretch;
   padding: 1.5rem;
-  border: 1px solid #6b3a14;
+  border: var(--hh-border-thin) solid #6b3a14;
   border-radius: 1.25rem;
-  background: #2b1a10;
+  background: linear-gradient(135deg, #2b1a10, #1c1530);
   text-align: start;
-  font-family: var(--hh-font-family-heading);
-  font-size: 1.375rem;
-  font-weight: 600;
-  line-height: 1.25;
-  color: #d8cde6;
 }
-.trade-tombstones > .trade-tombstone:first-child::after {
+.trade-verdict-card:not(.trade-tombstone) {
+  display: block;
+}
+.trade-verdict-card::after {
   display: none;
 }
-.trade-tombstones > .trade-tombstone:first-child .trade-tombstone-name,
-.trade-tombstones > .trade-tombstone:first-child .trade-tombstone-main {
+/* The text column: eyebrow, headline and body one under the other. */
+.trade-verdict-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.trade-verdict-text > p {
+  margin: 0;
+}
+/* The headline is the main warning's explanation, in the heading face. */
+.trade-verdict-headline {
+  font-family: var(--hh-font-family-heading);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.trade-verdict-body {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #d8cde6;
+}
+.trade-verdict-card .trade-tombstone-name,
+.trade-verdict-card .trade-tombstone-main {
   margin-top: 0;
   font-size: 0.9375rem;
   line-height: 1.5;
@@ -347,9 +360,9 @@
   color: var(--hh-color-primary);
 }
 
-/* Verdict tombstone drawing (Requirement 110.2): the first stone only. The aria-hidden mark span becomes a 4rem by 4.75rem
-   data image (stone, edge, ground strip) in place of the dagger. Shapes only, no text element and no letters. */
-.trade-tombstones > .trade-tombstone:first-child > .trade-tombstone-mark {
+/* Verdict tombstone drawing (Requirements 110.2, 136.3, 140): the card's mark span is a 4rem by 4.75rem stone sprite
+   (the custom property below: old grey stone, RIP drawn as shapes, moss, mist, soil) in place of the dagger. */
+.trade-verdict-card > .trade-tombstone-mark {
   position: static;
   transform: none;
   display: block;
@@ -357,27 +370,158 @@
   width: 4rem;
   height: 4.75rem;
   font-size: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 76' width='64' height='76'%3E%3Cpath d='M8 66V28Q8 4 32 4Q56 4 56 28V66Z' fill='%234a4060' stroke='%236b5f85' stroke-width='3'/%3E%3Crect x='0' y='66' width='64' height='10' fill='%232e6b3a'/%3E%3C/svg%3E");
+  background-image: var(--trade-stone-sprite-card);
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
 }
-.trade-tombstones > .trade-tombstone:first-child > .trade-tombstone-mark::before {
+.trade-verdict-card > .trade-tombstone-mark::before {
   content: none;
 }
 
-/* From 40rem the drawing sits at the left of the headline, the name and the main marker. The mark spans three rows in
-   column 1. The other items fill column 2 in source order. Below 40rem the card stays one stacked column. */
+/* From 40rem the drawing sits at the left of the text column. The mark and the text column each span three rows,
+   so the card is as tall as the taller of the two and both are centred. Below 40rem the card stays one stacked column. */
 @media (min-width: 40rem) {
-  .trade-tombstones > .trade-tombstone:first-child {
+  .trade-verdict-card {
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: 1.25rem;
   }
-  .trade-tombstones > .trade-tombstone:first-child > .trade-tombstone-mark {
+  .trade-verdict-card > .trade-tombstone-mark {
     grid-column: 1;
     grid-row: 1 / span 3;
-    align-self: start;
+    align-self: center;
   }
+  .trade-verdict-card > .trade-verdict-text {
+    grid-row: 1 / span 3;
+  }
+}
+
+/* Haunted_Stone art (Requirement 140). Old grey stone: gradient #6e7176 to #43464b, dark edge #2a2c30, deep cracks,
+   moss, a low static mist, a dark soil base and a soft green glow. Every data image is shapes and paths only: no text
+   element, no font, no link, no external URL, no script and no animation. The gradients are allowed in these images only. */
+.hh-root {
+  --trade-stone-text: #ffffff;
+  /* Verdict_Card sprite, viewBox 0 0 64 76. RIP paths: x 22 to 42 (centre 32), y 14 to 32 (bottom under 45% of 76). */
+  --trade-stone-sprite-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 76'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236e7176'/%3E%3Cstop offset='1' stop-color='%2343464b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='32' cy='40' rx='30' ry='34' fill='%237ee0b5' fill-opacity='0.3'/%3E%3Cpath d='M8 66V30C8 14 20 4 32 4L41 5L44 11L50 12L56 24V66Z' fill='url(%23g)' stroke='%232a2c30' stroke-width='2'/%3E%3Cpath d='M10 24L14 31L11 38L15 46M54 30L49 37L52 44' fill='none' stroke='%232a2c30' stroke-width='1.5'/%3E%3Cpath d='M8 66V58Q12 52 16 58Q20 54 24 60Q28 56 30 66Z' fill='%233f6b3a'/%3E%3Cellipse cx='32' cy='62' rx='24' ry='4' fill='%23ece6f5' fill-opacity='0.18'/%3E%3Crect x='0' y='66' width='64' height='10' fill='%231a1612'/%3E%3Cg transform='translate(1 1)' fill='%238b8e94' fill-rule='evenodd'%3E%3Cpath d='M22 14H27Q29.5 14 29.5 18V20Q29.5 22.6 27.3 23.2L29.5 32H27L25 23.5H24.2V32H22ZM24.2 16H26.5Q27.5 16 27.5 18V19.5Q27.5 21.5 26.5 21.5H24.2Z'/%3E%3Cpath d='M31.5 14H35.5V16H34.2V30H35.5V32H31.5V30H32.8V16H31.5Z'/%3E%3Cpath d='M37 14H40Q42 14 42 18V19Q42 23 40 23H39.2V32H37ZM39.2 16H39.9Q40 16 40 18.5Q40 20.5 39.9 21H39.2Z'/%3E%3C/g%3E%3Cg fill='%232a2c30' fill-rule='evenodd'%3E%3Cpath d='M22 14H27Q29.5 14 29.5 18V20Q29.5 22.6 27.3 23.2L29.5 32H27L25 23.5H24.2V32H22ZM24.2 16H26.5Q27.5 16 27.5 18V19.5Q27.5 21.5 26.5 21.5H24.2Z'/%3E%3Cpath d='M31.5 14H35.5V16H34.2V30H35.5V32H31.5V30H32.8V16H31.5Z'/%3E%3Cpath d='M37 14H40Q42 14 42 18V19Q42 23 40 23H39.2V32H37ZM39.2 16H39.9Q40 16 40 18.5Q40 20.5 39.9 21H39.2Z'/%3E%3C/g%3E%3C/svg%3E");
+  /* Simulate sprite, viewBox 0 0 30 38, thicker strokes. RIP paths: x 8 to 22 (centre 15), y 8 to 15 (bottom under 45% of 38). */
+  --trade-stone-sprite-sim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236e7176'/%3E%3Cstop offset='1' stop-color='%2343464b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='15' cy='20' rx='14' ry='18' fill='%237ee0b5' fill-opacity='0.3'/%3E%3Cpath d='M3 35V16C3 8 9 3 15 3L20 3.5L22 7L27 8V35Z' fill='url(%23g)' stroke='%232a2c30' stroke-width='2.5'/%3E%3Cpath d='M5 18L8 22L5 26M25 20L22 24L25 28' fill='none' stroke='%232a2c30' stroke-width='2'/%3E%3Cpath d='M3 35V31Q6 28 8 31Q10 29 11 35Z' fill='%233f6b3a'/%3E%3Cellipse cx='15' cy='33' rx='11' ry='2' fill='%23ece6f5' fill-opacity='0.18'/%3E%3Crect x='0' y='35' width='30' height='3' fill='%231a1612'/%3E%3Cg transform='translate(1 1)' fill='%238b8e94'%3E%3Cpath d='M8 8H11.3Q13 8 13 9.8Q13 11.2 11.8 11.6L13 15H11L10.3 12H10V15H8Z'/%3E%3Cpath d='M15 8H17.4V9.2H16.7V13.8H17.4V15H15V13.8H15.7V9.2H15Z'/%3E%3Cpath d='M18.6 8H20.6Q22 8 22 9.8Q22 11.6 20.6 11.6V15H18.6Z'/%3E%3C/g%3E%3Cg fill='%232a2c30'%3E%3Cpath d='M8 8H11.3Q13 8 13 9.8Q13 11.2 11.8 11.6L13 15H11L10.3 12H10V15H8Z'/%3E%3Cpath d='M15 8H17.4V9.2H16.7V13.8H17.4V15H15V13.8H15.7V9.2H15Z'/%3E%3Cpath d='M18.6 8H20.6Q22 8 22 9.8Q22 11.6 20.6 11.6V15H18.6Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* The art layer of a large warning stone. It sits behind the stone text (z-index -1 inside the stone's own stacking
+   context), ignores the pointer, and the glow is an outer shadow in the margin, outside the body. */
+.trade-tombstone-mark {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: none;
+  font-size: 0;
+  background-image: linear-gradient(180deg, #6e7176, #43464b);
+  border-radius: 45% 45% 0.25rem 0.25rem / 25% 25% 0 0;
+  box-shadow:
+    inset 0 0 0 2px #2a2c30,
+    0 0 0.75rem rgba(126, 224, 181, 0.35);
+}
+/* Deep cracks, only in the outer 12% left (x 0 to 11) and right (x 89 to 100), clear of the text column. */
+.trade-tombstone-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%232a2c30' stroke-width='2'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 22L5 28L2 36L8 44L5 52L11 60M5 28L11 26'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M100 14L95 21L98 30L91 38L94 47L89 55M95 21L89 19'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+/* The base, a fixed 2rem high (task 11.17), so it does not grow with a tall stone: moss on top (70%), a low static mist,
+   and the flat dark soil strip at the foot (30%). The stone's bottom padding keeps all text clear of it. */
+.trade-tombstone-mark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2rem;
+  pointer-events: none;
+  border-radius: 0 0 0.25rem 0.25rem;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22Q8 12 16 20Q24 8 34 18Q44 14 50 22Q60 10 70 20Q82 12 90 20Q96 14 100 18V40Z' fill='%233f6b3a'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 100%, rgba(236, 230, 245, 0.18), rgba(236, 230, 245, 0) 70%),
+    linear-gradient(#1a1612, #1a1612);
+  background-repeat: no-repeat;
+  background-size: 100% 70%, 100% 100%, 100% 30%;
+  background-position: 0 0, 0 0, 0 100%;
+}
+/* Every third stone has a chipped corner: a cut in the outline at the top right. The polygon reaches 1rem past the box
+   on the other sides so the glow in the margin is kept. */
+.trade-tombstone:nth-child(3n) > .trade-tombstone-mark {
+  clip-path: polygon(
+    -1rem -1rem,
+    62% -1rem,
+    68% 8%,
+    78% 6%,
+    84% 15%,
+    100% 20%,
+    calc(100% + 1rem) 20%,
+    calc(100% + 1rem) calc(100% + 1rem),
+    -1rem calc(100% + 1rem)
+  );
+}
+/* The engraved RIP: an in-flow block, 3rem by 1.5rem, centred. Viewbox 48 by 24, letters R, I, P as closed paths,
+   bounding box x 8 to 40 (centre 24) and y 3 to 21. A lighter copy offset by 1 unit sits under the dark copy. */
+.trade-stone-rip {
+  display: block;
+  width: 3rem;
+  height: 1.5rem;
+  margin: 1rem auto 0.5rem;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cg transform='translate(1 1)' fill='%238b8e94' fill-rule='evenodd'%3E%3Cpath d='M8 3H14Q16.5 3 16.5 6V8.5Q16.5 10.5 14.5 11L17 21H14.3L12 11.5H10.5V21H8ZM10.5 5H13Q13.8 5 13.8 6V8Q13.8 9.3 13 9.3H10.5Z'/%3E%3Cpath d='M21 3H27V5H25V19H27V21H21V19H23V5H21Z'/%3E%3Cpath d='M31 3H37Q40 3 40 7V8Q40 12 37 12H34V21H31ZM34 5.5H36.5Q37.5 5.5 37.5 7.5Q37.5 9.5 36.5 9.5H34Z'/%3E%3C/g%3E%3Cg fill='%232a2c30' fill-rule='evenodd'%3E%3Cpath d='M8 3H14Q16.5 3 16.5 6V8.5Q16.5 10.5 14.5 11L17 21H14.3L12 11.5H10.5V21H8ZM10.5 5H13Q13.8 5 13.8 6V8Q13.8 9.3 13 9.3H10.5Z'/%3E%3Cpath d='M21 3H27V5H25V19H27V21H21V19H23V5H21Z'/%3E%3Cpath d='M31 3H37Q40 3 40 7V8Q40 12 37 12H34V21H31ZM34 5.5H36.5Q37.5 5.5 37.5 7.5Q37.5 9.5 36.5 9.5H34Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+/* Tilt: odd stones -1.5deg, even +1.5deg (large stones may tilt 2deg at most). The art and the RIP are children of the
+   stone, so they tilt with it. A transform does not animate. */
+.trade-tombstones > .trade-tombstone:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+.trade-tombstones > .trade-tombstone:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+/* The warning stone box (Requirement 141, task 11.11). The stone is the art layer behind its text, so the old outline
+   (surface, border, arch radius, ground line) is switched off here. Only list stones match, so the Verdict_Card and the
+   Simulate stones keep their own rules. The stone grows with its text and the glow is not clipped. */
+.trade-tombstones > .trade-tombstone {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* About 10rem wide, at most half the row less half the gap, never growing (task 11.17). */
+  flex: 0 1 10rem;
+  max-width: calc((100% - var(--trade-stone-gap)) / 2);
+  min-width: 0;
+  min-height: 12rem;
+  margin: 0;
+  /* The bottom padding is the 2rem moss and soil base plus 0.5rem of clear space. */
+  padding: 0.75rem 1rem 2.5rem;
+  font-size: 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  color: var(--trade-stone-text);
+}
+.trade-tombstones > .trade-tombstone::after {
+  display: none;
+}
+/* The verdict card keeps the stone class, so the art layer rules above reach its drawing span. These rules turn them
+   off there, because the card's sprite already holds the stone, moss, mist and soil. They are still needed: without
+   them the span would get the arch radius, the glow, the chip clip and the moss layer on top of the sprite. */
+.trade-verdict-card > .trade-tombstone-mark {
+  z-index: auto;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: none;
+}
+.trade-verdict-card > .trade-tombstone-mark::after {
+  display: none;
 }
 
 /* One shape mark per warning, so the stones differ by shape as well as by text. */
@@ -662,20 +806,26 @@
   overflow-wrap: anywhere;
 }
 
-/* Inactive tabs look like separate buttons: an outline and a filled background, as the Physics step items have an outline. */
+/* Inactive tabs (Requirement 134.2, mockup row 9): no border, a transparent background, the control text token,
+   weight 500. The size 0.9375rem (15px) is in the `.trade-tabs .trade-tab` rule below. Radius and padding match the selected tab. */
 .trade-tab {
   min-height: 44px;
   min-width: 44px;
   white-space: normal;
   overflow-wrap: anywhere;
-  background: var(--hh-color-secondary);
-  color: var(--hh-color-on-secondary);
-  border: var(--hh-border-width) solid var(--hh-color-border);
+  background: transparent;
+  color: var(--hh-color-control-text);
+  border: 0;
   border-radius: 0.625rem;
   padding: var(--hh-space-unit) calc(var(--hh-space-unit) * 2);
   font: inherit;
   font-weight: 500;
   cursor: pointer;
+}
+
+/* Tab text size 0.9375rem (15px) for every tab. A separate rule, so `.trade-tab` keeps `font: inherit` alone. */
+.trade-tabs .trade-tab {
+  font-size: 0.9375rem;
 }
 
 /* Active tab: filled orange with weight 600 at 15px. Its border is orange, so the tab keeps the size of the others. */
@@ -740,6 +890,27 @@
   background: var(--hh-color-selected-tint);
 }
 
+/* Stage chip row (Requirement 135.2): the Stock and ETF buttons, then two plain pills, in one wrapping row
+   with a 0.5rem (8px) gap. The plain pills share the button pill look: 0.5rem 0.75rem padding, radius 999px,
+   chip background, 0.8125rem (13px) text. */
+.trade-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.trade-pill {
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: var(--hh-color-chip);
+  font-size: 0.8125rem;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .trade-learn-section .hh-form {
   align-items: flex-end;
 }
@@ -767,9 +938,19 @@
   display: none;
 }
 
-/* Below region: Results, Charges, Break-even and Edge sit side by side while there is room.
+/* Footer slot rows (Requirement 142). The Shell footer slot is a wrapping flex row, so each of these parts takes a full row.
+   The first footer line, the four sections and the statements follow each other in that order. */
+.hh-shell__footer > .trade-footer,
+.hh-shell__footer > .trade-footer-sections,
+.hh-shell__footer > .trade-footer-statements {
+  flex: 1 1 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Results, Charges, Break-even and Edge sit side by side while there is room.
    Each cell is at least 16rem wide, so the grid is one column at 360px. Panels hidden with trade-tab-off take no cell. */
-.hh-shell__below:has(> .trade-outputs) {
+.trade-footer-sections {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: calc(var(--hh-space-unit) * 2);
@@ -800,6 +981,36 @@
   margin: 0;
 }
 
+/* The first Check footer line (Requirement 142.1): sources and date at the left, "Not investment advice" at the right.
+   When the line wraps, a wrapped item starts at the left edge. No auto margin is used. */
+.trade-footer-line {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--hh-color-faint);
+}
+
+/* The left group of the first footer line (task 11.17): sources, date checked, product and broker. It wraps inside
+   itself, and the group and "Not investment advice" wrap onto two rows on a narrow screen. */
+.trade-footer-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* The long statements, after the four sections: the same small muted text the footer had. */
+.trade-footer-statements {
+  color: var(--hh-color-faint);
+  font-size: 0.75rem;
+}
+
+.trade-footer-statements p {
+  margin: 0;
+}
+
 /* Narrow screens: less side padding and a smaller gap, so the three English tabs sit on one line at 360px.
    Text stays 16px (font: inherit) and each tab stays 44px tall. Bengali labels are longer and wrap inside the bar. */
 @media (max-width: 40rem) {
@@ -819,13 +1030,13 @@
 }
 
 /* The long statements, on the lines after the first line. */
-.trade-footer .trade-notes {
+.trade-footer-statements .trade-notes {
   display: flex;
   flex-direction: column;
   gap: var(--hh-space-unit);
 }
 
-.trade-footer .trade-notes h2 {
+.trade-footer-statements .trade-notes h2 {
   margin: 0;
   font-size: 0.875rem;
 }
@@ -874,12 +1085,21 @@
   font-size: 0.8125rem;
 }
 
+/* The chart row (Requirement 139.1): the chart panel and the checks panel side by side, wrapping under each other.
+   Each panel draws its own box, so the row itself has none. */
+.trade-chart-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+/* Old wrapper rule (groups 10 and 11 task 11.10): no markup uses it now, and it is kept until the cleanup step. */
 /* The price ladder sits above the checks list, and each uses the full Card width. */
 .trade-ladder-checks {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.625rem;
-  margin-top: calc(var(--hh-space-unit) * 2);
+  /* No top margin: the Card gap of 1.25rem spaces this panel from the tiles (Requirement 137.3). */
   /* The checks panel (Requirements 88.2 and 112.1): panel token, padding 1.125rem, gap 0.625rem. */
   padding: 1.125rem;
   background: var(--hh-color-surface);
@@ -956,19 +1176,90 @@
 }
 
 /*
- * Checks list columns: name, "value / limit", pass or fail mark.
- * The list defines the tracks. Only the name track takes the free width; the value and mark tracks are max-content.
- * Each row is a subgrid over all the tracks, so every row lines up with the others.
+ * Checks panel (Requirement 139): glyph, name, "value / limit".
+ * The list defines the tracks. The glyph track is auto, the name track takes the free width, the value track is max-content.
+ * Each row is a subgrid over all the tracks, so every row lines up with the others. The mark span is display: contents,
+ * so its glyph is a grid item of the row. The Pass or Fail word is visually hidden and takes no track.
  */
+.trade-checks-panel {
+  flex: 1 1 16.25rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  box-sizing: border-box;
+  padding: 1.125rem;
+  background: var(--hh-color-surface);
+  border: var(--hh-border-thin) solid var(--hh-color-panel-border);
+  border-radius: 1rem;
+}
+/* The charge summary sits at the bottom of the panel (task 11.17): a compact table, then the link to the Charges section.
+   It has its own class and does not use the trade-charges table rules. */
+.trade-charge-summary {
+  margin-block: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.trade-charge-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.trade-charge-summary-table th,
+.trade-charge-summary-table td {
+  padding: 0.25rem 0 0.25rem 0.5rem;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.trade-charge-summary-table thead th {
+  font-weight: 600;
+  color: var(--hh-color-muted-text);
+}
+.trade-charge-summary-table tbody th {
+  padding-inline-start: 0;
+  text-align: start;
+  font-weight: normal;
+}
+.trade-charge-summary-link {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  color: var(--hh-color-primary);
+  font-size: 0.875rem;
+}
 .trade-checks-list {
-  --hh-checks-columns: minmax(0, 1fr) max-content max-content;
+  --hh-checks-columns: auto minmax(0, 1fr) max-content;
   display: grid;
   grid-template-columns: var(--hh-checks-columns);
+  /* 0.5rem and 0.625rem, written as the space unit (0.5rem) and 1.25 x the space unit. */
   column-gap: var(--hh-space-unit);
+  row-gap: calc(var(--hh-space-unit) * 1.25);
+}
+/* The word Pass or Fail is read by screen readers and found by search, and is not drawn. A clip rule, not display: none. */
+.trade-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The "which exit" sentence under the stones (task 11.17): 0.8125rem, muted. */
+.trade-warning-exits {
+  font-size: 0.8125rem;
+  color: var(--hh-color-muted-text);
 }
 /* The panel title (Requirement 112.2). */
 .trade-checks-title {
-  margin: 0 0 var(--hh-space-unit);
+  margin: 0;
   font-size: 0.8125rem;
   color: var(--hh-color-muted-text);
 }
@@ -980,33 +1271,43 @@
   row-gap: 0;
   align-items: baseline;
 }
-.trade-check > .trade-check-name {
+.trade-check > .trade-check-mark > .trade-check-glyph {
   grid-column: 1;
   grid-row: 1;
 }
-.trade-check > .trade-check-value {
+.trade-check > .trade-check-name {
   grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trade-check > .trade-check-value {
+  grid-column: 3;
   grid-row: 1;
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+/* The mark span adds no box. Its glyph is a grid item of the row, and its word is visually hidden. */
 .trade-check > .trade-check-mark {
-  grid-column: 3;
-  grid-row: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--hh-space-unit);
-  white-space: nowrap;
+  display: contents;
 }
-/* The mark text and its glyph take the state colour. The glyph draws with currentColor, which is set here. */
+/* A failed row: name and glyph in the primary colour. A passed row: name and glyph in the correct colour.
+   The glyph draws with currentColor, which is set on the mark. The name is a sibling, so the row is matched by its mark. */
 .trade-check-mark.trade-check-pass {
   color: var(--hh-color-correct);
 }
 .trade-check-mark.trade-check-fail {
-  color: var(--hh-color-wrong);
+  color: var(--hh-color-primary);
 }
-/* The glyph is an empty aria-hidden span. Pass is a tick (two borders, turned). Fail is a cross (two gradient bars). */
+.trade-check:has(> .trade-check-mark.trade-check-pass) > .trade-check-name {
+  color: var(--hh-color-correct);
+}
+.trade-check:has(> .trade-check-mark.trade-check-fail) > .trade-check-name {
+  color: var(--hh-color-primary);
+}
+/* The glyph is an empty aria-hidden span, 1em wide for both shapes so every name starts at the same place.
+   Pass is a tick (two borders, turned). Fail is a cross (two gradient bars). */
 .trade-check-glyph {
   display: inline-block;
   flex: none;
@@ -1017,6 +1318,7 @@
 .trade-check-mark.trade-check-pass > .trade-check-glyph {
   width: 0.5em;
   height: 0.9em;
+  margin-inline: 0.25em;
   border-right: 0.15em solid currentColor;
   border-bottom: 0.15em solid currentColor;
   transform: rotate(45deg);
@@ -1025,25 +1327,6 @@
   background:
     linear-gradient(45deg, transparent 43%, currentColor 43%, currentColor 57%, transparent 57%),
     linear-gradient(-45deg, transparent 43%, currentColor 43%, currentColor 57%, transparent 57%);
-}
-/* Narrow screens: the name takes the full first line. The value and the mark sit together on the second line. */
-@media (max-width: 40rem) {
-  .trade-check {
-    row-gap: calc(var(--hh-space-unit) / 2);
-  }
-  .trade-check > .trade-check-name {
-    grid-column: 1 / -1;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-  .trade-check > .trade-check-value {
-    grid-column: 1 / 3;
-    grid-row: 2;
-    text-align: start;
-  }
-  .trade-check > .trade-check-mark {
-    grid-row: 2;
-  }
 }
 
 /* Simulate verdict card (Requirement 115): flat background, no gradient. The headline, then a row of small stones,
@@ -1075,7 +1358,8 @@
   align-items: flex-end;
   gap: 0.375rem;
 }
-/* Each stone is a 30 by 38 unit data image: a #4a4060 stone with a #8d80a8 cross. Shapes only, no text. */
+/* Each stone is 1.875rem by 2.375rem (30 by 38 units). Its ::before draws the Simulate sprite (old grey stone with the
+   RIP shapes engraved, no text) over the whole stone, so the RIP tilts with the stone (Requirement 140.8). */
 .trade-sim-stones .trade-tombstone {
   width: 1.875rem;
   height: 2.375rem;
@@ -1083,10 +1367,21 @@
   padding: 0;
   border: 0;
   border-radius: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cpath d='M2 38V14a13 13 0 0 1 26 0v24z' fill='%234a4060'/%3E%3Cpath d='M15 12v14M9 18h12' stroke='%238d80a8' stroke-width='3' fill='none'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  background: none;
 }
 .trade-sim-stones .trade-tombstone::before {
-  display: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--trade-stone-sprite-sim) no-repeat center / 100% 100%;
+}
+/* Alternate stones lean +3 and -3 degrees, within the 4 degree limit of Requirement 140.2. Static, no animation. */
+.trade-sim-stones .trade-tombstone:nth-child(odd) {
+  transform: rotate(3deg);
+}
+.trade-sim-stones .trade-tombstone:nth-child(even) {
+  transform: rotate(-3deg);
 }
 .trade-sim-stones .trade-tombstone::after {
   display: none;
@@ -1186,4 +1481,165 @@
 .trade-sim-tile-loss .trade-sim-tile-value,
 .trade-sim-tile-percent .trade-sim-tile-value {
   color: var(--hh-color-wrong-text);
+}
+
+/* Stage inputs (Requirement 135.1, 135.7 to 135.12): the main fieldset, the More inputs fieldset and the Warning limits
+   fieldset draw no box of their own. The panel is the box. Rows are 1.125rem (18px) apart, as the mockup's gap 18px. */
+.hh-shell__stage .trade-form:not(.trade-tab-off),
+.hh-shell__stage .trade-form-more,
+.hh-shell__stage .trade-form-thresholds {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* The main fieldset legend stays in the document for screen readers. Visually hidden by the clip rule, not display none. */
+.trade-form > legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:is(.trade-form, .trade-form-more, .trade-form-thresholds) .trade-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  margin-block: 0;
+}
+
+:is(.trade-form, .trade-form-more, .trade-form-thresholds) .trade-field {
+  margin-block: 0;
+  row-gap: 0.375rem;
+}
+
+:is(.trade-form, .trade-form-more, .trade-form-thresholds) .trade-slider {
+  row-gap: 0.5rem;
+}
+
+.trade-form-more > .trade-example-label {
+  margin-block: 0;
+}
+
+.trade-form-more > .trade-reset {
+  align-self: flex-start;
+  min-height: 44px;
+}
+
+/* Risk row (Requirement 135.7): label at the left, the value with % in weight 600 at the right, the range below. */
+.trade-slider-label {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  color: var(--hh-color-control-text);
+}
+
+.trade-risk-slider .trade-slider-value {
+  font-weight: 600;
+}
+
+.trade-risk-slider input[type="range"] {
+  min-height: 44px;
+}
+
+/* The More inputs button and the two bottom buttons (Requirement 135.1, 135.9): the bottom pair is pinned to the
+   panel bottom by margin-top: auto, 0.5rem apart. The rows above carry their own gaps, so the buttons add no margin. */
+.hh-shell__stage > .trade-more,
+.trade-stage-actions .trade-details {
+  margin-block: 0;
+}
+
+.hh-shell__stage > .trade-stage-actions:not(.trade-tab-off) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+/* Price chart panel (Requirement 138). The break-even colour has no token, so it is a local custom property. */
+.trade-chart-panel {
+  --hh-chart-breakeven: #ffc861;
+  flex: 1 1 18.75rem;
+  min-width: 0;
+  padding: 1.125rem;
+  background: var(--hh-color-stage);
+  border: var(--hh-border-thin) solid var(--hh-color-stage-border);
+  border-radius: 1rem;
+}
+.trade-chart-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--hh-color-muted-text);
+}
+.trade-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.trade-chart-bar {
+  fill: var(--hh-color-surface);
+}
+.trade-chart-part-good {
+  fill: var(--hh-color-correct);
+  fill-opacity: 0.18;
+}
+.trade-chart-part-bad {
+  fill: var(--hh-color-wrong);
+  fill-opacity: 0.2;
+}
+.trade-chart-line-target {
+  stroke: var(--hh-color-correct);
+}
+.trade-chart-line-breakeven {
+  stroke: var(--hh-chart-breakeven);
+}
+.trade-chart-line-buy {
+  stroke: var(--hh-color-text);
+}
+.trade-chart-line-stop {
+  stroke: var(--hh-color-wrong);
+}
+/* The target and break-even labels sit above their lines, the buy and stop labels below (task 11.17). The halo in the
+   stage colour keeps the bar from crossing the letters. */
+.trade-chart-label {
+  font-family: inherit;
+  font-size: 14px;
+  paint-order: stroke;
+  stroke: var(--hh-color-stage);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.trade-chart-label-target {
+  fill: var(--hh-color-correct);
+}
+.trade-chart-label-breakeven {
+  fill: var(--hh-chart-breakeven);
+}
+.trade-chart-label-buy {
+  fill: var(--hh-color-text);
+}
+.trade-chart-label-stop {
+  fill: var(--hh-color-wrong-text);
+}
+.trade-chart-hidden {
+  margin: 0;
+  color: var(--hh-color-muted-text);
+}
+.trade-chart-list {
+  margin-block-start: var(--hh-space-unit);
 }

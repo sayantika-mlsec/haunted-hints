@@ -2149,6 +2149,385 @@
         "chatSessionId": "sess_909920e1-28f5-4e3d-9977-a9614805eb7c",
         "timestamp": 1795940140239
       }
+    ],
+    "10.31 Checkpoint - Ensure all tests pass, ask the user if questions arise.": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951420449
+      }
+    ],
+    "10.41 Checkpoint - Ensure all tests pass, ask the user if questions arise.": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951420784
+      }
+    ],
+    "10.47 Checkpoint - Ensure all tests pass, ask the user if questions arise.": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951421097
+      }
+    ],
+    "10.50 Checkpoint - Ensure all tests pass, ask the user if questions arise.": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951421342
+      }
+    ],
+    "11.1 Header tabs: unselected tab without border": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951421606
+      },
+      {
+        "executionId": "e137d6c9-8775-4869-8236-e473955cebc7",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952537547
+      }
+    ],
+    "11.2 Chip row pills in the Stage": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951421866
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795951994760
+      },
+      {
+        "executionId": "e137d6c9-8775-4869-8236-e473955cebc7",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952538942
+      },
+      {
+        "executionId": "3c4c2ef8-c198-4e37-b0c5-e885d7a84bfd",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952895836
+      }
+    ],
+    "11.3 Price rows with the currency symbol inside the box": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951422101
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795951995906
+      },
+      {
+        "executionId": "3c4c2ef8-c198-4e37-b0c5-e885d7a84bfd",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952899926
+      },
+      {
+        "executionId": "3c4c2ef8-c198-4e37-b0c5-e885d7a84bfd",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795953233738
+      }
+    ],
+    "11.4 Risk slider, More inputs block and bottom buttons": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951422332
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795951996998
+      },
+      {
+        "executionId": "3c4c2ef8-c198-4e37-b0c5-e885d7a84bfd",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795953234086
+      },
+      {
+        "executionId": "1ad73220-578e-42a7-80c8-9ff89fb646bd",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795954649329
+      }
+    ],
+    "11.5 Shared Haunted_Stone art (CSS and SVG data images)": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951422599
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795951998060
+      },
+      {
+        "executionId": "1ad73220-578e-42a7-80c8-9ff89fb646bd",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795954647139
+      },
+      {
+        "executionId": "1ad73220-578e-42a7-80c8-9ff89fb646bd",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795955101288
+      }
+    ],
+    "11.6 Verdict_Card": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951422844
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795951999297
+      },
+      {
+        "executionId": "1ad73220-578e-42a7-80c8-9ff89fb646bd",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795955101685
+      },
+      {
+        "executionId": "0ef360e1-892f-4c07-aa60-e7bd540ca759",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795956211520
+      },
+      {
+        "executionId": "0ef360e1-892f-4c07-aa60-e7bd540ca759",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795956212233
+      }
+    ],
+    "11.7 Tiles and page rhythm": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951423094
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952000474
+      },
+      {
+        "executionId": "0ef360e1-892f-4c07-aa60-e7bd540ca759",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795956211850
+      },
+      {
+        "executionId": "0ef360e1-892f-4c07-aa60-e7bd540ca759",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795956533941
+      }
+    ],
+    "11.8 Price chart geometry helper and its test": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951423522
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952001749
+      },
+      {
+        "executionId": "0ef360e1-892f-4c07-aa60-e7bd540ca759",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795956537420
+      },
+      {
+        "executionId": "0ef360e1-892f-4c07-aa60-e7bd540ca759",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795956879369
+      }
+    ],
+    "11.9 Price_Chart component and mount": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951423989
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952003031
+      },
+      {
+        "executionId": "0ef360e1-892f-4c07-aa60-e7bd540ca759",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795956879738
+      },
+      {
+        "executionId": "0ef360e1-892f-4c07-aa60-e7bd540ca759",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795957441438
+      }
+    ],
+    "11.10 Checks panel beside the chart": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951424316
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952004128
+      },
+      {
+        "executionId": "0ef360e1-892f-4c07-aa60-e7bd540ca759",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795957441844
+      },
+      {
+        "executionId": "bdcd3617-bdb1-41c8-8368-372a15e3f505",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795958369108
+      }
+    ],
+    "11.11 Warning stones below the chart and checks": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951424707
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952005291
+      },
+      {
+        "executionId": "bdcd3617-bdb1-41c8-8368-372a15e3f505",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795958370104
+      },
+      {
+        "executionId": "bdcd3617-bdb1-41c8-8368-372a15e3f505",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795959121057
+      }
+    ],
+    "11.12 Simulate small stones": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951424976
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952006356
+      },
+      {
+        "executionId": "bdcd3617-bdb1-41c8-8368-372a15e3f505",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795959123984
+      },
+      {
+        "executionId": "bdcd3617-bdb1-41c8-8368-372a15e3f505",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795959445030
+      }
+    ],
+    "11.13 Footer line and the content moved below it": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951425303
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952007570
+      },
+      {
+        "executionId": "bdcd3617-bdb1-41c8-8368-372a15e3f505",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795959446534
+      },
+      {
+        "executionId": "bdcd3617-bdb1-41c8-8368-372a15e3f505",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795959837605
+      }
+    ],
+    "11.14 Bengali, 400px, keyboard and tap-size checks": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951425497
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952008940
+      },
+      {
+        "executionId": "bdcd3617-bdb1-41c8-8368-372a15e3f505",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795959838784
+      },
+      {
+        "executionId": "bdcd3617-bdb1-41c8-8368-372a15e3f505",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795960524830
+      }
+    ],
+    "11.15 Difference-table test": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951425837
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952010209
+      }
+    ],
+    "11.16 Checkpoint - Ensure all tests pass, ask the user if questions arise.": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951426061
+      },
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795952011440
+      },
+      {
+        "executionId": "bdcd3617-bdb1-41c8-8368-372a15e3f505",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795960526383
+      },
+      {
+        "executionId": "bdcd3617-bdb1-41c8-8368-372a15e3f505",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795960810211
+      }
+    ],
+    "8. Final hand check of the running apps (for the user)": [
+      {
+        "executionId": "653f80c2-1f2f-45ce-8e7a-f3760dae3bf7",
+        "chatSessionId": "sess_245ca16d-b57e-43d3-b516-d505bb99be9a",
+        "timestamp": 1795951426261
+      }
+    ],
+    "11. Trade Check tab matched to the mockup": [
+      {
+        "executionId": "35ec4e18-de27-43ae-abda-e20444d48ddf",
+        "chatSessionId": "sess_9c0f6d4e-2f5b-4fa1-9981-5a0362b88122",
+        "timestamp": 1795951993530
+      }
     ]
   }
 }

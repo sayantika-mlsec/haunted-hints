@@ -47,10 +47,11 @@ describe("Trade tab bar at 360px (Requirement 80)", () => {
 });
 
 describe("Trade tabs look like buttons (Requirement 80)", () => {
-  it("gives the unselected tab a border and a background from --hh tokens", () => {
+  it("gives the unselected tab no border, a transparent background and a text colour from a --hh token", () => {
+    // Changed under Requirement 134.2 (task 11.1): the tab is no longer outlined or filled.
     const base = decls(".trade-tab", false);
-    expect(get(base, "border")).toMatch(/^var\(--hh-border-width\) solid var\(--hh-color-border\)$/);
-    expect(get(base, "background")).toMatch(/^var\(--hh-[a-z-]+\)$/);
+    expect(get(base, "border")).toBe("0");
+    expect(get(base, "background")).toBe("transparent");
     expect(get(base, "color")).toMatch(/^var\(--hh-[a-z-]+\)$/);
   });
 

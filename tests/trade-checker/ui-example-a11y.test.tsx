@@ -124,13 +124,17 @@ describe("Layout order and accessibility", () => {
     const sections = [
       pick("h1"),
       pick(".hh-language"),
-      pick(".trade-example-label"),
+      // Changed in task 11.4: the example label moved into the More inputs block, after the main fieldset.
       pick("fieldset.trade-form"),
+      pick(".trade-example-label"),
       pick(".trade-assumptions"),
-      pick(".trade-warnings-section"),
+      // Changed in task 11.7 (Requirement 137): the tiles, ladder and checks come before the other stones.
       pick(".trade-tiles"),
       pick(".trade-ladder"),
-      pick(".trade-checks"),
+      // Changed in task 11.10 (Requirement 139): the checks section is now section.trade-checks-panel.
+      pick(".trade-checks-panel"),
+      // Changed in task 11.11 (Requirement 141.1, 141.9): the stones sit in section.trade-stone-area.
+      pick(".trade-stone-area"),
       pick(".trade-learn-section"),
       pick(".trade-outputs"),
       pick(".trade-charges-section"),
@@ -156,7 +160,8 @@ describe("Layout order and accessibility", () => {
 
   it("puts the reset button first in the fieldset", () => {
     renderApp();
-    const first = document.querySelector("fieldset.trade-form > :nth-child(2)");
+    // Changed in task 11.4: the reset button sits in the More inputs fieldset, after the example label.
+    const first = document.querySelector("fieldset.trade-form-more > :nth-child(2)");
     expect(first).toBe(resetButton());
   });
 

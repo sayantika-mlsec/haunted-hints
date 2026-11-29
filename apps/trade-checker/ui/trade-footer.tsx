@@ -73,10 +73,14 @@ export function TradeFooter({ profile, shown, t, statements }: TradeFooterProps)
   return (
     <footer className={shown ? "trade-footer" : "trade-footer trade-tab-off"}>
       <div className="trade-footer-line">
-        <p>{fillTemplate(t("trade.footer.sources"), { sources: sourcesFor(profile).join(", ") })}</p>
-        {notes.length === 0 ? null : <p>{fillTemplate(t("trade.footer.model-note"), { notes: notes.join(", ") })}</p>}
-        {date === null ? null : <p>{fillTemplate(t("trade.footer.checked"), { date })}</p>}
-        {INDIA_PROFILES.includes(profile) ? <p>{t("trade.footer.india-product")}</p> : null}
+        {/* Task 11.17: sources, date checked, product and broker are one group at the left. "Not investment advice"
+            is the last item, at the right. When the line wraps, it starts at the left edge. */}
+        <div className="trade-footer-facts">
+          <p>{fillTemplate(t("trade.footer.sources"), { sources: sourcesFor(profile).join(", ") })}</p>
+          {notes.length === 0 ? null : <p>{fillTemplate(t("trade.footer.model-note"), { notes: notes.join(", ") })}</p>}
+          {date === null ? null : <p>{fillTemplate(t("trade.footer.checked"), { date })}</p>}
+          {INDIA_PROFILES.includes(profile) ? <p>{t("trade.footer.india-product")}</p> : null}
+        </div>
         <p>{t("trade.footer.not-advice")}</p>
       </div>
       {statements}

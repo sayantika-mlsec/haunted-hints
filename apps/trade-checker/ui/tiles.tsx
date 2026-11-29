@@ -60,7 +60,8 @@ export function Tiles({ position, breakEven, buyPrice, currencySymbol, fmt, stop
         : fmt(breakEven.price - buyPrice, 2);
   return (
     <>
-      <h2 className="trade-tiles-title">{t("trade.tiles.title")}</h2>
+      {/* Hidden by the clip rule only (task 11.17): screen readers still reach the heading, so the heading order stays valid. */}
+      <h2 className="trade-tiles-title trade-visually-hidden">{t("trade.tiles.title")}</h2>
       <ul className="trade-tiles">
       <li className="trade-tile trade-tile-shares">
         <h3 className="trade-tile-title">{t("trade.tile.shares")}</h3>

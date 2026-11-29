@@ -191,8 +191,8 @@
     "text": "ধরে নেওয়া বিষয় ({count})",
     "review": "needs-review"
   },
-  "trade.details.show-charges": {
-    "text": "প্রতিটি চার্জ দেখুন",
+  "trade.inputs.more": {
+    "text": "আরও ইনপুট",
     "review": "needs-review"
   },
   "trade.footer.sources": {
@@ -245,6 +245,14 @@
   },
   "trade.market-toggle.etf": {
     "text": "ইটিএফ",
+    "review": "needs-review"
+  },
+  "trade.market-toggle.delivery": {
+    "text": "Delivery (CNC)",
+    "review": "needs-review"
+  },
+  "trade.market-toggle.broker": {
+    "text": "Zerodha",
     "review": "needs-review"
   },
   "trade.app.section.notes": {
@@ -631,6 +639,38 @@
     "text": "খরচের পরে ক্ষতি:",
     "review": "needs-review"
   },
+  "trade.chart.aria": {
+    "text": "দামের স্তর: টার্গেট {target}, ব্রেক-ইভেন {break-even}, ক্রয়মূল্য {buy}, স্টপ {stop}",
+    "review": "needs-review"
+  },
+  "trade.chart.aria-no-break-even": {
+    "text": "দামের স্তর: টার্গেট {target}, ক্রয়মূল্য {buy}, স্টপ {stop}",
+    "review": "needs-review"
+  },
+  "trade.chart.target": {
+    "text": "টার্গেট {price} · খরচের পরে {profit} ({r}R)",
+    "review": "needs-review"
+  },
+  "trade.chart.target-no-r": {
+    "text": "টার্গেট {price} · খরচের পরে {profit}",
+    "review": "needs-review"
+  },
+  "trade.chart.breakeven": {
+    "text": "ব্রেক-ইভেন {price}",
+    "review": "needs-review"
+  },
+  "trade.chart.buy": {
+    "text": "ক্রয়মূল্য {price}",
+    "review": "needs-review"
+  },
+  "trade.chart.stop": {
+    "text": "স্টপ {price} · খরচের পরে {loss}",
+    "review": "needs-review"
+  },
+  "trade.chart.list-button": {
+    "text": "দামের স্তর তালিকা আকারে",
+    "review": "needs-review"
+  },
   "trade.checks.title": {
     "text": "যাচাইয়ের তালিকা",
     "review": "needs-review"
@@ -657,6 +697,18 @@
   },
   "trade.checks.fail": {
     "text": "ফেল",
+    "review": "needs-review"
+  },
+  "trade.checks.summary-at-target": {
+    "text": "টার্গেটে",
+    "review": "needs-review"
+  },
+  "trade.checks.summary-at-stop": {
+    "text": "স্টপে",
+    "review": "needs-review"
+  },
+  "trade.checks.summary-link": {
+    "text": "আরও বিস্তারিত নিচে দেখুন",
     "review": "needs-review"
   },
   "trade.edge.win-rate": {

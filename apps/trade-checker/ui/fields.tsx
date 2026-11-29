@@ -43,28 +43,41 @@ export interface NumberFieldProps {
   readonly onChange: (text: string) => void;
   readonly disabled?: boolean;
   readonly hint?: string | null;
+  /** Currency symbol shown inside the box before the typed text. Decoration only (aria-hidden). */
+  readonly symbol?: string;
 }
 
 /** A text box for a number. Text, not type="number", so Bengali digits can be typed. */
-export function NumberField({ label, value, error, onChange, disabled, hint }: NumberFieldProps): ReactNode {
+export function NumberField({ label, value, error, onChange, disabled, hint, symbol }: NumberFieldProps): ReactNode {
   return (
     <FieldFrame label={label} error={error} hint={hint}>
-      {({ inputId, invalid, describedBy }) => (
-        <input
-          id={inputId}
-          type="text"
-          inputMode="decimal"
-          autoComplete="off"
-          spellCheck={false}
-          value={value}
-          disabled={disabled}
-          aria-invalid={invalid ? true : undefined}
-          aria-describedby={describedBy}
-          onChange={(event) => {
-            onChange(event.target.value);
-          }}
-        />
-      )}
+      {({ inputId, invalid, describedBy }) => {
+        const input = (
+          <input
+            id={inputId}
+            type="text"
+            inputMode="decimal"
+            autoComplete="off"
+            spellCheck={false}
+            value={value}
+            disabled={disabled}
+            aria-invalid={invalid ? true : undefined}
+            aria-describedby={describedBy}
+            onChange={(event) => {
+              onChange(event.target.value);
+            }}
+          />
+        );
+        if (symbol === undefined) return input;
+        return (
+          <span className="trade-field-box">
+            <span className="trade-field-symbol" aria-hidden="true">
+              {symbol}
+            </span>
+            {input}
+          </span>
+        );
+      }}
     </FieldFrame>
   );
 }

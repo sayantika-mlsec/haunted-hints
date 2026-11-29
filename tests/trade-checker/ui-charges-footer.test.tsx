@@ -14,19 +14,14 @@ afterEach(() => {
 const text = (key: string): string => translate(STATIC_CATALOGUES, key, "en");
 
 describe("Trade_UI charges button and footer", () => {
-  it("opens the charges tables from a button that is closed on load", () => {
+  // Changed in task 11.17: the "Show every charge" button and its closed block are gone. Both full charge tables are
+  // always in the Charges section, with no button and no hidden block around them.
+  it("shows both full charge tables at all times, with no button to open them", () => {
     render(<TradeApp applyTitle={vi.fn()} />);
-    const button = Array.from(document.querySelectorAll("button")).find(
-      (b) => b.textContent === text("trade.details.show-charges"),
-    );
-    expect(button).toBeDefined();
-    const block = document.getElementById(button?.getAttribute("aria-controls") ?? "");
-    expect(button?.getAttribute("aria-expanded")).toBe("false");
-    expect(block?.hidden).toBe(true);
-    expect(block?.querySelectorAll("table.trade-charges")).toHaveLength(2);
-    if (button !== undefined) fireEvent.click(button);
-    expect(button?.getAttribute("aria-expanded")).toBe("true");
-    expect(block?.hidden).toBe(false);
+    const tables = document.querySelectorAll(".trade-charges-section table.trade-charges");
+    expect(tables).toHaveLength(2);
+    for (const table of Array.from(tables)) expect(table.closest("[hidden]")).toBeNull();
+    expect(document.body.textContent).not.toContain("Show every charge");
   });
 
   it("shows the sources and the date from the rate data, and the not-advice line", () => {

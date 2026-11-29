@@ -13,6 +13,10 @@ export interface PriceLadderProps {
   readonly currencySymbol: string;
   readonly fmt: Formatter;
   readonly t: (key: string) => string;
+  /** false leaves out the own title (the Price_Chart title names the list instead). Default true. */
+  readonly heading?: boolean;
+  /** The id of the element that names the list while heading is false. */
+  readonly labelledBy?: string;
 }
 
 interface Rung {
@@ -27,7 +31,7 @@ interface Rung {
  * The target, break-even, buy and stop prices from highest to lowest, with the result after costs.
  * Every number comes from the existing result and goes through fmt. A hidden value shows no currency symbol.
  */
-export function PriceLadder({ position, breakEven, buyPrice, target, stop, currencySymbol, fmt, t }: PriceLadderProps): ReactNode {
+export function PriceLadder({ position, breakEven, buyPrice, target, stop, currencySymbol, fmt, t, heading = true, labelledBy }: PriceLadderProps): ReactNode {
   const rungs: Rung[] = [
     { id: "target", price: target, resultKey: "trade.ladder.profit", resultValue: position.netTargetProfit },
     { id: "buy", price: buyPrice },
@@ -40,8 +44,8 @@ export function PriceLadder({ position, breakEven, buyPrice, target, stop, curre
   rungs.sort((a, b) => b.price - a.price);
   return (
     <section className="trade-ladder">
-      <h2 className="trade-ladder-title">{t("trade.ladder.title")}</h2>
-      <ol className="trade-ladder-list">
+      {heading ? <h2 className="trade-ladder-title">{t("trade.ladder.title")}</h2> : null}
+      <ol className="trade-ladder-list" aria-labelledby={heading ? undefined : labelledBy}>
         {rungs.map((rung) => (
           <li key={rung.id} className={`trade-ladder-rung trade-ladder-${rung.id}`}>
             <span className="trade-ladder-name">{t(`trade.ladder.${rung.id}`)}</span>{" "}

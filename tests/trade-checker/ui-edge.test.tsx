@@ -40,7 +40,9 @@ function setFixture(): void {
 }
 
 const pageText = (): string => document.body.textContent ?? "";
-const tombstones = (): number => document.querySelectorAll("ul.trade-tombstones > li").length;
+// The stones in document order: the Verdict_Card (only while a warning fired) and then the list items.
+const tombstones = (): number =>
+  document.querySelectorAll(".trade-verdict-card.trade-tombstone, ul.trade-tombstones > li").length;
 
 describe("Trade_UI edge panel", () => {
   it("shows the prompt and no value while the win rate is empty", () => {

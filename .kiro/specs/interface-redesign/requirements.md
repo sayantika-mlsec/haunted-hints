@@ -421,7 +421,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Check_Tab Stage SHALL show the instrument chips of Requirement 22 criterion 6 where the India market is chosen, and SHALL show "Delivery (CNC)" and "Zerodha" as plain footer text and not as chips.
+1. THE Check_Tab Stage SHALL show the instrument chips of Requirement 22 criterion 6 where the India market is chosen, and SHALL show "Delivery (CNC)" and "Zerodha" as plain footer text and not as chips. Changed in group 11: both also show as pills in the chip row (Requirement 135).
 2. THE Check_Tab Stage SHALL show the existing inputs Account size, Buy price, Stop-loss, Target and Risk per trade, each with the control that exists for it today, per Requirement 12.
 3. THE Check_Tab Stage SHALL show under Stop-loss a hint with the percentage below the buy price, and under Target a hint with the reward in R above the buy price, each computed by the Trade_Logic.
 4. THE Check_Tab Stage SHALL show the buttons "Warning limits (N)" and "Assumptions (M)", with N and M taken from the data, both closed on load.
@@ -1147,7 +1147,7 @@ The findings of this part come from reading the code at a laptop width of 1440px
 2. THE price ladder SHALL use the same column template on every rung.
 3. THE price column and THE result column SHALL be right-aligned and SHALL use tabular digits. In the narrow layout (criterion 9), WHEN the result sits on its own line, THE result SHALL instead be left-aligned and SHALL start at the same left edge as the rung name, with no padding or margin offset; THE price SHALL stay right-aligned. The wide layout is unchanged.
 4. THE price ladder SHALL add no glyph.
-5. THE price ladder SHALL keep every number, the rung order and every text unchanged.
+5. THE price ladder SHALL keep every number, the rung order and every text unchanged. Changed in group 11: the ladder list moves behind a Details button under the Price_Chart (Requirement 138), and criterion 7 (ladder above the Checks list) is overridden by Requirement 139.
 6. THE test suite SHALL check in the CSS text that each rung sets the shared column template, the right alignment and tabular digits.
 7. THE Check_Tab Card SHALL place the price ladder above the Checks list, each using the full Card width, one under the other. This replaces the earlier side-by-side placement of the ladder next to the Checks list (Requirement 26). The DOM order stays the same, and the placement SHALL use no `order` and no `-reverse`.
 8. THE ladder columns SHALL have no fixed track widths. The columns SHALL be sized by content and shared by all rungs (for example by CSS subgrid), so that they line up on every rung and grow to fit large values.
@@ -1261,7 +1261,7 @@ The findings of this part come from reading the code at a laptop width of 1440px
 1. WHEN the viewport is 360px wide, in English, THE Trade tab bar SHALL show the three tabs "Check", "Learn" and "Simulate streaks" on one line, so that the bar is shorter. THE change SHALL reduce the side padding and the gaps first, and SHALL reduce the font size only if the tabs still do not fit.
 2. THE tab text SHALL stay at least 14px, and each tab SHALL stay at least 44px tall.
 3. WHEN the viewport is 360px wide, in Bengali, THE Trade tab bar SHALL also be checked. IF the Bengali labels cannot fit on one line within the limits of criterion 2, THEN THE labels MAY wrap onto more lines with every tab inside the bar (the Requirement 79 rule stays), and THE report SHALL say so.
-4. THE unselected Trade tab SHALL look like a separate button, with a visible outline and a background taken from theme colours (`--hh-*` tokens), following the Physics progress steps (`.hh-physics-steps__item`) where that fits. THE selected tab SHALL stay filled orange and SHALL look clearly different from the unselected tabs. Changed in group 10: Requirement 90 sets the selected-tab weight to 600 (it was bold) and the bar radius to 0.875rem. THE change SHALL add no numbers, arrows or ticks and SHALL change no label.
+4. Changed in group 11: the unselected tab has no border and a transparent background (Requirement 134). THE unselected Trade tab SHALL look like a separate button, with a visible outline and a background taken from theme colours (`--hh-*` tokens), following the Physics progress steps (`.hh-physics-steps__item`) where that fits. THE selected tab SHALL stay filled orange and SHALL look clearly different from the unselected tabs. Changed in group 10: Requirement 90 sets the selected-tab weight to 600 (it was bold) and the bar radius to 0.875rem. THE change SHALL add no numbers, arrows or ticks and SHALL change no label.
 5. THE change SHALL touch only `apps/trade-checker/ui/trade-checker.css`, SHALL add new tests, and SHALL change no existing test, no Catalogue entry and no Catalogue text. IF an existing test must change, THEN THE Implementer SHALL stop and report it (Requirement 2 criterion 1). Changed in group 9: Requirement 82 adds width rules to `.trade-tabs` in the same file. This criterion still holds for that change.
 6. THE test suite SHALL add CSS-text tests that check: a font size of at least 14px and a `min-height` of at least 44px on the tabs at 360px; a border and a background written as `var(--hh-...)` on the unselected tab; the selected tab rule kept; no `order` and no `-reverse`; and no colour literal in the new rules.
 7. THE hand check SHALL confirm at 360px, in English and in Bengali, the one-line bar (or, for Bengali, the wrap inside the bar) and the button look. This is not verifiable without running the app.
@@ -1272,7 +1272,7 @@ The findings of this part come from reading the code at a laptop width of 1440px
 
 #### Acceptance Criteria
 
-1. THE "Not investment advice" line of the Check_Tab footer (`.trade-footer-line`) and of the Simulate_Tab footer (`.trade-sim-footer-line`) in `apps/trade-checker/ui/trade-checker.css` SHALL, at every viewport width, follow the other footer lines with the same gap as the gap between those other lines. WHEN the line wraps, THE line SHALL start at the left edge.
+1. THE "Not investment advice" line of the Check_Tab footer (`.trade-footer-line`) and of the Simulate_Tab footer (`.trade-sim-footer-line`) in `apps/trade-checker/ui/trade-checker.css` SHALL, at every viewport width, follow the other footer lines with the same gap as the gap between those other lines. WHEN the line wraps, THE line SHALL start at the left edge. Changed in group 11: at 1440px "Not investment advice" sits at the right end of the first footer line (Requirement 142).
 2. THE right-push rule (`margin-inline-start: auto` on `p:last-child` of the footer line) and the `max-width: 40rem` reset that undoes it SHALL be removed from `apps/trade-checker/ui/trade-checker.css`. THE existing flex gap SHALL space the lines.
 3. THE Bengali text of `trade.tabs.simulate` SHALL change from "টানা লোকসানের সিমুলেশন" to "টানা লোকসান". THE entry SHALL stay a Needs_Review_Entry with the review flag "needs-review". THE text of `trade.app.section.simulator` SHALL stay "টানা লোকসানের সিমুলেশন". THE change SHALL alter the text of `trade.tabs.simulate` only and no other key, flag or file.
 4. IF `trade.tabs.simulate` is used anywhere other than as the tab text, THEN THE Implementer SHALL stop part (b) of task 9.55 and report where.
@@ -1717,7 +1717,7 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 3. THE verdict line (the existing `.trade-verdict` paragraph, kept above the card) SHALL be 0.8125rem, uppercase, letter-spaced 0.4px, in the warm text token. IN the card, THE explanation text SHALL be the card headline, in the heading font at 1.375rem, weight 600 and line height 1.25, in `#d8cde6`, and THE warning name and the main marker SHALL be 0.9375rem with line height 1.5. THE explanation, the name and the main marker SHALL keep their DOM order (explanation, then name, then the main marker), because CSS `order` is banned in Trade_UI stylesheets and the explanation is an unwrapped text node.
 4. THE card SHALL show only the existing explanation, warning name and main marker, THE verdict line SHALL stay above it, and THE Group_10 work SHALL add no sentence and no advice wording.
 5. THE other tombstones SHALL stay in the same list below the card, in the existing grid. BECAUSE the card spans every column, THE lone last tombstone SHALL still be centred at one column width, counted from the tombstones after the card. Hand-worked: with a Card row of 600px and a 16px gap, two columns give (600 - 16) / 2 = 292px, so the card plus one stone leaves that stone alone, 292px wide, at left (600 - 292) / 2 = 154px. Three columns give (600 - 32) / 3 = 189.33px, so the card plus one stone leaves that stone alone, centred at left (600 - 189.33) / 2 = 205.33px. A list of N tombstones (card included) has a lone last stone in two columns when N is even, and in three columns when N = 3k + 2. The existing rules centre for odd N and for N = 3k + 1, which is wrong once the card spans the row, so the CSS SHALL add rules for the new counts and cancel the old ones for this list. THE rules SHALL use no `order`, no `-reverse` and no span in a `grid-column` value.
-6. THE card background SHALL stay flat, and THE Group_10 work SHALL use no gradient on it (user decision).
+6. THE card background SHALL stay flat, and THE Group_10 work SHALL use no gradient on it (user decision). Changed in group 11: the Verdict_Card uses the mockup gradient, and its stone has RIP_Shapes (Requirements 136 and 140); criterion 2 "no letters" is overridden for the stone.
 7. THE test suite SHALL read the CSS text and the markup and check the values and that no sentence was added, and SHALL check with jsdom `matches()` on lists of 1 to 7 tombstones which stone each lone-last rule selects.
 
 ### Requirement 111: Tiles
@@ -1741,7 +1741,7 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 
 1. THE checks panel SHALL have the panel token, a 1px panel border, a radius of 1rem, a padding of 1.125rem and a gap of 0.625rem.
 2. THE panel title SHALL be 0.8125rem in the muted token, and EACH row SHALL be 0.875rem with tabular digits in the value column.
-3. EACH row SHALL keep the words Pass and Fail, the pass and fail shapes and the mark colours of Requirement 74 criteria 4 and 10.
+3. EACH row SHALL keep the words Pass and Fail, the pass and fail shapes and the mark colours of Requirement 74 criteria 4 and 10. Changed in group 11: the words become visually hidden text and the row is two columns with a glyph before the name (Requirement 139).
 4. THE Show every charge button SHALL sit at the bottom of the panel, 44px tall, with the style of Requirement 109 criterion 3.
 5. THE rows SHALL keep their three columns on one line at every width, as Requirement 74 criterion 9 states.
 6. THE test suite SHALL read the CSS text and check the values.
@@ -1822,7 +1822,7 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 
 #### Acceptance Criteria
 
-1. THE user decided not to build the price level chart, and THE Group_10 work SHALL build and test nothing from this requirement.
+1. THE user decided not to build the price level chart, and THE Group_10 work SHALL build and test nothing from this requirement. Changed in group 11: the chart is built (Requirement 138); the Q8 decision and tasks 10.48 and 10.49 are overridden.
 2. THE current price ladder of Requirement 73 and its tests SHALL stay as they are.
 
 ### Requirement 119: Test handling for group 10
@@ -2047,3 +2047,345 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 6. THE test suite SHALL add a CSS-text test that checks the card layout rule (display, columns or flex direction, and the placement of the drawing) and the parent layout rules its result depends on (the media or container query, the card container and the grid or flex rule that places the drawing), not only the drawing's own rule, with a hand-worked example in a comment.
 7. THE binding rules of Requirement 127 criterion 9 SHALL apply to this task.
 8. THE hand check SHALL confirm at 1440px and at 400px, in English and in Bengali, that the drawing sits left of the headline, warning name and main marker at 1440px and that the card is unchanged at 400px. This check is for the user, because jsdom has no layout and the test of criterion 6 reads CSS text only.
+
+### Group 11 introduction note: the Check tab matches the mockup at 1440px
+
+Group 11 (Requirements 132 to 145) makes the Trade checker Check tab at a window width of 1440px look like `design-ref/trade-check.html` and `design-ref/trade-check.png` (1440 by 1080): same layout, order, sizes, spacing, colours, shapes and controls, except where this note or a requirement says otherwise. Group 11 runs after group 10 and changes layout, look and markup only. It builds the price level chart and every control the mockup shows, using numbers the app already calculates.
+
+**Evidence limit.** The criteria come from reading the mockup HTML (header, inputs panel, verdict card, tiles, Price levels chart, Checks list, footer), the mockup PNG, and the current `apps/trade-checker/ui` sources and `trade-checker.css`. The running app was not compared pixel by pixel, so each look criterion carries a CSS-text or markup test and a hand check item.
+
+**Terms.**
+- **Mockup_Check**: the Check tab at 1440px as `trade-check.html` draws it.
+- **Verdict_Card**: the full-width card at the top of the Card column that holds the stone drawing, the eyebrow line, the headline and the body line of the main warning.
+- **Price_Chart**: the inline SVG "Price levels" chart of Requirement 138.
+- **Checks_Panel**: the "Checks" panel of Requirement 139.
+- **Stone_Area**: the grid of warning stones under the Price_Chart and the Checks_Panel (Requirement 141).
+- **Haunted_Stone**: a gravestone drawn as in Requirement 140.
+- **RIP_Shapes**: the letters R, I, P engraved on a Haunted_Stone, drawn as paths and never as a text element.
+- **Mockup_Area**: everything the mockup shows, from the Header to the first footer line.
+- **More_Inputs_Block**: the new Details block of Requirement 135 that holds the inputs the mockup does not show.
+
+**Settled decisions.**
+- The app's example numbers are kept. Where the mockup shows other numbers (28 shares, 75%, ₹7,508, ₹80.36 and so on), the app's numbers show.
+- The app's current sentences are kept. The mockup sentences "Check one trade before you place it", "Widen the stop or lower the risk to shrink the position." and similar are NOT copied, because they read as advice.
+- No calculation changes. No file under `apps/trade-checker/src` changes. No logic test, key-coverage test, accessible-name test or Protected_File changes.
+- The control border stays `#706390` (Requirement 5 criterion 6, Requirement 85). The mockup's `#3a2f52` control border gives under 3 to 1, so contrast wins over the mockup for that one value.
+- The bottom scenery (Scene_Strip, bats, moon, cobwebs) does not change.
+- The Learn tab and the Simulate tab keep their layout from groups 9 and 10, except that the small Simulate stones get the Haunted_Stone look (Requirement 140).
+
+**Items that group 11 overrides (each also carries a "Changed in group 11" note at the earlier requirement where the text is short enough to note).**
+1. Requirement 118 and the group 10 decision "The user decided to skip the price level chart" (Q8, tasks 10.48 and 10.49 closed with no change): the chart is built (Requirement 138).
+2. Requirement 73 criterion 7 and Requirements 73, 124: the ladder no longer sits above the Checks list in three tracks. The Price_Chart sits left and the Checks_Panel right (wrapping below 1440px). The old ladder list stays behind a Details button as the text form of the chart.
+3. Requirement 74 criteria 1 and 9, Requirement 112 criterion 3, Requirement 125 and the group 10 decision "The words Pass and Fail stay": a check row is two columns with a glyph before the name. The words Pass and Fail stay in the document for screen readers and leave the visible text.
+4. Requirement 110 criteria 1, 2 and 6 and the group 10 decision that the verdict card has no gradient: the Verdict_Card background is the mockup's 135 degree gradient, and the stone has RIP_Shapes. Requirement 110 criteria 3 to 5 are replaced by Requirement 136 and Requirement 141.
+5. Requirement 24 criteria 2 and 3, Requirement 62, Requirement 72 and Requirement 110 criterion 5: the main warning is the Verdict_Card, and the other fired warnings are Haunted_Stones in the Stone_Area under the chart and the checks. The grid rules of Requirement 72 apply to the Stone_Area.
+6. Requirement 60 criterion 1 (the dagger glyph): the dagger is removed and the RIP_Shapes replace it.
+7. Requirement 4 criterion 8, Requirement 46 criterion 7 and Requirement 110 criterion 2 (flat colour, no letters): they stay for the scenery. They do not apply to the Haunted_Stone art, which may use gradients and engraved letter shapes.
+8. Requirement 23 criterion 1 and Requirement 109 criterion 1: "Delivery (CNC)" and "Zerodha" show as pills in the chip row, not only as footer text. They stay in the footer too.
+9. Requirement 80 criterion 4, Requirement 90 criterion 3 and the group 10 decision "Unselected tabs stay outlined": unselected tabs have no border and a transparent background.
+10. Requirement 81 criterion 1, Requirement 113 criterion 2 and Requirement 79 criterion 5: "Not investment advice" sits at the right end of the first footer line (space between) at 1440px. When the line wraps it starts at the left edge.
+11. Requirements 57, 59 and 71 (placement of the Results, Charges, Break-even and Edge sections and of the long statements): they move below the first footer line (Requirement 142).
+12. Requirement 12 and Requirement 23 criterion 2 (stop and target sliders and the Risk number box in the main panel) and Requirement 108 criterion 3: the Stage shows one Risk per trade slider. The stop slider, target slider, Risk number box, shares override, example reset and other settings move into the More_Inputs_Block.
+13. Requirement 26 criterion 1 (the price-level ladder as the way to show the rungs): the rungs show in the Price_Chart. The list stays behind a Details button.
+14. Requirement 69 and Requirement 119: group 11 adds Requirement 145 for test handling.
+
+**Group 11 difference table (Check tab, 1440px).** Action: change = change in place; build = new piece; move = move behind a Details button; below = place below the Mockup_Area; keep = already matches, covered by a test.
+
+| # | Element | Mockup value | Current value | Action |
+|---|---|---|---|---|
+| 1 | Page background | radial ellipse at 70% 10%, `#221a35` to `#120e1c` at 60% | same (Requirement 86) | keep |
+| 2 | Page padding | 24px 32px 290px, column max 1376px, gap 20px | same (Requirement 87) | keep |
+| 3 | Header row | one row, space between, gap 16px, wraps | same (Requirement 89) | keep |
+| 4 | Logo and title | pumpkin 36px, Space Grotesk 700 22px "Haunted Hints · Trade checker" | pumpkin 36px, title from key `trade.app.title` | keep, verify text |
+| 5 | Subtitle | 13px `#b6a9cc`, one line | 13px muted, keyed `trade.subtitle.check` | keep (text stays, not copied) |
+| 6 | Moon | 88px square, `#57516a`, tilt 20 degrees left, between title and tabs | same | keep |
+| 7 | Tab bar | padding 4px, radius 14px, bg `#1c1530`, border 1px `#2f2547`, gap 4px | same, fit-content width | keep |
+| 8 | Selected tab | fill `#ff9a3c`, text `#1a1208`, 600 15px, radius 10px, min-height 44px, padding 0 22px, no border | same | keep |
+| 9 | Unselected tab | no border, transparent bg, `#cfc4e2`, 500 15px | 1px border and a token background (outlined) | change: remove border and background |
+| 10 | Market buttons | gap 6px; selected border 1px `#ff9a3c`, bg rgba(255,154,60,.15), text `#ffd0a0`, 600 14px; unselected border 1px, transparent, `#cfc4e2`, 500 | same, plus a "✓ " mark in the selected button | keep (the mark stays for Requirement 5 criterion 7) |
+| 11 | Language buttons | same style as market buttons; gap 16px between the two groups | same | keep |
+| 12 | Inputs panel | flex 1 1 380px, radius 20px, bg `#1c1530`, border 1px `#2f2547`, padding 24px, gap 18px | same shell; contents differ (rows 13 to 25) | keep shell |
+| 13 | Panel heading and example label | none | fieldset legend and "example" label above the fields | move into More_Inputs_Block; legend kept as a visually hidden legend |
+| 14 | Chip row | pills "ETF", "Delivery (CNC)", "Zerodha": padding 8px 12px, radius 999px, bg `#2a2140`, 13px, gap 8px | Stock and ETF as outlined buttons under India only; "Delivery (CNC)" and "Zerodha" only in the footer | change: pill style; build: the two extra pills in the row; Stock and ETF stay selectable (selected pill has 1px `#ff9a3c` border and the existing mark) |
+| 15 | Chip row under US | not shown (India example) | none | keep: no instrument pills under US; show "Generic commission-free broker" pill only if that key exists, else none |
+| 16 | Field rows | label 14px `#cfc4e2` left, box right: 130px wide, min-height 44px, padding 0 12px, radius 10px, border 1px, bg `#120e1c`, text `#ece6f5` 600 16px right-aligned, tabular | group 10 field rows (Requirement 108) | keep, verify |
+| 17 | Currency symbol in the box | "₹10,000" shows inside the box | number only | build: an aria-hidden symbol before the text inside the box frame; typed text, parsing and the value passed on stay unchanged |
+| 18 | Rows shown | Account size, Buy price, Stop-loss, Target (four) | six rows plus two sliders | change: Account, Buy price, Stop-loss, Target stay; Shares override and the Risk number box move |
+| 19 | Stop and Target hints | 12px `#8f83a8` under the box ("1.07% below buy", "3.0R above buy") | same | keep |
+| 20 | Risk row | label 14px `#cfc4e2` and value "1.0%" 600 tabular on one line; range slider 0.25 to 3, step 0.25, accent `#ff9a3c`, full width, gap 8px | Risk number box | build: slider on the same Risk value; the box moves to More_Inputs_Block |
+| 21 | Stop slider, Target slider | not shown | two live sliders in the main panel | move into More_Inputs_Block |
+| 22 | Shares override, settings, example reset | not shown | in the main panel | move into More_Inputs_Block |
+| 23 | More_Inputs_Block button | not shown | none | build: a Details button of the same style as the two bottom buttons, closed on load, placed above them |
+| 24 | Bottom buttons | "⚙ Warning limits (5) ▸" and "ⓘ Assumptions (3) ▸": min-height 44px, left-aligned, padding 0 14px, radius 10px, border 1px, transparent, `#cfc4e2` 500 14px, gap 8px, pinned to the panel bottom | Warning limits button inside the fieldset; Assumptions button below; decorative glyphs from group 10 | change: both last in the panel, in this order; glyphs stay aria-hidden |
+| 25 | Assumptions block | not shown (closed) | scroll box under the button | keep, closed on load |
+| 26 | Verdict card box | flex column in the right column; radius 20px; bg linear-gradient(135deg, `#2b1a10`, `#1c1530`); border 1px `#6b3a14`; padding 24px; gap 20px; align center | first tombstone, flat `#2b1a10` | change: gradient |
+| 27 | Verdict stone | 64 by 76px, left of the text, grey with "RIP" as a text element | 64 by 76px, grey, no letters | change: Haunted_Stone with RIP_Shapes |
+| 28 | Verdict eyebrow | 13px `#ffb066`, uppercase, letter-spacing .4px, "N warning · M checks passed" | `.trade-verdict` paragraph above the card, same style | move into the card, above the headline; text stays from key `trade.verdict.line` |
+| 29 | Verdict headline | Space Grotesk 600 26px, line-height 1.25, one sentence with the number and the limit | the same sentence at 22px | change: 26px |
+| 30 | Verdict body | 15px `#d8cde6`, line-height 1.5 | the warning name and the "main" marker | change: name and main marker form the body line; no new sentence, no advice wording |
+| 31 | "Which exit" line | not shown | `.trade-warning-exits` under the stones | below: first statement in the footer statements |
+| 32 | Tiles grid | auto-fit, min 170px, gap 12px | same | keep |
+| 33 | Tile box | radius 16px, bg `#1c1530`, border 1px `#2f2547`, padding 16px | same | keep |
+| 34 | Tile text | label 13px `#b6a9cc` normal case; figure Space Grotesk 600 30px tabular; note 13px `#8f83a8` | same (Requirements 111 and 128) | keep |
+| 35 | Price levels panel | flex 1 1 300px, radius 16px, bg `#0b0813`, border 1px `#2a2140`, padding 18px; title 13px `#b6a9cc`, 8px below | ladder list in a plain section | build: Price_Chart |
+| 36 | Price chart drawing | SVG viewBox 360 by 220; bar x 60, width 40, y 20 to 186, rx 6, `#1c1530`; green part rgba(126,224,181,.18) above the buy line; red part rgba(255,107,91,.2) from the buy line to the stop; lines from x 50 to x 350: target `#7ee0b5` 2px, break-even `#ffc861` 1.5px dashed 5 4, buy `#ece6f5` 2px, stop `#ff6b5b` 2px; labels at x 112, 14px Inter, same colours (stop label `#ff8f7a`) | none | build |
+| 37 | Price chart labels | "Target ₹276.76 · +₹223.98 after costs (2.79R)", "Break-even ₹268.76", "Buy ₹268.15", "Stop ₹265.28 · −₹97.46 after costs" | ladder rows with the same facts in a table | build: same facts, the app's numbers |
+| 38 | Ladder list | not shown | three-track ladder list | move behind a Details button "Price levels as a list" in the panel |
+| 39 | Chart and checks placement | side by side, gap 20px, wrap, checks flex 1 1 260px | stacked (ladder above checks) | change: side by side |
+| 40 | Checks panel box | radius 16px, bg `#1c1530`, border 1px `#2f2547`, padding 18px, gap 10px | same box | keep |
+| 41 | Checks title | 13px `#b6a9cc` | same | keep |
+| 42 | Check row | 14px; name left, "value / limit" right tabular; name coloured, glyph "✕" `#ff9a3c` for a failed check and "✓" `#7ee0b5` for a passed one, before the name | three columns: name, value, mark with the words Pass or Fail | change: two columns; glyph before the name; the words stay as visually hidden text |
+| 43 | Failed-check colour | `#ff9a3c` | `--hh-color-wrong` | change to the primary orange `--hh-color-primary` (contrast 4.5 to 1 on `#1c1530` holds) |
+| 44 | Show every charge button | pinned to the panel bottom, 44px, left, padding 0 12px, radius 10px, border 1px, transparent, `#cfc4e2` 500 14px, "▸" | button in the panel | change: pinned bottom, glyph aria-hidden |
+| 45 | Warning stones | not in the mockup (1 warning) | grid in the Card above the tiles | below: Stone_Area under the chart and checks (Requirement 141) |
+| 46 | Stone look | grey stone with RIP text on the verdict card | grey outline with a dagger | change: Haunted_Stone (Requirement 140) |
+| 47 | Footer line 1 | 12px `#8f83a8`, space between, gap 8px, wraps: sources and date left, "Not investment advice" right | lines follow each other, advice line at the start when it wraps | change: space between |
+| 48 | Scope, 1R, assumption and independence statements | not shown | in the footer | below: after the Results, Charges, Break-even and Edge sections |
+| 49 | Results, Charges, Break-even, Edge sections | not shown | Below_Region between the Body and the footer | below: after the first footer line |
+| 50 | Scenery, bats, moon, cobwebs | bottom strip 300px tall, bats above content | same | keep (must not change) |
+| 51 | Page height at 1440 by 1080 | content ends above the strip | n/a | keep |
+
+### Requirement 132: Limits of group 11
+
+**User Story:** As a maintainer, I want group 11 limited to layout, look and markup of the Check tab, so that the maths and the text stay trustworthy.
+
+#### Acceptance Criteria
+
+1. THE Group_11 work SHALL change markup, CSS and UI components in `apps/trade-checker/ui` and, only where Requirement 142 needs it, the way the app fills the Shell slots.
+2. THE Group_11 work SHALL change no calculation, no formula, no rounding and no file under `apps/trade-checker/src`.
+3. THE Group_11 work SHALL build the Price_Chart and every control the mockup shows from numbers that the app already calculates.
+4. THE Group_11 work SHALL change no logic test, no key-coverage test, no accessible-name test and no Protected_File (the scan helpers `scan.ts` and `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, every `tsconfig` file and the Vitest config).
+5. THE Group_11 work SHALL delete no statement and no input that the app has today. WHERE the mockup does not show an item, THE item SHALL move into a Details block or below the Mockup_Area.
+6. THE Group_11 work SHALL keep the app's example numbers where they differ from the mockup's numbers.
+7. THE Group_11 work SHALL add no buy, sell or take-the-trade wording and SHALL copy no mockup sentence that reads as advice.
+8. THE Group_11 work SHALL use no CSS `order` property and no `-reverse` direction, and SHALL use no inline `style` attribute and no colour literal outside the rules that define a Theme_Token or a stone drawing.
+9. THE Group_11 work SHALL add no dependency and SHALL load no external image or font.
+10. THE Group_11 work SHALL leave the bottom scenery unchanged.
+11. THE task list SHALL end each group 11 task with the full test suite passing and the typecheck clean, stated in the task text.
+
+### Requirement 133: The difference table is the source of truth
+
+**User Story:** As a maintainer, I want one table of every visible difference, so that each difference is built or moved on purpose.
+
+#### Acceptance Criteria
+
+1. THE Check_Tab SHALL implement every row of the group 11 difference table whose action is change, build, move or below.
+2. WHERE a table row has the action keep, THE test suite SHALL hold a CSS-text or markup assertion for the row's mockup value, so that the match cannot drift.
+3. THE test suite SHALL add one test file whose cases are named by table row number and mockup element, each with the mockup value in a comment.
+4. WHEN a table value conflicts with a contrast rule of Requirement 5, THE contrast rule SHALL win and the task SHALL state the kept value.
+5. THE hand check SHALL compare `design-ref/trade-check.png` with the running Check tab at 1440px, row by row, in English and in Bengali. This check is for the user, because jsdom has no layout.
+
+### Requirement 134: Header, tabs and toggles match the mockup
+
+**User Story:** As a trade checker user, I want the top row of the mockup, so that the name, the tabs and the switches sit as designed.
+
+#### Acceptance Criteria
+
+1. THE Header SHALL keep the group 10 values of rows 3 to 8, 10 and 11 of the difference table, and the test suite SHALL assert each.
+2. THE unselected tab SHALL have no border, a transparent background, the control text colour, weight 500 and size 15px (0.9375rem), and the same radius and padding as the selected tab.
+3. THE selected tab SHALL keep the primary fill, the button text colour, weight 600 and a shape difference from the unselected tabs.
+4. THE tab height SHALL stay at least 44px and the tab text at least 14px.
+5. THE Check tab Header SHALL keep the "✓ " mark in the selected market and language button as an aria-hidden element.
+6. THE Header SHALL keep its wrapping rules of Requirements 49, 79 and 80 at 360px and 400px, in English and in Bengali.
+7. THE tests `tests/trade-checker/ui-tab-bar-one-line-css.test.ts` and `tests/trade-checker/ui-narrow-tabs-footer-css.test.ts` MAY change only in the assertions that require an outlined unselected tab, as Appearance_Only_Tests under Requirement 145.
+
+### Requirement 135: Inputs panel matches the mockup
+
+**User Story:** As a trade checker user, I want the inputs panel of the mockup, so that I set the four prices and the risk the way the design shows.
+
+#### Acceptance Criteria
+
+1. THE Stage panel SHALL show, in this order: the chip row, the Account size row, the Buy price row, the Stop-loss row with its hint, the Target row with its hint, the Risk per trade row, the More_Inputs_Block button, the "Warning limits (N)" button and the "Assumptions (M)" button, with the last two pinned to the panel bottom.
+2. THE chip row SHALL show pills of the style in row 14 of the difference table. WHILE the profile is an India profile, THE row SHALL show the Stock pill and the ETF pill, each a native `button` with `aria-pressed`, then a "Delivery (CNC)" pill and a "Zerodha" pill as plain elements, all from existing keys.
+3. WHILE the profile is the US profile, THE chip row SHALL show no Stock pill and no ETF pill.
+4. THE selected instrument pill SHALL have a 1px primary border and keep the existing selection mark, so that the state does not show by colour alone.
+5. EACH price row SHALL show the label at the left and a box at the right as in row 16 of the difference table, and SHALL show the currency symbol of the profile before the typed text as an aria-hidden element inside the box frame.
+6. THE typed text, the parsing, the validation, the error texts and the value passed to the analysis SHALL stay unchanged by the symbol.
+7. THE Risk per trade row SHALL show the label, the current Risk value with a percent sign in weight 600, and a native range input from 0.25 to 3 in steps of 0.25 with the primary accent colour.
+8. WHEN the learner moves the Risk slider, THE Stage SHALL write the new value to the same Risk value as the Risk number box in the same render, and WHEN the Risk value is outside 0.25 to 3, THE slider SHALL sit at the nearest end.
+9. THE More_Inputs_Block SHALL be a Details block, closed on load, that holds the Stop slider, the Target slider, the Risk number box, the Shares override row, the settings panel, the example reset button and the example label, with `aria-expanded` and `aria-controls` as Requirement 11 states.
+10. THE fieldset legend SHALL stay in the document as a visually hidden legend.
+11. WHILE a lesson runs, THE More_Inputs_Block button SHALL stay usable, every input in the panel SHALL stay disabled and the Risk slider SHALL be disabled, as Requirement 22 criterion 8 states.
+12. THE Warning limits block and the Assumptions block SHALL stay closed on load and SHALL keep their content, their `aria-controls` and the scroll rule of Requirement 78.
+13. THE panel SHALL keep its radius, background, border, padding and gap of row 12 of the difference table.
+14. THE tests that look for the sliders, the Risk box, the Shares override or the legend in the main panel MAY change as Appearance_Only_Tests under Requirement 145, and every number and value assertion SHALL stay.
+
+### Requirement 136: Verdict_Card matches the mockup
+
+**User Story:** As a trade checker user, I want the verdict first in a card, so that I read the main warning before the numbers.
+
+#### Acceptance Criteria
+
+1. THE Card column SHALL show the Verdict_Card first.
+2. THE Verdict_Card SHALL have a radius of 1.25rem, a 1px border `#6b3a14`, a padding of 1.5rem, a gap of 1.25rem and a background of `linear-gradient(135deg, #2b1a10, #1c1530)`, with items centred on the cross axis.
+3. THE Verdict_Card SHALL show, in this order: the Haunted_Stone drawing at 4rem by 4.75rem, then a text column that holds the eyebrow, the headline and the body line.
+4. THE eyebrow SHALL read "{fired} · {passed}" from the existing key `trade.verdict.line` in 0.8125rem, uppercase, letter-spacing 0.4px, colour `#ffb066`.
+5. THE headline SHALL be the existing text of the main warning (the first fired warning in `WARNING_IDS` order, with the observed value and the threshold) in the heading font, weight 600, 1.625rem and line height 1.25.
+6. THE body line SHALL hold the warning name and the "main" marker, in 0.9375rem, line height 1.5, colour `#d8cde6`.
+7. THE Verdict_Card SHALL add no sentence and no advice wording.
+8. WHEN no warning fired, THE Verdict_Card SHALL show the eyebrow with the count and no stone and no headline, and the Card SHALL show the existing "no warnings" text if the app has one today.
+9. WHEN the window is under 40rem, THE Verdict_Card SHALL stack the stone above the text column with no overflow at 400px.
+10. THE Verdict_Card SHALL be a live region (`role="status"`) as the mockup marks it, and the stone drawing SHALL be aria-hidden.
+11. WHILE the stop is too tight, THE Verdict_Card SHALL show the existing "Stop too tight" verdict and no R figure, as Requirement 33 states.
+12. THE test suite SHALL check each value of this requirement in the CSS text and the DOM order of the Verdict_Card children.
+
+### Requirement 137: Tiles and page rhythm stay as in the mockup
+
+**User Story:** As a trade checker user, I want the four tiles under the verdict, so that I read size, risk, cost and break-even at a glance.
+
+#### Acceptance Criteria
+
+1. THE four tiles SHALL follow the Verdict_Card in the Card column and keep the values of rows 32 to 34 of the difference table.
+2. THE tiles SHALL show the app's numbers and the existing notes, with every value on one line, as Requirement 76 states.
+3. THE Card column SHALL space the Verdict_Card, the tiles, the chart row and the Stone_Area with a gap of 1.25rem.
+4. WHEN the stop is too tight, THE tiles SHALL hide every R figure, as Requirement 33 states.
+5. THE tests `tests/trade-checker/ui-tiles.test.tsx` and `tests/trade-checker/ui-tiles-css.test.ts` SHALL pass unchanged.
+
+### Requirement 138: Price_Chart
+
+**User Story:** As a trade checker user, I want a chart of the four price levels, so that I see where the stop, buy price, break-even and target sit.
+
+#### Acceptance Criteria
+
+1. THE Check_Tab SHALL build the Price_Chart in a panel with the box of row 35 of the difference table (radius 1rem, background `#0b0813`, border 1px `#2a2140`, padding 1.125rem) and a title of 0.8125rem in `#b6a9cc`.
+2. THE Price_Chart SHALL be one inline `<svg>` with viewBox "0 0 360 220", `role="img"`, an accessible name that lists the four levels with their prices, and a width of 100% with automatic height.
+3. THE Price_Chart SHALL draw the bar of row 36 of the difference table: x 60, width 40, from y 20 to y 186, radius 6, fill `#1c1530`, a green part above the buy line and a red part from the buy line to the stop line.
+4. THE Price_Chart SHALL draw four lines from x 50 to x 350: the target line in `#7ee0b5` at 2px, the break-even line in `#ffc861` at 1.5px with the dash "5 4", the buy line in `#ece6f5` at 2px, and the stop line in `#ff6b5b` at 2px.
+5. THE Price_Chart SHALL place the target line at y 20 and the stop line at y 186, and SHALL place the buy line and the break-even line by the linear rule y = 20 + (target − price) ÷ (target − stop) × 166, computed in a pure function in `apps/trade-checker/ui` (not in `src`) with a test that has a hand-worked example in a comment.
+6. WHERE two label positions are closer than 18 units, THE function SHALL move the label (not the line) down by the least amount that keeps each label at least 18 units from the label above, in price order, and SHALL keep every label inside the viewBox.
+7. THE labels SHALL be `<text>` elements at x 112 in 14px Inter, coloured as their lines (the stop label in `#ff8f7a`), and SHALL read: "Target {price} · {profit} after costs ({R}R)", "Break-even {price}", "Buy {price}", "Stop {price} · {loss} after costs", from new keys with English text and Bengali Needs_Review_Entries.
+8. THE prices, the profit after costs, the loss after costs and the R figure SHALL come from the existing analysis (`position.netTargetProfit`, `position.netStopLoss`, the existing reward multiple after costs and the break-even result) and SHALL go through the existing formatter.
+9. WHILE the stop is too tight, THE label of the target line SHALL leave out the R figure.
+10. WHILE any figure of the chart is hidden in learning mode, THE chart SHALL hide its lines, bars and labels, and SHALL show the hidden-answer placeholder, as Requirement 65 does for the histogram.
+11. WHEN the break-even result is not found, THE chart SHALL draw three lines and no break-even line.
+12. WHEN the target is not above the buy price or the stop is not below it, THE chart SHALL not draw and SHALL show no figure.
+13. THE chart SHALL show each level by position, line style and label, and not by colour alone.
+14. THE panel SHALL hold a Details button "Price levels as a list", closed on load, whose block is the existing price ladder list with its numbers unchanged.
+15. THE chart SHALL hold no animation and no `<defs>` gradient.
+16. THE labels SHALL stay readable and unclipped at 400px, in English and in Bengali, by the SVG scaling to the panel width and by labels no longer than the viewBox allows (a long Bengali label SHALL wrap onto a second `<tspan>` line below the first, 16 units lower, with the label spacing of criterion 6 applied to both lines).
+17. THE Requirement 138 text SHALL replace the Requirement 118 text that withdrew the chart.
+18. THE test suite SHALL check the geometry function, each stroke and fill value, the accessible name, the hidden and too-tight cases and the three-line case.
+
+### Requirement 139: Checks_Panel
+
+**User Story:** As a trade checker user, I want the five checks in a panel beside the chart, so that I compare each value to its limit.
+
+#### Acceptance Criteria
+
+1. THE Check_Tab SHALL place the Price_Chart panel and the Checks_Panel side by side in one row with a gap of 1.25rem, the chart panel at flex 1 1 18.75rem and the Checks_Panel at flex 1 1 16.25rem, wrapping below 1440px, with no `order` rule.
+2. THE Checks_Panel SHALL keep the box of row 40 of the difference table and a title of 0.8125rem in `#b6a9cc`.
+3. EACH check row SHALL show a glyph and the name at the left, and the "value / limit" text at the right in tabular digits, at 0.875rem, in two columns.
+4. THE glyph SHALL be a decorative element with `aria-hidden="true"`: a cross for a failed check and a tick for a passed one, so that the state shows by shape.
+5. THE failed row name and glyph SHALL use the primary orange and the passed row name and glyph SHALL use the correct colour, each at 4.5 to 1 or more on `#1c1530`.
+6. THE words Pass and Fail SHALL stay in each row as visually hidden text, and the `textContent` of the row's name and value SHALL stay as today.
+7. THE row names and limits SHALL stay the existing texts (including "Loss at stop, before costs" and "Reward after costs") and the numbers SHALL stay the app's numbers.
+8. THE "Show every charge" button SHALL sit at the bottom of the panel, 44px tall, with the style of row 44 of the difference table, and SHALL open the existing charges tables, closed on load.
+9. THE row SHALL keep each value on one line, and the name MAY wrap onto a second line, at 400px.
+10. WHILE the stop is too tight, THE rows that divide by 1R SHALL hide their R figures, as Requirement 33 states.
+11. THE tests that read the Pass and Fail words visually or the three-column template MAY change as Appearance_Only_Tests under Requirement 145, and the `textContent` and class-string assertions of Requirement 74 criterion 6 SHALL stay.
+
+### Requirement 140: Haunted_Stone drawing
+
+**User Story:** As a trade checker user, I want the warning stones to look like old haunted gravestones, so that a warning is easy to spot and fits the theme.
+
+#### Acceptance Criteria
+
+1. EVERY Haunted_Stone SHALL be a stone with a vertical grey gradient from about `#6e7176` at the top to about `#43464b` at the bottom, a dark edge (about `#2a2c30`, 1px or 2px), deep cracks drawn as dark strokes, moss at the base, a soft green glow behind it, a low static mist at the base and a dark soil base.
+2. A Haunted_Stone SHALL tilt by at most 2 degrees when it is a large stone (the Verdict_Card stone and the stones with text), and by at most 4 degrees when it is a small Simulate stone.
+3. SOME stones (every third stone, and the Verdict_Card stone) SHALL have a chipped corner drawn as a cut in the outline.
+4. EVERY Haunted_Stone SHALL have the RIP_Shapes engraved: the letters R, I and P drawn as paths (a dark engraved fill with a one-unit lighter offset on the lower right), with no `<text>` element and no font.
+5. THE RIP_Shapes SHALL be decorative and SHALL sit in an element with `aria-hidden="true"` that replaces the dagger mark of the warning stone; THE dagger content (`\2020`) SHALL be removed from the Check tab and from the Simulate stones.
+6. THE RIP_Shapes SHALL be centred horizontally on the stone: the horizontal centre of the RIP paths SHALL equal the horizontal centre of the stone art within 0.5 units of the art width, on every stone size.
+7. THE RIP_Shapes SHALL sit in the upper part of the stone, clear of any text: the bottom of the RIP paths SHALL be above 45% of the stone art height, and the stone text SHALL start below the RIP_Shapes.
+8. THE RIP_Shapes SHALL tilt together with the stone, by being a child of the stone element that carries the tilt.
+9. THE stone art SHALL be original SVG data images on CSS backgrounds or empty elements, with no external image, no font file and no animation, and gradients and soft glows MAY be used.
+10. THE glow, the mist, the soil and the moss SHALL be static and SHALL stay in the outer 12% margins and the base of the stone art, painted behind the text.
+11. THE decorative layers SHALL ignore pointer events and SHALL be hidden from assistive technology, and THE stone text SHALL sit in an element above them in stacking order.
+12. THE Haunted_Stone art SHALL work at three sizes: the Verdict_Card stone (4rem by 4.75rem), the warning stones with text (width from the grid column, height from the text), and the small Simulate stone (1.875rem by 2.375rem, Requirement 115 criterion 4), with the RIP_Shapes still readable as three shapes at the smallest size.
+13. THE bottom scenery SHALL NOT change, and THE Requirement 4 criterion 8 and Requirement 46 criterion 7 limits SHALL stay in force for the scenery.
+14. THE test suite SHALL read the stone art and CSS text and check: the gradient stops, the absence of a `<text>` element, the absence of external URLs, the RIP centre and vertical bounds from the path coordinates (with a hand-worked example in a comment), the tilt limits, the `aria-hidden` mark, the removal of the dagger, and `pointer-events: none` on the layers.
+
+### Requirement 141: Stone_Area and stone text
+
+**User Story:** As a trade checker user, I want every fired warning visible as a stone under the chart and the checks, so that I miss none of them.
+
+#### Acceptance Criteria
+
+1. THE Card column SHALL show the Stone_Area after the chart row and the Checks_Panel, and before the footer.
+2. THE Stone_Area SHALL hold, under a small heading from the existing key `trade.app.section.warnings`, one Haunted_Stone for each fired warning after the main warning, in `WARNING_IDS` order, so that every fired warning shows once, the main one in the Verdict_Card.
+3. WHEN only one warning fired or none, THE Stone_Area SHALL show no stone and no empty box, and the heading SHALL stay hidden.
+4. THE Stone_Area SHALL keep the grid rules of Requirement 72 (one, two and three columns by container query, a lone last stone one column wide and centred), without the first-child card rules of Requirement 110.
+5. EACH stone SHALL show, in this order: the RIP_Shapes, the warning text with the observed value and the threshold, the warning name with its shape mark, all from the existing keys.
+6. THE stone text SHALL be white (`#ffffff` or the text token if it is white) and SHALL have a contrast ratio of at least 4.5 to 1 against the lightest colour of the stone behind it (about `#6e7176`, ratio 5.05 to 1).
+7. NOTHING (RIP_Shapes, cracks, moss, glow, mist or soil) SHALL cover the stone text, and the stone height SHALL grow to hold the whole text, so that no text is clipped or overflows.
+8. AT 400px, THE Stone_Area SHALL use one column, SHALL cause no sideways scrolling, and a stone tilted by 2 degrees SHALL not extend outside the Card, by a margin of at least 0.5rem on each side.
+9. THE Stone_Area SHALL be in the document after the Checks_Panel in DOM order, with no `order` rule.
+10. THE stones SHALL keep their state mark and text so that no state shows by colour alone.
+11. THE test suite SHALL check the contrast figure with a hand-worked example in a comment, the stacking order of text over layers, the DOM order, the single-warning case and the 400px one-column rule.
+
+### Requirement 142: Footer and the content below the Mockup_Area
+
+**User Story:** As a trade checker user, I want the footer line of the mockup and the extra detail under it, so that the screen matches the design and no statement is lost.
+
+#### Acceptance Criteria
+
+1. THE first footer line SHALL hold the charge sources and the date checked at the left and "Not investment advice" at the right, in 0.75rem `#8f83a8`, with a gap of 0.5rem, wrapping, with `justify-content: space-between`.
+2. WHEN the first footer line wraps, THE "Not investment advice" text SHALL start at the left edge of the line.
+3. THE Results, Charges, Break-even and Edge check sections SHALL show after the first footer line, in that order, each keeping its heading, content and `aria-labelledby`.
+4. THE scope statement, the 1R definition, the assumption statements, the "which exit" line and the Simulate independence statements SHALL show after those sections, on screen with no button press.
+5. THE Mockup_Area SHALL end with the first footer line, so that at 1440px the area above it matches the mockup.
+6. THE app SHALL fill the Shell footer slot with the first footer line, then the sections of criterion 3, then the statements of criterion 4, and the Shell SHALL render no empty Below_Region on the Check tab.
+7. THE other tabs SHALL keep their group 9 and group 10 footers.
+8. THE tests `tests/trade-checker/ui-footer-no-push-css.test.ts` and the Below_Region cases of `tests/trade-checker/ui-example-a11y.test.tsx` MAY change as Appearance_Only_Tests under Requirement 145, each with the reason stated in the task, and no number or text assertion SHALL change.
+
+### Requirement 143: Bengali, 400px, keyboard and tap targets
+
+**User Story:** As a Bengali-speaking learner on a phone or with a keyboard, I want the new Check tab to work in my language, at a small width and without a mouse.
+
+#### Acceptance Criteria
+
+1. AT 400px, in English and in Bengali, THE Check tab SHALL cause no sideways scrolling, SHALL clip no label and SHALL overlap no element.
+2. EVERY button, tab, pill button, range input, number box and Details button SHALL have a Tap_Target of at least 44px by 44px and at least 8px between adjacent targets.
+3. THE keyboard reading order SHALL follow the DOM order: Header, Stage panel controls, Verdict_Card, tiles, Price_Chart panel, Checks_Panel, Stone_Area, footer, and every control SHALL show the focus ring of at least 3px.
+4. EVERY decorative glyph, stone and chart ornament SHALL be hidden from assistive technology, and the chart SHALL have an accessible name and the list alternative of Requirement 138 criterion 14.
+5. THE heading order SHALL stay sound: one `h1`, then an `h2` for each block (the verdict as a status region, the tiles, the price levels, the checks, the warnings and the footer sections), with the existing keys.
+6. THE Check tab SHALL keep the `lang` attribute and the focus on the language toggle when the language changes.
+7. THE contrast rules of Requirement 5 SHALL hold for every new text and glyph colour.
+8. THE test suite SHALL check the CSS and the markup for criteria 1 to 5, and the hand check SHALL confirm criterion 1 at 400px in both languages. This check is for the user.
+
+### Requirement 144: New text and Bengali entries
+
+**User Story:** As a Bengali-speaking trade checker user, I want every new text in my language, so that nothing ships in one language only.
+
+#### Acceptance Criteria
+
+1. EVERY new user-facing text (the More_Inputs_Block button label, the Price_Chart title, labels and accessible name, the "Price levels as a list" button, the visually hidden legend if it needs a new key) SHALL go through the Trade checker Catalogue as a `trade.*` key.
+2. EACH new English entry SHALL be a plain string, and EACH new Bengali entry SHALL be a Needs_Review_Entry that addresses the reader as আপনি where it addresses the reader.
+3. THE group 11 work SHALL reuse an existing key wherever one carries the same text, and SHALL add no `ui.` key.
+4. THE English and the Bengali version of each key SHALL have the same `{name}` placeholders.
+5. THE group 11 work SHALL write each Bengali edit through the editor tool only, in UTF-8 with no byte-order mark.
+6. THE Bengali text SHALL use Western digits and the symbols ₹ and $ as the existing text does.
+7. THE keys test, the placeholder test and the trade keys test SHALL pass unchanged.
+
+### Requirement 145: Test handling for group 11
+
+**User Story:** As a maintainer, I want one list of the tests that group 11 may change, so that no logic test is weakened.
+
+#### Acceptance Criteria
+
+1. THE Group_11 work MAY change an Appearance_Only_Test (a test that checks layout, appearance, markup structure or DOM order), and THE task SHALL name the test, the assertion and the reason for each change.
+2. THE Group_11 work SHALL NOT change a logic test, a key-coverage test, an accessible-name test or a Protected_File.
+3. IF a logic test, a key-coverage test, an accessible-name test or a Protected_File fails, THEN THE task SHALL stop and report the test and the assertion.
+4. THE following tests MAY change under criterion 1, only in the assertions named: the tab bar border and background assertions (Requirement 134); the tests that look for sliders, the Risk box, the Shares override or the legend in the main panel (Requirement 135); the tombstone grid, tombstone fit and verdict card CSS tests that read the first-child card rules or the old stone colours, drawing or dagger (Requirements 136, 140 and 141); the ladder and checks column tests, the Pass and Fail visible-text assertions and the narrow checks rule tests (Requirements 138 and 139); the footer and Below_Region placement tests (Requirement 142); and the DOM-order test of `tests/trade-checker/ui-example-a11y.test.tsx`.
+5. THE tests that check the numbers on screen, the `textContent` of values and names, the hidden-answer behaviour and the too-tight verdict SHALL pass unchanged.
+6. THE Group_11 work SHALL add a CSS-text or markup test for each requirement of this group, each with a hand-worked example in a comment where a formula, a fit or a contrast figure is checked.
+7. THE hand check SHALL confirm at 1440px and at 400px, in English and in Bengali, the whole Check tab against `design-ref/trade-check.png`. This check is for the user.
+
+**Changed in group 11 (follow-up): six Trade Check changes.** These override the earlier group 11 requirements and the mockup where they differ. They apply in English and in Bengali; each new Bengali entry is a Needs_Review_Entry. No calculation, no file under `apps/trade-checker/src` and no Protected_File changes.
+
+1. Checks panel: the "Show every charge" button is replaced at the bottom of the panel by a compact summary table with the columns "At target" and "At stop" and the rows buy-side total, sell-side total and round-trip total. The table uses only the existing `atTarget` and `atStop` values, the same formatter, currency symbol and hidden-answer handling as ChargesTable, and its own class (not `trade-charges`). Under it, a link "See below for more details" goes to the Charges heading and is at least 44px tall. The two full charge tables are always visible in the Charges section.
+2. Warning stones are thin and tall, about 10rem wide, in a centred wrapping row with equal height per row and two per row at 400px. Stone text is at least 0.875rem and wraps. Soil and moss have a fixed height, and bottom padding keeps the text clear of them. RIP is centred above the text, the tilt is kept and nothing overflows. The Verdict_Card and the Simulate stones do not change.
+3. Price chart labels: the target and break-even labels sit above their lines, and the buy and stop labels sit below them, as in `design-ref/trade-check.png`. No line passes through any label, including a two-line label, and labels never overlap or leave the drawing, including when prices are very close. `price-chart-layout.ts`, the viewBox and the layout test positions may change.
+4. The sentence that says the two cost warnings use different sale prices is 0.8125rem and in the muted colour.
+5. The "Trade figures" heading is hidden visually only and stays available to screen readers.
+6. The first footer line groups the sources, the date checked, the product and the broker at the left, and "Not investment advice" at the right, and wraps on narrow screens.

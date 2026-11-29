@@ -37,8 +37,17 @@ function setFixture(): void {
   edit("trade.setting.india-dp-charge", "0");
 }
 
-const tombstones = (): string[] =>
-  Array.from(document.querySelectorAll("ul.trade-tombstones > li")).map((e) => e.textContent ?? "");
+// The stones in document order: the Verdict_Card (only while a warning fired) and then the list items.
+const stoneElements = (): Element[] =>
+  Array.from(document.querySelectorAll(".trade-verdict-card.trade-tombstone, ul.trade-tombstones > li"));
+// A stone's text is the headline, a space and the body, without the verdict count line. The card is read by
+// position (its text column holds eyebrow, headline, body), so the read works after the classes are removed.
+const stoneText = (el: Element): string => {
+  if (el.tagName === "LI") return el.textContent ?? "";
+  const [, headline, body] = Array.from(el.lastElementChild?.children ?? []);
+  return (headline?.textContent ?? "") + " " + (body?.textContent ?? "");
+};
+const tombstones = (): string[] => stoneElements().map(stoneText);
 const pageText = (): string => document.body.textContent ?? "";
 
 describe("Trade_UI Tombstones and break-even", () => {
@@ -75,11 +84,12 @@ describe("Trade_UI Tombstones and break-even", () => {
       expect(stone).toContain(threshold);
       expect(stone).not.toContain("{");
     }
-    const list = document.querySelector("ul.trade-tombstones") as HTMLElement;
-    for (const li of Array.from(list.children)) {
-      li.removeAttribute("class");
+    // Keep the same elements (the card and the list items), remove their classes, and compare their text.
+    const elements = stoneElements();
+    for (const el of elements) {
+      el.removeAttribute("class");
     }
-    expect(Array.from(list.children).map((li) => li.textContent)).toEqual(stones);
+    expect(elements.map(stoneText)).toEqual(stones);
   });
 
   it("shows only the reward-multiple Tombstone for the Fixture, with its break-even numbers", () => {

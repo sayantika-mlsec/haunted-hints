@@ -8,7 +8,6 @@ import { ChecksList } from "../../apps/trade-checker/ui/checks-list";
 import { createFormatter } from "../../apps/trade-checker/ui/display";
 import { WARNING_IDS } from "../../apps/trade-checker/src/trade-types";
 import type { WarningResult } from "../../apps/trade-checker/src/warnings";
-import { cssBlocks, declarationsOf } from "../helpers/css";
 
 afterEach(() => {
   cleanup();
@@ -70,15 +69,18 @@ describe("Checks list CSS", () => {
   // "Position size 30.00% / 50.00% Pass" lands in tracks 1, 2 and 3 on every row, because each row is a subgrid.
   it("uses one column template for every row, with only the name track flexible", () => {
     const list = rule(".trade-checks-list");
-    expect(list).toMatch(/--hh-checks-columns:\s*minmax\(0,\s*1fr\) max-content max-content\s*;/);
+    // Requirement 139 (group 11): the template is glyph, name, value.
+    expect(list).toMatch(/--hh-checks-columns:\s*auto minmax\(0,\s*1fr\) max-content\s*;/);
     expect(list).toMatch(/grid-template-columns:\s*var\(--hh-checks-columns\)/);
     expect(list).not.toMatch(/\d(rem|px|em|%)/);
     const row = rule(".trade-check");
     expect(row).toMatch(/grid-template-columns:\s*subgrid/);
     expect(row).toMatch(/grid-column:\s*1 \/ -1/);
-    expect(rule(".trade-check > .trade-check-name")).toMatch(/grid-column:\s*1\b/);
-    expect(rule(".trade-check > .trade-check-value")).toMatch(/grid-column:\s*2\b/);
-    expect(rule(".trade-check > .trade-check-mark")).toMatch(/grid-column:\s*3\b/);
+    // Requirement 139: glyph 1, name 2, value 3. The mark span is display: contents, so it has no track.
+    expect(rule(".trade-check > .trade-check-mark > .trade-check-glyph")).toMatch(/grid-column:\s*1\b/);
+    expect(rule(".trade-check > .trade-check-name")).toMatch(/grid-column:\s*2\b/);
+    expect(rule(".trade-check > .trade-check-value")).toMatch(/grid-column:\s*3\b/);
+    expect(rule(".trade-check > .trade-check-mark")).toMatch(/display:\s*contents/);
   });
 
   it("right-aligns the value with tabular digits and keeps it on one line", () => {
@@ -104,43 +106,21 @@ describe("Checks list CSS", () => {
   // on one line at every width, because no rule changes the template or moves the mark to row 2.
   it("has no narrow-width rule or container query that moves the mark", () => {
     const block = css.slice(css.indexOf("--hh-checks-columns"), css.indexOf(".trade-sim-verdict"));
-    // Task 10.57 allows exactly one block: @media (max-width: 40rem) with the four checks rules below.
-    // It is removed from the slice, then no other @media or @container may remain.
-    const narrow = /@media \(max-width: 40rem\)\s*\{(?:[^{}]*\{[^}]*\})*\s*\}/.exec(block);
-    expect(narrow).not.toBeNull();
-    const narrowRules = cssBlocks(narrow?.[0] ?? "").map((b) => ({
-      selector: b.selector,
-      media: b.media,
-      declarations: declarationsOf(b.body),
-    }));
-    expect(narrowRules).toEqual([
-      { selector: ".trade-check", media: "(max-width: 40rem)", declarations: [["row-gap", "calc(var(--hh-space-unit) / 2)"]] },
-      {
-        selector: ".trade-check > .trade-check-name",
-        media: "(max-width: 40rem)",
-        declarations: [["grid-column", "1 / -1"], ["min-width", "0"], ["overflow-wrap", "anywhere"]],
-      },
-      {
-        selector: ".trade-check > .trade-check-value",
-        media: "(max-width: 40rem)",
-        declarations: [["grid-column", "1 / 3"], ["grid-row", "2"], ["text-align", "start"]],
-      },
-      { selector: ".trade-check > .trade-check-mark", media: "(max-width: 40rem)", declarations: [["grid-row", "2"]] },
-    ]);
-    expect(block.replace(narrow?.[0] ?? "", "")).not.toMatch(/@container|@media/);
+    // Requirement 139.9 (group 11): the task 10.57 narrow block is deleted, so no @media or @container remains here.
+    expect(block).not.toMatch(/@container|@media/);
     expect((css.match(/--hh-checks-columns\s*:/g) ?? []).length).toBe(1);
     const mark = rule(".trade-check > .trade-check-mark");
-    expect(mark).toMatch(/grid-row:\s*1\b/);
     expect(mark).not.toMatch(/grid-row:\s*2|grid-column:\s*1 \/ -1|justify-self/);
   });
 
-  it("has exactly three tracks: one 1fr name track and two max-content tracks", () => {
+  it("has exactly three tracks: an auto glyph track, a 1fr name track and a max-content value track", () => {
     const template = /--hh-checks-columns:\s*([^;]*);/.exec(rule(".trade-checks-list"))?.[1]?.trim();
-    expect(template).toBe("minmax(0, 1fr) max-content max-content");
+    expect(template).toBe("auto minmax(0, 1fr) max-content");
   });
 
-  it("colours the mark with the wrong variable for fail and the correct variable for pass", () => {
-    expect(rule(".trade-check-mark.trade-check-fail")).toMatch(/(^|[;\s])color:\s*var\(--hh-color-wrong\)/);
+  it("colours the mark with the primary variable for fail and the correct variable for pass", () => {
+    // Requirement 139.5: a failed row uses the primary orange (was the wrong colour).
+    expect(rule(".trade-check-mark.trade-check-fail")).toMatch(/(^|[;\s])color:\s*var\(--hh-color-primary\)/);
     expect(rule(".trade-check-mark.trade-check-pass")).toMatch(/(^|[;\s])color:\s*var\(--hh-color-correct\)/);
     // The glyph draws with currentColor, so it takes the same variable.
     expect(rule(".trade-check-mark.trade-check-pass > .trade-check-glyph")).toMatch(/currentColor/);

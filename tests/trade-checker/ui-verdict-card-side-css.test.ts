@@ -20,8 +20,10 @@ import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 const css = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const blocks = cssBlocks(css);
 
-const CARD = ".trade-tombstones > .trade-tombstone:first-child";
+// Group 11 (task 11.6): the card is its own element, no longer the first list item.
+const CARD = ".trade-verdict-card";
 const MARK = CARD + " > .trade-tombstone-mark";
+const TEXT = CARD + " > .trade-verdict-text";
 const SIDE = "(min-width: 40rem)";
 
 function rule(selector: string, media: string | null): Map<string, string> {
@@ -57,8 +59,16 @@ describe("Check tombstone beside the headline (Requirement 131)", () => {
     const d = rule(MARK, SIDE);
     expect(d.get("grid-column")).toBe("1");
     expect(d.get("grid-row")).toBe("1 / span 3");
-    expect(d.get("align-self")).toBe("start");
+    // Before: "start". Requirement 136.2 centres the items on the cross axis.
+    expect(d.get("align-self")).toBe("center");
     expect([...d.keys()].sort()).toEqual(["align-self", "grid-column", "grid-row"]);
+  });
+
+  it("the text column spans the same three rows from 40rem, so the card is not taller than its text", () => {
+    const d = rule(TEXT, SIDE);
+    expect(d.get("grid-row")).toBe("1 / span 3");
+    expect([...d.keys()]).toEqual(["grid-row"]);
+    expect(rule(TEXT, null).has("grid-row")).toBe(false);
   });
 
   it("the new rules sit only inside the 40rem block, and the base rules have none of them", () => {
@@ -70,10 +80,11 @@ describe("Check tombstone beside the headline (Requirement 131)", () => {
     }
     expect(rule(MARK, null).has("grid-column")).toBe(false);
     // The tab bar has its own 40rem block, so only the tombstone rules are compared.
-    const sideBlocks = blocks.filter((b) => b.media === SIDE && b.selector.includes("trade-tombstone"));
-    expect(sideBlocks.map((b) => b.selector).sort()).toEqual([CARD, MARK].sort());
-    const otherMedia = blocks.filter((b) => b.media !== null && b.selector.includes("trade-tombstone"));
-    expect(otherMedia.length).toBe(2);
+    // Before: [CARD, MARK] and two blocks, found by the text "trade-tombstone". The card selectors now name the card.
+    const sideBlocks = blocks.filter((b) => b.media === SIDE && b.selector.includes("trade-verdict-card"));
+    expect(sideBlocks.map((b) => b.selector).sort()).toEqual([CARD, MARK, TEXT].sort());
+    const otherMedia = blocks.filter((b) => b.media !== null && b.selector.includes("trade-verdict-card"));
+    expect(otherMedia.length).toBe(3);
   });
 
   it("the parent rules the result depends on are present", () => {
@@ -90,15 +101,15 @@ describe("Check tombstone beside the headline (Requirement 131)", () => {
     expect(mark.get("width")).toBe("4rem");
     expect(mark.get("height")).toBe("4.75rem");
     expect(mark.get("position")).toBe("static");
-    // The list is a grid and the Card is the size container.
-    expect(rule(".trade-tombstones", null).get("display")).toBe("grid");
+    // Changed in task 11.17: the list is a centred wrapping flex row (was a grid), and the Card is the size container.
+    expect(rule(".trade-tombstones", null).get("display")).toBe("flex");
     expect(rule(".hh-shell__card", null).get("container-type")).toBe("inline-size");
     // The Card box counts padding and border inside its width.
     expect(rule(".trade-tombstone", null).get("box-sizing")).toBe("border-box");
   });
 
   it("the block keeps DOM order: no order property and no -reverse direction", () => {
-    const sideText = blocks.filter((b) => b.media === SIDE && b.selector.includes("trade-tombstone")).map((b) => b.selector + "{" + b.body + "}").join("\n");
+    const sideText = blocks.filter((b) => b.media === SIDE && b.selector.includes("trade-verdict-card")).map((b) => b.selector + "{" + b.body + "}").join("\n");
     expect(sideText).not.toMatch(/(^|[;{\s])order\s*:/);
     expect(sideText).not.toMatch(/-reverse/);
   });

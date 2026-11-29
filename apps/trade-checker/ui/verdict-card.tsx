@@ -1,0 +1,78 @@
+import type { ReactNode } from "react";
+import { displayNumber } from "skeleton";
+import { fillTemplate } from "../src/learn/templates";
+import { WARNING_IDS, type WarningId } from "../src/trade-types";
+import type { WarningResult } from "../src/warnings";
+import type { Formatter } from "./display";
+
+export interface VerdictCardProps {
+  readonly warnings: readonly WarningResult[];
+  readonly fmt: Formatter;
+  /** true when the stop is too tight: the warnings that divide by 1R are not shown. */
+  readonly stopTooTight?: boolean;
+  /** true when another tab is showing, so the card takes no room. */
+  readonly tabOff?: boolean;
+  readonly t: (key: string) => string;
+}
+
+/** Warnings whose number is a multiple of 1R or a percent of 1R. */
+const R_FIGURE_WARNINGS: ReadonlySet<WarningId> = new Set<WarningId>(["reward-multiple", "cost-of-risk"]);
+
+export interface ShownWarnings {
+  /** The fired warnings in WARNING_IDS order. The first one is the main warning. */
+  readonly fired: readonly WarningResult[];
+  /** How many warnings are shown at all (fewer than five while the stop is too tight). */
+  readonly shownCount: number;
+}
+
+/** The warnings the verdict counts, split into the fired ones (in WARNING_IDS order) and the count shown. */
+export function shownWarnings(warnings: readonly WarningResult[], stopTooTight: boolean): ShownWarnings {
+  const shown = warnings.filter((warning) => !(stopTooTight && R_FIGURE_WARNINGS.has(warning.id)));
+  const fired = shown
+    .filter((warning) => warning.fired)
+    .sort((a, b) => WARNING_IDS.indexOf(a.id) - WARNING_IDS.indexOf(b.id));
+  return { fired, shownCount: shown.length };
+}
+
+/**
+ * The verdict first: the eyebrow with the counts, then the main warning (the first fired warning in WARNING_IDS order)
+ * as the headline, with its name and the "main" marker as the body. It is a stone only when a warning fired.
+ */
+export function VerdictCard({ warnings, fmt, stopTooTight = false, tabOff = false, t }: VerdictCardProps): ReactNode {
+  const { fired, shownCount } = shownWarnings(warnings, stopTooTight);
+  const main = fired[0];
+  const classes = ["trade-verdict-card"];
+  if (main !== undefined) classes.push("trade-tombstone");
+  if (tabOff) classes.push("trade-tab-off");
+  return (
+    <div className={classes.join(" ")} role="status">
+      {main !== undefined ? <span className="trade-tombstone-mark" aria-hidden="true" /> : null}
+      <div className="trade-verdict-text">
+        <p className="trade-verdict">
+          {fillTemplate(t("trade.verdict.line"), {
+            fired: String(fired.length),
+            passed: String(shownCount - fired.length),
+          })}
+        </p>
+        {main !== undefined ? (
+          <>
+            <p className="trade-verdict-headline">
+              {fillTemplate(t("trade.warning." + main.id), {
+                observed: fmt(main.observed, 2),
+                threshold: displayNumber(main.threshold, 2),
+              })}
+            </p>
+            <p className="trade-verdict-body">
+              <span className="trade-tombstone-name">
+                <span className={"trade-shape trade-shape-" + main.id} aria-hidden="true" />
+                {t("trade.verdict.name." + main.id)}
+              </span>
+              {" "}
+              <strong className="trade-tombstone-main">{t("trade.verdict.main")}</strong>
+            </p>
+          </>
+        ) : null}
+      </div>
+    </div>
+  );
+}

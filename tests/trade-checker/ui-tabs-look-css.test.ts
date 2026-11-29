@@ -32,9 +32,9 @@ describe("Trade tabs (Requirement 90)", () => {
     expect(0.9375 * 16).toBe(15);
   });
 
-  it("keeps the unselected tab outlined, weight 500, radius 0.625rem, 44px tall", () => {
+  it("keeps the unselected tab borderless, weight 500, radius 0.625rem, 44px tall", () => {
     const tab = decls(".trade-tab", null);
-    expect(get(tab, "border")).toBe("var(--hh-border-width) solid var(--hh-color-border)");
+    expect(get(tab, "border")).toBe("0");
     expect(get(tab, "font-weight")).toBe("500");
     expect(get(tab, "border-radius")).toBe("0.625rem");
     expect(get(tab, "min-height")).toBe("44px");

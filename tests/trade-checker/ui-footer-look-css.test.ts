@@ -40,7 +40,8 @@ describe("Trade footer look (Requirement 113)", () => {
         expect(prop).not.toBe("margin-left");
         expect(prop).not.toBe("order");
         expect(val).not.toBe("auto");
-        expect(val).not.toMatch(/space-between|space-around|space-evenly|flex-end|-reverse/);
+        // Changed in task 11.13 (Requirement 142.1): "space-between" is now allowed, because the first Check footer line uses it.
+        expect(val).not.toMatch(/space-around|space-evenly|flex-end|-reverse/);
       }
     }
     expect(text).not.toMatch(/margin-inline-start:\s*auto/);

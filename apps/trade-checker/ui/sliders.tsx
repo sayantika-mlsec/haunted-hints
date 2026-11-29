@@ -107,6 +107,64 @@ function Slider({ label, text, range, disabled, reason, fmt, onMove }: SliderPro
   );
 }
 
+export const RISK_SLIDER_MIN = 0.25;
+export const RISK_SLIDER_MAX = 3;
+export const RISK_SLIDER_STEP = 0.25;
+
+/**
+ * The slider position of a typed Risk text: the parsed number held to 0.25 to 3.
+ * For display only. The typed text in the form is not changed. Unreadable text gives the minimum.
+ */
+export function riskSliderValue(text: string): number {
+  const parsed = parseAnswer(text);
+  if (!parsed.ok || !Number.isFinite(parsed.value)) return RISK_SLIDER_MIN;
+  if (parsed.value < RISK_SLIDER_MIN) return RISK_SLIDER_MIN;
+  if (parsed.value > RISK_SLIDER_MAX) return RISK_SLIDER_MAX;
+  return parsed.value;
+}
+
+export interface RiskSliderProps {
+  readonly label: string;
+  /** The typed Risk text of the form. */
+  readonly text: string;
+  readonly disabled: boolean;
+  /** Called with the new text, which the caller writes to the same field as the Risk number box. */
+  readonly onMove: (text: string) => void;
+}
+
+/**
+ * The Risk per trade row of the Stage: label, the current value with a percent sign, and a range from 0.25 to 3.
+ * The label is a span named by aria-labelledby, so the Risk number box keeps the only label element with that text.
+ */
+export function RiskSlider({ label, text, disabled, onMove }: RiskSliderProps): ReactNode {
+  const id = useId();
+  const labelId = id + "-label";
+  const value = riskSliderValue(text);
+  return (
+    <div className="trade-field trade-slider trade-risk-slider">
+      <span id={labelId} className="trade-slider-label">
+        {label}
+      </span>
+      <input
+        id={id}
+        type="range"
+        min={RISK_SLIDER_MIN}
+        max={RISK_SLIDER_MAX}
+        step={RISK_SLIDER_STEP}
+        value={value}
+        disabled={disabled}
+        aria-labelledby={labelId}
+        onChange={(event) => {
+          onMove(String(Number(event.target.value)));
+        }}
+      />
+      <output htmlFor={id} className="trade-slider-value">
+        {displayNumber(value, 2) + "%"}
+      </output>
+    </div>
+  );
+}
+
 export interface SlidersProps {
   readonly form: FormState;
   readonly dispatch: Dispatch<FormAction>;

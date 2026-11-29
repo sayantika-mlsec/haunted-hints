@@ -55,6 +55,18 @@ export function MarketToggle(props: MarketControlProps): ReactNode {
   );
 }
 
+/** The Stage chip row: the Stock and ETF buttons, then "Delivery (CNC)" and "Zerodha" as plain pills. Rendered only under India. */
+export function InstrumentRow(props: MarketControlProps): ReactNode {
+  if (countryOf(props.profile) !== "india") return null;
+  return (
+    <div className="trade-chip-row">
+      <InstrumentChips {...props} />
+      <span className="trade-pill">{props.t("trade.market-toggle.delivery")}</span>
+      <span className="trade-pill">{props.t("trade.market-toggle.broker")}</span>
+    </div>
+  );
+}
+
 /** The Stock and ETF chips for the input panel. Rendered only under India. "Delivery (CNC)" and "Zerodha" are not chips. */
 export function InstrumentChips(props: MarketControlProps): ReactNode {
   const { profile, t } = props;

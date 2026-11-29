@@ -10,14 +10,16 @@ import { ruleKey } from "../src/rule-errors";
 import { AssumptionsList } from "./assumptions-list";
 import { BreakEvenPanel } from "./break-even-panel";
 import { EdgePanel } from "./edge-panel";
-import { WarningsPanel } from "./warnings-panel";
+import { StoneArea } from "./stone-area";
+import { VerdictCard } from "./verdict-card";
 import { ChargesTable } from "./charges-table";
+import { ChargeSummary } from "./charge-summary";
 import { NotesPanel } from "./notes-panel";
 import { OutputsPanel } from "./outputs-panel";
 import { errorMap } from "./field-errors";
 import { createFormatter } from "./display";
 import { formReducer, initialForm } from "./form-state";
-import { PositionInputs } from "./position-inputs";
+import { MoreInputs, PositionInputs } from "./position-inputs";
 import { toRaw } from "./read-field";
 import { LearnPanel } from "./learn-panel";
 import { analysisKey, createSession, isEnded } from "./session";
@@ -35,7 +37,7 @@ import { PROFILES } from "../fees/types";
 import { MarketToggle, US_PROFILE } from "./market-toggle";
 import { TradeFooter } from "./trade-footer";
 import { Tiles } from "./tiles";
-import { PriceLadder } from "./price-ladder";
+import { PriceChart } from "./price-chart";
 import { ChecksList } from "./checks-list";
 import { Tabs } from "./tabs";
 import type { TabId } from "./tabs";
@@ -61,6 +63,8 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
   const [tab, setTab] = useState<TabId>("check");
   const [assumptionsOpen, setAssumptionsOpen] = useState(false);
   const assumptionsId = useId();
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreId = useId();
   const { engine, catalogues } = session;
   const engineState = useLessonEngine(engine).state;
   const started = learning && !isEnded(engineState);
@@ -117,51 +121,70 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
         cardLabel={t("trade.shell.card-label")}
         stage={
           <>
-            {form.touched ? null : <p className={cardOff(check, "trade-example-label")}>{t("trade.example.label")}</p>}
             <fieldset className={cardOff(check, "trade-form")} disabled={started}>
               <legend>{t("trade.app.section.position")}</legend>
-              <button
-                type="button"
-                className="trade-reset"
-                onClick={() => {
-                  dispatch({ type: "reset" });
-                }}
-              >
-                {t("trade.example.reset")}
-              </button>
               <PositionInputs form={form} dispatch={dispatch} errors={errors} t={t} started={started} stopTooTight={stopTooTight} />
-              <Sliders
-                form={form}
-                dispatch={dispatch}
-                buyPriceInvalid={errors.has("$.buyPrice")}
-                disabled={started}
-                fmt={fmt}
-                t={t}
-              />
-              <SettingsPanel form={form} dispatch={dispatch} errors={errors} t={t} />
-              <Details label={fillTemplate(t("trade.details.warning-limits"), { count: String(WARNING_IDS.length) })}>
-                <ThresholdsPanel form={form} dispatch={dispatch} errors={errors} t={t} />
-              </Details>
             </fieldset>
-            <div className={cardOff(check, "trade-details")}>
+            <div className={cardOff(check, "trade-details trade-more")}>
               <DetailsButton
-                label={fillTemplate(t("trade.details.assumptions"), { count: String(ASSUMPTIONS.length) })}
-                open={assumptionsOpen}
-                controls={assumptionsId}
+                label={t("trade.inputs.more")}
+                open={moreOpen}
+                controls={moreId}
                 onToggle={() => {
-                  setAssumptionsOpen((was) => !was);
+                  setMoreOpen((was) => !was);
                 }}
               />
-              <DetailsBlock id={assumptionsId} open={assumptionsOpen}>
-                <div
-                  className="trade-assumptions-scroll"
-                  tabIndex={0}
-                  role="region"
-                  aria-label={fillTemplate(t("trade.details.assumptions"), { count: String(ASSUMPTIONS.length) })}
-                >
-                  <AssumptionsList t={t} />
-                </div>
+              <DetailsBlock id={moreId} open={moreOpen}>
+                <fieldset className="trade-form-more" disabled={started}>
+                  {form.touched ? null : <p className="trade-example-label">{t("trade.example.label")}</p>}
+                  <button
+                    type="button"
+                    className="trade-reset"
+                    onClick={() => {
+                      dispatch({ type: "reset" });
+                    }}
+                  >
+                    {t("trade.example.reset")}
+                  </button>
+                  <MoreInputs form={form} dispatch={dispatch} errors={errors} t={t} />
+                  <Sliders
+                    form={form}
+                    dispatch={dispatch}
+                    buyPriceInvalid={errors.has("$.buyPrice")}
+                    disabled={started}
+                    fmt={fmt}
+                    t={t}
+                  />
+                  <SettingsPanel form={form} dispatch={dispatch} errors={errors} t={t} />
+                </fieldset>
               </DetailsBlock>
+            </div>
+            <div className={cardOff(check, "trade-stage-actions")}>
+              <Details label={fillTemplate(t("trade.details.warning-limits"), { count: String(WARNING_IDS.length) })}>
+                <fieldset className="trade-form-thresholds" disabled={started}>
+                  <ThresholdsPanel form={form} dispatch={dispatch} errors={errors} t={t} />
+                </fieldset>
+              </Details>
+              <div className="trade-details">
+                <DetailsButton
+                  label={fillTemplate(t("trade.details.assumptions"), { count: String(ASSUMPTIONS.length) })}
+                  open={assumptionsOpen}
+                  controls={assumptionsId}
+                  onToggle={() => {
+                    setAssumptionsOpen((was) => !was);
+                  }}
+                />
+                <DetailsBlock id={assumptionsId} open={assumptionsOpen}>
+                  <div
+                    className="trade-assumptions-scroll"
+                    tabIndex={0}
+                    role="region"
+                    aria-label={fillTemplate(t("trade.details.assumptions"), { count: String(ASSUMPTIONS.length) })}
+                  >
+                    <AssumptionsList t={t} />
+                  </div>
+                </DetailsBlock>
+              </div>
             </div>
             {analysis.kind === "ready" ? (
               <SimStage
@@ -182,6 +205,9 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
         }
         card={
           <>
+            {analysis.kind === "ready" ? (
+              <VerdictCard warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} tabOff={!check} t={t} />
+            ) : null}
             {analysis.kind === "zero-shares" ? (
               <ul className={cardOff(check, "trade-zero-shares")}>
                 {analysis.view.causes.map((cause) => (
@@ -189,12 +215,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 ))}
               </ul>
             ) : null}
-            {analysis.kind === "ready" ? (
-              <section className={cardOff(check, "trade-warnings-section")} aria-labelledby="trade-warnings-title">
-                <h2 id="trade-warnings-title">{t("trade.app.section.warnings")}</h2>
-                <WarningsPanel warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} t={t} />
-              </section>
-            ) : null}
+            {/* Card column order (Requirement 137): Verdict_Card, tiles, price ladder and checks, then the other stones. */}
             {analysis.kind === "ready" ? (
               <div className={cardOff(check, "trade-overview")}>
                 <Tiles
@@ -206,20 +227,41 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                   stopTooTight={stopTooTight}
                   t={t}
                 />
-                <div className="trade-ladder-checks">
-                  <PriceLadder
-                    position={analysis.position}
-                    breakEven={analysis.breakEven}
-                    buyPrice={analysis.trade.buyPrice}
-                    target={analysis.trade.target}
-                    stop={analysis.trade.stop}
-                    currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-                    fmt={fmt}
-                    t={t}
-                  />
-                  <ChecksList warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} t={t} />
-                </div>
               </div>
+            ) : null}
+            {analysis.kind === "ready" ? (
+              <div className={cardOff(check, "trade-chart-row")}>
+                <PriceChart
+                  position={analysis.position}
+                  breakEven={analysis.breakEven}
+                  buyPrice={analysis.trade.buyPrice}
+                  target={analysis.trade.target}
+                  stop={analysis.trade.stop}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  fmt={fmt}
+                  stopTooTight={stopTooTight}
+                  t={t}
+                />
+                <ChecksList
+                  warnings={analysis.warnings}
+                  fmt={fmt}
+                  stopTooTight={stopTooTight}
+                  t={t}
+                  action={
+                    <ChargeSummary
+                      atTarget={analysis.position.atTarget}
+                      atStop={analysis.position.atStop}
+                      currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                      fmt={fmt}
+                      headingId="trade-charges-title"
+                      t={t}
+                    />
+                  }
+                />
+              </div>
+            ) : null}
+            {analysis.kind === "ready" ? (
+              <StoneArea warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} tabOff={!check} t={t} />
             ) : null}
             {analysis.kind === "ready" ? (
               <section
@@ -256,9 +298,12 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
             </div>
           </>
         }
-        below={
-          analysis.kind === "ready" ? (
-            <>
+        footer={
+          <>
+            <TradeFooter profile={footerProfile} shown={check} t={t} />
+            {/* Requirement 142: after the first footer line come the four sections, then the statements. */}
+            {analysis.kind === "ready" ? (
+            <div className={cardOff(check, "trade-footer-sections")}>
               <section className={cardOff(check, "trade-outputs")} aria-labelledby="trade-outputs-title">
                 <h2 id="trade-outputs-title">{t("trade.app.section.outputs")}</h2>
                 <OutputsPanel
@@ -270,23 +315,24 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 />
               </section>
               <section className={cardOff(check, "trade-charges-section")} aria-labelledby="trade-charges-title">
-                <h2 id="trade-charges-title">{t("trade.app.section.charges")}</h2>
-                <Details label={t("trade.details.show-charges")}>
-                  <ChargesTable
-                    captionKey="trade.output.charges-at-target"
-                    side={analysis.position.atTarget}
-                    currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-                    fmt={fmt}
-                    t={t}
-                  />
-                  <ChargesTable
-                    captionKey="trade.output.charges-at-stop"
-                    side={analysis.position.atStop}
-                    currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
-                    fmt={fmt}
-                    t={t}
-                  />
-                </Details>
+                <h2 id="trade-charges-title" tabIndex={-1}>
+                  {t("trade.app.section.charges")}
+                </h2>
+                {/* Task 11.17: both full tables are always shown. The summary link in the Checks panel goes here. */}
+                <ChargesTable
+                  captionKey="trade.output.charges-at-target"
+                  side={analysis.position.atTarget}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  fmt={fmt}
+                  t={t}
+                />
+                <ChargesTable
+                  captionKey="trade.output.charges-at-stop"
+                  side={analysis.position.atStop}
+                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  fmt={fmt}
+                  t={t}
+                />
               </section>
               <section className={cardOff(check, "trade-break-even-section")} aria-labelledby="trade-break-even-title">
                 <h2 id="trade-break-even-title">{t("trade.app.section.break-even")}</h2>
@@ -313,17 +359,13 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                   t={t}
                 />
               </section>
-            </>
-          ) : undefined
-        }
-        footer={
-          <>
-            <TradeFooter
-              profile={footerProfile}
-              shown={check}
-              t={t}
-              statements={analysis.kind === "ready" ? <NotesPanel profile={analysis.trade.profile} t={t} /> : null}
-            />
+            </div>
+            ) : null}
+            {analysis.kind === "ready" ? (
+              <div className={cardOff(check, "trade-footer-statements")}>
+                <NotesPanel profile={analysis.trade.profile} t={t} />
+              </div>
+            ) : null}
             <SimFooter profile={footerProfile} shown={tab === "simulate"} t={t} />
           </>
         }

@@ -2,11 +2,13 @@ import type { Dispatch, ReactNode } from "react";
 import { displayNumber, parseAnswer } from "skeleton";
 import { PROFILES } from "../fees/types";
 import { fillTemplate } from "../src/learn/templates";
+import { CURRENCY_KEY } from "../src/currency";
 import { rewardInR, stopBelowBuyPercent } from "../src/price-hints";
-import { InstrumentChips, US_PROFILE } from "./market-toggle";
+import { InstrumentRow, US_PROFILE } from "./market-toggle";
 import { errorText } from "./field-errors";
 import type { ErrorMap } from "./field-errors";
 import { NumberField } from "./fields";
+import { RiskSlider } from "./sliders";
 import type { FormAction, FormState, TextField } from "./form-state";
 
 export interface PositionInputsProps {
@@ -26,14 +28,22 @@ interface NumberRow {
   readonly labelKey: string;
 }
 
+/** The four price rows the Stage shows. */
 const ROWS: readonly NumberRow[] = [
   { field: "account", path: "$.account", labelKey: "trade.field.account" },
   { field: "buyPrice", path: "$.buyPrice", labelKey: "trade.field.buy-price" },
   { field: "stop", path: "$.stop", labelKey: "trade.field.stop" },
   { field: "target", path: "$.target", labelKey: "trade.field.target" },
-  { field: "sharesOverride", path: "$.sharesOverride", labelKey: "trade.field.shares-override" },
-  { field: "riskPercent", path: "$.riskPercent", labelKey: "trade.field.risk-percent" },
 ];
+
+/** The two rows that sit in the More inputs block, in order: the Risk number box, then the Shares override. */
+const MORE_ROWS: readonly NumberRow[] = [
+  { field: "riskPercent", path: "$.riskPercent", labelKey: "trade.field.risk-percent" },
+  { field: "sharesOverride", path: "$.sharesOverride", labelKey: "trade.field.shares-override" },
+];
+
+/** The money rows. They show the currency symbol inside the box; shares and risk do not. */
+const PRICE_FIELDS: ReadonlySet<TextField> = new Set<TextField>(["account", "buyPrice", "stop", "target"]);
 
 function readNumber(text: string): number | null {
   const parsed = parseAnswer(text);
@@ -74,9 +84,11 @@ export function PositionInputs({
   stopTooTight = false,
 }: PositionInputsProps): ReactNode {
   const hints = priceHints(form, stopTooTight, t);
+  const profile = PROFILES.find((id) => id === form.profile) ?? US_PROFILE;
+  const symbol = t(CURRENCY_KEY[profile]);
   return (
     <div className="trade-group">
-      <InstrumentChips
+      <InstrumentRow
         profile={PROFILES.find((id) => id === form.profile) ?? US_PROFILE}
         disabled={started}
         onSelect={(profile) => {
@@ -91,6 +103,41 @@ export function PositionInputs({
           value={form[row.field]}
           error={errorText(errors, row.path, t)}
           hint={hints[row.field] ?? null}
+          symbol={PRICE_FIELDS.has(row.field) ? symbol : undefined}
+          onChange={(text) => {
+            dispatch({ type: "edit", field: row.field, text });
+          }}
+        />
+      ))}
+      <RiskSlider
+        label={t("trade.field.risk-percent")}
+        text={form.riskPercent}
+        disabled={started}
+        onMove={(text) => {
+          dispatch({ type: "edit", field: "riskPercent", text });
+        }}
+      />
+    </div>
+  );
+}
+
+export interface MoreInputsProps {
+  readonly form: FormState;
+  readonly dispatch: Dispatch<FormAction>;
+  readonly errors: ErrorMap;
+  readonly t: (key: string) => string;
+}
+
+/** The Risk number box and the Shares override row. They sit in the More inputs block. */
+export function MoreInputs({ form, dispatch, errors, t }: MoreInputsProps): ReactNode {
+  return (
+    <div className="trade-group">
+      {MORE_ROWS.map((row) => (
+        <NumberField
+          key={row.field}
+          label={t(row.labelKey)}
+          value={form[row.field]}
+          error={errorText(errors, row.path, t)}
           onChange={(text) => {
             dispatch({ type: "edit", field: row.field, text });
           }}

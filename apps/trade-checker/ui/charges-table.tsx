@@ -16,20 +16,31 @@ export interface ChargesTableProps {
 
 const SIDES: readonly Side[] = ["buy", "sell"];
 
+/**
+ * One charge amount: the sign, the currency symbol and the number, formatted with fmt to 2 decimals. The symbol is
+ * left out while the value is the hidden-answer placeholder. The charge table and the charge summary both use this.
+ */
+export function chargeMoney(
+  value: number,
+  currencySymbol: string,
+  fmt: Formatter,
+  t: (key: string) => string,
+): ReactNode {
+  const text = fmt(value, 2);
+  const shown = splitSign(text);
+  const symbol = symbolFor(text, currencySymbol, t);
+  return (
+    <span className="trade-value">
+      {shown.sign === "" ? null : <span className="trade-sign">{shown.sign}</span>}
+      {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
+      <span className="trade-number">{shown.digits}</span>
+    </span>
+  );
+}
+
 /** The charge lines of one exit, each side total, and the round-trip total. */
 export function ChargesTable({ captionKey, side, currencySymbol, fmt, t }: ChargesTableProps): ReactNode {
-  const money = (value: number): ReactNode => {
-    const text = fmt(value, 2);
-    const shown = splitSign(text);
-    const symbol = symbolFor(text, currencySymbol, t);
-    return (
-      <span className="trade-value">
-        {shown.sign === "" ? null : <span className="trade-sign">{shown.sign}</span>}
-        {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
-        <span className="trade-number">{shown.digits}</span>
-      </span>
-    );
-  };
+  const money = (value: number): ReactNode => chargeMoney(value, currencySymbol, fmt, t);
   return (
     <table className="trade-charges">
       <caption>{t(captionKey)}</caption>

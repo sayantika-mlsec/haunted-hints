@@ -12,6 +12,8 @@ export interface ChecksListProps {
   /** true when the stop is too tight (see isStopTooTight): the rows that show an R figure are not shown. */
   readonly stopTooTight?: boolean;
   readonly t: (key: string) => string;
+  /** Shown at the bottom of the panel, after the rows (the charge summary and its link). */
+  readonly action?: ReactNode;
 }
 
 /** Checks whose value is a multiple of 1R or a percent of 1R. */
@@ -28,13 +30,13 @@ function valueKey(id: WarningId, hidden: boolean): string {
  * The values and the pass or fail result come from the existing warning results, unchanged.
  * The reward row value is the reward multiple after costs, and its limit is the user's own threshold.
  */
-export function ChecksList({ warnings, fmt, stopTooTight = false, t }: ChecksListProps): ReactNode {
+export function ChecksList({ warnings, fmt, stopTooTight = false, t, action }: ChecksListProps): ReactNode {
   // Same order as the verdict: WARNING_IDS order.
   const shown = warnings
     .filter((warning) => !(stopTooTight && R_FIGURE_CHECKS.has(warning.id)))
     .sort((a, b) => WARNING_IDS.indexOf(a.id) - WARNING_IDS.indexOf(b.id));
   return (
-    <section className="trade-checks">
+    <section className="trade-checks-panel">
       <h2 className="trade-checks-title">{t("trade.checks.title")}</h2>
       <ul className="trade-checks-list">
         {shown.map((warning) => (
@@ -48,11 +50,12 @@ export function ChecksList({ warnings, fmt, stopTooTight = false, t }: ChecksLis
             </span>{" "}
             <span className={`trade-check-mark trade-check-${warning.fired ? "fail" : "pass"}`}>
               <span className="trade-check-glyph" aria-hidden="true" />
-              {t(warning.fired ? "trade.checks.fail" : "trade.checks.pass")}
+              <span className="trade-visually-hidden">{t(warning.fired ? "trade.checks.fail" : "trade.checks.pass")}</span>
             </span>
           </li>
         ))}
       </ul>
+      {action}
     </section>
   );
 }

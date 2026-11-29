@@ -27,12 +27,8 @@ describe("Trade footer line without right push (Requirement 81)", () => {
   it("has no max-width 40rem block that touches the footer lines", () => {
     const narrow = blocks.filter((b) => b.media === "(max-width: 40rem)");
     // The tab bar block stays: .trade-tabs (gap) and .trade-tab (padding).
-    // Task 10.57 adds the four checks rows rules (name on its own line). None of them touches a footer line.
+    // Task 11.10 (Requirement 139.9) deleted the four checks rows rules that task 10.57 added.
     expect(narrow.map((b) => b.selector).sort()).toEqual([
-      ".trade-check",
-      ".trade-check > .trade-check-mark",
-      ".trade-check > .trade-check-name",
-      ".trade-check > .trade-check-value",
       ".trade-tab",
       ".trade-tabs",
     ]);

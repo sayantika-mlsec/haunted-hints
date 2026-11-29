@@ -1,38 +1,40 @@
 import type { ReactNode } from "react";
 import { displayNumber } from "skeleton";
 import { fillTemplate } from "../src/learn/templates";
-import { WARNING_IDS, type WarningId } from "../src/trade-types";
 import type { WarningResult } from "../src/warnings";
 import type { Formatter } from "./display";
+import { shownWarnings } from "./verdict-card";
 
 export interface WarningsPanelProps {
   readonly warnings: readonly WarningResult[];
   readonly fmt: Formatter;
   /** true when the stop is too tight: the warnings that divide by 1R are not shown. */
   readonly stopTooTight?: boolean;
+  /** true when another tab is showing, so the statement alone (no stones) takes no room. */
+  readonly tabOff?: boolean;
   readonly t: (key: string) => string;
 }
 
-/** Warnings whose number is a multiple of 1R or a percent of 1R. */
-const R_FIGURE_WARNINGS: ReadonlySet<WarningId> = new Set<WarningId>(["reward-multiple", "cost-of-risk"]);
-/** One Tombstone per fired Warning. The text holds the name, the observed value and the threshold. */
-export function WarningsPanel({ warnings, fmt, stopTooTight = false, t }: WarningsPanelProps): ReactNode {
-  const shown = warnings.filter((warning) => !(stopTooTight && R_FIGURE_WARNINGS.has(warning.id)));
-  // The main warning is the first fired warning in WARNING_IDS order, and it comes first.
-  const fired = shown
-    .filter((warning) => warning.fired)
-    .sort((a, b) => WARNING_IDS.indexOf(a.id) - WARNING_IDS.indexOf(b.id));
-  const passed = shown.length - fired.length;
+/** The fired warnings after the main one, in WARNING_IDS order. The main warning is in the Verdict_Card. */
+export function otherFiredWarnings(warnings: readonly WarningResult[], stopTooTight: boolean): readonly WarningResult[] {
+  return shownWarnings(warnings, stopTooTight).fired.slice(1);
+}
+
+/**
+ * One Haunted_Stone for each fired Warning after the main one, in WARNING_IDS order. The main warning and the verdict
+ * line are in the Verdict_Card. Each stone holds, in order: the art mark, the RIP shapes, the explanation (the
+ * observed value and the threshold) and the name with its shape mark.
+ */
+export function WarningsPanel({ warnings, fmt, stopTooTight = false, tabOff = false, t }: WarningsPanelProps): ReactNode {
+  const others = otherFiredWarnings(warnings, stopTooTight);
   return (
-    <div className="trade-warnings">
-      <p className="trade-verdict">
-        {fillTemplate(t("trade.verdict.line"), { fired: String(fired.length), passed: String(passed) })}
-      </p>
-      {fired.length > 0 ? (
+    <div className={tabOff ? "trade-warnings trade-tab-off" : "trade-warnings"}>
+      {others.length > 0 ? (
         <ul className="trade-tombstones">
-          {fired.map((warning, index) => (
+          {others.map((warning) => (
             <li key={warning.id} className="trade-tombstone">
               <span className="trade-tombstone-mark" aria-hidden="true" />
+              <span className="trade-stone-rip" aria-hidden="true" />
               {fillTemplate(t("trade.warning." + warning.id), {
                 observed: fmt(warning.observed, 2),
                 threshold: displayNumber(warning.threshold, 2),
@@ -42,12 +44,6 @@ export function WarningsPanel({ warnings, fmt, stopTooTight = false, t }: Warnin
                 <span className={"trade-shape trade-shape-" + warning.id} aria-hidden="true" />
                 {t("trade.verdict.name." + warning.id)}
               </span>
-              {index === 0 ? (
-                <>
-                  {" "}
-                  <strong className="trade-tombstone-main">{t("trade.verdict.main")}</strong>
-                </>
-              ) : null}
             </li>
           ))}
         </ul>
