@@ -25,6 +25,8 @@ export interface Voice {
   readonly bends?: readonly Bend[];
   /** Fade-in time of this voice in seconds. Defaults to ATTACK. */
   readonly attack?: number;
+  /** Seconds after the voice starts until which the level stays at its peak. The fade-out starts then. No hold: it fades at once. */
+  readonly hold?: number;
 }
 
 /** Default fade-in time of a voice, in seconds. */
@@ -44,6 +46,7 @@ const note = (hz: number, start: number, length: number, peak: number): Voice =>
 
 export const VOICES: Readonly<Record<SoundName, readonly Voice[]>> = {
   // Wavering sigh: one sine that goes 330 -> 392 (at 0.14 s) -> 311 (at 0.30 s) -> 262 Hz. It ends at 0 + 0.55 = 0.55 s.
+  // The level holds its peak until 0.38 s, so the bends at 0.14 s and 0.30 s are heard before the fade.
   wrong: [
     {
       type: "sine",
@@ -53,6 +56,7 @@ export const VOICES: Readonly<Record<SoundName, readonly Voice[]>> = {
       length: 0.55,
       peak: 0.7,
       attack: 0.08,
+      hold: 0.38,
       bends: [
         { hz: 392, at: 0.14 },
         { hz: 311, at: 0.3 },
@@ -72,7 +76,8 @@ export const VOICES: Readonly<Record<SoundName, readonly Voice[]>> = {
   warning: [note(196, 0, 1.2, 0.8), note(392, 0, 0.8, 0.3)],
   // Ghostly reveal: a sine that wavers 440 -> 554 -> 415 -> 494 -> 277 Hz over 1.6 s, and a triangle an
   // octave below that starts 0.05 s later and wavers 220 -> 277 -> 208 -> 247 -> 139 Hz over 1.55 s.
-  // It ends at max(0 + 1.6, 0.05 + 1.55) = 1.6 s.
+  // It ends at max(0 + 1.6, 0.05 + 1.55) = 1.6 s. The levels hold their peaks until 1.15 s and 1.1 s after
+  // each voice starts, so every bend is heard before the fade.
   reveal: [
     {
       type: "sine",
@@ -82,6 +87,7 @@ export const VOICES: Readonly<Record<SoundName, readonly Voice[]>> = {
       length: 1.6,
       peak: 0.5,
       attack: 0.15,
+      hold: 1.15,
       bends: [
         { hz: 554, at: 0.35 },
         { hz: 415, at: 0.7 },
@@ -96,6 +102,7 @@ export const VOICES: Readonly<Record<SoundName, readonly Voice[]>> = {
       length: 1.55,
       peak: 0.3,
       attack: 0.2,
+      hold: 1.1,
       bends: [
         { hz: 277, at: 0.35 },
         { hz: 208, at: 0.7 },
@@ -105,9 +112,10 @@ export const VOICES: Readonly<Record<SoundName, readonly Voice[]>> = {
   ],
   // Opening swell: a low triangle that rises 98 -> 147 Hz over 2.4 s, and a sine that starts at 0.5 s and
   // goes 330 -> 440 (at 0.6 s) -> 370 (at 1.0 s) -> 247 Hz over 1.7 s.
-  // It ends at max(0 + 2.4, 0.5 + 1.7) = 2.4 s.
+  // It ends at max(0 + 2.4, 0.5 + 1.7) = 2.4 s. The levels hold their peaks until 1.5 s and 1.1 s after
+  // each voice starts, then fade.
   opening: [
-    { type: "triangle", from: 98, to: 147, start: 0, length: 2.4, peak: 0.5, attack: 0.6 },
+    { type: "triangle", from: 98, to: 147, start: 0, length: 2.4, peak: 0.5, attack: 0.6, hold: 1.5 },
     {
       type: "sine",
       from: 330,
@@ -116,6 +124,7 @@ export const VOICES: Readonly<Record<SoundName, readonly Voice[]>> = {
       length: 1.7,
       peak: 0.35,
       attack: 0.3,
+      hold: 1.1,
       bends: [
         { hz: 440, at: 0.6 },
         { hz: 370, at: 1.0 },

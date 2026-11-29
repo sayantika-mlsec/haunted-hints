@@ -8,7 +8,18 @@
         "timestamp": 1795976092347
       }
     ],
-    "12.2 Wire the haunted sounds into the apps": [],
+    "12.2 Wire the haunted sounds into the apps": [
+      {
+        "executionId": "93d67a6d-3925-407e-9410-e1367eed7d74",
+        "chatSessionId": "sess_dbbc37d5-0d14-4e64-9552-8c668a541235",
+        "timestamp": 1795976287160
+      },
+      {
+        "executionId": "93d67a6d-3925-407e-9410-e1367eed7d74",
+        "chatSessionId": "sess_dbbc37d5-0d14-4e64-9552-8c668a541235",
+        "timestamp": 1795976923888
+      }
+    ],
     "1.1 Add the correct colour, wrong colour and heading font variables": [
       {
         "executionId": "9623f739-ea50-4e12-88a7-1f3e37abb049",
@@ -2595,6 +2606,13 @@
         "executionId": "1e334e76-bc80-4e17-a9b6-dfcfba9992d8",
         "chatSessionId": "sess_e4a4a354-cfe7-4985-b293-768800088239",
         "timestamp": 1795973906926
+      }
+    ],
+    "12. Haunted sounds": [
+      {
+        "executionId": "93d67a6d-3925-407e-9410-e1367eed7d74",
+        "chatSessionId": "sess_dbbc37d5-0d14-4e64-9552-8c668a541235",
+        "timestamp": 1795976924929
       }
     ]
   }

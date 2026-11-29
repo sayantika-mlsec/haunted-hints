@@ -128,6 +128,8 @@ export function createSoundModule(factory: AudioContextFactory = browserFactory)
         if (voice.to !== last) osc.frequency.exponentialRampToValueAtTime(voice.to, end);
         level.gain.setValueAtTime(FLOOR, begin);
         level.gain.linearRampToValueAtTime(voice.peak, begin + (voice.attack ?? ATTACK));
+        // Keep the peak until `hold`, so the pitch bends are heard before the fade-out.
+        if (voice.hold !== undefined) level.gain.setValueAtTime(voice.peak, begin + voice.hold);
         level.gain.exponentialRampToValueAtTime(FLOOR, end);
         osc.connect(level);
         level.connect(out);

@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useState } from "react";
 import type { ReactNode } from "react";
 import type { Language } from "skeleton";
 import {
@@ -14,6 +14,7 @@ import {
   useLessonEngine,
   useTranslate,
 } from "skeleton/react";
+import { startAmbience } from "skeleton/tones";
 import { createEngineOrThrow } from "./catalogues";
 import type { PhysicsContent, Session } from "./content-types";
 import { ObserveSlot } from "./explore/observe-slot";
@@ -54,6 +55,8 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
   const engineState = useLessonEngine(engine).state;
   const phase = engineState.phase;
   useSound(engine);
+  // The opening and the drone start once, on the first click. Cleanup removes both listeners.
+  useEffect(() => startAmbience(), []);
   const title = t(KEYS.app.title);
   useLayoutEffect(() => {
     applyTitle(title);

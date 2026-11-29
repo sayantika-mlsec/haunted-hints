@@ -1593,7 +1593,7 @@ Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `desi
     - Close: full suite green, typecheck clean.
     - _Requirements: 35.2-35.5, 35.7, 35.8_
 
-- [ ] 12. Haunted sounds
+- [x] 12. Haunted sounds
   - Group 12 implements Requirement 146 and the design note "Changed in group 12" under Sound Module API. It runs after group 7 (after task 7.4) and before task 8, one task at a time, in order (12.2 depends on 12.1). Tasks 7.1 to 7.4 stay `[x]`.
   - Every task in this group imports the sound module as `skeleton/tones`. Rules of Requirements 35 and 36 that Requirement 146 does not change stay: no audio file, no storage, a volume cap of 0.25, no sound before a user action, and silence with no error when Web Audio is missing. The Mute_Button and every sound call live in app code, and `skeleton/src/ui` holds no sound code.
 
@@ -1609,15 +1609,16 @@ Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `desi
     - Close: full suite (`npm test`, single run, PowerShell) and the root typecheck pass. Report the files changed and stop.
     - _Requirements: 35.1, 35.2, 35.6-35.12, 36.3-36.5, 146.1-146.12_
 
-  - [ ] 12.2 Wire the haunted sounds into the apps
+  - [x] 12.2 Wire the haunted sounds into the apps
     - `apps/physics/src/use-sound.ts` and `apps/trade-checker/ui/use-learning-sounds.ts` play `playReveal` instead of `playWrong` when a step is shown. Record flags from events and choose in the `subscribeState` callback. The reveal plays once even if several steps are shown, and never together with the wrong sound.
     - Each app calls `startAmbience` once from a mount effect in app code and returns its cleanup.
     - Named existing test change in `tests/physics/sound-wiring.test.tsx`: add `playReveal` to the mock and a reveal count to `Counts`, `counts()` and `SILENT`. Test "a wrong answer that shows the step plays the wrong sound only": expect wrong 3, reveal 1, and update its title and comment. Test "a wrong answer that uses the last try and ends the problem plays the wrong sound only": expect wrong 3, reveal 2, and update its title and comment.
     - Named existing test change in `tests/trade-checker/sound-learning.test.tsx`: add `playReveal` to the mock and a reveal count to `Counts`, `counts()` and `SILENT`. No expected number changes.
+    - The ghost sounds fade out before their pitch bends can be heard. Add an optional `hold` to Voice (seconds after the voice starts until which the level stays at its peak). In `skeleton/tones/sound-module.ts`, after the attack ramp, if hold is set, call `level.gain.setValueAtTime(peak, begin + hold)` before the fade. Values: wrong 0.38, reveal 1 1.15, reveal 2 1.1, opening 1 1.5, opening 2 1.1. Voices without hold stay as they are. Lengths, peaks and pitches do not change. Update the voice comments (`skeleton/tones/voices.ts`) and the group 12 voice table in design.md. Put tests for the fix in a NEW file. No existing test changes for this fix.
     - Before editing any code: check every existing test that reads the files this task changes against the planned changes. Report all unnamed conflicts at once. If there are any, stop. Report each changed assertion before and after.
     - Depends on 12.1.
     - Close: full suite (`npm test`, single run, PowerShell) and the root typecheck pass. Report the files changed and stop.
-    - _Requirements: 35.2-35.5, 35.7, 35.8, 36.3-36.5, 146.2-146.12_
+    - _Requirements: 35.2-35.5, 35.7, 35.8, 36.3-36.5, 146.1-146.12_
 
 - [ ] 8. Final hand check of the running apps (for the user)
   - This is for the user, not a coding agent, and it stays last. The user runs both apps and checks, at 360px, 768px and a laptop width, in English and Bengali: no scenery covers text or a control, bats do not block clicks, circuit labels stay readable, the lantern shows three levels, tabs and the language toggle keep keyboard focus, reduced motion stops the bats, fog and flames, and no empty box shows on the Practise screen. Also check that the mute button works.

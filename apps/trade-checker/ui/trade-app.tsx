@@ -1,6 +1,7 @@
-import { useId, useLayoutEffect, useMemo, useReducer, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useReducer, useState } from "react";
 import type { ReactNode } from "react";
 import { AppRoot, LanguageToggle, Shell, useLessonEngine, useTranslate } from "skeleton/react";
+import { startAmbience } from "skeleton/tones";
 import { analyseTrade } from "../src/analyse";
 import { isStopTooTight } from "../src/stop-too-tight";
 import { CURRENCY_KEY } from "../src/currency";
@@ -73,6 +74,8 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
   const { engine, catalogues } = session;
   const engineState = useLessonEngine(engine).state;
   useLearningSounds(engine);
+  // The opening and the drone start once, on the first click. Cleanup removes both listeners.
+  useEffect(() => startAmbience(), []);
   const started = learning && !isEnded(engineState);
 
   // Rebuild when a learning input changed. Never while started, and not when a problem ends.

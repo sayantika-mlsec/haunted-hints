@@ -1,10 +1,12 @@
 import { useEffect } from "react";
 import type { LessonEngine } from "skeleton";
-import { playCorrect, playSolved, playWrong } from "skeleton/tones";
+import { playCorrect, playReveal, playSolved, playWrong } from "skeleton/tones";
 
 /**
  * Plays one sound per submit, from the engine events of the current engine.
- * - answer-wrong plays the wrong sound only.
+ * - answer-wrong is held as a flag, and step-revealed as another. The state notification that follows
+ *   all events of the submit plays the reveal sound once if any step was shown, else the wrong sound.
+ *   The two never play together.
  * - answer-correct is held as pending. If the same submit also ends the problem as
  *   completed with no step revealed, the solved sound plays. Otherwise the state
  *   notification that follows all events of the submit plays the correct sound.
@@ -14,9 +16,15 @@ import { playCorrect, playSolved, playWrong } from "skeleton/tones";
 export function useSound(engine: LessonEngine): void {
   useEffect(() => {
     let pending = false;
+    let wrong = false;
+    let shown = false;
     const offEvents = engine.subscribe((event) => {
       if (event.type === "answer-wrong") {
-        playWrong();
+        wrong = true;
+        return;
+      }
+      if (event.type === "step-revealed") {
+        shown = true;
         return;
       }
       if (event.type === "answer-correct") {
@@ -35,6 +43,14 @@ export function useSound(engine: LessonEngine): void {
     });
     // The flush of the remainder: runs once after all events of a committed state.
     const offState = engine.subscribeState(() => {
+      if (shown || wrong) {
+        const reveal = shown;
+        shown = false;
+        wrong = false;
+        if (reveal) playReveal();
+        else playWrong();
+        return;
+      }
       if (!pending) return;
       pending = false;
       playCorrect();

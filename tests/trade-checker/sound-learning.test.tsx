@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, render } from "@testing-library/react";
 import { createLessonEngine } from "skeleton";
 import type { LessonConfig, LessonEngine } from "skeleton";
-import { playCorrect, playSolved, playWarning, playWrong } from "skeleton/tones";
+import { playCorrect, playReveal, playSolved, playWarning, playWrong } from "skeleton/tones";
 import { buildMinimalLesson } from "../../apps/trade-checker/src/learn/minimal";
 import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { useLearningSounds } from "../../apps/trade-checker/ui/use-learning-sounds";
@@ -17,6 +17,7 @@ vi.mock("skeleton/tones", async (importOriginal) => {
     playCorrect: vi.fn(),
     playSolved: vi.fn(),
     playWarning: vi.fn(),
+    playReveal: vi.fn(),
   };
 });
 
@@ -25,6 +26,7 @@ interface Counts {
   correct: number;
   solved: number;
   warning: number;
+  reveal: number;
 }
 
 const counts = (): Counts => ({
@@ -32,9 +34,10 @@ const counts = (): Counts => ({
   correct: vi.mocked(playCorrect).mock.calls.length,
   solved: vi.mocked(playSolved).mock.calls.length,
   warning: vi.mocked(playWarning).mock.calls.length,
+  reveal: vi.mocked(playReveal).mock.calls.length,
 });
 
-const SILENT: Counts = { wrong: 0, correct: 0, solved: 0, warning: 0 };
+const SILENT: Counts = { wrong: 0, correct: 0, solved: 0, warning: 0, reveal: 0 };
 
 beforeEach(() => {
   vi.clearAllMocks();

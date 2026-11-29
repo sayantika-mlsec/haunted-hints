@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { sharedCatalogues, translate } from "skeleton";
 import type { LessonConfig, ProblemConfig } from "skeleton";
-import { playCorrect, playSolved, playWarning, playWrong } from "skeleton/tones";
+import { playCorrect, playReveal, playSolved, playWarning, playWrong } from "skeleton/tones";
 import { PHYSICS_CONTENT } from "../../apps/physics/problems/content";
 import { KEYS } from "../../apps/physics/src/keys";
 import type { LessonId } from "../../apps/physics/src/start-hash";
@@ -17,6 +17,7 @@ vi.mock("skeleton/tones", async (importOriginal) => {
     playCorrect: vi.fn(),
     playSolved: vi.fn(),
     playWarning: vi.fn(),
+    playReveal: vi.fn(),
   };
 });
 
@@ -28,6 +29,7 @@ interface Counts {
   correct: number;
   solved: number;
   warning: number;
+  reveal: number;
 }
 
 function counts(): Counts {
@@ -36,10 +38,11 @@ function counts(): Counts {
     correct: vi.mocked(playCorrect).mock.calls.length,
     solved: vi.mocked(playSolved).mock.calls.length,
     warning: vi.mocked(playWarning).mock.calls.length,
+    reveal: vi.mocked(playReveal).mock.calls.length,
   };
 }
 
-const SILENT: Counts = { wrong: 0, correct: 0, solved: 0, warning: 0 };
+const SILENT: Counts = { wrong: 0, correct: 0, solved: 0, warning: 0, reveal: 0 };
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -153,20 +156,21 @@ for (const slot of SLOTS) {
       expect(counts()).toEqual({ ...SILENT, wrong: 1 });
     });
 
-    it("a wrong answer that shows the step plays the wrong sound only", () => {
+    it("a wrong answer that shows the step plays the reveal sound in place of the wrong sound", () => {
       startPractise(slot);
       revealFirstStep(problem);
-      // Four wrong answers, one wrong sound each, and no other sound.
-      expect(counts()).toEqual({ ...SILENT, wrong: 4 });
+      // Four wrong answers: three wrong sounds, and the fourth shows the step, so it plays the reveal sound instead.
+      expect(counts()).toEqual({ ...SILENT, wrong: 3, reveal: 1 });
     });
 
-    it("a wrong answer that uses the last try and ends the problem plays the wrong sound only", () => {
+    it("a wrong answer that uses the last try and ends the problem plays the reveal sound in place of the wrong sound", () => {
       startPractise(slot);
       revealFirstStep(problem);
       advance();
-      // Budget 5, 4 used: the fifth wrong answer empties it and the problem ends.
+      // Budget 5, 4 used: the fifth wrong answer empties it and the problem ends. Its shown steps play
+      // the reveal sound once, so the reveal count is 1 + 1 = 2 and the wrong count stays 3.
       wrongOn(problem, 1);
-      expect(counts()).toEqual({ ...SILENT, wrong: 5 });
+      expect(counts()).toEqual({ ...SILENT, wrong: 3, reveal: 2 });
     });
 
     it("a correct step that is not the last plays the correct sound only", () => {

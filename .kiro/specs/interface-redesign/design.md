@@ -243,13 +243,13 @@ The module is in `skeleton/tones/`, reached as `skeleton/tones` through the four
 
 ### Changed in group 12 (Requirement 146): haunted sounds
 
-- **Voice**: in `skeleton/tones/voices.ts`, a Voice gets optional `bends`, a list of pitch points `{hz, at}` where `at` is seconds after the voice starts (used for the waver), and optional `attack` (default ATTACK).
-- **Voice table** (type, from -> bends -> to in Hz, start s, length s, attack s, peak):
-  - wrong: sine, 330 -> 392@0.14, 311@0.30 -> 262, 0, 0.55, 0.08, 0.7
-  - reveal 1: sine, 440 -> 554@0.35, 415@0.70, 494@1.05 -> 277, 0, 1.6, 0.15, 0.5
-  - reveal 2: triangle, 220 -> 277@0.35, 208@0.70, 247@1.05 -> 139, 0.05, 1.55, 0.2, 0.3
-  - opening 1: triangle, 98 -> 147, 0, 2.4, 0.6, 0.5
-  - opening 2: sine, 330 -> 440@0.6, 370@1.0 -> 247, 0.5, 1.7, 0.3, 0.35
+- **Voice**: in `skeleton/tones/voices.ts`, a Voice gets optional `bends`, a list of pitch points `{hz, at}` where `at` is seconds after the voice starts (used for the waver), and optional `attack` (default ATTACK). A Voice also gets optional `hold`: seconds after the voice starts until which the level stays at its peak. After the attack ramp, if `hold` is set, the module calls `level.gain.setValueAtTime(peak, begin + hold)` before the fade, so the pitch bends can be heard. A voice without `hold` is unchanged.
+- **Voice table** (type, from -> bends -> to in Hz, start s, length s, attack s, peak, hold s after the voice starts):
+  - wrong: sine, 330 -> 392@0.14, 311@0.30 -> 262, 0, 0.55, 0.08, 0.7, hold 0.38
+  - reveal 1: sine, 440 -> 554@0.35, 415@0.70, 494@1.05 -> 277, 0, 1.6, 0.15, 0.5, hold 1.15
+  - reveal 2: triangle, 220 -> 277@0.35, 208@0.70, 247@1.05 -> 139, 0.05, 1.55, 0.2, 0.3, hold 1.1
+  - opening 1: triangle, 98 -> 147, 0, 2.4, 0.6, 0.5, hold 1.5
+  - opening 2: sine, 330 -> 440@0.6, 370@1.0 -> 247, 0.5, 1.7, 0.3, 0.35, hold 1.1
   - drone (continuous sines, 3 s fade-in): 146.8 peak 0.1, 148.2 peak 0.1, 220 peak 0.04
   - Lengths: wrong ends at 0.55 s (under 0.6). Reveal ends at max(1.6, 0.05 + 1.55) = 1.6 s. Opening ends at max(2.4, 0.5 + 1.7) = 2.4 s.
 - **New module methods**: `playReveal`, `playOpening`, `startDrone`, `setHidden`. The master gain is 0 while muted or hidden, otherwise GAIN_CEILING (0.25), including when the context is first created. The drone is never started twice. Mute and hidden silence sounds already playing, because the master gain goes to 0.
