@@ -103,6 +103,17 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
     }
   }, [stepKey]);
 
+  // New feedback on an open step: the smallest scroll keeps the feedback box on screen. Focus does not move.
+  // A locked step is handled by the Advance scroll below. jsdom has no scrollIntoView, so a missing method is skipped.
+  const feedback = binding.state.feedback;
+  useEffect(() => {
+    if (feedback === null || locked) return;
+    const region = promptRef.current?.parentElement?.querySelector(".hh-feedback");
+    if (region instanceof HTMLElement && typeof region.scrollIntoView === "function") {
+      region.scrollIntoView({ block: "nearest" });
+    }
+  }, [feedback, locked]);
+
   // Runs after the prompt effect, so a locked Step moves focus to Advance.
   useEffect(() => {
     const advance = advanceRef.current;
