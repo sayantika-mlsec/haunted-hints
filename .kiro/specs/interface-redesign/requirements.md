@@ -2677,3 +2677,71 @@ Group 13 (Requirements 147 to 161) adds account figures to the Simulate tab of t
 3. THE task list SHALL end each group 13 task with the full test suite passing and the typecheck clean, stated in the task text.
 4. THE task list SHALL list, in each task that changes it, each existing file and test that changes and the reason, as Requirement 38 criterion 4 and Requirement 160 criterion 1 require.
 5. THE hand check of Requirement 155 criterion 7 SHALL be an item for the user in task 8.
+
+### Requirement 162: Physics prediction radio look and tap target
+
+**User Story:** As a Class 10 learner on a phone, I want the Predict choices to show small round radio buttons and a large tap area, so that I can see which choice I picked and select it easily.
+
+#### Acceptance Criteria
+
+1. THE Physics_App SHALL draw each radio button of the prediction group (`fieldset.hh-physics-prediction`, rows `.hh-physics-prediction__option`, built in `apps/physics/src/explore/prediction-group.tsx`) as a circle of 1.25rem by 1.25rem (20px at a 16px root).
+2. WHILE a prediction radio button is unchecked, THE Physics_App SHALL draw the circle with a dark fill and a dark border, both read from `--hh-*` custom properties.
+3. WHILE a prediction radio button is checked, THE Physics_App SHALL draw the circle in the orange of `--hh-color-primary`.
+4. WHEN a prediction radio button receives keyboard focus, THE Physics_App SHALL show the existing focus ring of the `.hh-root input[type="radio"]:focus-visible` rule in `apps/physics/src/physics.css`.
+5. THE Physics_App SHALL give each option row a minimum height of 2.75rem (44px at a 16px root).
+6. WHEN the learner taps any point of an option row, including the empty space beside the label, THE Physics_App SHALL select that option.
+7. THE override SHALL be written in `apps/physics/src/physics.css`, with selectors scoped to `.hh-physics-prediction` and with higher specificity than the shared shell rule `.hh-shell :is(input[type="checkbox"], input[type="radio"], input[type="range"])` (specificity (0,2,1)), so that the override wins whatever the load order.
+8. THE `skeleton/shell.css` file SHALL stay unchanged, so that the checkboxes, the sliders and the Trade_App keep the 2.75rem rule.
+9. THE override SHALL use plain CSS and `--hh-*` custom properties only, with no inline style, no `transition`, no new `@keyframes`, no `order` and no `-reverse`.
+10. THE Physics_App SHALL leave the bats unchanged: no bat rule, element or `@keyframes` changes.
+
+### Requirement 163: No break inside a formula or between a number and its unit
+
+**User Story:** As a learner on a narrow screen, I want a formula such as "V = I × R" to stay on one line, so that I can read it without it splitting before "R".
+
+#### Acceptance Criteria
+
+1. THE Physics catalogues `apps/physics/i18n/en.json` and `apps/physics/i18n/bn.json` SHALL write a non-breaking space as the six-character escape `\u00a0` and never as the raw character, for every space between a number and its unit and for the spaces of a symbol formula as set out in criteria 2 and 3.
+2. WHERE a formula is a Symbol_Formula (letters, numbers and operators, such as "V = I × R") of 15 characters or fewer, counted as written with normal spaces, THE catalogues SHALL write every space of the formula as `\u00a0`, so that the formula never breaks. Hand-worked count: "V = I × R" is 9 characters (V, space, =, space, I, space, ×, space, R), 9 is not more than 15, so no break.
+3. WHERE a Symbol_Formula is longer than 15 characters, counted as written with normal spaces, THE catalogues SHALL keep the space before each "=" sign as a normal space, so that a line break may happen only just before an "=" sign, even when the formula has only one "=" sign, and SHALL write every other space as `\u00a0`. Hand-worked count: "1 ÷ R = 1 ÷ R1 + 1 ÷ R2" is 23 characters (1, space, ÷, space, R, space, =, space, 1, space, ÷, space, R1 is 2, space, +, space, 1, space, ÷, space, R2 is 2: 23), 23 is more than 15, so it keeps a normal space only before "=" and may break there. In a chain with several "=" signs, the space before each "=" stays normal and every other space is `\u00a0`.
+4. WHERE a formula is a Word_Formula (written mostly in words, such as "Cost = energy in kWh × price per kWh" or "Total energy = energy for one day × number of days"), THE catalogues SHALL keep its normal spaces so that it may wrap, and SHALL write the space between a number and its unit inside it as `\u00a0`. THE task report SHALL list every Word_Formula left breakable, each with its key, its language and its text.
+5. THE rule that a number and its unit never break SHALL stay for every text.
+6. THE catalogue change SHALL change no word, number, symbol, key or review mark, and SHALL keep the `{ text, review }` shape of each Bengali entry.
+7. THE two JSON files SHALL be edited with the editor tool only, SHALL stay UTF-8 without a byte-order mark, and SHALL NOT be changed by a PowerShell regular expression.
+8. THE task SHALL work out, for every Symbol_Formula piece that can no longer break (from one "=" sign to the next, or from the start or end of the formula to the nearest "=" sign) and for every number-and-unit piece, its estimated width, and SHALL compare each width with the 160px Practise hint text column and with the 270px card text width at 360px (360 minus 2 × 16 shell side space, minus 2 × 28 Card padding, minus 2 × 1 border = 270), with the working written in a comment and in the report.
+9. THE widths SHALL be estimates, because the font cannot be measured: the model is 0.7em per non-space glyph and 0.3em per space at 16px, and THE report SHALL write the model out. Hand-worked example: "V = I × R" with all spaces non-breaking has 5 non-space glyphs and 4 spaces, so 5 × 0.7 + 4 × 0.3 = 4.7em = 75.2px.
+10. IF a piece is wider than the 160px Practise hint text column but fits the 270px card, THEN THE task SHALL accept the existing `overflow-wrap` fallback on `.hh-physics-practise`, SHALL list that piece in the report, and SHALL continue.
+11. IF a Symbol_Formula piece is wider than 270px, THEN THE task SHALL report that piece and its width and SHALL stop, and SHALL NOT invent a fix. THE task SHALL NOT stop on a Word_Formula, because a Word_Formula wraps.
+12. THE Physics_App SHALL cause no sideways scroll at 360px from any formula.
+
+### Requirement 164: Limits and test handling for group 14
+
+**User Story:** As a maintainer, I want one list of limits and test rules for group 14, so that no logic test is weakened and nothing outside the two fixes changes.
+
+#### Acceptance Criteria
+
+1. BINDING RULES for task 14.1 and every sub-agent: do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never `Set-Content`, `Out-File` or shell redirection.
+2. BEFORE editing any code, THE Implementer SHALL read every existing test that reads the files the task changes, including the generic tests that scan every CSS rule, catalogue or source file, and SHALL check each planned change and each CSS declaration against them. THE Implementer SHALL name at least: the shared UI CSS test, the Physics theme CSS test, the `ui-css` and tap-size checks that read `skeleton/shell.css`, the catalogue, key and placeholder-parity tests, the Physics content tests that compare displayed text with catalogue text, the source and planning-word scans, and any test that searches strings for a normal space.
+3. THE test exception SHALL be exactly one edit: in `tests/physics/catalogue.test.ts`, in the solution texts test (about line 308), the regex `(?<![0-9.])${escapeRegExp(shown)} ${escapeRegExp(unit)}` SHALL get `\u00a0` in place of the single normal space, and that character only. THE task SHALL change no other existing test.
+4. IF a planned change conflicts with an existing test in any other way, THEN THE Implementer SHALL report all such conflicts at once and SHALL stop before editing anything.
+5. THE Implementer SHALL report each changed assertion before and after.
+6. THE group 14 work SHALL change no Protected_File: `scan.ts`, `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` file and the Vitest config.
+7. THE group 14 work SHALL change no file under `skeleton`.
+8. THE group 14 work SHALL leave the Trade_App, the checkboxes, the sliders and the bats unchanged.
+9. THE group 14 work SHALL add no key and no `ui.` key.
+10. THE group 14 work SHALL add a CSS-text test, in a new test file, for each new CSS rule, with a hand-worked example in a comment where a size is checked (1.25rem = 20px at a 16px root; row minimum height 2.75rem = 44px).
+11. THE group 14 work SHALL add a catalogue test, in a new test file, that proves only spaces changed: for each key, the English text and the Bengali text, with every `\u00a0` (U+00A0) read as a normal space, SHALL equal the old text, with the same keys and the same review marks. THE same test file SHALL also check that no Word_Formula has `\u00a0` anywhere except between a number and its unit, and that every Symbol_Formula longer than 15 characters (counted with normal spaces) has a normal space only before each "=" sign.
+12. WHEN the task has finished, THE Implementer SHALL run the full tests and the typecheck, SHALL report the files changed, the changed assertion before and after, every Word_Formula left breakable (key, language, text), every piece accepted on the `overflow-wrap` fallback, the width model and the results, and SHALL stop.
+13. THE radio plan of Requirement 162 SHALL stay as approved: selector `.hh-root .hh-physics-prediction .hh-physics-prediction__option input[type="radio"]` with specificity (0,4,1); `1.25rem`, `appearance: none`, `margin: 0`, `box-sizing: border-box`; unchecked uses the `--hh-color-field` fill and the `--hh-color-control-border` border; checked uses `--hh-color-primary`; the row has `min-height: 2.75rem`; the label fills the row, with an empty `::after` covering it.
+
+### Requirement 165: Task list for group 14
+
+**User Story:** As a maintainer, I want group 14 as one task placed before the final hand check, so that task 8 stays last.
+
+#### Acceptance Criteria
+
+1. THE task list SHALL add group 14 after group 13 (after task 13.4) with one task, 14.1, which carries out Requirements 162 to 164.
+2. THE task list SHALL keep task 8 (the final hand check for the user) last, after task 14.1.
+3. THE task list SHALL end task 14.1 with the full test suite passing and the typecheck clean, stated in the task text.
+4. THE task list SHALL list in task 14.1 each file that changes (`apps/physics/src/physics.css`, `apps/physics/i18n/en.json`, `apps/physics/i18n/bn.json`, the new test files and, only where a normal-space-to-non-breaking-space assertion requires it, the existing test named at that point) and the reason.
+5. THE hand check of the radio look, the tap target and the formula line breaks at 360px SHALL be an item for the user in task 8.

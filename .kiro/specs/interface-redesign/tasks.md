@@ -14,6 +14,8 @@ Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `desi
 
 Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 147 to 161) runs after group 12 (after 12.2) and before task 8, so the execution order ends: groups 1 to 4, then 5, 6, 9, 10, 11, then 1.5 and 3.5, then 7, 12, then 13, then 8. It goes in this order: the calculation and its tests (13.1), the Drop_Tiles, Risk_Row, zero-account sentence and learning-mode hiding (13.2), the faster account band (13.5), the Account_Chart, placement and Bad_Luck_Label (13.3), and the checkpoint (13.4). Group 13 overrides the earlier "no deepest-drop tile, no account chart" rules of groups 6, 9 and 10 and the "no file under `apps/trade-checker/src`" rules of groups 9 to 11; each is annotated where it stands.
 
+Changed in group 14: group 14 (task 14, Physics display fixes, Requirements 162 to 165) runs after group 13 (after 13.4) and before task 8, one task, 14.1, so the execution order ends: groups 1 to 4, then 5, 6, 9, 10, 11, then 1.5 and 3.5, then 7, 12, then 13, then 14, then 8. Task 8 stays last.
+
 ## Rules for every task
 
 - Do not commit, push, check out, reset, clean or stash.
@@ -1703,10 +1705,31 @@ Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 1
     - Depends on 13.3.
     - _Requirements: 161.1-161.5_
 
+- [x] 14. Physics display fixes
+  - Group 14 implements Requirements 162 to 165 and the design section "Group 14: Physics display fixes". It runs after group 13 (after 13.4) and before task 8, as one task, 14.1. Task 8 stays last.
+  - Rules for group 14 (Requirement 164):
+    - Do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never `Set-Content`, `Out-File` or shell redirection.
+    - Before editing any code, read every existing test that reads the files the task changes, including the generic tests that scan every CSS rule, catalogue or source file, and check each planned change and each CSS declaration against them.
+    - Test exception (one edit only): in `tests/physics/catalogue.test.ts`, solution texts test (about line 308), the regex `(?<![0-9.])${escapeRegExp(shown)} ${escapeRegExp(unit)}` gets `\u00a0` in place of the single normal space, that character only. Change no other existing test. Report all other conflicts at once and, if there are any, stop before editing anything.
+    - No Protected_File change (`scan.ts`, `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` file, the Vitest config). No file under `skeleton`. The Trade_App, the checkboxes, the sliders and the bats stay unchanged. No new key and no `ui.` key.
+
+  - [x] 14.1 Predict radios and no break inside a formula
+    - Files that change: `apps/physics/src/physics.css`; `apps/physics/i18n/en.json`; `apps/physics/i18n/bn.json`; new test files; and, only if a normal-space-to-non-breaking-space assertion requires it, the existing test `tests/physics/catalogue.test.ts` (see the permitted exception).
+    - Step 0, before editing any code: read every existing test that reads those files, including the generic scans (the shared UI CSS test, the Physics theme CSS test, the `ui-css` and tap-size checks that read `skeleton/shell.css`, the catalogue, key and placeholder-parity tests, the Physics content tests that compare displayed text with catalogue text, the source and planning-word scans, and any test that searches strings for a normal space). Check each planned change and each CSS declaration against them. Report all conflicts at once and stop if there are any other than the permitted exception.
+    - Permitted exception (one edit only): in `tests/physics/catalogue.test.ts`, solution texts test, about line 308, the regex `(?<![0-9.])${escapeRegExp(shown)} ${escapeRegExp(unit)}` gets `\u00a0` in place of the single normal space, that character only. Change no other existing test.
+    - Fix 1 (Requirement 162): the approved radio plan is unchanged. In `apps/physics/src/physics.css`, use the selector `.hh-root .hh-physics-prediction .hh-physics-prediction__option input[type="radio"]` (specificity (0,4,1)) with `1.25rem` size, `appearance: none`, `margin: 0`, `box-sizing: border-box`; unchecked uses the `--hh-color-field` fill and the `--hh-color-control-border` border; checked uses `--hh-color-primary`; row `min-height: 2.75rem`; the label fills the row, with an empty `::after` covering it. Keep the focus ring of `.hh-root input[type="radio"]:focus-visible`, and make the label fill the row (or the row the label) with `min-height: 2.75rem` so the whole row, including the empty space beside the label, selects the option. Do not edit `skeleton/shell.css`. Only `--hh-*` properties, plain CSS, no inline style, no `transition`, no new `@keyframes`, no `order`, no `-reverse`. The bats stay exactly as they are: no bat rule, element or keyframes changes.
+    - Fix 2 (Requirement 163): in `apps/physics/i18n/en.json` and `bn.json`, use the `\u00a0` escape (never the raw character) as follows. A number and its unit never break: the space between them is `\u00a0` everywhere. A WORD formula (written mostly in words, such as "Cost = energy in kWh × price per kWh" or "Total energy = energy for one day × number of days") keeps its normal spaces and may wrap; only a number and its unit inside it use `\u00a0`. A SYMBOL formula (letters, numbers and operators, such as "V = I × R"), counted as written with normal spaces: at 15 characters or fewer, every space is `\u00a0` and it never breaks ("V = I × R" is 9 characters, so no break); longer than 15, it may break just before an "=" sign even with only one "=": the space before each "=" stays a normal space and every other space is `\u00a0` ("1 ÷ R = 1 ÷ R1 + 1 ÷ R2" is 23 characters, so it keeps a normal space only before "="). In a chain with several "=", the space before each "=" stays normal and the others are `\u00a0`. Change no word, number, symbol, key or review mark. Keep UTF-8 without byte-order mark and the `{ text, review }` shape of Bengali entries. Edit with the editor tool only, never a PowerShell regular expression.
+    - Width check (Requirement 163.8-163.11): the card text width at 360px is 270px (360 - 2 × 16 shell side space - 2 × 28 Card padding - 2 × 1 border); the Practise hint text column is about 160px. Widths are estimated, because the font cannot be measured: 0.7em per non-space glyph and 0.3em per space at 16px (for example "V = I × R" with all spaces non-breaking is 5 × 0.7 + 4 × 0.3 = 4.7em = 75.2px). Write the model out in the report. For each unbreakable piece (from one "=" to the next, or from the formula start or end to the nearest "="; also each number-and-unit piece), if it is wider than the 160px hint column but fits the 270px card, accept the existing `overflow-wrap` fallback on `.hh-physics-practise`, list that piece in the report, and continue. STOP and report only if a SYMBOL formula piece is wider than 270px. Do not stop on a word formula, because it wraps. List every word formula left breakable in the report (key, language, text).
+    - New tests (new files, each with a hand-worked comment): a CSS-text test for the radio rules (1.25rem = 20px at a 16px root; row `min-height` 2.75rem = 44px; the checked colour; the selector scope and specificity (0,4,1), above the shared shell rule's (0,2,1); no `transition`, `order` or `-reverse`; `skeleton/shell.css` rule unchanged); a catalogue test that, for each key, reads every `\u00a0` (U+00A0) in the English and the Bengali text as a normal space and proves the text equals the old text, with the same keys and the same review marks, and that no raw U+00A0 stands in the file text. The catalogue test also checks that no word formula has `\u00a0` anywhere except between a number and its unit, and that every symbol formula longer than 15 characters has a normal space only before each "=".
+    - Report each changed assertion before and after.
+    - Run the full suite (`npm test`, single run, PowerShell) and the root typecheck. The report lists the files changed, the changed assertion before and after, every word formula left breakable (key, language, text), every piece accepted on the `overflow-wrap` fallback, the width model and the results, then stop.
+    - _Requirements: 162.1-162.10, 163.1-163.12, 164.1-164.12, 165.1-165.5_
+
 - [ ] 8. Final hand check of the running apps (for the user)
   - This is for the user, not a coding agent, and it stays last. The user runs both apps and checks, at 360px, 768px and a laptop width, in English and Bengali: no scenery covers text or a control, bats do not block clicks, circuit labels stay readable, the lantern shows three levels, tabs and the language toggle keep keyboard focus, reduced motion stops the bats, fog and flames, and no empty box shows on the Practise screen. Also check that the mute button works.
   - Changed in group 13 (Requirement 155.7, 161.5): on the Trade Simulate tab, at 1440px, 400px and 360px, in English and in Bengali, check that the histogram and the account chart sit side by side where the Card is at least 49rem wide and stack below that, that chart and histogram text looks between 9.6px and 14px, that no label is clipped or overlaps, that the Drop tiles, the Risk per trade row and the zero-account sentence read correctly, and that learning mode hides every account figure.
-  - _Requirements: 14.7, 155.7, 161.5_
+  - Changed in group 14 (Requirement 165.5): on Physics Predict, at 360px, in English and in Bengali, check that the radios look small, dark and orange when chosen, that tapping empty space beside a label selects it, and that no formula breaks in the middle or scrolls sideways.
+  - _Requirements: 14.7, 155.7, 161.5, 165.5_
 
 ## Notes
 
@@ -1730,6 +1753,7 @@ Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 1
 - Changed in group 11: tasks 11.1 to 11.16 run after 10.63 and before the optional checks 1.5 and 3.5 and groups 7 and 8, one at a time, in order, as waves 134 to 149. The optional checks 1.5 and 3.5 and groups 7 and 8 moved up by sixteen wave ids (now 150 to 154). Group 11 builds the price level chart that group 10 skipped (Q8), and keeps tasks 10.48 and 10.49 closed.
 - Changed in group 12: tasks 12.1 and 12.2 run after 7.4 and before 8, one at a time, as waves 155 and 156. Task 8 moved to wave 157 and stays last.
 - Changed in group 13: tasks 13.1 to 13.5 (Simulate account figures, Requirements 147 to 161) run after 12.2 and before task 8, one at a time, in the order 13.1, 13.2, 13.5, 13.3, 13.4, as waves 157 to 161 (13.2 depends on 13.1, 13.5 on 13.2, 13.3 on 13.5, 13.4 on 13.3). Task 8 moved to wave 162 and stays last. Group 13 adds `apps/trade-checker/src/simulator/accounts.ts` and one export line in `apps/trade-checker/src/simulator/index.ts`; it adds no key to `sim-keys.ts` or `trade-keys.ts` (the group 11 chart keys are in the catalogues only, and the catalogue test lists only keys required, not extra ones). It changes no file under `skeleton`.
+- Changed in group 14: task 14.1 (Physics display fixes, Requirements 162 to 165) runs after 13.4 and before task 8, as wave 162. Task 8 moved to wave 163 and stays last. It changes only `apps/physics/src/physics.css` and the two Physics catalogues, plus new tests (and an existing test only for a normal-space-to-non-breaking-space assertion). It changes no `skeleton` file.
 
 ## Task Dependency Graph
 
@@ -1898,7 +1922,8 @@ Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 1
     { "id": 159, "tasks": ["13.5"] },
     { "id": 160, "tasks": ["13.3"] },
     { "id": 161, "tasks": ["13.4"] },
-    { "id": 162, "tasks": ["8"] }
+    { "id": 162, "tasks": ["14.1"] },
+    { "id": 163, "tasks": ["8"] }
   ]
 }
 ```

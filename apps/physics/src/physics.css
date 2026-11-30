@@ -548,11 +548,50 @@
   border-radius: var(--hh-radius);
   color: var(--hh-color-text);
 }
+/* Each choice is one row, at least 2.75rem (44px at a 16px root) tall. The label covers the row,
+   and its empty ::after is stretched over the whole row, so a tap on the circle, on the label or
+   on the empty space beside it selects the choice. */
 .hh-physics-prediction__option {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--hh-space-unit);
+  min-height: 2.75rem;
   margin: var(--hh-space-unit) 0;
+}
+.hh-physics-prediction__option label {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+.hh-physics-prediction__option label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+/* The circle. The shared shell rule `.hh-shell :is(input[type="checkbox"], input[type="radio"],
+   input[type="range"])` has specificity (0,2,1) and sets a 2.75rem box with a margin. This selector is
+   (0,4,1): .hh-root, .hh-physics-prediction and .hh-physics-prediction__option are three classes,
+   [type="radio"] is a fourth, and input is one element. So it wins whatever the load order.
+   1.25rem = 20px at a 16px root. */
+.hh-root .hh-physics-prediction .hh-physics-prediction__option input[type="radio"] {
+  appearance: none;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+  margin: 0;
+  border: var(--hh-border-width) solid var(--hh-color-control-border);
+  border-radius: 50%;
+  background: var(--hh-color-field);
+}
+.hh-root .hh-physics-prediction .hh-physics-prediction__option input[type="radio"]:checked {
+  border-color: var(--hh-color-primary);
+  background: var(--hh-color-primary);
 }
 .hh-physics-observe {
   display: block;

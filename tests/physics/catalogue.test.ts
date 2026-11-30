@@ -308,7 +308,7 @@ describe("solution texts", () => {
         const expected =
           unit === rupee
             ? new RegExp(`${escapeRegExp(rupee)}${escapeRegExp(shown)}(?![0-9]|\\.[0-9])`)
-            : new RegExp(`(?<![0-9.])${escapeRegExp(shown)} ${escapeRegExp(unit)}`);
+            : new RegExp(`(?<![0-9.])${escapeRegExp(shown)}\u00a0${escapeRegExp(unit)}`);
         for (const language of LANGUAGES) {
           const text = entryText(MERGED, language, step.solutionKey);
           expect(text, `${step.id} ${language}`).toMatch(expected);
