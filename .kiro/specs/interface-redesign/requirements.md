@@ -8,7 +8,7 @@ Most of the look already exists in `/skeleton` and in the two apps. This spec ex
 
 The spec covers three screens of the reference design: Physics Practise, Trade checker Check, and Trade checker Simulate streaks. It also fixes two display bugs in the Trade checker (Bug A and Bug B). Each bug is reproduced by a failing test first, and a bug that does not reproduce is marked "already fixed" and left alone.
 
-This spec changes layout, look and sound only. Engine logic, the hint ladder, the fee maths and every existing test stay as they are, with two allowed edits in one test file, both named in Requirement 41. Changed in group 9: group 9 (Requirements 42 to 69) may also change appearance-only tests, each named with its reason in Requirement 69. Every rule of the earlier shared-ui, shared-theme, physics-app, trade-checker-app and trade-simulator specs stays in force unless Requirement 40 names it as overridden. This is a separate spec and amends none of them.
+This spec changes layout, look and sound only. Engine logic, the hint ladder, the fee maths and every existing test stay as they are, with two allowed edits in one test file, both named in Requirement 41. Changed in group 9: group 9 (Requirements 42 to 69) may also change appearance-only tests, each named with its reason in Requirement 69. Every rule of the earlier shared-ui, shared-theme, physics-app, trade-checker-app and trade-simulator specs stays in force unless Requirement 40 names it as overridden. This is a separate spec and amends none of them. Changed in group 13: group 13 (Requirements 147 to 161) adds one pure calculation file and new Simulate figures and a chart to the Trade app, leaves every existing calculation unchanged, and may change appearance, markup and CSS tests as Requirement 160 states.
 
 Changed in group 9: the work runs in the order groups 1 to 4, then 5, 6, 9, 7, 8, and the optional checks 1.5 and 3.5 run after group 9. Within group 9, the shared-shell and scenery work runs first, then every Physics task (including 9.12, 9.30 and 9.31, which do not depend on the bats), then every Trade task. Every decision of group 9 is settled and is listed under "Decisions" in the group 9 introduction note.
 
@@ -34,7 +34,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 1. Physics assumption statements stay always visible on Predict, Observe and Practise. Physics has no Details_Button for them. Changed in group 9: the ideal-battery statement stays on screen on all three steps, and on Practise every other assumption text sits behind one Assumptions_Button, still in the document and reachable in one press (Requirement 56). On Predict and Observe both notes stay visible. For the energy problem, which has no ideal-battery statement, all its assumption texts sit behind the button. This keeps the product rule that the ideal-battery assumption is stated on screen.
 2. The Round-trip cost tile shows the cost if sold at the stop, and "% of 1R" is that cost divided by 1R.
-3. The Simulate tab needs no engine work. The histogram comes from the existing Streak_List. The account-band chart and the deepest-drop tiles are dropped.
+3. The Simulate tab needs no engine work. The histogram comes from the existing Streak_List. The account-band chart and the deepest-drop tiles are dropped. Changed in group 13: the Simulate tab gets one new pure calculation file (Requirement 150), the deepest-drop tiles (Requirement 151) and the account chart (Requirement 154). The histogram still comes from the existing Streak_List.
 4. The Simulate verdict uses the engine's median and 95th percentile only.
 5. The Simulate tab shows win and loss sizes in money. R figures stay on the Check tab, behind the Bug A rule.
 6. The Reward row uses the engine's reward multiple after costs.
@@ -117,11 +117,11 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Redesign SHALL change layout, look and sound, and the two display fixes of Requirements 33 and 34.
-2. THE Redesign SHALL leave the engine logic, the Hint_Ladder, the budget rules and the fee maths unchanged in behaviour.
+1. THE Redesign SHALL change layout, look and sound, and the two display fixes of Requirements 33 and 34. Changed in group 13: the Simulate account figures of Requirements 147 to 161 are also in scope, including one new pure calculation.
+2. THE Redesign SHALL leave the engine logic, the Hint_Ladder, the budget rules and the fee maths unchanged in behaviour. Changed in group 13: group 13 adds a new calculation file and leaves `simulateStreaks`, the existing Simulate figures, the Hint_Ladder, the budget rules and the fee maths unchanged in behaviour (Requirement 159).
 3. THE Redesign SHALL leave every Existing_Test unchanged, except the two edits in one test file that Requirement 41 allows. Changed in group 9: group 9 may also change appearance-only tests, each with a stated reason (Requirement 69).
 4. THE Implementer SHALL leave every Protected_File unchanged.
-5. THE Redesign SHALL add no feature that the product rules do not list, and SHALL add no buy or sell advice wording.
+5. THE Redesign SHALL add no feature that the product rules do not list, and SHALL add no buy or sell advice wording. Changed in group 13: the user asked for the deepest-drop tiles, the account chart and the Risk per trade row, which the product rules do not list. The conflict is named in the group 13 introduction note, and the no-advice rule stays.
 6. THE Redesign SHALL add no dependency to any `package.json`, except the `@fontsource` font packages of Requirement 4 criterion 4.
 7. THE Redesign SHALL keep every number on screen traceable to a formula and its inputs, as the product rules require.
 
@@ -143,7 +143,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 1. THE Redesign SHALL extend or replace each Existing_Piece in place, in the file where the piece lives today. Changed in group 9: the one exception is the bats, whose single box in Theme_CSS is replaced by separate bat elements in the Shell and their rules in `skeleton/shell.css` (Requirement 15). No second copy of the old box stays in Theme_CSS.
 2. THE Redesign SHALL add no second copy of any Existing_Piece, including a second pumpkin drawing, a second set of bats, a second candle row, a second language toggle, a second button component, a second app root, or a second Tombstone. Changed in group 10 (user approved): the one exception is the Scene_Strip pumpkins, which use their own drawing as `--hh-scene-pumpkin` in `skeleton/shell.css` (Requirement 96 criterion 5). The header pumpkin keeps the `hh-pumpkin` class and no second pumpkin drawing is added anywhere else.
-3. THE Redesign SHALL add new files only for the Shell (Header and layout), the Scene_Strip, the Sound_Module, and any other shared piece that no Existing_Piece can grow into.
+3. THE Redesign SHALL add new files only for the Shell (Header and layout), the Scene_Strip, the Sound_Module, and any other shared piece that no Existing_Piece can grow into. Changed in group 13: group 13 also adds new Trade app files for the account calculation (`apps/trade-checker/src/simulator/accounts.ts`) and for the account chart, because no Existing_Piece can grow into them (Requirements 150 and 154).
 4. THE Redesign SHALL add a new Theme_Token only for a value that no existing `--hh-*` variable can carry, and SHALL map each Palette value onto the existing variable of the same role.
 5. THE Redesign SHALL write the Palette in the places that define it today and SHALL add no further copy of it.
 6. THE `/skeleton` folder SHALL import nothing from an app.
@@ -487,10 +487,10 @@ These decisions are settled. The requirements below state each one as a firm rul
 #### Acceptance Criteria
 
 1. THE Simulate_Tab SHALL show a note that the win and loss sizes come from the Check_Tab, costs included.
-2. THE Simulate_Tab SHALL show the existing inputs Trades per run and Check length, the win rate of the Edge check, and the existing "Run again" button, and SHALL show the number of runs, 2000, as plain text with no input.
-3. THE Simulate_Tab SHALL show the Win size and the Loss size in money, as the engine uses them, and SHALL show no R conversion, because R figures stay on the Check_Tab behind the rule of Requirement 33.
+2. THE Simulate_Tab SHALL show the existing inputs Trades per run and Check length, the win rate of the Edge check, and the existing "Run again" button, and SHALL show the number of runs, 2000, as plain text with no input. Changed in group 13: the Simulate_Tab also shows the read-only "Risk per trade" row under Loss size (Requirement 152). The runs note stays plain text with no input.
+3. THE Simulate_Tab SHALL show the Win size and the Loss size in money, as the engine uses them, and SHALL show no R conversion, because R figures stay on the Check_Tab behind the rule of Requirement 33. Changed in group 13: the Risk per trade row is a percent of the account and not an R figure, so this rule stays.
 4. WHEN the learner activates "Run again", THE Simulate_Tab SHALL draw a new set of runs with a new seed.
-5. THE Simulate_Tab SHALL keep the existing input validation, the seed rule and the compute-once rule of the simulator unchanged.
+5. THE Simulate_Tab SHALL keep the existing input validation, the seed rule and the compute-once rule of the simulator unchanged. Changed in group 13: the compute-once rule stays for `simulateStreaks`, which gets no extra call. The new Account_Simulator runs once for each change of its own arguments, which include the account, the win size and the loss size (Requirement 159).
 6. WHILE a learning problem is running, THE Simulate_Tab SHALL keep its controls disabled, as the existing panel does.
 
 ### Requirement 29: Simulate tab verdict and tiles
@@ -502,10 +502,10 @@ These decisions are settled. The requirements below state each one as a firm rul
 1. THE Simulate_Tab Card SHALL show a verdict line with the expected losing streak and the number of trades in each run.
 2. THE Simulate_Tab Card SHALL show one Tombstone for each loss in the expected streak, built on the existing Tombstone, and SHALL draw at most 20 Tombstones. WHEN the expected streak is above 20, THE Card SHALL show how many more as text, and the verdict SHALL always state the full number. A streak of 0 SHALL show no Tombstone. WHILE the streak number is hidden in learning mode, THE Card SHALL draw no Tombstone and no "more" text. The Tombstones SHALL be hidden from screen readers, because the verdict states the number.
 3. THE Simulate_Tab Card SHALL show the line "At least 1 run in 20 had a losing streak of N or more.", with N taken from the engine's 95th-percentile streak. The wording is exact because `high` is the smallest streak that at least 95% of runs do not exceed (nearest rank), so at least 5% of runs reach it.
-4. THE Simulate_Tab Card SHALL show four tiles: Typical streak (the engine's median), Bad-luck streak (the engine's 95th percentile), Loss over a bad-luck streak (the existing `streakLoss`) and the same loss as a percent of the account (the existing `streakLossPercent`), each with its explanatory line.
-5. THE Simulate_Tab Card SHALL take every verdict figure and tile figure from the engine and SHALL hard-code no figure.
+4. THE Simulate_Tab Card SHALL show four tiles: Typical streak (the engine's median), Bad-luck streak (the engine's 95th percentile), Loss over a bad-luck streak (the existing `streakLoss`) and the same loss as a percent of the account (the existing `streakLossPercent`), each with its explanatory line. Changed in group 13: the third and fourth tiles are replaced by "Typical deepest drop" and "Bad-luck drop" (Requirement 151). The first two tiles stay.
+5. THE Simulate_Tab Card SHALL take every verdict figure and tile figure from the engine and SHALL hard-code no figure. Changed in group 13: the two drop tile figures come from the new Account_Simulator, which is part of the engine in `apps/trade-checker/src`.
 6. THE Simulate_Tab Card SHALL use the engine's median and 95th percentile only, and SHALL NOT show a "half the runs hit 8 or more" line.
-7. THE Simulate_Tab SHALL need no engine change, and SHALL show no deepest-drop tile.
+7. THE Simulate_Tab SHALL need no engine change, and SHALL show no deepest-drop tile. Changed in group 13: the Simulate_Tab adds one new engine file (Requirement 150) and shows two deepest-drop tiles (Requirement 151). No existing engine file changes.
 
 ### Requirement 30: Simulate tab chart
 
@@ -514,7 +514,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 #### Acceptance Criteria
 
 1. THE Simulate_Tab Card SHALL show a histogram titled "Longest losing streak per run".
-2. THE Simulate_Tab Card SHALL build the histogram from the existing Streak_List and SHALL show no account-over-time chart.
+2. THE Simulate_Tab Card SHALL build the histogram from the existing Streak_List and SHALL show no account-over-time chart. Changed in group 13: the histogram still comes from the Streak_List, and the Card also shows the account chart "Account over {trades} trades" (Requirement 154).
 3. THE histogram SHALL be original inline SVG with `role="img"`, an accessible name and a text summary of the same data.
 4. THE histogram SHALL show each value by position and label and not by colour alone.
 5. THE histogram SHALL take its data from the Streak_List and SHALL hard-code no data point.
@@ -526,7 +526,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Simulate_Tab SHALL show the statement that every trade is assumed independent and the win rate never changes, and that real losses can cluster so real streaks can be longer. Changed in group 9: the statements sit in the Footer_Region (Requirements 57 and 59).
+1. THE Simulate_Tab SHALL show the statement that every trade is assumed independent and the win rate never changes, and that real losses can cluster so real streaks can be longer. Changed in group 9: the statements sit in the Footer_Region (Requirements 57 and 59). Changed in group 13: one more statement, "In this simulation, an account that reaches zero stops there.", sits on the Card and not in the Footer_Region (Requirement 153).
 2. THE Simulate_Tab SHALL show the text "Not investment advice".
 3. THE Simulate_Tab SHALL contain no forecast claim and no advice wording.
 
@@ -682,7 +682,7 @@ Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against 
 
 **Evidence limit.** The criteria below come from reading the code and the CSS against the Reference_Images at 1440px wide. No one has viewed the running apps, so the 1440px and 360px comparison is not a visual check. Each criterion that depends on how the page looks carries a CSS-text test or a hand check item, and the hand check stays with the user.
 
-**Where the Reference_Images and earlier requirements differ.** The Trade simulate image shows an account-over-time chart, deepest-drop tiles, a Runs input, a "Half the runs hit 8 or more" line and R figures for win and loss size. Requirements 28.2, 28.3, 29.6, 29.7 and 30.2 keep those out, and Requirement 42 keeps that rule. The written requirements win over the image for those items.
+**Where the Reference_Images and earlier requirements differ.** The Trade simulate image shows an account-over-time chart, deepest-drop tiles, a Runs input, a "Half the runs hit 8 or more" line and R figures for win and loss size. Requirements 28.2, 28.3, 29.6, 29.7 and 30.2 keep those out, and Requirement 42 keeps that rule. The written requirements win over the image for those items. Changed in group 13: the account-over-time chart, the deepest-drop tiles and a risk row are now built (Requirements 151, 152 and 154). The Runs input, the "Half the runs" line and the R figures stay out.
 
 **Decisions (settled; each is stated as a firm rule in the named requirement).**
 
@@ -704,9 +704,9 @@ Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against 
 
 #### Acceptance Criteria
 
-1. THE Group_9 work SHALL change no engine logic, no formula, no file under `apps/trade-checker/src` and no Physics formula module under `apps/physics/src/physics`.
+1. THE Group_9 work SHALL change no engine logic, no formula, no file under `apps/trade-checker/src` and no Physics formula module under `apps/physics/src/physics`. Changed in group 13: this limit holds for group 9 only. Group 13 adds the new file `apps/trade-checker/src/simulator/accounts.ts` and changes no existing file under `apps/trade-checker/src` (Requirement 150).
 2. THE Group_9 work SHALL add no buy, sell or take-the-trade wording.
-3. THE Group_9 work SHALL add no account-over-time chart, no deepest-drop tile, no Runs input, no "half the runs" line and no R figure on the Simulate_Tab.
+3. THE Group_9 work SHALL add no account-over-time chart, no deepest-drop tile, no Runs input, no "half the runs" line and no R figure on the Simulate_Tab. Changed in group 13: group 13 adds the account-over-time chart and two deepest-drop tiles (Requirements 151 and 154). The ban on a Runs input, a "half the runs" line and R figures stays (Requirement 159).
 4. THE Group_9 work SHALL leave the tiles, the price ladder, the Checks list and the Round-trip cost tile of the earlier groups as they are, except where a Group_9 requirement names a change.
 5. THE Group_9 work SHALL place every new text in the app Catalogues, SHALL add no `ui.` key, and SHALL write each new Bengali entry as a Needs_Review_Entry through the editor tool.
 6. THE Group_9 work SHALL add no new dependency.
@@ -940,7 +940,7 @@ Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against 
 
 #### Acceptance Criteria
 
-1. THE Trade_App SHALL place the scope statement, the 1R definition and the assumption statements of Requirement 27 criterion 3, and the Simulate independence statements of Requirement 31 criterion 1, in the Footer_Region under both columns. Changed in group 9: this is the settled place and replaces the earlier choice between four places.
+1. THE Trade_App SHALL place the scope statement, the 1R definition and the assumption statements of Requirement 27 criterion 3, and the Simulate independence statements of Requirement 31 criterion 1, in the Footer_Region under both columns. Changed in group 9: this is the settled place and replaces the earlier choice between four places. Changed in group 13: the zero-account statement "In this simulation, an account that reaches zero stops there." is the one Simulate statement that sits on the Card and not in the Footer_Region (Requirement 153).
 2. THE Trade_App SHALL keep every one of these statements in the document, on screen with no button press.
 3. THE Footer_Region SHALL keep the charge sources and the date checked at its start and "Not investment advice" at its end on the first line, as Requirement 57 criterion 2 states, and SHALL show the long statements on the lines that follow.
 4. THE Check_Tab Card and THE Check_Tab Stage SHALL no longer hold these statements, and THE Stage "Assumptions (M)" Details_Button and its list of rate assumptions SHALL stay as Requirement 23 criterion 6 states. Changed in group 9: "stay" means stay in the Stage, and the list of rate assumptions sits directly under its button (Requirement 70).
@@ -996,7 +996,7 @@ Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against 
 #### Acceptance Criteria
 
 1. WHEN the engine `streakLossPercent` is above 100, THE Simulate_Tab Card SHALL show the Streak_Loss_Line under the tiles.
-2. THE Streak_Loss_Line SHALL state the fact that the loss over a bad-luck streak is more than the whole account, and SHALL show the same percent figure, with the same formatting, as the fourth Simulate tile.
+2. THE Streak_Loss_Line SHALL state the fact that the loss over a bad-luck streak is more than the whole account, and SHALL show the percent figure that `streakLossPercent` gives for the existing `streakLoss` and the account, written with 2 decimals through the formatter. Changed in group 13: the earlier wording named the fourth Simulate tile, which group 13 removes (Requirement 151). The line keeps its text, its condition and its place under the tiles, and takes its figure from `streakLossPercent` and not from a tile.
 3. THE Streak_Loss_Line SHALL use no advice wording and no forecast claim.
 4. WHEN `streakLossPercent` is exactly 100, THE Simulate_Tab Card SHALL show no Streak_Loss_Line.
 5. WHILE the streak loss figure is hidden in learning mode, THE Simulate_Tab Card SHALL show no Streak_Loss_Line, and the number SHALL appear nowhere in the document.
@@ -1013,7 +1013,7 @@ Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against 
 2. THE Simulate_Tab SHALL keep the "longest streak" sentence, the "chance of a streak of the check length" sentence and the runs note, because the tiles do not show them and the Check length input has no other visible effect.
 3. THE catalogue keys `trade.sim.result.*` SHALL stay in both Catalogues and in `apps/trade-checker/src/sim-keys.ts`, and THE placeholders pinned by `tests/trade-checker/sim-keys.test.ts` SHALL stay.
 4. THE tests that read the three removed sentences through `.trade-sim-results` (`tests/trade-checker/ui-simulator.test.tsx`, `ui-sim-stage.test.tsx` and `ui-sim-streak-figures.test.tsx`) SHALL keep every number assertion, and SHALL change only where they look, so that each number is read from its tile.
-5. THE removal is a settled decision: the median, 95th-percentile and loss sentences leave, and the longest-streak sentence, the chance sentence and the runs note stay.
+5. THE removal is a settled decision: the median, 95th-percentile and loss sentences leave, and the longest-streak sentence, the chance sentence and the runs note stay. Changed in group 13: criteria 1 and 4 name the loss and percent tiles, which group 13 replaces with the drop tiles (Requirement 151). The loss sentence stays removed, and the tests that read the loss and percent tiles change as Requirement 160 states.
 
 ### Requirement 65: Histogram hides what it reveals
 
@@ -1021,7 +1021,7 @@ Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against 
 
 #### Acceptance Criteria
 
-1. WHILE the median, the 95th percentile or the longest streak is hidden in learning mode, THE histogram in `apps/trade-checker/ui/streak-histogram.tsx` SHALL hide its bars, its counts and its text summary.
+1. WHILE the median, the 95th percentile or the longest streak is hidden in learning mode, THE histogram in `apps/trade-checker/ui/streak-histogram.tsx` SHALL hide its bars, its counts and its text summary. Changed in group 13: the bad-luck label of Requirement 156 hides together with the bars, so the hidden histogram still shows only its title and the hidden-answer text.
 2. WHILE no figure that the histogram reveals is hidden, THE histogram SHALL show its bars, its counts and its text summary as Requirement 30 states.
 3. THE test suite SHALL check each of the three hidden cases on its own, with the working in a comment.
 
@@ -1307,7 +1307,7 @@ Group 10 (Requirements 83 to 121) brings the look of the shared Shell and of thr
 
 **Settled decisions that override the Mockup_Sources.**
 
-- Group 10 adds no feature, no number, no text and no logic. The Mockup_Sources show an account-over-time chart, deepest-drop tiles, a Runs input, R figures for win and loss size, a "Half the runs" line, an advice sentence in the verdict body, a right-pushed "Not investment advice" and the Level_Chart price drawing. None of these is built. Requirements 28, 29, 30, 42 and 81 stay in force.
+- Group 10 adds no feature, no number, no text and no logic. The Mockup_Sources show an account-over-time chart, deepest-drop tiles, a Runs input, R figures for win and loss size, a "Half the runs" line, an advice sentence in the verdict body, a right-pushed "Not investment advice" and the Level_Chart price drawing. None of these is built. Requirements 28, 29, 30, 42 and 81 stay in force. Changed in group 13: the account-over-time chart, the deepest-drop tiles and a risk row are built (Requirements 151, 152 and 154), and Requirements 28, 29, 30 and 42 carry a note of the change. The Runs input, the "Half the runs" line and the R figures stay unbuilt.
 - Every current control keeps its element and its type. Unselected tabs stay outlined. The words Pass and Fail stay.
 - "Not investment advice" follows the other footer lines (Requirement 81).
 - The current four bats stay (Requirements 15 and 48). The Mockup_Sources show five bats that flap.
@@ -1331,7 +1331,7 @@ Group 10 (Requirements 83 to 121) brings the look of the shared Shell and of thr
 3. THE Group_10 work SHALL write every size in rem, em or a Theme_Token, using 16px to the rem for each Mockup_Value given in px.
 4. THE Group_10 work SHALL write every colour as a `var(--hh-...)` reference outside the rule that defines the Theme_Tokens, and SHALL add no inline `style` attribute.
 5. THE Group_10 work SHALL treat the Current_Screenshots as a record of today and never as a target.
-6. THE Group_10 work SHALL change no file under `apps/trade-checker/src`, no Physics formula module and no Protected_File.
+6. THE Group_10 work SHALL change no file under `apps/trade-checker/src`, no Physics formula module and no Protected_File. Changed in group 13: this limit holds for group 10 only (Requirement 150).
 7. WHEN a task of Group_10 is complete, THE full test suite SHALL pass with only the changes that Requirement 119 lists, THE typecheck SHALL report no error, and the task text SHALL say so.
 8. THE Group_10 work SHALL add no dependency.
 
@@ -1770,7 +1770,7 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 1. THE note about win and loss sizes SHALL be 0.8125rem in the muted token.
 2. THE win rate, Trades per run and Check length controls SHALL use the input rows of Requirement 108 and SHALL keep their element and type.
 3. THE Win size and Loss size SHALL show as boxes with the field background, a radius of 0.625rem, a padding of 0.625rem 0.75rem, weight 600 and tabular digits, in the correct colour for the win and the wrong text token for the loss, with money figures only.
-4. THE runs note SHALL stay plain text, and THE panel SHALL show no Runs input and no risk row.
+4. THE runs note SHALL stay plain text, and THE panel SHALL show no Runs input and no risk row. Changed in group 13: the panel shows the read-only "Risk per trade" row under Loss size (Requirement 152). The panel still shows no Runs input.
 5. THE Run again button SHALL be 48px tall with a radius of 0.75rem, the primary orange fill, the button text token, weight 600 and size 1rem, at the bottom of the panel.
 6. THE test suite SHALL read the CSS text and check the values.
 
@@ -1795,8 +1795,8 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 #### Acceptance Criteria
 
 1. THE four Simulate tiles SHALL use the Tile style of Requirement 111.
-2. THE Bad-luck streak figure and THE loss figures SHALL use the wrong text token, and the tile text SHALL name the state, so that colour is not the only signal.
-3. THE tiles SHALL stay the existing four (typical streak, bad-luck streak, loss over a bad-luck streak, loss as a percent of the account), with no deepest-drop tile.
+2. THE Bad-luck streak figure and THE loss figures SHALL use the wrong text token, and the tile text SHALL name the state, so that colour is not the only signal. Changed in group 13: the figures that use the wrong text token are the Bad-luck streak figure and the Bad-luck drop figure. The two loss tiles leave.
+3. THE tiles SHALL stay the existing four (typical streak, bad-luck streak, loss over a bad-luck streak, loss as a percent of the account), with no deepest-drop tile. Changed in group 13: the tiles stay four, and they are typical streak, bad-luck streak, typical deepest drop and bad-luck drop (Requirement 151).
 4. THE Streak_Loss_Line of Requirement 63 SHALL keep its place under the tiles.
 5. THE test suite SHALL read the CSS text and check the values.
 
@@ -1807,13 +1807,13 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 #### Acceptance Criteria
 
 1. THE histogram panel SHALL have the stage panel token, a 1px stage border, a radius of 1rem and a padding of 1.125rem, with its title 0.8125rem in the muted token.
-2. THE axis line SHALL be `#3a2f52` and THE bars SHALL be filled `#8d80a8`. THE current bar width, bar spacing, drawing box and tick labels SHALL stay. The 16-unit bar width, the 6-unit spacing, the radius of 2 units and the every-third tick label are deferred and not built.
+2. THE axis line SHALL be `#3a2f52` and THE bars SHALL be filled `#8d80a8`. THE current bar width, bar spacing, drawing box and tick labels SHALL stay. Changed in group 13: the drawing box grows upward for the bad-luck label (Requirement 156). The `viewBox` width, every existing coordinate, the bar width, the bar spacing and the tick labels stay. The 16-unit bar width, the 6-unit spacing, the radius of 2 units and the every-third tick label are deferred and not built.
 3. THE bar of the most common streak SHALL be filled with the primary orange.
 4. THE bars at and above the bad-luck streak SHALL be filled with the wrong colour.
 5. THE histogram SHALL keep a text summary and the position and label of each bar, so that no value shows by colour alone.
-6. THE histogram SHALL fill the width of the Card, with no account-over-time panel beside it.
+6. THE histogram SHALL fill the width of the Card, with no account-over-time panel beside it. Changed in group 13: where the Card content is at least 49rem wide, the histogram and the account chart sit side by side and each takes half the row. Below that width the histogram fills the width of the Card, as before (Requirement 155).
 7. THE histogram SHALL keep Requirement 65: it hides its bars, counts and summary while a revealed figure is hidden.
-8. THE histogram SHALL add no annotation text, and THE existing `trade-histogram-note` SHALL stay.
+8. THE histogram SHALL add no annotation text, and THE existing `trade-histogram-note` SHALL stay. Changed in group 13: the histogram adds one annotation, the bad-luck label of Requirement 156, with its own class. The `trade-histogram-note` stays.
 9. THE test suite SHALL read the markup and the CSS text and check the three fills and that no animation exists. The bar size is not tested.
 
 ### Group 10, last
@@ -2014,7 +2014,7 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 1. THE histogram is an SVG scaled to its container, so THE on-screen text size SHALL equal the `font-size` in the SVG multiplied by the container width and divided by the `viewBox` width. THE requirement and the test SHALL use this relationship.
 2. WHEN the window is 1440px wide, THE peak label, the tick numbers and the axis title SHALL look no larger than 14px on screen.
 3. WHEN the window is 400px wide, THE peak label, the tick numbers and the axis title SHALL look no smaller on screen than they do now.
-4. THE change SHALL keep the bar width, the bar spacing, the drawing box (`viewBox`), the chosen tick labels and the full width of the Card.
+4. THE change SHALL keep the bar width, the bar spacing, the drawing box (`viewBox`), the chosen tick labels and the full width of the Card. Changed in group 13: the `viewBox` keeps its width of 320 and grows upward (Requirement 156), and the histogram takes half the Card row where the account chart sits beside it (Requirement 155). Criteria 2 and 3 keep their limits (at most 14px at 1440px, and at least 9.6px at 400px), and criterion 5 reads the new panel width (Requirement 155 criterion 6).
 5. THE width arithmetic SHALL be shown in the task and in the test comment. THE test SHALL work out the on-screen size at 1440px and at 400px from the font size, the container width and the `viewBox` width, for example: container width W, `viewBox` width 400, font size F, on-screen size = F x W / 400, and SHALL show that the result is at most 14px at 1440px and at least the current size at 400px. THE container width at each window width SHALL be worked out from the shell and Card rules (shell side padding, Card padding, any maximum width), with each step written out.
 6. THE change SHALL be appearance only, SHALL change no markup, text, number, translation key or logic, and SHALL use neither the `order` property nor any `-reverse` direction. IF the font size must change in the SVG markup to meet criterion 2, THEN THE task SHALL prefer CSS, and SHALL stop and report under criterion 8 when CSS cannot do it.
 7. THE change SHALL work in English and in Bengali at 400px and at 1440px.
@@ -2154,7 +2154,7 @@ Group 11 (Requirements 132 to 145) makes the Trade checker Check tab at a window
 #### Acceptance Criteria
 
 1. THE Group_11 work SHALL change markup, CSS and UI components in `apps/trade-checker/ui` and, only where Requirement 142 needs it, the way the app fills the Shell slots.
-2. THE Group_11 work SHALL change no calculation, no formula, no rounding and no file under `apps/trade-checker/src`.
+2. THE Group_11 work SHALL change no calculation, no formula, no rounding and no file under `apps/trade-checker/src`. Changed in group 13: this limit holds for group 11 only (Requirement 150).
 3. THE Group_11 work SHALL build the Price_Chart and every control the mockup shows from numbers that the app already calculates.
 4. THE Group_11 work SHALL change no logic test, no key-coverage test, no accessible-name test and no Protected_File (the scan helpers `scan.ts` and `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, every `tsconfig` file and the Vitest config).
 5. THE Group_11 work SHALL delete no statement and no input that the app has today. WHERE the mockup does not show an item, THE item SHALL move into a Details block or below the Mockup_Area.
@@ -2410,3 +2410,270 @@ Group 11 (Requirements 132 to 145) makes the Trade checker Check tab at a window
 10. WHEN the browser tab becomes visible again, THE Sound_Module SHALL bring sound back unless the Mute_Button has muted it.
 11. THE Sound_Module SHALL keep every rule of Requirements 35 and 36 that this requirement does not change, namely: no audio file, no storage, a volume cap of 0.25, no sound before a user action, and silence with no error to the learner when the browser has no Web Audio API.
 12. THE test suite SHALL check criteria 1 to 11 with a fake audio context, including each duration, the once-only rules, the mute and hidden-tab behaviour and the volume cap.
+
+### Group 13 introduction note: Simulate account figures
+
+Group 13 (Requirements 147 to 161) adds account figures to the Simulate tab of the Trade app. It adds a pure calculation of the account balance after each trade of each simulated run, two deepest-drop tiles in place of the two loss tiles, a read-only "Risk per trade" row, a zero-account sentence, a chart "Account over {trades} trades", and a bad-luck label on the histogram. It runs after group 12 and before task 8.
+
+**Product-rule conflict.** The product rules list the Monte Carlo losing-streak simulator and say that no feature is added that they do not list. They do not list deepest-drop tiles, an account chart or a risk row. The user asked for these in this group, so this group builds them, and the product rules file is not changed here. The user should confirm that the product rule is read as widened for these items. Every other product rule stays: stocks and ETFs only, no advice wording, and the statement that trades are independent.
+
+**Evidence limit.** The criteria come from reading the Simulate sources under `apps/trade-checker/src/simulator` and `apps/trade-checker/ui`, the catalogues, and the tests under `tests/trade-checker` and `tests`. No one has viewed the running app, so each criterion that depends on how the page looks carries a CSS-text or markup test and a hand check item for the user.
+
+**Terms.**
+- **Win_Size**: the net target profit after costs, `position.netTargetProfit`. It may be zero or negative.
+- **Loss_Size**: the net stop loss after costs, `position.netStopLoss`. It is a positive amount.
+- **Outcome_List**: a list with one entry for each trade of one run, each entry a win or a loss.
+- **Balances_Function**: the function `balancesFor(account, winSize, lossSize, outcomes)` in `apps/trade-checker/src/simulator/accounts.ts`.
+- **Drop_Function**: the function `deepestDropPercent(balances)` in the same file.
+- **Account_Simulator**: the function `simulateAccounts` in the same file. Its name is fixed here so that the tests and the design agree.
+- **Balance_List**: the list of n + 1 balances that the Balances_Function returns for a run of n trades.
+- **Drop_List**: the list of the deepest drop of every run, in run order.
+- **Sample_Trades**: the trade numbers at which the Account_Simulator records the balance percentiles.
+- **Account_Band**: for each sampled trade, the 5th, the 50th and the 95th nearest-rank percentile of the balances of all runs at that trade.
+- **Drop_Tile**: one of the two tiles "Typical deepest drop" and "Bad-luck drop".
+- **Risk_Row**: the read-only row "Risk per trade" in the Simulate Stage.
+- **Account_Chart**: the inline SVG chart "Account over {trades} trades" with its caption and text summary.
+- **Histogram_Panel**: the panel of the existing histogram `apps/trade-checker/ui/streak-histogram.tsx`.
+- **Account_Panel**: the panel that holds the Account_Chart, its caption and its text summary.
+- **Bad_Luck_Label**: the histogram label "{streak}+: at least 1 run in 20".
+- **Hidden_Figure**: a figure for which the formatter returns the hidden-answer label in place of its text, as Requirement 65 reads it.
+
+**Settled decisions.**
+- `simulateStreaks`, the existing figures (`summarise`, `hitShare`, `streakLoss`, `streakLossPercent`) and the 2000 runs stay as they are. The Account_Simulator reads the same random stream in the same order, so the streak figures and the account figures describe the same runs.
+- Account balances use fixed amounts for each win and each loss. They do not compound. A balance that reaches zero stays zero.
+- The Risk_Row, while the Loss_Size is a Hidden_Figure, stays in the Stage and shows the hidden-answer label in place of its value. This is the reading of "hidden whenever the loss size is hidden" that Requirement 152 uses, and the user should confirm it.
+- The catalogue keys of the two removed loss tiles stay in both Catalogues. The key `trade.sim.tile.percent.value` ("{percent}%") is reused by the Drop_Tiles (Requirement 158).
+- The old Simulate result sentences stay removed (Requirement 64). The loss amount over a bad-luck streak no longer shows on a tile, and the Streak_Loss_Line shows the percent figure only while it is above 100.
+
+### Group 13, Simulate account figures
+
+### Requirement 147: Account balances of one run
+
+**User Story:** As a trade checker user, I want the account value after each trade of a simulated run, so that the simulator can show how the account moves.
+
+#### Acceptance Criteria
+
+1. WHEN the Balances_Function receives an account, a Win_Size, a Loss_Size and an Outcome_List of n trades, THE Balances_Function SHALL return a Balance_List of n + 1 balances whose first value equals the account.
+2. WHILE no balance of the run has reached zero or less, THE Balances_Function SHALL give the balance after trade i as account + wins × Win_Size − losses × Loss_Size, with wins and losses counted in the first i outcomes.
+3. WHEN a balance is zero or less, THE Balances_Function SHALL give that balance as 0, and SHALL give 0 for every later balance of the run, including after a later win.
+4. WHERE the Win_Size is zero or negative, THE Balances_Function SHALL apply the same formula, because the Win_Size is the net target profit after costs and costs can equal or exceed the gain.
+5. THE Balances_Function SHALL round no value.
+6. IF the account is not a finite number above zero, or the Loss_Size is not a finite number above zero, or the Win_Size is not a finite number, THEN THE Balances_Function SHALL throw a `RangeError`.
+7. THE test suite SHALL check three hand-worked examples, each with its working in a comment:
+   - Account 1000, Win_Size 200, Loss_Size 100, outcomes win, loss, loss, win, loss: the balances are 1000, 1200, 1100, 1000, 1200, 1100, from 1000 + 200 = 1200, 1200 − 100 = 1100, 1100 − 100 = 1000, 1000 + 200 = 1200, 1200 − 100 = 1100.
+   - Account 250, Win_Size 200, Loss_Size 100, outcomes loss, loss, loss, win: the balances are 250, 150, 50, 0, 0, because 50 − 100 = −50 is zero or less and so is 0, and the later win leaves 0.
+   - Account 1000, Win_Size −10, Loss_Size 100, outcomes win, loss: the balances are 1000, 990, 890, from 1000 − 10 = 990 and 990 − 100 = 890.
+
+### Requirement 148: Deepest drop of one run
+
+**User Story:** As a trade checker user, I want the deepest fall from a high point in each simulated run, so that I see how bad the worst stretch of a run was.
+
+#### Acceptance Criteria
+
+1. WHEN the Drop_Function receives a Balance_List, THE Drop_Function SHALL return the largest value of (peak − balance) ÷ peak × 100 over all balances of the list, with peak the highest balance up to and including that balance, starting at trade 0.
+2. WHEN no balance of the list falls below the highest balance before it, THE Drop_Function SHALL return 0.
+3. IF the Balance_List is empty or its first balance is not above zero, THEN THE Drop_Function SHALL throw a `RangeError`.
+4. THE Drop_Function SHALL round no value.
+5. THE test suite SHALL check three hand-worked examples, each with its working in a comment, and SHALL compare each result with a tolerance of 1e-9, because the formula divides before it multiplies:
+   - Balances 1000, 1200, 1100, 1000, 1200, 1100: the peak is 1200 from trade 1, the lowest balance after it is 1000, and the drop is (1200 − 1000) ÷ 1200 × 100 = 16.666…. The drop at the last trade is (1200 − 1100) ÷ 1200 × 100 = 8.33…, which is smaller.
+   - Balances 250, 150, 50, 0, 0: the peak is 250 and the drop to 0 is (250 − 0) ÷ 250 × 100 = 100.
+   - Balances 1000, 990, 890: the peak is 1000 and the drop is (1000 − 890) ÷ 1000 × 100 = 11.
+
+### Requirement 149: Account simulation of many runs
+
+**User Story:** As a trade checker user, I want the account figures to come from the same simulated runs as the streak figures, so that the tiles, the histogram and the chart agree.
+
+#### Acceptance Criteria
+
+1. THE Account_Simulator SHALL take the win basis points, the trades per run, the run count, the seed, the account, the Win_Size and the Loss_Size.
+2. THE Account_Simulator SHALL read one random stream, run by run and trade by trade, with `seedToState`, `nextState` and `isWin`, and SHALL never restart the stream between runs, so that for the same win basis points, trades per run, run count and seed, its runs are the runs of `simulateStreaks`.
+3. THE Account_Simulator SHALL return the Drop_List, with one deepest drop for each run, in run order.
+4. THE Account_Simulator SHALL record the balances at the Sample_Trades, where k is the smaller of the trades per run and 100, and the Sample_Trades are floor(j × trades per run ÷ k) for j = 0 to k, worked out with whole-number arithmetic.
+5. THE Account_Simulator SHALL return, for each sampled trade, the 5th, the 50th and the 95th nearest-rank percentile of the balances of all runs at that trade, taken with `valueAtPercent`.
+6. IF the win basis points are not a whole number from 0 to 10000, or the trades per run are not a whole number of at least 1, or the run count is not a whole number of at least 1, or the seed is not a whole number of at least 0, or the account is not a finite number above zero, or the Win_Size is not a finite number, or the Loss_Size is not a finite number above zero, THEN THE Account_Simulator SHALL throw a `RangeError`, as `simulateStreaks` does for its arguments.
+7. THE test suite SHALL check these hand-worked examples, each with its working in a comment:
+   - Win rate 0, account 1000, Win_Size 200, Loss_Size 100, 5 trades: every trade loses, so the balances are 1000, 900, 800, 700, 600, 500 in every run, every run ends at 500, every deepest drop is (1000 − 500) ÷ 1000 × 100 = 50, and the 5th, 50th and 95th percentiles are equal at every sampled trade because all runs are the same.
+   - 250 trades: k is the smaller of 250 and 100, which is 100. For j = 1 the trade is floor(1 × 250 ÷ 100) = floor(2.5) = 2, and for j = 100 the trade is floor(100 × 250 ÷ 100) = 250.
+   - 100 trades or fewer: k equals the trades per run, so every trade from 0 to the last is sampled.
+8. THE test suite SHALL add one test that rebuilds a small run set (for example 3 runs of 4 trades) from `seedToState`, `nextState` and `isWin`, works out each run's Balance_List and deepest drop with the Balances_Function and the Drop_Function, takes the percentiles with `valueAtPercent`, and compares the result with the Account_Simulator.
+
+### Requirement 150: Calculation file rules
+
+**User Story:** As a maintainer, I want the new calculation in one pure file that leaves the existing simulator untouched, so that the streak figures stay trustworthy.
+
+#### Acceptance Criteria
+
+1. THE Balances_Function, THE Drop_Function and THE Account_Simulator SHALL live in the new file `apps/trade-checker/src/simulator/accounts.ts`.
+2. THE file SHALL import only from `generator`, `constants` and `percentile` of the same folder, and SHALL NOT import `simulate.ts`, because two existing tests replace the module `simulate.ts` with a stand-in that holds `simulateStreaks` only.
+3. THE file SHALL be Engine_Core code: no React, no DOM type, no browser global, no `Math.` call, no `toFixed`, `toPrecision` or `toLocaleString`, and no string that reads as a sentence, as the app source scan requires.
+4. THE file SHALL leave `simulateStreaks`, `summarise`, `hitShare`, `streakLoss`, `streakLossPercent` and every other existing file under `apps/trade-checker/src` unchanged, except that `apps/trade-checker/src/simulator/index.ts` MAY gain one export line.
+5. THE file SHALL hold named constants for the 5th percentile, and SHALL reuse the existing named constants for the 50th and the 95th percentile.
+6. THE file SHALL hold no comment that reads as a planning note, as Requirement 39 states.
+7. THE test suite SHALL cover each function of the file in a new test file under `tests/trade-checker`, with the hand-worked examples of Requirements 147 to 149, as Requirement 38 criterion 3 requires.
+
+### Requirement 151: Drop tiles
+
+**User Story:** As a trade checker user, I want tiles for the typical and the bad-luck deepest drop, so that I see how far the account can fall from a high point.
+
+#### Acceptance Criteria
+
+1. THE Simulate_Tab Card SHALL show four tiles in one list, in this order: Typical streak, Bad-luck streak, Typical deepest drop, Bad-luck drop. THE third and fourth tiles SHALL replace the tiles "Loss over a bad-luck streak" and "Same loss as a share of the account".
+2. THE tile "Typical deepest drop" SHALL show the median of the Drop_List, taken with `valueAtPercent` at the 50th percentile, with the note "At least half of the runs fell no further than this, measured from a high point."
+3. THE tile "Bad-luck drop" SHALL show the 95th nearest-rank percentile of the Drop_List, taken with `valueAtPercent`, in the wrong text token, with the note "At least 95 in every 100 runs fell no further than this."
+4. THE Drop_Tile figure SHALL go through the formatter with 1 decimal and SHALL be followed by the percent sign, from the existing key `trade.sim.tile.percent.value`.
+5. WHILE a Drop_Tile figure is a Hidden_Figure, THE Drop_Tile SHALL show the hidden-answer label alone, with no percent sign.
+6. THE tiles "Typical streak" and "Bad-luck streak" SHALL keep their title, figure, note and colours.
+7. THE Drop_Tiles SHALL use the shared Simulate tile rules of Requirements 111 and 116, with labels in normal case (Requirement 128) and the figure on one line, and the Bad-luck drop title SHALL name the state so that colour is not the only signal.
+8. THE Streak_Loss_Line of Requirement 63 SHALL keep its text, its condition (`streakLossPercent` above 100) and its place under the tiles.
+9. THE test suite SHALL check both Drop_Tiles against a recomputation from the Drop_List, with a hand-worked example in a comment, and SHALL check that the two loss tiles are gone and that the Streak_Loss_Line is unchanged.
+
+### Requirement 152: Risk per trade row
+
+**User Story:** As a trade checker user, I want to see the risk of one trade as a share of my account next to the loss size, so that I read the loss in context.
+
+#### Acceptance Criteria
+
+1. WHILE the Simulate Stage shows the Loss_Size, THE Simulate Stage SHALL show the read-only row "Risk per trade" directly under the Loss_Size row.
+2. THE Risk_Row SHALL show `streakLossPercent(Loss_Size, account)` through the formatter with 2 decimals, in the text "{percent}% of account, costs included".
+3. THE Risk_Row SHALL be plain text and SHALL hold no input, no button and no tab stop.
+4. WHILE the Loss_Size is a Hidden_Figure, THE Risk_Row SHALL show the hidden-answer label in place of its value, with no percent sign, no "of account" text and no number.
+5. THE Risk_Row SHALL use its own class and its own rule, and SHALL leave the rules of `.trade-sim-win-size`, `.trade-sim-loss-size` and `.trade-sim-fact-value` as they are.
+6. THE Risk_Row text SHALL wrap inside the Stage at 400px with no sideways scroll, and the percent figure itself SHALL stay on one line.
+7. THE test suite SHALL check the value with a hand-worked example in a comment (for example Loss_Size 50 and account 1000 give 50 ÷ 1000 × 100 = 5.00, so the text reads "5.00% of account, costs included"), the position under Loss size, the hidden case and the read-only markup.
+
+### Requirement 153: Zero-account sentence
+
+**User Story:** As a trade checker user, I want the rule for an empty account stated, so that I read the chart and the drops correctly.
+
+#### Acceptance Criteria
+
+1. WHILE the Simulate_Tab Card shows its results, THE Card SHALL show the sentence "In this simulation, an account that reaches zero stops there."
+2. THE sentence SHALL sit in the Card with the existing assumption sentences, outside the verdict box and outside `.trade-sim-results`.
+3. THE sentence SHALL stay visible in learning mode, because it holds no number.
+4. THE sentence SHALL hold no advice wording and no forecast claim.
+5. THE test suite SHALL check that the sentence shows in English and in Bengali and sits outside the verdict box.
+
+### Requirement 154: Account chart
+
+**User Story:** As a trade checker user, I want a chart of how the account moves over the trades of the simulated runs, so that I see the spread of results and not only the streaks.
+
+#### Acceptance Criteria
+
+1. THE Account_Panel SHALL show the title "Account over {trades} trades", with the trades per run through the formatter, in the box style of Requirement 117 criterion 1.
+2. THE Account_Chart SHALL be one original inline `<svg>` with `role="img"`, an accessible name, and a text summary that the SVG points to with `aria-describedby`.
+3. THE Account_Chart SHALL draw a shaded band from the 5th to the 95th percentile of the Account_Band at each sampled trade, a line for the 50th percentile, and a dashed line at the starting account value.
+4. THE Account_Chart SHALL place each sampled trade at x proportional to the trade number divided by the trades per run, and SHALL scale the vertical axis over the smallest and the largest plotted value, including the starting account value.
+5. WHEN the smallest and the largest plotted value are equal, THE chart geometry SHALL place every line and the band at the vertical middle, and SHALL perform no division by zero.
+6. THE Account_Chart SHALL write the labels "start" (for the dashed line), "trade 0", "trade {trades}" and "middle value" (for the median line), and no other label inside the SVG.
+7. THE Account_Panel SHALL show the caption "Shaded band: at each trade, at least 90 in every 100 runs are inside it. Line: the middle value at each trade."
+8. THE text summary SHALL read "After {trades} trades, the middle account value is {middle}. At least 90 in every 100 runs are between {low} and {high}.", with the middle, low and high values taken from the 50th, 5th and 95th percentile at the last sampled trade.
+9. THE chart SHALL write each money value with the currency symbol and 2 decimals through the formatter, and SHALL write each number through the formatter.
+10. THE chart SHALL show each part by position, line style and label, and not by colour alone: the median is a solid line, the start is a dashed line, and the band is a filled area.
+11. THE chart SHALL hold no animation, no inline `style` attribute, no inline colour value and no gradient, and SHALL take every colour from theme tokens through the stylesheet.
+12. THE chart text SHALL keep the contrast of Requirement 5 criterion 1, and the band and the lines SHALL keep the 3 to 1 contrast of Requirement 5 criterion 6 against the panel colour.
+13. THE chart drawing parts SHALL be hidden from assistive technology, because the text summary states the figures.
+14. THE chart SHALL use class names of its own and none of the `trade-chart-*` class names of the Price_Chart.
+15. THE chart geometry SHALL be a pure function in `apps/trade-checker/ui` that uses no `Math.` call, as the Trade_UI source scan requires, and that rounds no coordinate.
+16. WHEN the simulator inputs are invalid and the Card shows no results, THE Card SHALL show no Account_Chart.
+17. THE test suite SHALL check the geometry with a hand-worked example in a comment (for example account 1000, a low of 800 and a high of 1200 put the start line at the vertical middle), the flat-range case (account 1000, Win_Size 0 and a win rate of 100, so every balance is 1000), the labels, the caption, the summary text, the accessible name and the markup rules of criteria 11, 13 and 14.
+
+### Requirement 155: Chart placement and chart text size
+
+**User Story:** As a trade checker user, I want the chart beside the histogram when the Card is wide and below it when the Card is narrow, so that both stay readable at every width.
+
+#### Acceptance Criteria
+
+1. WHERE the Card content is at least 49rem wide, which is two panels of at least 24rem and a gap of 1rem, THE Simulate_Tab Card SHALL show the Histogram_Panel and the Account_Panel side by side, each taking half the row.
+2. WHERE the Card content is less than 49rem wide, THE Simulate_Tab Card SHALL show the Account_Panel below the Histogram_Panel, each at the full width of the Card.
+3. AT 400px and at 360px, in English and in Bengali, THE Simulate_Tab Card SHALL cause no sideways scrolling, SHALL clip no label and SHALL overlap no element.
+4. THE DOM order SHALL be the Histogram_Panel and then the Account_Panel, so that the keyboard reading order follows the visual order.
+5. THE rules of this requirement SHALL use neither the `order` property nor any `-reverse` direction.
+6. THE text of the histogram (the most-common note, the tick numbers, the axis title and the Bad_Luck_Label) and the text of the Account_Chart SHALL look at least 9.6px and at most 14px on screen at 1440px, at 400px and at a Card content width of 49rem. THE on-screen size SHALL be worked out as the font size in the SVG × the SVG width ÷ the `viewBox` width, as Requirement 129 criterion 1 states, with each step of the width arithmetic written in the test comment. For example, at 1440px the Card content is 804.67px, each panel is (804.67 − 16) ÷ 2 = 394.33px, the SVG is 394.33 − 2 − 36 = 356.33px, and a font size of 10 in a `viewBox` of 320 gives 10 × 356.33 ÷ 320 = 11.1px.
+7. THE test suite SHALL check the layout rules and the parent rules the result depends on in the CSS text, and the hand check SHALL confirm at 1440px, at 400px and at 360px, in English and in Bengali, the placement and the text size. This check is for the user, because jsdom has no layout.
+
+### Requirement 156: Histogram bad-luck label
+
+**User Story:** As a trade checker user, I want the histogram to mark where the worst one in twenty runs begin, so that I read the bad-luck streak on the chart.
+
+#### Acceptance Criteria
+
+1. THE histogram SHALL show the label "{streak}+: at least 1 run in 20", with the streak taken from the 95th-percentile streak (`summarise(list).high`) through the formatter with 0 decimals.
+2. THE Bad_Luck_Label SHALL be an SVG `<text>` element in the wrong text token, with a class of its own that is not `trade-histogram-note`, `trade-histogram-tick` or `trade-histogram-axis`.
+3. THE histogram `viewBox` SHALL extend upward, with a smaller minimum y, a width of 320 and a larger height, and SHALL keep every existing coordinate of the bars, the base line, the note, the ticks and the axis title.
+4. THE Bad_Luck_Label SHALL sit in the new band above the existing note line, so that it overlaps neither the most-common note nor any bar.
+5. THE Bad_Luck_Label SHALL sit at the first bar that is at or above the bad-luck streak, and SHALL use the same start, middle or end anchor rule as the most-common note, so that the label stays inside the `viewBox` width in English and in Bengali.
+6. WHILE the histogram is hidden in learning mode (Requirement 65), THE Bad_Luck_Label SHALL be hidden with the bars.
+7. THE test suite SHALL check the label text, its class and colour, the `viewBox` values, that every existing coordinate is unchanged, the band position with a hand-worked example in a comment, the anchor rule and the hidden case.
+
+### Requirement 157: Learning mode hides the account figures
+
+**User Story:** As a learner in learning mode, I want the account figures to leak no hidden answer, so that I cannot read the answer from a tile or the chart.
+
+#### Acceptance Criteria
+
+1. WHILE the Win_Size or the Loss_Size is a Hidden_Figure, tested on the money figure as the Simulate Stage shows it, THE two Drop_Tiles SHALL show the hidden-answer label alone, with no percent sign.
+2. WHILE the Win_Size or the Loss_Size is a Hidden_Figure, THE Account_Panel SHALL keep its title and show the hidden-answer label in place of the band, the lines, the labels, the caption and the text summary, as Requirement 65 does for the histogram.
+3. WHILE the Win_Size or the Loss_Size is a Hidden_Figure, no drop percent, no balance, no middle, low or high value and no Risk_Row percent SHALL appear anywhere in the document.
+4. THE trades per run in the Account_Panel title SHALL stay visible while the Win_Size or the Loss_Size is a Hidden_Figure, because it is an input and not a related number.
+5. WHILE a hidden value is shown as the hidden-answer label, THE value SHALL carry no currency symbol and no percent sign.
+6. WHILE the Win_Size and the Loss_Size are not Hidden_Figures, THE Drop_Tiles and the Account_Chart SHALL show their figures.
+7. THE test suite SHALL check each case on its own (only the Win_Size hidden, only the Loss_Size hidden, and both), and SHALL scan the whole document text for every figure text of the Drop_Tiles, the Account_Chart and the Risk_Row, with a hand-worked example in a comment.
+
+### Requirement 158: New text and Bengali entries
+
+**User Story:** As a Bengali-speaking trade checker user, I want every new text of this group in my language, so that nothing ships in one language only.
+
+#### Acceptance Criteria
+
+1. EVERY new user-facing text of this group SHALL go through the Trade checker Catalogue as a `trade.*` key, with no hard-coded text in JSX and no hard-coded `aria-label`. THE new texts are: the two Drop_Tile titles and notes, the Risk_Row label and value text, the zero-account sentence, the Account_Panel title, the accessible name of the chart, the labels "start", "trade {trade}" and "middle value", the caption, the text summary, and the Bad_Luck_Label.
+2. THE accessible name of the Account_Chart SHALL name the chart, the trades per run and the number of simulated runs, and SHALL tell the reader that the text below summarises the data, with no figure that learning mode hides.
+3. THE Drop_Tiles SHALL reuse the key `trade.sim.tile.percent.value`, and the hidden-answer text SHALL reuse the key `trade.learn.hidden`.
+4. EACH new English entry SHALL be a plain string, and EACH new Bengali entry SHALL be a Needs_Review_Entry that addresses the reader as আপনি where it addresses the reader.
+5. THE English and the Bengali version of each key SHALL have the same `{name}` placeholders, and the text of both versions SHALL use Western digits.
+6. THE Trade_App text of this group SHALL hold no advice wording and no forecast claim, and each statement SHALL describe simulated runs.
+7. THE Implementer SHALL write each Bengali entry in `apps/trade-checker/i18n/bn.json` through the editor tool only, in UTF-8 with no byte-order mark. THIS requirement text writes no Catalogue entry.
+8. THE group 13 work SHALL add no `ui.` key, and THE catalogue tests, the key tests and the placeholder tests SHALL pass unchanged.
+
+### Requirement 159: Limits of group 13
+
+**User Story:** As a maintainer, I want group 13 limited to the account figures, so that the streak figures and the rest of the app stay as they are.
+
+#### Acceptance Criteria
+
+1. THE Simulate_Tab SHALL keep the number of runs at 2000, shown as plain text with no input.
+2. THE Simulate_Tab SHALL show no R figure, no "half the runs" line and no win-rate slider.
+3. THE group 13 work SHALL leave `simulateStreaks`, `summarise`, `hitShare`, `streakLoss` and `streakLossPercent` unchanged, and SHALL leave the verdict, the stones, the "1 in 20" line, the longest-streak sentence, the chance sentence and the runs note unchanged.
+4. THE Simulate_Tab SHALL call `simulateStreaks` with the same arguments and under the same conditions as before group 13, and SHALL add no call.
+5. THE Simulate_Tab SHALL run the Account_Simulator once for each change of its arguments (win rate, trades per run, seed, account, Win_Size, Loss_Size), and SHALL NOT run it again for a language change, a tab change or a change of the Check length.
+6. THE Simulate_Tab SHALL keep the verdict box markup and the `StreakTiles` element in `apps/trade-checker/ui/simulator-panel.tsx`, because the tests of Requirement 115 read them.
+7. THE group 13 work SHALL change only files under `apps/trade-checker` and `tests`, and SHALL change no file under `skeleton` and no Protected_File.
+8. THE group 13 work SHALL add no dependency to any `package.json`.
+9. THE group 13 work SHALL add no buy, sell or take-the-trade wording, and no forecast claim.
+10. THE group 13 work SHALL keep Requirements 5, 7 and 143 for every new element, including the `prefers-reduced-motion` rule and the ban on `order` and `-reverse` in the Trade_UI stylesheet.
+
+### Requirement 160: Test handling for group 13
+
+**User Story:** As a maintainer, I want one list of the tests that group 13 may change, so that no logic test is weakened.
+
+#### Acceptance Criteria
+
+1. THE group 13 work MAY change an existing test only in the three ways of criteria 2 to 4, and THE task SHALL name the test, the assertion and the reason for each change.
+2. THE group 13 work MAY replace the assertions about the two removed tiles ("Loss over a bad-luck streak" and "Same loss as a share of the account") in these tests: `tests/trade-checker/ui-simulator.test.tsx` (the loss and percent tile checks of `figuresShown`, of the win-rate 100 and win-rate 0 cases and of the learning-mode case), `tests/trade-checker/ui-sim-stage.test.tsx` (the loss and percent figures of `cardFigures` and `allFiguresShown`), `tests/trade-checker/ui-sim-streak-figures.test.tsx` (the four-tile case, the title and note case, the hidden loss and percent case and the case that works the tiles from the analysis), `tests/trade-checker/ui-sim-streak-loss-line.test.tsx` (the check that the percent tile holds "105.00%") and `tests/trade-checker/ui-sim-tiles-css.test.ts` (the `.trade-sim-tile-loss` and `.trade-sim-tile-percent` entries).
+3. THE group 13 work MAY add the new input values to the fixtures of the tests of criterion 2 and of the tests that build a partial analysis, for example the `netTargetProfit` of the analysis in `tests/trade-checker/ui-sim-streak-loss-line.test.tsx` and the Drop_Tile inputs of the `StreakTiles` call in `tests/trade-checker/ui-sim-streak-figures.test.tsx`. THE new fixture values SHALL be chosen so that no new figure holds the text "105" in the case that checks the document for "105".
+4. THE group 13 work MAY change the layout, markup and CSS assertions that this group makes wrong, namely: in `tests/trade-checker/ui-histogram-text-size-css.test.ts` the literal `viewBox` assertion, the full-Card-width model and the band values (the limits of at most 14px and at least 9.6px stay); in `tests/trade-checker/ui-sim-streak-figures.test.tsx` the check that the histogram is a direct child of the Card, because the histogram and the chart MAY share one wrapper element (Requirement 155).
+5. THE group 13 work SHALL NOT change any other calculation test, logic test, shown number, shown text, accessible-name test or hidden-answer test.
+6. THE following tests SHALL pass unchanged, and the group 13 design SHALL respect what they read: `tests/trade-checker/source-scan.test.ts` and `tests/trade-checker/ui-source-scan.test.ts` (no `Math.` in `src` and in `ui`, no JSX text, no `aria-label` literal, no inline colour, no `style`); `tests/trade-checker/ui-css.test.ts` (no `order`, no `-reverse`, a reduced-motion block); `tests/trade-checker/ui-values-nowrap-css.test.ts` (`.trade-sim-fact-value` and `.trade-sim-tile-value` stay on one line and `.trade-sim-tile-note` wraps); `tests/trade-checker/ui-sim-verdict-card-css.test.ts` (the verdict box markup, two paragraphs in it, and the `<StreakTiles` element); `tests/trade-checker/ui-sim-input-panel-css.test.ts` and `tests/trade-checker/ui-sim-run-again-bottom-css.test.ts` (the selector lists of the Win size and Loss size rule and of the Simulate column rule); `tests/trade-checker/ui-streak-histogram.test.tsx`, `ui-streak-histogram-hidden.test.tsx`, `ui-streak-histogram-css.test.ts` and `ui-streak-histogram-fills-css.test.ts` (the classes `trade-histogram-note`, `trade-histogram-tick` and `trade-histogram-bar`, and no animation word in the CSS block between the "Streak histogram" comment and `.trade-sim-stones-more`); `tests/trade-checker/ui-group11-a11y-order.test.tsx` (the `trade-chart-*` class names stay with the Price_Chart); `tests/trade-checker/ui-simulator.test.tsx` and `ui-sim-stage.test.tsx` (the `simulateStreaks` call counts); `tests/trade-checker/sim-keys.test.ts` and `tests/trade-checker/catalogues.test.ts`; and `tests/ui-panels-radius-css.test.ts`.
+7. BINDING RULES for every group 13 task and every sub-agent: do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never `Set-Content`, `Out-File` or shell redirection. Before editing any code, read every existing test that reads the files the task changes, including generic tests that scan every CSS rule, catalogue or source file, and check each planned change against them. IF a task would need an existing test changed outside criteria 2 to 4, THEN THE Implementer SHALL NOT change that test or that task's code, SHALL report every conflict, SHALL skip the task and SHALL go on to the next task. After the task, THE Implementer SHALL run the full tests and the typecheck.
+8. THE group 13 work SHALL add a test for each requirement of this group, each with a hand-worked example in a comment where a formula, a boundary or a layout figure is checked.
+
+### Requirement 161: Task list for group 13
+
+**User Story:** As a maintainer, I want group 13 split into four small tasks that end with a checkpoint, so that each step can be reviewed on its own.
+
+#### Acceptance Criteria
+
+1. THE task list SHALL add group 13 after group 12 with four tasks: 13.1 the calculation and its tests (Requirements 147 to 150); 13.2 the Drop_Tiles, the Risk_Row, the zero-account sentence and the learning-mode hiding of the tiles and the row (Requirements 151 to 153, 157 and 158 for those items); 13.3 the Account_Chart, its placement and text size, and the Bad_Luck_Label (Requirements 154 to 156, 157 and 158 for those items); 13.4 the checkpoint, which runs the full tests and the typecheck.
+2. THE tasks SHALL run in the order 13.1, 13.2, 13.3, 13.4, and task 8 (the final hand check for the user) SHALL stay last.
+3. THE task list SHALL end each group 13 task with the full test suite passing and the typecheck clean, stated in the task text.
+4. THE task list SHALL list, in each task that changes it, each existing file and test that changes and the reason, as Requirement 38 criterion 4 and Requirement 160 criterion 1 require.
+5. THE hand check of Requirement 155 criterion 7 SHALL be an item for the user in task 8.
