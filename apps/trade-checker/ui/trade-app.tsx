@@ -218,6 +218,9 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
             {analysis.kind === "ready" ? (
               <VerdictCard warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} tabOff={!check} t={t} />
             ) : null}
+            {analysis.kind === "invalid" && tab !== "learn" ? (
+              <p className="trade-results-invalid">{t("trade.results.invalid")}</p>
+            ) : null}
             {analysis.kind === "zero-shares" ? (
               <ul className={cardOff(check, "trade-zero-shares")}>
                 {analysis.view.causes.map((cause) => (

@@ -69,6 +69,8 @@ describe("fix 2: the opened Assumptions block scrolls into view", () => {
   it("calls scrollIntoView with block nearest on the opened element, once, and does not move focus", () => {
     const calls: Array<{ id: string; hidden: boolean; arg: unknown }> = [];
     HTMLElement.prototype.scrollIntoView = function (this: HTMLElement, arg?: unknown): void {
+      // The answer form scrolls on a step change (see ui-practise-form-scroll.test.tsx). Only the Assumptions block counts here.
+      if (this.tagName === "FORM") return;
       calls.push({ id: this.id, hidden: this.hasAttribute("hidden"), arg });
     };
     goToPractise();

@@ -94,7 +94,13 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
   const advanceRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    promptRef.current?.focus();
+    const prompt = promptRef.current;
+    prompt?.focus();
+    // The answer form follows the prompt. The smallest scroll keeps it on screen. jsdom has no scrollIntoView.
+    const form = prompt?.nextElementSibling;
+    if (form instanceof HTMLFormElement && typeof form.scrollIntoView === "function") {
+      form.scrollIntoView({ block: "nearest" });
+    }
   }, [stepKey]);
 
   // Runs after the prompt effect, so a locked Step moves focus to Advance.

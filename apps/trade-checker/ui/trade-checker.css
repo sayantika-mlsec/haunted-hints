@@ -1808,3 +1808,9 @@
 .trade-chart-list {
   margin-block-start: var(--hh-space-unit);
 }
+
+@container (width < 20rem) {
+  .trade-chart-panel, .trade-histogram, .trade-account-panel { margin-inline: -1.25rem; padding-inline: 0.75rem; }
+}
+
+.hh-shell__body > .hh-shell__stage { align-self: flex-start; }

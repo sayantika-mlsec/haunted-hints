@@ -59,7 +59,7 @@ describe("Continue button focus after a step ends", () => {
     expect(document.activeElement).toBe(p.advance());
   });
 
-  test("the prompt focus on the next step has no options and no scroll call", () => {
+  test("the prompt focus on the next step has no options, and only the answer form is scrolled", () => {
     const scroll = vi.fn();
     HTMLElement.prototype.scrollIntoView = scroll;
     const p = panel();
@@ -72,6 +72,8 @@ describe("Continue button focus after a step ends", () => {
       p.engine.advance();
     });
     expect(focus.mock.calls).toEqual([[]]);
-    expect(scroll).not.toHaveBeenCalled();
+    // The answer form is scrolled into view by the smallest move (ui-practise-form-scroll.test.tsx). Nothing else is.
+    expect(scroll.mock.calls).toEqual([[{ block: "nearest" }]]);
+    expect(scroll.mock.contexts.map((c) => (c as HTMLElement).tagName)).toEqual(["FORM"]);
   });
 });

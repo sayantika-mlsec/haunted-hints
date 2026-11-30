@@ -38,6 +38,8 @@ const LABEL_X = 112;
 const SECOND_LINE_DY = 16;
 /** First baseline below the label block top: the block is 2 x 9 high, and the text is centred on its middle. */
 const BASELINE_OFFSET = 14;
+/** Labels that sit above their line (target and break-even) start lower, so the line clears the second text line. */
+const ABOVE_BASELINE_OFFSET = 11;
 const STROKE_WIDTH = 2;
 const BREAK_EVEN_STROKE_WIDTH = 1.5;
 const BREAK_EVEN_DASH = "5 4";
@@ -188,7 +190,7 @@ export function PriceChart({
               key={level.kind}
               className={`trade-chart-label trade-chart-label-${CLASS_NAME[level.kind]}`}
               x={LABEL_X}
-              y={level.labelTop + BASELINE_OFFSET}
+              y={level.labelTop + (level.kind === "target" || level.kind === "breakEven" ? ABOVE_BASELINE_OFFSET : BASELINE_OFFSET)}
             >
               {split[level.kind].map((line, index) => (
                 <tspan key={index} x={LABEL_X} dy={index === 0 ? undefined : SECOND_LINE_DY}>

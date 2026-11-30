@@ -47,6 +47,7 @@
   "trade.tabs.simulate": "Simulate streaks",
   "trade.shell.stage-label": "Your trade inputs",
   "trade.shell.card-label": "Results and tools",
+  "trade.results.invalid": "No results yet. Fix the input that shows an error.",
   "trade.details.warning-limits": "Warning limits ({count})",
   "trade.details.assumptions": "Assumptions ({count})",
   "trade.inputs.more": "More inputs",

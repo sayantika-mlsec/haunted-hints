@@ -47,6 +47,7 @@ export const APP_KEYS: readonly string[] = [
   "trade.tabs.simulate",
   "trade.shell.stage-label",
   "trade.shell.card-label",
+  "trade.results.invalid",
   "trade.details.warning-limits",
   "trade.details.assumptions",
   "trade.hint.stop",

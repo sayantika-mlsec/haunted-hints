@@ -183,6 +183,10 @@
     "text": "ফলাফল ও সরঞ্জাম",
     "review": "needs-review"
   },
+  "trade.results.invalid": {
+    "text": "এখনও কোনো ফল নেই। যে ইনপুটে ভুল দেখাচ্ছে সেটি ঠিক করুন।",
+    "review": "needs-review"
+  },
   "trade.details.warning-limits": {
     "text": "সতর্কতার সীমা ({count})",
     "review": "needs-review"
