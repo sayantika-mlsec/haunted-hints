@@ -12,7 +12,7 @@ Changed in group 10: group 10 (task 10, visual match to the mockups) runs after 
 
 Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `design-ref/trade-check.html` and `design-ref/trade-check.png`, Requirements 132 to 145) runs after group 10 (after its last task, 10.63) and before the optional checks 1.5 and 3.5 and groups 7 and 8, so the execution order is groups 1 to 4, then 5, 6, 9, 10, 11, then 1.5 and 3.5, then 7, 8. Group 11 goes in this order: header tabs (11.1), input panel (11.2 to 11.4), shared stone art (11.5), Verdict_Card (11.6), tiles and page rhythm (11.7), price chart helper and component (11.8, 11.9), checks panel beside the chart (11.10), warning stones (11.11), Simulate small stones (11.12), footer and moved content (11.13), Bengali, 400px, keyboard and tap-size checks (11.14), the difference-table test (11.15) and the final checkpoint (11.16). Group 11 overrides the group 10 decision that skipped the price level chart (tasks 10.48 and 10.49 stay closed; 11.8 and 11.9 build the chart).
 
-Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 147 to 161) runs after group 12 (after 12.2) and before task 8, so the execution order ends: groups 1 to 4, then 5, 6, 9, 10, 11, then 1.5 and 3.5, then 7, 12, then 13, then 8. It goes in this order: the calculation and its tests (13.1), the Drop_Tiles, Risk_Row, zero-account sentence and learning-mode hiding (13.2), the Account_Chart, placement and Bad_Luck_Label (13.3), and the checkpoint (13.4). Group 13 overrides the earlier "no deepest-drop tile, no account chart" rules of groups 6, 9 and 10 and the "no file under `apps/trade-checker/src`" rules of groups 9 to 11; each is annotated where it stands.
+Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 147 to 161) runs after group 12 (after 12.2) and before task 8, so the execution order ends: groups 1 to 4, then 5, 6, 9, 10, 11, then 1.5 and 3.5, then 7, 12, then 13, then 8. It goes in this order: the calculation and its tests (13.1), the Drop_Tiles, Risk_Row, zero-account sentence and learning-mode hiding (13.2), the faster account band (13.5), the Account_Chart, placement and Bad_Luck_Label (13.3), and the checkpoint (13.4). Group 13 overrides the earlier "no deepest-drop tile, no account chart" rules of groups 6, 9 and 10 and the "no file under `apps/trade-checker/src`" rules of groups 9 to 11; each is annotated where it stands.
 
 ## Rules for every task
 
@@ -1624,7 +1624,7 @@ Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 1
     - _Requirements: 35.2-35.5, 35.7, 35.8, 36.3-36.5, 146.1-146.12_
 
 - [ ] 13. Simulate account figures
-  - Group 13 implements Requirements 147 to 161 and the design section "Group 13: Simulate account figures". It runs after group 12 (after 12.2) and before task 8, one task at a time, in order: 13.1, 13.2, 13.3, 13.4 (each depends on the one before). Task 8 stays last.
+  - Group 13 implements Requirements 147 to 161 and the design section "Group 13: Simulate account figures". It runs after group 12 (after 12.2) and before task 8, one task at a time, in order: 13.1, 13.2, 13.5, 13.3, 13.4 (each depends on the one before; task 13.5 sits after 13.2 and before 13.3). Task 8 stays last.
   - Product-rule note (from the requirements): the product rules list the losing-streak simulator but not deepest-drop tiles, an account chart or a risk row. The user asked for them, so this group builds them. No other product rule changes: stocks and ETFs only, no advice wording, trades are independent. The user should confirm the product rule is read as widened for these items.
   - Evidence limit: the running app was not viewed. Every look-dependent criterion has a CSS-text or markup test, and the visual check (Requirement 155.7) is a hand check for the user in task 8.
   - Rules for group 13 (each task repeats them; they are Requirement 160.7):
@@ -1672,6 +1672,14 @@ Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 1
     - Close: full suite green, typecheck clean, report each changed assertion before and after.
     - _Requirements: 151.1-151.9, 152.1-152.7, 153.1-153.5, 157.1, 157.3-157.7, 158.1-158.8, 159.1-159.10, 160.1-160.8_
 
+  - [x] 13.5 Faster account band
+    - Requirement 149.5; design "accounts.ts" (the `simulateAccounts` note marked "Changed in group 13"). Change `apps/trade-checker/src/simulator/accounts.ts` only. In `simulateAccounts`, for each sample trade, sort the balances once with `Float64Array.from(column).sort()`, then read the 5th, 50th and 95th values from that one sorted list as `sorted[rankFor(percent, sorted.length) - 1]`, using `rankFor` from `./percentile` with `LOW_PERCENT`, `MEDIAN_PERCENT` and `HIGH_PERCENT`. Today `valueAtPercent` copies and sorts the same list three times. All results stay identical: the same band, the same drops, the same values. Drop the `valueAtPercent` import from `accounts.ts` if nothing else there uses it. Leave `percentile.ts` and every other source file unchanged. Engine_Core rules stay: no `Math.`, no rounding, no React, no DOM type, no browser global, no string that reads as a sentence, and comments describe the code and are not planning notes.
+    - Existing tests that may change: none. `tests/trade-checker/sim-accounts.test.ts` already compares the band with `valueAtPercent` and must pass as it is. Existing tests read first, with no conflict found: `source-scan.test.ts`, `rounding-scan.test.ts`, `rate-literals.test.ts`, `planning-words.test.ts`, `analyse.test.ts`, `sim-percentile.test.ts`, `sim-oracle.test.ts`, `sim-run.test.ts`, `ui-simulator.test.tsx`, `ui-sim-stage.test.tsx`, `ui-sim-account-calls.test.tsx`, `ui-sim-account-learning.test.tsx`, `ui-sim-drop-tiles.test.tsx`.
+    - Rules: do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never `Set-Content`, `Out-File` or shell redirection. If a test would have to change, do not change it; report the conflict and stop.
+    - Depends on 13.2.
+    - Close: full suite green (`npm test`, single run, PowerShell), root typecheck clean, report the files changed.
+    - _Requirements: 149.5, 150.3, 160.7_
+
   - [ ] 13.3 Account chart, placement and histogram label
     - Requirements 154, 155, 156, 157 (chart) and 158; design "Account chart", "Placement and text size", "Histogram bad-luck label".
     - New pure geometry file in `apps/trade-checker/ui` (for example `account-chart-layout.ts`; no React, no `Math.`, no rounding): x is `SIDE + trade / tradesPerRun x (WIDTH - 2 x SIDE)`; the vertical scale runs over the smallest and largest of every plotted low, middle, high and the starting account; when they are equal every line and the band sit at the vertical middle and no division by zero runs (`span === 0 ? 0 : (value - min) / span`). Own `viewBox`, not the Price_Chart's and not the histogram's.
@@ -1686,7 +1694,7 @@ Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 1
       - Fixtures only: the `SimulatorPanel` and `SimulatorResults` renders in `ui-sim-streak-figures.test.tsx`, `ui-sim-streak-loss-line.test.tsx`, `ui-simulator.test.tsx` and `ui-sim-stage.test.tsx` gain no further props in this task; if one needs a new value, name it in the report and keep the "105" rule of 13.2.
     - Existing tests that must stay green (read first): `ui-streak-histogram.test.tsx` (it reads bar attributes only: height 100, widths, x at most 320, not the `viewBox` or `HEIGHT`), `ui-streak-histogram-hidden.test.tsx`, `ui-streak-histogram-css.test.ts`, `ui-streak-histogram-fills-css.test.ts`, `ui-group11-a11y-order.test.tsx` (the `trade-chart-*` names stay with the Price_Chart; its `SOURCE_FILES` list names existing files only, so the new files are not read), `ui-values-nowrap-css.test.ts`, `ui-css.test.ts`, `ui-panels-radius-css.test.ts`, `ui-source-scan.test.ts`, `catalogues.test.ts`, `ui-sim-verdict-card-css.test.ts`, `ui-simulator.test.tsx` and `ui-sim-stage.test.tsx` call counts.
     - New tests (new files, each with a hand-worked comment): the geometry (Property 15): account 1000 with a low of 800 and a high of 1200 puts the start line at the vertical middle; the flat range (win rate 100, win size 0, every balance 1000) gives finite coordinates and no division by zero; x is non-decreasing; the chart markup, labels, caption, summary text, accessible name, `aria-describedby`, `aria-hidden` parts, no `style`, no colour literal, no gradient, no `trade-chart-*` class; the hidden cases (Property 16: Win size only, Loss size only, both, with a whole-document scan); no chart for invalid inputs; the histogram label (text, class, colour, `viewBox` values, every old coordinate unchanged, band position, anchor rule, hidden with the bars); the placement and text-size CSS test (side by side from 49rem, stacked below, DOM order, no `order` or `-reverse`, text between 9.6px and 14px at 1440px, 400px and 49rem, with the arithmetic in a comment); catalogue parity for the new keys.
-    - Depends on 13.2.
+    - Depends on 13.5.
     - Close: full suite green, typecheck clean, report each changed assertion before and after.
     - _Requirements: 154.1-154.17, 155.1-155.7, 156.1-156.7, 157.2-157.7, 158.1-158.8, 159.5, 160.1-160.8_
 
@@ -1721,7 +1729,7 @@ Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 1
 - Changed in group 10: tasks 10.59 to 10.63 run after 10.58 and before group 7, one at a time, as waves 129 to 133 (10.59 depends on 10.58, 10.60 on 10.59, 10.61 on 10.60, 10.62 on 10.61, 10.63 on 10.62). The optional checks 1.5 and 3.5 and groups 7 and 8 moved up by five wave ids (now 134 to 138). The note above that says "now 129 to 133" was true when 10.58 was added and is kept as history.
 - Changed in group 11: tasks 11.1 to 11.16 run after 10.63 and before the optional checks 1.5 and 3.5 and groups 7 and 8, one at a time, in order, as waves 134 to 149. The optional checks 1.5 and 3.5 and groups 7 and 8 moved up by sixteen wave ids (now 150 to 154). Group 11 builds the price level chart that group 10 skipped (Q8), and keeps tasks 10.48 and 10.49 closed.
 - Changed in group 12: tasks 12.1 and 12.2 run after 7.4 and before 8, one at a time, as waves 155 and 156. Task 8 moved to wave 157 and stays last.
-- Changed in group 13: tasks 13.1 to 13.4 (Simulate account figures, Requirements 147 to 161) run after 12.2 and before task 8, one at a time, in order, as waves 157 to 160 (13.2 depends on 13.1, 13.3 on 13.2, 13.4 on 13.3). Task 8 moved to wave 161 and stays last. Group 13 adds `apps/trade-checker/src/simulator/accounts.ts` and one export line in `apps/trade-checker/src/simulator/index.ts`; it adds no key to `sim-keys.ts` or `trade-keys.ts` (the group 11 chart keys are in the catalogues only, and the catalogue test lists only keys required, not extra ones). It changes no file under `skeleton`.
+- Changed in group 13: tasks 13.1 to 13.5 (Simulate account figures, Requirements 147 to 161) run after 12.2 and before task 8, one at a time, in the order 13.1, 13.2, 13.5, 13.3, 13.4, as waves 157 to 161 (13.2 depends on 13.1, 13.5 on 13.2, 13.3 on 13.5, 13.4 on 13.3). Task 8 moved to wave 162 and stays last. Group 13 adds `apps/trade-checker/src/simulator/accounts.ts` and one export line in `apps/trade-checker/src/simulator/index.ts`; it adds no key to `sim-keys.ts` or `trade-keys.ts` (the group 11 chart keys are in the catalogues only, and the catalogue test lists only keys required, not extra ones). It changes no file under `skeleton`.
 
 ## Task Dependency Graph
 
@@ -1887,9 +1895,10 @@ Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 1
     { "id": 156, "tasks": ["12.2"] },
     { "id": 157, "tasks": ["13.1"] },
     { "id": 158, "tasks": ["13.2"] },
-    { "id": 159, "tasks": ["13.3"] },
-    { "id": 160, "tasks": ["13.4"] },
-    { "id": 161, "tasks": ["8"] }
+    { "id": 159, "tasks": ["13.5"] },
+    { "id": 160, "tasks": ["13.3"] },
+    { "id": 161, "tasks": ["13.4"] },
+    { "id": 162, "tasks": ["8"] }
   ]
 }
 ```

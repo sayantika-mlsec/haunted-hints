@@ -1,7 +1,7 @@
 // Account balances of simulated Runs: balances of one Run, its deepest drop, and the band over many Runs.
 import { WIN_SCALE } from "./constants";
 import { isWin, nextState, seedToState } from "./generator";
-import { HIGH_PERCENT, MEDIAN_PERCENT, valueAtPercent } from "./percentile";
+import { HIGH_PERCENT, MEDIAN_PERCENT, rankFor } from "./percentile";
 
 /** Nearest-rank percent of the low edge of the band. */
 export const LOW_PERCENT = 5;
@@ -146,11 +146,15 @@ export function simulateAccounts(
     for (let s = 0; s < trades.length; s++) columns[s].push(balances[trades[s]]);
   }
 
-  const band: AccountBandPoint[] = trades.map((trade, s) => ({
-    trade,
-    low: valueAtPercent(columns[s], LOW_PERCENT),
-    middle: valueAtPercent(columns[s], MEDIAN_PERCENT),
-    high: valueAtPercent(columns[s], HIGH_PERCENT),
-  }));
+  // Each column is sorted once; the three values are read from that one sorted list.
+  const band: AccountBandPoint[] = trades.map((trade, s) => {
+    const sorted = Float64Array.from(columns[s]).sort();
+    return {
+      trade,
+      low: sorted[rankFor(LOW_PERCENT, sorted.length) - 1],
+      middle: sorted[rankFor(MEDIAN_PERCENT, sorted.length) - 1],
+      high: sorted[rankFor(HIGH_PERCENT, sorted.length) - 1],
+    };
+  });
   return { drops, band };
 }
