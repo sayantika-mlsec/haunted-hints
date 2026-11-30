@@ -3,7 +3,7 @@ import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
 
 // Task 9.29: each bat has its own looping path and its own duration, all in skeleton/shell.css.
 // Hand-worked: durations 16, 19, 23 and 28 seconds are all different and all inside 15 to 30.
-// A path of five steps has four moves. Step 1 to 2 of bat 1 goes from (-15vw, 12vh) to (22vw, 40vh), which differs, so it moves.
+// A path of five steps has four moves. Step 1 to 2 of bat 1 goes from (-15vw, 6vh) to (22vw, 20vh), which differs, so it moves.
 const css = readTextFile("../skeleton/shell.css", import.meta.url);
 const blocks = cssBlocks(css);
 const BODY_Z = 1;

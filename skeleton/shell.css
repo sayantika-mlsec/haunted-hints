@@ -389,89 +389,89 @@
    Every step changes the position, so no step pauses. */
 @keyframes hh-bat-fly-1 {
   0% {
-    transform: translate(-15vw, 12vh);
+    transform: translate(-15vw, 6vh);
   }
 
   25% {
-    transform: translate(22vw, 40vh);
+    transform: translate(22vw, 20vh);
   }
 
   50% {
-    transform: translate(50vw, 18vh);
+    transform: translate(50vw, 9vh);
   }
 
   75% {
-    transform: translate(80vw, 62vh);
+    transform: translate(80vw, 22vh);
   }
 
   100% {
-    transform: translate(115vw, 30vh);
+    transform: translate(115vw, 13vh);
   }
 }
 
 @keyframes hh-bat-fly-2 {
   0% {
-    transform: translate(115vw, 70vh);
+    transform: translate(115vw, 68vh);
   }
 
   25% {
-    transform: translate(78vw, 36vh);
+    transform: translate(78vw, 54vh);
   }
 
   50% {
-    transform: translate(48vw, 80vh);
+    transform: translate(48vw, 70vh);
   }
 
   75% {
-    transform: translate(20vw, 50vh);
+    transform: translate(20vw, 60vh);
   }
 
   100% {
-    transform: translate(-15vw, 8vh);
+    transform: translate(-15vw, 52vh);
   }
 }
 
 @keyframes hh-bat-fly-3 {
   0% {
-    transform: translate(-15vw, 85vh);
+    transform: translate(-15vw, 88vh);
   }
 
   25% {
-    transform: translate(25vw, 58vh);
+    transform: translate(25vw, 80vh);
   }
 
   50% {
-    transform: translate(52vw, 90vh);
+    transform: translate(52vw, 92vh);
   }
 
   75% {
-    transform: translate(75vw, 24vh);
+    transform: translate(75vw, 76vh);
   }
 
   100% {
-    transform: translate(115vw, 46vh);
+    transform: translate(115vw, 84vh);
   }
 }
 
 @keyframes hh-bat-fly-4 {
   0% {
-    transform: translate(115vw, 20vh);
+    transform: translate(115vw, 30vh);
   }
 
   25% {
-    transform: translate(85vw, 55vh);
+    transform: translate(85vw, 44vh);
   }
 
   50% {
-    transform: translate(55vw, 28vh);
+    transform: translate(55vw, 33vh);
   }
 
   75% {
-    transform: translate(28vw, 72vh);
+    transform: translate(28vw, 46vh);
   }
 
   100% {
-    transform: translate(-15vw, 44vh);
+    transform: translate(-15vw, 38vh);
   }
 }
 
