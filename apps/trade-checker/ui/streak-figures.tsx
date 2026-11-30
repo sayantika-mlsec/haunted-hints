@@ -1,13 +1,18 @@
 import type { ReactNode } from "react";
+import { LEARN_HIDDEN_KEY } from "../src/learn/keys";
 import { fillTemplate } from "../src/learn/templates";
-import { streakLoss, streakLossPercent } from "../src/simulator/figures";
 import type { StreakSummary } from "../src/simulator/figures";
+import { HIGH_PERCENT, MEDIAN_PERCENT, valueAtPercent } from "../src/simulator/percentile";
 import type { Formatter } from "./display";
 import { isHiddenAnswer } from "./hidden-answer";
-import { Money } from "./tiles";
+import { MONEY_DECIMALS } from "./money-decimals";
 
 export interface StreakFiguresProps {
   readonly summary: StreakSummary;
+  /** Deepest drop of every run, in percent (the drop list of the account simulation). */
+  readonly drops: readonly number[];
+  /** Net profit of one trade at the target, after costs: the win size. */
+  readonly netTargetProfit: number;
   /** Net loss of one trade at the stop, after costs. */
   readonly netStopLoss: number;
   readonly account: number;
@@ -24,13 +29,20 @@ export function OneInTwentyLine({ summary, fmt, t }: Pick<StreakFiguresProps, "s
   return <p className="trade-sim-one-in-20">{fillTemplate(t("trade.sim.one-in-20"), { streak: fmt(summary.high, 0) })}</p>;
 }
 
-/** The four streak tiles of the Simulate card. Each figure goes through fmt; a hidden figure is shown alone, with no symbol. */
-export function StreakTiles({ summary, netStopLoss, account, currencySymbol, fmt, t }: StreakFiguresProps): ReactNode {
-  const loss = streakLoss(summary.high, netStopLoss);
+/**
+ * The four tiles of the Simulate card: two streak tiles and two deepest-drop tiles. Each figure goes through fmt.
+ * A hidden figure is shown alone, with no symbol. Both drop tiles are hidden while the win size or the loss size is hidden.
+ */
+export function StreakTiles({ summary, drops, netTargetProfit, netStopLoss, fmt, t }: StreakFiguresProps): ReactNode {
   const medianText = fmt(summary.median, 0);
   const highText = fmt(summary.high, 0);
-  const lossText = fmt(loss, 2);
-  const percentText = fmt(streakLossPercent(loss, account), 2);
+  const sizesHidden =
+    isHiddenAnswer(fmt(netTargetProfit, MONEY_DECIMALS), t) || isHiddenAnswer(fmt(netStopLoss, MONEY_DECIMALS), t);
+  const dropText = (percent: number): string => {
+    if (sizesHidden) return t(LEARN_HIDDEN_KEY);
+    const shown = fmt(valueAtPercent(drops, percent), 1);
+    return isHiddenAnswer(shown, t) ? shown : fillTemplate(t("trade.sim.tile.percent.value"), { percent: shown });
+  };
   return (
     <ul className="trade-sim-tiles">
       <li className="trade-sim-tile trade-sim-tile-median">
@@ -47,21 +59,19 @@ export function StreakTiles({ summary, netStopLoss, account, currencySymbol, fmt
         </p>
         <p className="trade-sim-tile-note">{t("trade.sim.tile.high.note")}</p>
       </li>
-      <li className="trade-sim-tile trade-sim-tile-loss">
-        <h3 className="trade-sim-tile-title">{t("trade.sim.tile.loss.title")}</h3>
+      <li className="trade-sim-tile trade-sim-tile-drop-typical">
+        <h3 className="trade-sim-tile-title">{t("trade.sim.tile.drop-typical.title")}</h3>
         <p className="trade-sim-tile-value">
-          <Money text={lossText} currencySymbol={currencySymbol} t={t} />
+          <span className="trade-number">{dropText(MEDIAN_PERCENT)}</span>
         </p>
-        <p className="trade-sim-tile-note">{fillTemplate(t("trade.sim.tile.loss.note"), { streak: highText })}</p>
+        <p className="trade-sim-tile-note">{t("trade.sim.tile.drop-typical.note")}</p>
       </li>
-      <li className="trade-sim-tile trade-sim-tile-percent">
-        <h3 className="trade-sim-tile-title">{t("trade.sim.tile.percent.title")}</h3>
+      <li className="trade-sim-tile trade-sim-tile-drop-bad">
+        <h3 className="trade-sim-tile-title">{t("trade.sim.tile.drop-bad.title")}</h3>
         <p className="trade-sim-tile-value">
-          <span className="trade-number">
-            {isHiddenAnswer(percentText, t) ? percentText : fillTemplate(t("trade.sim.tile.percent.value"), { percent: percentText })}
-          </span>
+          <span className="trade-number">{dropText(HIGH_PERCENT)}</span>
         </p>
-        <p className="trade-sim-tile-note">{t("trade.sim.tile.percent.note")}</p>
+        <p className="trade-sim-tile-note">{t("trade.sim.tile.drop-bad.note")}</p>
       </li>
     </ul>
   );

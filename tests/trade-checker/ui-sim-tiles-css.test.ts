@@ -39,7 +39,7 @@ describe("Simulate tiles (Requirement 116)", () => {
     expect(declared(".trade-sim-tile-note").get("color")).toBe("var(--hh-color-faint)");
   });
 
-  it.each([".trade-sim-tile-high", ".trade-sim-tile-loss", ".trade-sim-tile-percent"])(
+  it.each([".trade-sim-tile-high", ".trade-sim-tile-drop-bad"])(
     "%s figure uses the wrong text token",
     (tile) => {
       expect(declared(`${tile} .trade-sim-tile-value`).get("color")).toBe("var(--hh-color-wrong-text)");

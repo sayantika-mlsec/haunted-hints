@@ -6,8 +6,10 @@ import type { Language } from "skeleton";
 import { analyseTrade } from "../../apps/trade-checker/src/analyse";
 import { CURRENCY_KEY } from "../../apps/trade-checker/src/currency";
 import { fillTemplate } from "../../apps/trade-checker/src/learn/templates";
+import { simulateAccounts } from "../../apps/trade-checker/src/simulator/accounts";
 import { RUN_COUNT } from "../../apps/trade-checker/src/simulator/constants";
 import { hitShare, streakLoss, streakLossPercent, summarise } from "../../apps/trade-checker/src/simulator/figures";
+import { HIGH_PERCENT, MEDIAN_PERCENT, valueAtPercent } from "../../apps/trade-checker/src/simulator/percentile";
 import { seedFor } from "../../apps/trade-checker/src/simulator/seed";
 import { simulateStreaks } from "../../apps/trade-checker/src/simulator/simulate";
 import { winBasisPoints } from "../../apps/trade-checker/src/simulator/win-rate";
@@ -117,31 +119,40 @@ const tileValue = (name: string): string => document.querySelector(`.trade-sim-t
 
 /**
  * Every figure of the Card. The longest-streak, chance and runs-note sentences are read from
- * `.trade-sim-results`. The median, the 95th percentile (high), the loss and the percent are read from
- * their own tiles in `.trade-sim-tiles`, because their sentences were removed.
+ * `.trade-sim-results`. The median and the 95th percentile (high) are read from their own tiles in `.trade-sim-tiles`,
+ * because their sentences were removed. The Typical deepest drop is the 50th nearest-rank percentile of the Drop_List
+ * and the Bad-luck drop is the 95th, each with 1 decimal and the percent sign.
  */
 interface CardFigures {
   readonly kept: string[];
   readonly median: string;
   readonly high: string;
-  readonly loss: string;
-  readonly percent: string;
+  readonly typicalDrop: string;
+  readonly badDrop: string;
 }
 
 /** Recomputes the Card figures. This calls simulateStreaks, so call it before a test counts calls. */
 function cardFigures(winRate: string, counter: number, trades: number, checkLength: number): CardFigures {
   const analysis = readyAnalysis(winRate);
   const s = summarise(simulateStreaks(winBasisPoints(Number(winRate)), trades, RUN_COUNT, seedFor(counter)));
-  const loss = streakLoss(s.high, analysis.position.netStopLoss);
-  const percent = streakLossPercent(loss, analysis.trade.account);
-  const symbol = text(CURRENCY_KEY[analysis.trade.profile]);
+  const { drops } = simulateAccounts(
+    winBasisPoints(Number(winRate)),
+    trades,
+    RUN_COUNT,
+    seedFor(counter),
+    analysis.trade.account,
+    analysis.position.netTargetProfit,
+    analysis.position.netStopLoss,
+  );
+  const dropTile = (percent: number): string =>
+    fillTemplate(text("trade.sim.tile.percent.value"), { percent: displayNumber(valueAtPercent(drops, percent), 1) });
   const sentences = expectedSentences(winRate, counter, trades, checkLength);
   return {
     kept: [sentences[2], sentences[3], sentences[5]],
     median: displayNumber(s.median, 0),
     high: displayNumber(s.high, 0),
-    loss: symbol + displayNumber(loss, 2),
-    percent: fillTemplate(text("trade.sim.tile.percent.value"), { percent: displayNumber(percent, 2) }),
+    typicalDrop: dropTile(MEDIAN_PERCENT),
+    badDrop: dropTile(HIGH_PERCENT),
   };
 }
 
@@ -149,8 +160,8 @@ const allFiguresShown = (f: CardFigures): boolean =>
   allShown(f.kept) &&
   tileValue("median") === f.median &&
   tileValue("high") === f.high &&
-  tileValue("loss") === f.loss &&
-  tileValue("percent") === f.percent;
+  tileValue("drop-typical") === f.typicalDrop &&
+  tileValue("drop-bad") === f.badDrop;
 
 describe("Simulate Stage: one win-rate box", () => {
   it("renders exactly one box on each tab, in the Stage only on Simulate", () => {

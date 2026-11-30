@@ -1,13 +1,16 @@
 import type { Dispatch, ReactNode } from "react";
 import { Button } from "skeleton/react";
 import type { ReadyAnalysis } from "../src/learn/run-entries";
+import { LEARN_HIDDEN_KEY } from "../src/learn/keys";
+import { fillTemplate } from "../src/learn/templates";
 import { RUN_COUNT } from "../src/simulator/constants";
+import { streakLossPercent } from "../src/simulator/figures";
 import { validateSimInput } from "../src/simulator/validate";
 import { splitSign } from "./display";
 import type { Formatter } from "./display";
 import { NumberField } from "./fields";
 import type { FormAction } from "./form-state";
-import { symbolFor } from "./hidden-answer";
+import { isHiddenAnswer, symbolFor } from "./hidden-answer";
 import { MONEY_DECIMALS } from "./money-decimals";
 import { readCount } from "./sim-inputs";
 import { errorText, readyWinRate } from "./simulator-panel";
@@ -52,6 +55,27 @@ function MoneyFact({ className, label, value, currencySymbol, fmt, t }: MoneyFac
         {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
         <span className="trade-number">{shown.digits}</span>
       </span>
+    </p>
+  );
+}
+
+interface RiskFactProps {
+  /** Net loss of one trade at the stop, after costs. */
+  readonly lossSize: number;
+  readonly account: number;
+  readonly fmt: Formatter;
+  readonly t: (key: string) => string;
+}
+
+/** Read-only row: the loss size as a share of the account. The hidden-answer label stands alone while the loss size is hidden. */
+function RiskFact({ lossSize, account, fmt, t }: RiskFactProps): ReactNode {
+  const lossHidden = isHiddenAnswer(fmt(lossSize, MONEY_DECIMALS), t);
+  const percent = lossHidden ? t(LEARN_HIDDEN_KEY) : fmt(streakLossPercent(lossSize, account), 2);
+  const value = isHiddenAnswer(percent, t) ? percent : fillTemplate(t("trade.sim.risk-per-trade"), { percent });
+  return (
+    <p className="trade-sim-fact trade-sim-risk-fact">
+      <span className="trade-sim-fact-label">{t("trade.sim.stage.risk-per-trade")}</span>{" "}
+      <span className="trade-sim-risk-value">{value}</span>
     </p>
   );
 }
@@ -107,6 +131,7 @@ export function SimStage({
             fmt={fmt}
             t={t}
           />
+          <RiskFact lossSize={analysis.position.netStopLoss} account={analysis.trade.account} fmt={fmt} t={t} />
           <NumberField
             label={t("trade.sim.field.trades")}
             value={tradesText}

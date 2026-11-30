@@ -6,14 +6,17 @@ import type { Language } from "skeleton";
 import { analyseTrade } from "../../apps/trade-checker/src/analyse";
 import { CURRENCY_KEY } from "../../apps/trade-checker/src/currency";
 import { fillTemplate } from "../../apps/trade-checker/src/learn/templates";
+import { simulateAccounts } from "../../apps/trade-checker/src/simulator/accounts";
 import { MAX_TRADES_PER_RUN, RUN_COUNT } from "../../apps/trade-checker/src/simulator/constants";
 import { hitShare, streakLoss, streakLossPercent, summarise } from "../../apps/trade-checker/src/simulator/figures";
+import { HIGH_PERCENT, MEDIAN_PERCENT, valueAtPercent } from "../../apps/trade-checker/src/simulator/percentile";
 import { seedFor } from "../../apps/trade-checker/src/simulator/seed";
 import { simulateStreaks } from "../../apps/trade-checker/src/simulator/simulate";
 import { winBasisPoints } from "../../apps/trade-checker/src/simulator/win-rate";
 import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { createFormatter } from "../../apps/trade-checker/ui/display";
 import { initialForm } from "../../apps/trade-checker/ui/form-state";
+import { MONEY_DECIMALS } from "../../apps/trade-checker/ui/money-decimals";
 import { toRaw } from "../../apps/trade-checker/ui/read-field";
 import { SimulatorPanel } from "../../apps/trade-checker/ui/simulator-panel";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
@@ -102,14 +105,17 @@ interface Expected {
   readonly high: string;
   readonly max: string;
   readonly share: string;
-  readonly loss: string;
-  readonly percent: string;
+  /** The Typical deepest drop, in percent with 1 decimal, before the percent sign is added. */
+  readonly typicalDrop: string;
+  /** The Bad-luck drop, in percent with 1 decimal, before the percent sign is added. */
+  readonly badDrop: string;
   readonly sentences: readonly string[];
 }
 
 /**
- * Recomputes every figure from the Streak_List and the three page values
- * (net stop loss, account, check length), as the panel does.
+ * Recomputes every figure from the Streak_List, the Drop_List and the page values
+ * (net stop loss, net target profit, account, check length), as the panel does.
+ * The typical drop is the 50th nearest-rank percentile of the Drop_List and the bad-luck drop the 95th.
  */
 function expectedFigures(
   winRate: string,
@@ -126,13 +132,22 @@ function expectedFigures(
   const share = hitShare(list, checkLength);
   const symbol = text(CURRENCY_KEY[analysis.trade.profile], language);
   const t = (key: string): string => text(key, language);
+  const { drops } = simulateAccounts(
+    winBasisPoints(Number(winRate)),
+    trades,
+    RUN_COUNT,
+    seedFor(counter),
+    analysis.trade.account,
+    analysis.position.netTargetProfit,
+    analysis.position.netStopLoss,
+  );
   const out = {
     median: displayNumber(s.median, 0),
     high: displayNumber(s.high, 0),
     max: displayNumber(s.max, 0),
     share: displayNumber(share, 1),
-    loss: displayNumber(loss, 2),
-    percent: displayNumber(percent, 2),
+    typicalDrop: displayNumber(valueAtPercent(drops, MEDIAN_PERCENT), 1),
+    badDrop: displayNumber(valueAtPercent(drops, HIGH_PERCENT), 1),
   };
   return {
     ...out,
@@ -141,7 +156,11 @@ function expectedFigures(
       fillTemplate(t("trade.sim.result.high"), { streak: out.high }),
       fillTemplate(t("trade.sim.result.longest"), { streak: out.max }),
       fillTemplate(t("trade.sim.result.chance"), { share: out.share, length: displayNumber(checkLength, 0) }),
-      fillTemplate(t("trade.sim.result.loss"), { streak: out.high, amount: symbol + out.loss, percent: out.percent }),
+      fillTemplate(t("trade.sim.result.loss"), {
+        streak: out.high,
+        amount: symbol + displayNumber(loss, 2),
+        percent: displayNumber(percent, 2),
+      }),
       fillTemplate(t("trade.sim.runs-note"), { runs: displayNumber(RUN_COUNT, 0) }),
     ],
   };
@@ -153,18 +172,17 @@ const tileValue = (name: string): string =>
 /**
  * Six checks, one per figure group. The longest-streak, chance and runs-note sentences are read from
  * `.trade-sim-results`. The median, the 95th percentile (high) and the loss are read from their own tiles in
- * `.trade-sim-tiles`; the loss check also reads the percent tile, which is the loss as a share of the account.
- * The Starting_Example profile gives the currency symbol for every win rate.
+ * `.trade-sim-tiles`; the fifth check reads the Typical deepest drop and the Bad-luck drop tiles, each the
+ * drop percent with 1 decimal and the percent sign.
  */
 function figuresShown(expected: Expected, language: Language = "en"): boolean[] {
-  const symbol = text(CURRENCY_KEY[readyAnalysis("50").trade.profile], language);
-  const percentTile = fillTemplate(text("trade.sim.tile.percent.value", language), { percent: expected.percent });
+  const dropTile = (percent: string): string => fillTemplate(text("trade.sim.tile.percent.value", language), { percent });
   return [
     tileValue("median") === expected.median,
     tileValue("high") === expected.high,
     resultsText().includes(expected.sentences[2]),
     resultsText().includes(expected.sentences[3]),
-    tileValue("loss") === symbol + expected.loss && tileValue("percent") === percentTile,
+    tileValue("drop-typical") === dropTile(expected.typicalDrop) && tileValue("drop-bad") === dropTile(expected.badDrop),
     resultsText().includes(expected.sentences[5]),
   ];
 }
@@ -299,39 +317,39 @@ describe("Simulator figures", () => {
 
   it("shows 0 streaks, a 0 share and a zero loss at a win rate of 100", () => {
     // Every trade wins, so every run has a longest streak of 0.
-    // Median 0, high 0, max 0, share = 0 x 100 / 2000 = 0, loss = 0 x N = 0, percent = 0 / A x 100 = 0.
+    // Median 0, high 0, max 0, share = 0 x 100 / 2000 = 0.
+    // Every trade wins, so no balance falls below an earlier one: every run drops 0, so both drop percentiles are 0.
     renderApp();
     edit("trade.edge.win-rate", "100");
-    const symbol = text(CURRENCY_KEY[readyAnalysis("100").trade.profile]);
     expect(tileValue("median")).toBe(displayNumber(0, 0));
     expect(tileValue("high")).toBe(displayNumber(0, 0));
     expect(resultsText()).toContain(fillTemplate(text("trade.sim.result.longest"), { streak: displayNumber(0, 0) }));
     expect(resultsText()).toContain(
       fillTemplate(text("trade.sim.result.chance"), { share: displayNumber(0, 1), length: displayNumber(5, 0) }),
     );
-    expect(tileValue("loss")).toBe(symbol + displayNumber(0, 2));
-    expect(tileValue("percent")).toBe(fillTemplate(text("trade.sim.tile.percent.value"), { percent: displayNumber(0, 2) }));
+    expect(tileValue("drop-typical")).toBe(fillTemplate(text("trade.sim.tile.percent.value"), { percent: displayNumber(0, 1) }));
+    expect(tileValue("drop-bad")).toBe(fillTemplate(text("trade.sim.tile.percent.value"), { percent: displayNumber(0, 1) }));
   });
 
   it("shows every run at the full length and a 100 share at a win rate of 0", () => {
     // No trade wins, so each run's longest streak is 100 (the trades in a run).
     // Median 100, high 100, max 100, share = 2000 x 100 / 2000 = 100,
-    // loss = 100 x N and percent = loss / A x 100, with N and A from the page analysis.
+    // Every run loses all 100 trades at the stop, so each run falls from the account A to A - 100 x N, with N the net stop loss
+    // from the page analysis. The drop is 100 x N / A x 100 percent, and 100 percent once A - 100 x N is zero or less.
+    // All runs drop the same, so the typical drop and the bad-luck drop are equal.
     renderApp();
     edit("trade.edge.win-rate", "0");
     const analysis = readyAnalysis("0");
     const loss = 100 * analysis.position.netStopLoss;
-    const symbol = text(CURRENCY_KEY[analysis.trade.profile]);
+    const drop = loss >= analysis.trade.account ? 100 : (loss / analysis.trade.account) * 100;
     expect(tileValue("median")).toBe(displayNumber(100, 0));
     expect(tileValue("high")).toBe(displayNumber(100, 0));
     expect(resultsText()).toContain(fillTemplate(text("trade.sim.result.longest"), { streak: displayNumber(100, 0) }));
     expect(resultsText()).toContain(
       fillTemplate(text("trade.sim.result.chance"), { share: displayNumber(100, 1), length: displayNumber(5, 0) }),
     );
-    expect(tileValue("loss")).toBe(symbol + displayNumber(loss, 2));
-    expect(tileValue("percent")).toBe(
-      fillTemplate(text("trade.sim.tile.percent.value"), { percent: displayNumber((loss / analysis.trade.account) * 100, 2) }),
-    );
+    expect(tileValue("drop-typical")).toBe(fillTemplate(text("trade.sim.tile.percent.value"), { percent: displayNumber(drop, 1) }));
+    expect(tileValue("drop-bad")).toBe(fillTemplate(text("trade.sim.tile.percent.value"), { percent: displayNumber(drop, 1) }));
   });
 
   it("follows a Check_Length change at once", () => {
@@ -447,8 +465,6 @@ describe("Simulator under learning mode hiding", () => {
       expected.high,
       expected.max,
       expected.share,
-      expected.loss,
-      expected.percent,
       displayNumber(RUN_COUNT, 0),
       displayNumber(5, 0),
     ];
@@ -473,8 +489,42 @@ describe("Simulator under learning mode hiding", () => {
     expect(resultsText()).toContain(label);
     // The results now hold three sentences: longest (1 figure), chance (share and length) and runs note (runs) = 4 labels.
     expect(resultsText().split(label).length - 1).toBeGreaterThanOrEqual(4);
-    // The removed median, 95th-percentile, loss and percent figures are each hidden in their own tile.
-    for (const name of ["median", "high", "loss", "percent"]) expect(tileValue(name)).toBe(label);
+    // The removed median and 95th-percentile figures are each hidden in their own tile.
+    for (const name of ["median", "high"]) expect(tileValue(name)).toBe(label);
+
+    // Requirement 157: the drop tiles hide when the win size or the loss size is hidden, not when a streak figure is hidden.
+    // Here only streak figures, the share and the counts are hidden, so neither drop text is in the hidden set
+    // and both tiles still show their drop with 1 decimal and the percent sign.
+    const dropTile = (percent: string): string => fillTemplate(text("trade.sim.tile.percent.value"), { percent });
+    expect(figureTexts).not.toContain(expected.typicalDrop);
+    expect(figureTexts).not.toContain(expected.badDrop);
+    expect(tileValue("drop-typical")).toBe(dropTile(expected.typicalDrop));
+    expect(tileValue("drop-bad")).toBe(dropTile(expected.badDrop));
+
+    // With only the win size hidden (its text with 2 decimals is in the set), both tiles show the label alone.
+    // The same holds with only the loss size hidden. A hidden size never leaves a percent sign or a drop figure.
+    for (const sizeText of [
+      displayNumber(analysis.position.netTargetProfit, MONEY_DECIMALS),
+      displayNumber(analysis.position.netStopLoss, MONEY_DECIMALS),
+    ]) {
+      cleanup();
+      render(
+        <SimulatorPanel
+          analysis={analysis}
+          tradesText="100"
+          streakText="5"
+          seedCounter={0}
+          dispatch={vi.fn()}
+          disabled={false}
+          currencySymbol={text(CURRENCY_KEY[analysis.trade.profile])}
+          fmt={createFormatter(new Set([sizeText]), label)}
+          t={(key) => text(key)}
+        />,
+      );
+      expect(tileValue("drop-typical")).toBe(label);
+      expect(tileValue("drop-bad")).toBe(label);
+      expect(document.querySelector(".trade-sim-tiles")?.textContent).not.toContain(expected.typicalDrop);
+    }
   });
 });
 

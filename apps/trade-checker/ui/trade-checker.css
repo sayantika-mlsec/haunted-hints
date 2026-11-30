@@ -748,6 +748,24 @@
   color: var(--hh-color-wrong-text);
 }
 
+/* Risk per trade row under Loss size: plain text. The label and the value sit on one line and wrap as two blocks at 400px.
+   The value is a sentence, so it wraps at spaces. The percent figure holds no space, so it never splits. */
+.trade-sim-risk-fact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--hh-space-unit);
+  min-width: 0;
+  padding: 0 0.75rem;
+  color: var(--hh-color-muted-text);
+  font-size: 0.8125rem;
+}
+
+.trade-sim-risk-value {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 /* Requirement 127: the inner column fills the Stage panel, so the free space is inside it and the
    margin-top: auto on the button moves the button to the bottom, one panel padding above the edge. */
 .hh-shell__stage > .trade-sim-stage {
@@ -1487,10 +1505,11 @@
   font-size: 0.9rem;
 }
 
-/* Simulate card: the "1 in 20" line and the four streak tiles. The tile look is the shared rule of the Check tiles above
-   (Requirement 116.1). Only the spacing and the figure colour are set here. The Bad-luck streak figure and the two loss
-   figures use the wrong text token. The tile titles ("Bad-luck streak", "Loss over a bad-luck streak", "Same loss as a
-   share of the account") name the state in words, so colour is not the only signal (Requirement 116.2). */
+/* Simulate card: the "1 in 20" line and the four tiles (two streak tiles, two deepest-drop tiles). The tile look is the
+   shared rule of the Check tiles above (Requirement 116.1). Only the spacing and the figure colour are set here. The
+   Bad-luck streak figure and the Bad-luck drop figure use the wrong text token. The two typical figures keep the default
+   colour. The tile titles ("Bad-luck streak", "Bad-luck drop") name the state in words, so colour is not the only signal
+   (Requirement 116.2). */
 .trade-sim-one-in-20 {
   margin: var(--hh-space-unit) 0 0;
   color: var(--hh-color-muted-text);
@@ -1499,8 +1518,7 @@
   margin: calc(var(--hh-space-unit) * 2) 0;
 }
 .trade-sim-tile-high .trade-sim-tile-value,
-.trade-sim-tile-loss .trade-sim-tile-value,
-.trade-sim-tile-percent .trade-sim-tile-value {
+.trade-sim-tile-drop-bad .trade-sim-tile-value {
   color: var(--hh-color-wrong-text);
 }
 

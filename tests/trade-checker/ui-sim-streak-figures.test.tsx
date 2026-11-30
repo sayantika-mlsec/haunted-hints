@@ -29,11 +29,22 @@ const HIDDEN = text("trade.learn.hidden");
 const LIST: readonly number[] = [9, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 1, 2, 1];
 const SYMBOL = "₹";
 
+/**
+ * The deepest drop of twenty runs, in percent. Sorted: 0 x3, 5 x3, 10 x2, 12.5, 15, 20 x2, 25 x2, 30 x2, 35, 37.5, 50, 100.
+ * Typical drop: rank ceil(50 x 20 / 100) = 10, the 10th value is 15.
+ * Bad-luck drop: rank ceil(95 x 20 / 100) = 19, the 19th value is 50.
+ */
+const DROPS: readonly number[] = [100, 5, 0, 15, 20, 0, 25, 10, 35, 5, 30, 12.5, 0, 50, 20, 37.5, 25, 10, 30, 5];
+const WIN_SIZE = 400;
+const LOSS_SIZE = 250.5;
+
 function tiles(hidden: readonly string[] = []): void {
   render(
     <StreakTiles
       summary={summarise(LIST)}
-      netStopLoss={250.5}
+      drops={DROPS}
+      netTargetProfit={WIN_SIZE}
+      netStopLoss={LOSS_SIZE}
       account={100000}
       currencySymbol={SYMBOL}
       fmt={createFormatter(new Set(hidden), HIDDEN)}
@@ -49,14 +60,15 @@ const tileValue = (name: string): string =>
 describe("Simulate streak tiles, from a fixed list", () => {
   it("shows the four tiles with the hand-worked figures", () => {
     // median 3, high 7 (see LIST).
-    // Loss  = high x netStopLoss = 7 x 250.5 = 1753.5, shown with 2 decimals.
-    // Share = loss / account x 100 = 1753.5 / 100000 x 100 = 1.7535, shown as 1.75.
+    // Typical deepest drop = the 10th of the 20 sorted drops = 15, shown with 1 decimal as 15.0%.
+    // Bad-luck drop = the 19th of the 20 sorted drops = 50, shown as 50.0% (see DROPS).
     tiles();
     expect(document.querySelectorAll(".trade-sim-tiles > li.trade-sim-tile")).toHaveLength(4);
     expect(tileValue("median")).toBe("3");
     expect(tileValue("high")).toBe("7");
-    expect(tileValue("loss")).toBe(`${SYMBOL}${displayNumber(1753.5, 2)}`);
-    expect(tileValue("percent")).toBe(`${displayNumber(1.7535, 2)}%`);
+    expect(tileValue("drop-typical")).toBe(`${displayNumber(15, 1)}%`);
+    expect(tileValue("drop-bad")).toBe(`${displayNumber(50, 1)}%`);
+    expect(document.querySelector(".trade-sim-tile-loss, .trade-sim-tile-percent")).toBeNull();
   });
 
   it("gives each tile its title and explanatory line", () => {
@@ -65,10 +77,10 @@ describe("Simulate streak tiles, from a fixed list", () => {
     expect(tileText("median")).toContain("At least half of the runs stayed at or below this.");
     expect(tileText("high")).toContain("Bad-luck streak");
     expect(tileText("high")).toContain("At least 95 in every 100 runs stayed at or below this.");
-    expect(tileText("loss")).toContain("Loss over a bad-luck streak");
-    expect(tileText("loss")).toContain("A streak of 7, each loss taken at the stop, after costs.");
-    expect(tileText("percent")).toContain("Same loss as a share of the account");
-    expect(tileText("percent")).toContain("The loss divided by the account size.");
+    expect(tileText("drop-typical")).toContain("Typical deepest drop");
+    expect(tileText("drop-typical")).toContain("At least half of the runs fell no further than this, measured from a high point.");
+    expect(tileText("drop-bad")).toContain("Bad-luck drop");
+    expect(tileText("drop-bad")).toContain("At least 95 in every 100 runs fell no further than this.");
   });
 
   it("uses its own classes, not the Check tab tile classes", () => {
@@ -77,13 +89,17 @@ describe("Simulate streak tiles, from a fixed list", () => {
   });
 
   it("shows a hidden figure as the label alone, with no symbol or percent sign", () => {
-    // Hide the loss "1753.50" and the share "1.75" the way a learning problem hides an answer.
-    tiles([displayNumber(1753.5, 2), displayNumber(1.7535, 2)]);
-    expect(tileValue("loss")).toBe(HIDDEN);
-    expect(tileValue("percent")).toBe(HIDDEN);
-    expect(tileValue("loss")).not.toContain(SYMBOL);
-    expect(tileValue("percent")).not.toContain("%");
-    expect(tileValue("median")).toBe("3");
+    // Hide the win size "400.00" or the loss size "250.50" the way a learning problem hides an answer.
+    // Either one hides both drop tiles, and the streak tiles are not touched.
+    for (const hidden of [displayNumber(WIN_SIZE, 2), displayNumber(LOSS_SIZE, 2)]) {
+      cleanup();
+      tiles([hidden]);
+      expect(tileValue("drop-typical")).toBe(HIDDEN);
+      expect(tileValue("drop-bad")).toBe(HIDDEN);
+      expect(tileValue("drop-typical")).not.toContain(SYMBOL);
+      expect(tileValue("drop-bad")).not.toContain("%");
+      expect(tileValue("median")).toBe("3");
+    }
   });
 
   it("shows a hidden streak figure as the label alone", () => {
@@ -182,12 +198,14 @@ describe("Simulate card layout", () => {
     );
   });
 
-  it("works the tiles from the analysis: loss = high x netStopLoss", () => {
-    // high = 5, so loss = 5 x netStopLoss.
+  it("works the drop tiles from the analysis: drop = 5 x netStopLoss / account x 100", () => {
+    // 0% wins, 5 trades: every run loses all 5 trades at the stop, so every run falls from the account A to A - 5 x N.
+    // The drop is 5 x N / A x 100 percent, or 100 percent once A - 5 x N is zero or less. All runs match, so both tiles match.
     const analysis = draw();
     const loss = 5 * analysis.position.netStopLoss;
-    expect(tileValue("loss")).toContain(displayNumber(loss, 2));
-    expect(tileValue("percent")).toBe(`${displayNumber((loss / analysis.trade.account) * 100, 2)}%`);
+    const drop = loss >= analysis.trade.account ? 100 : (loss / analysis.trade.account) * 100;
+    expect(tileValue("drop-typical")).toBe(`${displayNumber(drop, 1)}%`);
+    expect(tileValue("drop-bad")).toBe(`${displayNumber(drop, 1)}%`);
   });
 
   it("hides the tile and line figures together with the verdict in learning mode", () => {

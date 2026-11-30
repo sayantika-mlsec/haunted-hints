@@ -1115,6 +1115,10 @@
     "text": "ক্ষতির আকার",
     "review": "needs-review"
   },
+  "trade.sim.stage.risk-per-trade": {
+    "text": "প্রতি ট্রেডে ঝুঁকি",
+    "review": "needs-review"
+  },
   "trade.sim.stage.runs": {
     "text": "সিমুলেশনের সংখ্যা",
     "review": "needs-review"
@@ -1193,6 +1197,30 @@
   },
   "trade.sim.tile.percent.note": {
     "text": "লোকসানকে আপনার অ্যাকাউন্টের আকার দিয়ে ভাগ করা হয়েছে।",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.drop-typical.title": {
+    "text": "সাধারণ সবচেয়ে বড় পতন",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.drop-typical.note": {
+    "text": "অন্তত অর্ধেক রানে অ্যাকাউন্ট কোনো সর্বোচ্চ বিন্দু থেকে এর বেশি নামেনি।",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.drop-bad.title": {
+    "text": "দুর্ভাগ্যের পতন",
+    "review": "needs-review"
+  },
+  "trade.sim.tile.drop-bad.note": {
+    "text": "প্রতি 100টি রানের অন্তত 95টিতে পতন এর বেশি হয়নি।",
+    "review": "needs-review"
+  },
+  "trade.sim.risk-per-trade": {
+    "text": "অ্যাকাউন্টের {percent}%, খরচ ধরে",
+    "review": "needs-review"
+  },
+  "trade.sim.zero-account": {
+    "text": "এই সিমুলেশনে অ্যাকাউন্ট শূন্যে পৌঁছালে সেখানেই থেমে যায়।",
     "review": "needs-review"
   },
   "trade.sim.streak-loss-line": {

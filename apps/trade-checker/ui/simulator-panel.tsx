@@ -4,6 +4,7 @@ import { displayNumber } from "skeleton";
 import type { ReadyAnalysis } from "../src/learn/run-entries";
 import { fillTemplate } from "../src/learn/templates";
 import { simRuleKey } from "../src/sim-keys";
+import { simulateAccounts } from "../src/simulator/accounts";
 import { MAX_TRADES_PER_RUN, RUN_COUNT } from "../src/simulator/constants";
 import { hitShare, streakLoss, streakLossPercent, summarise } from "../src/simulator/figures";
 import { seedFor } from "../src/simulator/seed";
@@ -92,8 +93,16 @@ export function SimulatorResults({
   );
   const summary = useMemo(() => (list === null ? null : summarise(list)), [list]);
 
+  const account = analysis.trade.account;
+  const winSize = analysis.position.netTargetProfit;
+  const lossSize = analysis.position.netStopLoss;
+  const accounts = useMemo(
+    () => (inputsValid ? simulateAccounts(winBp, trades, RUN_COUNT, seed, account, winSize, lossSize) : null),
+    [inputsValid, winBp, trades, seed, account, winSize, lossSize],
+  );
+
   let results: ReactNode = null;
-  if (list !== null && summary !== null) {
+  if (list !== null && summary !== null && accounts !== null) {
     const share = hitShare(list, checkLength);
     const loss = streakLoss(summary.high, analysis.position.netStopLoss);
     const lossPercent = streakLossPercent(loss, analysis.trade.account);
@@ -123,6 +132,8 @@ export function SimulatorResults({
         </div>
         <StreakTiles
           summary={summary}
+          drops={accounts.drops}
+          netTargetProfit={analysis.position.netTargetProfit}
           netStopLoss={analysis.position.netStopLoss}
           account={analysis.trade.account}
           currencySymbol={currencySymbol}
@@ -157,6 +168,7 @@ export function SimulatorResults({
     <div className="trade-sim">
       <p>{t("trade.sim.intro")}</p>
       {results}
+      {results === null ? null : <p className="trade-sim-zero-account">{t("trade.sim.zero-account")}</p>}
       <p>{t("trade.sim.assumption-independent")}</p>
       <p>{t("trade.sim.assumption-fixed-size")}</p>
       <p>{t("trade.edge.assumption-typed")}</p>

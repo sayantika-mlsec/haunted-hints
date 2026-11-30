@@ -2626,6 +2626,18 @@
         "chatSessionId": "sess_6f5fc0ea-6448-46ad-80cc-95055bafb909",
         "timestamp": 1796020714112
       }
+    ],
+    "13.2 Drop tiles, Risk per trade row, zero-account sentence and learning-mode hiding": [
+      {
+        "executionId": "95ab7a5e-47fe-4952-a4ca-230182dbe8be",
+        "chatSessionId": "sess_11b48a9e-632f-4ec0-966b-e7c23b5570c5",
+        "timestamp": 1796021028089
+      },
+      {
+        "executionId": "95ab7a5e-47fe-4952-a4ca-230182dbe8be",
+        "chatSessionId": "sess_11b48a9e-632f-4ec0-966b-e7c23b5570c5",
+        "timestamp": 1796022121731
+      }
     ]
   }
 }

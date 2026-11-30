@@ -31,8 +31,10 @@ const t = (key: string): string => translate(STATIC_CATALOGUES, key, "en");
  */
 function show(value: number, hiddenTexts: readonly string[] = []): void {
   streak.value = value;
+  // The account simulation needs a win size. 1000 gives drop figures with one decimal and a percent sign, such as "7.5%".
+  // No such text can hold "105": a drop is at most 100, and one decimal puts a point after the whole part.
   const analysis = {
-    position: { netStopLoss: 500 },
+    position: { netStopLoss: 500, netTargetProfit: 1000 },
     trade: { account: 10000 },
   } as unknown as ReadyAnalysis;
   render(
@@ -60,12 +62,13 @@ describe("Streak loss line boundary", () => {
     expect(line()).toBeNull();
   });
 
-  it("shows the line at 105 percent (streak 21) with the tile's percent text", () => {
+  it("shows the line at 105 percent (streak 21) with the 105.00 percent text", () => {
     expect(streakLossPercent(streakLoss(21, 500), 10000)).toBe(105);
     show(21);
     const expected = fillTemplate(t("trade.sim.streak-loss-line"), { percent: displayNumber(105, 2) });
     expect(line()?.textContent).toBe(expected);
-    expect(document.querySelector(".trade-sim-tile-percent")?.textContent).toContain("105.00%");
+    // The percent tile is gone, so the line is the one place that holds 105.00%.
+    expect(document.querySelector(".trade-sim-tile-percent")).toBeNull();
   });
 
   it("decides on the unrounded percent", () => {

@@ -278,6 +278,7 @@
   "trade.sim.stage.note": "Win size and loss size come from the Check tab. Both include costs.",
   "trade.sim.stage.win-size": "Win size",
   "trade.sim.stage.loss-size": "Loss size",
+  "trade.sim.stage.risk-per-trade": "Risk per trade",
   "trade.sim.stage.runs": "Runs",
   "trade.sim.verdict": "Longest losing streak in a typical run: {streak}. Trades in each run: {trades}.",
   "trade.sim.stones-more": "+{more} more",
@@ -298,6 +299,12 @@
   "trade.sim.tile.percent.title": "Same loss as a share of the account",
   "trade.sim.tile.percent.value": "{percent}%",
   "trade.sim.tile.percent.note": "The loss divided by the account size.",
+  "trade.sim.tile.drop-typical.title": "Typical deepest drop",
+  "trade.sim.tile.drop-typical.note": "At least half of the runs fell no further than this, measured from a high point.",
+  "trade.sim.tile.drop-bad.title": "Bad-luck drop",
+  "trade.sim.tile.drop-bad.note": "At least 95 in every 100 runs fell no further than this.",
+  "trade.sim.risk-per-trade": "{percent}% of account, costs included",
+  "trade.sim.zero-account": "In this simulation, an account that reaches zero stops there.",
   "trade.sim.streak-loss-line": "The loss over a bad-luck streak is {percent}% of the account. That is more than the whole account.",
   "trade.sim.footer.assumption": "Assumes every trade is independent and the win rate never changes. Real losses can cluster, so real streaks can be longer."
 }
