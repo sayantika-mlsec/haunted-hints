@@ -26,12 +26,14 @@ describe("steady Stage on Practise (Requirement 173)", () => {
     expect(value(body?.body ?? "", "align-items")).toBe("stretch");
   });
 
-  test("the new rule declares align-self: flex-start and min-height: 36.875rem, and nothing else", () => {
+  test("the new rule declares align-self: flex-start, min-height: 36.875rem, position: sticky and top: 1rem, and nothing else", () => {
     const rule = physicsBlocks.find((b) => b.selector === FIX_A_SELECTOR);
     expect(rule).not.toBeUndefined();
     expect(declarationsOf(rule?.body ?? "")).toEqual([
       ["align-self", "flex-start"],
       ["min-height", "36.875rem"],
+      ["position", "sticky"],
+      ["top", "1rem"],
     ]);
     // 36.875 x 16 = 590 (36 x 16 = 576, 0.875 x 16 = 14, 576 + 14 = 590).
     expect(36.875 * 16).toBe(590);

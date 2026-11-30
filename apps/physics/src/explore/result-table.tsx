@@ -31,8 +31,8 @@ export function ResultTable(props: {
           return (
             <tr key={output.id}>
               <th scope="row">{t(output.labelKey)}</th>
-              <td>{displayNumber(pair.before, decimals) + " " + output.unit}</td>
-              <td>{displayNumber(pair.after, decimals) + " " + output.unit}</td>
+              <td>{displayNumber(pair.before, decimals) + "\u00a0" + output.unit}</td>
+              <td>{displayNumber(pair.after, decimals) + "\u00a0" + output.unit}</td>
             </tr>
           );
         })}

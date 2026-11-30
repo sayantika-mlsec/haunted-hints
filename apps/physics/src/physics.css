@@ -139,6 +139,8 @@
   .hh-shell__body:has(.hh-physics-practise) > .hh-shell__stage {
     align-self: flex-start;
     min-height: 36.875rem;
+    position: sticky;
+    top: 1rem;
   }
 }
 /* Card layout like the Practise image. The DOM order of PractisePanel is unchanged.

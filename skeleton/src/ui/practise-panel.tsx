@@ -99,7 +99,13 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
 
   // Runs after the prompt effect, so a locked Step moves focus to Advance.
   useEffect(() => {
-    if (locked) advanceRef.current?.focus();
+    const advance = advanceRef.current;
+    if (locked && advance !== null) {
+      // preventScroll stops the browser centring the button. The smallest scroll keeps it in view.
+      // jsdom has no scrollIntoView, so a missing method is skipped.
+      advance.focus({ preventScroll: true });
+      if (typeof advance.scrollIntoView === "function") advance.scrollIntoView({ block: "nearest" });
+    }
   }, [locked, stepKey]);
 
   const workedSteps = problem.steps.filter(
@@ -135,7 +141,7 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
             <span className="hh-given__value">{displayNumber(g.value, decimalsFor(g.id))}</span>
             {g.unit === null ? null : (
               <>
-                {" "}
+                {"\u00a0"}
                 <span className="hh-given__unit">{g.unit}</span>
               </>
             )}

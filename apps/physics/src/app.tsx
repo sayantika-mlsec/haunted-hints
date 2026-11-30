@@ -15,6 +15,7 @@ import {
   useTranslate,
 } from "skeleton/react";
 import { startAmbience } from "skeleton/tones";
+import { scrollIdIntoView } from "./browser";
 import { createEngineOrThrow } from "./catalogues";
 import type { PhysicsContent, Session } from "./content-types";
 import { ObserveSlot } from "./explore/observe-slot";
@@ -55,6 +56,10 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
   const engineState = useLessonEngine(engine).state;
   const phase = engineState.phase;
   useSound(engine);
+  // When the Assumptions block goes from closed to open, bring it into view. Focus stays where it is.
+  useEffect(() => {
+    if (assumptionsOpen) scrollIdIntoView(assumptionsId);
+  }, [assumptionsOpen, assumptionsId]);
   // The opening and the drone start once, on the first click. Cleanup removes both listeners.
   useEffect(() => startAmbience(), []);
   const title = t(KEYS.app.title);

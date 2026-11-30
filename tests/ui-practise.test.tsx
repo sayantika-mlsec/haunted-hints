@@ -79,7 +79,7 @@ describe("PractisePanel shell", () => {
     toPractise(engine);
     view();
     const item = screen.getByText(text(catalogues, "fx.p1.g1.label")).closest("li");
-    expect(item?.textContent).toBe(`${text(catalogues, "fx.p1.g1.label")} 5.00 kg`);
+    expect(item?.textContent).toBe(`${text(catalogues, "fx.p1.g1.label")} 5.00\u00a0kg`);
   });
 
   test("step position reads 1 / 3 in English and Bengali with Western digits", () => {

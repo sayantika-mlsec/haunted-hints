@@ -34,9 +34,9 @@ export function ResultLine(props: {
     t(option.labelKey),
     t(KEYS.result.lineObserved),
     t(summary.labelKey),
-    displayNumber(pair.before, decimals) + " " + summary.unit,
+    displayNumber(pair.before, decimals) + "\u00a0" + summary.unit,
     t(KEYS.result.lineTo),
-    displayNumber(pair.after, decimals) + " " + summary.unit,
+    displayNumber(pair.after, decimals) + "\u00a0" + summary.unit,
     t(matched ? KEYS.result.lineMatch : KEYS.result.lineNoMatch),
   ];
   return (

@@ -121,8 +121,8 @@ describe("ResultTable [fixture]", () => {
     const rows = Array.from(container.querySelectorAll("tbody tr"));
     expect(rows).toHaveLength(2);
     const cells = rows.map((row) => Array.from(row.querySelectorAll("td")).map((c) => c.textContent));
-    expect(cells[0]).toEqual([displayNumber(6, 1) + " V", displayNumber(12, 1) + " V"]);
-    expect(cells[1]).toEqual([displayNumber(2, 1) + " A", displayNumber(4, 1) + " A"]);
+    expect(cells[0]).toEqual([displayNumber(6, 1) + "\u00a0V", displayNumber(12, 1) + "\u00a0V"]);
+    expect(cells[1]).toEqual([displayNumber(2, 1) + "\u00a0A", displayNumber(4, 1) + "\u00a0A"]);
     const heads = Array.from(container.querySelectorAll("thead th")).map((h) => h.textContent);
     expect(heads).toEqual([
       t(KEYS.result.columnQuantity),
@@ -174,9 +174,9 @@ describe("ResultLine [fixture]", () => {
         t(option.labelKey),
         t(KEYS.result.lineObserved),
         t(summary.labelKey),
-        displayNumber(2, 1) + " A",
+        displayNumber(2, 1) + "\u00a0A",
         t(KEYS.result.lineTo),
-        displayNumber(4, 1) + " A",
+        displayNumber(4, 1) + "\u00a0A",
         t(KEYS.result.lineMatch),
       ]);
     }
@@ -224,8 +224,8 @@ describe("ResultLine [fixture]", () => {
   it("takes every number from displayNumber", () => {
     const parts = lineParts("l2", makeExploreFixture("l2").options[1].id, "en");
     // 6 V across 6 Ω gives 6 x 6 / 6 = 6 W before and after.
-    expect(parts[4]).toBe(displayNumber(6, 1) + " W");
-    expect(parts[6]).toBe(displayNumber(6, 1) + " W");
+    expect(parts[4]).toBe(displayNumber(6, 1) + "\u00a0W");
+    expect(parts[6]).toBe(displayNumber(6, 1) + "\u00a0W");
   });
 });
 
