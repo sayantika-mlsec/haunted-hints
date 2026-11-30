@@ -1477,21 +1477,48 @@
 .trade-histogram-note {
   fill: var(--hh-color-primary);
 }
+/* The bad-luck label sits in the band above the note, in the wrong text token. Its words name the state, so colour is not
+   the only signal. It follows the same size bands as the note. */
+.trade-histogram-bad-label {
+  font-size: 11px;
+  fill: var(--hh-color-wrong-text);
+}
+.trade-histogram-bad-label-middle {
+  text-anchor: middle;
+}
+.trade-histogram-bad-label-start {
+  text-anchor: start;
+}
+.trade-histogram-bad-label-end {
+  text-anchor: end;
+}
 /* Chart text size follows the Card width. The drawing is 320 units wide and scales to its box, so the size on screen is
-   font size x (Card content width - 38) / 320 (38 = box border 2 + box padding 36). The base 11 keeps the text at
-   9.6px or more on a phone. From 28rem the size drops to 7.4, and from 40rem to 5.8, so the text stays at 14px or less. */
+   font size x SVG width / 320. Below 49rem the histogram has the whole Card row, so its SVG is Card content width - 38
+   (38 = box border 2 + box padding 36). The base 11 keeps the text at 9.6px or more on a phone. From 28rem the size drops
+   to 7.4, and from 40rem to 5.8, so the text stays at 14px or less. From 49rem the two charts share the row, each
+   (Card content width - 16) / 2 wide, so the SVG is (Card content width - 92) / 2 and the size is 10. */
 @container (min-width: 28rem) {
   .trade-histogram-tick,
   .trade-histogram-axis,
-  .trade-histogram-note {
+  .trade-histogram-note,
+  .trade-histogram-bad-label {
     font-size: 7.4px;
   }
 }
 @container (min-width: 40rem) {
   .trade-histogram-tick,
   .trade-histogram-axis,
-  .trade-histogram-note {
+  .trade-histogram-note,
+  .trade-histogram-bad-label {
     font-size: 5.8px;
+  }
+}
+@container (min-width: 49rem) {
+  .trade-histogram-tick,
+  .trade-histogram-axis,
+  .trade-histogram-note,
+  .trade-histogram-bad-label {
+    font-size: 10px;
   }
 }
 .trade-histogram-summary,
@@ -1503,6 +1530,105 @@
 .trade-sim-stones-more {
   margin: var(--hh-space-unit) 0 0;
   font-size: 0.9rem;
+}
+
+/* Account chart (Requirements 154, 155). The Histogram_Panel and the Account_Panel share one wrapper, histogram first.
+   Below 49rem of Card content the panels stack at the full Card width. From 49rem they sit side by side, each half of
+   the row (two panels of at least 24rem and a 1rem gap). No order property and no reverse direction: the DOM order is the
+   visual order. */
+.trade-sim-charts {
+  min-width: 0;
+}
+@container (min-width: 49rem) {
+  .trade-sim-charts {
+    display: flex;
+    gap: 1rem;
+  }
+  .trade-sim-charts > .trade-histogram,
+  .trade-sim-charts > .trade-account-panel {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+/* The panel box is the same as the histogram box. */
+.trade-account-panel {
+  box-sizing: content-box;
+  margin-block: calc(var(--hh-space-unit) * 2);
+  padding: 1.125rem;
+  background: var(--hh-color-stage);
+  border: var(--hh-border-thin) solid var(--hh-color-panel-border);
+  border-color: var(--hh-color-stage-border);
+  border-radius: var(--hh-radius-tile);
+}
+.trade-account-title {
+  margin: 0 0 var(--hh-space-unit);
+  font-size: 0.8125rem;
+  color: var(--hh-color-muted-text);
+}
+.trade-account-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* The band is a filled area, the middle value is a solid line and the start value is a dashed line, so no part depends on
+   colour alone. All three keep 3 to 1 against the panel colour. */
+.trade-account-band {
+  fill: var(--hh-color-control-border);
+  stroke: none;
+}
+.trade-account-middle {
+  fill: none;
+  stroke: var(--hh-color-primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.trade-account-start-line {
+  stroke: var(--hh-color-correct);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+/* Labels carry a halo in the panel colour, so they stay readable where they cross the band or a line. */
+.trade-account-label {
+  font-size: 11px;
+  fill: var(--hh-color-muted-text);
+  stroke: var(--hh-color-stage);
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+.trade-account-label-start,
+.trade-account-label-first {
+  text-anchor: start;
+}
+.trade-account-label-middle,
+.trade-account-label-last {
+  text-anchor: end;
+}
+.trade-account-label-middle {
+  fill: var(--hh-color-primary);
+}
+/* Same size bands as the histogram text, same drawing width of 320 units. Below 49rem the SVG is the Card content width
+   - 38. From 49rem each panel is (Card content width - 16) / 2, so the SVG is (Card content width - 92) / 2. */
+@container (min-width: 28rem) {
+  .trade-account-label {
+    font-size: 7.4px;
+  }
+}
+@container (min-width: 40rem) {
+  .trade-account-label {
+    font-size: 5.8px;
+  }
+}
+@container (min-width: 49rem) {
+  .trade-account-label {
+    font-size: 10px;
+  }
+}
+.trade-account-caption,
+.trade-account-summary,
+.trade-account-hidden {
+  margin: var(--hh-space-unit) 0 0;
+  font-size: 0.9rem;
+  color: var(--hh-color-muted-text);
 }
 
 /* Simulate card: the "1 in 20" line and the four tiles (two streak tiles, two deepest-drop tiles). The tile look is the

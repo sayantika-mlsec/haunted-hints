@@ -1159,6 +1159,38 @@
     "text": "সবচেয়ে লম্বা টানা ক্ষতি (ট্রেডে)",
     "review": "needs-review"
   },
+  "trade.histogram.bad-luck": {
+    "text": "{streak}+: প্রতি 20টি রানের অন্তত 1টি",
+    "review": "needs-review"
+  },
+  "trade.account.title": {
+    "text": "{trades}টি ট্রেড জুড়ে অ্যাকাউন্ট",
+    "review": "needs-review"
+  },
+  "trade.account.name": {
+    "text": "{runs}টি সিমুলেশন রানে {trades}টি ট্রেড জুড়ে অ্যাকাউন্টের মানের লাইন চার্ট। নিচের লেখায় তথ্যের সারাংশ আছে।",
+    "review": "needs-review"
+  },
+  "trade.account.label.start": {
+    "text": "শুরু",
+    "review": "needs-review"
+  },
+  "trade.account.label.trade": {
+    "text": "ট্রেড {trade}",
+    "review": "needs-review"
+  },
+  "trade.account.label.middle": {
+    "text": "মধ্যম মান",
+    "review": "needs-review"
+  },
+  "trade.account.caption": {
+    "text": "ছায়াঘেরা অংশ: প্রতিটি ট্রেডে প্রতি 100টি রানের অন্তত 90টি এর ভেতরে থাকে। রেখা: প্রতিটি ট্রেডে মধ্যম মান।",
+    "review": "needs-review"
+  },
+  "trade.account.summary": {
+    "text": "{trades}টি ট্রেডের পর অ্যাকাউন্টের মধ্যম মান {middle}। প্রতি 100টি রানের অন্তত 90টি {low} থেকে {high}-এর মধ্যে থাকে।",
+    "review": "needs-review"
+  },
   "trade.sim.one-in-20": {
     "text": "প্রতি 20টি রানের অন্তত 1টিতে টানা ক্ষতি ছিল {streak} বা তার বেশি।",
     "review": "needs-review"

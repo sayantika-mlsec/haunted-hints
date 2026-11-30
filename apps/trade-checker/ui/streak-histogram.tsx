@@ -14,7 +14,10 @@ export const MAX_TICK_LABELS = 6;
 
 // Drawing space in SVG units. The SVG scales to the width of its box.
 const WIDTH = 320;
-const HEIGHT = 176;
+// The viewBox starts above y = 0 (MIN_Y) to make room for the bad-luck label. The bottom stays at MIN_Y + HEIGHT = 176.
+const MIN_Y = -24;
+const HEIGHT = 200;
+const BAD_LABEL_Y = -6;
 const SIDE = 16;
 const TOP = 30;
 const BASE = 130;
@@ -132,13 +135,18 @@ export function StreakHistogram({ list, fmt, t }: StreakHistogramProps): ReactNo
   const noteX = centre(top);
   const noteSide = noteX < WIDTH / 4 ? "start" : noteX > (WIDTH * 3) / 4 ? "end" : "middle";
   const noteAt = noteSide === "start" ? noteX - barWidth / 2 : noteSide === "end" ? noteX + barWidth / 2 : noteX;
+  // The bad-luck label sits at the first bar that reaches the bad-luck streak, with the same anchor rule as the note.
+  const badIndex = bins.findIndex((bin) => bin.to >= figures.high);
+  const badX = centre(badIndex < 0 ? bins.length - 1 : badIndex);
+  const badSide = badX < WIDTH / 4 ? "start" : badX > (WIDTH * 3) / 4 ? "end" : "middle";
+  const badAt = badSide === "start" ? badX - barWidth / 2 : badSide === "end" ? badX + barWidth / 2 : badX;
 
   return (
     <section className="trade-histogram">
       {title}
       <svg
         className="trade-histogram-svg"
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        viewBox={`0 ${MIN_Y} ${WIDTH} ${HEIGHT}`}
         role="img"
         aria-label={fillTemplate(t("trade.histogram.name"), { runs })}
         aria-describedby={summaryId}
@@ -159,6 +167,9 @@ export function StreakHistogram({ list, fmt, t }: StreakHistogramProps): ReactNo
             />
           );
         })}
+        <text className={`trade-histogram-bad-label trade-histogram-bad-label-${badSide}`} x={badAt} y={BAD_LABEL_Y}>
+          {fillTemplate(t("trade.histogram.bad-luck"), { streak: fmt(figures.high, 0) })}
+        </text>
         <text className={`trade-histogram-note trade-histogram-note-${noteSide}`} x={noteAt} y={NOTE_Y}>
           {fillTemplate(t("trade.histogram.most-common"), { label: label(bins[top]), count: fmt(topCount, 0) })}
         </text>

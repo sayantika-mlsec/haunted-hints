@@ -11,16 +11,22 @@ import { cssBlocks, declarationsOf, readTextFile, type CssBlock } from "../helpe
 //   Row = Stage basis 23.75rem (380) + gap 1.5rem (24) + Card basis 38.75rem (620) = 1024px, at most 1376, so one row.
 //   Free space = 1376 - 1024 = 352px, shared 1 : 2 (Card grow 2), so the Card gets 620 + 352 x 2 / 3 = 854.67px.
 //   Card content = 854.67 - 2 x 1 (border) - 2 x 24 (padding 1.5rem) = 804.67px. This is the width the query reads.
-//   Histogram box has a 1px border and 18px (1.125rem) padding: SVG = 804.67 - 2 - 36 = 766.67px.
-//   Scale = 766.67 / 320 = 2.396. Content 804.67 is at least 40rem (640), so F = 5.8: 5.8 x 2.396 = 13.90px, at most 14.
-//   (Before the change: 11 x 2.396 = 26.4px.)
+//   Changed in task 13.3: content 804.67 is at least 49rem (784), so the histogram and the account chart share the row.
+//   Each panel = (804.67 - 16) / 2 = 394.33px (16 = the 1rem gap). Panel box has a 1px border and 18px (1.125rem) padding:
+//   SVG = 394.33 - 2 - 36 = 356.33px. Scale = 356.33 / 320 = 1.1135. From 49rem F = 10: 10 x 1.1135 = 11.1px, at most 14.
+//   (Before task 13.3 the histogram had the whole row: SVG 766.67px, F = 5.8, 5.8 x 2.396 = 13.90px.)
 // 400px window:
 //   side padding 1rem = 16px, shell = min(1376, 400 - 2 x 16 = 368) = 368px. 1024 is more than 368, so the panels wrap.
 //   The Card is alone on its row: 368px. Content = 368 - 2 - 48 = 318px, which is under 28rem (448), so F stays 11.
 //   SVG = 318 - 2 - 36 = 280px. Scale = 280 / 320 = 0.875. 11 x 0.875 = 9.625px, at least 9.6 (the size before the change).
 // Band edges: at 448px content F = 7.4 gives 7.4 x (448 - 38) / 320 = 9.48px. At 640px content F = 7.4 gives
 //   7.4 x 602 / 320 = 13.92px, and F = 5.8 gives 5.8 x 602 / 320 = 10.91px.
-// In-between case, not widened: a stacked Card at about 1000px has content near 886px, SVG 848px, and 5.8 x 848 / 320 = 15.4px.
+// Changed in task 13.3, the 49rem edge (784px content): the Card is still stacked just below it, SVG 784 - 38 = 746px and
+//   5.8 x 746 / 320 = 13.52px. At 49rem the panels sit side by side, each (784 - 16) / 2 = 384px, SVG 384 - 38 = 346px, and
+//   F = 10 gives 10 x 346 / 320 = 10.81px, at least 9.6 and at most 14.
+// Widest side-by-side Card with the Stage wrapped above it, a window of 1087px: shell = 1087 - 2 x 32 = 1023px, which is
+//   under the one-row width 1024, so the Card is alone on its row. Content = 1023 - 2 - 48 = 973px, each panel
+//   (973 - 16) / 2 = 478.5px, SVG 478.5 - 38 = 440.5px, and 10 x 440.5 / 320 = 13.77px, at most 14.
 
 const css = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const shellCss = readTextFile("../../skeleton/shell.css", import.meta.url);
@@ -95,16 +101,31 @@ function fontSize(content: number): number {
   return size;
 }
 
+/** The row layout block of task 13.3: the container query that makes the chart wrapper a flex row, with its gap. */
+const rowBlock = tradeBlocks.find(
+  (b) =>
+    /^@container \(min-width: \d+(?:\.\d+)?rem\)$/.test(b.selector) &&
+    cssBlocks(b.body).some((inner) => selectorsOf(inner).includes(".trade-sim-charts")),
+);
+const rowInner = cssBlocks(rowBlock?.body ?? "").find((inner) => selectorsOf(inner).includes(".trade-sim-charts"));
+const sideBySideFrom = rem(/min-width: (\d+(?:\.\d+)?rem)/.exec(rowBlock?.selector ?? "")?.[1]);
+const panelGap = rem(declarationsOf(rowInner?.body ?? "").find(([p]) => p === "gap")?.[1]);
+
+/** Width of the histogram SVG at a Card content width: the whole row, or half of it less the gap from 49rem. */
+function svgWidth(content: number): number {
+  const panel = content >= sideBySideFrom ? (content - panelGap) / 2 : content;
+  return panel - 2 * border - 2 * boxPadding;
+}
+
 function onScreen(window: number): number {
   const content = cardContent(window);
-  const svg = content - 2 * border - 2 * boxPadding;
-  return (fontSize(content) * svg) / viewBoxWidth;
+  return (fontSize(content) * svgWidth(content)) / viewBoxWidth;
 }
 
 describe("histogram text size (Requirement 129)", () => {
   it("reads the parent layout values the result depends on", () => {
     expect(viewBoxWidth).toBe(320);
-    expect(tsx).toContain("viewBox={`0 0 ${WIDTH} ${HEIGHT}`}");
+    expect(tsx).toContain("viewBox={`0 ${MIN_Y} ${WIDTH} ${HEIGHT}`}");
     expect([border, cardPadding, boxPadding, gap]).toEqual([1, 1.5 * PX, 1.125 * PX, 1.5 * PX]);
     expect([stageBasis, cardBasis, cardGrow, shellCap, sideWide, sideNarrow]).toEqual([380, 620, 2, 1376, 32, 16]);
     expect(value(shellBlocks, ".hh-shell", "width")).toBe("min(86rem, calc(100vw - 2 * var(--hh-shell-side)))");
@@ -122,9 +143,13 @@ describe("histogram text size (Requirement 129)", () => {
     expect(cardContent(400)).toBe(318);
   });
 
-  it("the chart text is at most 14px at 1440px", () => {
-    expect(fontSize(cardContent(1440))).toBe(5.8);
-    expect(onScreen(1440)).toBeCloseTo(13.9, 1);
+  it("the chart text is at most 14px at 1440px, with the two panels side by side from 49rem", () => {
+    // Task 13.3: content 804.67 is at least 49rem (784), so each panel is (804.67 - 16) / 2 = 394.33px, SVG 356.33px, F = 10.
+    expect(sideBySideFrom).toBe(49 * PX);
+    expect(panelGap).toBe(PX);
+    expect(fontSize(cardContent(1440))).toBe(10);
+    expect(svgWidth(cardContent(1440))).toBeCloseTo(356.33, 2);
+    expect(onScreen(1440)).toBeCloseTo(11.1, 1);
     expect(onScreen(1440)).toBeLessThanOrEqual(14);
   });
 

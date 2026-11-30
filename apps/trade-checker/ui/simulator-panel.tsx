@@ -12,6 +12,7 @@ import { simulateStreaks } from "../src/simulator/simulate";
 import { validateSimInput } from "../src/simulator/validate";
 import type { SimError } from "../src/simulator/validate";
 import { winBasisPoints } from "../src/simulator/win-rate";
+import { AccountChart } from "./account-chart";
 import type { Formatter } from "./display";
 import type { FormAction } from "./form-state";
 import { readCount } from "./sim-inputs";
@@ -145,21 +146,34 @@ export function SimulatorResults({
             {fillTemplate(t("trade.sim.streak-loss-line"), { percent: percentText })}
           </p>
         ) : null}
-        <StreakHistogram list={list} fmt={fmt} t={t} />
-      <div className="trade-sim-results">
-        <p className="trade-sim-result">
-          {fillTemplate(t("trade.sim.result.longest"), { streak: fmt(summary.max, 0) })}
-        </p>
-        <p className="trade-sim-result">
-          {fillTemplate(t("trade.sim.result.chance"), {
-            share: fmt(share, 1),
-            length: fmt(checkLength, 0),
-          })}
-        </p>
-        <p className="trade-sim-note">
-          {fillTemplate(t("trade.sim.runs-note"), { runs: fmt(RUN_COUNT, 0) })}
-        </p>
-      </div>
+        <div className="trade-sim-charts">
+          <StreakHistogram list={list} fmt={fmt} t={t} />
+          <AccountChart
+            band={accounts.band}
+            account={account}
+            tradesPerRun={trades}
+            runCount={RUN_COUNT}
+            netTargetProfit={winSize}
+            netStopLoss={lossSize}
+            currencySymbol={currencySymbol}
+            fmt={fmt}
+            t={t}
+          />
+        </div>
+        <div className="trade-sim-results">
+          <p className="trade-sim-result">
+            {fillTemplate(t("trade.sim.result.longest"), { streak: fmt(summary.max, 0) })}
+          </p>
+          <p className="trade-sim-result">
+            {fillTemplate(t("trade.sim.result.chance"), {
+              share: fmt(share, 1),
+              length: fmt(checkLength, 0),
+            })}
+          </p>
+          <p className="trade-sim-note">
+            {fillTemplate(t("trade.sim.runs-note"), { runs: fmt(RUN_COUNT, 0) })}
+          </p>
+        </div>
       </>
     );
   }

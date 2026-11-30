@@ -173,6 +173,8 @@ describe("Simulate card layout", () => {
     const verdictBox = document.querySelector(".trade-sim-verdict-box");
     const tilesList = document.querySelector(".trade-sim-tiles");
     const histogram = document.querySelector(".trade-histogram");
+    // Task 13.3: the histogram and the account panel share one wrapper, histogram first, so the Card's child is the wrapper.
+    const charts = document.querySelector(".trade-sim-charts");
     const oneInTwenty = document.querySelector(".trade-sim-one-in-20");
     expect(card).not.toBeNull();
     expect(results).not.toBeNull();
@@ -184,8 +186,11 @@ describe("Simulate card layout", () => {
     const at = (element: Element | null): number => children.indexOf(element as Element);
     expect(verdictBox?.contains(oneInTwenty)).toBe(true);
     expect(at(verdictBox)).toBeLessThan(at(tilesList));
-    expect(at(tilesList)).toBeLessThan(at(histogram));
-    expect(at(histogram)).toBeLessThan(at(results));
+    expect(at(tilesList)).toBeLessThan(at(charts));
+    expect(at(charts)).toBeLessThan(at(results));
+    // Inside the wrapper the histogram comes first and the account panel second.
+    expect(charts?.children[0]).toBe(histogram);
+    expect(charts?.children[1]?.classList.contains("trade-account-panel")).toBe(true);
     // Stones come before the line inside the verdict box.
     const stone = verdictBox?.querySelector(".trade-sim-stones");
     expect((stone?.compareDocumentPosition(oneInTwenty as Node) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
