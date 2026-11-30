@@ -69,7 +69,7 @@ Also:
 - Edge check: average P&L per trade after costs.
 - Live sliders.
 - A learning mode using the same hint ladder.
-- A Monte Carlo losing-streak simulator. It states its assumption that trades are independent.
+- A Monte Carlo losing-streak simulator. It states its assumption that trades are independent. It also shows an account chart over the trades, the typical and bad-luck deepest drop, and the risk per trade.
 
 ## Scope limits
 

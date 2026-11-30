@@ -1623,7 +1623,7 @@ Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 1
     - Close: full suite (`npm test`, single run, PowerShell) and the root typecheck pass. Report the files changed and stop.
     - _Requirements: 35.2-35.5, 35.7, 35.8, 36.3-36.5, 146.1-146.12_
 
-- [ ] 13. Simulate account figures
+- [x] 13. Simulate account figures
   - Group 13 implements Requirements 147 to 161 and the design section "Group 13: Simulate account figures". It runs after group 12 (after 12.2) and before task 8, one task at a time, in order: 13.1, 13.2, 13.5, 13.3, 13.4 (each depends on the one before; task 13.5 sits after 13.2 and before 13.3). Task 8 stays last.
   - Product-rule note (from the requirements): the product rules list the losing-streak simulator but not deepest-drop tiles, an account chart or a risk row. The user asked for them, so this group builds them. No other product rule changes: stocks and ETFs only, no advice wording, trades are independent. The user should confirm the product rule is read as widened for these items.
   - Evidence limit: the running app was not viewed. Every look-dependent criterion has a CSS-text or markup test, and the visual check (Requirement 155.7) is a hand check for the user in task 8.
@@ -1698,7 +1698,7 @@ Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 1
     - Close: full suite green, typecheck clean, report each changed assertion before and after.
     - _Requirements: 154.1-154.17, 155.1-155.7, 156.1-156.7, 157.2-157.7, 158.1-158.8, 159.5, 160.1-160.8_
 
-  - [ ] 13.4 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 13.4 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Group 13 ends here. Run the full suite and the root typecheck, and build both apps. List every existing test changed in group 13 with its assertion before and after, every part skipped and why, and every conflict found. Confirm: `simulateStreaks`, `summarise`, `hitShare`, `streakLoss`, `streakLossPercent`, the verdict box, the stones, the "1 in 20" line, the longest-streak sentence, the chance sentence and the runs note are unchanged; `src` holds only the new `accounts.ts` and its export line as changes; no `skeleton` file, no Protected_File and no `package.json` changed. The visual check of Requirement 155.7 is for the user (task 8).
     - Depends on 13.3.
     - _Requirements: 161.1-161.5_
