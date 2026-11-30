@@ -426,17 +426,20 @@ describe("physics.css assumption note [static]", () => {
     const practise = find(PRACTISE_NOTE);
     expect(practise).toHaveLength(1);
     const practiseDecls = new Map(declarationsOf(practise[0].body));
-    expect(practiseDecls.get("font-size")).toBe("0.875rem");
-    expect(practiseDecls.get("background")).toBe("var(--hh-physics-note-background)");
-    expect(practiseDecls.get("border-left")).toMatch(/var\(--hh-physics-note-accent\)$/);
+    // The Practise note is one small muted line: 0.8125rem, muted token, no accent bar, no tinted background.
+    expect(practiseDecls.get("font-size")).toBe("0.8125rem");
+    expect(practiseDecls.get("background")).toBe("none");
+    expect(practiseDecls.get("border")).toBe("0");
+    expect(practiseDecls.has("border-left")).toBe(false);
   });
 
-  test("the note selectors may set border and background but have no colour override, no hiding declaration, no generated content and no px font size", () => {
+  test("the note selectors may set border and background but have no colour override (the Practise line takes the muted token), no hiding declaration, no generated content and no px font size", () => {
     for (const selector of [EXPLORE_NOTE, PRACTISE_NOTE]) {
       for (const b of find(selector)) {
         for (const [prop, val] of declarationsOf(b.body)) {
           expect(prop, selector).not.toBe("content");
-          expect(prop, selector).not.toBe("color");
+          if (selector === PRACTISE_NOTE && prop === "color") expect(val, selector).toBe("var(--hh-color-muted-text)");
+          else expect(prop, selector).not.toBe("color");
           if (prop === "display") expect(val, selector).not.toBe("none");
           if (prop === "visibility") expect(val, selector).not.toBe("hidden");
           if (prop === "opacity") expect(val, selector).not.toBe("0");
@@ -448,10 +451,8 @@ describe("physics.css assumption note [static]", () => {
   });
 });
 describe("physics.css assumption note emphasis [static]", () => {
-  const NOTE_SELECTORS = [
-    ".hh-physics-explore .hh-screen__text:nth-of-type(-n + 2)",
-    ".hh-physics-practise .hh-practise > h3:nth-of-type(1) + ul",
-  ];
+  // Only the explore-step note keeps the accent bar and the tinted background. The Practise line is plain.
+  const NOTE_SELECTORS = [".hh-physics-explore .hh-screen__text:nth-of-type(-n + 2)"];
   test("the note colours are six-digit hex variables used through var()", () => {
     expect(value("--hh-physics-note-accent")).toMatch(/^#[0-9a-f]{6}$/i);
     expect(value("--hh-physics-note-background")).toMatch(/^#[0-9a-f]{6}$/i);

@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
-// Task 10.8 repair, Requirement 88.6: the Stage inner shadow covers the whole Stage panel.
+// Task 10.8 repair, Requirement 88.6, changed for Requirement 167: the Stage inner shadow is drawn by the panel.
 //
-// Hand-worked: the panel is .hh-shell__stage (radius 1.25rem = 20px, border 1px). The shade's containing block is the
-// nearest positioned ancestor. .hh-physics-stage has no position, so it is the panel (position: relative).
-// inset: 0 then fills the panel padding box: top, right, bottom and left edges all touch the border.
-// The padding box corner radius is 20px - 1px = 19px, so the shade radius is the panel token less the border token.
+// Hand-worked: the panel is .hh-shell__stage (radius 1.25rem = 20px, border 1px). An inset box-shadow is drawn inside the
+// panel's own padding box, so it reaches the top, right, bottom and left edges and follows the radius, whatever the Stage
+// child is positioned against. (The shade used to carry the shadow, but skeleton/shell.css gives .hh-physics-stage
+// position: relative for the spider, so the shade's containing block was the Stage box, not the panel.)
 const physics = cssBlocks(readTextFile("../../apps/physics/src/physics.css", import.meta.url));
 
 function declarations(selector: string): Map<string, string> {
@@ -16,23 +16,20 @@ function declarations(selector: string): Map<string, string> {
   return out;
 }
 
-describe("Stage shade covers the whole panel (Requirement 88.6)", () => {
+describe("Stage shadow covers the whole panel (Requirement 88.6, 167)", () => {
   const shade = declarations(".hh-physics-stage__shade");
-  test("the panel is the containing block: it is positioned, and the Stage between is not", () => {
-    expect(declarations(".hh-shell .hh-shell__stage").get("position")).toBe("relative");
-    expect(declarations(".hh-physics-stage").get("position")).toBeUndefined();
+  const panel = declarations(".hh-shell .hh-shell__stage");
+  test("the panel is positioned, makes its own stacking context and draws the shadow", () => {
+    expect(panel.get("position")).toBe("relative");
+    expect(panel.get("isolation")).toBe("isolate");
+    expect(panel.get("box-shadow")).toBe("var(--hh-physics-stage-shadow)");
   });
-  test("the shade is absolute with inset 0, so it reaches every panel edge", () => {
-    expect(shade.get("position")).toBe("absolute");
-    expect(shade.get("inset")).toBe("0");
-    for (const side of ["top", "right", "bottom", "left"]) expect(shade.has(side), side).toBe(false);
+  test("the shade element draws no shadow and has no placement of its own", () => {
+    for (const p of ["position", "inset", "top", "right", "bottom", "left", "z-index", "border-radius", "box-shadow", "background"]) {
+      expect(shade.has(p), p).toBe(false);
+    }
   });
-  test("the radius is the panel radius token less the border token", () => {
-    expect(shade.get("border-radius")).toBe("calc(var(--hh-radius-panel) - var(--hh-border-thin))");
-  });
-  test("it sits below content, ignores the pointer, and uses no inline style", () => {
-    expect(Number(shade.get("z-index"))).toBeLessThan(0);
-    expect(declarations(".hh-shell .hh-shell__stage").get("isolation")).toBe("isolate");
+  test("it ignores the pointer", () => {
     expect(shade.get("pointer-events")).toBe("none");
   });
   test("no inner box: the circuit drawing declares no border and no background, inside the Stage or anywhere", () => {
@@ -50,12 +47,14 @@ describe("Stage shade covers the whole panel (Requirement 88.6)", () => {
       }
     }
   });
-  test("the battery and ammeter bodies take the panel colour, not the old circuit box colour", () => {
-    expect(declarations(".hh-physics-stage .hh-circuit__battery-body").get("fill")).toBe("var(--hh-color-stage)");
-    expect(declarations(".hh-physics-stage .hh-circuit__ammeter-body").get("fill")).toBe("var(--hh-color-stage)");
+  test("the battery and ammeter bodies have no fill, because the wires stop at their edges", () => {
+    expect(declarations(".hh-circuit__battery-body").get("fill")).toBe("none");
+    expect(declarations(".hh-circuit__ammeter-body").get("fill")).toBe("none");
+    expect(declarations(".hh-physics-stage .hh-circuit__battery-body").has("fill")).toBe(false);
+    expect(declarations(".hh-physics-stage .hh-circuit__ammeter-body").has("fill")).toBe(false);
   });
-  test("the shade is the only darkening layer in the Stage and uses the one 85% black shadow token", () => {
-    expect(shade.get("box-shadow")).toBe("var(--hh-physics-stage-shadow)");
+  test("the panel is the only darkening layer in the Stage and uses the one 85% black shadow token", () => {
+    expect(panel.get("box-shadow")).toBe("var(--hh-physics-stage-shadow)");
     expect(shade.has("background")).toBe(false);
     expect(declarations(".hh-physics-stage").has("background")).toBe(false);
   });

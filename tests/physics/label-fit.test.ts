@@ -64,14 +64,26 @@ const STEPS: SizeStep[] = blocks
   })
   .sort((a, b) => a.aboveStage - b.aboveStage);
 
-/** The label size in viewBox units for a Stage that is `stage` px wide. */
-function unitsForStage(stage: number): number {
+/**
+ * The narrow band: a "less than" query that the "greater than" pattern above does not match. It holds the
+ * circuit rule and no font-size, so it never changes the label size.
+ */
+const NARROW = blocks
+  .filter((b) => /^@container \(width < [\d.]+rem\)$/.test(b.selector))
+  .map((b) => {
+    const inner = cssBlocks(b.body);
+    const rem = Number(/<\s*([\d.]+)rem/.exec(b.selector)?.[1]);
+    return { query: b.selector.slice("@container ".length), belowContent: rem * 16, inner, body: b.body };
+  });
+
+/** The label size in viewBox units for a content box (the container width) that is `content` px wide. */
+function unitsForStage(content: number): number {
   let units = BASE_UNITS;
-  for (const step of STEPS) if (stage > step.aboveStage) units = step.units;
+  for (const step of STEPS) if (content > step.aboveStage) units = step.units;
   return units;
 }
 
-/** The largest label size, used for the fit checks: a smaller size fits wherever a larger one does. */
+/** The label size used for the fit checks: the base size, the largest of the three. */
 const F_UNITS = Math.max(BASE_UNITS, ...STEPS.map((s) => s.units));
 
 describe("text model", () => {
@@ -98,19 +110,31 @@ describe("text model", () => {
 
 describe("label size in physics.css", () => {
   test("three label sizes: 32, 22 and 15 units, in rem with no px", () => {
-    // Base: the narrowest Stage is 328 (360px window) and the circuit has no border, so it is drawn 328 wide.
-    // F_units = ceil(16 x 640 / 328) = ceil(31.22) = 32, so 32 / 16 = 2rem.
-    expect(Math.ceil((16 * 640) / 328)).toBe(32);
+    // Base: from a content box of 320 up to 480. ceil(16 x 640 / 320) = ceil(32) = 32, so 32 / 16 = 2rem.
+    expect(Math.ceil((16 * 640) / 320)).toBe(32);
     expect(FONT_SIZE).toBe("2rem");
     expect(BASE_UNITS).toBe(32);
-    // Middle: ceil(16 x 640 / 480) = ceil(21.33) = 22, 22 / 16 = 1.375rem, used above a Stage of 480px = 30rem.
-    // Large: ceil(16 x 640 / 698) = ceil(14.67) = 15, 15 / 16 = 0.9375rem, used above a Stage of 698px = 43.625rem.
+    // Middle: ceil(16 x 640 / 480) = ceil(21.33) = 22, 22 / 16 = 1.375rem, used above a content box of 480px = 30rem.
+    // Large: ceil(16 x 640 / 698) = ceil(14.67) = 15, 15 / 16 = 0.9375rem, used above a content box of 698px = 43.625rem.
     expect(STEPS.map((s) => s.query)).toEqual(["(width > 30rem)", "(width > 43.625rem)"]);
     expect(STEPS.map((s) => s.aboveStage)).toEqual([480, 698]);
     expect(STEPS.map((s) => s.units)).toEqual([22, 15]);
     expect(F_UNITS).toBe(32);
     expect(css).not.toMatch(/font-size:\s*[\d.]+px/);
-    expect(css).toContain("F_units = ceil(16 × 640 ÷ 328) = ceil(31.22) = 32");
+    expect(css).toContain("F_units = ceil(16 × 640 ÷ 320) = ceil(32) = 32");
+  });
+
+  test("the narrow band (width < 20rem) holds the circuit rule and sets no font-size", () => {
+    expect(NARROW.map((s) => s.query)).toEqual(["(width < 20rem)"]);
+    expect(NARROW.map((s) => s.belowContent)).toEqual([320]);
+    const rule = NARROW[0]?.inner.find((r) => r.selector === ".hh-physics-stage > .hh-circuit");
+    const decls = declarationsOf(rule?.body ?? "");
+    expect(decls).toEqual([
+      ["margin-inline", "calc(var(--hh-panel-padding) * -1)"],
+      ["width", "calc(100% + var(--hh-panel-padding) * 2)"],
+      ["margin-block", "auto"],
+    ]);
+    for (const band of NARROW) expect(band.body).not.toMatch(/font-size/);
   });
 
   test("one shared declaration covers the five label classes at each of the three sizes", () => {
@@ -174,9 +198,22 @@ function stageWidth(w: number): number {
   return STAGE_BASIS + (s - GAP - STAGE_BASIS - CARD_BASIS) / 2;
 }
 
-/** Drawn width of the circuit at viewport width w: the Stage width, because the circuit has no border. */
+/**
+ * Content box of the Stage at viewport width w: the Stage width less 48px of padding (2 x 1.5rem) and 2px
+ * of border (2 x 1px), so stageWidth(w) - 50. A container query measures this content box.
+ */
+function content(w: number): number {
+  return stageWidth(w) - 50;
+}
+
+/**
+ * Drawn width of the circuit at viewport width w. It fills the content box, and below 20rem = 320px the
+ * narrow rule widens it by the 2 x 24px side padding of the panel, so drawn = content + 48 when
+ * content < 320, otherwise drawn = content.
+ */
 function drawn(w: number): number {
-  return stageWidth(w);
+  const c = content(w);
+  return c < 320 ? c + 48 : c;
 }
 
 describe("label height on screen", () => {
@@ -187,79 +224,112 @@ describe("label height on screen", () => {
     { timeout: 120_000 },
     () => {
       const px = (units: number, d: number): number => (units * d) / VIEWBOX_WIDTH;
-      const sizeAt = (w: number): number => unitsForStage(stageWidth(w));
+      // The size is chosen by the content box (the container width); the height uses the drawn width.
+      const sizeAt = (w: number): number => unitsForStage(content(w));
 
-      // Hand-worked, the two ends. The circuit has no border, so drawn = Stage and label px = units x drawn / 640.
+      // Hand-worked, the two ends. content = Stage - 50 (48px padding + 2px border), drawn = content + 48
+      // when content < 320 (the narrow rule), and label px = units x drawn / 640.
       // At w = 360: S = min(1376, 360 - 32) = 328 (360 <= 640, so 1rem each side), below 1004 so one
-      // column, Stage 328, drawn 328, base size 32 (328 is not above 480), and 32 x 328 / 640 = 16.4px.
+      // column, Stage 328, content 328 - 50 = 278, drawn 278 + 48 = 326 (278 < 320), base size 32, and
+      // 32 x 326 / 640 = 10432 / 640 = 16.3px.
       expect(shellWidth(360)).toBe(328);
       expect(twoColumns(360)).toBe(false);
-      expect(drawn(360)).toBe(328);
+      expect(stageWidth(360)).toBe(328);
+      expect(content(360)).toBe(278);
+      expect(drawn(360)).toBe(326);
       expect(sizeAt(360)).toBe(32);
-      expect(px(32, 328)).toBeCloseTo(16.4, 10);
+      expect(px(32, 326)).toBeCloseTo(16.3, 10);
       // At w = 1400: S = min(1376, 1400 - 64) = 1336, two columns, Stage 560 + (1336 - 24 - 980) / 2
-      // = 560 + 166 = 726, drawn 726, large size 15 (726 > 698), and 15 x 726 / 640 = 17.015625px.
+      // = 560 + 166 = 726, content 726 - 50 = 676, middle size 22 (676 is not above 698), and
+      // 22 x 676 / 640 = 14872 / 640 = 23.2375px.
       expect(shellWidth(1400)).toBe(1336);
       expect(twoColumns(1400)).toBe(true);
-      expect(drawn(1400)).toBe(726);
-      expect(sizeAt(1400)).toBe(15);
-      expect(px(15, 726)).toBeCloseTo(17.015625, 10);
+      expect(stageWidth(1400)).toBe(726);
+      expect(content(1400)).toBe(676);
+      expect(drawn(1400)).toBe(676);
+      expect(sizeAt(1400)).toBe(22);
+      expect(px(22, 676)).toBeCloseTo(23.2375, 10);
 
-      // Hand-worked, the widths where the size or the column layout changes (S = w - 32 up to 640,
-      // w - 64 above, in one column Stage = S; in two columns Stage = 560 + (S - 1004) / 2):
-      //  w = 512: S 480, Stage 480 (not above 480), drawn 480, size 32, 32 x 480 / 640 = 24.
-      //  w = 513: S 481, drawn 481 (Stage 481 > 480), size 22, 22 x 481 / 640 = 10582 / 640 = 16.534375.
-      //  w = 640: S 608, drawn 608, size 22, 22 x 608 / 640 = 20.9.
-      //  w = 641: S 577 (side padding grows to 2rem), drawn 577, size 22, 22 x 577 / 640 = 19.834375.
-      //  w = 762: S 698 (not above 698), drawn 698, size 22, 22 x 698 / 640 = 23.99375.
-      //  w = 763: S 699, drawn 699 (Stage 699 > 698), size 15, 15 x 699 / 640 = 16.3828125.
-      //  w = 1067: S 1003 < 1004, one column, drawn 1003, size 15, 15 x 1003 / 640 = 23.5078125.
-      //  w = 1068: S 1004, two columns, Stage 560, drawn 560, size 22, 22 x 560 / 640 = 19.25.
-      //  w = 1344: S 1280, Stage 560 + (1280 - 1004) / 2 = 698, drawn 698, size 22, 23.99375.
-      //  w = 1345: S 1281, Stage 698.5, drawn 698.5, size 15, 15 x 698.5 / 640 = 16.37109375.
-      const worked: Array<[number, number, number, number, boolean]> = [
-        [512, 480, 32, 24, false],
-        [513, 481, 22, 16.534375, false],
-        [640, 608, 22, 20.9, false],
-        [641, 577, 22, 19.834375, false],
-        [762, 698, 22, 23.99375, false],
-        [763, 699, 15, 16.3828125, false],
-        [1067, 1003, 15, 23.5078125, false],
-        [1068, 560, 22, 19.25, true],
-        [1344, 698, 22, 23.99375, true],
-        [1345, 698.5, 15, 16.37109375, true],
+      // Hand-worked, the widths where the size, the 48px rule or the column layout changes (S = w - 32 up
+      // to 640, w - 64 above; in one column Stage = S; in two columns Stage = 560 + (S - 1004) / 2;
+      // content = Stage - 50; drawn = content + 48 when content < 320, else content). Each row is
+      // [w, content, drawn, size, label px, two columns]:
+      //  w = 360: S 328, content 278, drawn 278 + 48 = 326, size 32, 32 x 326 / 640 = 10432 / 640 = 16.3.
+      //  w = 401: S 369, content 319 (below 320), drawn 319 + 48 = 367, size 32, 32 x 367 / 640 = 11744 / 640 = 18.35.
+      //  w = 402: S 370, content 320 (not below 320), drawn 320, size 32, 32 x 320 / 640 = 16.
+      //  w = 562: S 530, content 480 (not above 480), drawn 480, size 32, 32 x 480 / 640 = 24.
+      //  w = 563: S 531, content 481 (above 480), size 22, 22 x 481 / 640 = 10582 / 640 = 16.534375.
+      //  w = 640: S 608, content 558, size 22, 22 x 558 / 640 = 12276 / 640 = 19.18125.
+      //  w = 641: S 577 (side padding grows to 2rem), content 527, size 22, 22 x 527 / 640 = 11594 / 640 = 18.115625.
+      //  w = 812: S 748, content 698 (not above 698), size 22, 22 x 698 / 640 = 15356 / 640 = 23.99375.
+      //  w = 813: S 749, content 699 (above 698), size 15, 15 x 699 / 640 = 10485 / 640 = 16.3828125.
+      //  w = 1067: S 1003 < 1004, one column, content 953, size 15, 15 x 953 / 640 = 14295 / 640 = 22.3359375.
+      //  w = 1068: S 1004, two columns, Stage 560, content 510, size 22, 22 x 510 / 640 = 11220 / 640 = 17.53125.
+      //  w = 1400: content 676, size 22, 22 x 676 / 640 = 23.2375.
+      // In two columns content is 510 + (S - 1004) / 2, at most 510 + (1376 - 1004) / 2 = 696 (not above 698),
+      // so the size 15 is never used in two columns.
+      const worked: Array<[number, number, number, number, number, boolean]> = [
+        [360, 278, 326, 32, 16.3, false],
+        [401, 319, 367, 32, 18.35, false],
+        [402, 320, 320, 32, 16, false],
+        [562, 480, 480, 32, 24, false],
+        [563, 481, 481, 22, 16.534375, false],
+        [640, 558, 558, 22, 19.18125, false],
+        [641, 527, 527, 22, 18.115625, false],
+        [812, 698, 698, 22, 23.99375, false],
+        [813, 699, 699, 15, 16.3828125, false],
+        [1067, 953, 953, 15, 22.3359375, false],
+        [1068, 510, 510, 22, 17.53125, true],
+        [1400, 676, 676, 22, 23.2375, true],
       ];
-      for (const [w, d, units, height, columns] of worked) {
+      for (const [w, c, d, units, height, columns] of worked) {
+        expect(content(w), "content at " + String(w)).toBe(c);
         expect(drawn(w), "drawn at " + String(w)).toBe(d);
         expect(sizeAt(w), "size at " + String(w)).toBe(units);
         expect(twoColumns(w), "columns at " + String(w)).toBe(columns);
         expect(px(units, d), "height at " + String(w)).toBeCloseTo(height, 10);
       }
 
-      // Every width from 360 to 1400: labels are 16px to 24px, and the size or the columns change
-      // at exactly the widths listed above (513, 763, 1068 and 1345).
+      // Every width from 360 to 1400: labels are 16px to 24px, and the size, the columns or the 48px rule
+      // change at exactly the widths listed above (402 for the 48px rule, then 563, 813 and 1068).
+      // The smallest height is 16 (w = 402) and the largest is 24 (w = 562).
       let checked = 0;
+      let smallest = Infinity;
+      let largest = 0;
       const changes: number[] = [];
       for (let w = 360; w <= 1400; w += 1) {
         const height = px(sizeAt(w), drawn(w));
         expect(height, "w = " + String(w)).toBeGreaterThanOrEqual(16);
         expect(height, "w = " + String(w)).toBeLessThanOrEqual(24);
-        if (w > 360 && (sizeAt(w) !== sizeAt(w - 1) || twoColumns(w) !== twoColumns(w - 1))) changes.push(w);
+        smallest = Math.min(smallest, height);
+        largest = Math.max(largest, height);
+        const narrowNow = content(w) < 320;
+        const narrowBefore = content(w - 1) < 320;
+        if (w > 360 && (sizeAt(w) !== sizeAt(w - 1) || twoColumns(w) !== twoColumns(w - 1) || narrowNow !== narrowBefore)) {
+          changes.push(w);
+        }
         checked += 1;
       }
       expect(checked).toBe(1041);
-      expect(changes).toEqual([513, 763, 1068, 1345]);
+      expect(changes).toEqual([402, 563, 813, 1068]);
+      expect(smallest).toBeCloseTo(16, 10);
+      expect(largest).toBeCloseTo(24, 10);
 
-      // The three sizes also keep their drawn widths in the stated bands: 328 to 480 at 32,
-      // above 480 to 698 at 22, above 698 to 1003 at 15, each 16px to 24px at both ends.
-      for (let d = 328; d <= 1003; d += 1) {
-        const units = unitsForStage(d);
-        expect(units, "drawn " + String(d)).toBe(d <= 480 ? 32 : d <= 698 ? 22 : 15);
-        expect(px(units, d), "drawn " + String(d)).toBeGreaterThanOrEqual(16);
-        expect(px(units, d), "drawn " + String(d)).toBeLessThanOrEqual(24);
+      // The three sizes also keep their content widths in the stated bands: 278 to 319 at 32 (drawn
+      // 48 wider), 320 to 480 at 32, above 480 to 698 at 22, above 698 to 953 at 15, each 16px to 24px
+      // at both ends. Below 320 the height is 32 x (c + 48) / 640, from 32 x 326 / 640 = 16.3 to
+      // 32 x 367 / 640 = 18.35.
+      for (let c = 278; c <= 953; c += 1) {
+        const units = unitsForStage(c);
+        const d = c < 320 ? c + 48 : c;
+        expect(units, "content " + String(c)).toBe(c <= 480 ? 32 : c <= 698 ? 22 : 15);
+        expect(px(units, d), "content " + String(c)).toBeGreaterThanOrEqual(16);
+        expect(px(units, d), "content " + String(c)).toBeLessThanOrEqual(24);
       }
-      expect(px(32, 328)).toBeCloseTo(16.4, 10);
-      expect(px(15, 1003)).toBeCloseTo(23.5078125, 10);
+      // 32 x 326 / 640 = 16.3, 32 x 320 / 640 = 16, 15 x 953 / 640 = 22.3359375.
+      expect(px(32, 326)).toBeCloseTo(16.3, 10);
+      expect(px(32, 320)).toBeCloseTo(16, 10);
+      expect(px(15, 953)).toBeCloseTo(22.3359375, 10);
     },
   );
 });
@@ -399,7 +469,7 @@ describe("label overlap", () => {
       // Hand-worked, series with one bulb, label "12 Ω" and a reading "2 A":
       // the bulb is at x 320, y 80. Its label is at baseline 160, so the box runs from
       // 160 - 0.95 x 32 = 160 - 30.4 = 129.6 to 160 + 0.35 x 32 = 160 + 11.2 = 171.2, and from
-      // 320 - 33.6 to 320 + 33.6 in x (2.1 em x 32 = 67.2 wide).
+      // 320 - 33.6 to 320 + 33.6 in x (2.1 em x 32 = 67.2 wide, half 33.6).
       // The bulb (glass 30, neck 4, base 10, tip 4) ends at y 80 + 48 = 128, so 129.6 > 128 and they do not touch.
       const sample = layoutFor("series", 1, { idealLines: 1, ammeter: false });
       const box = textBox("12 Ω", sample.bulbs[0]!.label);

@@ -108,18 +108,38 @@
 .hh-shell .hh-shell__card {
   --hh-panel-padding: 1.75rem;
 }
-/* Physics Stage panel: the stage token and the stage border token (Requirement 88.5). The Stage makes its own
-   stacking context so the shade can sit behind the circuit and above the panel colour. */
+/* Physics Stage panel: the stage token and the stage border token (Requirement 88.5). The inner shadow
+   (Requirement 88.6) is drawn by the panel itself. An inset shadow lies inside the panel's own padding box,
+   follows its radius, and is painted above the panel colour and below every child, so it reaches every edge
+   whatever the children are positioned against. The panel makes its own stacking context. */
 .hh-shell .hh-shell__stage {
   position: relative;
   isolation: isolate;
   background: var(--hh-color-stage);
   border-color: var(--hh-color-stage-border);
+  box-shadow: var(--hh-physics-stage-shadow);
 }
 /* The Stage is a size container too, so the circuit labels can step their size with the width the
    circuit really has (see the label size note below). */
 .hh-shell__stage {
   container-type: inline-size;
+}
+/* A steady Stage on Practise, in the two-column layout only. skeleton/shell.css gives .hh-shell__body
+   align-items: stretch, so the Stage panel is as tall as the Card, and the circuit (centred by auto
+   margins) slides down when a hint makes the Card taller. Here the Stage keeps the height of its own
+   content, at least 36.875rem x 16 = 590px, and does not follow the Card. The caption stays at the top,
+   the circuit stays centred and the status chip stays below it. The DOM order is unchanged.
+   The two columns start when the Stage basis, the gap and the Card basis fit in the Shell:
+   35rem + 1.5rem + 26.25rem = 62.75rem = 1004px. The Shell is the window less 64px of side padding,
+   so 1004px + 64px = 1068px = 66.75rem.
+   The Practise screen is the only one with .hh-physics-practise in the Card, so :has() leaves Predict
+   and Observe alone. The selector is (0,3,0), which out-ranks .hh-shell__stage (0,1,0) and
+   .hh-shell .hh-shell__stage (0,2,0). Neither sets align-self or min-height. */
+@media (min-width: 66.75rem) {
+  .hh-shell__body:has(.hh-physics-practise) > .hh-shell__stage {
+    align-self: flex-start;
+    min-height: 36.875rem;
+  }
 }
 /* Card layout like the Practise image. The DOM order of PractisePanel is unchanged.
    .hh-practise takes display: contents, so its children and the problem counter and
@@ -267,7 +287,7 @@
   background: transparent;
 }
 /* The box sits on the current hint, the misconception and the message, each on its own.
-   The earlier hints stay outside, below the hint box, as plain text. */
+   The earlier hints stay outside, below the hint box, each as a small quiet box (rule below). */
 .hh-physics-practise .hh-feedback__hint,
 .hh-physics-practise .hh-feedback__misconception,
 .hh-physics-practise .hh-feedback__message {
@@ -284,6 +304,27 @@
 }
 .hh-physics-practise .hh-feedback__earlier {
   order: 3;
+}
+/* Each earlier hint is a small quiet box below the current hint: muted text, a 1px panel border and the box
+   radius. It is one wrapping row: the small lantern first, then the label, the hint text and the level. The
+   text takes the spare room and may wrap, and long words break, so nothing is hidden or clipped. */
+.hh-physics-practise .hh-feedback__earlier-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--hh-space-unit);
+  margin: 0;
+  margin-block-start: var(--hh-space-unit);
+  padding: calc(var(--hh-space-unit) / 2) var(--hh-space-unit);
+  border: var(--hh-border-thin) solid var(--hh-color-panel-border);
+  border-radius: var(--hh-radius-box);
+  color: var(--hh-color-muted-text);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.hh-physics-practise .hh-feedback__earlier-hint .hh-feedback__earlier-text {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 /* The hint paragraph is a two-column grid: the lantern, then the heading over the hint text.
    The old label and level spans are not shown in Physics. */
@@ -422,29 +463,33 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+/* The Stage is a column that fills the panel: the caption at the top, the circuit centred in the free
+   space, the status chip below. Document order is caption, circuit, chip, so no order property is needed.
+   The margin stays one space unit above and below, because the spider is placed from this box
+   (skeleton/shell.css gives it position: relative). min-width: 0 lets it shrink inside the panel. */
 .hh-physics-stage {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
   margin: var(--hh-space-unit) 0;
 }
-/* Stage inner shadow (Requirement 88.6): 140px blur, 40px spread, 85% black, on one empty decoration element.
-   It covers the whole panel. .hh-physics-stage is not positioned, so the containing block is the panel
-   (.hh-shell__stage, position: relative): inset 0 fills its padding box, edge to edge inside the 1px border.
-   The radius is the panel radius less the border width (20px - 1px = 19px), the inner corner of the border. */
+/* The circuit takes the whole inner width of the Stage (width 100% in the .hh-circuit rule below) and an
+   auto block margin on each side shares the free height equally, so it sits halfway between the caption
+   and the status chip. It keeps its own shape and does not shrink. */
+.hh-physics-stage > .hh-circuit {
+  flex: none;
+  margin-block: auto;
+}
+/* The shade is one empty decoration element kept in the markup. It draws nothing: the inner shadow is on the
+   panel (.hh-shell .hh-shell__stage above). The Stage is positioned (skeleton/shell.css, for the spider),
+   so a shadow drawn here would cover only the Stage box, and the edge of that box would show as a faint
+   rectangle inside the panel. */
 .hh-physics-stage__shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: calc(var(--hh-radius-panel) - var(--hh-border-thin));
-  box-shadow: var(--hh-physics-stage-shadow);
   pointer-events: none;
 }
 /* The circuit drawing has no box of its own (the .hh-circuit block below declares no border and no background),
-   so the panel colour and the shade show through evenly. The battery and ammeter bodies take the panel colour,
-   so they hide the wire behind them without a visible patch. */
-.hh-physics-stage .hh-circuit__battery-body,
-.hh-physics-stage .hh-circuit__ammeter-body {
-  fill: var(--hh-color-stage);
-}
+   so the panel colour and the shadow show through evenly. */
 /* Shell columns: a column with nothing in it takes no room. The nav row holds the progress strip. */
 .hh-physics-explore:empty,
 .hh-shell__stage:empty,
@@ -522,13 +567,29 @@
 .hh-physics-explore .hh-slot > .hh-button {
   align-self: flex-start;
 }
-/* Practise: the assumption list keeps its place and is printed smaller. */
+/* Practise: the ideal-battery statement is one small muted line. It has no bullet, no accent bar and no
+   tinted background. Predict and Observe keep their own note rule above, because every selector here
+   sits under .hh-physics-practise. */
 .hh-physics-practise .hh-practise > h3:nth-of-type(1) + ul {
-  font-size: 0.875rem;
-  padding-block: var(--hh-space-unit);
-  padding-inline-end: var(--hh-space-unit);
-  border-left: calc(var(--hh-border-width) * 2) solid var(--hh-physics-note-accent);
-  background: var(--hh-physics-note-background);
+  font-size: 0.8125rem;
+  color: var(--hh-color-muted-text);
+  list-style: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+/* The "Assumptions" heading is hidden from sight and stays in the document and in the accessibility tree
+   (it is never display: none or visibility: hidden). It is taken out of the flow, clipped to nothing and
+   kept on one line. For the energy problem the heading also carries the hidden attribute while the block
+   is closed, so no bare heading shows. */
+.hh-physics-practise .hh-practise > h3:nth-of-type(1) {
+  position: absolute;
+  height: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 /* The folded assumption block is a list item that holds a nested list. The wrapper item has no
    bullet of its own, and the nested list has no extra margin or indent, so each folded text
@@ -659,10 +720,11 @@
   stroke: var(--hh-color-text);
   stroke-width: 0.125rem;
 }
-/* The battery body has no outline; the ammeter body is the 3-unit ring. */
+/* The battery body has no outline; the ammeter body is the 3-unit ring. Neither has a fill: the wires stop
+   at the edges of the bodies (layout.ts), so nothing passes behind them. */
 .hh-circuit__battery-body,
 .hh-circuit__ammeter-body {
-  fill: var(--hh-physics-circuit-background);
+  fill: none;
 }
 .hh-circuit__battery-body {
   stroke: none;
@@ -685,21 +747,23 @@
 }
 
 /* Label size: three sizes, one shared declaration for all five label classes in each.
-   The circuit has no border and fills the Stage, so drawn(w) = stageWidth(w). On screen a label is
+   The content box of the Stage is the panel width less 50px (48px padding and 2px border). The circuit
+   fills the content box, and below 320px it is drawn 48px wider (see the narrow band below), so
+   drawn = content + 48 when content < 320px, otherwise drawn = content. On screen a label is
    F_units × drawn ÷ 640 px high, where 640 is the viewBox width. It must stay from 16px to 24px.
-   Base size, drawn 328 to 480:
-     F_units = ceil(16 × 640 ÷ 328) = ceil(31.22) = 32, so font-size is 32 ÷ 16 = 2rem.
-     32 × 328 ÷ 640 = 16.4px and 32 × 480 ÷ 640 = 24px.
+   Base size, drawn 320 to 480:
+     F_units = ceil(16 × 640 ÷ 320) = ceil(32) = 32, so font-size is 32 ÷ 16 = 2rem.
+     32 × 320 ÷ 640 = 16px and 32 × 480 ÷ 640 = 24px.
    Middle size, drawn above 480 to 698:
      F_units = ceil(16 × 640 ÷ 480) = ceil(21.33) = 22, so font-size is 22 ÷ 16 = 1.375rem.
      22 × 480 ÷ 640 = 16.5px and 22 × 698 ÷ 640 = 23.994px.
-   Large size, drawn above 698 to 1003:
+   Large size, drawn above 698 to 953 (one column, S 1003):
      F_units = ceil(16 × 640 ÷ 698) = ceil(14.67) = 15, so font-size is 15 ÷ 16 = 0.9375rem.
-     15 × 698 ÷ 640 = 16.36px and 15 × 1003 ÷ 640 = 23.508px.
-   The container queries test the Stage width, which is the drawn width: above 480px = 30rem, and
-   above 698px = 43.625rem. The Stage is 560 + (S - 1004) ÷ 2 wide in two columns, or S wide
+     15 × 698 ÷ 640 = 16.36px and 15 × 953 ÷ 640 = 22.34px.
+   The container queries test the content box of the Stage, which is the drawn width: above 480px = 30rem,
+   and above 698px = 43.625rem. The Stage is 560 + (S - 1004) ÷ 2 wide in two columns, or S wide
    in one column, where S = min(1376, viewport - 64) above 640px and min(1376, viewport - 32) at or below
-   640px. At 360px the circuit is drawn 328 wide, and at 1400px it is drawn 726 wide. A browser without
+   640px. At 360px the content box is 278 and the circuit is drawn 326 wide, and at 1400px it is drawn 676 wide. A browser without
    container queries keeps the base size.
    This assumes a 16px root font size. */
 .hh-bulb__label,
@@ -725,6 +789,23 @@
   .hh-circuit__ammeter-text,
   .hh-circuit__ammeter-symbol {
     font-size: 0.9375rem;
+  }
+}
+/* Narrow band: a container query measures the content box of the Stage, which is the panel width less
+   48px of padding (2 × 1.5rem) and 2px of border (2 × 1px), so 50px less than the panel width. Below a
+   content box of 20rem = 320px the circuit uses the 24px side padding of the panel on each side, so it is
+   drawn 48px wider than the content box, which is the panel width less the 2px of border. No label size
+   changes. Drawn width = content + 48 when content < 320px, otherwise the content box:
+     360px window: panel 328, content 278, drawn 278 + 48 = 326, and 32 × 326 ÷ 640 = 16.3px.
+     401px window: panel 369, content 319, drawn 319 + 48 = 367, and 32 × 367 ÷ 640 = 18.35px.
+     402px window: panel 370, content 320, drawn 320, and 32 × 320 ÷ 640 = 16px.
+   --hh-panel-padding is 1.5rem on the Stage (skeleton/shell.css). The rule is after the two rules for
+   the circuit above and has the same specificity, so it wins by source order. */
+@container (width < 20rem) {
+  .hh-physics-stage > .hh-circuit {
+    margin-inline: calc(var(--hh-panel-padding) * -1);
+    width: calc(100% + var(--hh-panel-padding) * 2);
+    margin-block: auto;
   }
 }
 
@@ -956,6 +1037,14 @@
 .hh-root .hh-form {
   align-items: flex-end;
 }
+/* Wrong-try border. The answer box takes the wrong colour (the 2px width stays) while the Practise panel
+   shows a hint or a misconception. Those two boxes appear exactly after a wrong try: a wrong value sets
+   the hint (or the misconception, or both), a rejected input keeps the hint of the current level (none
+   before any wrong try), and a correct answer or a new step clears the feedback, so the border returns to
+   normal. The message box is not a hook, because a rejected input before any wrong try also shows it. */
+.hh-physics-practise .hh-practise:has(.hh-feedback__hint, .hh-feedback__misconception) input.hh-input {
+  border-color: var(--hh-color-wrong);
+}
 
 /* Header: app name, lesson subtitle, progress strip */
 .hh-physics-header {
@@ -985,24 +1074,51 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+/* Progress steps are pills (the pill radius token, 999px). The state shows by the tick, the word, the weight
+   and the fill, not by colour alone.
+   Done: green tick and green text on a quiet outline. Current: orange fill, dark button text, bold.
+   Upcoming: muted outline and muted text. */
 .hh-physics-steps__item {
   white-space: normal;
   overflow-wrap: anywhere;
-  padding: calc(var(--hh-space-unit) / 2) var(--hh-space-unit);
-  border: var(--hh-border-width) solid var(--hh-color-border);
-  border-radius: var(--hh-radius);
-  color: var(--hh-color-text);
+  padding: calc(var(--hh-space-unit) / 2) calc(var(--hh-space-unit) * 1.5);
+  border: var(--hh-border-thin) solid var(--hh-color-control-border);
+  border-radius: var(--hh-physics-pill-radius);
+  color: var(--hh-color-muted-text);
+}
+.hh-physics-steps__item--done {
+  border-color: var(--hh-color-border);
+  color: var(--hh-color-correct);
 }
 .hh-physics-steps__item--current {
+  border-color: var(--hh-color-primary);
+  background: var(--hh-color-primary);
+  color: var(--hh-color-button-text);
   font-weight: bold;
-  border-style: double;
-  border-width: calc(var(--hh-border-width) * 2);
 }
 .hh-physics-steps__item--upcoming {
-  border-style: dashed;
+  border-color: var(--hh-color-control-border);
+  color: var(--hh-color-muted-text);
 }
 .hh-physics-steps__check {
   margin-inline-end: calc(var(--hh-space-unit) / 2);
+}
+/* Joining lines between the pills: an empty generated box, so it holds no text for a screen reader.
+   From 90rem the nav stays on one line (skeleton/shell.css), so the steps cannot wrap and no joiner can hang
+   at the start of a second row. Below 90rem no joiner is generated at all. The row gap is one space unit,
+   so a line one space unit wide fills the gap between two pills. */
+@media (min-width: 90rem) {
+  .hh-physics-steps__item {
+    position: relative;
+  }
+  .hh-physics-steps__item + .hh-physics-steps__item::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(var(--hh-space-unit) * -1);
+    inline-size: var(--hh-space-unit);
+    border-block-start: var(--hh-border-thin) solid var(--hh-color-border);
+  }
 }
 
 /* Corner radius on the tokens (Requirement 88.3, 88.4). Inner boxes 0.875rem, answer fields 0.75rem, buttons 0.625rem. */

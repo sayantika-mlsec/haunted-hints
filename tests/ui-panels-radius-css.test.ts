@@ -77,9 +77,11 @@ describe("Physics panels (Requirement 88.1, 88.3 to 88.6)", () => {
     expect(declarations(physics, ".hh-physics-practise .hh-select").get("border-radius")).toBe("var(--hh-radius-control-large)");
     expect(declarations(physics, ".hh-physics-practise .hh-button").get("border-radius")).toBe("var(--hh-radius-control)");
   });
-  test("the inner shadow is 140px blur, 40px spread, 85% black, and ignores the pointer", () => {
+  test("the inner shadow is 140px blur, 40px spread, 85% black, drawn by the panel, and the shade ignores the pointer", () => {
+    // Changed for Requirement 167: the panel draws the shadow, the empty shade element draws none.
+    expect(declarations(physics, ".hh-shell .hh-shell__stage").get("box-shadow")).toBe("var(--hh-physics-stage-shadow)");
     const d = declarations(physics, ".hh-physics-stage__shade");
-    expect(d.get("box-shadow")).toBe("var(--hh-physics-stage-shadow)");
+    expect(d.has("box-shadow")).toBe(false);
     expect(d.get("pointer-events")).toBe("none");
     expect(declarations(physics, ".hh-root").get("--hh-physics-stage-shadow")).toBe("inset 0 0 140px 40px rgba(0, 0, 0, 0.85)");
   });

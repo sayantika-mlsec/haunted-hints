@@ -2745,3 +2745,180 @@ Group 13 (Requirements 147 to 161) adds account figures to the Simulate tab of t
 3. THE task list SHALL end task 14.1 with the full test suite passing and the typecheck clean, stated in the task text.
 4. THE task list SHALL list in task 14.1 each file that changes (`apps/physics/src/physics.css`, `apps/physics/i18n/en.json`, `apps/physics/i18n/bn.json`, the new test files and, only where a normal-space-to-non-breaking-space assertion requires it, the existing test named at that point) and the reason.
 5. THE hand check of the radio look, the tap target and the formula line breaks at 360px SHALL be an item for the user in task 8.
+
+### Group 15 introduction note: five look fixes on the Physics Practise screen
+
+Group 15 (Requirements 166 to 175) makes five look fixes on the Physics Practise screen (task 15.1, Requirements 166 to 172), against `design-ref/physics-practise.png` and `design-ref/physics-practise.html`, and two follow-up fixes found by measuring the running app (task 15.2, Requirements 173 to 175: Fix A, the circuit that moves on Practise, and Fix B, the circuit labels below 16px at 360px). It runs after group 14 and before task 8. It changes appearance only.
+
+**Measured findings behind task 15.2.**
+- Fix A. `.hh-shell__body` in `skeleton/shell.css` has `align-items: stretch`, so the Stage panel is as tall as the Card. The circuit is centred in the Stage, so it slides down when hints make the Card taller. Measured at 1536x730 after one wrong answer: circuit bottom 752px and status chip top 871px, both below the screen.
+- Fix B. At 360px the circuit labels are 13.9px tall, below the 16px floor of Requirement 17.8. The label container is the panel content box: the panel width less 48px of padding and 2px of border, so 50px less. At a window of 360px that is 278px.
+- The two-column layout in `skeleton/shell.css` is not made by a media query. `.hh-shell__body` wraps, and the columns sit side by side only while the Stage basis (35rem), the gap (1.5rem) and the Card basis (26.25rem) fit in the Shell width. That is 35 + 1.5 + 26.25 = 62.75rem = 1004px of Shell width. Requirement 173 states how to reach this from CSS.
+
+**Evidence limit.** The criteria come from reading `apps/physics/src/physics.css`, `skeleton/shell.css`, the shared practise markup in `skeleton/src/ui/practise-parts.tsx`, `skeleton/src/update.ts`, the Physics circuit markup `apps/physics/src/circuit/circuit.tsx` and the mockup HTML. The running app was not viewed, so each criterion that depends on how the page looks carries a CSS-text or markup test and a hand check item for the user.
+
+**Findings that shape the requirements.**
+- The faint inner rectangle (Requirement 167) has a known cause. In `skeleton/shell.css`, `.hh-physics-stage { position: relative; }` makes that element the containing block of `.hh-physics-stage__shade`, so the inset shadow covers only that box instead of the whole panel, and the edge of that box shows. `tests/physics/stage-shade-panel.test.ts` misses this because it reads only `physics.css`. The fix is in `physics.css` only; `skeleton/shell.css` is not edited.
+- The wires in `apps/physics/src/circuit/layout.ts` stop at the edges of the battery and ammeter bodies, so those bodies may become `fill: none`.
+- In `skeleton/src/update.ts`, `feedback.messageKey` is null for an ordinary wrong value, even when a misconception matches. It is set only for a unit mismatch or a rejected input. So `aria-describedby` and `.hh-feedback__message` are not a wrong-try hook. The hook is the presence of `.hh-feedback__hint` or `.hh-feedback__misconception` inside the same `.hh-practise`. These classes are rendered by `practise-parts.tsx` when `feedback.hintKey` or `feedback.misconception` is set. By `update.ts`: a wrong value that leaves budget and ladder sets the hint (levels 1 to 3) and any matched misconception; a wrong value that reveals the step (ladder end or budget out) sets no hint and keeps any matched misconception; a rejected input keeps the hint of the current level (none at level 0) and no misconception; a correct answer and an advance set feedback to null. Requirement 170 states the rule.
+- The earlier hints are `p.hh-feedback__earlier-hint` elements inside `div.hh-feedback__earlier`, each with the spans `hh-feedback__earlier-label`, `hh-feedback__earlier-text` and `hh-feedback__earlier-level`.
+- The progress strip is `.hh-physics-steps` with `.hh-physics-steps__item`, `--current` and `--upcoming`, and `.hh-physics-steps__check` for the tick.
+- The assumption list on Practise is the first `ul` after the first `h3` of `.hh-practise`, as `physics.css` selects it today (`.hh-physics-practise .hh-practise > h3:nth-of-type(1) + ul`).
+
+### Requirement 166: Limits and test handling for group 15
+
+**User Story:** As a maintainer, I want group 15 limited to Physics appearance, so that no logic, text or shared file changes.
+
+#### Acceptance Criteria
+
+1. THE group 15 work SHALL change only `apps/physics/src/physics.css` and, only where a class hook is truly needed and no existing selector can reach the element, one file under `apps/physics/src`, with the file and the reason named in the task.
+2. THE group 15 work SHALL change no file under `skeleton`, no catalogue file (`en.json`, `bn.json`), no catalogue key and no logic, and SHALL change no shown text, no accessible name and no hidden answer.
+3. THE bats SHALL stay exactly as they are: no bat rule, element or `@keyframes` SHALL change.
+4. THE group 15 work SHALL change no Protected_File: `scan.ts`, `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` file and the Vitest config.
+5. BEFORE editing any code, THE Implementer SHALL read every existing test that reads the files the task changes, including the generic tests that scan every CSS rule, catalogue or source file, and SHALL check each planned change and each CSS declaration against them. THE Implementer SHALL name at least: the Physics theme CSS test, the label fit test, the stage and spider CSS tests, the hint-box and hint-stack tests, the header test, the shared UI CSS and tap-size checks that read CSS, the content-assumptions test, the visual-theme test, and the source and planning-word scans.
+6. AN existing test that pins an appearance or layout style that one of the five fixes must change MAY be updated for that style only, and SHALL NOT be updated beyond it.
+7. THE group 15 work SHALL NOT change a test of calculations, logic, key coverage, accessible names, shown text or hidden answers, and SHALL NOT change a Protected_File.
+8. IF any other conflict with an existing test exists, THEN THE Implementer SHALL report every such conflict at once and SHALL stop before editing anything.
+9. THE Implementer SHALL report each changed assertion before and after.
+10. THE Implementer SHALL NOT commit, push, check out, restore, reset, clean or stash, and SHALL edit files with the editor tool only, never `Set-Content`, `Out-File` or shell redirection.
+11. THE group 15 CSS SHALL keep the rules already in force: no `transition`, no new `@keyframes` in `physics.css` beyond the existing flicker, no inline style, no `order` or `-reverse` where already banned, `--hh-*` tokens only, no new palette value, the contrast rules of Requirement 5 (4.5 to 1 for text), and the 44px Tap_Target of Requirement 6 for controls. THE progress steps are not controls, so Requirement 6 does not apply to them.
+12. THE group 15 work SHALL add a CSS-text or markup test in a new test file for each of Requirements 167 to 171, each with a hand-worked example in a comment where a size or a fit is checked.
+13. WHEN the task has finished, THE full test suite SHALL pass and the typecheck SHALL report no error, and THE Implementer SHALL report the files changed, each changed assertion before and after, the fix applied for the faint rectangle in Requirement 167 criterion 1, and how the answer box looks after the answer is revealed (Requirement 170 criterion 8).
+
+### Requirement 167: Larger, centred circuit with no inner rectangle
+
+**User Story:** As a physics learner on a laptop, I want a large circuit centred in the dark stage, so that I can read every label and the panel looks like one clean box.
+
+#### Acceptance Criteria
+
+1. THE known cause of the faint inner rectangle SHALL be fixed in `apps/physics/src/physics.css` only: `skeleton/shell.css` sets `.hh-physics-stage { position: relative; }`, which makes that element the containing block of `.hh-physics-stage__shade`, so the inset shadow covers only that box instead of the whole panel and its edge shows. THE `skeleton/shell.css` file SHALL NOT be edited. THE task report SHALL state the fix applied.
+2. THE fix SHALL make the shade reach every edge of the panel, so that the panel colour and the existing shade show evenly behind the circuit with no visible edge, and SHALL change no other look of the Stage. THE spider and the Assumptions button SHALL stay where they are, and nothing SHALL scroll sideways at 360px. THE battery and ammeter bodies MAY become `fill: none`, because the wires in `apps/physics/src/circuit/layout.ts` stop at their edges; WHERE a fill is kept, THE fix SHALL use the existing `--hh-color-stage` token and SHALL add no palette value. AN existing assertion about the shade placement (in `tests/physics/stage-shade-panel.test.ts` or another test) MAY change for this fix, as an Appearance_Only_Test under Requirement 166 criterion 6, and each such assertion SHALL be reported before and after.
+3. WHILE the window is at a laptop width (1024px to 1440px) on the Practise step, THE circuit drawing SHALL be clearly larger than today and SHALL fill the width of the Stage panel inside its padding, as `design-ref/physics-practise.png` shows. Changed in group 15: this extends Requirements 17.3 and 51.1 for the laptop width.
+4. WHILE the window is at a laptop width on the Practise step, THE Stage content SHALL be a vertical stack with the caption at the top, the circuit drawing centred vertically in the free space between the caption and the status chip, and the status chip below the drawing, reached by CSS in `physics.css` with no `order` rule and no change to the DOM order of Requirement 56.
+5. THE circuit labels SHALL stay at least 16px and at most 24px tall on screen at every window width from 360px to 1400px, as Requirements 17.8 and 51.3 require, and THE label fit test MAY change only in the numbers that depend on the new drawing size, as an Appearance_Only_Test under Requirement 166 criterion 6, and SHALL still prove 16px to 24px at every width from 360px to 1400px with new hand-worked figures in a comment.
+6. THE enlarged circuit SHALL overlap neither the spider nor the Assumptions button, and SHALL keep the spider position of Requirements 120 and 121 and the Assumptions button position of Requirement 98.3.
+7. AT 360px, THE Stage SHALL cause no sideways scrolling, in English and in Bengali.
+8. THE circuit SHALL keep its accessible name and `role="img"`, and THE status chip SHALL keep its text and its wrong-state look of Requirement 99.
+9. THE test suite SHALL add a new test that reads both `skeleton/shell.css` and `apps/physics/src/physics.css` and checks the shade placement against both stylesheets, so that a containing-block issue such as `position: relative` on `.hh-physics-stage` is caught and the shade reaches every edge of the panel. THE test suite SHALL also check the stack layout of criterion 4, the absence of `order` and `-reverse`, and the absence of any new `transition`.
+10. THE hand check SHALL confirm at a laptop width, at 360px, in English and in Bengali, that the circuit is large and centred, that no faint inner rectangle shows, that nothing overlaps the spider or the button, and that the page does not scroll sideways. This check is for the user, because jsdom has no layout.
+
+### Requirement 168: Earlier hints as small quiet boxes
+
+**User Story:** As a physics learner, I want my earlier hints shown as small quiet boxes below the current hint, so that I can reread them without them competing with the current hint.
+
+#### Acceptance Criteria
+
+1. THE Physics_App SHALL style each `.hh-feedback__earlier-hint` below the current Hint_Box as a small box with the muted text colour, a thin border (`--hh-border-thin` with a `--hh-*` border colour) and the box radius of Requirement 88 criterion 3.
+2. EACH earlier hint SHALL align its label (`hh-feedback__earlier-label`), its text (`hh-feedback__earlier-text`) and its level (`hh-feedback__earlier-level`) on one consistent grid or flex row that wraps, with the Lantern_Helper at the start, so that the three parts read in order and never overlap.
+3. THE text of every earlier hint SHALL stay fully visible: no `display: none`, no `visibility: hidden`, no `opacity: 0`, no clipping, no `overflow: hidden` that cuts text and no line clamp, in English and in Bengali, at 360px and at a laptop width.
+4. THE earlier hint text and level SHALL keep a contrast ratio of at least 4.5 to 1 against the box background, as Requirement 5 criterion 2 requires.
+5. THE DOM order of the hint stack, the class names, the Lantern_Helper levels and the position of Requirement 55 (outside the Hint_Box, below it, above the timing line) SHALL stay as they are, and the earlier hints SHALL stay smaller than the current hint.
+6. THE test suite SHALL read the CSS text and check the border, the radius, the muted colour token, the alignment rule and the absence of any hiding or clipping declaration on the earlier hint rules. THE hint-stack tests and the ghost tests SHALL stay green.
+
+### Requirement 169: Progress steps as joined pills
+
+**User Story:** As a physics learner, I want the four steps drawn as pills joined by short lines, so that I see at a glance which steps are done, which is current and which are next.
+
+#### Acceptance Criteria
+
+1. THE Physics_App progress strip SHALL draw each `.hh-physics-steps__item` as a pill (radius 999px) and SHALL join consecutive pills with a short thin line drawn by CSS (a decorative `::before` or `::after` with empty generated content, hidden from assistive technology as Requirement 60 criteria 1, 2 and 6 require, with no character in it).
+2. A done step SHALL show a green tick and green text in the existing correct colour token, `--hh-color-correct`. THE current step SHALL show an orange fill from `--hh-color-primary` with the dark button text token and bold weight. AN upcoming step SHALL show a muted outline and the muted text token.
+3. EACH state SHALL show by a shape, weight or text change as well as colour: the tick and the word for a done step, bold weight for the current step, and an outline for an upcoming step. Requirement 5 criterion 7 SHALL hold.
+4. THE strip SHALL keep `aria-current="step"` on the current item, the existing step texts, and the tick as `span` with `role="img"` and the accessible name from `physics.header.step-done`, as Requirement 60 criteria 8 to 10 require. THE strip SHALL add no new key and no markup beyond a class hook if one is truly needed.
+5. WHERE the steps can wrap onto more than one row (below the one-row Header width of Requirement 89 criterion 4), THE joining lines SHALL be hidden, so that no line hangs at the end of a row. THE rule that hides them SHALL sit in a media or container query at the width where the Header wraps, and SHALL be stated with that width in the test comment.
+6. THE text of each state SHALL keep a contrast ratio of at least 4.5 to 1 against its fill or the Header background, and the muted outline SHALL keep the 3 to 1 of Requirement 5 criterion 6 only where it carries information beyond the text.
+7. THE strip SHALL cause no sideways scrolling at 360px and SHALL keep the label clip rules of Requirement 49 criterion 2.
+8. Changed in group 15: this replaces the double and dashed border look of the current and upcoming steps (Requirement 16 criterion 4 stays: the current step is still marked by a shape or weight change as well as colour). THE `tests/physics/header.test.tsx` SHALL pass unchanged, and a CSS test that pins the double or dashed border of `.hh-physics-steps__item--current` or `--upcoming` MAY change for that style only.
+9. THE test suite SHALL read the CSS text and check the pill radius, the three state looks, the joining line, its `aria-hidden`-safe construction and the wrap rule that hides it, with a hand-worked example in a comment.
+
+### Requirement 170: Red border on the answer box after a wrong try
+
+**User Story:** As a physics learner, I want the answer box to show a red border after a wrong try, so that I see which box to fix.
+
+#### Acceptance Criteria
+
+1. WHEN the last try of the current step was wrong, THE Physics_App SHALL draw the answer input with a border colour of `--hh-color-wrong` and the existing 2px border width of Requirement 105 criterion 3.
+2. THE Physics_App SHALL detect the wrong state by CSS in `apps/physics/src/physics.css` only, from the presence of `.hh-feedback__hint` or `.hh-feedback__misconception` inside the same `.hh-practise` (for example with `:has()`). THE selector SHALL be scoped to `.hh-physics-practise`, SHALL NOT use `aria-describedby` or `.hh-feedback__message` as the hook (see the group 15 findings), and SHALL NOT match the answer input while neither class is present.
+3. WHEN the step is answered correctly or the next step starts, THE red border SHALL be gone, because the engine sets the feedback to null for both. THE Implementer SHALL confirm from `skeleton/src/update.ts` and the practise UI (read only) that the two classes are rendered exactly in the wrong-try states, and SHALL state the result in the task report.
+4. IF a rejected input (empty, not a number, out of range, unit missing) arrives before any wrong try, THEN THE answer box SHALL NOT turn red, because the hint level is 0 and the engine sets no hint and no misconception. IF a rejected input arrives after an earlier wrong try, THEN THE hint of that earlier wrong try is still shown, so THE border SHALL stay red.
+5. THE existing hint and misconception messages SHALL stay, so that the wrong state is never shown by colour alone (Requirement 5 criterion 7).
+6. THE red border SHALL keep a contrast ratio of at least 3 to 1 against the Card panel colour, from the existing `--hh-color-wrong` value (`#ff6b5b`), and THE focus ring of the shared focus rule SHALL stay visible when the input has focus.
+7. THE test suite SHALL read the CSS text and check the selector, the token and the width, and SHALL render the Practise panel in five states: a wrong value with a misconception, a wrong value without one, a rejected input before any wrong try, a correct answer, and the next step. THE test SHALL check which states match the selector, with a hand-worked example in a comment. IF jsdom cannot match `:has()`, THEN THE test SHALL check the presence or absence of `.hh-feedback__hint` and `.hh-feedback__misconception` inside `.hh-practise` for each state, and THE CSS-text check SHALL cover the selector.
+8. THE Implementer SHALL report how the answer box looks after the answer is revealed (budget out or ladder end, step shown): by `update.ts` the revealed feedback has no hint, so the border is red only where a misconception matched and is plain where none matched. THE Implementer SHALL check this against the markup and state what it actually does.
+9. IF no hook exists in the existing DOM that tells a wrong try from a correct step or a new step without a change to `skeleton`, THEN THE Implementer SHALL stop and report, and SHALL NOT change any file under `skeleton`.
+
+### Requirement 171: Ideal-battery note as one quiet line on Practise
+
+**User Story:** As a physics learner, I want the ideal-battery note as one small quiet line, so that it stays on screen without looking like a warning.
+
+#### Acceptance Criteria
+
+1. THE Physics_App SHALL keep the ideal-battery statement on screen on the Practise step with no button press, as Requirement 56 criterion 1 states. THE statement SHALL stay in the document, in the accessibility tree and never hidden by `display: none`, `visibility: hidden`, `opacity: 0`, the `hidden` attribute, a hiding class or generated content.
+2. THE statement SHALL show as one small muted line: the muted text token, a small size (0.8125rem), no list bullet (`list-style: none`, no marker) and no orange bar (no left border, no tinted note background that draws a bar), on the Practise step only.
+3. THE "Assumptions" heading that precedes the list SHALL be hidden visually with a visually-hidden technique (for example a one-pixel clip, absolute position and no margin) and SHALL stay in the document and in the accessibility tree. THE heading SHALL NOT use `display: none`, `visibility: hidden` or `hidden`.
+4. THE Assumptions button SHALL still open and close the other assumption texts, SHALL keep `aria-expanded` and `aria-controls`, and SHALL keep its position (Requirement 98.3). THE folded texts SHALL keep their look of the folded block as it is today.
+5. ON the Predict and Observe steps, THE two assumption notes SHALL stay visible as Requirement 56 criterion 9 states, and THE group 15 rules SHALL be scoped to `.hh-physics-practise` so that they do not reach the explore steps.
+6. FOR the energy problem, which has no ideal-battery statement, THE rule SHALL leave no bare "Assumptions" heading visible while the block is closed, as Requirement 56 criterion 5 states.
+7. Changed in group 15: Requirement 21.4 and Requirement 56 criterion 1 keep their meaning (the statement is on screen) and the look of the Practise statement changes to the one line of criterion 2. THE tests `tests/physics/content-assumptions.test.tsx` and `tests/physics/visual-theme.test.tsx` SHALL pass unchanged, and THE note-selector blocks of `tests/physics/theme-css.test.ts` MAY change only where they pin the Practise note look (bullet, orange bar, background) that this requirement changes, as an Appearance_Only_Test under Requirement 166 criterion 6.
+8. THE statement SHALL keep a contrast ratio of at least 4.5 to 1 against the Card panel colour.
+9. THE test suite SHALL read the CSS text and check the muted colour, the size, the absence of bullet and bar, the visually-hidden technique on the heading and the absence of any hiding declaration on the statement, and SHALL render the Practise panel and check that the statement and the heading are both in the document.
+
+### Requirement 172: Task list for group 15
+
+**User Story:** As a maintainer, I want group 15 as two tasks placed before the final hand check, so that task 8 stays last.
+
+#### Acceptance Criteria
+
+1. THE task list SHALL add group 15 after group 14 (after task 14.1) with two tasks: 15.1, which carries out Requirements 166 to 171, and 15.2, which comes after task 15.1 and carries out Requirements 173 to 175. Requirement 175 governs task 15.2.
+2. THE task list SHALL keep task 8 (the final hand check for the user) last, after task 15.2.
+3. THE task list SHALL end task 15.1 with the full test suite passing and the typecheck clean, stated in the task text.
+4. THE task list SHALL list in task 15.1 each file that changes (`apps/physics/src/physics.css`, the new test files, any one `apps/physics/src` file with its reason, and only the existing tests that Requirement 166 criterion 6 allows, each with the assertion and the reason) and the fix applied for the faint rectangle in Requirement 167 criterion 1.
+5. THE hand check of task 8 SHALL gain the group 15 items for the user: at a laptop width, the circuit is large and centred in the Stage with the caption at the top and the status chip below; no faint inner rectangle shows; at 360px the page does not scroll sideways; the earlier hints, the progress steps, the red answer border after a wrong try and the one-line ideal-battery note look right; all in English and in Bengali. Task 15.2 adds the items of Requirement 175 criterion 5.
+
+### Requirement 173: Fix A, a steady circuit on Practise in the two-column layout
+
+**User Story:** As a physics learner on a laptop, I want the circuit to stay in place while hints appear, so that I can see the circuit and the status chip on the screen without scrolling.
+
+#### Acceptance Criteria
+
+1. THE cause SHALL be stated in the task report: `.hh-shell__body` in `skeleton/shell.css` has `align-items: stretch`, so the Stage panel is as tall as the Card, and the circuit, which is centred in the Stage, moves down when the hints make the Card taller. THE `skeleton/shell.css` file SHALL be read and SHALL NOT be edited.
+2. WHILE the Physics_App shows the Practise phase in the two-column layout, THE Stage panel SHALL have `align-self: flex-start` and `min-height: 36.875rem` (590px), set in `apps/physics/src/physics.css` only.
+3. THE two-column layout SHALL be taken from `skeleton/shell.css`, and the Implementer SHALL read it before editing. THE file has no media query for the two columns: `.hh-shell__body` wraps, and the Stage (basis 35rem) and the Card (basis 26.25rem) sit side by side only while 35rem + 1.5rem gap + 26.25rem = 62.75rem (1004px) fits in the Shell width. THE Shell width is the window width less 64px above 640px (Requirement 100 and `tests/physics/label-fit.test.ts`), so the two columns start at a window width of 1004px + 64px = 1068px = 66.75rem. THE new rule SHALL therefore sit in `@media (min-width: 66.75rem)`, and a comment SHALL show this working. IF reading `skeleton/shell.css` and `physics.css` shows a different basis or gap, THEN THE Implementer SHALL use the values found, SHALL redo the working in the comment and SHALL state the difference in the task report.
+4. THE selector SHALL reach the Stage panel from `.hh-shell__body`, because `.hh-physics-practise` is inside the Card, which comes after the Stage in the DOM. THE selector MAY use `:has()`, for example `.hh-shell__body:has(.hh-physics-practise) > .hh-shell__stage`, and SHALL be checked against the real class names in `apps/physics/src/stage` and `apps/physics/src/app.tsx`.
+5. THE circuit SHALL stay centred in the Stage panel, as Requirement 167 criterion 4 states, and THE Stage SHALL keep the DOM order, the caption at the top and the status chip below the circuit.
+6. THE Predict and Observe phases and the stacked layout (below 66.75rem) SHALL stay as they are: no rule of this requirement SHALL match them.
+7. THE rule SHALL add no `order`, no `-reverse`, no `transition`, no inline style and no new palette value, and SHALL cause no sideways scrolling at 360px.
+8. IF a wrong answer makes the Card taller than 590px, THEN THE Stage panel SHALL keep the height of its own content (at least 590px) and SHALL NOT grow with the Card, so that the circuit stays where it was before the hint appeared.
+9. THE test suite SHALL add a new test file that reads `skeleton/shell.css` and `apps/physics/src/physics.css` and checks: that `skeleton/shell.css` still has `align-items: stretch` (the cause), that the new rule declares `align-self: flex-start` and `min-height: 36.875rem`, that the rule sits inside `@media (min-width: 66.75rem)`, that the selector reaches the Stage from `.hh-shell__body` and is scoped to Practise, that no rule matches Predict or Observe, and that no new `order`, `-reverse` or `transition` appears. THE test SHALL carry a hand-worked comment: 36.875rem x 16 = 590px; 35rem + 1.5rem + 26.25rem = 62.75rem = 1004px; 1004px + 64px = 1068px = 66.75rem.
+10. THE hand check SHALL confirm at 1536x730, after one wrong answer, that the circuit and the status chip stay on the screen and do not move when the hint appears.
+
+### Requirement 174: Fix B, circuit labels of at least 16px at 360px
+
+**User Story:** As a physics learner on a phone, I want every circuit label to be at least 16px tall, so that I can read it at 360px.
+
+#### Acceptance Criteria
+
+1. THE cause SHALL be stated in the task report: at a window of 360px the circuit labels are 13.9px tall, below the 16px floor of Requirement 17.8, because the circuit is drawn only as wide as the content box of the Stage panel, which is narrow at 360px.
+2. THE label container width SHALL be the content box of the Stage panel: the panel width less 48px of padding and 2px of border, that is 50px less than the panel width. AT a window of 360px the Shell is 360px - 32px = 328px wide, so the container is 328px - 50px = 278px.
+3. THE Physics_App SHALL make the circuit use the 24px side padding of the Stage panel in the narrow band, in `apps/physics/src/physics.css` only: inside `@container (width < 20rem)` (a content box below 320px), THE rule `.hh-physics-stage > .hh-circuit` SHALL set `margin-inline: calc(var(--hh-panel-padding) * -1)` and `width: calc(100% + var(--hh-panel-padding) * 2)` and SHALL keep `margin-block: auto`. THE circuit is then drawn the content box plus 48px wide (the panel width less the 2px of border). THE rule SHALL add no `font-size`, no `order`, no `-reverse`, no `transition`, no `!important`, no inline style and no new palette value.
+4. THE hand check SHALL be: drawn width = content + 48 when the content box is below 320px, otherwise the content box. AT a window of 360px the panel is 328px, the content box is 278px, the circuit is drawn 278 + 48 = 326px wide and a label is 32 x 326 / 640 = 16.3px tall. AT 401px the content box is 319px, the circuit is drawn 367px and a label is 32 x 367 / 640 = 18.35px. AT 402px the content box is 320px, the circuit is drawn 320px and a label is 32 x 320 / 640 = 16px. ALL values are between 16px and 24px.
+5. THE three label sizes (32, 22 and 15 units) SHALL keep their sizes and thresholds, there SHALL be no fourth size and no `font-size` in a `(width < 20rem)` block, and THE labels SHALL stay at least 16px and at most 24px tall at every window width from 360px to 1400px, as Requirement 17.8 requires.
+6. THE labels SHALL NOT overlap at 32 units. IF the label overlap check of `tests/physics/label-fit.test.ts` finds an overlap at 32 units, THEN THE Implementer SHALL stop, SHALL report the labels and the widths, and SHALL NOT change the circuit layout, the label text or any other size to hide it.
+7. Changed in task 15.2: `tests/physics/label-fit.test.ts` is the one explicit exception to Requirement 166 criterion 7 and to the task 15.1 text, which name the label fit test as a test that does not change in group 15. IN task 15.2 THE test MAY change in two places only: the width model, which SHALL subtract the 50px of padding and border from the panel width and SHALL add 48px when the content box is below 320px, and the numbers and assertions that depend on the new rule (the hand-worked figures in its comments and the widths where the size or the column layout changes). THE test SHALL still prove 16px to 24px for every label from 360px to 1400px, SHALL still prove that labels do not overlap, and SHALL check the CSS text of the `(width < 20rem)` block, which its existing `(width > ...)` pattern does not match.
+8. THE other tests that read the label sizes (`tests/physics/theme-css.test.ts` and any other found by reading) MAY change only in a label-size or layout assertion that the narrow rule makes wrong, as an Appearance_Only_Test under Requirement 166 criterion 6, and each change SHALL be reported before and after.
+9. THE test suite SHALL check the narrow rule in the CSS text (the selector, `margin-inline: calc(var(--hh-panel-padding) * -1)`, `width: calc(100% + var(--hh-panel-padding) * 2)` and `margin-block: auto`, inside `@container (width < 20rem)`), SHALL check that no `(width < 20rem)` block sets `font-size`, and SHALL compute the label size at 360px, 401px and 402px with the hand-worked figures of criterion 4.
+10. THE hand check SHALL confirm at 360px, in English and in Bengali, that every circuit label is readable and that no two labels overlap.
+
+### Requirement 175: Limits, test handling and task list for task 15.2
+
+**User Story:** As a maintainer, I want task 15.2 held to the same limits as task 15.1, so that Fix A and Fix B change appearance only.
+
+#### Acceptance Criteria
+
+1. THE limits of Requirement 166 SHALL apply to task 15.2: THE work SHALL change only `apps/physics/src/physics.css` and the tests this requirement allows, SHALL change no file under `skeleton`, no catalogue text, no key and no logic, SHALL leave the bats exactly as they are, SHALL change no Protected_File, SHALL NOT commit, push, check out, restore, reset, clean or stash, and SHALL edit files with the editor tool only, never `Set-Content`, `Out-File` or shell redirection. THE task text SHALL pass these rules to every sub-agent.
+2. BEFORE editing any code, THE Implementer SHALL read every existing test that reads `apps/physics/src/physics.css` or `skeleton/shell.css`, including the generic tests that scan every CSS rule, catalogue or source file, and SHALL check each planned declaration against them.
+3. THE only existing tests that task 15.2 MAY change are layout or label-size assertions that Fix A or Fix B makes wrong, including `tests/physics/label-fit.test.ts` as Requirement 174 criterion 7 states. THE task SHALL NOT change a test of calculations, logic, key coverage, accessible names, shown text or hidden answers, and SHALL NOT change a Protected_File.
+4. IF any other conflict with an existing test exists, THEN THE Implementer SHALL report every such conflict at once and SHALL stop before editing anything. THE Implementer SHALL report each changed assertion before and after.
+5. THE hand check of task 8 SHALL gain the task 15.2 items for the user: at 1536x730 after one wrong answer, the circuit and the status chip stay on the screen and do not move when the hint appears; at 360px, in English and in Bengali, every circuit label is readable and no two labels overlap.
+6. THE task list SHALL add task 15.2 after task 15.1 and before task 8, and SHALL carry out Requirements 173 to 175. THE task list SHALL end task 15.2 with the full test suite passing and the typecheck clean, stated in the task text. WHEN the task has finished, THE Implementer SHALL report the files changed, the result of the tests and of the typecheck, and each changed assertion before and after, and SHALL then stop.
+7. THE task list SHALL list in task 15.2 each file that changes (`apps/physics/src/physics.css`, `tests/physics/label-fit.test.ts`, the new test file of Requirement 173 criterion 9 and only the existing tests that criterion 3 allows, each with the assertion and the reason).

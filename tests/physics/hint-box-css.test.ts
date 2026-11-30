@@ -55,10 +55,14 @@ describe("Physics feedback box placement", () => {
     }
   });
 
-  test("the earlier hints are plain text: no box declarations on their selectors", () => {
-    for (const b of blocks.filter((x) => x.selector.includes("hh-feedback__earlier"))) {
-      expect(b.body).not.toMatch(/(^|;|\s)(border|background|padding)\s*:/);
-    }
+  test("the earlier hints are small quiet boxes: a thin border and padding, and no background", () => {
+    // Earlier hints now carry a thin border and padding. They stay below the hint box and draw no background.
+    const earlier = blocks.filter((x) => x.selector.includes("hh-feedback__earlier"));
+    expect(earlier.length).toBeGreaterThan(0);
+    for (const b of earlier) expect(b.body).not.toMatch(/(^|;|\s)background\s*:/);
+    expect(declarations(".hh-physics-practise .hh-feedback__earlier-hint").get("border")).toBe(
+      "var(--hh-border-thin) solid var(--hh-color-panel-border)",
+    );
   });
 
   test("the region rule only applies when not empty, so an empty region keeps the shell.css reset", () => {
