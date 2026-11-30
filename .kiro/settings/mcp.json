@@ -4,6 +4,12 @@
       "url": "https://mcp.context7.com/mcp",
       "disabled": false,
       "autoApprove": []
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest", "--browser", "msedge", "--isolated", "--output-dir", ".playwright-mcp"],
+      "disabled": false,
+      "autoApprove": []
     }
   }
 }

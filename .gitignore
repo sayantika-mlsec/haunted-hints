@@ -150,3 +150,5 @@ vite.config.ts.timestamp-*
 tests/private/
 
 .vitest/
+
+.playwright-mcp/
