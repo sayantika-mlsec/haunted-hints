@@ -121,7 +121,10 @@ export function SimulatorResults({
       <>
         <div className="trade-sim-verdict-box">
           <p className="trade-sim-verdict">
-            {fillTemplate(t("trade.sim.verdict"), { streak: streakShown, trades: fmt(trades, 0) })}
+            <span className="trade-sim-verdict-line">{fillTemplate(t("trade.sim.verdict"), { streak: streakShown })}</span>{" "}
+            <span className="trade-sim-verdict-trades">
+              {fillTemplate(t("trade.sim.verdict-trades"), { trades: fmt(trades, 0) })}
+            </span>
           </p>
           {stones > 0 ? (
             <ul className="trade-sim-stones" aria-hidden="true">

@@ -412,8 +412,8 @@
   --trade-stone-text: #ffffff;
   /* Verdict_Card sprite, viewBox 0 0 64 76. RIP paths: x 22 to 42 (centre 32), y 14 to 32 (bottom under 45% of 76). */
   --trade-stone-sprite-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 76'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236e7176'/%3E%3Cstop offset='1' stop-color='%2343464b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='32' cy='40' rx='30' ry='34' fill='%237ee0b5' fill-opacity='0.3'/%3E%3Cpath d='M8 66V30C8 14 20 4 32 4L41 5L44 11L50 12L56 24V66Z' fill='url(%23g)' stroke='%232a2c30' stroke-width='2'/%3E%3Cpath d='M10 24L14 31L11 38L15 46M54 30L49 37L52 44' fill='none' stroke='%232a2c30' stroke-width='1.5'/%3E%3Cpath d='M8 66V58Q12 52 16 58Q20 54 24 60Q28 56 30 66Z' fill='%233f6b3a'/%3E%3Cellipse cx='32' cy='62' rx='24' ry='4' fill='%23ece6f5' fill-opacity='0.18'/%3E%3Crect x='0' y='66' width='64' height='10' fill='%231a1612'/%3E%3Cg transform='translate(1 1)' fill='%238b8e94' fill-rule='evenodd'%3E%3Cpath d='M22 14H27Q29.5 14 29.5 18V20Q29.5 22.6 27.3 23.2L29.5 32H27L25 23.5H24.2V32H22ZM24.2 16H26.5Q27.5 16 27.5 18V19.5Q27.5 21.5 26.5 21.5H24.2Z'/%3E%3Cpath d='M31.5 14H35.5V16H34.2V30H35.5V32H31.5V30H32.8V16H31.5Z'/%3E%3Cpath d='M37 14H40Q42 14 42 18V19Q42 23 40 23H39.2V32H37ZM39.2 16H39.9Q40 16 40 18.5Q40 20.5 39.9 21H39.2Z'/%3E%3C/g%3E%3Cg fill='%232a2c30' fill-rule='evenodd'%3E%3Cpath d='M22 14H27Q29.5 14 29.5 18V20Q29.5 22.6 27.3 23.2L29.5 32H27L25 23.5H24.2V32H22ZM24.2 16H26.5Q27.5 16 27.5 18V19.5Q27.5 21.5 26.5 21.5H24.2Z'/%3E%3Cpath d='M31.5 14H35.5V16H34.2V30H35.5V32H31.5V30H32.8V16H31.5Z'/%3E%3Cpath d='M37 14H40Q42 14 42 18V19Q42 23 40 23H39.2V32H37ZM39.2 16H39.9Q40 16 40 18.5Q40 20.5 39.9 21H39.2Z'/%3E%3C/g%3E%3C/svg%3E");
-  /* Simulate sprite, viewBox 0 0 30 38, thicker strokes. RIP paths: x 8 to 22 (centre 15), y 8 to 15 (bottom under 45% of 38). */
-  --trade-stone-sprite-sim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236e7176'/%3E%3Cstop offset='1' stop-color='%2343464b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='15' cy='20' rx='14' ry='18' fill='%237ee0b5' fill-opacity='0.3'/%3E%3Cpath d='M3 35V16C3 8 9 3 15 3L20 3.5L22 7L27 8V35Z' fill='url(%23g)' stroke='%232a2c30' stroke-width='2.5'/%3E%3Cpath d='M5 18L8 22L5 26M25 20L22 24L25 28' fill='none' stroke='%232a2c30' stroke-width='2'/%3E%3Cpath d='M3 35V31Q6 28 8 31Q10 29 11 35Z' fill='%233f6b3a'/%3E%3Cellipse cx='15' cy='33' rx='11' ry='2' fill='%23ece6f5' fill-opacity='0.18'/%3E%3Crect x='0' y='35' width='30' height='3' fill='%231a1612'/%3E%3Cg transform='translate(1 1)' fill='%238b8e94'%3E%3Cpath d='M8 8H11.3Q13 8 13 9.8Q13 11.2 11.8 11.6L13 15H11L10.3 12H10V15H8Z'/%3E%3Cpath d='M15 8H17.4V9.2H16.7V13.8H17.4V15H15V13.8H15.7V9.2H15Z'/%3E%3Cpath d='M18.6 8H20.6Q22 8 22 9.8Q22 11.6 20.6 11.6V15H18.6Z'/%3E%3C/g%3E%3Cg fill='%232a2c30'%3E%3Cpath d='M8 8H11.3Q13 8 13 9.8Q13 11.2 11.8 11.6L13 15H11L10.3 12H10V15H8Z'/%3E%3Cpath d='M15 8H17.4V9.2H16.7V13.8H17.4V15H15V13.8H15.7V9.2H15Z'/%3E%3Cpath d='M18.6 8H20.6Q22 8 22 9.8Q22 11.6 20.6 11.6V15H18.6Z'/%3E%3C/g%3E%3C/svg%3E");
+  /* Simulate sprite, viewBox 0 0 30 38, thicker strokes. Plain stone: gradient, outline, mist line and soil base only. */
+  --trade-stone-sprite-sim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236e7176'/%3E%3Cstop offset='1' stop-color='%2343464b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M3 35V16C3 8 9 3 15 3L20 3.5L22 7L27 8V35Z' fill='url(%23g)' stroke='%232a2c30' stroke-width='2.5'/%3E%3Cellipse cx='15' cy='33' rx='11' ry='2' fill='%23ece6f5' fill-opacity='0.18'/%3E%3Crect x='0' y='35' width='30' height='3' fill='%231a1612'/%3E%3C/svg%3E");
 }
 /* The art layer of a large warning stone. It sits behind the stone text (z-index -1 inside the stone's own stacking
    context), ignores the pointer, and the glow is an outer shadow in the margin, outside the body. */
@@ -580,29 +580,30 @@
   font-weight: bold;
 }
 
+/* Rate details as a two-column table at every width: label left, value right, a border around it and a line between rows. */
 .trade-assumption-rate {
   margin: 0;
   display: grid;
-  gap: 0.25rem;
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
 }
 .trade-assumption-line {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   overflow-wrap: anywhere;
+}
+.trade-assumption-line + .trade-assumption-line {
+  border-top: var(--hh-border-width) solid var(--hh-color-border);
 }
 .trade-assumption-line dt {
   font-weight: bold;
+  padding: 0.375rem 0.5rem;
+  overflow-wrap: anywhere;
 }
 .trade-assumption-line dd {
   margin: 0;
+  padding: 0.375rem 0.5rem;
   overflow-wrap: anywhere;
-}
-@media (min-width: 40rem) {
-  .trade-assumption-line {
-    grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
-    gap: 0.5rem;
-  }
 }
 .trade-assumption-link {
   display: block;
@@ -1526,6 +1527,19 @@
   font-weight: 600;
   line-height: 1.25;
 }
+/* The headline is two block lines in one paragraph: the streak, then the trades in each run in smaller, normal-weight text. */
+.trade-sim-verdict-line,
+.trade-sim-verdict-trades {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.trade-sim-verdict-trades {
+  margin-block-start: 0.25rem;
+  font-family: var(--hh-font-family);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--hh-color-muted-text);
+}
 .trade-sim-stones {
   list-style: none;
   margin: 0;
@@ -1536,8 +1550,8 @@
   gap: 0.375rem;
 }
 /* Each stone is 3.75rem by 4.75rem (60 by 76 px), twice the old 1.875rem by 2.375rem, and stands upright. Its ::before draws
-   the Simulate sprite (old grey stone with the RIP shapes engraved, no text) over the whole stone, behind the number. The
-   number is the stone's own text, set below the RIP shapes (they end at 15 of 38 units, so 30 of 76 px).
+   the Simulate sprite (a plain grey stone on a soil base) over the whole stone, behind the number. The number is the
+   stone's own text, centred: the stone body runs from 3 to 35 of 38 units, centre 19 = 38 / 2, the middle of the element.
    A four-way drop shadow in the text colour draws a clear outline on the dark card. */
 .trade-sim-stones .trade-tombstone {
   box-sizing: border-box;
@@ -1548,7 +1562,7 @@
   width: 3.75rem;
   height: 4.75rem;
   margin: 0;
-  padding: 2.25rem 0.25rem 0.5rem;
+  padding: 0 0.25rem;
   border: 0;
   border-radius: 0;
   background: none;
@@ -1893,6 +1907,7 @@
 /* Price chart panel (Requirement 138). The break-even colour has no token, so it is a local custom property. */
 .trade-chart-panel {
   --hh-chart-breakeven: #ffc861;
+  --hh-chart-loss: #ff4d4d;
   flex: 1 1 18.75rem;
   min-width: 0;
   padding: 1.125rem;
@@ -1954,6 +1969,19 @@
 }
 .trade-chart-label-stop {
   fill: var(--hh-color-wrong-text);
+}
+/* Second line of the target and stop labels: green for a profit, red for a loss. Lines too wide for the room use a smaller size. */
+.trade-chart-result-profit {
+  fill: var(--hh-color-correct);
+}
+.trade-chart-result-loss {
+  fill: var(--hh-chart-loss);
+}
+.trade-chart-fit-small {
+  font-size: 12px;
+}
+.trade-chart-fit-smaller {
+  font-size: 10px;
 }
 .trade-chart-hidden {
   margin: 0;

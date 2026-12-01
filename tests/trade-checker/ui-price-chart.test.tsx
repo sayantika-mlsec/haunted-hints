@@ -22,8 +22,8 @@ const fmt = createFormatter(new Set(), "");
 
 // Hand-worked example (the mockup numbers): target 276.76, stop 265.28, buy 268.15, break-even 268.76.
 // Net profit at the target 223.98, net loss at the stop 97.46, R = 2.79.
-// The labels are the catalogue texts with these figures: the target and stop labels are 45 and 36 characters,
-// so they are above 248 units (x 7.5) and split at their first " · ".
+// The target and stop labels are two lines each (Requirement 197): line 1 sells at the price, line 2 gives the result
+// after costs with no sign. The stop figure 97.46 is a loss, so line 2 reads Loss.
 const position = { netTargetProfit: 223.98, netStopLoss: 97.46, rMultiple: 2.79 } as unknown as PositionResult;
 const found = { status: "found", price: 268.76, cents: 26876n } as const;
 const notFound = { status: "not-found" } as const;
@@ -51,10 +51,10 @@ const labelLines = (cls: string): string[] =>
 describe("PriceChart labels", () => {
   it("shows the formatted analysis values in the four labels", () => {
     renderChart();
-    expect(labelLines("trade-chart-label-target")).toEqual(["Target ₹276.76", "+₹223.98 after costs (2.79R)"]);
+    expect(labelLines("trade-chart-label-target")).toEqual(["Sell at target ₹276.76", "Profit after costs ₹223.98 (2.79R)"]);
     expect(labelLines("trade-chart-label-breakeven")).toEqual(["Break-even ₹268.76"]);
     expect(labelLines("trade-chart-label-buy")).toEqual(["Buy ₹268.15"]);
-    expect(labelLines("trade-chart-label-stop")).toEqual(["Stop ₹265.28", "\u2212₹97.46 after costs"]);
+    expect(labelLines("trade-chart-label-stop")).toEqual(["Sell at stop ₹265.28", "Loss after costs ₹97.46"]);
   });
 
   it("puts the second line 16 units lower, at the same x", () => {
@@ -68,7 +68,7 @@ describe("PriceChart labels", () => {
 
   it("leaves out the R figure while the stop is too tight", () => {
     renderChart({ stopTooTight: true });
-    expect(labelLines("trade-chart-label-target")).toEqual(["Target ₹276.76", "+₹223.98 after costs"]);
+    expect(labelLines("trade-chart-label-target")).toEqual(["Sell at target ₹276.76", "Profit after costs ₹223.98"]);
     expect(document.body.textContent).not.toContain("2.79");
   });
 });
@@ -252,11 +252,13 @@ describe("new chart keys", () => {
   const KEYS = [
     "trade.chart.aria",
     "trade.chart.aria-no-break-even",
-    "trade.chart.target",
-    "trade.chart.target-no-r",
+    "trade.chart.sell-target",
+    "trade.chart.sell-stop",
+    "trade.chart.profit",
+    "trade.chart.loss",
+    "trade.chart.with-r",
     "trade.chart.breakeven",
     "trade.chart.buy",
-    "trade.chart.stop",
     "trade.chart.list-button",
   ];
   const names = (text: string): string[] => [...new Set(Array.from(text.matchAll(/\{([^{}]*)\}/g), (m) => m[1] ?? ""))].sort();

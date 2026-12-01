@@ -307,10 +307,10 @@ describe("Haunted_Stone text and RIP (Requirements 140.6 to 140.8, 141.6)", () =
     expect(declsOf(".trade-tombstones > .trade-tombstone").get("color")).toBe("var(--trade-stone-text)");
   });
 
-  it("centres the RIP letters of both sprites and keeps them above 45% of the height", () => {
+  it("centres the RIP letters of the card sprite and keeps them above 45% of the height", () => {
     // Hand-worked, card sprite 64 by 76: letters x 22 to 42, centre 32 = 64 / 2; bottom y 32, 32 / 76 = 42%.
-    // Simulate sprite 30 by 38: letters x 8 to 22, centre 15 = 30 / 2; bottom y 15, 15 / 38 = 39%.
-    for (const name of ["--trade-stone-sprite-card", "--trade-stone-sprite-sim"]) {
+    // The Simulate sprite has no RIP letters any more (see ui-sim-stone-plain-css.test.ts).
+    for (const name of ["--trade-stone-sprite-card"]) {
       const box = ripBox(dataImageOf(custom(name)));
       expect(Math.abs((box.x0 + box.x1) / 2 - box.w / 2), name).toBeLessThanOrEqual(0.5);
       expect(box.y1 / box.h, name).toBeLessThan(0.45);

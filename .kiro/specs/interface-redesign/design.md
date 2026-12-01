@@ -1629,3 +1629,45 @@ Group 17 (Requirements 178 to 195) fixes display and wording found in the runnin
 **Run order.** The items run A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P, with the task numbers unchanged. Task 17.36 (the checkpoint) runs after the last finished item. The run does not stop between tasks 17.5 and 17.7, 17.18 and 17.19, 17.23 and 17.25, 17.27 and 17.29, or 17.32 and 17.35.
 
 **New conflicts found.** (a) `readyWinRate` reads `analysis.trade.winRate`, shared by Stage and Card, so item D needs a second reading, not only a new field. (b) Requirement 136.4 says the eyebrow reads "{fired} · {passed}" but the Catalogue never did; Requirement 188 note 6 already records this. (c) Requirement 74.6 pins the row `textContent` that Requirement 192 changes. (d) The brief names `apps/trade-checker/src/fees/rates.ts`; the file is `apps/trade-checker/fees/rates.ts`.
+
+## Group 18: Trade checker display fixes
+
+Group 18 (Requirements 196 to 200) is Trade checker only. It changes no engine logic, hint ladder, budget rule or fee maths. Items Q to T run in that order, then a checkpoint. After each task the agent runs the tests of the changed files and the typecheck; the full suite and the typecheck run once, in the checkpoint.
+
+| Item | Approach | Files that change | Keys |
+|---|---|---|---|
+| Q (196) | `RateDetails` markup stays (`dl` of `div.trade-assumption-line` rows holding `dt` and `dd`). CSS: `.trade-assumption-rate` gets a border; each row is a grid of two columns `minmax(0, 2fr) minmax(0, 3fr)` at every width, so the columns are equal in all rows; rows after the first get a top border; cells get padding; `dd` keeps `overflow-wrap: anywhere`. The `@media (min-width: 40rem)` block is removed. | `trade-checker.css`; markup only if a test shows the row needs a class | none |
+| R (197) | The target and stop labels are built from two lines: line 1 from `trade.chart.sell-target` or `trade.chart.sell-stop`; line 2 from `trade.chart.profit` or `trade.chart.loss`, chosen by `splitSign(fmt(result)).sign === ""` (for the stop the figure `netStopLoss` is a loss when unsigned, so the test is reversed), with the amount as `symbol + digits` (no sign), and for the target `trade.chart.with-r` when the R figure is shown. Each label is a two-element list passed to the existing `<text>` and `<tspan>` code, and `layoutChart` gets `lines: 2` for both. `splitLabel` stays for the break-even and buy labels only. Line 2 carries a class `trade-chart-result-profit` (fill `--hh-color-correct`) or `trade-chart-result-loss` (fill `--hh-chart-loss`). The token `--hh-chart-loss: #ff4d4d` is declared on `.trade-chart-panel` beside `--hh-chart-breakeven`. | `price-chart.tsx`, `price-chart-layout.ts` (a pure fit helper only), `trade-checker.css`, both i18n files | add `trade.chart.sell-target`, `.sell-stop`, `.profit`, `.loss`, `.with-r`; remove `trade.chart.target`, `.target-no-r`, `.stop` |
+| S (198) | Text only: the final "." of `trade.verdict.fired` and `trade.verdict.passed` is removed in English, the final "।" in Bengali. `verdict-card.tsx` is unchanged. | both i18n files | none |
+| T (199) | In `outputs-panel.tsx` the `trade-shares-source` paragraph renders only when `position.sharesSource` is not `"override"`. | `outputs-panel.tsx` | none (the override key stays, unused by a component) |
+
+**Chart fit (item R).** The drawing is 360 units wide, labels start at `LABEL_X` 112, so a line has at most `MAX_LABEL_WIDTH` 248 units. `estimateWidth` is characters x 7.5. A pure helper in `price-chart-layout.ts`, `fitFor(text)`, returns one of `normal`, `small`, `smaller` or `squeeze` by comparing `estimateWidth(text)` with 248 and with 248 x 14 / 12 and 248 x 14 / 10 (the text sizes 14, 12 and 10 units). It does arithmetic on counts only, with no rounding. `squeeze` sets `textLength` to 248 and `lengthAdjust="spacingAndGlyphs"` on that line, and also uses the smaller size. `small` and `smaller` are CSS classes on the `tspan` (`trade-chart-fit-small`, `trade-chart-fit-smaller`), so there is no inline style. A line that fits uses no class and no `textLength`, so a short line is never stretched. Hand-worked: "Profit after costs ₹2,994,000.00 (2.10R)" is 40 characters, 40 x 7.5 = 300, above 248; at size 12 it is 300 x 12 / 14 = 257.1, still above; at size 10 it is 300 x 10 / 14 = 214.3, within 248, so it uses `smaller`. The Bengali lines count one character per code point, which is never below the drawn width, so the estimate errs on the wide side and no Bengali line is cut off.
+
+**Layout (item R).** Both labels are two lines, 34 units high (`LABEL_TWO_LINE_HEIGHT`). `CHART_TOP` 36 leaves room above the target line, and the 36 units under `CHART_BOTTOM` leave room below the stop line, so the viewBox does not change. When two levels are close, `layoutChart` already moves a label to a gap with room.
+
+**Loss colour (item R).** `#ff4d4d` on the stage colour is a new custom property in `trade-checker.css`, as `--hh-chart-breakeven` is. The existing theme contrast test is read before the edit to see whether it scans this file for colours.
+
+**Tests that change (assertion before and after).**
+- `ui-price-chart.test.tsx`, `ui-price-chart-layout.test.ts`, `ui-group11-bengali-keys.test.ts`: the key lists drop the three old keys and gain the five new ones; label text assertions for the target and stop change from the one-line "Target {price} · {profit} after costs ({r}R)" form to the two lines.
+- `ui-assumptions-lines.test.tsx` and any test of the old single-column or 40rem rule: the layout assertion only.
+- `ui-verdict-two-lines.test.tsx`, `ui-verdict.test.tsx`, `ui-warnings.test.tsx`, `ui-group11-a11y-order.test.tsx`: the text assertion loses the final full stop.
+- Tests that read the "Entered by you" line: they now expect no line for an override.
+- Not edited: every Protected_File, `tests/physics/*`, fee data tests and engine tests.
+
+## Group 19: Trade Simulate headline and stone image
+
+Group 19 (Requirements 201 to 204) is Trade checker, Simulate tab only. It changes no engine logic, hint ladder, budget rule or fee maths. Items U and V run in that order, then a checkpoint with the one full run.
+
+| Item | Approach | Files that change | Keys |
+|---|---|---|---|
+| U (201) | `p.trade-sim-verdict` holds two `span` elements: `span.trade-sim-verdict-line` (line 1, from `trade.sim.verdict`) and `span.trade-sim-verdict-trades` (line 2, from `trade.sim.verdict-trades`). Both are `display: block` with `overflow-wrap: anywhere`. The paragraph keeps the heading font, 1.625rem and weight 600 for line 1. Line 2 is 1rem, weight 400, in the muted text colour. | `simulator-panel.tsx`, `trade-checker.css`, both i18n files | `trade.sim.verdict` (text changes), new `trade.sim.verdict-trades` |
+| V (202) | The `--trade-stone-sprite-sim` data image loses the glow ellipse, the crack path, the moss path and the two RIP groups. It keeps the gradient, the stone path with its outline, the mist ellipse and the soil rect. `.trade-sim-stones .trade-tombstone` padding becomes `0 0.25rem`, so the flex centring puts the number at the middle. | `trade-checker.css` | none |
+
+**Stone centre (item V).** The viewBox is 30 by 38. The stone path runs from y 3 to y 35, so its centre is (3 + 35) / 2 = 19, which is 38 / 2, the middle of the 4.75rem (76px) element. With equal vertical padding and `align-items: center`, the number line (1rem x 1.1 = 17.6px high) is centred at 38px, which is the stone centre.
+
+**Headline (item U).** Line 1 at 1.625rem; line 2 at 1rem (16px, about 0.6 of line 1), normal weight. `trade.sim.verdict` has no other user than `simulator-panel.tsx`; it is in no key list.
+
+**Tests that change (assertion before and after).**
+- `ui-sim-verdict.test.tsx`: the headline text "Longest losing streak in a typical run: 0. Trades in each run: 10." becomes the two spans "Longest losing streak in a typical run: 0" and "Trades in each run: 10".
+- `ui-sim-stones-art-css.test.ts`, `ui-stone-art-css.test.ts`: the Simulate sprite RIP centre cases and the lighter-copy case lose the Simulate sprite (it has no RIP), and the number-position padding assertion changes to the equal padding.
+- Not edited: every Protected_File, the Check tab and large stone tests, `tests/physics/*`, fee data and engine tests.

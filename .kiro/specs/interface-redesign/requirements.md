@@ -3264,3 +3264,131 @@ Group 17 (Requirements 178 to 195) fixes display and wording problems found in t
 2. THE tasks SHALL run in the order of the items A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P, with the task numbers unchanged, and last the checkpoint, task 17.36. THE items are: A the hidden label (Requirement 179), B the bats (Requirement 180), C the Learn finish screen (Requirement 181), D the separate win rates (Requirement 182), E the Learn givens (Requirement 183), F the Learn money input (Requirement 184), G the word profit (Requirement 185), H the name of 1R (Requirement 186), I the share tile (Requirement 187), J the verdict lines (Requirement 188), M the common-mistake box (Requirement 191), K the assumptions lines (Requirement 189), N the Checks panel (Requirement 192), O the Simulate tombstones (Requirement 193), L the Price_List (Requirement 190) and P the Charge_Card (Requirement 194). THE run SHALL NOT stop between tasks 17.5 and 17.7, between 17.18 and 17.19, between 17.23 and 17.25, between 17.27 and 17.29, or between 17.32 and 17.35. IF the user stops the run early, THEN task 17.36 SHALL run after the last finished item.
 3. EACH task SHALL end with the full suite passing and the typecheck clean, stated in the task text, and SHALL list each existing file and test that changes and the reason.
 4. THE hand check of task 8 SHALL gain the group 17 items for the user, at 360px, 768px and a laptop width, in English and in Bengali: no Hidden_Spot overlaps; the bats show only over empty background; the Finish_Box and its button; the two win rate boxes; the new givens; the unit box; the Bengali words; the verdict lines; the assumptions lines; the Price_List; the common-mistake box; the Checks panel; the tombstones; and the Charge_Card.
+
+## Group 18: Trade checker display fixes (Requirements 196 to 200)
+
+Group 18 runs after group 17 and before task 8. It covers the Trade checker only. It changes no engine logic, hint ladder, budget rule or fee maths, and it edits no Protected_File. Items: Q the assumptions table (Requirement 196), R the price ladder chart labels (Requirement 197), S the verdict lines (Requirement 198), T the shares source line (Requirement 199). Requirement 200 holds the task rules.
+
+### Requirement 196: Assumptions list as a two-column table (item Q)
+
+**User Story:** As a trade checker user, I want each rate's five lines in a table with a border, so that I read the label and the value of each line side by side, also on a phone.
+
+#### Acceptance Criteria
+
+1. EACH rate item of the assumptions list (`RateDetails` in `apps/trade-checker/ui/assumptions-list.tsx`) SHALL show its five lines "Rate used", "Status", "Source", "Date checked" and "Web page" as a table of two columns: the label on the left and the value on the right.
+2. THE table SHALL have a border around it and a line between each two rows. THE first row SHALL have no line above it and the last row no line below it besides the border.
+3. THE two columns SHALL show at every width, including 360px. THE single-column rule below 40rem (Requirement 189 criterion 5, and the `min-width: 40rem` block in `trade-checker.css`) SHALL be removed, so there is one rule for all widths. THE label column and the value column SHALL be the same width in every row of one table.
+4. A long link SHALL wrap inside the value column (`overflow-wrap: anywhere`) and SHALL NOT widen the table or the page at 360px. A long label SHALL wrap inside the label column.
+5. THE text, the links, the order of the rows, the status text, the date, the "No source page. This is an assumption." text and the related-page label ("Related page, not the source of this value", used for the three rates of Requirement 189 criterion 3) SHALL stay as they are. THE `data-link-kind` attribute and the link `target` and `rel` SHALL stay.
+6. THE markup SHALL keep the label and value pairing readable by a screen reader: the rows stay `dt` and `dd` pairs in a `dl`, with no `role` that removes that meaning.
+7. THE order, the number of items and the rule items (no rate details) SHALL stay as today. NO rate value, unit, status, source, link or date SHALL change, and no file under `apps/trade-checker/fees` SHALL change.
+8. THE change SHALL be CSS in `trade-checker.css`, with no new catalogue key, no inline `style` and no `order` or `-reverse`.
+9. THE existing tests that pin the old layout (`ui-assumptions-lines.test.tsx` and any other test that reads the single-column rule or the 40rem block) MAY change in the layout assertion only, each reported before and after. THE new test SHALL read the CSS text and check the two columns at all widths (no width condition), the border on the table, the line between rows, the wrapping rule on the value, and the removal of the 40rem block, with the working in a comment.
+
+### Requirement 197: Price ladder chart labels on two lines (item R)
+
+**User Story:** As a trade checker user, I want the target and stop labels of the price ladder to say what is sold and what the result is, on two lines, so that I read the price and the profit or loss without a separator.
+
+#### Acceptance Criteria
+
+1. THE Price_Chart (`apps/trade-checker/ui/price-chart.tsx`) SHALL write the target label and the stop label as always two lines, with no "·" separator in either language.
+2. LINE 1 SHALL read "Sell at target {price}" for the target and "Sell at stop {price}" for the stop. IN Bengali it SHALL read "টার্গেটে বিক্রির দাম {price}" and "স্টপে বিক্রির দাম {price}".
+3. LINE 2 SHALL read "Profit after costs {amount}" or "Loss after costs {amount}". IN Bengali it SHALL read "খরচের পরে লাভ {amount}" or "খরচের পরে ক্ষতি {amount}". THE word is chosen by the sign of the result after costs (`position.netTargetProfit` for the target, `position.netStopLoss` for the stop, read through the existing `splitSign` of the `fmt` text): a result with no sign reads Profit and a result with a minus sign reads Loss. The target result is `netTargetProfit`; the stop result is the negative of `netStopLoss`, which is a loss when it has no sign (Requirement 190), so an unsigned `netStopLoss` reads Loss. THE amount SHALL be written with no "+" and no "−" sign, with the currency symbol, as the digits of `fmt`. THE target line 2 SHALL keep " ({r}R)" after the amount when the R figure is shown, and SHALL leave it out when the stop is too tight (Requirement 33), as today.
+4. THE five new keys SHALL be `trade.chart.sell-target`, `trade.chart.sell-stop`, `trade.chart.profit`, `trade.chart.loss` and `trade.chart.with-r` ("{result} ({r}R)" in both languages). THE old keys `trade.chart.target`, `trade.chart.target-no-r` and `trade.chart.stop` SHALL be removed from both Catalogues and from every key list, because no file uses them after the change, and the task SHALL report where each was used. THE new Bengali entries SHALL be Needs_Review_Entries with the same `{name}` set as the English ones and Western digits, written with the editor tool only, in UTF-8 with no byte-order mark.
+5. A LOSS line (line 2 when the word is Loss) SHALL be red. THE colour SHALL come from a new custom property `--hh-chart-loss: #ff4d4d` declared in `trade-checker.css` on `.trade-chart-panel`, beside `--hh-chart-breakeven`, and used by a class on the line 2 element. A PROFIT line SHALL keep the green of `--hh-color-correct`. LINE 1 SHALL keep the colour of its level as today. THERE SHALL be no inline `style` and no inline colour.
+6. THE labels SHALL NOT overlap each other, the lines of the drawing or the edge of the drawing, and SHALL NOT be cut off. THIS SHALL hold for a large amount (for example "Profit after costs ₹2,994,000.00 (2.10R)") and for Bengali, at 360px. THE layout function SHALL be told that both labels have two lines (the `lines` field is 2 for the target and the stop). THE width of the longest line of a label SHALL stay within `MAX_LABEL_WIDTH` (248 units, the room from `LABEL_X` 112 to the right edge 360). WHERE the estimated width of a line (`estimateWidth`) is above that room, the line SHALL be set in a smaller text size chosen from a fixed list of CSS classes, and WHERE even the smallest size is too wide, the line SHALL be fitted to the room with `textLength` and `lengthAdjust="spacingAndGlyphs"`. A line that fits SHALL use the normal size and no `textLength`. NO rounding call SHALL be used in the UI code for this.
+7. THE hidden behaviour SHALL stay: WHILE any shown figure is hidden in learning mode, nothing is drawn and the one hidden label shows, as today. THE accessible name of the drawing (`trade.chart.aria` and `trade.chart.aria-no-break-even`), the "Price levels as a list" button, its text and its content (the Price_List) SHALL stay unchanged. THE break-even label and the buy label SHALL stay as they are.
+8. THE `splitLabel` function MAY stay for the break-even and the buy labels. IT SHALL NOT be used for the target and the stop labels.
+9. THE existing tests that pin the old label text or keys (`ui-price-chart.test.tsx`, `ui-price-chart-layout.test.ts`, `ui-group11-bengali-keys.test.ts` and any test found by searching `tests/` for the three old keys or the old label text) MAY change there only, each reported before and after. `tests/physics/label-fit.test.ts` SHALL stay unchanged unless it reads a Trade chart key, and the task says which.
+10. THE new tests SHALL check, in both languages, the two lines of the target and the stop, the Profit and Loss words by sign, no "+" or "−" in line 2, the " ({r}R)" suffix and its absence when the stop is too tight, the red class on a loss line and the green on a profit line, the CSS token value, the absence of "·" in any label, the fit rule with a hand-worked width (for example "Profit after costs ₹2,994,000.00 (2.10R)" is 40 characters, 40 x 7.5 = 300, above 248, so a smaller size is chosen), and the hidden case.
+
+### Requirement 198: Verdict lines without the final full stop (item S)
+
+**User Story:** As a trade checker user, I want the two verdict lines to end on the number, so that they read as figures and not as sentences.
+
+#### Acceptance Criteria
+
+1. THE two verdict lines of the Verdict_Card SHALL read "Warnings fired: {fired}" and "Checks passed: {passed}" with no "." after the number. IN Bengali they SHALL read "সতর্কতা এসেছে: {fired}" and "পরীক্ষা পাস করেছে: {passed}" with no "।" after the number.
+2. THE two lines SHALL stay two block elements (Requirement 188 criterion 3). THE keys `trade.verdict.fired` and `trade.verdict.passed` SHALL stay and change text only. THE Bengali entries SHALL stay Needs_Review_Entries and SHALL be edited with the editor tool only.
+3. THE old key `trade.verdict.line` SHALL NOT change. THE task SHALL report that it is not used by any component and that it still ends with its full stops.
+4. THE tests that spell the verdict text (`ui-verdict-two-lines.test.tsx`, `ui-verdict.test.tsx`, `ui-warnings.test.tsx`, `ui-group11-a11y-order.test.tsx`) MAY change in the text assertion only, each reported before and after.
+
+### Requirement 199: Shares source line (item T)
+
+**User Story:** As a trade checker user, I want the line under the outputs to appear only when it says something I did not type, so that I do not read my own entry back.
+
+#### Acceptance Criteria
+
+1. WHEN the share count is entered by the user (`position.sharesSource` is `"override"`), THE Outputs panel (`apps/trade-checker/ui/outputs-panel.tsx`) SHALL NOT show the line "Entered by you." and SHALL NOT render an empty element in its place.
+2. WHEN the share count comes from the formula, THE panel SHALL keep showing the existing `trade.shares.source-formula` line ("Calculated from your risk limit...") as it is.
+3. THE keys `trade.shares.source-override` and `trade.shares.source-formula` SHALL stay in both Catalogues and in the key list, so no key test changes. THE task SHALL report that `trade.shares.source-override` is no longer used by a component.
+4. THE tests that read the "Entered by you" line (found by searching `tests/` for `source-override` and the text) MAY change there only, each reported before and after. THE new test SHALL check both cases, in both languages: no line and no empty element for an override, the formula line for the formula.
+
+### Requirement 200: Task rules and hand check for group 18
+
+**User Story:** As a maintainer, I want group 18 split into small tasks, each checked on its own, so that a change in one item cannot hide a failure in another.
+
+#### Acceptance Criteria
+
+1. THE task list SHALL add group 18 after group 17 and before task 8, one task for each concern, each starting with its failing or pinning test where the item changes behaviour. THE items run Q, R, S, T, then a checkpoint.
+2. AFTER each task, THE agent SHALL run the tests of the files that task changed and the typecheck, and SHALL state both results in the task report. AT the end, in the checkpoint, THE agent SHALL run the full suite (`npm test`, single run, PowerShell) and the typecheck once, and SHALL state both results. THIS replaces, for group 18 only, the rule of group 17 that each task ends with the full suite.
+3. NEW Bengali entries SHALL be Needs_Review_Entries. `apps/trade-checker/i18n/bn.json` SHALL be edited with the editor tool only, never with a scripted or regular-expression rewrite. English entries are plain strings.
+4. OLDER tests MAY change only where they pin the old chart label text or keys, the verdict full stops, the "Entered by you" line, or the old assumptions layout. EACH change SHALL be reported with the assertion before and after. IF any other older test fails, THEN the agent SHALL stop and report the test and the assertion, and SHALL NOT change it.
+5. THE agent SHALL NOT commit, push, check out, reset, clean or stash. THE agent SHALL NOT edit a Protected_File, the engine (`skeleton/src` and `apps/trade-checker/src` logic), the hint ladder, the budget rules or the fee maths and fee data. THESE rules SHALL be passed, in full, to every sub-agent.
+6. NO planning or workflow wording SHALL appear in any repository file, comments included, and the text of the request that started this group SHALL NOT be saved in any file.
+7. THE hand check of task 8 SHALL gain the group 18 items for the user, at 360px, in English and in Bengali: the assumptions table; the chart labels with a large amount and a loss; the two verdict lines; and the outputs with an entered share count.
+
+## Group 19: Trade Simulate headline and stone image (Requirements 201 to 204)
+
+Group 19 runs after group 18 and before task 8. It covers the Trade Simulate tab only. It changes no engine logic, hint ladder, budget rule or fee maths, and it edits no Protected_File. Items: U the headline (Requirement 201), V the Simulate stone image (Requirement 202), W the fit check (Requirement 203). Requirement 204 holds the task rules.
+
+### Requirement 201: Simulate headline on two lines (item U)
+
+**User Story:** As a trade checker user, I want the Simulate headline to give the streak on one line and the number of trades on a smaller line below it, so that I read the main figure first.
+
+#### Acceptance Criteria
+
+1. THE headline of the Simulate verdict card (`p.trade-sim-verdict` in `apps/trade-checker/ui/simulator-panel.tsx`) SHALL show two lines with no final "." in English and no final "।" in Bengali. LINE 1 SHALL read "Longest losing streak in a typical run: {streak}". LINE 2 SHALL read "Trades in each run: {trades}". IN Bengali the two lines SHALL use the words of the old entry: "সাধারণ রানে সবচেয়ে লম্বা টানা ক্ষতি: {streak}" and "প্রতি রানে ট্রেড: {trades}".
+2. THE headline SHALL stay one `<p>` holding two block `<span>` elements, one for each line, with no line break character.
+3. THE key `trade.sim.verdict` SHALL hold line 1 and a new key `trade.sim.verdict-trades` SHALL hold line 2. THE old text of `trade.sim.verdict` has no other user, and the task SHALL report that. THE Bengali entries SHALL be Needs_Review_Entries, with the same `{name}` set as the English ones and Western digits, written with the editor tool only.
+4. LINE 2 SHALL be in smaller text and normal weight (not bold or semi-bold), in the same colour family as the headline. LINE 1 SHALL keep the heading font, 1.625rem and weight 600 of the headline today.
+5. THE figures SHALL stay as the code gives them (`fmt` of the median streak and of the trades), and the hidden behaviour of learning mode SHALL stay: a hidden streak shows the one Hidden label as today.
+6. THE two lines SHALL wrap at 360px with no clipping and no sideways scroll, in English and in Bengali.
+7. THE tests that read the old headline text (`ui-sim-verdict.test.tsx` and any test found by searching `tests/` for the old text or key) MAY change there only, each reported before and after.
+
+### Requirement 202: Simulate stone without the side cracks, moss, glow and RIP (item V)
+
+**User Story:** As a trade checker user, I want the numbered stones on the Simulate tab to be plain, so that the number is the only mark on each stone.
+
+#### Acceptance Criteria
+
+1. THE Simulate stone image (the custom property `--trade-stone-sprite-sim` in `trade-checker.css`) SHALL NOT draw the two side crack marks, the green moss, the green glow or the engraved "RIP" letters (both the light copy and the dark copy).
+2. THE image SHALL keep the grey stone shape with its gradient and outline, the mist line and the dark soil base, with the same viewBox (`0 0 30 38`).
+3. THE size of each stone (3.75rem by 4.75rem), the upright rule, the outline drop shadow, the numbers 1 to the number shown, the "+N more" line and the caption SHALL stay as they are.
+4. THE number SHALL sit at the centre of the stone: the stone is a flex box with `align-items: center` and `justify-content: center`, and the padding that pushed the number below the RIP (top 2.25rem, bottom 0.5rem) SHALL be replaced by equal vertical padding. THE centre of the stone body is at y (3 + 35) / 2 = 19 of 38, which is the middle of the element.
+5. THE other stones of the app (the Check tab Verdict_Card sprite `--trade-stone-sprite-card`, the large warning stones, `.trade-stone-rip`, the Physics apps) SHALL NOT change.
+6. THE image SHALL stay shapes and paths only: no text element, no font, no link, no external URL, no script and no animation.
+7. THE tests that pin the removed art or the number position (`ui-sim-stones-art-css.test.ts`, `ui-stone-art-css.test.ts` for the Simulate sprite only, `ui-sim-stones-numbered.test.tsx`, `ui-tombstone-fit.test.ts`, `ui-sim-verdict-card-css.test.ts`) MAY change there only, each reported before and after. THE new test SHALL check that the Simulate sprite has no crack path, no moss colour (`#3f6b3a`), no glow ellipse (`#7ee0b5`) and no RIP group, and keeps the stone path, the outline colour, the soil base and the viewBox, and SHALL check that the card sprite is unchanged.
+
+### Requirement 203: Fit of the Simulate card at 360px and a laptop width (item W)
+
+**User Story:** As a trade checker user, I want the Simulate headline and stones to fit on a phone and on a laptop, in both languages.
+
+#### Acceptance Criteria
+
+1. AT 360px and at a laptop width, in English and in Bengali, nothing in the Simulate verdict card SHALL be clipped and the page SHALL NOT scroll sideways. THIS is a hand check for the user (task 8), and the tests SHALL check it as far as the CSS text allows: `overflow-wrap: anywhere` on the headline lines, `flex-wrap: wrap` on the stones, the stone width within the card, and no `overflow: hidden` on the card.
+2. HAND-WORKED at 360px: the card padding is 2 x 1.5rem = 48px, so the content is about 360 - 2 x 16 (page padding) - 48 = 280px. A stone is 60px and the gap is 6px, so 4 stones take 4 x 60 + 3 x 6 = 258px and a fifth wraps to the next row. A line 1 of 41 characters at 1.625rem (26px) is wider than 280px and wraps inside the span.
+
+### Requirement 204: Task rules for group 19
+
+**User Story:** As a maintainer, I want group 19 split into small tasks that end with one full run, so that each change is small to review.
+
+#### Acceptance Criteria
+
+1. THE task list SHALL add group 19 after group 18 and before task 8. THE items run U, V, then a checkpoint.
+2. AFTER each task, THE agent SHALL run the tests of the files that task changed and the typecheck. AT the end, in the checkpoint, THE agent SHALL run the full suite (`npm test`, single run, PowerShell) and the typecheck once.
+3. NEW and changed Bengali entries SHALL be Needs_Review_Entries. `apps/trade-checker/i18n/bn.json` SHALL be edited with the editor tool only, never with a scripted or regular-expression rewrite.
+4. OLDER tests MAY change only where they pin the old headline, the removed stone art, or the number position. EACH change SHALL be reported with the assertion before and after. IF any other older test fails, THEN the agent SHALL stop and report the test and the assertion, and SHALL NOT change it.
+5. THE agent SHALL NOT commit, push, check out, reset, clean or stash. THE agent SHALL NOT edit a Protected_File, the engine, the hint ladder, the budget rules or the fee maths and fee data. THESE rules SHALL be passed, in full, to every sub-agent.
+6. NO planning or workflow wording SHALL appear in any repository file, comments included, and the text of the request that started this group SHALL NOT be saved in any file.
+7. THE hand check of task 8 SHALL gain the group 19 items: at 360px and a laptop width, in English and in Bengali, the two-line headline, the plain numbered stones, no clipping and no sideways scroll.

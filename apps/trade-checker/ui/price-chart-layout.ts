@@ -181,6 +181,23 @@ export function estimateWidth(text: string): number {
   return text.length * CHAR_WIDTH;
 }
 
+/** The text size of a label line in viewBox units, and the two smaller sizes used for a line that is too wide. */
+export const LABEL_TEXT_SIZE = 14;
+export const LABEL_SMALL_SIZE = 12;
+export const LABEL_SMALLER_SIZE = 10;
+export type LabelFit = "normal" | "small" | "smaller" | "squeeze";
+/**
+ * Which text size a label line needs so that it stays inside MAX_LABEL_WIDTH. The estimate is for the normal size and
+ * scales with the text size, so a line fits at size s when estimate x s / 14 is at most the room.
+ * "squeeze" means even the smallest size is too wide, and the line is fitted to the room with textLength.
+ */
+export function fitFor(text: string): LabelFit {
+  const width = estimateWidth(text);
+  if (width <= MAX_LABEL_WIDTH) return "normal";
+  if (width * LABEL_SMALL_SIZE <= MAX_LABEL_WIDTH * LABEL_TEXT_SIZE) return "small";
+  if (width * LABEL_SMALLER_SIZE <= MAX_LABEL_WIDTH * LABEL_TEXT_SIZE) return "smaller";
+  return "squeeze";
+}
 /**
  * One or two lines. A label estimated above 248 splits at its first " · ",
  * else at the last space whose line before it fits. With no place to split it stays whole.

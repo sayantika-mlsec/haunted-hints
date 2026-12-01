@@ -9,7 +9,7 @@ import { splitSign } from "./display";
 import type { Formatter } from "./display";
 import { HIDDEN_CLASS, isHiddenAnswer } from "./hidden-answer";
 import { PriceLadder } from "./price-ladder";
-import { CHART_BOTTOM, CHART_SPAN, CHART_TOP, VIEW_HEIGHT, layoutChart, splitLabel } from "./price-chart-layout";
+import { CHART_BOTTOM, CHART_SPAN, CHART_TOP, MAX_LABEL_WIDTH, VIEW_HEIGHT, fitFor, layoutChart, splitLabel } from "./price-chart-layout";
 import type { ChartKind } from "./price-chart-layout";
 
 export interface PriceChartProps {
@@ -43,15 +43,17 @@ const ABOVE_BASELINE_OFFSET = 11;
 const STROKE_WIDTH = 2;
 const BREAK_EVEN_STROKE_WIDTH = 1.5;
 const BREAK_EVEN_DASH = "5 4";
-const MINUS = "\u2212";
-const PLUS = "+";
-
-const LABEL_KEY: Readonly<Record<ChartKind, string>> = {
-  target: "trade.chart.target",
-  breakEven: "trade.chart.breakeven",
-  buy: "trade.chart.buy",
-  stop: "trade.chart.stop",
+/** One line of a label. `result` is set on the second line of the target and stop labels, for the profit or loss colour. */
+interface LabelLine {
+  readonly text: string;
+  readonly result?: "profit" | "loss";
+}
+const FIT_CLASS: Readonly<Record<"small" | "smaller" | "squeeze", string>> = {
+  small: "trade-chart-fit-small",
+  smaller: "trade-chart-fit-smaller",
+  squeeze: "trade-chart-fit-smaller",
 };
+const plain = (lines: readonly string[]): readonly LabelLine[] => lines.map((text) => ({ text }));
 /** The class suffix of each level. */
 const CLASS_NAME: Readonly<Record<ChartKind, string>> = {
   target: "target",
@@ -96,33 +98,34 @@ export function PriceChart({
   const hidden = shown.some((text) => isHiddenAnswer(text, t));
 
   const money = (text: string): string => currencySymbol + text;
-  const signed = (text: string, whenPositive: string, whenNegative: string): string => {
+  // Line 2 of the target and stop labels: Profit or Loss by the sign of the result, the amount with no sign.
+  // `lossFigure` is true for the stop, where the analysis figure (netStopLoss) is a loss when it has no sign, so the
+  // result of selling at the stop is its negative.
+  const resultLine = (text: string, withR: boolean, lossFigure: boolean): LabelLine => {
     const split = splitSign(text);
-    return (split.sign === "" ? whenPositive : whenNegative) + money(split.digits);
+    const noSign = split.sign === "";
+    const kind = noSign !== lossFigure ? "profit" : "loss";
+    let line = fillTemplate(t(kind === "profit" ? "trade.chart.profit" : "trade.chart.loss"), { amount: money(split.digits) });
+    if (withR) line = fillTemplate(t("trade.chart.with-r"), { result: line, r: rText });
+    return { text: line, result: kind };
   };
 
   let drawing: ReactNode = null;
   if (hidden) {
     drawing = <p className={"trade-chart-hidden " + HIDDEN_CLASS}>{t(LEARN_HIDDEN_KEY)}</p>;
   } else {
-    const labels: Record<ChartKind, string> = {
-      target: fillTemplate(t(stopTooTight ? "trade.chart.target-no-r" : LABEL_KEY.target), {
-        price: money(priceTexts.target),
-        profit: signed(profitText, PLUS, MINUS),
-        r: rText,
-      }),
-      breakEven: fillTemplate(t(LABEL_KEY.breakEven), { price: money(priceTexts.breakEven) }),
-      buy: fillTemplate(t(LABEL_KEY.buy), { price: money(priceTexts.buy) }),
-      stop: fillTemplate(t(LABEL_KEY.stop), {
-        price: money(priceTexts.stop),
-        loss: signed(lossText, MINUS, PLUS),
-      }),
-    };
-    const split: Record<ChartKind, readonly string[]> = {
-      target: splitLabel(labels.target),
-      breakEven: splitLabel(labels.breakEven),
-      buy: splitLabel(labels.buy),
-      stop: splitLabel(labels.stop),
+    // The target and stop labels are always two lines. The break-even and buy labels stay one line.
+    const split: Record<ChartKind, readonly LabelLine[]> = {
+      target: [
+        { text: fillTemplate(t("trade.chart.sell-target"), { price: money(priceTexts.target) }) },
+        resultLine(profitText, !stopTooTight, false),
+      ],
+      breakEven: plain(splitLabel(fillTemplate(t("trade.chart.breakeven"), { price: money(priceTexts.breakEven) }))),
+      buy: plain(splitLabel(fillTemplate(t("trade.chart.buy"), { price: money(priceTexts.buy) }))),
+      stop: [
+        { text: fillTemplate(t("trade.chart.sell-stop"), { price: money(priceTexts.stop) }) },
+        resultLine(lossText, false, true),
+      ],
     };
     // The break-even line is placed inside the bar for drawing only. Its label keeps the real price.
     let placedBreakEven = buyPrice;
@@ -192,11 +195,24 @@ export function PriceChart({
               x={LABEL_X}
               y={level.labelTop + (level.kind === "target" || level.kind === "breakEven" ? ABOVE_BASELINE_OFFSET : BASELINE_OFFSET)}
             >
-              {split[level.kind].map((line, index) => (
-                <tspan key={index} x={LABEL_X} dy={index === 0 ? undefined : SECOND_LINE_DY}>
-                  {line}
-                </tspan>
-              ))}
+              {split[level.kind].map((line, index) => {
+                const fit = fitFor(line.text);
+                const classes: string[] = [];
+                if (fit !== "normal") classes.push(FIT_CLASS[fit]);
+                if (line.result !== undefined) classes.push("trade-chart-result-" + line.result);
+                return (
+                  <tspan
+                    key={index}
+                    x={LABEL_X}
+                    dy={index === 0 ? undefined : SECOND_LINE_DY}
+                    className={classes.length === 0 ? undefined : classes.join(" ")}
+                    textLength={fit === "squeeze" ? MAX_LABEL_WIDTH : undefined}
+                    lengthAdjust={fit === "squeeze" ? "spacingAndGlyphs" : undefined}
+                  >
+                    {line.text}
+                  </tspan>
+                );
+              })}
             </text>
           ))}
         </svg>

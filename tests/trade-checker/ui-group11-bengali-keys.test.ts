@@ -11,11 +11,13 @@ const NEW_KEYS: readonly string[] = [
   "trade.market-toggle.broker",
   "trade.chart.aria",
   "trade.chart.aria-no-break-even",
-  "trade.chart.target",
-  "trade.chart.target-no-r",
+  "trade.chart.sell-target",
+  "trade.chart.sell-stop",
+  "trade.chart.profit",
+  "trade.chart.loss",
+  "trade.chart.with-r",
   "trade.chart.breakeven",
   "trade.chart.buy",
-  "trade.chart.stop",
   "trade.chart.list-button",
 ];
 
@@ -56,8 +58,8 @@ describe("Trade checker layout catalogue keys (Requirement 144)", () => {
   });
 
   it("gives each new key the same {name} placeholders in English and Bengali", () => {
-    // Hand-worked: "trade.chart.stop" is "Stop {price} · {loss} after costs", so both languages hold {loss} and {price}.
-    expect(placeholders(textOf(en["trade.chart.stop"]))).toEqual(["{loss}", "{price}"]);
+    // Hand-worked: "trade.chart.loss" is "Loss after costs {amount}", so both languages hold {amount}.
+    expect(placeholders(textOf(en["trade.chart.loss"]))).toEqual(["{amount}"]);
     for (const key of NEW_KEYS) {
       expect(placeholders(textOf(bn[key])), key).toEqual(placeholders(textOf(en[key])));
     }

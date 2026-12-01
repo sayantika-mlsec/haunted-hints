@@ -210,14 +210,10 @@ describe("RIP geometry", () => {
     expect((box.minX + box.maxX) / 2).toBeCloseTo(64 / 2, 0);
     expect(box.maxY).toBeLessThanOrEqual(0.45 * 76);
   });
-  it("centres the Simulate sprite RIP and keeps it above 45% of the height", () => {
+  it("keeps the Simulate sprite at 30 by 38 with no RIP group", () => {
     const image = sprite("trade-stone-sprite-sim");
     expect(image).toMatch(/viewBox='0 0 30 38'/);
-    const box = ripBox(image);
-    expect(box.minX).toBe(8);
-    expect(box.maxX).toBe(22);
-    expect((box.minX + box.maxX) / 2).toBeCloseTo(30 / 2, 0);
-    expect(box.maxY).toBeLessThanOrEqual(0.45 * 38);
+    expect(image).not.toMatch(/<g[ >]/);
   });
   it("centres the large-stone RIP in its 3rem by 1.5rem box", () => {
     const body = rule(".trade-stone-rip");
@@ -233,7 +229,7 @@ describe("RIP geometry", () => {
     expect((box.minX + box.maxX) / 2).toBe(48 / 2);
   });
   it("puts a lighter copy offset by 1 unit under the dark copy", () => {
-    for (const image of [images(rule(".trade-stone-rip"))[0] ?? "", sprite("trade-stone-sprite-card"), sprite("trade-stone-sprite-sim")]) {
+    for (const image of [images(rule(".trade-stone-rip"))[0] ?? "", sprite("trade-stone-sprite-card")]) {
       const light = image.indexOf("fill='#8b8e94'");
       const dark = image.indexOf("<g fill='#2a2c30'");
       expect(light).toBeGreaterThan(-1);

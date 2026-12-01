@@ -1,4 +1,4 @@
-# Implementation Plan: Interface Redesign
+﻿# Implementation Plan: Interface Redesign
 
 ## Overview
 
@@ -2111,6 +2111,119 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Group 17 ends here. Run the full suite, the typecheck and both app builds. List every existing test changed in group 17 with its assertion before and after, every task skipped and why, every question asked and its answer, and every old task line annotated. The group 17 hand checks are for the user in task 8.
     - _Requirements: 195.1-195.4_
 
+- [x] 18. Trade checker display fixes (Requirements 196 to 200)
+  - Group 18 runs after group 17 and before task 8. Trade checker only. Items run Q, R, S, T, then the checkpoint 18.8. The hand check lines for group 18 are in task 8.
+  - House rules for every group 18 task (G1 to G7). Pass them, in full, to every sub-agent.
+    - G1: No change to engine logic, the hint ladder, the budget rules or fee maths, and no change under `skeleton`, `apps/physics` or `apps/trade-checker/fees`. If an item cannot be done without that, stop and report.
+    - G2: Never edit a Protected_File: `scan.ts`, `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` file or the Vitest config.
+    - G3: All user text goes through the i18n catalogues. English entries are plain strings. New Bengali entries are `{ text, review: "needs-review" }` with the same `{name}` set as the English entry and Western digits. `apps/trade-checker/i18n/bn.json` is edited with the editor tool only, in UTF-8 with no byte-order mark, never with a scripted or regular-expression rewrite.
+    - G4: No hard-coded JSX text, no inline `style`, no inline colour, no `toFixed`, `Math.round` or other rounding call in UI code. New CSS classes follow the existing `trade-` naming. No `order` and no `-reverse` in the Trade stylesheet.
+    - G5: Older tests may change only where they pin the old chart label text or keys, the verdict full stops, the "Entered by you" line, or the old assumptions layout. Each change is reported with the assertion before and after. Before editing, read every existing test that reads a changed file, including the generic scans. If any other older test fails, stop and report the test and the assertion; do not change it.
+    - G6: After each task, run the tests of the files that task changed and the typecheck (`npm run typecheck`), and state both results in the task report. The full suite runs once, in task 18.8. Commands are PowerShell.
+    - G7: Do not commit, push, check out, reset, clean or stash. Edit files with the editor tool only. No planning or workflow wording in any repository file, comments included, and do not save the text of the request that started this group in any file.
+  - _Requirements: 196.1-196.9, 197.1-197.10, 198.1-198.4, 199.1-199.4, 200.1-200.7_
+
+  - [x] 18.1 Item Q: assumptions table (CSS)
+    - House rules G1 to G7 apply. Specifics: `apps/trade-checker/ui/trade-checker.css`, plus tests. Markup in `assumptions-list.tsx` changes only if a test shows a row needs a class.
+    - Before editing, read `ui-assumptions-lines.test.tsx`, `ui-assumptions.test.tsx`, `ui-assumptions-place.test.tsx`, `ui-assumptions-scroll-css.test.ts`, `ui-assumptions-scroll.test.tsx`, `ui-css.test.ts` and the contrast and scan tests that read the stylesheet.
+    - `.trade-assumption-rate`: a border (`var(--hh-border-width) solid var(--hh-color-border)`), the radius of `.trade-assumption`, `overflow: hidden` not used (it would clip a link). `.trade-assumption-line`: `grid-template-columns: minmax(0, 2fr) minmax(0, 3fr)` at every width, so every row has the same columns; `.trade-assumption-line + .trade-assumption-line` gets a top border; `dt` and `dd` get padding; `dd` keeps `overflow-wrap: anywhere`; `dt` wraps too. Remove the `@media (min-width: 40rem)` block of `.trade-assumption-line`.
+    - Hand-worked check in the test comment: at 360px the table is about 280px wide, so the columns are 2/5 x 280 = 112px and 3/5 x 280 = 168px; a 60-character link wraps in 168px by `overflow-wrap: anywhere`.
+    - Existing tests that change: only where they read the single-column rule or the 40rem block, each reported before and after.
+    - New test (CSS text, new file): two columns with no width condition, border on the table, line between rows, wrapping on the value, no 40rem block for the line; render test: five rows in order, the related-page label on `us-stock-etf.sell.sec-fee-min`, `india-etf-delivery.buy.stamp-duty` and `us-stock-etf.sell.finra-taf-min`, the source label on `finra-taf`, the no-source text on a commission rate, both languages.
+    - Close: tests of the changed files green, typecheck clean.
+    - _Requirements: 196.1-196.9_
+
+  - [x] 18.2 Item R: catalogue keys for the chart labels
+    - House rules G1 to G7 apply. Specifics: catalogue only, plus the key-list tests.
+    - Add to `apps/trade-checker/i18n/en.json` and `bn.json`: `trade.chart.sell-target` "Sell at target {price}" / "টার্গেটে বিক্রির দাম {price}"; `trade.chart.sell-stop` "Sell at stop {price}" / "স্টপে বিক্রির দাম {price}"; `trade.chart.profit` "Profit after costs {amount}" / "খরচের পরে লাভ {amount}"; `trade.chart.loss` "Loss after costs {amount}" / "খরচের পরে ক্ষতি {amount}"; `trade.chart.with-r` "{result} ({r}R)" / "{result} ({r}R)". Bengali entries are Needs_Review_Entries, edited with the editor tool.
+    - Do not remove the old keys yet: task 18.4 removes them once the component stops using them.
+    - Existing tests that change: none expected. If a key-count or key-list test fails, report it first (G5).
+    - Close: tests of the changed files green, typecheck clean.
+    - _Requirements: 197.2, 197.3, 197.4_
+
+  - [x] 18.3 Item R: fit helper and two-line layout input
+    - House rules G1 to G7 apply. Specifics: `apps/trade-checker/ui/price-chart-layout.ts` (pure, no React, no rounding) and a new test.
+    - Add `fitFor(text)` returning `"normal"`, `"small"`, `"smaller"` or `"squeeze"` from `estimateWidth(text)` against `MAX_LABEL_WIDTH` (normal when the estimate is at most 248; small when at most 248 x 14 / 12; smaller when at most 248 x 14 / 10; else squeeze). No other function in the file changes, and `splitLabel` stays.
+    - New test with the hand-worked comment: "Sell at target ₹104.00" is 22 characters, 22 x 7.5 = 165, normal; "Profit after costs ₹2,994,000.00 (2.10R)" is 40 characters, 300, above 248 and above 248 x 14 / 12 = 289.3, within 248 x 14 / 10 = 347.2, so smaller; a 50-character line is 375, squeeze.
+    - Existing tests that change: none.
+    - Close: tests of the changed files green, typecheck clean.
+    - _Requirements: 197.6, 197.10_
+
+  - [x] 18.4 Item R: build the two-line target and stop labels, with the loss colour
+    - House rules G1 to G7 apply. Specifics: `price-chart.tsx`, `trade-checker.css`, both i18n files (old keys removed), and tests.
+    - Before editing, read `ui-price-chart.test.tsx`, `ui-price-chart-layout.test.ts`, `ui-group11-bengali-keys.test.ts`, `tests/physics/label-fit.test.ts`, `ui-css.test.ts` and the theme contrast test, and search `tests/` for the three old keys and the old label text.
+    - In `price-chart.tsx`: the target label is [line 1 from `trade.chart.sell-target`, line 2], the stop label is [line 1 from `trade.chart.sell-stop`, line 2]. Line 2 is `trade.chart.profit` when `splitSign(fmt(result)).sign` is empty, else `trade.chart.loss`, with `{amount}` = currency symbol + digits (no sign). The target line 2 goes through `trade.chart.with-r` with `{r}` when the stop is not too tight. Pass `lines: 2` for the target and the stop to `layoutChart`. Do not call `splitLabel` for them. Each line gets the class from `fitFor` (`trade-chart-fit-small` or `trade-chart-fit-smaller`, nothing for normal) and, for squeeze, the smaller class plus `textLength` 248 and `lengthAdjust="spacingAndGlyphs"`. Line 2 gets `trade-chart-result-loss` or `trade-chart-result-profit`.
+    - In `trade-checker.css`: `--hh-chart-loss: #ff4d4d;` on `.trade-chart-panel` beside `--hh-chart-breakeven`; `.trade-chart-result-loss { fill: var(--hh-chart-loss); }`; `.trade-chart-result-profit { fill: var(--hh-color-correct); }`; `.trade-chart-fit-small { font-size: 12px; }` and `.trade-chart-fit-smaller { font-size: 10px; }`.
+    - Remove `trade.chart.target`, `trade.chart.target-no-r` and `trade.chart.stop` from both Catalogues (Bengali with the editor tool) and report where each was used. The hidden behaviour, the accessible name, the "Price levels as a list" button and the Price_List stay.
+    - Existing tests that change, each reported before and after: the three listed above (key lists and the target and stop label text); `label-fit.test.ts` only if it reads a Trade chart key.
+    - New tests: both languages, target and stop two lines; Profit and Loss words by the sign; no "+" or "−" in line 2; " ({r}R)" present and absent (stop too tight); red class on a loss line, green on a profit line; `--hh-chart-loss: #ff4d4d` in the CSS text; no "·" in any label; a large amount and Bengali at 360px choose the fit class and keep every label x-range inside 112 to 360; the hidden case; no label block overlaps another or a line, using `layoutChart` for a close pair of prices.
+    - Close: tests of the changed files green, typecheck clean.
+    - _Requirements: 197.1-197.10_
+
+  - [x] 18.5 Item S: verdict lines without the final full stop (English)
+    - House rules G1 to G7 apply. Specifics: `apps/trade-checker/i18n/en.json` only, plus the tests that spell the text.
+    - `trade.verdict.fired` becomes "Warnings fired: {fired}" and `trade.verdict.passed` becomes "Checks passed: {passed}". `trade.verdict.line` stays unchanged; report that no component uses it.
+    - Existing tests that change, each reported before and after: `ui-verdict-two-lines.test.tsx`, `ui-verdict.test.tsx`, `ui-warnings.test.tsx`, `ui-group11-a11y-order.test.tsx`, only in the text assertion (before: ends with "."; after: ends with the number).
+    - Close: tests of the changed files green, typecheck clean.
+    - _Requirements: 198.1-198.4_
+
+  - [x] 18.6 Item S: verdict lines without the final "।" (Bengali)
+    - House rules G1 to G7 apply. Specifics: `apps/trade-checker/i18n/bn.json`, with the editor tool only.
+    - `trade.verdict.fired` becomes "সতর্কতা এসেছে: {fired}" and `trade.verdict.passed` becomes "পরীক্ষা পাস করেছে: {passed}". Both stay Needs_Review_Entries. Add a test that both languages give two block elements, each ending on the number.
+    - Existing tests that change: only a Bengali text assertion that spells the old ending, reported before and after.
+    - Close: tests of the changed files green, typecheck clean.
+    - _Requirements: 198.1, 198.2, 198.4_
+
+  - [x] 18.7 Item T: no "Entered by you." line
+    - House rules G1 to G7 apply. Specifics: `apps/trade-checker/ui/outputs-panel.tsx` and tests.
+    - Render the `trade-shares-source` paragraph only when `position.sharesSource` is not `"override"`. No empty element for an override. The two keys stay in both Catalogues and in `trade-keys.ts`; report that `trade.shares.source-override` is no longer used by a component.
+    - Before editing, search `tests/` for `source-override` and "Entered by you".
+    - Existing tests that change: only those that expect the override line, each reported before and after.
+    - New test: formula case shows the `trade.shares.source-formula` line; override case shows no line and no empty `.trade-shares-source`; both languages.
+    - Close: tests of the changed files green, typecheck clean.
+    - _Requirements: 199.1-199.4_
+
+  - [x] 18.8 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+    - Run the full suite (`npm test`, single run, PowerShell) and the typecheck once. List every existing test changed in group 18 with its assertion before and after, every old key removed and where it was used, and every other older test failure (stop and report, G5). Report the before and after counts of test files and tests against the start of the group (310 files, 3120 tests).
+    - _Requirements: 200.2, 200.4_
+
+- [x] 19. Trade Simulate headline and stone image (Requirements 201 to 204)
+  - Group 19 runs after group 18 and before task 8. Trade checker, Simulate tab only. Items run U, V, then the checkpoint 19.4.
+  - House rules for every group 19 task (J1 to J6). Pass them, in full, to every sub-agent.
+    - J1: No change to engine logic, the hint ladder, the budget rules or fee maths, and no change under `skeleton`, `apps/physics` or `apps/trade-checker/fees`. If an item cannot be done without that, stop and report.
+    - J2: Never edit a Protected_File: `scan.ts`, `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` file or the Vitest config.
+    - J3: All user text goes through the i18n catalogues. English entries are plain strings. New and changed Bengali entries are `{ text, review: "needs-review" }` with the same `{name}` set as the English entry and Western digits. `apps/trade-checker/i18n/bn.json` is edited with the editor tool only, in UTF-8 with no byte-order mark, never with a scripted or regular-expression rewrite. No hard-coded JSX text, no inline `style`, no inline colour, no rounding call in UI code.
+    - J4: Older tests may change only where they pin the old headline, the removed stone art, or the number position. Each change is reported with the assertion before and after. Before editing, read every existing test that reads a changed file, including the generic scans. If any other older test fails, stop and report the test and the assertion; do not change it.
+    - J5: After each task, run the tests of the files that task changed and the typecheck (`npm run typecheck`), and state both results. The full suite runs once, in task 19.4. Commands are PowerShell.
+    - J6: Do not commit, push, check out, reset, clean or stash. Edit files with the editor tool only. No planning or workflow wording in any repository file, comments included, and do not save the text of the request that started this group in any file.
+  - _Requirements: 201.1-201.7, 202.1-202.7, 203.1-203.2, 204.1-204.7_
+
+  - [x] 19.1 Item U: headline keys
+    - House rules J1 to J6 apply. Specifics: catalogue only.
+    - `trade.sim.verdict` becomes "Longest losing streak in a typical run: {streak}" / "সাধারণ রানে সবচেয়ে লম্বা টানা ক্ষতি: {streak}". Add `trade.sim.verdict-trades` "Trades in each run: {trades}" / "প্রতি রানে ট্রেড: {trades}". Bengali entries are Needs_Review_Entries, edited with the editor tool. Report that no other file uses the key.
+    - Close: tests of the changed files green, typecheck clean (the headline test fails until 19.2 and is reported).
+    - _Requirements: 201.1, 201.3_
+
+  - [x] 19.2 Item U: two-span headline
+    - House rules J1 to J6 apply. Specifics: `simulator-panel.tsx`, `trade-checker.css`, `ui-sim-verdict.test.tsx` and a new test.
+    - Keep one `p.trade-sim-verdict` holding `span.trade-sim-verdict-line` and `span.trade-sim-verdict-trades`, both `display: block` with `overflow-wrap: anywhere`. Line 2: `font-size: 1rem`, `font-weight: 400`, muted text colour, in the existing `--hh-*` tokens. Line 1 keeps the heading font, 1.625rem and weight 600.
+    - Existing tests that change: `ui-sim-verdict.test.tsx` (before: "Longest losing streak in a typical run: 0. Trades in each run: 10." and the "1 ... 1." case; after: the two spans). Read `ui-sim-verdict-card-css.test.ts` and `ui-sim-streak-figures.test.tsx` first.
+    - New test: one `p` with two block spans, no final "." or "।" in either language, line 2 CSS (1rem, 400), the hidden case, wrapping rule.
+    - Close: tests of the changed files green, typecheck clean.
+    - _Requirements: 201.1-201.7, 203.1_
+
+  - [x] 19.3 Item V: plain Simulate stone image
+    - House rules J1 to J6 apply. Specifics: `trade-checker.css` and tests.
+    - In `--trade-stone-sprite-sim` remove the glow ellipse, the crack path, the moss path and both RIP groups; keep the gradient, the stone path and outline, the mist ellipse, the soil rect and the viewBox. Update the comment above it. Replace the Simulate stone padding (top 2.25rem, bottom 0.5rem) with equal vertical padding and update the comment. Do not touch `--trade-stone-sprite-card`, `.trade-stone-rip` or any other stone rule.
+    - Existing tests that change, each reported before and after: `ui-sim-stones-art-css.test.ts` and `ui-stone-art-css.test.ts` (the Simulate sprite RIP cases and the lighter-copy loop), `ui-sim-stones-numbered.test.tsx`, `ui-tombstone-fit.test.ts` and `ui-sim-verdict-card-css.test.ts` only where they read the removed art or the padding.
+    - New test: the Simulate sprite has no crack, moss (`#3f6b3a`), glow (`#7ee0b5`) or RIP group and keeps the stone path, outline, soil and viewBox; the card sprite is unchanged; the number is centred (equal vertical padding, flex centring), with the working in a comment.
+    - Close: tests of the changed files green, typecheck clean.
+    - _Requirements: 202.1-202.7_
+
+  - [x] 19.4 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+    - Run the full suite (`npm test`, single run, PowerShell) and the typecheck once. List every existing test changed in group 19 with its assertion before and after, and report the file and test counts against the start of the group (314 files, 3149 tests).
+    - _Requirements: 204.2, 204.4_
+
 - [ ] 8. Final hand check of the running apps (for the user)
   - This is for the user, not a coding agent, and it stays last. The user runs both apps and checks, at 360px, 768px and a laptop width, in English and Bengali: no scenery covers text or a control, bats do not block clicks, circuit labels stay readable, the lantern shows three levels, tabs and the language toggle keep keyboard focus, reduced motion stops the bats, fog and flames, and no empty box shows on the Practise screen. Also check that the mute button works.
   - Changed in group 13 (Requirement 155.7, 161.5): on the Trade Simulate tab, at 1440px, 400px and 360px, in English and in Bengali, check that the histogram and the account chart sit side by side where the Card is at least 49rem wide and stack below that, that chart and histogram text looks between 9.6px and 14px, that no label is clipped or overlaps, that the Drop tiles, the Risk per trade row and the zero-account sentence read correctly, and that learning mode hides every account figure.
@@ -2118,6 +2231,8 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
   - Changed in group 15 (Requirement 172.5): on the Physics Practise screen, in English and in Bengali, check that at a laptop width the circuit is larger and centred in the Stage with the caption at the top and the status chip below and no faint inner rectangle; that at 360px the page does not scroll sideways; that the earlier hints show as small quiet boxes below the current hint; that the progress steps look like joined pills; that a wrong try gives the answer box a red border which is gone when the step is right or the next step starts; and that the ideal-battery note is one small muted line with no bullet and no orange bar.
   - Changed in group 15, task 15.2 (Requirement 175.5): at 1536x730, after one wrong answer on Physics Practise, check that the circuit and the status chip stay on the screen and do not move when the hint appears; and at 360px, in English and in Bengali, check that every circuit label is readable and that no two labels overlap.
   - Changed in group 17 (Requirement 195.4; the finish box flow and the omitted check sentences below follow Requirements 181 and 192): at 360px, 768px and a laptop width, in English and in Bengali, check: no hidden value overlaps another (A) and the "Hidden" note shows once per tab; a bat never covers text or a control and shows only over empty background, in both apps (B); on the last Learn step, with every step resolved, no Start or Leave button shows and the Continue button stays; after Continue the finish box replaces the Completed screen with the final answers (revealed steps included) and one "Practise again" button (C); the Check win rate and the Simulate win rate change independently (D); the profit and break-even questions show their givens, money shows the symbol first and the unit box starts on it, and the shares question has no unit box (E, F); the Bengali words for profit, the 1R name and the share tile read right (G, H, I); the verdict shows two lines (J); the assumptions list shows labelled lines and the related-page label on the three rates (K); the price list shows prices and the working of each result (L); the common-mistake box has the red look (M); the Checks panel has two columns and a sentence for each check, and in Learn mode a check sentence is left out when any number in it is hidden while the verdict headline and stones show the word "Hidden" (N); the Simulate tombstones are larger, upright and numbered with the caption (O); the Charge_Card shows the bar, both cards, the largest charge and the rounding note (P).
+  - Changed in group 18 (Requirement 200.7): on the Trade checker at 360px, in English and in Bengali, check: each rate in the assumptions list is a two-column table with a border and a line between rows, and a long link wraps inside the right column (Q); the price ladder target and stop labels are two lines with no "·", a loss line is red and a profit line is green, and no label overlaps or is cut off with a large account size or in Bengali (R); the two verdict lines end on the number with no full stop (S); with a share count typed in, no "Entered by you." line shows under the outputs, and with the formula the "Calculated from your risk limit" line shows (T).
+  - Changed in group 19 (Requirement 204.7): on the Trade Simulate tab at 360px and a laptop width, in English and in Bengali, check: the headline is two lines with no final full stop, line 2 smaller and not bold (U); the numbered stones are plain grey with no side cracks, moss, glow or RIP, and each number sits at the middle of its stone (V); nothing is clipped and the page does not scroll sideways (Requirement 203).
   - _Requirements: 14.7, 155.7, 161.5, 165.5, 172.5, 175.5, 195.4_
 
 ## Notes
@@ -2356,7 +2471,19 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     { "id": 200, "tasks": ["17.34"] },
     { "id": 201, "tasks": ["17.35"] },
     { "id": 202, "tasks": ["17.36"] },
-    { "id": 203, "tasks": ["8"] }
+    { "id": 203, "tasks": ["18.1"] },
+    { "id": 204, "tasks": ["18.2"] },
+    { "id": 205, "tasks": ["18.3"] },
+    { "id": 206, "tasks": ["18.4"] },
+    { "id": 207, "tasks": ["18.5"] },
+    { "id": 208, "tasks": ["18.6"] },
+    { "id": 209, "tasks": ["18.7"] },
+    { "id": 210, "tasks": ["18.8"] },
+    { "id": 211, "tasks": ["19.1"] },
+    { "id": 212, "tasks": ["19.2"] },
+    { "id": 213, "tasks": ["19.3"] },
+    { "id": 214, "tasks": ["19.4"] },
+    { "id": 215, "tasks": ["8"] }
   ]
 }
 ```

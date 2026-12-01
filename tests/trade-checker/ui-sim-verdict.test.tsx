@@ -44,7 +44,7 @@ describe("Simulate verdict and tombstones", () => {
   it("draws no stone for a streak of 0", () => {
     // 100% wins, 10 trades: no loss in any run, median 0.
     draw("100", 10);
-    expect(verdict()).toBe("Longest losing streak in a typical run: 0. Trades in each run: 10.");
+    expect(verdict()).toBe("Longest losing streak in a typical run: 0 Trades in each run: 10");
     expect(stones()).toBe(0);
     expect(more()).toBeNull();
   });
@@ -52,7 +52,7 @@ describe("Simulate verdict and tombstones", () => {
   it("draws one stone for a streak of 1 and the wording reads right", () => {
     // 0% wins, 1 trade: the one trade loses, median 1.
     draw("0", 1);
-    expect(verdict()).toBe("Longest losing streak in a typical run: 1. Trades in each run: 1.");
+    expect(verdict()).toBe("Longest losing streak in a typical run: 1 Trades in each run: 1");
     expect(stones()).toBe(1);
     expect(more()).toBeNull();
   });
@@ -68,7 +68,7 @@ describe("Simulate verdict and tombstones", () => {
   it("draws 20 stones and '+1 more' for a streak of 21, and the verdict states 21", () => {
     // 0% wins, 21 trades: median 21; drawn min(21, 20) = 20; more 21 - 20 = 1.
     draw("0", 21);
-    expect(verdict()).toContain(": 21.");
+    expect(verdict()).toContain(": 21 ");
     expect(stones()).toBe(20);
     expect(more()).toBe("+1 more");
   });

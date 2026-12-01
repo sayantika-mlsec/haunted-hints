@@ -82,7 +82,7 @@ describe("Verdict_Card markup (Requirement 136)", () => {
     expect(el.querySelector(".trade-tombstone-mark")).toBeNull();
     expect(el.querySelector(".trade-verdict-headline")).toBeNull();
     expect(el.querySelector(".trade-verdict-body")).toBeNull();
-    expect(el.querySelector(".trade-verdict")?.textContent).toBe("Warnings fired: 0. Checks passed: 5.");
+    expect(el.querySelector(".trade-verdict")?.textContent).toBe("Warnings fired: 0 Checks passed: 5");
     expect(document.querySelector("ul.trade-tombstones")).toBeNull();
     expect(stoneCount()).toBe(0);
   });
@@ -92,13 +92,13 @@ describe("Verdict_Card markup (Requirement 136)", () => {
     expect(card().classList.contains("trade-tombstone")).toBe(true);
     expect(document.querySelector("ul.trade-tombstones")).toBeNull();
     expect(stoneCount()).toBe(1);
-    expect(document.querySelector(".trade-verdict")?.textContent).toBe("Warnings fired: 1. Checks passed: 4.");
+    expect(document.querySelector(".trade-verdict")?.textContent).toBe("Warnings fired: 1 Checks passed: 4");
   });
 
   it("keeps the existing verdict and shows no R figure while the stop is too tight", () => {
     // Reward and costs-vs-risk are R figures, so they are not shown. Three warnings stay: fired 1 (size), passed 3 - 1 = 2.
     renderBoth(make(["reward-multiple", "cost-of-risk", "size-of-account"]), true);
-    expect(document.querySelector(".trade-verdict")?.textContent).toBe("Warnings fired: 1. Checks passed: 2.");
+    expect(document.querySelector(".trade-verdict")?.textContent).toBe("Warnings fired: 1 Checks passed: 2");
     expect(document.querySelector(".trade-verdict-headline")?.textContent).toContain("60.00");
     expect(card().textContent).not.toContain("0.62");
     expect(card().textContent).not.toContain("37.42");

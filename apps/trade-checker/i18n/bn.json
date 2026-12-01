@@ -552,11 +552,11 @@
     "review": "needs-review"
   },
   "trade.verdict.fired": {
-    "text": "সতর্কতা এসেছে: {fired}।",
+    "text": "সতর্কতা এসেছে: {fired}",
     "review": "needs-review"
   },
   "trade.verdict.passed": {
-    "text": "পরীক্ষা পাস করেছে: {passed}।",
+    "text": "পরীক্ষা পাস করেছে: {passed}",
     "review": "needs-review"
   },
   "trade.verdict.main": {
@@ -663,14 +663,6 @@
     "text": "দামের স্তর: টার্গেট {target}, ক্রয়মূল্য {buy}, স্টপ {stop}",
     "review": "needs-review"
   },
-  "trade.chart.target": {
-    "text": "টার্গেট {price} · খরচের পরে {profit} ({r}R)",
-    "review": "needs-review"
-  },
-  "trade.chart.target-no-r": {
-    "text": "টার্গেট {price} · খরচের পরে {profit}",
-    "review": "needs-review"
-  },
   "trade.chart.breakeven": {
     "text": "ব্রেক-ইভেন {price}",
     "review": "needs-review"
@@ -679,8 +671,24 @@
     "text": "ক্রয়মূল্য {price}",
     "review": "needs-review"
   },
-  "trade.chart.stop": {
-    "text": "স্টপ {price} · খরচের পরে {loss}",
+  "trade.chart.sell-target": {
+    "text": "টার্গেটে বিক্রির দাম {price}",
+    "review": "needs-review"
+  },
+  "trade.chart.sell-stop": {
+    "text": "স্টপে বিক্রির দাম {price}",
+    "review": "needs-review"
+  },
+  "trade.chart.profit": {
+    "text": "খরচের পরে লাভ {amount}",
+    "review": "needs-review"
+  },
+  "trade.chart.loss": {
+    "text": "খরচের পরে ক্ষতি {amount}",
+    "review": "needs-review"
+  },
+  "trade.chart.with-r": {
+    "text": "{result} ({r}R)",
     "review": "needs-review"
   },
   "trade.chart.list-button": {
@@ -1240,7 +1248,11 @@
     "review": "needs-review"
   },
   "trade.sim.verdict": {
-    "text": "সাধারণ রানে সবচেয়ে লম্বা টানা ক্ষতি: {streak}। প্রতি রানে ট্রেড: {trades}।",
+    "text": "সাধারণ রানে সবচেয়ে লম্বা টানা ক্ষতি: {streak}",
+    "review": "needs-review"
+  },
+  "trade.sim.verdict-trades": {
+    "text": "প্রতি রানে ট্রেড: {trades}",
     "review": "needs-review"
   },
   "trade.sim.stones-more": {

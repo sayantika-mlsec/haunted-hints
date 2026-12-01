@@ -15,6 +15,7 @@ export interface OutputsPanelProps {
 
 const R_MULTIPLE_KEY = "trade.output.r-multiple";
 const STOP_TOO_TIGHT_KEY = "trade.output.stop-too-tight";
+const SHARES_FORMULA_KEY = "trade.shares.source-formula";
 interface Row {
   readonly key: string;
   readonly value: number;
@@ -36,7 +37,6 @@ export function OutputsPanel({ position, currencySymbol, fmt, stopTooTight = fal
     { key: R_MULTIPLE_KEY, value: position.rMultiple, decimals: 2, money: false },
   ];
   const visibleRows = stopTooTight ? rows.filter((row) => row.key !== R_MULTIPLE_KEY) : rows;
-  const sourceKey = position.sharesSource === "override" ? "trade.shares.source-override" : "trade.shares.source-formula";
   return (
     <div className="trade-output-list">
       <dl>
@@ -56,7 +56,7 @@ export function OutputsPanel({ position, currencySymbol, fmt, stopTooTight = fal
         })}
       </dl>
       {stopTooTight ? <p className="trade-stop-too-tight">{t(STOP_TOO_TIGHT_KEY)}</p> : null}
-      <p className="trade-shares-source">{t(sourceKey)}</p>
+      {position.sharesSource === "override" ? null : <p className="trade-shares-source">{t(SHARES_FORMULA_KEY)}</p>}
     </div>
   );
 }

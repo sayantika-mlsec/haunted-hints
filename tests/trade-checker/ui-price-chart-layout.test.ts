@@ -156,16 +156,17 @@ describe("splitLabel", () => {
   // Every chart label key, in English and in Bengali (needs-review), filled with the figures of the mockup example.
   const values = {
     price: "₹276.76",
-    profit: "+₹223.98",
-    loss: "\u2212₹97.46",
-    r: "2.79",
+    amount: "₹223.98",
   };
+  // The target and stop labels are always two lines now and are fitted by fitFor (ui-price-chart-fit.test.ts), so this
+  // test keeps the keys that still go through splitLabel and the line keys at their normal size.
   const LABEL_KEYS = [
-    "trade.chart.target",
-    "trade.chart.target-no-r",
+    "trade.chart.sell-target",
+    "trade.chart.sell-stop",
+    "trade.chart.profit",
+    "trade.chart.loss",
     "trade.chart.breakeven",
     "trade.chart.buy",
-    "trade.chart.stop",
   ];
   it("leaves no line estimated above 248 for each chart label key in English and Bengali", () => {
     for (const language of ["en", "bn"] as const) {
