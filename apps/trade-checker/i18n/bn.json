@@ -675,8 +675,20 @@
     "text": "দামের ক্ষতি ({buy}−{stop})×{shares} = {gross}; খরচ যোগ {gross}+{costs} = {net}",
     "review": "needs-review"
   },
-  "trade.ladder.working-break-even": {
-    "text": "বিক্রির টাকা {shares}×{price} = {sale}; বিক্রির চার্জ বাদ {sale}−{charges} = {left}; ঢাকতে হবে: ক্রয়মূল্য {buy-value} + ক্রয়ের চার্জ {buy-charges} = {cover}",
+  "trade.ladder.working-break-even.sale": {
+    "text": "বিক্রি করে পাবেন: {working}",
+    "review": "needs-review"
+  },
+  "trade.ladder.working-break-even.left": {
+    "text": "বিক্রির চার্জ কাটার পরে হাতে থাকবে: {working}",
+    "review": "needs-review"
+  },
+  "trade.ladder.working-break-even.spent": {
+    "text": "কিনতে মোট খরচ (দাম + চার্জ): {working}",
+    "review": "needs-review"
+  },
+  "trade.ladder.working-break-even.closing": {
+    "text": "{price} হলো সবচেয়ে কম বিক্রির দাম, যাতে খরচ করা পুরো টাকা ফেরত আসে",
     "review": "needs-review"
   },
   "trade.ladder.rounding-note": {

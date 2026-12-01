@@ -2168,3 +2168,11 @@
 .trade-finish-unit {
   color: var(--hh-color-muted-text);
 }
+
+.trade-ladder-steps {
+  margin: calc(var(--hh-space-unit) / 2) 0 0;
+  padding-inline-start: 1.25rem;
+}
+.trade-ladder-steps > .trade-ladder-working {
+  margin-block-start: calc(var(--hh-space-unit) / 2);
+}

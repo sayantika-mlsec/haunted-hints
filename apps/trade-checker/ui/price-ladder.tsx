@@ -96,6 +96,11 @@ export function PriceLadder({
   }
   rungs.sort((a, b) => b.price - a.price);
   const money = (value: number): string => fmt(value, DECIMALS);
+  // The currency symbol goes first in the working lines; a hidden value stays the label alone.
+  const symbolFirst = (value: number): string => {
+    const text = money(value);
+    return isHiddenAnswer(text, t) ? text : currencySymbol + text;
+  };
   const anyHidden = (values: Readonly<Record<string, string>>): boolean => Object.values(values).some((v) => isHiddenAnswer(v, t));
 
   const resultRung = (id: string, labelKey: string, value: number): ReactNode => (
@@ -114,21 +119,21 @@ export function PriceLadder({
     const shares = fmt(working.shares, 0);
     // Price profit at the target, then the costs taken off.
     const profit = {
-      target: money(target),
-      buy: money(buyPrice),
+      target: symbolFirst(target),
+      buy: symbolFirst(buyPrice),
       shares,
-      gross: money(working.grossTargetProfit),
-      costs: money(working.costAtTarget),
-      net: money(position.netTargetProfit),
+      gross: symbolFirst(working.grossTargetProfit),
+      costs: symbolFirst(working.costAtTarget),
+      net: symbolFirst(position.netTargetProfit),
     };
     // Price loss at the stop, then the costs added.
     const loss = {
-      buy: money(buyPrice),
-      stop: money(stop),
+      buy: symbolFirst(buyPrice),
+      stop: symbolFirst(stop),
       shares,
-      gross: money(working.priceRisk),
-      costs: money(working.costAtStop),
-      net: money(position.netStopLoss),
+      gross: symbolFirst(working.priceRisk),
+      costs: symbolFirst(working.costAtStop),
+      net: symbolFirst(position.netStopLoss),
     };
     const profitHidden = anyHidden(profit);
     const lossHidden = anyHidden(loss);
@@ -161,18 +166,36 @@ export function PriceLadder({
       const buyValue = working.shares * buyPrice;
       const values = {
         shares,
-        price: money(breakEven.price),
-        sale: money(be.saleMoney),
-        charges: money(be.saleCharges),
-        left: money(be.moneyLeft),
-        "buy-value": money(buyValue),
-        "buy-charges": money(working.buyCharges),
-        cover: money(be.costToCover),
+        price: symbolFirst(breakEven.price),
+        sale: symbolFirst(be.saleMoney),
+        charges: symbolFirst(be.saleCharges),
+        left: symbolFirst(be.moneyLeft),
+        "buy-value": symbolFirst(buyValue),
+        "buy-charges": symbolFirst(working.buyCharges),
+        cover: symbolFirst(be.costToCover),
       };
       const hidden = anyHidden(values);
+      const line = (key: string, expression: string): string => fillTemplate(t(key), { working: expression });
       breakEvenWorking = (
         <>
-          <WorkingLine text={fillTemplate(t("trade.ladder.working-break-even"), values)} hidden={hidden} t={t} />
+          {hidden ? (
+            <WorkingLine text="" hidden t={t} />
+          ) : (
+            <>
+              <ol className="trade-ladder-steps">
+                <li className="trade-ladder-working">
+                  {line("trade.ladder.working-break-even.sale", fillTemplate("{shares} × {price} = {sale}", values))}
+                </li>
+                <li className="trade-ladder-working">
+                  {line("trade.ladder.working-break-even.left", fillTemplate("{sale} − {charges} = {left}", values))}
+                </li>
+                <li className="trade-ladder-working">
+                  {line("trade.ladder.working-break-even.spent", fillTemplate("{buy-value} + {buy-charges} = {cover}", values))}
+                </li>
+              </ol>
+              <WorkingLine text={fillTemplate(t("trade.ladder.working-break-even.closing"), values)} hidden={false} t={t} />
+            </>
+          )}
           {hidden ? null : (
             <>
               <RoundingNote difference={roundingDifference(be.moneyLeft, [be.saleMoney, -be.saleCharges], DECIMALS)} fmt={fmt} t={t} />

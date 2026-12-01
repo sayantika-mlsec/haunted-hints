@@ -97,9 +97,12 @@ describe("price list groups and working", () => {
   it("writes the three workings with the hand-worked numbers", () => {
     draw(a);
     expect(lines()).toEqual([
-      "Price profit (104.00 − 100.00) × 12 = 48.00. Take off costs: 48.00 − 18.06 = 29.94.",
-      "Price loss (100.00 − 96.00) × 12 = 48.00. Add costs: 48.00 + 17.96 = 65.96.",
-      "Sale money 12 × 101.51 = 1218.12. Take off sale charges: 1218.12 − 16.60 = 1201.52. To cover: buy value 1200.00 + buy charges 1.42 = 1201.42.",
+      "Price profit (₹104.00 − ₹100.00) × 12 = ₹48.00. Take off costs: ₹48.00 − ₹18.06 = ₹29.94",
+      "Price loss (₹100.00 − ₹96.00) × 12 = ₹48.00. Add costs: ₹48.00 + ₹17.96 = ₹65.96",
+      "Money from the sale: 12 × ₹101.51 = ₹1218.12",
+      "Left after sale charges: ₹1218.12 − ₹16.60 = ₹1201.52",
+      "Total spent to buy (price + charges): ₹1200.00 + ₹1.42 = ₹1201.42",
+      "₹101.51 is the lowest sale price at which you get back all you spent",
     ]);
   });
   it("shows no rounding note while the shown parts add up", () => {
@@ -135,7 +138,7 @@ describe("price list groups and working", () => {
   });
   it("shows the existing not-found text and no break-even working when no break-even price was found", () => {
     draw({ ...a, breakEven: { status: "not-found" } } as ReturnType<typeof ready>);
-    expect(lines().filter((l) => l.startsWith("Sale money"))).toEqual([]);
+    expect(lines().filter((l) => l.startsWith("Money from the sale"))).toEqual([]);
     expect(lines()).toContain("No break-even price was found up to twice the buy price.");
   });
   it("shows no working while the working numbers are not given", () => {
@@ -146,7 +149,7 @@ describe("price list groups and working", () => {
     // The net profit 29.94 is the answer of its step: the whole profit line becomes the label.
     draw(a, { hidden: ["29.94"] });
     expect(lines()[0]).toBe("Hidden");
-    expect(lines()[1]).toContain("Price loss (100.00 − 96.00) × 12 = 48.00");
+    expect(lines()[1]).toContain("Price loss (₹100.00 − ₹96.00) × 12 = ₹48.00");
     cleanup();
     // The price risk 48.00 is the answer of its step: both lines that use it become the label.
     draw(a, { hidden: ["48.00"] });
@@ -154,15 +157,18 @@ describe("price list groups and working", () => {
     cleanup();
     // The break-even price 101.51 is the answer of its step.
     draw(a, { hidden: ["101.51"] });
-    expect(lines()[2]).toBe("Hidden");
+    expect(lines().slice(2)).toEqual(["Hidden"]);
     expect(document.body.textContent).not.toContain("1218.12");
   });
   it("writes the working in Bengali with Western digits", () => {
     draw(a, { language: "bn" });
     expect(lines()).toEqual([
-      "দামের লাভ (104.00−100.00)×12 = 48.00; খরচ বাদ 48.00−18.06 = 29.94",
-      "দামের ক্ষতি (100.00−96.00)×12 = 48.00; খরচ যোগ 48.00+17.96 = 65.96",
-      "বিক্রির টাকা 12×101.51 = 1218.12; বিক্রির চার্জ বাদ 1218.12−16.60 = 1201.52; ঢাকতে হবে: ক্রয়মূল্য 1200.00 + ক্রয়ের চার্জ 1.42 = 1201.42",
+      "দামের লাভ (₹104.00−₹100.00)×12 = ₹48.00; খরচ বাদ ₹48.00−₹18.06 = ₹29.94",
+      "দামের ক্ষতি (₹100.00−₹96.00)×12 = ₹48.00; খরচ যোগ ₹48.00+₹17.96 = ₹65.96",
+      "বিক্রি করে পাবেন: 12 × ₹101.51 = ₹1218.12",
+      "বিক্রির চার্জ কাটার পরে হাতে থাকবে: ₹1218.12 − ₹16.60 = ₹1201.52",
+      "কিনতে মোট খরচ (দাম + চার্জ): ₹1200.00 + ₹1.42 = ₹1201.42",
+      "₹101.51 হলো সবচেয়ে কম বিক্রির দাম, যাতে খরচ করা পুরো টাকা ফেরত আসে",
     ]);
     expect(document.body.textContent).not.toMatch(/[\u09E6-\u09EF]/);
   });
