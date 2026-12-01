@@ -5,7 +5,7 @@ import type { Catalogue, CatalogueEntry, Catalogues } from "skeleton";
 import { analyseTrade } from "../../apps/trade-checker/src/analyse";
 import { DEFAULT_RISK_PERCENT, DEFAULT_THRESHOLDS } from "../../apps/trade-checker/src/defaults";
 import { buildRunEntries, runValues, type ReadyAnalysis } from "../../apps/trade-checker/src/learn/run-entries";
-import { runKey } from "../../apps/trade-checker/src/learn/keys";
+import { runKey, templateKey } from "../../apps/trade-checker/src/learn/keys";
 import { DEFAULT_SETTINGS } from "../../apps/trade-checker/src/settings";
 import type { Profile } from "../../apps/trade-checker/fees/types";
 
@@ -92,7 +92,29 @@ describe("hint 3 and solution lines in the real catalogues", () => {
     expect(solution).not.toContain(RUPEE);
     expect(textOf(indiaOut.en[runKey("break-even", "hint3")])).toMatch(/\d+\.\d+% of the sale value/);
   });
-  it("leaves the misconception reasons without a symbol", () => {
-    expect(textOf(indiaOut.en[runKey("price-risk", "misc.costs-in-1r.reason")])).not.toContain(RUPEE);
+  it("shows money with the symbol first in the mistake explanations, in both languages and both currencies", () => {
+    // Cost at the stop for 100 shares, India stock, is a money value: the reason names it with the symbol first.
+    const cost = runValues(india, RUPEE)["cost-at-stop"]!;
+    expect(cost.startsWith(RUPEE)).toBe(true);
+    expect(textOf(indiaOut.en[runKey("price-risk", "misc.costs-in-1r.reason")])).toContain(`the stop, ${cost}.`);
+    expect(textOf(indiaOut.bn[runKey("price-risk", "misc.costs-in-1r.reason")])).toContain(cost);
+    // {loss-per-share} opens this reason: 1000.00 - 950.00 = 50.00 for India, 48.00 - 45.00 = 3.00 for US.
+    expect(textOf(indiaOut.en[runKey("price-risk", "misc.one-share-only.reason")])).toMatch(new RegExp(`^${RUPEE}50\\.00 is the loss`));
+    expect(textOf(usOut.en[runKey("price-risk", "misc.one-share-only.reason")])).toMatch(/^\$3\.00 is the loss/);
+    // Share counts in a reason stay plain: "100 shares".
+    expect(textOf(indiaOut.en[runKey("price-risk", "misc.one-share-only.reason")])).toContain("holds 100 shares");
+  });
+  it("removes the final mark of a mistake explanation only when it ends in a number", () => {
+    const templates: Catalogues = {
+      en: { ...TEMPLATES.en, [templateKey("price-risk", "misc.costs-in-1r.reason")]: "The cost was {cost-at-stop}." },
+      bn: { ...TEMPLATES.bn, [templateKey("price-risk", "misc.costs-in-1r.reason")]: "খরচ ছিল {cost-at-stop}।" },
+    };
+    const out = buildRunEntries(india, templates);
+    const cost = runValues(india, RUPEE)["cost-at-stop"]!;
+    expect(textOf(out.en[runKey("price-risk", "misc.costs-in-1r.reason")])).toBe(`The cost was ${cost}`);
+    expect(textOf(out.bn[runKey("price-risk", "misc.costs-in-1r.reason")])).toBe(`খরচ ছিল ${cost}`);
+    // The real reasons end in words, so each keeps its mark.
+    expect(textOf(indiaOut.en[runKey("price-risk", "misc.costs-in-1r.reason")])).toMatch(/\.$/);
+    expect(textOf(indiaOut.bn[runKey("price-risk", "misc.costs-in-1r.reason")])).toMatch(/\u0964$/);
   });
 });

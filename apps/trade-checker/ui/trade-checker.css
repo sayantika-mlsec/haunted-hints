@@ -1296,6 +1296,53 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+/* The groups of the price list: the prices, the result at the target, the loss at the stop and the break-even working.
+   A result line has the same three tracks as a price rung: its text, the currency symbol and the number. */
+.trade-ladder-group {
+  margin-block-start: calc(var(--hh-space-unit) * 1.5);
+}
+.trade-ladder-group-title {
+  margin: 0 0 var(--hh-space-unit);
+  font-size: 0.8125rem;
+  font-weight: bold;
+  color: var(--hh-color-muted-text);
+}
+.trade-ladder-result-rung {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+.trade-ladder-result-rung .trade-currency,
+.trade-ladder-result-rung .trade-number {
+  white-space: nowrap;
+}
+.trade-ladder-result-rung > .trade-ladder-name {
+  grid-column: 1;
+  grid-row: 1;
+}
+.trade-ladder-result-rung > .trade-currency {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: right;
+}
+.trade-ladder-result-rung > .trade-number {
+  grid-column: 3;
+  grid-row: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* A working line wraps between words at every width, with each number on one line. */
+.trade-ladder-working,
+.trade-ladder-note {
+  margin: calc(var(--hh-space-unit) / 2) 0 0;
+  font-size: 0.875rem;
+  color: var(--hh-color-muted-text);
+  overflow-wrap: break-word;
+}
+.trade-ladder-note {
+  font-size: 0.8125rem;
+}
 
 /*
  * Checks panel (Requirement 139): glyph, name, "value / limit".

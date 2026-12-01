@@ -1,8 +1,30 @@
 import type { ReactNode } from "react";
 import type { BreakEvenResult } from "../src/break-even";
+import type { BreakEvenWorking } from "../src/break-even-working";
 import type { PositionResult } from "../src/position";
+import { fillTemplate } from "../src/learn/templates";
+import { LEARN_HIDDEN_KEY } from "../src/learn/keys";
+import { roundingDifference } from "../src/rounding-difference";
 import type { Formatter } from "./display";
+import { HIDDEN_CLASS, isHiddenAnswer } from "./hidden-answer";
 import { Money } from "./tiles";
+
+/** The numbers of the working lines, taken from the existing results. Without it the list shows no working. */
+export interface LadderWorking {
+  readonly shares: number;
+  /** position.grossTargetProfit */
+  readonly grossTargetProfit: number;
+  /** position.atTarget.roundTripTotal */
+  readonly costAtTarget: number;
+  /** position.priceRisk */
+  readonly priceRisk: number;
+  /** position.atStop.roundTripTotal */
+  readonly costAtStop: number;
+  /** position.atTarget.buySideTotal */
+  readonly buyCharges: number;
+  /** The figures behind the break-even price, or null when no break-even price was found. */
+  readonly breakEven: BreakEvenWorking | null;
+}
 
 export interface PriceLadderProps {
   readonly position: PositionResult;
@@ -17,47 +39,183 @@ export interface PriceLadderProps {
   readonly heading?: boolean;
   /** The id of the element that names the list while heading is false. */
   readonly labelledBy?: string;
+  /** Off when absent: the groups show their results and no working. */
+  readonly working?: LadderWorking;
 }
+
+const DECIMALS = 2;
 
 interface Rung {
   readonly id: "target" | "break-even" | "buy" | "stop";
   readonly price: number;
-  /** Key of the result label, and the result; absent for the buy and break-even prices. */
-  readonly resultKey?: string;
-  readonly resultValue?: number;
+}
+
+type Translate = (key: string) => string;
+
+/** A line of working. It shows the hidden label alone when any number in it is a hidden answer. */
+function WorkingLine({ text, hidden, t }: { readonly text: string; readonly hidden: boolean; readonly t: Translate }): ReactNode {
+  return hidden ? (
+    <p className={"trade-ladder-working " + HIDDEN_CLASS}>{t(LEARN_HIDDEN_KEY)}</p>
+  ) : (
+    <p className="trade-ladder-working">{text}</p>
+  );
+}
+
+/** The rounding note: shown where the shown parts do not add up to the shown result. */
+function RoundingNote({ difference, fmt, t }: { readonly difference: number; readonly fmt: Formatter; readonly t: Translate }): ReactNode {
+  if (difference === 0) return null;
+  return <p className="trade-ladder-note">{fillTemplate(t("trade.ladder.rounding-note"), { amount: fmt(difference, DECIMALS) })}</p>;
 }
 
 /**
- * The target, break-even, buy and stop prices from highest to lowest, with the result after costs.
- * Every number comes from the existing result and goes through fmt. A hidden value shows no currency symbol.
+ * The price list: the prices, then the profit or loss after costs at the target, the loss after costs at the stop
+ * and the break-even price. With `working`, each result group has its working. Every number comes from the existing
+ * results and goes through fmt. A hidden value shows no currency symbol, and a working line with a hidden number
+ * shows the hidden label alone.
  */
-export function PriceLadder({ position, breakEven, buyPrice, target, stop, currencySymbol, fmt, t, heading = true, labelledBy }: PriceLadderProps): ReactNode {
+export function PriceLadder({
+  position,
+  breakEven,
+  buyPrice,
+  target,
+  stop,
+  currencySymbol,
+  fmt,
+  t,
+  heading = true,
+  labelledBy,
+  working,
+}: PriceLadderProps): ReactNode {
   const rungs: Rung[] = [
-    { id: "target", price: target, resultKey: "trade.ladder.profit", resultValue: position.netTargetProfit },
+    { id: "target", price: target },
     { id: "buy", price: buyPrice },
-    { id: "stop", price: stop, resultKey: "trade.ladder.loss", resultValue: position.netStopLoss },
+    { id: "stop", price: stop },
   ];
   if (breakEven.status === "found") {
-    // The engine gives no net result at the break-even price, so this rung shows the price only.
     rungs.push({ id: "break-even", price: breakEven.price });
   }
   rungs.sort((a, b) => b.price - a.price);
+  const money = (value: number): string => fmt(value, DECIMALS);
+  const anyHidden = (values: Readonly<Record<string, string>>): boolean => Object.values(values).some((v) => isHiddenAnswer(v, t));
+
+  const resultRung = (id: string, labelKey: string, value: number): ReactNode => (
+    <ol className="trade-ladder-list">
+      <li className={`trade-ladder-result-rung trade-ladder-${id}`}>
+        <span className="trade-ladder-name">{t(labelKey)}</span>{" "}
+        <Money text={money(value)} currencySymbol={currencySymbol} t={t} grouped={false} />
+      </li>
+    </ol>
+  );
+
+  let targetWorking: ReactNode = null;
+  let stopWorking: ReactNode = null;
+  let breakEvenWorking: ReactNode = null;
+  if (working !== undefined) {
+    const shares = fmt(working.shares, 0);
+    // Price profit at the target, then the costs taken off.
+    const profit = {
+      target: money(target),
+      buy: money(buyPrice),
+      shares,
+      gross: money(working.grossTargetProfit),
+      costs: money(working.costAtTarget),
+      net: money(position.netTargetProfit),
+    };
+    // Price loss at the stop, then the costs added.
+    const loss = {
+      buy: money(buyPrice),
+      stop: money(stop),
+      shares,
+      gross: money(working.priceRisk),
+      costs: money(working.costAtStop),
+      net: money(position.netStopLoss),
+    };
+    const profitHidden = anyHidden(profit);
+    const lossHidden = anyHidden(loss);
+    targetWorking = (
+      <>
+        <WorkingLine text={fillTemplate(t("trade.ladder.working-profit"), profit)} hidden={profitHidden} t={t} />
+        {profitHidden ? null : (
+          <RoundingNote
+            difference={roundingDifference(position.netTargetProfit, [working.grossTargetProfit, -working.costAtTarget], DECIMALS)}
+            fmt={fmt}
+            t={t}
+          />
+        )}
+      </>
+    );
+    stopWorking = (
+      <>
+        <WorkingLine text={fillTemplate(t("trade.ladder.working-loss"), loss)} hidden={lossHidden} t={t} />
+        {lossHidden ? null : (
+          <RoundingNote
+            difference={roundingDifference(position.netStopLoss, [working.priceRisk, working.costAtStop], DECIMALS)}
+            fmt={fmt}
+            t={t}
+          />
+        )}
+      </>
+    );
+    if (breakEven.status === "found" && working.breakEven !== null) {
+      const be = working.breakEven;
+      const buyValue = working.shares * buyPrice;
+      const values = {
+        shares,
+        price: money(breakEven.price),
+        sale: money(be.saleMoney),
+        charges: money(be.saleCharges),
+        left: money(be.moneyLeft),
+        "buy-value": money(buyValue),
+        "buy-charges": money(working.buyCharges),
+        cover: money(be.costToCover),
+      };
+      const hidden = anyHidden(values);
+      breakEvenWorking = (
+        <>
+          <WorkingLine text={fillTemplate(t("trade.ladder.working-break-even"), values)} hidden={hidden} t={t} />
+          {hidden ? null : (
+            <>
+              <RoundingNote difference={roundingDifference(be.moneyLeft, [be.saleMoney, -be.saleCharges], DECIMALS)} fmt={fmt} t={t} />
+              <RoundingNote difference={roundingDifference(be.costToCover, [buyValue, working.buyCharges], DECIMALS)} fmt={fmt} t={t} />
+            </>
+          )}
+        </>
+      );
+    }
+  }
+
   return (
     <section className="trade-ladder">
       {heading ? <h2 className="trade-ladder-title">{t("trade.ladder.title")}</h2> : null}
-      <ol className="trade-ladder-list" aria-labelledby={heading ? undefined : labelledBy}>
-        {rungs.map((rung) => (
-          <li key={rung.id} className={`trade-ladder-rung trade-ladder-${rung.id}`}>
-            <span className="trade-ladder-name">{t(`trade.ladder.${rung.id}`)}</span>{" "}
-            <Money text={fmt(rung.price, 2)} currencySymbol={currencySymbol} t={t} grouped={false} />
-            {rung.resultKey === undefined || rung.resultValue === undefined ? null : (
-              <p className="trade-ladder-result">
-                {t(rung.resultKey)} <Money text={fmt(rung.resultValue, 2)} currencySymbol={currencySymbol} t={t} grouped={false} />
-              </p>
-            )}
-          </li>
-        ))}
-      </ol>
+      <div className="trade-ladder-group trade-ladder-group-prices">
+        <h3 className="trade-ladder-group-title">{t("trade.ladder.prices-title")}</h3>
+        <ol className="trade-ladder-list" aria-labelledby={heading ? undefined : labelledBy}>
+          {rungs.map((rung) => (
+            <li key={rung.id} className={`trade-ladder-rung trade-ladder-${rung.id}`}>
+              <span className="trade-ladder-name">{t(`trade.ladder.${rung.id}`)}</span>{" "}
+              <Money text={money(rung.price)} currencySymbol={currencySymbol} t={t} grouped={false} />
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="trade-ladder-group trade-ladder-group-target">
+        {resultRung(
+          "target-result",
+          position.netTargetProfit < 0 ? "trade.ladder.loss-at-target" : "trade.ladder.profit-at-target",
+          position.netTargetProfit,
+        )}
+        {targetWorking}
+      </div>
+      <div className="trade-ladder-group trade-ladder-group-stop">
+        {resultRung("stop-result", "trade.ladder.loss-at-stop", position.netStopLoss)}
+        {stopWorking}
+      </div>
+      {breakEven.status === "not-found" || breakEvenWorking !== null ? (
+        <div className="trade-ladder-group trade-ladder-group-break-even">
+          <h3 className="trade-ladder-group-title">{t("trade.ladder.break-even-working")}</h3>
+          {breakEven.status === "not-found" ? <p className="trade-ladder-working">{t("trade.break-even.not-found")}</p> : breakEvenWorking}
+        </div>
+      ) : null}
     </section>
   );
 }

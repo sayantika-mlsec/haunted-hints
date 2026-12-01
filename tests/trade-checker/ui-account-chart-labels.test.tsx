@@ -92,6 +92,87 @@ describe("placeLabels", () => {
   });
 });
 
+// Ends at zero partway through the run: account 1000, 10 trades. The middle line falls to 0 at trade 8 and stays there.
+// min 0, max 1500, span 1500: y(value) = 150 - value / 1500 x 126. x(trade) = 16 + trade / 10 x 288.
+// Trade 5: middle 600, x 160, y 150 - 50.4 = 99.6. Trade 8: middle 0, x 246.4, y 150. Trade 10: x 304, y 150.
+// The dashed line is at y 150 - 1000 / 1500 x 126 = 66. The zero line is at y 150.
+const ZERO_END: readonly AccountBandPoint[] = [
+  { trade: 0, low: 1000, middle: 1000, high: 1000 },
+  { trade: 5, low: 100, middle: 600, high: 1500 },
+  { trade: 8, low: 0, middle: 0, high: 1200 },
+  { trade: 10, low: 0, middle: 0, high: 1100 },
+];
+
+/** y of the middle line at x, by straight lines between the plotted points. */
+function middleYAt(points: readonly { x: number; middle: number }[], x: number): number {
+  for (let i = 1; i < points.length; i += 1) {
+    const a = points[i - 1]!;
+    const b = points[i]!;
+    if (x >= a.x && x <= b.x) return a.middle + ((b.middle - a.middle) * (x - a.x)) / (b.x - a.x);
+  }
+  return points[points.length - 1]!.middle;
+}
+
+describe("the end label when the middle line ends at zero partway through the run", () => {
+  const layout = layoutAccount(ZERO_END, 1000, 10)!;
+  const enChars = "Typical $1000.00".length;
+  const bnChars = "সাধারণ $1000.00".length;
+  it("has both spots blocked: above crosses the falling line, below is outside the plot", () => {
+    // 16 characters x 6 = 96 wide: x 208 to 304. Above the line end: baseline 150 - 6 = 144, box 133 to 144.
+    // The falling line is at y 150 - ... between (160, 99.6) and (246.4, 150): y(208) = 99.6 + 48 x 50.4 / 86.4 = 127.6
+    // and y(217.3) = 133, so it crosses the box. Below: baseline 150 + 6 + 11 = 167, outside the plot (150).
+    expect(middleYAt(layout.points, 208)).toBeCloseTo(127.6, 6);
+    const spots = placeLabels(layout, 14, enChars);
+    expect(spots.middle.y).not.toBe(144);
+    expect(spots.middle.y).not.toBe(167);
+  });
+  it("moves up until the box clears the line: baseline 127 for the English length", () => {
+    // The box must end above the line where it enters the box width, y 127.6 at x 208, so the first free baseline is 127.
+    const spots = placeLabels(layout, 14, enChars);
+    expect(spots.middle).toEqual({ y: 127, left: 208, right: 304, top: 116, bottom: 127 });
+  });
+  it("moves higher for the longer Bengali length, still ending at the right edge", () => {
+    // 15 characters x 6 = 90 wide: x 214 to 304. y(214) = 99.6 + 54 x 50.4 / 86.4 = 131.1, so the first free baseline is 131.
+    const spots = placeLabels(layout, 14, bnChars);
+    expect(bnChars).toBe(15);
+    expect(spots.middle).toEqual({ y: 131, left: 214, right: 304, top: 120, bottom: 131 });
+    // A 20 character label is x 184 to 304. y(184) = 99.6 + 24 x 50.4 / 86.4 = 113.6, so the first free baseline is 113.
+    expect(placeLabels(layout, 14, 20).middle.y).toBe(113);
+  });
+  it("stays clear of both lines, the zero line and the other labels, and inside the plot", () => {
+    for (const chars of [enChars, bnChars, 20]) {
+      const spots = placeLabels(layout, 14, chars, 5);
+      const box = spots.middle;
+      expect(box.bottom).toBeLessThan(150);
+      expect(box.top).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBe(304);
+      // The dashed line (y 66) and the zero line (y 150) are not inside the box.
+      expect(layout.startY < box.top || layout.startY > box.bottom).toBe(true);
+      // Along the box width the middle line stays below the box (a larger y).
+      for (let x = box.left; x <= box.right; x += 1) {
+        expect(middleYAt(layout.points, x)).toBeGreaterThan(box.bottom);
+      }
+      // The start label ends before the typical label starts or sits on another row.
+      const other = spots.start;
+      expect(box.left > other.right || box.bottom < other.top || box.top > other.bottom).toBe(true);
+    }
+  });
+  it("draws the label at that spot, right aligned, in both languages", () => {
+    draw(ZERO_END);
+    // "Typical $0.00" is 13 characters x 6 = 78 wide: x 226 to 304. y(226) = 99.6 + 66 x 50.4 / 86.4 = 138.1, so baseline 138.
+    expect(label("middle")?.textContent).toBe("Typical $0.00");
+    expect(label("middle")?.getAttribute("y")).toBe("138");
+    expect(label("middle")?.getAttribute("x")).toBe("304");
+    expect(label("lowest")?.textContent).toBe("$0.00");
+    cleanup();
+    draw(ZERO_END, "$", "bn");
+    expect(label("middle")?.textContent).toBe("সাধারণ $0.00");
+    // "সাধারণ $0.00" is 12 characters x 6 = 72 wide: x 232 to 304. y(232) = 99.6 + 72 x 50.4 / 86.4 = 141.6, so baseline 141.
+    expect(label("middle")?.getAttribute("y")).toBe("141");
+    expect(label("middle")?.getAttribute("x")).toBe("304");
+  });
+});
+
 describe("account chart labels", () => {
   it("writes 'Start {amount}' and 'Typical {amount}' in English and Bengali", () => {
     draw(FLAT);

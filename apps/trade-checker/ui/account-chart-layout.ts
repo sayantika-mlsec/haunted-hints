@@ -156,7 +156,7 @@ function boxOf(left: number, right: number, baseline: number): Box {
  * startChars and middleChars are the lengths of the two label texts. The start label starts at the left edge and
  * the middle label ends at the right edge.
  */
-export function placeLabels(layout: AccountLayout, startChars: number, middleChars: number): LabelSpots {
+export function placeLabels(layout: AccountLayout, startChars: number, middleChars: number, lowestChars = 0): LabelSpots {
   const points = layout.points;
   const lastMiddle = points[points.length - 1].middle;
   const hitsMiddleLine = (box: Box): boolean => {
@@ -166,23 +166,50 @@ export function placeLabels(layout: AccountLayout, startChars: number, middleCha
     return points.length === 1 && segmentHitsBox(SIDE, points[0].middle, WIDTH - SIDE, points[0].middle, box);
   };
   const hitsStartLine = (box: Box): boolean => layout.startY >= box.top && layout.startY <= box.bottom;
+  // A lowest value of zero is drawn as a thin line along the bottom of the plot.
+  const hitsZeroLine = (box: Box): boolean => layout.min === 0 && BOTTOM >= box.top && BOTTOM <= box.bottom;
   const inside = (box: Box): boolean => box.top >= 0 && box.bottom <= BOTTOM;
-  const choose = (left: number, right: number, anchorY: number, aboveFirst: boolean, avoid: readonly Box[]): LabelSpot => {
+  const isClear = (box: Box, avoid: readonly Box[]): boolean =>
+    inside(box) && !hitsMiddleLine(box) && !hitsStartLine(box) && !hitsZeroLine(box) && !avoid.some((other) => overlaps(box, other));
+  const choose = (
+    left: number,
+    right: number,
+    anchorY: number,
+    aboveFirst: boolean,
+    avoid: readonly Box[],
+    climb: boolean,
+  ): LabelSpot => {
     const above = anchorY - LABEL_GAP;
     const below = anchorY + LABEL_GAP + LABEL_HEIGHT;
     const order = aboveFirst ? [above, below] : [below, above];
     for (const baseline of order) {
       const box = boxOf(left, right, baseline);
-      if (inside(box) && !hitsMiddleLine(box) && !hitsStartLine(box) && !avoid.some((other) => overlaps(box, other))) {
-        return { y: baseline, ...box };
+      if (isClear(box, avoid)) return { y: baseline, ...box };
+    }
+    if (climb) {
+      // Both sides are blocked: move up one unit at a time, the right edge fixed, until the box is clear.
+      // The drawing ends at the top edge, so the climb ends there.
+      for (let baseline = above - 1; baseline - LABEL_HEIGHT >= 0; baseline -= 1) {
+        const box = boxOf(left, right, baseline);
+        if (isClear(box, avoid)) return { y: baseline, ...box };
       }
     }
     return { y: order[0], ...boxOf(left, right, order[0]) };
   };
+  // The label of the lowest value sits under the plot at the left edge. The other labels keep off it.
+  const lowest: Box[] =
+    lowestChars > 0 ? [{ left: SIDE, right: SIDE + lowestChars * LABEL_CHAR_WIDTH, top: LOWEST_LABEL_Y - LABEL_HEIGHT, bottom: LOWEST_LABEL_Y }] : [];
   // The start label goes on the side the middle line does not end on.
-  const start = choose(SIDE, SIDE + startChars * LABEL_CHAR_WIDTH, layout.startY, lastMiddle >= layout.startY, []);
-  // The middle label goes on the side of its line end that faces away from the dashed line.
-  const middle = choose(WIDTH - SIDE - middleChars * LABEL_CHAR_WIDTH, WIDTH - SIDE, lastMiddle, lastMiddle <= layout.startY, [start]);
+  const start = choose(SIDE, SIDE + startChars * LABEL_CHAR_WIDTH, layout.startY, lastMiddle >= layout.startY, lowest, false);
+  // The middle label goes on the side of its line end that faces away from the dashed line. It stays right aligned.
+  const middle = choose(
+    WIDTH - SIDE - middleChars * LABEL_CHAR_WIDTH,
+    WIDTH - SIDE,
+    lastMiddle,
+    lastMiddle <= layout.startY,
+    [start, ...lowest],
+    true,
+  );
   return { start, middle };
 }
 

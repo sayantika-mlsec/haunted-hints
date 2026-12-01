@@ -80,8 +80,8 @@ export function AccountChart({
   const middleText = money(last.middle);
   const startLabel = fillTemplate(t("trade.account.label.start"), { amount: startText });
   const middleLabel = fillTemplate(t("trade.account.label.middle"), { amount: middleText });
-  const spots = placeLabels(layout, startLabel.length, middleLabel.length);
   const lowestText = money(layout.min);
+  const spots = placeLabels(layout, startLabel.length, middleLabel.length, lowestText.length);
   // A lowest value of zero gets a thin line at the bottom of the plot, so the label has something to name.
   const lowestIsZero = layout.min === 0;
   const rightEdge = WIDTH - SIDE;

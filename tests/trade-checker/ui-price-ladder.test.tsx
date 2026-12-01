@@ -22,7 +22,8 @@ const position = { netTargetProfit: 1200, netStopLoss: 420 } as unknown as Posit
 const found = { status: "found", price: 500.5, cents: 50050n } as const;
 
 function names(): string[] {
-  return Array.from(document.querySelectorAll(".trade-ladder-name"), (n) => n.textContent ?? "");
+  // The price rungs only. The result lines have their own class.
+  return Array.from(document.querySelectorAll(".trade-ladder-rung > .trade-ladder-name"), (n) => n.textContent ?? "");
 }
 
 describe("PriceLadder", () => {
@@ -39,8 +40,8 @@ describe("PriceLadder", () => {
     render(<PriceLadder position={position} breakEven={found} buyPrice={500} target={650} stop={480} currencySymbol="$" fmt={fmt} t={t} />);
     const rung = document.querySelector(".trade-ladder-break-even");
     expect(rung?.textContent).toContain("$500.50");
-    expect(rung?.querySelector(".trade-ladder-result")).toBeNull();
-    expect(document.querySelectorAll(".trade-ladder-result")).toHaveLength(2);
+    expect(rung?.querySelector(".trade-ladder-result-rung")).toBeNull();
+    expect(document.querySelectorAll(".trade-ladder-result-rung")).toHaveLength(2);
   });
 
   it("leaves out the break-even rung when none was found", () => {
@@ -55,7 +56,7 @@ describe("PriceLadder", () => {
     const buy = document.querySelector(".trade-ladder-buy")?.textContent ?? "";
     expect(buy).toContain(hidden);
     expect(buy).not.toContain("$");
-    const loss = document.querySelector(".trade-ladder-stop .trade-ladder-result")?.textContent ?? "";
+    const loss = document.querySelector(".trade-ladder-stop-result")?.textContent ?? "";
     expect(loss).toContain(hidden);
     expect(loss).not.toContain("$");
     expect(document.querySelector(".trade-ladder-target")?.textContent).toContain("$650.00");

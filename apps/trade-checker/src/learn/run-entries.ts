@@ -178,14 +178,10 @@ export function buildRunEntries(analysis: ReadyAnalysis, templates: Catalogues):
       }
       if (unavailable) continue;
 
-      // Hint 3 and the solution show money with the symbol first and end without a mark after a number.
-      const shown = part === "hint3" || part === "solution";
-      const enText = shown
-        ? dropMarkAfterNumber(fillTemplate(enTemplate, symbolValues))
-        : fillTemplate(enTemplate, values);
-      const bnText = shown
-        ? dropMarkAfterNumber(fillTemplate(bnTemplate, symbolValues))
-        : fillTemplate(bnTemplate, values);
+      // Hint 3, the solution and the mistake explanations show money with the symbol first
+      // and end without a mark after a number.
+      const enText = dropMarkAfterNumber(fillTemplate(enTemplate, symbolValues));
+      const bnText = dropMarkAfterNumber(fillTemplate(bnTemplate, symbolValues));
       en[runKey(step, part)] = enText;
       bn[runKey(step, part)] = { text: bnText, review: "needs-review" };
     }

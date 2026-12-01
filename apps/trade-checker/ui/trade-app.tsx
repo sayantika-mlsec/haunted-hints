@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AppRoot, LanguageToggle, Shell, useLessonEngine, useTranslate } from "skeleton/react";
 import { startAmbience } from "skeleton/tones";
 import { analyseTrade } from "../src/analyse";
+import { breakEvenWorking } from "../src/break-even-working";
 import { isStopTooTight } from "../src/stop-too-tight";
 import { CURRENCY_KEY } from "../src/currency";
 import { hiddenTexts } from "../src/learn/hiding";
@@ -265,6 +266,27 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                   fmt={fmt}
                   stopTooTight={stopTooTight}
                   t={t}
+                  working={{
+                    shares: analysis.position.shares,
+                    grossTargetProfit: analysis.position.grossTargetProfit,
+                    costAtTarget: analysis.position.atTarget.roundTripTotal,
+                    priceRisk: analysis.position.priceRisk,
+                    costAtStop: analysis.position.atStop.roundTripTotal,
+                    buyCharges: analysis.position.atTarget.buySideTotal,
+                    breakEven:
+                      analysis.breakEven.status === "found"
+                        ? breakEvenWorking(
+                            {
+                              profile: analysis.trade.profile,
+                              settings: analysis.trade.settings,
+                              shares: analysis.position.shares,
+                              buyPrice: analysis.trade.buyPrice,
+                            },
+                            analysis.position.atTarget.buySideTotal,
+                            analysis.breakEven.price,
+                          )
+                        : null,
+                  }}
                 />
                 <ChecksList
                   warnings={analysis.warnings}

@@ -1,4 +1,4 @@
-﻿# Implementation Plan: Interface Redesign
+# Implementation Plan: Interface Redesign
 
 ## Overview
 
@@ -2010,7 +2010,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 189.1-189.8_
 
-  - [ ] 17.23 Item L: break-even sale charges and rounding difference (thin functions)
+  - [x] 17.23 Item L: break-even sale charges and rounding difference (thin functions)
     - House rules H1 to H10 apply. Specifics: thin pure functions in `apps/trade-checker/src` that return numbers only; Engine_Core rules. This is the first task that needs the rounding difference (the rounding note of Requirement 190.7), so it builds it; task 17.32 reuses it.
     - Answered (was a stop-and-ask): thin `src` functions are accepted as "no engine change" only if they reuse existing functions and add no new formula. Still stop and report if a new formula would be needed.
     - Function 1: the sale charges at the break-even price, calling the existing `calculateCosts` at `breakEven.price` and returning numbers only (sale money, sale charges, money left, buy value plus buy charges).
@@ -2020,13 +2020,13 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 190.5, 190.9, 178.7_
 
-  - [ ] 17.24 Item L: price list catalogue keys
+  - [x] 17.24 Item L: price list catalogue keys
     - House rules H1 to H10 apply. Specifics: catalogue only.
     - Add keys for: "Prices (per share)" / "দাম (প্রতি শেয়ার)"; "Target price" / "টার্গেট মূল্য"; "Break-even price" / "ব্রেক-ইভেন মূল্য"; "Buy price" / "ক্রয়মূল্য"; "Stop price" / "স্টপ মূল্য"; "Profit after costs if sold at target" / "টার্গেটে বিক্রি করলে, খরচের পরে লাভ"; "Loss after costs if sold at target"; "Loss after costs if sold at stop" / "স্টপে বিক্রি করলে, খরচের পরে ক্ষতি"; the three working lines (price profit, price loss, break-even) with `{name}` placeholders, for example "Price profit ({target} − {buy}) × {shares} = {gross}. Take off costs: {gross} − {costs} = {net}." / "দামের লাভ ({target}−{buy})×{shares} = {gross}; খরচ বাদ {gross}−{costs} = {net}"; the rounding note "Amounts are rounded, so the parts may differ from the result by {amount}." / "প্রতিটি অঙ্ক আসন্ন মান, তাই অংশগুলো ও ফলের মধ্যে {amount} তফাত হতে পারে।". Check key lists first (H10).
     - Close: full suite green, typecheck clean.
     - _Requirements: 190.2, 190.7_
 
-  - [ ] 17.25 Item L: price list groups and working lines
+  - [x] 17.25 Item L: price list groups and working lines
     - House rules H1 to H10 apply. Specifics: `price-ladder.tsx` and `trade-checker.css`; the Price_Chart SVG and its short labels stay.
     - Groups: prices (target, break-even, buy, stop), profit after costs at target with its working, loss after costs at stop with its working, break-even with its working (sale money, sale charges from 17.23, buy value, buy charges). A negative result at the target uses the loss heading. Rounding note where the shown parts do not add to the result, with the amount from the rounding-difference function built in 17.23 (no rounding in UI code). This task depends on 17.23 and 17.24. Break-even not found: existing "not found" text, no working. Stop too tight: no R figure. Working lines stay hidden until their step is answered (H8). Prices keep the three-track columns of Requirements 73 and 124; working lines wrap with each number on one line.
     - Existing tests that change, each reported before and after, only where the new groups change the markup: `ui-price-ladder.test.tsx`, `ui-price-ladder-columns.test.ts`. The price chart tests stay unchanged.
@@ -2078,7 +2078,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 193.1-193.9_
 
-  - [ ] 17.32 Item P: reuse the rounding difference function
+  - [-] 17.32 Item P: reuse the rounding difference function (dropped, not done: the Charge_Card was removed)
     - House rules H1 to H10 apply. Specifics: depends on 17.23, which builds the rounding-difference function. This task builds no new function; it reuses it for the Charge_Card total and its lines.
     - Answered: thin `src` functions are accepted only if they reuse existing functions with no new formula, and the function is built in the first task that needs it (17.23). Check that the function accepts the buy-side total, the DP charge and the other sell-side lines as signed parts. If it cannot without a new formula, stop and report.
     - Add a test for the Charge_Card use with the hand-worked comment: India stock at 104, buy 1.4248872 shown 1.42, DP 15.34, other sell 1.2946827 shown 1.29, total 18.059569888 shown 18.06; shown parts 18.05; difference 0.01.
@@ -2086,13 +2086,13 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 194.7, 194.8, 178.7_
 
-  - [ ] 17.33 Item P: Charge_Card catalogue keys
+  - [-] 17.33 Item P: Charge_Card catalogue keys (dropped, not done: the Charge_Card was removed)
     - House rules H1 to H10 apply. Specifics: catalogue only.
     - Add: "Largest charge" / "সবচেয়ে বড় চার্জ"; "Zero charges: {names}" / "শূন্য চার্জ: {names}"; "Amounts are rounded, so a total can differ by {amount}." / "প্রতিটি অঙ্ক আসন্ন মান, তাই যোগফলে {amount} তফাত হতে পারে।"; the stacked bar accessible name and its text summary (no hidden figure in the name). Check key lists first (H10).
     - Close: full suite green, typecheck clean.
     - _Requirements: 194.5-194.7, 194.10_
 
-  - [ ] 17.34 Item P: Charge_Card component
+  - [-] 17.34 Item P: Charge_Card component (dropped, not done: the Charge_Card was removed)
     - House rules H1 to H10 apply. Specifics: new `apps/trade-checker/ui/charge-card.tsx` and `trade-checker.css`; reads the existing `side.lines` and totals, no new fee maths.
     - For each exit (target, stop): round-trip total on top, a stacked inline SVG bar (`role="img"`, accessible name, text summary, no inline style or colour, no animation) for buy-side charges, the DP charge (line id `dp-charge`) and the other sell-side charges, then a buy card and a sell card. No DP segment where the market has none (US). Every segment has a text label; a zero segment is not drawn and is named in the zero row. The largest line (by comparing amounts across both cards, ties all highlighted, none when all zero) shows with a text label and a shape or weight change. Zero charges muted, one row by `chargeKey`. Rounding note where totals differ, using the rounding-difference function built in 17.23 and checked in 17.32 (this task depends on 17.32). Amounts through `fmt` and `chargeMoney`; hidden amounts show the Hidden_Spot label. Cards wrap at 360px, each amount on one line.
     - Existing tests that change: none in this task (the wiring task changes them).
@@ -2100,7 +2100,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 194.1-194.10, 194.12, 194.14_
 
-  - [ ] 17.35 Item P: replace the two charge tables with the Charge_Card
+  - [-] 17.35 Item P: replace the two charge tables with the Charge_Card (dropped, not done: the Charge_Card was removed)
     - House rules H1 to H10 apply. Specifics: `trade-app.tsx` and `charges-table.tsx` (kept if the summary still uses it).
     - Show the Charge_Card in the Charges section in place of the two `ChargesTable` tables. The section heading `trade.app.section.charges` and its `id` (target of the summary link) stay.
     - Existing tests that change, each reported before and after (they read the old table): `ui-charges*.test.tsx`, `ui-hidden-no-currency.test.tsx`, `ui-charge-summary.test.tsx` where it reads the table. Fee maths tests stay unchanged.
@@ -2279,6 +2279,23 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
   - [x] 20.9 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Run the full suite (`npm test`, single run, PowerShell) and the typecheck once. List every existing test changed in group 20 with its assertion before and after, and report the file and test counts against the start of the group (316 files, 3160 tests).
     - _Requirements: none added_
+- [ ] 21. Trade checker fixes: end label placement and Learn mistake money
+  - Group 21 runs after group 20 and before task 8. Trade checker only. Both tasks run first, before tasks 17.23 to 17.25, 17.32 to 17.35 and 17.36, and the run does not stop between them. Task 8 is left alone.
+  - House rules for every group 21 task (L1 to L5). Pass them, in full, to every sub-agent.
+    - L1: No change to the engine, the hint ladder, the simulation or fee maths. Never edit a Protected_File: `scan.ts`, `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` file or the Vitest config.
+    - L2: Older tests may change only where the task replaces what they pin. Each change is reported with the assertion before and after. If any other older test fails, stop and report the test and the assertion.
+    - L3: After each task, run the tests of the files it changed and the typecheck (`npm run typecheck`), and state both results. The full suite runs once, at the end of the whole run. Commands are PowerShell.
+    - L4: `apps/trade-checker/i18n/bn.json` is edited with the editor tool only. New and changed Bengali entries are needs-review.
+    - L5: Do not commit, push, check out, reset, clean or stash. Edit files with the editor tool only. No planning or workflow wording in any repository file, comments included.
+  - [x] 21.1 Account chart: the end label never leaves the plot or overlaps
+    - House rules L1 to L5 apply. Specifics: `placeLabels` in `account-chart-layout.ts`, `account-chart.tsx` and tests.
+    - The end label "Typical {amount}" stays right aligned and never goes below the plot. When the spots just above and just below the line end are both blocked, it moves up step by step until it is clear of the middle line, the dashed line, the zero line and the other labels.
+    - New test: the middle line ends at zero partway through the run, with English and Bengali label lengths.
+    - Browser check at 360px and at laptop width, with win rates 40 and 60.
+  - [x] 21.2 Trade Learn: money in the mistake explanations
+    - House rules L1 to L5 apply. Specifics: `apps/trade-checker/src/learn/run-entries.ts` and tests.
+    - Every money value in a mistake explanation shows the currency symbol first, as in hint 3 and the solution lines. A final "." or "।" goes only when the line ends in a number.
+    - Existing tests that change: the test added in group 20 that keeps the reasons without a symbol.
 - [ ] 8. Final hand check of the running apps (for the user)
   - This is for the user, not a coding agent, and it stays last. The user runs both apps and checks, at 360px, 768px and a laptop width, in English and Bengali: no scenery covers text or a control, bats do not block clicks, circuit labels stay readable, the lantern shows three levels, tabs and the language toggle keep keyboard focus, reduced motion stops the bats, fog and flames, and no empty box shows on the Practise screen. Also check that the mute button works.
   - Changed in group 13 (Requirement 155.7, 161.5): on the Trade Simulate tab, at 1440px, 400px and 360px, in English and in Bengali, check that the histogram and the account chart sit side by side where the Card is at least 49rem wide and stack below that, that chart and histogram text looks between 9.6px and 14px, that no label is clipped or overlaps, that the Drop tiles, the Risk per trade row and the zero-account sentence read correctly, and that learning mode hides every account figure.

@@ -9,6 +9,7 @@ import { splitSign } from "./display";
 import type { Formatter } from "./display";
 import { HIDDEN_CLASS, isHiddenAnswer } from "./hidden-answer";
 import { PriceLadder } from "./price-ladder";
+import type { LadderWorking } from "./price-ladder";
 import { CHART_BOTTOM, CHART_SPAN, CHART_TOP, MAX_LABEL_WIDTH, VIEW_HEIGHT, fitFor, layoutChart, splitLabel } from "./price-chart-layout";
 import type { ChartKind } from "./price-chart-layout";
 
@@ -23,6 +24,8 @@ export interface PriceChartProps {
   /** true when the stop is too tight (see isStopTooTight): the target label leaves out the R figure. */
   readonly stopTooTight?: boolean;
   readonly t: (key: string) => string;
+  /** The numbers of the working lines in the list. Absent: the list shows no working. */
+  readonly working?: LadderWorking;
 }
 
 // Drawing numbers of the viewBox "0 0 360 238" (Requirement 138: room above the target line and
@@ -77,6 +80,7 @@ export function PriceChart({
   fmt,
   stopTooTight = false,
   t,
+  working,
 }: PriceChartProps): ReactNode {
   const titleId = useId();
   const listId = useId();
@@ -247,6 +251,7 @@ export function PriceChart({
             t={t}
             heading={false}
             labelledBy={titleId}
+            working={working}
           />
         </DetailsBlock>
       </div>
