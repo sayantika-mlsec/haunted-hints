@@ -141,6 +141,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
 
   - [x] 3.4 Move the existing bats above the content
     - Change `skeleton/theme.css`: the `::after` layer gets a positive stacking value so the bats draw above content, with pointer events off, three bats, 60-second drift and fill opacity at most 0.4 kept. Cobwebs, moon and mist stay behind. Reason: the bats rule is the only place the bats live. Changed in group 9: this one-layer version is superseded. Task 9.28 removes the layer from `theme.css` and renders each bat as its own Shell element above the Content, and task 9.29 gives each bat its own looping path over the whole viewport and its own duration between 15 and 30 seconds, replacing the single 60-second drift. The bats keep flat fills and an opacity of at most 0.4. Changed in group 9: text may fall below 4.5 to 1 only while a moving bat passes over it; no palette value or static contrast rule changes.
+    - Changed in group 17: the bats no longer draw above the content; task 17.4 puts the bats container behind the Header, the Body and the footer (Requirement 180).
     - Tests that must stay green: theme static test and theme contrast test do not read stacking. If either fails, stop and report the assertion.
     - Close: full suite green, typecheck clean.
     - _Requirements: 15.1-15.5, 40.5_
@@ -297,12 +298,14 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Tests that must stay green: the simulator UI test and the simulator form-state test. One test edit is allowed, in `tests/trade-checker/ui-simulator.test.tsx`, test "shows both errors when both inputs are invalid, then the result when they are fixed": the two errors and the later null check are now looked for in the Stage block (`.trade-sim-stage`) instead of `.trade-sim-section`, because the two inputs moved to the Stage. The expected count stays 2. No other assertion changes.
     - Depends on 5.10.
     - Close: full suite green, typecheck clean.
+    - Changed in group 17: the win-rate box on the Simulate tab is its own box with its own value, not the Edge box moved (tasks 17.8 and 17.9).
     - _Requirements: 28.1-28.6_
 
   - [x] 6.2 Verdict line and one tombstone per loss
     - Extend `simulator-panel.tsx`. The verdict states the expected streak (`summarise(list).median`) and the trades per run, then one tombstone per loss in that streak, built on the existing Tombstone. At most 20 tombstones are drawn; above 20 a "+N more" text line shows the rest, and the verdict always states the full number. A streak of 0 draws none. While the streak number is hidden in learning mode, no tombstone and no "more" text. The tombstones are `aria-hidden`. Figures come from the engine. No "half the runs" line. New `trade.*` keys.
     - Depends on 6.1.
     - Close: full suite green, typecheck clean.
+    - Changed in group 17: the stones are about twice the size, upright and numbered, with a caption (task 17.31, Requirement 193).
     - _Requirements: 29.1, 29.2, 29.5, 29.6_
 
   - [x] 6.3 Histogram of the longest losing streak per run
@@ -415,6 +418,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Appearance-only tests that change, each named in the task text with its assertion and reason: `tests/theme-static.test.tsx`, the case "has exactly one @keyframes rule" (the count in `theme.css` becomes zero, because the bat `@keyframes` left it); `tests/theme-static.test.tsx`, the case "has a prefers-reduced-motion block", only if no such block remains in `theme.css` (the block that stops the bats moved to `shell.css`); `tests/theme-contrast.test.ts`, the suite "bat images contrast" with its cases "finds the .hh-root::after rule and its images", "uses no gradient, opacity= or style= in any image", "reads at least one paint from every image", "keeps every opacity at most 0.4 and both text colours at 4.5 to 1 or more", "keeps every bat at least 1.5 to 1 against the page" and "gives the worked bat figures" (they look up the `.hh-root::after` rule, which left `theme.css`, so they read the bat rules in `shell.css`; the assertions and the worked figures stay while the opacity stays 0.4). These theme-contrast and theme-static assertions change only because the bat rule leaves `theme.css`, not because of a new contrast test. The moon image count and moon figures of `theme-contrast.test.ts` changed in task 9.2.
     - Depends on 9.7.
     - Close: full suite green, typecheck clean.
+    - Changed in group 17: the container `z-index` above the Body is replaced by a value below it, and the reduced-motion drop is no longer needed (task 17.4, Requirement 180).
     - _Requirements: 48.1, 48.3, 48.4, 48.6, 48.10, 48.11, 15.1-15.5, 40.5, 47.4, 69.4_
 
   - [x] 9.29 Separately moving bats
@@ -427,6 +431,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Hand check for the user: the bats cross the window without blocking a click, and under reduced motion they stand still behind the panels. The path coverage of the viewport is reasoned from the keyframes and is not observed.
     - Depends on 9.28.
     - Close: full suite green, typecheck clean.
+    - Changed in group 17: the container-above-Body and reduced-motion-below-Body checks of this task change to "below the Body in both modes" (task 17.4); paths and durations stay.
     - _Requirements: 7.1, 7.7, 7.8, 15.1-15.5, 47.2, 47.4-47.6, 48.2, 48.5, 48.6, 48.9, 48.11-48.13_
 
   - [x] 9.36 Flapping bat wings
@@ -775,6 +780,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Test `tests/trade-checker/ui-checks-list-glyph.test.tsx` (the only test that changes) now asserts no narrow-width rule moves the mark, the three tracks, the mark colour variables and no new colour literal in the checks block. Hand-worked: row "Position size / 30.00% / 50.00% / Pass" fills name, value and mark on one line.
     - Depends on 9.46.
     - Close: full suite green, typecheck clean.
+    - Changed in group 17: the row `textContent` pin and the three-track template are replaced by two labelled columns and a sentence for each check (task 17.28, Requirement 192).
     - _Requirements: 74.1-74.11, 60.1, 60.2, 60.6_
 
   - [x] 9.48 Assumptions button width
@@ -797,6 +803,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Hand check for the user: at 360px, in English and in Bengali, no value splits. This is not verifiable without running the app.
     - Depends on 9.48.
     - Close: full suite green, typecheck clean.
+    - Changed in group 17: the no-break rule does not apply to the hidden-answer label, which wraps (tasks 17.1 and 17.2, Requirement 179).
     - _Requirements: 76.1-76.9_
 
   - [x] 9.50 Each charge source named once in the footer
@@ -1213,6 +1220,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Tests changed: none. `ui-tiles.test.tsx` and `ui-values-nowrap-css.test.ts` must pass unchanged.
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
     - Close: full suite green, typecheck clean.
+    - Changed in group 17: the hidden-answer label is not a value and wraps in small text; visible figures keep one line and 1.875rem (tasks 17.1 and 17.2, Requirement 179).
     - _Requirements: 111.1-111.6, 76.2_
 
   - [x] 10.38 Trade Check checks panel
@@ -1251,6 +1259,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Tests changed (Requirement 119.4): `tests/trade-checker/ui-tombstone-fit.test.ts`, the case "sets no min-height of 16rem on .trade-tombstone and keeps the Simulate stone size", the pinned Simulate stone size value, changed to 1.875rem by 2.375rem, because Requirement 115.4 sets that size.
     - Stop rule: no logic, key-coverage or accessible-name test and no Protected_File changes; any other test that would need to change stops the task and is reported.
     - Close: full suite green, typecheck clean.
+    - Changed in group 17: the 1.875rem by 2.375rem stone size is replaced by about twice that size, upright and numbered (task 17.31).
     - _Requirements: 115.1, 115.3-115.7, 29.2_
 
   - [x] 10.44 Closed with no change: Simulate verdict card gradient
@@ -1341,6 +1350,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Stop rule: if any other existing test fails, the task stops, reports the test and the assertion, and does not edit it.
     - Hand check for the user (jsdom has no layout): at 400px, in English and in Bengali, each check name is on its own line and the value and the mark sit together on the line below; at a wide window the row is one line as before.
     - Close: full suite green (`npm test`, single run) and typecheck clean (the root typecheck), both in PowerShell. Then report the files changed and each changed assertion before and after, and stop.
+    - Changed in group 17: the narrow-width checks block is replaced by the two-column layout of task 17.28 (Requirement 192).
     - _Requirements: 125.1-125.7, 74.9, 74.11_
 
   - [x] 10.58 Run-again button fits its text
@@ -1480,6 +1490,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Tests that may change (appearance, markup structure): `ui-verdict-card-css.test.ts`, `ui-verdict-drawing-css.test.ts`, `ui-verdict-card-side-css.test.ts`, and any test that selects `ul.trade-tombstones > li:first-child`, only the selector and value assertions that read the old first-item card, flat `#2b1a10` and grey no-letter drawing. Must stay green: `ui-verdict.test.tsx` and `ui-warnings.test.tsx` text and count assertions, `ui-tombstone-grid.test.ts`, the Requirement 33 tests.
     - Binding rules: do not commit, push, check out, restore, reset, clean or stash; edit files with the editor tool only, never Set-Content, Out-File or redirection; change nothing under `apps/trade-checker/src`, no calculation, no logic test, no key-coverage test, no accessible-name test, no protected file (scan.ts, app-scan.ts, keys.test.ts, rate-literals.test.ts, rounding-scan.test.ts, planning-words.test.ts, any tsconfig, the Vitest config); no CSS order, no -reverse; new text in English and Bengali (Bengali needs-review); if the task needs something not allowed, skip it and say why. Give whoever does the task `design-ref/trade-check.html` and `design-ref/trade-check.png`.
     - Close: full suite green, typecheck clean, report each changed test assertion before and after.
+    - Changed in group 17: the eyebrow becomes two lines from two keys, "Warnings fired" and "Checks passed" (tasks 17.18 and 17.19, Requirement 188).
     - _Requirements: 136.1-136.12, 133.2, 143.4_
 
   - [x] 11.7 Tiles and page rhythm
@@ -1504,6 +1515,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Tests that may change (markup structure, DOM order): the DOM-order and heading-order cases in `ui-example-a11y.test.tsx` (the ladder `h2` is inside the Details block) and any test that expects the ladder list visible without a button press, only where they read the old visible ladder. Must stay green unchanged: `ui-price-ladder.test.tsx` (default `heading`), `ui-price-ladder-columns.test.ts`, trade key tests, the Requirement 33 and 34 tests.
     - Binding rules: do not commit, push, check out, restore, reset, clean or stash; edit files with the editor tool only, never Set-Content, Out-File or redirection; change nothing under `apps/trade-checker/src`, no calculation, no logic test, no key-coverage test, no accessible-name test, no protected file (scan.ts, app-scan.ts, keys.test.ts, rate-literals.test.ts, rounding-scan.test.ts, planning-words.test.ts, any tsconfig, the Vitest config); no CSS order, no -reverse; new text in English and Bengali (Bengali needs-review); if the task needs something not allowed, skip it and say why. Give whoever does the task `design-ref/trade-check.html` and `design-ref/trade-check.png`.
     - Close: full suite green, typecheck clean, report each changed test assertion before and after.
+    - Changed in group 17: the price list behind the Details button gains price groups and the working of each result (task 17.25, Requirement 190); the chart labels stay.
     - _Requirements: 138.1-138.4, 138.7-138.10, 138.13-138.15, 138.17, 138.18, 144.1-144.6_
 
   - [x] 11.10 Checks panel beside the chart
@@ -1512,6 +1524,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Tests that may change (appearance, markup structure): `ui-checks-list-glyph.test.tsx` (three-track template and mark rules), `ui-checks-narrow-css.test.ts` (rewritten to assert the narrow block is gone), `ui-footer-no-push-css.test.ts` (the exact sorted list of `max-width: 40rem` selectors loses the four checks selectors), visible Pass and Fail text assertions. Must stay green unchanged: `ui-checks-list.test.tsx` `textContent` and class-string assertions, `ui-price-ladder-columns.test.ts`, `ui-price-ladder.test.tsx`.
     - Binding rules: do not commit, push, check out, restore, reset, clean or stash; edit files with the editor tool only, never Set-Content, Out-File or redirection; change nothing under `apps/trade-checker/src`, no calculation, no logic test, no key-coverage test, no accessible-name test, no protected file (scan.ts, app-scan.ts, keys.test.ts, rate-literals.test.ts, rounding-scan.test.ts, planning-words.test.ts, any tsconfig, the Vitest config); no CSS order, no -reverse; new text in English and Bengali (Bengali needs-review); if the task needs something not allowed, skip it and say why. Give whoever does the task `design-ref/trade-check.html` and `design-ref/trade-check.png`.
     - Close: full suite green, typecheck clean, report each changed test assertion before and after.
+    - Changed in group 17: the "value / limit" text, its `textContent` pin and the three-column rows change to two labelled columns with a sentence (task 17.28, Requirement 192).
     - _Requirements: 139.1-139.11, 74.6, 143.2_
 
   - [x] 11.11 Warning stones below the chart and checks
@@ -1528,6 +1541,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Tests that may change (appearance): `ui-tombstone-fit.test.ts` case "keeps the Simulate stone size" only if it reads the old dagger or colour. Must stay green unchanged: `ui-sim-verdict.test.tsx`, `ui-simulator.test.tsx`, `ui-sim-streak-figures.test.tsx`.
     - Binding rules: do not commit, push, check out, restore, reset, clean or stash; edit files with the editor tool only, never Set-Content, Out-File or redirection; change nothing under `apps/trade-checker/src`, no calculation, no logic test, no key-coverage test, no accessible-name test, no protected file (scan.ts, app-scan.ts, keys.test.ts, rate-literals.test.ts, rounding-scan.test.ts, planning-words.test.ts, any tsconfig, the Vitest config); no CSS order, no -reverse; new text in English and Bengali (Bengali needs-review); if the task needs something not allowed, skip it and say why. Give whoever does the task `design-ref/trade-check.html` and `design-ref/trade-check.png`.
     - Close: full suite green, typecheck clean, report each changed test assertion before and after.
+    - Changed in group 17: the small Simulate stones become about twice the size, upright, with a number and no tilt (task 17.31, Requirement 193).
     - _Requirements: 140.5, 140.12, 140.14, 115.4, 115.5_
 
   - [x] 11.13 Footer line and the content moved below it
@@ -1567,6 +1581,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - 6. Footer first line: sources, date checked, and product and broker grouped at the left; "Not investment advice" at the right; wraps on narrow screens.
     - Rules (Changed in group 13: the "no change to apps/trade-checker/src" limit here held for group 11 only; see the group 13 note under the group 11 rules): both languages, new Bengali marked needs-review. No change to calculations, apps/trade-checker/src or protected files (scan.ts, app-scan.ts, keys.test.ts, rate-literals.test.ts, rounding-scan.test.ts, planning-words.test.ts, any tsconfig, the Vitest config). You may change existing tests only where they check the removed button or closed block, count tables, or check stone, chart, heading or footer layout. Every expected number, shown value and hidden-answer result stays. Report each changed assertion before and after. No CSS order or -reverse. Do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never Set-Content or redirection. Run npm test, npm run typecheck and the trade-checker build, then report and stop.
     - Mockup sources to pass to the sub-agent: design-ref/trade-check.html and design-ref/trade-check.png; the note 'Changed in group 11 (follow-up)' at the end of requirements.md and design.md.
+    - Changed in group 17: the two full charge tables are replaced by the Charge_Card, and the summary table is headed "Charges (fees and taxes)" (tasks 17.29 to 17.35, Requirements 192 and 194).
     - Close: npm test, npm run typecheck and the trade-checker build all pass; report each changed assertion before and after; stop.
     - _Requirements: 132-145_
 
@@ -1771,26 +1786,352 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Files that change: `skeleton/src/ui/ui.css`, `apps/physics/src/physics.css` (conflicting rules only), `tests/ui-practise-empty-boxes.test.tsx` (one assertion) and the new `tests/practise-answer-css.test.ts`.
     - Report the contrast ratios and each changed assertion before and after. Run `npm test`.
     - _Requirements: 177.1-177.10_
+
+- [ ] 17. Trade Learn, Check and Simulate display fixes (Requirements 178 to 195)
+  - Group 17 runs after group 16 and before task 8. Changed in group 17: the run order is A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P (Requirement 195 criterion 2), with the task numbers unchanged: 17.1-17.3, 17.4, 17.5-17.7, 17.8-17.9, 17.10-17.12, 17.13-17.14, 17.15, 17.16, 17.17, 17.18-17.19, 17.26, 17.20-17.22, 17.27-17.29, 17.30-17.31, 17.23-17.25, 17.32-17.35, then the checkpoint 17.36. Task numbers in the list below follow the item letters and are not in run order; the Task Dependency Graph holds the run order. The run does not stop between 17.5 and 17.7, 17.18 and 17.19, 17.23 and 17.25, 17.27 and 17.29, or 17.32 and 17.35. If the user stops the run early, task 17.36 runs after the last finished item. Settled answers: the bats pass in front of the Scene_Strip and behind everything else; the Finish_Box replaces only the Completed screen; the shared `PractisePanel` option is accepted and is off for Physics; the optional rates flag is accepted; thin `src` functions are accepted only if they reuse existing functions with no new formula; new keys may be listed in `trade-keys.ts` and `learn/keys.ts` after the key tests are read. Tasks that still carry a stop condition (a protected test fails, `GivenValue` or `StepConfig` would change, a new formula would be needed) keep it.
+  - House rules for every group 17 task (H1 to H10). Each task below still states its own specifics and refers to these by number.
+    - H1: No change to engine logic, the hint ladder, the budget rules or fee maths. If an item cannot be done without that, stop and ask.
+    - H2: Physics looks and behaves exactly as before, except the bats in item B. A change in `skeleton/src/ui` is allowed only for presentation, as an option that is off for Physics, and the task names the file and the reason. Option names, type names and comments avoid the substrings that the `skeleton/src/ui` scan bans (`bulb`, `light`, `dim`, `sound`, `audio`, `voltage`, `resistance`, `lamp`, `flicker`, `glow`, `color`, `colour`, `volume`, `ohm`).
+    - H3: All user text goes through the i18n catalogues. English entries are plain strings. Bengali entries are `{ text, review: "needs-review" }`, with the same `{name}` set in both languages, Western digits, and the Trade reader addressed as আপনি. `apps/trade-checker/i18n/bn.json` is edited with the editor tool only, in UTF-8 with no byte-order mark, never with a scripted or regular-expression rewrite.
+    - H4: No hard-coded JSX text, no hard-coded `aria-label`, no inline `style` attribute, no inline colour, no `toFixed`, `Math.round` or other rounding call in UI code. New CSS classes start with `hh-` (shared) or follow the existing `trade-` naming (Trade). No `order` and no `-reverse` in a Trade stylesheet.
+    - H5: Never edit `scan.ts`, `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` file or the Vitest config.
+    - H6: Each task lists the files that change and every existing test that must change, with the assertion before and after. No other test may change. Before editing, the task reads every existing test that reads a changed file (including the generic scans). If another test fails, the task stops and reports the test and the assertion.
+    - H7: No planning or workflow wording in any repository file, comments included. Do not save the text of the request that started this group in any file.
+    - H8: In Learn mode, nothing new may show a value that equals an unanswered step. Every new number goes through the existing formatter (`fmt`).
+    - H9: Every task ends with the full test suite (`npm test`, single run, PowerShell) and the typecheck passing, stated in the task report. Do not commit, push, check out, reset, clean or stash. Edit files with the editor tool only.
+    - H10: Changed in group 17: the design questions are answered (see the group 17 order note above and each task's "Answered" line). A task keeps a stop only for its stop condition (a protected test fails, `GivenValue` or `StepConfig` would change, a new formula would be needed). Tasks that add a catalogue key check, before editing, `apps/trade-checker/src/trade-keys.ts` and `apps/trade-checker/src/learn/keys.ts`; new keys are accepted in those lists where the lists hold keys of their group, after reading `trade-keys.test.ts`, `catalogues.test.ts` and `sim-keys.test.ts` first (`sim-keys.ts` is not changed).
+  - _Requirements: 178.1-178.11, 195.1-195.3_
+
+  - [ ] 17.1 Item A: hidden label becomes one short word (catalogue)
+    - House rules H1 to H10 apply. Specifics: catalogue text and the tests that spell the old text only.
+    - Change `apps/trade-checker/i18n/en.json` and `bn.json`: `trade.learn.hidden` becomes "Hidden" (English) and "লুকানো" (Bengali, Needs_Review_Entry). Old English: "Hidden until you answer this step." Old Bengali: "এই ধাপের উত্তর না দেওয়া পর্যন্ত লুকানো।"
+    - Add the key `trade.learn.hidden-note` with the old sentences: English "Hidden until you answer this step." and Bengali "এই ধাপের উত্তর না দেওয়া পর্যন্ত লুকানো।" (Needs_Review_Entry). The key is listed in a key list only after the H10 check.
+    - Existing tests that change, each reported before and after: `tests/trade-checker/ui-account-chart.test.tsx` (`HIDDEN_PANEL` and the case that expects "Hidden until you answer this step."), and every other test found by searching `tests/` for that sentence; before: expects the sentence in the hidden spot, after: expects "Hidden". `ui-learn-hiding.test.tsx` changes only if its `hiddenLabelCount` reads the sentence; the task says how.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 179.1, 179.8, 178.3, 178.4_
+
+  - [ ] 17.2 Item A: one shared Hidden_Spot class that wraps, applied to every hidden place
+    - House rules H1 to H10 apply. Specifics: Trade_UI and `trade-checker.css` only.
+    - First step: list every place that writes `fmt` output by searching `apps/trade-checker/ui` for `fmt(`, `isHiddenAnswer` and `symbolFor`, and record the list in the task report. It must cover: Check tiles, Simulate tiles, Simulate Stage money rows and Risk per trade row, Checks list values, Verdict_Card headline and stone text (hidden `{observed}` inside a sentence), Price_Chart hidden line, Price ladder, Outputs, Charges, Break-even and Edge sections, charge summary, Streak_Loss_Line, histogram and Account_Panel.
+    - Add one class (for example `trade-hidden`) set on the element that holds the hidden label, using the existing `isHiddenAnswer` guard of `hidden-answer.ts`. CSS in `trade-checker.css`: font size at most 0.875rem, `white-space: normal`, `overflow-wrap: anywhere`. A visible number keeps its nowrap and 1.875rem rules (Requirements 76 and 111). A hidden label inside a sentence shows as the one word, with no currency symbol, percent sign or unit.
+    - Existing tests that change, each reported before and after: tests that check `white-space: nowrap` or the tile figure size on the hidden label only (`ui-values-nowrap-css.test.ts` stays unchanged unless it reads the hidden label; the task says). No other test.
+    - New tests: a render test for each place group, and a CSS-text test for the wrap rule, with a hand-worked comment (label length 6 characters, at 360px it wraps inside a 10.625rem tile).
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 179.2-179.4, 179.6, 179.7, 179.9_
+
+  - [ ] 17.3 Item A: Hidden_Note shows once per tab
+    - House rules H1 to H10 apply. Specifics: Trade_UI only; shows `trade.learn.hidden-note` once, above the tiles of a tab, only while at least one Hidden_Spot is on the active tab.
+    - Add the note element in `apps/trade-checker/ui/trade-app.tsx` (and the Simulate Card where its tiles sit), with a pure helper that reports whether any hidden label is shown on a tab. Show nowhere else. While no Hidden_Spot is on the tab, no note shows.
+    - Existing tests that change: `ui-learn-hiding.test.tsx` only if `hiddenLabelCount` counts the note text; before and after reported.
+    - New test: the note shows once per tab in Learn mode and not outside Learn mode, with the count worked in a comment.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 179.5, 179.9_
+
+  - [ ] 17.4 Item B: bats behind every panel
+    - House rules H1 to H10 apply. Specifics: `skeleton/shell.css` only, plus tests. This is the one Physics change allowed (Requirement 180): the bats show in both apps.
+    - Answered (was a stop-and-ask): the bats pass in front of the Scene_Strip and behind everything else (Header, Body, panels, footer). The bats container stays after the Scene_Strip in the DOM and shares its stacking order.
+    - Change the bats container `z-index` so it is below the Header and the Body. Under Reduced_Motion the bats stay in the same layer and do not move. Keep every other bat rule: at least three bats, flat fills, opacity at most 0.4, each at most 4rem wide, own path and duration 15 to 30 seconds, `pointer-events: none`, `aria-hidden`, no `z-index` on a single bat rule, DOM position after the Scene_Strip.
+    - Existing tests that change, each reported before and after: `tests/shell-bats-css.test.ts`, case "the bats container sits above the Body and no bat rule sets a z-index": before `z-index` greater than `BODY_Z`, after a value below `BODY_Z`; case "under reduced motion the container drops below the Body ...": before the reduced-motion block lowers the container, after the value stays below `BODY_Z` and the reduced-motion block no longer changes the layer. `shell-bats-bands-css.test.ts`, `theme-contrast.test.ts`, `shell-svg.test.tsx` and `ui-shell.test.tsx` stay unchanged.
+    - New test: reads `skeleton/shell.css`, checks the container `z-index` against the Header and Body values, with the working in a comment.
+    - Close: full suite green, typecheck clean. Hand check goes to task 8.
+    - _Requirements: 180.1-180.9_
+
+  - [ ] 17.5 Item C: failing reproduction test for the Learn finish
+    - House rules H1 to H10 apply. Specifics: a test file only, no code change.
+    - Answered (was a stop-and-ask, Requirement 181): while `learning` is true there is no Start button and no other start button, also when every step is resolved but the phase is not completed. The existing Continue button (`ui.practise.advance`) stays on the last step with its feedback or revealed solution, there is no Leave button once every step is resolved, and the inputs still unlock as `isEnded` does today. The Finish_Box replaces only the Completed screen, when the phase is completed. It holds the heading, the final answers for every step (revealed steps included) and one "Practise again" button.
+    - Add a failing test (new file) that runs the learning problem until every step is resolved and checks: no Start button, no Leave button, Continue present, Finish_Box absent; then presses Continue (the phase is completed) and checks: Finish_Box present with the final answers (revealed steps included), exactly one button "Practise again", no Start button, no Leave button. Note: the `runToEnd` helper in `ui-learn.test.tsx` stops before the last Continue press, so the new test presses it itself. Cause read from the code: in `trade-app.tsx` `started` is `learning && !isEnded(engineState)`, and `isEnded` is true as soon as no practise step is unresolved, so at that point `LearnPanel` shows the Start button again and a press runs a new round with no message. The test fails while the bug exists and is reported as failing on purpose.
+    - Close: full suite green apart from this one reproducing test, reported as failing on purpose; typecheck clean.
+    - _Requirements: 181.1, 181.11_
+
+  - [ ] 17.6 Item C: Finish_Box catalogue keys
+    - House rules H1 to H10 apply. Specifics: catalogue only.
+    - Add `trade.learn.finished-title` ("You have finished all the lessons!" / "আপনি সব পাঠ শেষ করেছেন!"), `trade.learn.practise-again` ("Practise again" / "আবার অনুশীলন করুন") and `trade.learn.final-answers` ("Final answers" / "চূড়ান্ত উত্তর"). Check key lists first (H10).
+    - Existing tests that change: none expected; the key tests must stay green.
+    - Close: full suite green apart from the 17.5 reproducing test, typecheck clean.
+    - _Requirements: 181.8, 178.3, 178.4_
+
+  - [ ] 17.7 Item C: Finish_Box component and wiring
+    - House rules H1 to H10 apply. Specifics: new `apps/trade-checker/ui/finish-box.tsx`; changes `trade-app.tsx` and `learn-panel.tsx`; no change under `skeleton`.
+    - While `learning` is true, show no Start button and no Leave button once every step is resolved (change the `started` / button logic in `trade-app.tsx` and `learn-panel.tsx`), keep the Practise panel and its Continue button on the last step, and unlock the inputs as `isEnded` does today. When the phase is completed, show the Finish_Box in place of the Completed screen only: an `h2` heading that takes focus when it appears, the final answers from `plan.steps` (prompt, `answerText`, `unit`, no rounding in UI code, revealed steps included) and exactly one button, "Practise again", which calls `restart(true)`. No Start, no Leave and no "All done" message while it shows.
+    - Existing tests that change, each reported before and after, all in `tests/trade-checker/ui-learn.test.tsx`:
+      - "enables the controls at the end of the problem without rebuilding the engine": before, last line `expect(mustButton(text("trade.learn.start")).disabled).toBe(false)`; after, `expect(buttonWith(text("trade.learn.start"))).toBeNull()`, plus checks that the Continue button (`ui.practise.advance`) is on screen and the Finish_Box is absent. The checks that the win-rate box and the reset button are enabled and that `.hh-practise` and `.hh-worked` are on screen stay.
+      - "rebuilds the engine on Start after the problem ended": before, `start()` (a press of the Start button) after `runToEnd()`; after, press Continue, then check the Finish_Box shows with the final answers and no Start button shows, then press "Practise again". The remaining checks (Predict heading shown, `.hh-practise` null, fieldset disabled) stay.
+      - "rebuilds the engine when a learning input changes after the problem ended": expected unchanged (an edit rebuilds the engine and clears `learning`, so Start shows again); confirm by running it and report the result. Note `runToEnd` stops before the last Continue press.
+      - `ui-learn-hiding.test.tsx` and `sound-warning-bell.test.tsx` stay unchanged unless a conflict is reported.
+    - New tests: a run with every step correct and a run with one revealed step, in both languages. The 17.5 test passes.
+    - Close: full suite and typecheck passing.
+    - _Requirements: 181.1-181.11_
+
+  - [ ] 17.8 Item D: separate Simulate win rate in the form state
+    - House rules H1 to H10 apply. Specifics: form state and reading only; the existing validation functions are reused.
+    - Add a new text field (for example `simWinRate`) to `apps/trade-checker/ui/form-state.ts`, empty at start, cleared by `reset`, locked while a learning problem has started. Read and validate it in `read-field.ts` and the analysis call with the same rules as the Edge win rate (a number from 0 to 100, error key `trade.rule.win-rate-invalid`), by an existing function (for example `analyseTrade` with it as `winRate`). No new validation rule.
+    - Existing tests that change, each reported before and after: `ui-form-state.test.tsx` (the initial form gains the new empty field).
+    - New test: the field is empty at start, cleared by reset and locked in a lesson.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 182.2, 182.5, 182.6_
+
+  - [ ] 17.9 Item D: Simulate tab uses its own win-rate box
+    - House rules H1 to H10 apply. Specifics: `sim-stage.tsx`, `simulator-panel.tsx`, `edge-panel.tsx`, `trade-app.tsx`, `win-rate-field.tsx`, the catalogue.
+    - The Check tab keeps exactly one win-rate box (Edge only, key `trade.edge.win-rate`). The Simulate tab gets exactly one box of its own with a new label key `trade.sim.field.win-rate` (English "Win rate" style label; Bengali Needs_Review_Entry), reading the new field. `EdgePanel.showWinRate` is always true. Account, Win_Size and Loss_Size still come from the Check tab. While the Simulate win rate is empty, the Simulate tab shows "Enter a win rate to run the simulator." whatever the Check tab value is. Changing one box never changes the other, including after a tab change, a language change and "Run again".
+    - Existing tests that change, each reported before and after (win rate typed into the shared box becomes typed into the Simulate box): `ui-simulator.test.tsx`, `ui-sim-stage.test.tsx` (including the case that edits the win rate before a lesson), `ui-sim-verdict.test.tsx`, `ui-sim-streak-figures.test.tsx`. `ui-edge.test.tsx` and `ui-inputs.test.tsx` stay unchanged. The `simulateStreaks` and `simulateAccounts` call-count cases stay.
+    - New test: changing one box leaves the other unchanged in both directions, with a worked example in a comment.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 182.1-182.10_
+
+  - [ ] 17.10 Item E: per-step givens data and catalogue keys
+    - House rules H1 to H10 apply. Specifics: `apps/trade-checker/src/learn/plan.ts`, `learn/keys.ts` and the catalogues; no engine logic change (givens are data).
+    - Answered (was a stop-and-ask): the shared `PractisePanel` option is accepted and is off for Physics; adding the new keys to `LEARN_STATIC_KEYS` is accepted. Still stop and report if the shared `GivenValue` or `StepConfig` type must change.
+    - Build per-step givens as data (id, label key, value, unit): step `net-target-profit` gives "Cost if sold at target" from `position.atTarget.roundTripTotal`; step `break-even` gives the sell rate (`position.sellRate`, same decimals as `runValues`, 6), the flat sell cost (`position.sellFlat`) and the buy-side cost (`position.atTarget.buySideTotal`); step `shares` gives "Risk per trade" (Requirement 183.9), the same risk value that hint 3 uses as `{risk-percent}`, shown with the percent sign after the number, and no loss-per-share given (`{loss-per-share}` stays in hint 3 only). Other steps keep their givens. Money decimals follow `decimalsFor`. No rounding in UI code.
+    - New catalogue keys `trade.learn.given.*`: "Cost if sold at target" / "টার্গেটে বিক্রি করলে খরচ"; "Sell rate" / "বিক্রয়ের হার"; "Flat sell cost" / "বিক্রয়ে নির্দিষ্ট খরচ"; "Buy-side cost" / "ক্রয়ের দিকের খরচ"; "Risk per trade" / "প্রতি ট্রেডে ঝুঁকি". Add them to `LEARN_STATIC_KEYS`. Hint 3 texts stay.
+    - Existing tests that change: the learn key and plan tests only where they count the keys or givens, each reported before and after.
+    - New test: the givens of each step with a worked example (India stock: cost if sold at target 18.06) in a comment; a given equal to an unanswered answer text shows the Hidden_Spot label.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 183.1-183.9_
+
+  - [ ] 17.11 Item E: presentation option on `PractisePanel` for per-step givens
+    - House rules H1 to H10 apply. Specifics: shared UI, presentation only, option off for Physics.
+    - Answered (was a stop-and-ask): the shared optional `PractisePanel` option for per-step givens, currency-first numbers and a starting unit is accepted, and is off for Physics. Still stop and report if `GivenValue` or `StepConfig` must change.
+    - Files: `skeleton/src/ui/practise-panel.tsx` (and `practise-parts.tsx` if the render needs it). Reason: the panel renders the givens, so the per-step display has to happen there. One optional prop (an object, default absent) carries the givens of the current step. With the prop absent the markup is identical to today. Names and comments avoid the banned substrings (H2).
+    - Existing tests that change: none. `tests/ui-practise.test.tsx`, the Physics Practise tests and `content-assumptions.test.tsx` stay unchanged because the option is absent.
+    - New test: markup identical with the option absent; with it present, the step's givens show.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 183.4, 178.2_
+
+  - [ ] 17.12 Item E: Learn panel shows the per-step givens
+    - House rules H1 to H10 apply. Specifics: `apps/trade-checker/ui/learn-panel.tsx` (and `trade-app.tsx` if the plan is passed there).
+    - Pass the givens of the current step to the panel option. A given whose text equals the answer text of an unanswered step shows the Hidden_Spot label (H8). Other steps show their givens as today. The shares step shows "Risk per trade" with the percent sign after the number and no loss-per-share given (Requirement 183.9).
+    - Existing tests that change: `ui-learn.test.tsx` only where it counts the givens list; before and after reported.
+    - New test: the profit step shows the cost given, the break-even step shows the three givens, the shares step shows the risk per trade with "%" after the number and no loss-per-share, and all are present before the hint is opened.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 183.1-183.3, 183.6_
+
+  - [ ] 17.13 Item F: presentation option for currency-first numbers and a starting unit
+    - House rules H1 to H10 apply. Specifics: shared UI, presentation only, off for Physics, and the same shared-option question as 17.11 (answered there).
+    - Files: `skeleton/src/ui/practise-panel.tsx` and `practise-parts.tsx` (`AnswerForm`). Reason: the panel renders the givens and the unit box. One optional option: the currency symbol shows before a given number (currency values only; the percent sign of the shares-step risk given stays after its number, Requirement 183.9), and the unit box starts on the currency symbol on every step and every try for money answers. On the share-count step (answer unit `null`) the unit box does not show and the submitted unit is `null`. No new `ui.` key. Unit options still come from the problem config.
+    - Existing tests that change: none; absent option keeps the markup (number, no-break space, unit).
+    - New test: markup identical with the option absent.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 184.1-184.5_
+
+  - [ ] 17.14 Item F: Learn wiring for money input (Trade only)
+    - House rules H1 to H10 apply. Specifics: `learn-panel.tsx` passes the option; the typed answer reaches the engine unchanged.
+    - Pass the option so the money steps (`price-risk`, `net-target-profit`, `break-even`) start on the symbol (₹ or $ by profile) on every try, and the shares step shows no unit box.
+    - Existing tests that change: Trade learning tests that look for the unit placeholder, each reported before and after.
+    - New test: three money steps, the shares step, a wrong try, and the US profile ($).
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 184.1-184.7_
+
+  - [ ] 17.15 Item G: the word "profit" in the Trade Bengali text
+    - House rules H1 to H10 apply. Specifics: `apps/trade-checker/i18n/bn.json` only, editor tool only. English text, keys, `{name}` placeholders and review flags stay.
+    - First verify that 17 entries contain "মুনাফা". Then change each (old to new; where an entry is long, the changed sentence is shown and the rest of the entry stays):
+      1. `trade.scope-note`: "… স্প্রেড, স্লিপেজ, মুনাফার উপর কর এবং মুদ্রা রূপান্তরের খরচ ধরা হয়নি।" to "… স্প্রেড, স্লিপেজ, লাভের উপর কর এবং মুদ্রা রূপান্তরের খরচ ধরা হয়নি।"
+      2. `trade.output.gross-target-profit`: "টার্গেটে মুনাফা, খরচের আগে" to "টার্গেটে লাভ, খরচের আগে"
+      3. `trade.output.net-target-profit`: "টার্গেটে মুনাফা, খরচের পরে" to "টার্গেটে লাভ, খরচের পরে"
+      4. `trade.break-even-win-rate.unreachable`: "খরচের পরে টার্গেটে মুনাফা শূন্য বা তার কম, তাই কোনো জেতার হারেই ব্রেক-ইভেন হয় না।" to "খরচের পরে টার্গেটে লাভ শূন্য বা তার কম, তাই কোনো জেতার হারেই ব্রেক-ইভেন হয় না।"
+      5. `trade.warning.cost-of-target-profit`: "টার্গেটে খরচের আগের মুনাফার {observed}% খরচে চলে যায়। সতর্কতার সীমা: {threshold}%।" to "টার্গেটে খরচের আগের লাভের {observed}% খরচে চলে যায়। সতর্কতার সীমা: {threshold}%।"
+      6. `trade.threshold.cost-of-target-profit`: "খরচ টার্গেটে খরচের আগের মুনাফার এই %-এর বেশি হলে সতর্ক করুন" to "খরচ টার্গেটে খরচের আগের লাভের এই %-এর বেশি হলে সতর্ক করুন"
+      7. `trade.warning.which-exit`: "… মুনাফার সতর্কতা টার্গেটের দাম ধরে, …" to "… লাভের সতর্কতা টার্গেটের দাম ধরে, …"
+      8. `trade.verdict.name.cost-of-target-profit`: "খরচ বনাম টার্গেটের মুনাফা" to "খরচ বনাম টার্গেটের লাভ"
+      9. `trade.learn.predict`: "… টার্গেটের মুনাফার কতটা খরচে চলে যাবে। …" to "… টার্গেটের লাভের কতটা খরচে চলে যাবে। …"
+      10. `trade.learn.net-target-profit.prompt`: "খরচের পরে টার্গেটে মুনাফা কত?" to "খরচের পরে টার্গেটে লাভ কত?"
+      11. `trade.learn.net-target-profit.hint1`: "দামের পরিবর্তন খরচের আগে একটি মুনাফা দেয়। …" to "দামের পরিবর্তন খরচের আগে একটি লাভ দেয়। …"
+      12. `trade.learn.net-target-profit.hint2`: "খরচের পরে মুনাফা = শেয়ার × (টার্গেট মূল্য − ক্রয়মূল্য) − টার্গেটে মোট খরচ।" to "খরচের পরে লাভ = শেয়ার × (টার্গেট মূল্য − ক্রয়মূল্য) − টার্গেটে মোট খরচ।"
+      13. `trade.learn.net-target-profit.misc.forgot-costs.name`: "আপনি খরচের আগের মুনাফা দিয়েছেন।" to "আপনি খরচের আগের লাভ দিয়েছেন।"
+      14. `trade.learn.template.net-target-profit.hint3`: "খরচের আগে মুনাফা: {shares} × ({target} − {buy})। তারপর টার্গেটে মোট খরচ {cost-at-target} বাদ দিন।" to "খরচের আগে লাভ: {shares} × ({target} − {buy})। তারপর টার্গেটে মোট খরচ {cost-at-target} বাদ দিন।"
+      15. `trade.learn.template.net-target-profit.solution`: "খরচের পরে মুনাফা = {gross} − {cost-at-target} = {net}।" to "খরচের পরে লাভ = {gross} − {cost-at-target} = {net}।"
+      16. `trade.learn.template.net-target-profit.misc.forgot-costs.reason`: "এটি খরচের আগের মুনাফা। টার্গেটে মোট খরচ {cost-at-target} এখনও বাদ দিতে হবে।" to "এটি খরচের আগের লাভ। টার্গেটে মোট খরচ {cost-at-target} এখনও বাদ দিতে হবে।"
+      17. `trade.learn.break-even.prompt`: "কোন বিক্রয়মূল্যে খরচের পরে কোনো মুনাফা বা ক্ষতি হয় না?" to "কোন বিক্রয়মূল্যে খরচের পরে কোনো লাভ বা ক্ষতি হয় না?"
+    - After the edit, a search for "মুনাফা" finds none.
+    - Existing tests that change: none expected. Any test that spells the old Bengali text stops the task and is reported.
+    - New test: no "মুনাফা" left; the placeholder sets of the 17 entries equal those of the English entries.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 185.1-185.4_
+
+  - [ ] 17.16 Item H: the name of 1R in the Trade Bengali text (and its tile wrap)
+    - House rules H1 to H10 apply. Specifics: `bn.json` (editor tool only) and one CSS rule in `trade-checker.css`. English text, keys and placeholders stay.
+    - First search the whole of `bn.json` for "দামের ঝুঁকি", "ঝুঁকি (1R)" and "ঝুঁকির (1R)" and list any key not named here. Other uses of "ঝুঁকি" (risk limit, risk per trade, "ঝুঁকির সীমা", `trade.field.risk-percent`, `trade.warning.risk-of-account`, `trade.sim.stage.risk-per-trade`, the subtitles) are a different concept and stay. Changes (old to new):
+      1. `trade.output.price-risk`: "দামের ঝুঁকি (1R)" to "খরচের আগে স্টপে ক্ষতি (1R)"
+      2. `trade.note.one-r`: "1R হলো শুধু দামের ঝুঁকি: শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)। 1R-এর মধ্যে খরচ ধরা হয় না।" to "1R হলো খরচের আগে স্টপে ক্ষতি: শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)। 1R-এর মধ্যে খরচ ধরা হয় না।"
+      3. `trade.warning.cost-of-risk` (Requirement 186.1 exact text): "স্টপে বিক্রি করলে খরচ দামের ঝুঁকির (1R) {observed}%। সতর্কতার সীমা: {threshold}%।" to "স্টপে বিক্রি করলে যে খরচ হয়, তা 1R-এর {observed}%। সতর্কতার সীমা: {threshold}%।"
+      4. `trade.threshold.cost-of-risk` (Requirement 186.1 exact text): "খরচ ঝুঁকির (1R) এই %-এর বেশি হলে সতর্ক করুন" to "খরচ 1R-এর এই %-এর বেশি হলে সতর্ক করুন"
+      5. `trade.tile.risk`: "ঝুঁকি (1R)" to "খরচের আগে স্টপে ক্ষতি (1R)"
+      6. `trade.learn.price-risk.prompt`: "এই পজিশনের দামের ঝুঁকি কত?" to "এই পজিশনে খরচের আগে স্টপে ক্ষতি (1R) কত?"
+      7. `trade.learn.price-risk.hint2`: "দামের ঝুঁকি = শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)।" to "খরচের আগে স্টপে ক্ষতি (1R) = শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)।"
+      8. `trade.learn.price-risk.misc.costs-in-1r.name`: "আপনি দামের ঝুঁকির সঙ্গে খরচ যোগ করেছেন।" to "আপনি খরচের আগে স্টপে ক্ষতির (1R) সঙ্গে খরচ যোগ করেছেন।"
+      9. `trade.learn.template.price-risk.hint3`: "দামের ঝুঁকি = {shares} × ({buy} − {stop})। আগে এক শেয়ারের ক্ষতি বের করুন, তারপর গুণ করুন।" to "খরচের আগে স্টপে ক্ষতি (1R) = {shares} × ({buy} − {stop})। আগে এক শেয়ারের ক্ষতি বের করুন, তারপর গুণ করুন।"
+      10. `trade.learn.template.price-risk.solution`: "দামের ঝুঁকি = {shares} × ({buy} − {stop}) = {price-risk}।" to "খরচের আগে স্টপে ক্ষতি (1R) = {shares} × ({buy} − {stop}) = {price-risk}।"
+      11. `trade.learn.template.price-risk.misc.costs-in-1r.reason`: "আপনি স্টপের খরচ {cost-at-stop} যোগ করেছেন। 1R হলো শুধু দামের ঝুঁকি। খরচ আলাদা করে দেখানো হয়।" to "আপনি স্টপের খরচ {cost-at-stop} যোগ করেছেন। 1R হলো শুধু খরচের আগে স্টপে ক্ষতি। খরচ আলাদা করে দেখানো হয়।"
+    - CSS: the tile title (`.trade-tile-title`) gets `overflow-wrap: anywhere`; long labels wrap at 360px with no clipping.
+    - Existing tests that change: none expected; any test spelling the old Bengali stops the task and is reported.
+    - New tests: no "দামের ঝুঁকি" left; a CSS-text test for the tile title wrap rule.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 186.1-186.6_
+
+  - [ ] 17.17 Item I: the share tile name
+    - House rules H1 to H10 apply. Specifics: one `bn.json` entry, editor tool only.
+    - `trade.tile.shares`: "কেনার শেয়ার" to "শেয়ারের সংখ্যা" (stays a Needs_Review_Entry). English "Shares to buy" stays.
+    - Existing tests that change: none expected; any test spelling the old text stops the task.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 187.1-187.3_
+
+  - [ ] 17.18 Item J: verdict line catalogue keys
+    - House rules H1 to H10 apply. Specifics: catalogue only; the old key stays.
+    - Add `trade.verdict.fired` ("Warnings fired: {fired}." / "সতর্কতা এসেছে: {fired}।") and `trade.verdict.passed` ("Checks passed: {passed}." / "পরীক্ষা পাস করেছে: {passed}।"). Keep `trade.verdict.line` until no file uses it, and report where it is used.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 188.2_
+
+  - [ ] 17.19 Item J: verdict line on two lines
+    - House rules H1 to H10 apply. Specifics: `verdict-card.tsx` and `trade-checker.css`.
+    - Render two block elements (not one text with a line break) from the two keys, in the eyebrow style (0.8125rem, uppercase, letter-spacing 0.4px, warm colour), no overflow at 360px. Counts stay as the code gives them (`shownWarnings`); while the stop is too tight the passed count stays the count of the three shown checks.
+    - Existing tests that change, each reported before and after (text assertion only): `ui-verdict.test.tsx`, `ui-warnings.test.tsx`, `ui-group11-a11y-order.test.tsx`; before one line "Warnings fired: N. Checks passed: M.", after two lines.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 188.1-188.6_
+
+  - [ ] 17.20 Item K: rates data flag for related pages
+    - House rules H1 to H10 apply. Specifics: `apps/trade-checker/fees/types.ts` and `apps/trade-checker/fees/rates.ts` (the real path is `apps/trade-checker/fees/`, not under `src`).
+    - Answered (was a stop-and-ask): the new optional field on `RateEntry` is accepted. Read `rate-literals.test.ts` (Protected_File) and the fee data tests first. Stop condition kept: if a protected test fails, or the field cannot be added without changing a Protected_File, stop and report.
+    - Add an optional field (for example `linkKind: "source" | "related"`, absent means "source") to `types.ts`. In `rates.ts` set `"related"` on exactly these three rates and no others: `us-stock-etf.sell.sec-fee-min`, `india-etf-delivery.buy.stamp-duty` and `us-stock-etf.sell.finra-taf-min`. The other non-confirmed rates (`finra-taf`, `finra-taf-max`, the two commission rates) stay without it. No rate value, unit, status, source, link or date changes.
+    - Existing tests that change: none expected; fee data tests must stay green.
+    - New test: the flag is on exactly the three rates.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 189.2-189.4_
+
+  - [ ] 17.21 Item K: assumptions list label keys
+    - House rules H1 to H10 apply. Specifics: catalogue only.
+    - Add keys: "Rate used" / "ব্যবহৃত হার", "Status" / "অবস্থা", "Source" / "উৎস", "Date checked" / "যাচাইয়ের তারিখ", "Web page" / "ওয়েব পেজ", and `trade.assumption.related-page` "Related page, not the source of this value" / "সম্পর্কিত পেজ, এই মানের উৎস নয়". Check key lists first (H10).
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 189.1, 189.2_
+
+  - [ ] 17.22 Item K: assumptions list as labelled lines
+    - House rules H1 to H10 apply. Specifics: `assumptions-list.tsx` (`RateDetails`) and `trade-checker.css`.
+    - Each rate shows five separate labelled elements: rate used, status (existing status text), source (`entry.source`), date (`entry.verifiedOn`), web page (links of `entry.sourceUrl`, or the existing `trade.assumption.no-source` text). Where the entry's flag is `"related"`, the page label is the related-page label. Long links wrap (`overflow-wrap: anywhere`). Order, item count and rule items stay.
+    - Existing tests that change, each reported before and after: `ui-assumptions.test.tsx` and the details and scroll tests only where they read the old single paragraph.
+    - New test: the three related-page rates, a source-page rate (`finra-taf`), a rate with no link, both languages.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 189.1-189.8_
+
+  - [ ] 17.23 Item L: break-even sale charges and rounding difference (thin functions)
+    - House rules H1 to H10 apply. Specifics: thin pure functions in `apps/trade-checker/src` that return numbers only; Engine_Core rules. This is the first task that needs the rounding difference (the rounding note of Requirement 190.7), so it builds it; task 17.32 reuses it.
+    - Answered (was a stop-and-ask): thin `src` functions are accepted as "no engine change" only if they reuse existing functions and add no new formula. Still stop and report if a new formula would be needed.
+    - Function 1: the sale charges at the break-even price, calling the existing `calculateCosts` at `breakEven.price` and returning numbers only (sale money, sale charges, money left, buy value plus buy charges).
+    - Function 2 (reused by 17.32): the rounding difference, taking the unrounded total, the unrounded signed parts and the decimals (`decimalsFor`) and returning the difference between the displayed total and the sum of the displayed parts, as a number, with no `Math.` call and no rounding in UI code.
+    - Tests with hand-worked comments. Break-even is confirmed (not unverified), by running the existing functions for 12 shares, buy 100, stop 96, target 104, India stock: the break-even price is 101.51; at that price the sale money is 1218.12 and the sale charges are 16.60, which leaves 1201.52; the cost to cover (buy value plus buy charges) is 1201.42, so 101.51 covers all costs; at 101.50 it does not. The break-even test uses these figures. Rounding difference example: India stock at 104, buy 1.4248872 shown 1.42, DP 15.34, other sell 1.2946827 shown 1.29, total 18.059569888 shown 18.06; shown parts add to 18.05; difference 0.01. No sentence-like string.
+    - Existing tests that change: none; `source-scan.test.ts`, `rounding-scan.test.ts` and `analyse.test.ts` stay green.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 190.5, 190.9, 178.7_
+
+  - [ ] 17.24 Item L: price list catalogue keys
+    - House rules H1 to H10 apply. Specifics: catalogue only.
+    - Add keys for: "Prices (per share)" / "দাম (প্রতি শেয়ার)"; "Target price" / "টার্গেট মূল্য"; "Break-even price" / "ব্রেক-ইভেন মূল্য"; "Buy price" / "ক্রয়মূল্য"; "Stop price" / "স্টপ মূল্য"; "Profit after costs if sold at target" / "টার্গেটে বিক্রি করলে, খরচের পরে লাভ"; "Loss after costs if sold at target"; "Loss after costs if sold at stop" / "স্টপে বিক্রি করলে, খরচের পরে ক্ষতি"; the three working lines (price profit, price loss, break-even) with `{name}` placeholders, for example "Price profit ({target} − {buy}) × {shares} = {gross}. Take off costs: {gross} − {costs} = {net}." / "দামের লাভ ({target}−{buy})×{shares} = {gross}; খরচ বাদ {gross}−{costs} = {net}"; the rounding note "Amounts are rounded, so the parts may differ from the result by {amount}." / "প্রতিটি অঙ্ক আসন্ন মান, তাই অংশগুলো ও ফলের মধ্যে {amount} তফাত হতে পারে।". Check key lists first (H10).
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 190.2, 190.7_
+
+  - [ ] 17.25 Item L: price list groups and working lines
+    - House rules H1 to H10 apply. Specifics: `price-ladder.tsx` and `trade-checker.css`; the Price_Chart SVG and its short labels stay.
+    - Groups: prices (target, break-even, buy, stop), profit after costs at target with its working, loss after costs at stop with its working, break-even with its working (sale money, sale charges from 17.23, buy value, buy charges). A negative result at the target uses the loss heading. Rounding note where the shown parts do not add to the result, with the amount from the rounding-difference function built in 17.23 (no rounding in UI code). This task depends on 17.23 and 17.24. Break-even not found: existing "not found" text, no working. Stop too tight: no R figure. Working lines stay hidden until their step is answered (H8). Prices keep the three-track columns of Requirements 73 and 124; working lines wrap with each number on one line.
+    - Existing tests that change, each reported before and after, only where the new groups change the markup: `ui-price-ladder.test.tsx`, `ui-price-ladder-columns.test.ts`. The price chart tests stay unchanged.
+    - New tests: each working with the confirmed numbers 48.00, 18.06, 29.94, 17.96, 65.96 and 101.51 (break-even: sale money 1218.12, sale charges 16.60, left 1201.52, cost to cover 1201.42; 101.50 does not cover); the loss heading; the hidden case in Learn mode; both languages.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 190.1-190.12_
+
+  - [ ] 17.26 Item M: common-mistake box in Trade Learn
+    - House rules H1 to H10 apply. Specifics: CSS in `trade-checker.css` only, scoped to `.trade-learn-section`; no markup, no `skeleton`, no Physics rule.
+    - Give `.hh-feedback__misconception` in `.trade-learn-section` the Physics values: `--hh-border-thin` border in `--hh-color-wrong-box-border`, background `--hh-color-wrong-box`, `--hh-radius-box`, padding `1rem 1.125rem`, gap 0.375rem, heading in `--hh-color-wrong-box-text` at weight 600, explanation 0.9375rem. No border, background or padding while empty. Wraps at 360px; contrast of Requirement 5.
+    - Existing tests that change: none.
+    - New test: CSS-text values with the Physics values quoted in a comment.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 191.1-191.6_
+
+  - [ ] 17.27 Item N: Checks panel catalogue keys
+    - House rules H1 to H10 apply. Specifics: catalogue only; old value keys stay until unused.
+    - Changed in group 17: a check sentence is left out entirely if any number in it is hidden (Requirement 192.4); the verdict headline and the stone text keep the one word "Hidden" in place of the number (Requirement 179.4).
+    - Add: "Yours" / "আপনার", "Limit" / "সীমা", "at most" / "সর্বোচ্চ", "at least" / "কমপক্ষে", the five check sentences (position size, loss at stop, reward, costs vs 1R, costs vs target profit) with the English and Bengali drafts of Requirement 192 criterion 3, and `trade.checks.charges-title` "Charges (fees and taxes)" / "চার্জ (ফি ও কর)". Check key lists first (H10). The keys `trade.checks.value-percent`, `value-r`, `value-percent-hidden` and `value-r-hidden` stay until no file uses them.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 192.1-192.3, 192.5, 192.8_
+
+  - [ ] 17.28 Item N: Checks panel with two labelled columns and a sentence per check
+    - House rules H1 to H10 apply. Specifics: `checks-list.tsx` and `trade-checker.css`.
+    - Two columns "Yours" and "Limit" with labels above the rows; each limit says "at most" (position size, loss at stop, costs vs 1R, costs vs target profit) or "at least" (reward after costs). Each check has one sentence from existing analysis values through `fmt` (position value and account; price risk and account; reward multiple; at-stop cost and price risk; at-target cost and gross target profit). In the "Yours" column a Hidden_Spot shows the short label (H8); a check sentence is left out entirely if any number in it is hidden (the verdict headline and stone text are not changed by this and keep the one word "Hidden"). While the stop is too tight, rows and sentences that use 1R (reward, costs vs 1R) do not show (Requirement 33). Value and limit stay on one line, the sentence wraps at 360px. Class string `trade-check trade-check-<id>`, the visually hidden Pass and Fail words and the glyph stay.
+    - Existing tests that change, each reported before and after (they read the old combined "value / limit" text, the three tracks or the narrow block): `ui-checks-list.test.tsx`, `ui-checks-list-glyph.test.tsx`, `ui-checks-narrow-css.test.ts`, `ui-footer-no-push-css.test.ts`. Before: row text "Position size 30.00% / 50.00% Pass" and the three-track template; after: two labelled columns and the sentence.
+    - New tests: each sentence with the example numbers (position 1200.00 of account 2000.00; loss 48.00; reward 0.62; cost 17.96 and risk 48.00; cost 18.06 of price profit 48.00), the hidden case (one hidden number leaves out the whole sentence, the "Yours" label shows "Hidden"), the too-tight case, both languages.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 192.1-192.9_
+
+  - [ ] 17.29 Item N: charge summary heading
+    - House rules H1 to H10 apply. Specifics: the charge summary component (the one that replaced "Show every charge") and its accessible name.
+    - Head the summary with `trade.checks.charges-title` in place of `trade.app.section.charges` as its label. The link to the Charges section stays.
+    - Existing tests that change: `ui-charge-summary.test.tsx` only where it reads the old heading text; before and after reported.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 192.5_
+
+  - [ ] 17.30 Item O: Simulate tombstone caption key
+    - House rules H1 to H10 apply. Specifics: catalogue only.
+    - Add `trade.sim.stones-caption`: "Each tombstone = one loss" / "প্রতিটি সমাধিফলক = একটি ক্ষতি". Check key lists first (H10).
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 193.3_
+
+  - [ ] 17.31 Item O: larger numbered Simulate tombstones
+    - House rules H1 to H10 apply. Specifics: `simulator-panel.tsx` and `trade-checker.css`.
+    - Each stone is about twice the size (2 x 1.875rem = 3.75rem = 60px by 2 x 2.375rem = 4.75rem = 76px), upright (no tilt), with a clear outline and its number (1 to the number shown) written by the stone's own element through `fmt`. Caption shown with the stones. At most 20 stones, "+N more" above 20, none while the streak is hidden or 0. List stays `aria-hidden` and the number is decorative. Wraps at 360px, no clipping.
+    - Existing tests that change, each reported before and after (old size, tilt and empty `li`): `ui-tombstone-fit.test.ts`, `ui-sim-stones-art-css.test.ts`, `ui-sim-verdict.test.tsx`, `ui-simulator.test.tsx`, `ui-sim-stage.test.tsx`.
+    - New test: size, upright rule, numbers 1 to 20, caption, "+N more" case, both languages.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 193.1-193.9_
+
+  - [ ] 17.32 Item P: reuse the rounding difference function
+    - House rules H1 to H10 apply. Specifics: depends on 17.23, which builds the rounding-difference function. This task builds no new function; it reuses it for the Charge_Card total and its lines.
+    - Answered: thin `src` functions are accepted only if they reuse existing functions with no new formula, and the function is built in the first task that needs it (17.23). Check that the function accepts the buy-side total, the DP charge and the other sell-side lines as signed parts. If it cannot without a new formula, stop and report.
+    - Add a test for the Charge_Card use with the hand-worked comment: India stock at 104, buy 1.4248872 shown 1.42, DP 15.34, other sell 1.2946827 shown 1.29, total 18.059569888 shown 18.06; shown parts 18.05; difference 0.01.
+    - Existing tests that change: none.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 194.7, 194.8, 178.7_
+
+  - [ ] 17.33 Item P: Charge_Card catalogue keys
+    - House rules H1 to H10 apply. Specifics: catalogue only.
+    - Add: "Largest charge" / "সবচেয়ে বড় চার্জ"; "Zero charges: {names}" / "শূন্য চার্জ: {names}"; "Amounts are rounded, so a total can differ by {amount}." / "প্রতিটি অঙ্ক আসন্ন মান, তাই যোগফলে {amount} তফাত হতে পারে।"; the stacked bar accessible name and its text summary (no hidden figure in the name). Check key lists first (H10).
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 194.5-194.7, 194.10_
+
+  - [ ] 17.34 Item P: Charge_Card component
+    - House rules H1 to H10 apply. Specifics: new `apps/trade-checker/ui/charge-card.tsx` and `trade-checker.css`; reads the existing `side.lines` and totals, no new fee maths.
+    - For each exit (target, stop): round-trip total on top, a stacked inline SVG bar (`role="img"`, accessible name, text summary, no inline style or colour, no animation) for buy-side charges, the DP charge (line id `dp-charge`) and the other sell-side charges, then a buy card and a sell card. No DP segment where the market has none (US). Every segment has a text label; a zero segment is not drawn and is named in the zero row. The largest line (by comparing amounts across both cards, ties all highlighted, none when all zero) shows with a text label and a shape or weight change. Zero charges muted, one row by `chargeKey`. Rounding note where totals differ, using the rounding-difference function built in 17.23 and checked in 17.32 (this task depends on 17.32). Amounts through `fmt` and `chargeMoney`; hidden amounts show the Hidden_Spot label. Cards wrap at 360px, each amount on one line.
+    - Existing tests that change: none in this task (the wiring task changes them).
+    - New tests: both exits for the three profiles; segment shares with a worked example in a comment (India stock at 104: buy 1.42, DP 15.34, other sell 1.29, total 18.06, difference 0.01); largest charge (DP 15.34); zero row; no-DP case; rounding note; hidden case.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 194.1-194.10, 194.12, 194.14_
+
+  - [ ] 17.35 Item P: replace the two charge tables with the Charge_Card
+    - House rules H1 to H10 apply. Specifics: `trade-app.tsx` and `charges-table.tsx` (kept if the summary still uses it).
+    - Show the Charge_Card in the Charges section in place of the two `ChargesTable` tables. The section heading `trade.app.section.charges` and its `id` (target of the summary link) stay.
+    - Existing tests that change, each reported before and after (they read the old table): `ui-charges*.test.tsx`, `ui-hidden-no-currency.test.tsx`, `ui-charge-summary.test.tsx` where it reads the table. Fee maths tests stay unchanged.
+    - Close: full suite green, typecheck clean.
+    - _Requirements: 194.11, 194.13_
+
+  - [ ] 17.36 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+    - Group 17 ends here. Run the full suite, the typecheck and both app builds. List every existing test changed in group 17 with its assertion before and after, every task skipped and why, every question asked and its answer, and every old task line annotated. The group 17 hand checks are for the user in task 8.
+    - _Requirements: 195.1-195.4_
+
 - [ ] 8. Final hand check of the running apps (for the user)
   - This is for the user, not a coding agent, and it stays last. The user runs both apps and checks, at 360px, 768px and a laptop width, in English and Bengali: no scenery covers text or a control, bats do not block clicks, circuit labels stay readable, the lantern shows three levels, tabs and the language toggle keep keyboard focus, reduced motion stops the bats, fog and flames, and no empty box shows on the Practise screen. Also check that the mute button works.
   - Changed in group 13 (Requirement 155.7, 161.5): on the Trade Simulate tab, at 1440px, 400px and 360px, in English and in Bengali, check that the histogram and the account chart sit side by side where the Card is at least 49rem wide and stack below that, that chart and histogram text looks between 9.6px and 14px, that no label is clipped or overlaps, that the Drop tiles, the Risk per trade row and the zero-account sentence read correctly, and that learning mode hides every account figure.
   - Changed in group 14 (Requirement 165.5): on Physics Predict, at 360px, in English and in Bengali, check that the radios look small, dark and orange when chosen, that tapping empty space beside a label selects it, and that no formula breaks in the middle or scrolls sideways.
   - Changed in group 15 (Requirement 172.5): on the Physics Practise screen, in English and in Bengali, check that at a laptop width the circuit is larger and centred in the Stage with the caption at the top and the status chip below and no faint inner rectangle; that at 360px the page does not scroll sideways; that the earlier hints show as small quiet boxes below the current hint; that the progress steps look like joined pills; that a wrong try gives the answer box a red border which is gone when the step is right or the next step starts; and that the ideal-battery note is one small muted line with no bullet and no orange bar.
   - Changed in group 15, task 15.2 (Requirement 175.5): at 1536x730, after one wrong answer on Physics Practise, check that the circuit and the status chip stay on the screen and do not move when the hint appears; and at 360px, in English and in Bengali, check that every circuit label is readable and that no two labels overlap.
-  - _Requirements: 14.7, 155.7, 161.5, 165.5, 172.5, 175.5_
+  - Changed in group 17 (Requirement 195.4; the finish box flow and the omitted check sentences below follow Requirements 181 and 192): at 360px, 768px and a laptop width, in English and in Bengali, check: no hidden value overlaps another (A) and the "Hidden" note shows once per tab; a bat never covers text or a control and shows only over empty background, in both apps (B); on the last Learn step, with every step resolved, no Start or Leave button shows and the Continue button stays; after Continue the finish box replaces the Completed screen with the final answers (revealed steps included) and one "Practise again" button (C); the Check win rate and the Simulate win rate change independently (D); the profit and break-even questions show their givens, money shows the symbol first and the unit box starts on it, and the shares question has no unit box (E, F); the Bengali words for profit, the 1R name and the share tile read right (G, H, I); the verdict shows two lines (J); the assumptions list shows labelled lines and the related-page label on the three rates (K); the price list shows prices and the working of each result (L); the common-mistake box has the red look (M); the Checks panel has two columns and a sentence for each check, and in Learn mode a check sentence is left out when any number in it is hidden while the verdict headline and stones show the word "Hidden" (N); the Simulate tombstones are larger, upright and numbered with the caption (O); the Charge_Card shows the bar, both cards, the largest charge and the rounding note (P).
+  - _Requirements: 14.7, 155.7, 161.5, 165.5, 172.5, 175.5, 195.4_
 
 ## Notes
 
 - Tasks marked with `*` are optional: the static checks and the sound tasks of group 7.
 - A task that names an existing test never edits it. The only exception is `tests/ui-entry.test.ts` in task 1.3, with its two edits (add `Shell`; exports assertion from three mappings to four with `./tones`). Changed in group 9: group 9 tasks may change the appearance-only tests they name (test, assertion, reason), and no others; the group 9 rule block states the test rule.
 - Changed in group 9: group 9 is not optional. It runs after group 6 and before group 7. The optional checks 1.5 and 3.5 run after group 9, then group 7, then group 8. Every group 9 decision is settled and written as a normal task: the bats in tasks 9.28 and 9.29 (separate Shell bats above the Content, each with its own path and a duration from 15 to 30 seconds, replacing the single 60-second drift), the earlier hints in 9.30, the Assumptions_Button in 9.31, the circuit in 9.12, the Trade footer statements in 9.32 and the Bengali wording in 9.33.
-- Changed in group 9: the bats container is fixed and carries the stacking order (above the Body normally, below it under reduced motion); no single bat gets a `z-index`. Each bat is at most 4rem wide and always moves. Text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and every static contrast rule are unchanged, and no text-under-a-bat contrast test exists.
+- Changed in group 9: the bats container is fixed and carries the stacking order (above the Body normally, below it under reduced motion; Changed in group 17: below the Header and the Body in both modes, task 17.4); no single bat gets a `z-index`. Each bat is at most 4rem wide and always moves. Text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and every static contrast rule are unchanged, and no text-under-a-bat contrast test exists.
 - Within group 9 the order is the shared shell (9.1 to 9.7), the bats (9.28, 9.29), every Physics task and the Physics checkpoint 9.15, every Trade task (9.17 first, because it also touches a Physics file), then the Check tab layout tasks 9.43 to 9.48 (after 9.33), then the Trade follow-up tasks 9.49 to 9.51, then the final checkpoint 9.34.
 - Task 1.3 adds the `./tones` export and a minimal `skeleton/tones/index.ts`. Group 7 fills the folder.
 - Bug A and Bug B come right after group 1. The tile, ladder and checks outputs reuse the hidden-answer guard from 2.5 and the Bug A rule from 2.3.
 - Fix locations: Bug A logic in Trade_Logic as a pure flag; Bug A hiding and verdict text in Trade_UI; Bug B entirely in Trade_UI.
 - Task 5.11 sets the Check card order (verdict and tombstones, tiles, ladder next to checks list, then the existing sections). It may edit the DOM-order assertion in `tests/trade-checker/ui-example-a11y.test.tsx`, which is a second exception to the rule above, for order and section count only. Changed in group 9: the below region moves the Results, Charges, Break-even and Edge sections out of the Card (task 9.44), so the order described here no longer holds for them. The same test file allows two further edits to its DOM-order test and no others: task 9.43 moves the `.trade-assumptions` entry to just after `fieldset.trade-form`, and task 9.44 puts `.trade-learn-section` before `.trade-outputs`.
-- Task 6.1 moves the two simulator inputs, Run again and the win-rate box into the Simulate Stage. It may edit `tests/trade-checker/ui-simulator.test.tsx`, test "shows both errors when both inputs are invalid, then the result when they are fixed", for where the two errors are looked for (the Stage block instead of the simulator section), which is a third exception to the rule above. It also changes `trade-app.tsx`, `edge-panel.tsx` and `trade-checker.css`, and adds `win-rate-field.tsx`, `sim-stage.tsx` and `money-decimals.ts`. The win-rate box exists once at a time: in the Edge section on the Check and Learn tabs, in the Stage on the Simulate tab.
+- Task 6.1 moves the two simulator inputs, Run again and the win-rate box into the Simulate Stage. It may edit `tests/trade-checker/ui-simulator.test.tsx`, test "shows both errors when both inputs are invalid, then the result when they are fixed", for where the two errors are looked for (the Stage block instead of the simulator section), which is a third exception to the rule above. It also changes `trade-app.tsx`, `edge-panel.tsx` and `trade-checker.css`, and adds `win-rate-field.tsx`, `sim-stage.tsx` and `money-decimals.ts`. The win-rate box exists once at a time: in the Edge section on the Check and Learn tabs, in the Stage on the Simulate tab. Changed in group 17: the Simulate tab gets its own win-rate box and value, so there is no shared box (tasks 17.8 and 17.9).
 - The tabs, tiles, ladder, checks list, histogram and Details_Buttons are app-local in the Trade app and are not exported from `skeleton/react`.
 - Changed in group 10: group 10 is not optional and no task is blocked. Tasks 10.24, 10.35, 10.39, 10.44, 10.48 and 10.49 are closed with no change by the answers to Q2, Q7 and Q8, and nothing is built for them.
 - Changed in group 10: the group 10 tests that may change are only those named in each task, from the Requirement 119.4 table. `tests/physics/label-fit.test.ts` and `tests/trade-checker/ui-assumptions-scroll-css.test.ts` are approved by the user and are on the Requirement 119.4 list (tasks 10.7 and 10.22).
@@ -1804,6 +2145,8 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
 - Changed in group 14: task 14.1 (Physics display fixes, Requirements 162 to 165) runs after 13.4 and before task 8, as wave 162. Task 8 moved to wave 163 and stays last. It changes only `apps/physics/src/physics.css` and the two Physics catalogues, plus new tests (and an existing test only for a normal-space-to-non-breaking-space assertion). It changes no `skeleton` file.
 - Changed in group 15: task 15.1 (Physics Practise look fixes, Requirements 166 to 172) runs after 14.1 and before task 8, as wave 163. Task 8 moved to wave 164 and stays last. It changes only `apps/physics/src/physics.css`, plus new tests and appearance-only edits to the existing tests that pin an appearance style the fixes must change. It changes no `skeleton` file, no catalogue text, no logic, and leaves the bats untouched.
 - Changed in group 15 (task 15.2): task 15.2 (Requirements 173 to 175) runs after 15.1 and before task 8, as wave 164 (15.2 depends on 15.1). Task 8 moved to wave 165 and stays last. It changes only `apps/physics/src/physics.css`, `tests/physics/label-fit.test.ts`, new tests, and existing tests only in a layout or label-size assertion that Fix A or Fix B makes wrong. It changes no `skeleton` file, no catalogue text, no logic, and leaves the bats untouched.
+- Changed in group 16: tasks 16.1 and 16.2 (Requirements 176 and 177, Practise feedback display) run after 15.2 and before task 8, as waves 165 and 166. They were not described in this list before.
+- Changed in group 17: group 17 (task 17, sub-tasks 17.1 to 17.36, Requirements 178 to 195) runs after group 16 and before task 8, one task at a time, in the order of the items A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P, as waves 167 to 202. Task 8 moved to wave 203 and stays last. The execution order ends: groups 1 to 4, then 5, 6, 9, 10, 11, then 1.5 and 3.5, then 7, 12, then 13, then 14, then 15, then 16, then 17, then 8. The house rules H1 to H10 in the group 17 introduction apply to every group 17 task. Changed in group 17: the run order is A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P, so the waves in the graph run 17.1 to 17.19, then 17.26, 17.20 to 17.22, 17.27 to 17.29, 17.30, 17.31, 17.23 to 17.25, 17.32 to 17.35, 17.36, with the task numbers unchanged, and task 8 stays last. The questions that tasks 17.4, 17.5, 17.10, 17.11, 17.20, 17.23 and 17.32 asked are answered (see each task); only their stop conditions remain. 17.23 builds the rounding-difference function and 17.32, 17.25 and 17.34 reuse it (17.25 depends on 17.23 and 17.24; 17.34 on 17.32). The run does not stop between 17.5 and 17.7, 17.18 and 17.19, 17.23 and 17.25, 17.27 and 17.29, or 17.32 and 17.35; if the user stops early, task 17.36 runs after the last finished item.
 
 ## Task Dependency Graph
 
@@ -1977,7 +2320,43 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     { "id": 164, "tasks": ["15.2"] },
     { "id": 165, "tasks": ["16.1"] },
     { "id": 166, "tasks": ["16.2"] },
-    { "id": 167, "tasks": ["8"] }
+    { "id": 167, "tasks": ["17.1"] },
+    { "id": 168, "tasks": ["17.2"] },
+    { "id": 169, "tasks": ["17.3"] },
+    { "id": 170, "tasks": ["17.4"] },
+    { "id": 171, "tasks": ["17.5"] },
+    { "id": 172, "tasks": ["17.6"] },
+    { "id": 173, "tasks": ["17.7"] },
+    { "id": 174, "tasks": ["17.8"] },
+    { "id": 175, "tasks": ["17.9"] },
+    { "id": 176, "tasks": ["17.10"] },
+    { "id": 177, "tasks": ["17.11"] },
+    { "id": 178, "tasks": ["17.12"] },
+    { "id": 179, "tasks": ["17.13"] },
+    { "id": 180, "tasks": ["17.14"] },
+    { "id": 181, "tasks": ["17.15"] },
+    { "id": 182, "tasks": ["17.16"] },
+    { "id": 183, "tasks": ["17.17"] },
+    { "id": 184, "tasks": ["17.18"] },
+    { "id": 185, "tasks": ["17.19"] },
+    { "id": 186, "tasks": ["17.26"] },
+    { "id": 187, "tasks": ["17.20"] },
+    { "id": 188, "tasks": ["17.21"] },
+    { "id": 189, "tasks": ["17.22"] },
+    { "id": 190, "tasks": ["17.27"] },
+    { "id": 191, "tasks": ["17.28"] },
+    { "id": 192, "tasks": ["17.29"] },
+    { "id": 193, "tasks": ["17.30"] },
+    { "id": 194, "tasks": ["17.31"] },
+    { "id": 195, "tasks": ["17.23"] },
+    { "id": 196, "tasks": ["17.24"] },
+    { "id": 197, "tasks": ["17.25"] },
+    { "id": 198, "tasks": ["17.32"] },
+    { "id": 199, "tasks": ["17.33"] },
+    { "id": 200, "tasks": ["17.34"] },
+    { "id": 201, "tasks": ["17.35"] },
+    { "id": 202, "tasks": ["17.36"] },
+    { "id": 203, "tasks": ["8"] }
   ]
 }
 ```

@@ -14,6 +14,8 @@ Changed in group 9: the work runs in the order groups 1 to 4, then 5, 6, 9, 7, 8
 
 Changed in group 12: the sounds become haunted (Requirement 146), and the wrong sound of Requirement 35 changes.
 
+Changed in group 17: group 17 (Requirements 178 to 195) fixes display and wording of the Trade Learn, Check and Simulate tabs and moves the bats behind the panels. Each older line that it changes carries a "Changed in group 17" note.
+
 ### Facts found in the existing code
 
 - **Shared theme file.** `skeleton/theme.css` draws, on two pseudo-elements of `.hh-root`, one moon, two cobwebs and one strip of mist (`::before`, fixed, behind the content), and one box that holds three bats (`::after`, fixed, behind the content, drifting across in 60 seconds). The bat drift is the only `@keyframes` in the file, and a `prefers-reduced-motion` block stops it. The file also defines the class `hh-pumpkin` (a small pumpkin before a title), the candle classes `hh-candles`, `hh-candle`, `hh-candle--lit`, `hh-candle--out` (each candle 1.25rem by 2.25rem), and the ghost classes `hh-ghost`, `hh-ghost--1`, `hh-ghost--2`, `hh-ghost--3`. All images are flat-colour SVG data URIs on empty elements. Its fallback palette is background `#1a1423`, text `#f5f0e8`, orange `#ff9a3c`, focus ring `#ffd23f`. The `.hh-root` rule fixes a centred column of at most 48rem. Changed in group 9: the moon leaves the backdrop and moves into the Header row (Requirement 44), and the flat-fill and opacity limits are relaxed for the moon and the Scene_Strip images only (Requirement 47). Changed in group 9: the one box of three bats and its single 60-second drift leave Theme_CSS and are replaced by separately moving bats that live in the Shell (Requirements 15, 47 and 48), so the `.hh-root::after` bat rule and the bat `@keyframes` no longer live in this file.
@@ -24,7 +26,7 @@ Changed in group 12: the sounds become haunted (Requirement 146), and the wrong 
 - **Source scans.** The scans of `skeleton/src` forbid the browser globals `window`, `document`, `navigator`, `localStorage`, `sessionStorage`, `fetch` and a few more. A further scan of the `.ts` and `.tsx` files under `skeleton/src/ui` forbids the substrings `bulb`, `light`, `dim`, `sound`, `audio`, `voltage`, `resistance`, `lamp`, `flicker`, `glow`, `color`, `colour`, `volume` and `ohm`, comments included. The Physics scan forbids `Audio(`, `<audio` and `AudioContext`, any storage name, and `window`, `document` and `location` outside one browser file. The Trade UI scan forbids storage and network names. A Trade shell test requires that the app reads and writes no `localStorage` while it renders and the language switches. Physics tests require every `<svg>` in the Physics app to have `role="img"` and an accessible name.
 - **Physics visual group.** The Physics app already draws the circuit with a battery plus and minus mark, an ammeter circle, bulb states (dark, flicker, lit with a warm glow, bright), a battery voltage label, and a Circuit_Note that holds the assumption texts. The Physics rules state that the assumption texts are never hidden, that circuit labels stay between 16px and 24px on screen, and that the title carries `hh-pumpkin`. The Physics app lays out the explore steps with a CSS `order` rule, which the Trade checker style test would reject in its own sheets. Changed in group 9: the ideal-battery text stays on screen on Predict, Observe and Practise, and the other assumption texts sit behind one Assumptions_Button (Requirement 56), and the 26rem circuit width is replaced (Requirement 51).
 - **Trade checker page.** The Trade checker is one page. The sections run in a stack: position inputs (with sliders for stop and target, in one `fieldset` that learning mode disables), outputs, charges, break-even, warnings, edge, simulator, learning panel, notes, assumptions. The warnings appear as a list of Tombstones, one for each fired warning, and nothing lists the passed checks. There are no tabs, no market toggle and no header. The learning panel reuses the shared `PractisePanel`, so the candles and hints appear there too.
-- **Trade simulator today.** The simulator panel takes Trades per run and Check length, has a "Run again" button, and shows median streak, 95th-percentile streak, longest streak, a chance figure, and a streak-loss figure. The number of runs is a fixed constant (2000). The single win-rate box is the typed input of the Edge check on the Check tab, and it appears in the Simulate Stage on the Simulate tab, one box at a time. There is no histogram, no account-over-time band, no deepest-drop figure, and no win-size or loss-size input.
+- **Trade simulator today.** The simulator panel takes Trades per run and Check length, has a "Run again" button, and shows median streak, 95th-percentile streak, longest streak, a chance figure, and a streak-loss figure. The number of runs is a fixed constant (2000). The single win-rate box is the typed input of the Edge check on the Check tab, and it appears in the Simulate Stage on the Simulate tab, one box at a time. Changed in group 17: the Simulate tab gets its own box and value, so there is no shared box any more (Requirement 182). There is no histogram, no account-over-time band, no deepest-drop figure, and no win-size or loss-size input.
 - **Hidden-answer placeholder.** In learning mode the formatter in `apps/trade-checker/ui/display.ts` returns the label of the key `trade.learn.hidden` in place of a formatted number. `OutputsPanel` then writes the currency symbol in front of the number text for every money row.
 - **Empty boxes.** The two empty bordered boxes on the Physics Practise screen are the feedback region and the result region. Both are live regions that existing requirements and tests keep in the document at all times, and `ui.css` gives each a border, padding and background.
 
@@ -184,7 +186,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 7. THE Redesign SHALL show every state that colour marks (correct, wrong, lit, dark, open, closed, active tab, active language) with a text, a shape or an icon change as well as a colour change.
 8. THE Redesign SHALL add a new contrast test file for the correct colour and the wrong colour, which computes each ratio of criterion 5 from the six-digit hexadecimal values with the WCAG 2.x formula and includes one hand-worked example in a comment.
 9. THE existing contrast tests for the existing palette SHALL stay unchanged and SHALL keep covering criteria 1 to 4.
-10. WHILE a moving bat passes over text, THE Redesign SHALL accept a contrast ratio for that text below the ratios of criteria 1 to 5, and THE Redesign SHALL change no palette value and no static contrast rule. Changed in group 9: this is the only exception to criteria 1 to 5, and its reason is the finding in Requirement 48 criterion 7.
+10. WHILE a moving bat passes over text, THE Redesign SHALL accept a contrast ratio for that text below the ratios of criteria 1 to 5, and THE Redesign SHALL change no palette value and no static contrast rule. Changed in group 9: this is the only exception to criteria 1 to 5, and its reason is the finding in Requirement 48 criterion 7. Changed in group 17: the bats now sit behind the text (Requirement 180), where the worked figure of text over a bat holds (9.56 to 1), so the exception is no longer needed. It stays written, and no palette value changes.
 
 ### Requirement 6: Tap size
 
@@ -313,7 +315,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 
 #### Acceptance Criteria
 
-1. THE Bats_Layer SHALL hold at least three bats, each its own decorative element in the Shell, SHALL draw every bat above the Content, and SHALL give each bat its own looping path that covers the width and the height of the viewport and its own duration between 15 and 30 seconds, with no two bats sharing a duration, as Requirement 40 lists. Changed in group 9: this replaces the three bats in one box with the single 60-second drift of Theme_CSS. The layering is settled in Requirement 48.
+1. THE Bats_Layer SHALL hold at least three bats, each its own decorative element in the Shell, SHALL draw every bat above the Content, and SHALL give each bat its own looping path that covers the width and the height of the viewport and its own duration between 15 and 30 seconds, with no two bats sharing a duration, as Requirement 40 lists. Changed in group 9: this replaces the three bats in one box with the single 60-second drift of Theme_CSS. The layering is settled in Requirement 48. Changed in group 17: the bats no longer draw above the Content. They draw behind every panel, the Header and the Content (Requirement 180).
 2. THE Bats_Layer SHALL ignore pointer events.
 3. THE Bats_Layer SHALL be hidden from assistive technology and SHALL hold no text.
 4. WHILE Reduced_Motion is on, THE Bats_Layer SHALL follow Requirement 7 criterion 1.
@@ -467,7 +469,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 2. THE Check_Tab Card SHALL show a Checks list with one row for each of the five existing warnings, each row showing a name, the value and the limit in the form "value / limit", and a pass or fail mark with text.
 3. THE Check_Tab Card SHALL name the rows Position size, Loss at stop, Reward after costs, Costs vs 1R and Costs vs target profit.
 4. THE Check_Tab Card SHALL take the "Reward after costs" row value from the engine's reward multiple after costs, and SHALL show the user's own threshold for that warning as the limit.
-5. THE Check_Tab Card SHALL show a "Show every charge" button, closed on load, that opens the existing charges tables from the existing cost result.
+5. THE Check_Tab Card SHALL show a "Show every charge" button, closed on load, that opens the existing charges tables from the existing cost result. Changed in group 17: the button is already replaced by the charge summary (group 11 follow-up), and the two tables are replaced by the Charge_Card (Requirement 194).
 6. THE Check_Tab Card SHALL show each charge exactly as the existing cost result gives it, with no change to the fee maths.
 
 ### Requirement 27: Check tab footer
@@ -487,7 +489,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 #### Acceptance Criteria
 
 1. THE Simulate_Tab SHALL show a note that the win and loss sizes come from the Check_Tab, costs included.
-2. THE Simulate_Tab SHALL show the existing inputs Trades per run and Check length, the win rate of the Edge check, and the existing "Run again" button, and SHALL show the number of runs, 2000, as plain text with no input. Changed in group 13: the Simulate_Tab also shows the read-only "Risk per trade" row under Loss size (Requirement 152). The runs note stays plain text with no input.
+2. THE Simulate_Tab SHALL show the existing inputs Trades per run and Check length, the win rate of the Edge check (Changed in group 17: the Simulate_Tab has its own win-rate box and value, Requirement 182), and the existing "Run again" button, and SHALL show the number of runs, 2000, as plain text with no input. Changed in group 13: the Simulate_Tab also shows the read-only "Risk per trade" row under Loss size (Requirement 152). The runs note stays plain text with no input.
 3. THE Simulate_Tab SHALL show the Win size and the Loss size in money, as the engine uses them, and SHALL show no R conversion, because R figures stay on the Check_Tab behind the rule of Requirement 33. Changed in group 13: the Risk per trade row is a percent of the account and not an R figure, so this rule stays.
 4. WHEN the learner activates "Run again", THE Simulate_Tab SHALL draw a new set of runs with a new seed.
 5. THE Simulate_Tab SHALL keep the existing input validation, the seed rule and the compute-once rule of the simulator unchanged. Changed in group 13: the compute-once rule stays for `simulateStreaks`, which gets no extra call. The new Account_Simulator runs once for each change of its own arguments, which include the account, the win size and the loss size (Requirement 159).
@@ -660,7 +662,7 @@ These decisions are settled. The requirements below state each one as a firm rul
 2. THE Redesign SHALL grow the runtime export list of `skeleton/react` by the new Shell components only, and SHALL grow the `exports` map of `skeleton/package.json` from three entries to four by adding `./tones`. The earlier pin of three exports is overridden to four, because the Sound_Module must live outside `skeleton/src` and needs a package export to be imported. These are the two edits, both in one test file, that Requirement 41 allows.
 3. THE Redesign SHALL replace the artwork of the hint ghost with the Lantern_Helper artwork, and SHALL keep the ghost class names, the file name and `boundGhostLevel`, so that no ghost rule of an earlier spec is overridden.
 4. THE Redesign SHALL change the candle size in Theme_CSS (1.25rem by 2.25rem today) to a larger size, because the reference design shows larger candles. No requirement of an earlier spec states a candle size, so this changes a value and not a rule, and the other candle rules (one candle for each budget try, blown-out candles last, a different shape for a blown-out candle, hidden from assistive technology) SHALL be kept.
-5. THE Redesign SHALL override the rule of the shared-theme spec (Requirement 3 criterion 2) that places every background decoration behind the content, for the bats only, because the reference design shows bats flying above the content. THE bats SHALL keep `pointer-events: none` and the opacity limit of 0.4 (text may fall below 4.5 to 1 only while a moving bat passes over it, Requirement 5 criterion 10). Changed in group 9: the bats fly above the Content on separate looping paths over the whole viewport, each with its own duration between 15 and 30 seconds, and sit behind the Content under Reduced_Motion (Requirement 48). The bats are Shell elements, and Theme_CSS no longer holds them.
+5. THE Redesign SHALL override the rule of the shared-theme spec (Requirement 3 criterion 2) that places every background decoration behind the content, for the bats only, because the reference design shows bats flying above the content. THE bats SHALL keep `pointer-events: none` and the opacity limit of 0.4 (text may fall below 4.5 to 1 only while a moving bat passes over it, Requirement 5 criterion 10). Changed in group 9: the bats fly above the Content on separate looping paths over the whole viewport, each with its own duration between 15 and 30 seconds, and sit behind the Content under Reduced_Motion (Requirement 48). The bats are Shell elements, and Theme_CSS no longer holds them. Changed in group 17: the override of this criterion is withdrawn, because the bats now sit behind the content like every other decoration (Requirement 180).
 6. THE Redesign SHALL override the content-column width of the shared-theme spec (Requirement 2 criterion 3, at most 48rem) for the Shell Body, because the two-column layout needs more width.
 7. THE Redesign SHALL keep every other rule of the shared-ui, shared-theme, physics-app, trade-checker-app and trade-simulator specs, including: the palette values and their tests; the backdrop moon and its contrast figures; the flat-colour, no-gradient and no-text rules for images; the rule that decorations carry the `hh-` prefix, hold no text and are hidden from assistive technology; the focus rule; the no-animation rule for `ui.css`; the single `@keyframes` of Theme_CSS and of `physics.css`; the rule that circuit labels stay between 16px and 24px; the rule that assumption texts are never hidden; the lights-out mapping; the hint ladder and budget rules; the no-storage and no-network rules; the "no new shared catalogue keys" rule; the ban on `order` and `-reverse` in Trade_UI stylesheets; and the no-advice wording rules. Changed in group 9: the following kept rules change as the named requirements state. The backdrop moon and its contrast figures (Requirement 44), the flat-colour rule for images (Requirement 47, moon and Scene_Strip only), the single `@keyframes` of Theme_CSS and the single 60-second bat drift (Requirements 15 and 47: the bats become separately moving bats, and the bat `@keyframes` move to `skeleton/shell.css`), the 16px to 24px circuit label band stays kept, the 26rem circuit width (Requirement 51), the never-hidden assumption texts (Requirement 56: the ideal-battery text stays never hidden, and the other assumption texts sit behind the Assumptions_Button), and the hint-stack position (Requirement 55: the earlier hints sit outside the Hint_Box, below it). Changed in group 9: the contrast of text under a bat is relaxed only while a moving bat passes over it, and the palette and every static contrast rule stay kept (Requirement 5 criterion 10).
 8. THE Redesign SHALL be a separate spec and SHALL NOT amend the shared-ui or shared-theme specs.
@@ -789,19 +791,19 @@ Group 9 (Requirements 42 to 69) tidies the look and layout of both apps against 
 
 #### Acceptance Criteria
 
-1. THE Bats_Layer SHALL draw every bat above the Content, the Header and the Scene_Strip, with a positive stacking order. Changed in group 9: this is the settled layering and replaces the earlier choice between behind, above and between. Changed in group 9: the bats container is `position: fixed` and so forms its own stacking context, therefore the stacking order is set on the container only, and no criterion gives a single bat its own `z-index`.
+1. THE Bats_Layer SHALL draw every bat above the Content, the Header and the Scene_Strip, with a positive stacking order. Changed in group 9: this is the settled layering and replaces the earlier choice between behind, above and between. Changed in group 9: the bats container is `position: fixed` and so forms its own stacking context, therefore the stacking order is set on the container only, and no criterion gives a single bat its own `z-index`. Changed in group 17: the container now draws behind the Header, the Body and the footer region (Requirement 180), and no longer above them.
 2. THE Bats_Layer SHALL give each bat its own looping path that covers the width and the height of the viewport, and its own duration between 15 and 30 seconds, with no two bats sharing a duration.
 3. THE Bats_Layer SHALL ignore pointer events, so that every control stays pressable.
 4. THE Bats_Layer SHALL be hidden from assistive technology and SHALL hold no text.
 5. THE bats SHALL keep flat fills and a fill opacity of at most 0.4.
-6. WHILE Reduced_Motion is on, THE bats SHALL not move and SHALL sit behind the Content, with a stacking order below the Body. Changed in group 9: the reduced-motion block lowers the `z-index` of the bats container below the Body, and sets no `z-index` on any single bat, because one bat cannot leave the stacking context of its container.
-7. Removed in group 9: no bat opacity can both keep text under a bat at 4.5 to 1 and keep the bat visible. With bat `#8a63c7` blended over both the text colour and the background `#1a1423`, orange text `#ff9a3c` keeps 4.5 to 1 only while the bat opacity is at most 0.317 (0.3178 before rounding down), and the bat keeps 1.5 to 1 against `#1a1423` only at an opacity of at least 0.332 (0.3319 before rounding up). At 0.4 the orange text under a bat is 3.74 to 1. THE bats SHALL stay above the Content at an opacity of at most 0.4, and text MAY fall below 4.5 to 1 only while a moving bat passes over it. THE palette and every static contrast rule SHALL stay unchanged. THE text-under-a-bat contrast test, which this criterion once required, is removed.
+6. WHILE Reduced_Motion is on, THE bats SHALL not move and SHALL sit behind the Content, with a stacking order below the Body. Changed in group 9: the reduced-motion block lowers the `z-index` of the bats container below the Body, and sets no `z-index` on any single bat, because one bat cannot leave the stacking context of its container. Changed in group 17: the bats sit behind the Content in both modes, so this rule no longer differs from the normal layering (Requirement 180 criterion 4).
+7. Removed in group 9: no bat opacity can both keep text under a bat at 4.5 to 1 and keep the bat visible. With bat `#8a63c7` blended over both the text colour and the background `#1a1423`, orange text `#ff9a3c` keeps 4.5 to 1 only while the bat opacity is at most 0.317 (0.3178 before rounding down), and the bat keeps 1.5 to 1 against `#1a1423` only at an opacity of at least 0.332 (0.3319 before rounding up). At 0.4 the orange text under a bat is 3.74 to 1. THE bats SHALL stay above the Content at an opacity of at most 0.4, and text MAY fall below 4.5 to 1 only while a moving bat passes over it. THE palette and every static contrast rule SHALL stay unchanged. THE text-under-a-bat contrast test, which this criterion once required, is removed. Changed in group 17: the bats no longer stay above the Content, so the sentence "THE bats SHALL stay above the Content" no longer holds (Requirement 180). The opacity limit of 0.4 and the unchanged palette stay.
 8. Removed in group 9: the rule that lowered the bat opacity when the criterion 7 test failed, because the criterion 7 test is removed and the bat opacity is never lowered to fix text contrast.
 9. THE bats SHALL keep at least 1.5 to 1 against the page background, so that they stay visible, as the existing bat visibility case requires.
 10. THE following Appearance_Only_Tests change because of the bat change, each with its reason, under Requirement 69: in `tests/theme-static.test.tsx`, the case "has exactly one @keyframes rule", because the bat `@keyframes` leave Theme_CSS and the count there becomes zero; in the same file, the case "has a prefers-reduced-motion block", only if no reduced-motion block remains in Theme_CSS, because the block that stops the bats moves to `skeleton/shell.css`; in `tests/theme-contrast.test.ts`, the suite "bat images contrast", whose cases "finds the .hh-root::after rule and its images" and the three image cases look up the `.hh-root::after` rule of Theme_CSS, which leaves, so they read the bat rules in `skeleton/shell.css` instead. THE worked bat figures (blend 70.8, 51.6, 100.6; text 9.56; orange 5.13; page 1.66) SHALL stay as they are while the bat opacity stays at 0.4. Changed in group 9: criterion 8 no longer lowers the opacity, so no recomputation applies.
 11. THE bats container SHALL carry the stacking order of criteria 1 and 6, and THE bats SHALL each be at most 4rem wide.
 12. THE keyframes of each bat SHALL move the bat at every step: no step SHALL pause the bat, and no two consecutive steps SHALL hold equal positions.
-13. THE test suite SHALL read the CSS text of `skeleton/shell.css` and check that the bats container sets a positive `z-index` above the Body, that the reduced-motion block sets a `z-index` on the container below the Body, and that no single bat rule sets a `z-index`.
+13. THE test suite SHALL read the CSS text of `skeleton/shell.css` and check that the bats container sets a positive `z-index` above the Body, that the reduced-motion block sets a `z-index` on the container below the Body, and that no single bat rule sets a `z-index`. Changed in group 17: the container `z-index` is now below the Body in both modes, and the test changes as Requirement 180 criterion 8 states.
 
 ### Requirement 49: Narrow windows and Bengali
 
@@ -1167,7 +1169,7 @@ The findings of this part come from reading the code at a laptop width of 1440px
 3. THE pass or fail mark SHALL keep its existing text and SHALL add a decorative shape glyph, drawn by CSS in an empty span with `aria-hidden="true"`.
 4. THE pass shape and THE fail shape SHALL differ in form, so that the state does not show by colour alone.
 5. THE glyph span SHALL follow Requirement 60 criteria 1, 2 and 6.
-6. THE `textContent` of each row and the class string `trade-check trade-check-<id>` SHALL stay exactly as they are today.
+6. THE `textContent` of each row and the class string `trade-check trade-check-<id>` SHALL stay exactly as they are today. Changed in group 17: the row has two labelled columns and a sentence, so the combined "value / limit" `textContent` changes (Requirement 192); the class string, the glyph and the Pass and Fail words stay.
 7. THE accessible name of each row SHALL hold no glyph character.
 8. THE test suite SHALL check that each row has one empty `aria-hidden` glyph span, that the row `textContent` and class string are unchanged, and that the CSS draws a different shape for pass and for fail.
 9. THE three columns (name, "value / limit", mark) SHALL stay on one line in every row at every width, including 360px. Only the name column takes the free width (`minmax(0, 1fr)`) and MAY wrap its text; the other two columns are `max-content`. No narrow-width rule or container query SHALL move the mark to another line, and the Checks list SHALL have no second track template.
@@ -1731,7 +1733,7 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 1. THE Tile grid SHALL use as many columns as fit with a minimum of 10.625rem (170px) and a gap of 0.75rem.
 2. EACH Tile SHALL have the panel token, a 1px panel border, a radius of 1rem and a padding of 1rem.
 3. THE Tile label SHALL be 0.8125rem in the muted token, THE Tile figure SHALL use the heading font at 1.875rem (30px), weight 600 and tabular digits, and THE Tile note SHALL be 0.8125rem in the faint token.
-4. THE Tile figures SHALL keep every value on one line, as Requirement 76 states.
+4. THE Tile figures SHALL keep every value on one line, as Requirement 76 states. Changed in group 17: the hidden label is not a value and wraps in small text (Requirement 179).
 5. THE Tile label, figure and note SHALL keep their existing text, order and numbers.
 6. THE test suite SHALL read the CSS text and check the values.
 
@@ -1783,7 +1785,7 @@ Verified in the code: the verdict line is the paragraph `.trade-verdict`, above 
 1. THE verdict card SHALL have a radius of 1.25rem, a padding of 1.5rem, a 1px border `#5a2640` and a gap of 0.875rem.
 2. THE card background SHALL be the flat `#2a1420`, and THE Group_10 work SHALL use no gradient on it (user decision).
 3. THE headline SHALL use the heading font at 1.625rem, weight 600 and line height 1.25, and SHALL be the existing verdict line.
-4. THE tombstone row SHALL show the existing small tombstones at 1.875rem by 2.375rem (30 by 38 units), each a `#4a4060` stone with a cross `#8d80a8`, with a gap of 0.375rem, aligned at the base and wrapping.
+4. THE tombstone row SHALL show the existing small tombstones at 1.875rem by 2.375rem (30 by 38 units), each a `#4a4060` stone with a cross `#8d80a8`, with a gap of 0.375rem, aligned at the base and wrapping. Changed in group 17: the stones are about twice the size, upright, with an outline and a number on each (Requirement 193).
 5. THE row SHALL keep the rules of Requirement 29 criterion 2: at most 20 stones, a "more" text above 20, no stone while the number is hidden, and hidden from screen readers.
 6. THE card SHALL add no eyebrow, no "half the runs" line and no further sentence.
 7. THE test suite SHALL read the CSS text and the markup and check the stone size and the gap.
@@ -2221,7 +2223,7 @@ Group 11 (Requirements 132 to 145) makes the Trade checker Check tab at a window
 1. THE Card column SHALL show the Verdict_Card first.
 2. THE Verdict_Card SHALL have a radius of 1.25rem, a 1px border `#6b3a14`, a padding of 1.5rem, a gap of 1.25rem and a background of `linear-gradient(135deg, #2b1a10, #1c1530)`, with items centred on the cross axis.
 3. THE Verdict_Card SHALL show, in this order: the Haunted_Stone drawing at 4rem by 4.75rem, then a text column that holds the eyebrow, the headline and the body line.
-4. THE eyebrow SHALL read "{fired} · {passed}" from the existing key `trade.verdict.line` in 0.8125rem, uppercase, letter-spacing 0.4px, colour `#ffb066`.
+4. THE eyebrow SHALL read "{fired} · {passed}" from the existing key `trade.verdict.line` in 0.8125rem, uppercase, letter-spacing 0.4px, colour `#ffb066`. Changed in group 17: the eyebrow shows two lines, "Warnings fired: {fired}." and "Checks passed: {passed}.", from two keys (Requirement 188). The Catalogue never read "{fired} · {passed}".
 5. THE headline SHALL be the existing text of the main warning (the first fired warning in `WARNING_IDS` order, with the observed value and the threshold) in the heading font, weight 600, 1.625rem and line height 1.25.
 6. THE body line SHALL hold the warning name and the "main" marker, in 0.9375rem, line height 1.5, colour `#d8cde6`.
 7. THE Verdict_Card SHALL add no sentence and no advice wording.
@@ -2385,7 +2387,7 @@ Group 11 (Requirements 132 to 145) makes the Trade checker Check tab at a window
 
 **Changed in group 11 (follow-up): six Trade Check changes.** These override the earlier group 11 requirements and the mockup where they differ. They apply in English and in Bengali; each new Bengali entry is a Needs_Review_Entry. No calculation, no file under `apps/trade-checker/src` and no Protected_File changes.
 
-1. Checks panel: the "Show every charge" button is replaced at the bottom of the panel by a compact summary table with the columns "At target" and "At stop" and the rows buy-side total, sell-side total and round-trip total. The table uses only the existing `atTarget` and `atStop` values, the same formatter, currency symbol and hidden-answer handling as ChargesTable, and its own class (not `trade-charges`). Under it, a link "See below for more details" goes to the Charges heading and is at least 44px tall. The two full charge tables are always visible in the Charges section.
+1. Checks panel: the "Show every charge" button is replaced at the bottom of the panel by a compact summary table with the columns "At target" and "At stop" and the rows buy-side total, sell-side total and round-trip total. The table uses only the existing `atTarget` and `atStop` values, the same formatter, currency symbol and hidden-answer handling as ChargesTable, and its own class (not `trade-charges`). Under it, a link "See below for more details" goes to the Charges heading and is at least 44px tall. The two full charge tables are always visible in the Charges section. Changed in group 17: the Charge_Card replaces the two tables (Requirement 194), and the summary table is headed "Charges (fees and taxes)" (Requirement 192).
 2. Warning stones are thin and tall, about 10rem wide, in a centred wrapping row with equal height per row and two per row at 400px. Stone text is at least 0.875rem and wraps. Soil and moss have a fixed height, and bottom padding keeps the text clear of them. RIP is centred above the text, the tilt is kept and nothing overflows. The Verdict_Card and the Simulate stones do not change.
 3. Price chart labels: the target and break-even labels sit above their lines, and the buy and stop labels sit below them, as in `design-ref/trade-check.png`. No line passes through any label, including a two-line label, and labels never overlap or leave the drawing, including when prices are very close. `price-chart-layout.ts`, the viewBox and the layout test positions may change.
 4. The sentence that says the two cost warnings use different sale prices is 0.8125rem and in the muted colour.
@@ -2956,3 +2958,309 @@ Group 15 (Requirements 166 to 175) makes five look fixes on the Physics Practise
 8. THE change SHALL be CSS only: no markup, no words, no i18n, no key and no engine logic.
 9. THE change SHALL replace the "Empty boxes" note of this document's context ("`ui.css` gives each a border, padding and background") for the result region, and the dashed `.hh-revealed` and `.hh-worked` boxes of `physics.css`. Requirement 20 criteria 2 to 4 stay in force.
 10. THE test that reads the `.hh-result` rule of `ui.css` for a border, padding and background (`tests/ui-practise-empty-boxes.test.tsx`, "ui.css gives both boxes a border, padding and background (the cause)") MAY change, in the result box assertion only. THE new tests SHALL be in `tests/practise-answer-css.test.ts`. No Protected_File SHALL change.
+
+
+### Group 17 introduction note: Trade Learn, Check and Simulate display fixes
+
+Group 17 (Requirements 178 to 195) fixes display and wording problems found in the running apps. It covers: the hidden-value label in Learn mode (A), the bats layer (B), the Learn finish screen (C), separate win rates (D), the Learn givens and money input (E, F), the Bengali wording of the profit word, the 1R name and the share tile (G, H, I), the verdict line (J), the assumptions list (K), the price list under the price ladder (L), the common-mistake box (M), the Checks panel (N), the Simulate tombstones (O) and the charges display (P). It runs after group 15 and the Requirement 176 and 177 work, and before the final hand check (task 8).
+
+**Evidence limit.** The criteria come from reading the code named in each requirement and the existing tests. The running apps were not viewed, so each look criterion carries a CSS-text or markup test and a hand check item for the user. The example numbers of Requirement 190 were checked by hand against `apps/trade-checker/fees/rates.ts` and `position.ts`, and against the hand-worked comments of `tests/trade-checker/analyse.test.ts` and `position.test.ts` (18.06, 17.96, 29.94 and 65.96). The break-even price 101.51 is not in any existing test and is a hand-worked figure.
+
+**Terms.**
+- **Hidden_Spot**: any place where a number would show and the formatter returns the hidden label instead (`createFormatter` in `apps/trade-checker/ui/display.ts`, key `trade.learn.hidden`).
+- **Hidden_Note**: the one full sentence "Hidden until you answer this step.", moved to the new key `trade.learn.hidden-note`.
+- **Finish_Box**: the box of Requirement 181.
+- **Sim_Win_Rate**: the win rate that belongs to the Simulate tab only (Requirement 182).
+- **Price_List**: the list under the price ladder drawing (Requirement 190).
+- **Charge_Card**: the display of Requirement 194.
+- **Learn_Given**: a given value of the learning problem (`problem.givens` built in `apps/trade-checker/src/learn/plan.ts`).
+
+**Settled decisions.**
+- No engine logic, no hint ladder rule and no fee maths change. Changes under `skeleton/src/ui` are presentation options that are off for the Physics_App, and each task names the file and the reason (Requirement 178).
+- The English wording of the user's request is used as written. The Bengali is a draft: a sentence changes only where it does not match the calculation, and every changed Bengali string is reported. The Bengali texts written in this group are Needs_Review_Entries.
+- Where a requirement replaces an older line, the older line stays and carries a "Changed in group 17" note.
+- The Physics_App looks and behaves as before, except the bats (Requirement 180).
+
+### Requirement 178: Limits and test handling for group 17
+
+**User Story:** As a maintainer, I want group 17 limited to display and wording, so that the maths, the hint ladder and the Physics_App stay as they are.
+
+#### Acceptance Criteria
+
+1. THE group 17 work SHALL change no engine logic, no hint ladder rule, no budget rule and no fee maths, and SHALL change no formula in `apps/trade-checker/src`. IF an item cannot be done without such a change, THEN THE Implementer SHALL stop that item and report it as a question.
+2. THE Physics_App SHALL look and behave as before, except the bats (Requirement 180). A change under `skeleton/src/ui` SHALL be presentation only, SHALL be an optional prop or option that is off for the Physics_App, SHALL leave the markup of the Physics_App unchanged when the option is absent, and THE task SHALL name each such file and the reason (Requirement 2 criterion 2). The option names, type names and comments SHALL avoid the substrings that the scan of `skeleton/src/ui` bans (`bulb`, `light`, `dim`, `sound`, `audio`, `voltage`, `resistance`, `lamp`, `flicker`, `glow`, `color`, `colour`, `volume`, `ohm`).
+3. THE group 17 work SHALL put every user-facing text in a Catalogue key (`trade.*` in `apps/trade-checker/i18n`), with no hard-coded JSX text, no hard-coded `aria-label`, no inline `style` attribute, no inline colour, and no `toFixed`, `Math.round` or other rounding call in `.ts` or `.tsx` UI code. A new Trade_UI class SHALL follow the existing `trade-` naming and a new shared class SHALL start with `hh-`.
+4. THE English entry of each new key SHALL be a plain string and THE Bengali entry SHALL be `{ text, review: "needs-review" }`, with the same `{name}` placeholders in both languages, Western digits, and the reader addressed as আপনি. THE Implementer SHALL edit `apps/trade-checker/i18n/bn.json` with the editor tool only, in UTF-8 with no byte-order mark, and never with a scripted or regular-expression rewrite.
+5. WHILE a learning problem is running, THE group 17 work SHALL show no new value that equals the answer text of an unanswered step. Every new number SHALL go through the existing formatter (`fmt`), so that the Hidden_Spot rule of Requirement 179 applies to it.
+6. THE group 17 work SHALL change no Protected_File: `scan.ts`, `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, every `tsconfig` file and the Vitest config. THE group 17 work SHALL add no dependency, no `order` rule and no `-reverse` direction in a Trade_UI stylesheet, and no sentence-like string in a file under `apps/trade-checker/src`.
+7. THE group 17 work SHALL add no new Trade_Logic formula. A figure that Trade_Logic does not return today SHALL be computed by a pure function that returns a number only, and THE task that needs it SHALL stop and report it as a question (Requirements 190 and 194).
+8. THE group 17 work MAY change an existing test only where one of its requirements names the test, the assertion before and after, and the reason. No logic test, key-coverage test, accessible-name test or Protected_File SHALL change. IF another existing test fails, THEN THE task SHALL stop, report the test and the assertion, and not change the test.
+9. THE new texts that Requirements 179 to 194 name SHALL be listed in `apps/trade-checker/src/trade-keys.ts` or `apps/trade-checker/src/learn/keys.ts` only where those files list the keys of their group, and THE task SHALL check `tests/trade-checker/trade-keys.test.ts`, `catalogues.test.ts` and `sim-keys.test.ts` before it edits a key list.
+10. WHEN a group 17 task is complete, THE full test suite SHALL pass and THE typecheck SHALL report no error, and the task text SHALL say so.
+11. BINDING RULES for every group 17 task and sub-agent: do not commit, push, check out, reset, clean or stash; edit files with the editor tool only; read every existing test that reads a file the task changes, including the generic scans, before editing; and do not save the text of the request that started this group in any repository file.
+
+### Requirement 179: Hidden values show a short label that wraps (item A)
+
+**User Story:** As a learner in Learn mode, I want a hidden number to show only a short word that fits its place, so that no hidden text overlaps another.
+
+#### Acceptance Criteria
+
+1. THE value of `trade.learn.hidden` SHALL change to "Hidden" in English and to "লুকানো" in Bengali, and THE sentence "Hidden until you answer this step." (Bengali: "এই ধাপের উত্তর না দেওয়া পর্যন্ত লুকানো।") SHALL move to the new key `trade.learn.hidden-note`.
+2. EVERY Hidden_Spot SHALL show the short label in small text (at most 0.875rem) that can wrap (`white-space: normal`, `overflow-wrap: anywhere`), through one shared class (for example `trade-hidden`) set on the element that holds the label. THE hook SHALL be the existing `isHiddenAnswer` guard of `apps/trade-checker/ui/hidden-answer.ts`.
+3. THE Hidden_Spots SHALL include every place that writes `fmt` output, in both languages: the Check tiles, the Simulate tiles, the Simulate Stage money rows and the Risk per trade row, the Checks list values (the check sentences of Requirement 192 are left out instead), the Verdict_Card headline and the stone text (which hold `{observed}` inside a sentence), the Price_Chart hidden line and the Price_List, the Outputs, Charges, Break-even and Edge sections, the charge summary and the Charge_Card, the Streak_Loss_Line, the histogram and the Account_Panel. THE task SHALL list every place it finds by searching `apps/trade-checker/ui` for `fmt(`, `isHiddenAnswer` and `symbolFor`.
+4. WHERE the label stands inside a sentence, THE sentence SHALL stay readable with the one word in place of the number, and no currency symbol, percent sign or unit SHALL follow or precede it (Requirements 34 and 65 stay in force). THIS holds for the Verdict_Card headline and the stone text. The one exception is the check sentences of the Checks panel, where a hidden number leaves out the whole sentence (Requirement 192 criterion 4).
+5. WHILE at least one Hidden_Spot is on the active tab, THE Hidden_Note SHALL show once, above the tiles of that tab, and SHALL show nowhere else. WHILE no Hidden_Spot is on the active tab, THE Hidden_Note SHALL NOT show.
+6. THE Hidden_Spot rule SHALL replace the `white-space: nowrap` and the 1.875rem figure size only for the hidden label. A visible number SHALL keep every rule of Requirements 76 and 111. THE hidden label is exempt from the one-line rule of Requirements 76 and 111 criterion 4, because it is a word and not a value.
+7. AT 360px, in English and in Bengali, no Hidden_Spot SHALL overlap another element, clip or cause sideways scrolling.
+8. THE existing tests that read the old text of `trade.learn.hidden` MAY change in that text only, each reported before and after: `tests/trade-checker/ui-account-chart.test.tsx` (`HIDDEN_PANEL` and the case that expects "Hidden until you answer this step."), and any other test that spells the sentence. THE tests that count the label (`ui-learn-hiding.test.tsx`, `hiddenLabelCount`) SHALL change only if the new Hidden_Note changes the count, and THE task SHALL say how.
+9. THE test suite SHALL add a render test for each Hidden_Spot group, a CSS-text test for the wrap rule, and a test that the Hidden_Note shows once per tab, with a hand-worked count in a comment.
+
+### Requirement 180: Bats behind panels (item B)
+
+**User Story:** As a learner, I want the bats to fly behind every panel, the header and the content, so that they never cover text and show only over empty background.
+
+#### Acceptance Criteria
+
+1. THE Bats_Layer SHALL draw every bat behind the Header, the Body (the Stage and the Card), the footer region and every panel, and above the page background. THE stacking order of the bats container SHALL be below the stacking order of the Header and the Body, in `skeleton/shell.css` only.
+2. THE bats SHALL show only over empty background: wherever a panel has an opaque background (the Stage panel and the Card panel in both apps), no bat SHALL show through it.
+3. THE bats SHALL pass in front of the Scene_Strip and behind everything else. This is settled: the bats container SHALL come after the Scene_Strip in the document and SHALL share its stacking order.
+4. WHILE Reduced_Motion is on, THE bats SHALL not move and SHALL sit in the same layer as in criterion 1.
+5. THE bats SHALL keep every other rule: at least three bats, flat fills, an opacity of at most 0.4, each at most 4rem wide, each with its own path and its own duration from 15 to 30 seconds, `pointer-events: none`, `aria-hidden`, no text, and no `z-index` on a single bat rule.
+6. THE DOM position of the bats container (directly after the Scene_Strip, outside it) SHALL stay as `tests/ui-shell.test.tsx` requires.
+7. THE hand check SHALL confirm at 360px, 768px and a laptop width that a bat never covers text or a control, and that a bat shows over the empty background only.
+8. THE tests that read the stacking order of the bats MAY change in that assertion only, each reported before and after (Requirement 69 criterion 1): in `tests/shell-bats-css.test.ts` the case "the bats container sits above the Body and no bat rule sets a z-index" (the `z-index` greater than `BODY_Z` becomes a value below `BODY_Z`) and the case "under reduced motion the container drops below the Body ..." (the reduced-motion value stays below `BODY_Z`, and the rule no longer changes the layer). `tests/shell-bats-bands-css.test.ts`, `tests/theme-contrast.test.ts` and `tests/shell-svg.test.tsx` SHALL stay unchanged.
+9. THE new test SHALL read `skeleton/shell.css` and check the container `z-index` against the Header and Body values, with the working in a comment.
+
+### Requirement 181: Learn finish screen (item C)
+
+**User Story:** As a learner who finished the last step, I want to see the feedback of the last step, then one clear finish box with one button to practise again, so that I am not confused by a Start button and a new round with no message.
+
+#### Acceptance Criteria
+
+1. THE first task SHALL add a failing test that runs the learning problem to its end and checks that no Start button shows while `learning` is true and that the Finish_Box shows once the phase is completed. The test SHALL fail while the bug exists. The cause read from the code: in `apps/trade-checker/ui/trade-app.tsx` `started` is `learning && !isEnded(engineState)`, and `isEnded` in `apps/trade-checker/ui/session.ts` is true when the phase is completed or when the phase is practise and no step is unresolved, so when the last step is resolved `LearnPanel` shows the Start button again, and a press starts a new round (`restart(true)`) with no message.
+2. WHILE `learning` is true, THE Learn tab SHALL show no "Start learning mode" button and no other start button, including when every practise step is resolved and the phase is not yet completed. THE Learn tab SHALL show no Leave button once every step is resolved. THE existing Continue button (`ui.practise.advance`) SHALL stay on the last step, THE Practise panel SHALL stay on screen with the feedback or the revealed solution of the last step, and THE inputs SHALL unlock when every step is resolved, as `isEnded` does today.
+3. WHEN the phase is completed, THE Finish_Box SHALL show in place of the Completed screen, with the heading "You have finished all the lessons!" (Bengali "আপনি সব পাঠ শেষ করেছেন!"), the final answers, and one button "Practise again" (Bengali "আবার অনুশীলন করুন"). THE final answers SHALL list every step of the learning problem: the prompt, the correct answer and its unit. A step that was revealed SHALL be included. THE values SHALL come from the learning plan (`plan.steps`, `answerText` and `unit`) and SHALL NOT be rounded in UI code.
+4. WHILE the Finish_Box shows, THE Finish_Box SHALL hold exactly one button, "Practise again", and no Start button and no Leave button SHALL show.
+5. WHEN the learner activates "Practise again", THE app SHALL build a fresh engine from the current analysis in the current language and SHALL start the learning problem, as the Start button does today (`restart(true)`).
+6. THE Finish_Box SHALL replace the Completed screen only. THE Practise panel and its "Advance" button SHALL stay as the shared `PractisePanel` renders them before the phase is completed, and no "All done" message of the Completed screen SHALL show together with the Finish_Box.
+7. THE Finish_Box SHALL be a labelled region with a heading (`h2`), SHALL receive keyboard focus on its heading when it appears, and SHALL keep the existing live-region behaviour of the practise result.
+8. THE new Catalogue keys SHALL be `trade.learn.finished-title`, `trade.learn.practise-again` and `trade.learn.final-answers` (heading of the list: "Final answers", Bengali "চূড়ান্ত উত্তর").
+9. THE Finish_Box SHALL be a Trade_UI component in `apps/trade-checker/ui`, with no change under `skeleton`.
+10. THE existing test `tests/trade-checker/ui-learn.test.tsx` MAY change in two cases, each reported before and after. (a) "enables the controls at the end of the problem without rebuilding the engine": the last line `expect(mustButton(text("trade.learn.start")).disabled).toBe(false)` becomes `expect(buttonWith(text("trade.learn.start"))).toBeNull()`, with one added check that the Continue button (`ui.practise.advance`) is on screen and that the Finish_Box is not; the checks that the win-rate box and the reset button are enabled and that `.hh-practise` and `.hh-worked` are on screen stay. (b) "rebuilds the engine on Start after the problem ended": the call `start()` (a press of the Start button) after `runToEnd()` becomes a press of the Continue button, then checks that the Finish_Box shows with the final answers and that no Start button shows, then a press of "Practise again"; the checks that follow (the Predict heading is shown, `.hh-practise` is null, the fieldset is disabled) stay. THE case "rebuilds the engine when a learning input changes after the problem ended" stays unchanged, because the edit rebuilds the engine and clears `learning`, so the Start button shows again, and the task SHALL confirm this by running it. `tests/trade-checker/ui-learn-hiding.test.tsx`, `sound-warning-bell.test.tsx`, `ui-sim-stage.test.tsx`, `ui-simulator.test.tsx`, `ui-sliders.test.tsx` and `ui-risk-more-inputs.test.tsx` press Start only before a problem and SHALL stay unchanged unless the task reports a conflict.
+11. THE test suite SHALL cover a run with every step correct and a run where one step is revealed, in both languages.
+
+### Requirement 182: Separate win rates (item D)
+
+**User Story:** As a trade checker user, I want the Simulate tab to have its own win rate box, so that changing the Check tab win rate never changes the simulation and the other way round.
+
+#### Acceptance Criteria
+
+1. THE Check tab win-rate box SHALL be used only for the Edge check (the average result per trade).
+2. THE Simulate tab SHALL have its own win-rate box and its own value (Sim_Win_Rate), held in the form state beside the existing `winRate` text (a new text field, for example `simWinRate`), and THE Sim_Win_Rate SHALL start empty.
+3. WHEN the learner changes one win rate, THE other win rate SHALL NOT change in the same render or in a later render, including after a tab change, a language change and "Run again".
+4. THE account, the win amount and the loss amount of the simulation SHALL still come from the Check tab (`analysis.trade.account`, `analysis.position.netTargetProfit`, `analysis.position.netStopLoss`).
+5. THE Simulate tab SHALL read and validate the Sim_Win_Rate with the same rules as the Edge win rate (a number from 0 to 100, error key `trade.rule.win-rate-invalid`), by an existing function of Trade_Logic (for example `analyseTrade` called with the Sim_Win_Rate as `winRate`), and SHALL add no new validation rule.
+6. THE reset action (`reset`) SHALL clear the Sim_Win_Rate. THE learning lock (`disabled` while a learning problem has started) SHALL apply to both boxes.
+7. THE Simulate tab SHALL show the prompt "Enter a win rate to run the simulator." while the Sim_Win_Rate is empty, whatever the Check tab win rate is.
+8. THE Check tab SHALL hold exactly one win-rate box and THE Simulate tab SHALL hold exactly one win-rate box, each with a label of its own (the Check tab key stays `trade.edge.win-rate`, the Simulate tab key is new, for example `trade.sim.field.win-rate`).
+9. THE existing tests that type into the shared win-rate box and expect the simulator figures MAY change where they read the win rate, each reported before and after: `tests/trade-checker/ui-simulator.test.tsx`, `ui-sim-stage.test.tsx` (including the case that edits the win rate before a lesson), `ui-sim-verdict.test.tsx`, `ui-sim-streak-figures.test.tsx` and `ui-form-state.test.tsx` (the initial form). `ui-edge.test.tsx` and `ui-inputs.test.tsx` SHALL stay unchanged.
+10. THE test suite SHALL add a test that changing one box leaves the other unchanged in both directions, with a hand-worked example in a comment.
+
+### Requirement 183: Learn givens for the profit and break-even questions (item E)
+
+**User Story:** As a learner, I want the numbers that the hint uses to be given with the question, so that I do not need to open hint 3 to find them.
+
+#### Acceptance Criteria
+
+1. THE profit question (step `net-target-profit`) SHALL give "Cost if sold at target" (Bengali "টার্গেটে বিক্রি করলে খরচ"), taken from `position.atTarget.roundTripTotal`.
+2. THE break-even question (step `break-even`) SHALL give every charge value that its hint 3 uses (`trade.learn.template.break-even.hint3`): the sell rate (`position.sellRate` as a percent, as the template shows it), the flat sell cost (`position.sellFlat`) and the buy-side cost (`position.atTarget.buySideTotal`), each with a label from a new `trade.learn.given.*` key. THE proposed labels are "Sell rate" / "বিক্রয়ের হার", "Flat sell cost" / "বিক্রয়ে নির্দিষ্ট খরচ" and "Buy-side cost" / "ক্রয়ের দিকের খরচ".
+3. THE givens of a step SHALL show only on that step. THE other steps SHALL keep their givens as today (account, buy price, stop, target and, when set, shares).
+4. THE per-step givens SHALL be built in `apps/trade-checker/src/learn/plan.ts` as data (ids, label keys, values, unit) and SHALL be shown through an optional presentation option of `PractisePanel` in `skeleton/src/ui/practise-panel.tsx` that is off for the Physics_App (Requirement 178 criterion 2). THE option SHALL NOT change the engine, the step order or the hint ladder. IF the shared type `GivenValue` or `StepConfig` would have to change, THEN THE task SHALL stop and report it as a question.
+5. THE values SHALL use the same decimals as the hint text (`decimalsFor`: 2 for money, and the sell rate with 6 decimals as in `runValues`), and SHALL NOT be rounded in UI code.
+6. WHILE the text of a Learn_Given equals the answer text of an unanswered step, THE given SHALL show the Hidden_Spot label instead of the number (Requirement 178 criterion 5).
+7. THE new keys SHALL be added to `LEARN_STATIC_KEYS` in `apps/trade-checker/src/learn/keys.ts` and to both Catalogues, with the same placeholders.
+8. THE hint 3 texts SHALL stay as they are.
+9. THE share-count question (step `shares`) cannot be answered without the risk per trade, which shows only in hint 3 today. THE shares step SHALL give "Risk per trade" (Bengali "প্রতি ট্রেডে ঝুঁকি") through a new `trade.learn.given.*` key, with the value followed by a percent sign (the percent after the number, for example "1%"), taken from the same risk value that hint 3 uses as `{risk-percent}`. THE currency-symbol-first option of Requirement 184 applies to currency values only and SHALL NOT move this percent sign. THE shares step SHALL NOT give the loss per share (`{loss-per-share}`), because the learner works it out.
+10. THE shared option and the optional per-step givens SHALL be accepted as written in criterion 4, and the task SHALL still stop and report a question if `GivenValue` or `StepConfig` would have to change.
+
+### Requirement 184: Learn money input (item F, Trade only)
+
+**User Story:** As a learner, I want money to show the currency symbol first and the unit box to start on that symbol, so that I do not pick the unit again on every try.
+
+#### Acceptance Criteria
+
+1. IN the givens of the learning problem, THE currency symbol SHALL come before the number (₹2000.00, and $ for the US profile), through an optional presentation option of `PractisePanel` that is off for the Physics_App. WHEN the option is absent, THE markup (number, no-break space, unit) SHALL be unchanged.
+2. ON a question whose answer has a currency unit (`price-risk`, `net-target-profit`, `break-even`), THE unit box SHALL start on the currency symbol (₹ or $) on every step and on every try, so that a wrong try does not leave the box on the placeholder. THE learner MAY still choose another option.
+3. ON the share-count question (answer unit `null`), THE unit box SHALL NOT show, and the submitted unit SHALL be `null`.
+4. THE option SHALL live in `skeleton/src/ui/practise-panel.tsx` and `practise-parts.tsx` (`AnswerForm`), SHALL be off for the Physics_App, and SHALL use no new `ui.` key. THE unit options SHALL still be built from the problem config (`unitOptions`), as Requirement 18 criterion 4 requires.
+5. THE typed answer SHALL reach the engine unchanged, and the engine rules (unit missing, unit mismatch) SHALL stay as they are.
+6. THE tests of the shared panel (`tests/ui-practise.test.tsx` and the Physics Practise tests) SHALL stay unchanged because the option is absent there. THE Trade learning tests that look for the unit placeholder MAY change in that assertion only, each reported before and after.
+7. THE test suite SHALL cover the three money steps, the shares step, a wrong try, and the US profile ($).
+
+### Requirement 185: The word "profit" in the Trade Bengali text (item G)
+
+**User Story:** As a Bengali-speaking trade checker user, I want the plain word "লাভ" for profit everywhere, so that the text uses one familiar word.
+
+#### Acceptance Criteria
+
+1. IN `apps/trade-checker/i18n/bn.json`, every use of "মুনাফা" SHALL become "লাভ", with the grammar fixed ("মুনাফার" becomes "লাভের"). THE count found by searching the file is 17 entries, one use each (the user counted 17). AFTER the change, a search for "মুনাফা" SHALL find none. THE task SHALL verify the count before it edits.
+2. THE entries are: `trade.scope-note`, `trade.output.gross-target-profit`, `trade.output.net-target-profit`, `trade.break-even-win-rate.unreachable`, `trade.warning.cost-of-target-profit`, `trade.threshold.cost-of-target-profit`, `trade.warning.which-exit`, `trade.verdict.name.cost-of-target-profit`, `trade.learn.predict`, `trade.learn.net-target-profit.prompt`, `trade.learn.net-target-profit.hint1`, `trade.learn.net-target-profit.hint2`, `trade.learn.net-target-profit.misc.forgot-costs.name`, `trade.learn.template.net-target-profit.hint3`, `trade.learn.template.net-target-profit.solution`, `trade.learn.template.net-target-profit.misc.forgot-costs.reason` and `trade.learn.break-even.prompt`.
+3. THE English text, every key, every `{name}` placeholder and every review flag SHALL stay unchanged.
+4. THE test suite SHALL add a test that reads `bn.json` and checks that no "মুনাফা" is left and that the placeholder sets of the changed entries match the English entries.
+
+### Requirement 186: The name of 1R in the Trade Bengali text (item H)
+
+**User Story:** As a Bengali-speaking trade checker user, I want 1R named "খরচের আগে স্টপে ক্ষতি (1R)", so that the name says what 1R is.
+
+#### Acceptance Criteria
+
+1. IN `apps/trade-checker/i18n/bn.json`, every use of "দামের ঝুঁকি" and of the short "ঝুঁকি (1R)" SHALL become "খরচের আগে স্টপে ক্ষতি (1R)", with the grammar adjusted, except two entries that SHALL read exactly: `trade.warning.cost-of-risk` "স্টপে বিক্রি করলে যে খরচ হয়, তা 1R-এর {observed}%। সতর্কতার সীমা: {threshold}%।" and `trade.threshold.cost-of-risk` "খরচ 1R-এর এই %-এর বেশি হলে সতর্ক করুন". THE keys are: `trade.output.price-risk`, `trade.note.one-r`, `trade.warning.cost-of-risk`, `trade.threshold.cost-of-risk`, `trade.tile.risk`, `trade.learn.price-risk.prompt`, `trade.learn.price-risk.hint2`, `trade.learn.price-risk.misc.costs-in-1r.name`, `trade.learn.template.price-risk.hint3`, `trade.learn.template.price-risk.solution` and `trade.learn.template.price-risk.misc.costs-in-1r.reason`. THE task SHALL search the whole file for "দামের ঝুঁকি", "ঝুঁকি (1R)" and "ঝুঁকির (1R)" and SHALL list any other key it finds.
+2. THE prompt SHALL read "এই পজিশনে খরচের আগে স্টপে ক্ষতি (1R) কত?".
+3. A long label SHALL wrap cleanly at 360px: the tile title, the output row label and the warning texts SHALL not clip or overflow, and the tile title SHALL use `overflow-wrap: anywhere`.
+4. THE English text and every placeholder SHALL stay unchanged.
+5. THE new texts SHALL be Needs_Review_Entries, written with the editor tool only.
+6. THE test suite SHALL add a test that no "দামের ঝুঁকি" is left, and a CSS-text test for the tile title wrap rule.
+
+### Requirement 187: The share tile name (item I)
+
+**User Story:** As a Bengali-speaking trade checker user, I want the first tile to say "শেয়ারের সংখ্যা", so that the tile names the number it shows.
+
+#### Acceptance Criteria
+
+1. THE Bengali text of `trade.tile.shares` SHALL change from "কেনার শেয়ার" to "শেয়ারের সংখ্যা".
+2. THE English text "Shares to buy" SHALL stay.
+3. THE entry SHALL stay a Needs_Review_Entry, written with the editor tool only.
+
+### Requirement 188: Verdict line on two lines (item J)
+
+**User Story:** As a trade checker user, I want "Warnings fired" and "checks passed" on two separate lines, so that I read each count on its own.
+
+#### Acceptance Criteria
+
+1. THE verdict line of the Verdict_Card (`p.trade-verdict`, key `trade.verdict.line`) SHALL show "Warnings fired: {fired}." and "Checks passed: {passed}." on two separate lines, in English and in Bengali.
+2. THE two lines SHALL come from two keys, `trade.verdict.fired` and `trade.verdict.passed` (English "Warnings fired: {fired}." and "Checks passed: {passed}."; Bengali "সতর্কতা এসেছে: {fired}।" and "পরীক্ষা পাস করেছে: {passed}।", which are the two sentences of the existing Bengali entry). THE old key `trade.verdict.line` SHALL stay in both Catalogues until no file uses it, and THE task SHALL report where it is used.
+3. THE two lines SHALL be two block elements (not one text with a line break character), SHALL keep the eyebrow style (0.8125rem, uppercase, letter-spacing 0.4px, warm colour), and SHALL cause no overflow at 360px.
+4. THE counts SHALL stay as the code gives them (`shownWarnings`). WHILE the stop is too tight, the count of passed checks SHALL stay the count of the three shown checks (Requirement 33).
+5. THE tests that read the verdict line text (`ui-verdict.test.tsx`, `ui-warnings.test.tsx`, `ui-group11-a11y-order.test.tsx`) MAY change in the text assertion only, each reported before and after.
+6. NOTE for the report: Requirement 136 criterion 4 says the eyebrow reads "{fired} · {passed}", but the Catalogue text is "Warnings fired: {fired}. Checks passed: {passed}." The code and the Catalogue agree with each other, and Requirement 136 criterion 4 is out of date.
+
+### Requirement 189: Assumptions list as labelled lines (item K)
+
+**User Story:** As a trade checker user, I want each rate in the assumptions list on separate labelled lines, so that I can read the rate, its status, its source, its date and its page.
+
+#### Acceptance Criteria
+
+1. EACH rate item of the assumptions list (`apps/trade-checker/ui/assumptions-list.tsx`, `RateDetails`) SHALL show separate labelled lines: "Rate used" (Bengali "ব্যবহৃত হার"), "Status" ("অবস্থা"), "Source" ("উৎস"), "Date checked" ("যাচাইয়ের তারিখ") and "Web page" ("ওয়েব পেজ"). THE value SHALL keep its number and unit; THE status SHALL keep the existing status text; THE source SHALL be `entry.source`; THE date SHALL be `entry.verifiedOn`; THE page SHALL be the link or links of `entry.sourceUrl`, and WHERE there is none, the existing "no source page" text (`trade.assumption.no-source`).
+2. WHERE the rate's own note says the value did not come from the linked page, THE link SHALL be labelled "Related page, not the source of this value" (Bengali "সম্পর্কিত পেজ, এই মানের উৎস নয়") in place of "Web page".
+3. THE rates for which this applies, read from `apps/trade-checker/fees/rates.ts` and the notes in `apps/trade-checker/i18n/en.json`, are: `us-stock-etf.sell.sec-fee-min` (the note says the minimum comes from one broker's help page, not from the SEC), `india-etf-delivery.buy.stamp-duty` (the note says no source page names an ETF rate, and the linked NSE page is the equity delivery rate) and `us-stock-etf.sell.finra-taf-min` (the note says only third-party pages were seen, and the linked page is the FINRA schedule). THE other non-confirmed rates (`finra-taf`, `finra-taf-max`, the two commission rates) SHALL NOT use the related-page label: the FINRA entries are partly checked from the linked filing, and the commission rates have no link.
+4. THE relation of a link to its rate (source, or related page) SHALL be data and not a search in the note text. THE task SHALL store it as one new optional field of `RateEntry` in `apps/trade-checker/fees/types.ts` and its values in `apps/trade-checker/fees/rates.ts` (accepted), SHALL change no rate value, unit, status, source, link or date, and SHALL check `tests/trade-checker/rate-literals.test.ts` and the fee data tests first. IF a protected test fails or the field cannot be added without changing a Protected_File, THEN THE task SHALL stop and report it as a question.
+5. EACH line SHALL be its own element with its label, so that the list reads as label and value pairs at 360px with long links wrapping (`overflow-wrap: anywhere`).
+6. THE order, the number of items and the rule items (no rate details) SHALL stay as today.
+7. THE existing tests of the assumptions list (`ui-assumptions.test.tsx`, the details tests, the scroll tests) MAY change where they read the old single paragraph, each reported before and after.
+8. THE test suite SHALL check the three related-page rates, a source-page rate (`finra-taf`), a rate with no link, and both languages.
+
+### Requirement 190: Price list under the price ladder (item L)
+
+**User Story:** As a trade checker user, I want the list under the price drawing to show the prices and the working of each result, so that I can check every number by hand.
+
+#### Acceptance Criteria
+
+1. THE price ladder drawing (the Price_Chart SVG) SHALL keep its short labels.
+2. THE Price_List (the content of the "Price levels as a list" block, now `PriceLadder`) SHALL hold these groups, shown here for 12 shares, buy 100, stop 96 and target 104 in the India stock profile:
+   - "Prices (per share)" (Bengali "দাম (প্রতি শেয়ার)"): Target price ₹104.00 ("টার্গেট মূল্য"), Break-even price ₹101.51 ("ব্রেক-ইভেন মূল্য"), Buy price ₹100.00 ("ক্রয়মূল্য"), Stop price ₹96.00 ("স্টপ মূল্য").
+   - "Profit after costs if sold at target" (Bengali "টার্গেটে বিক্রি করলে, খরচের পরে লাভ"): ₹29.94, with the working "Price profit (104 − 100) × 12 = 48.00. Take off costs: 48.00 − 18.06 = 29.94." (Bengali "দামের লাভ (104−100)×12 = 48.00; খরচ বাদ 48.00−18.06 = 29.94").
+   - "Loss after costs if sold at stop" (Bengali "স্টপে বিক্রি করলে, খরচের পরে ক্ষতি"): ₹65.96, with the working "Price loss (100 − 96) × 12 = 48.00. Add costs: 48.00 + 17.96 = 65.96." (Bengali "দামের ক্ষতি (100−96)×12 = 48.00; খরচ যোগ 48.00+17.96 = 65.96").
+   - Break-even: its own working, in the same style: the sale money at the break-even price, minus the sale charges, covers the buy value plus the buy charges.
+3. WHEN the result after costs at the target is negative, THE heading SHALL say loss ("Loss after costs if sold at target") and not profit. THE same rule SHALL apply to the stop group if its result is not a loss.
+4. THE numbers SHALL come from Trade_Logic: the prices from the trade, the price profit and price loss from `position.grossTargetProfit` and `position.priceRisk`, the costs from `position.atTarget.roundTripTotal` and `position.atStop.roundTripTotal`, and the results from `position.netTargetProfit` and `position.netStopLoss`. Every figure SHALL go through `fmt`.
+5. FOR the break-even working, THE figures SHALL be: the sale money (`shares × break-even price`), the sale charges (the `sellSideTotal` of `calculateCosts` at the break-even price), the buy value (`shares × buy price`) and the buy charges (`position.atTarget.buySideTotal`). `calculateCosts` is an existing function and the break-even price is `breakEven.price`, but no function returns the sale charges at the break-even price today. THE task MAY add one thin pure function in `apps/trade-checker/src` that returns numbers only and reuses the existing functions with no new formula, and SHALL stop and report it as a question if it needs a new formula (Requirement 178 criterion 7). WHEN no break-even price was found, THE group SHALL show the existing "not found" text and no working.
+6. WHILE a learning problem is running, THE working of each result SHALL stay hidden until its step is answered: the price profit working until the `net-target-profit` step is answered, the price loss working and the break-even working until their steps are answered, through `fmt` and the hidden set of `hiddenTexts`.
+7. WHERE the rounded parts do not add to the rounded result (for example 48.00 − 18.06 would not equal the shown result), THE group SHALL show a short note, "Amounts are rounded, so the parts may differ from the result by {amount}." (Bengali "প্রতিটি অঙ্ক আসন্ন মান, তাই অংশগুলো ও ফলের মধ্যে {amount} তফাত হতে পারে।"), under the working. THE difference SHALL be computed without rounding in UI code, by the thin pure function of Requirement 194 criterion 8, which the first task that needs it builds and the later tasks reuse.
+8. WHILE the stop is too tight, THE group SHALL show no R figure (Requirement 33), and the working of a loss SHALL stay.
+9. THE example numbers are confirmed. 29.94, 65.96, 18.06 and 17.96 are in the hand-worked comments of `tests/trade-checker/analyse.test.ts` and `position.test.ts`. THE break-even was confirmed by running the existing Trade_Logic functions for 12 shares, buy 100, stop 96 and target 104 in the India stock profile: the break-even price is 101.51; at that price the sale money is 1218.12 and the sale charges are 16.60, which leaves 1201.52; the buy value plus the buy charges is 1201.42, so the price covers all costs; at 101.50 the price does not cover them. THE tests SHALL use these figures as the hand-worked example.
+10. THE list SHALL keep the three-track columns of Requirements 73 and 124 for the prices, and the working lines SHALL wrap at 360px with each number on one line.
+11. THE existing ladder tests (`ui-price-ladder.test.tsx`, `ui-price-ladder-columns.test.ts`) MAY change where the new groups change the markup, each reported before and after. The price chart tests SHALL stay unchanged.
+12. THE test suite SHALL check each working with the numbers above, the loss heading for a negative result, the hidden case in learning mode, and both languages.
+
+### Requirement 191: The common-mistake box in Trade Learn (item M)
+
+**User Story:** As a learner in Trade Learn mode, I want the common-mistake box to look like the Physics misconception box, so that I notice it and read the explanation.
+
+#### Acceptance Criteria
+
+1. THE Trade Learn "সাধারণ ভুল" box (`.hh-feedback__misconception` inside `.trade-learn-section`) SHALL have a thin red border, a dark red background, padding, a gap from the hint above it, and a light red heading above the explanation, in the same values as the Physics misconception box (`--hh-border-thin`, `--hh-color-wrong-box-border`, `--hh-color-wrong-box`, `--hh-color-wrong-box-text`, `--hh-radius-box`, padding `1rem 1.125rem`, gap 0.375rem).
+2. THE heading (the label and the name) SHALL be in `--hh-color-wrong-box-text` at weight 600, and THE explanation SHALL be at 0.9375rem.
+3. THE rules SHALL be scoped to `.trade-learn-section` in `apps/trade-checker/ui/trade-checker.css`, SHALL change no markup, no file under `skeleton` and no Physics rule, and SHALL show no border, background or padding while the box is empty (Requirement 20).
+4. THE state SHALL still show by text as well as colour (the label and the misconception name).
+5. EVERY text pair SHALL keep the contrast of Requirement 5, and the box SHALL wrap at 360px.
+6. THE test suite SHALL read the CSS text and check the values, with the Physics values quoted in a comment.
+
+### Requirement 192: Checks panel with two labelled columns and a sentence for each check (item N)
+
+**User Story:** As a trade checker user, I want each check to show my value and the limit in two labelled columns with one plain sentence, so that I understand what the number means.
+
+#### Acceptance Criteria
+
+1. THE Checks panel SHALL show two columns, "Yours" (Bengali "আপনার") and "Limit" (Bengali "সীমা"), with their labels above the rows.
+2. EACH limit SHALL say "at most" (Bengali "সর্বোচ্চ") or "at least" (Bengali "কমপক্ষে") before the number. THE rows Position size, Loss at stop, Costs vs 1R and Costs vs target profit SHALL say "at most", because each fires when the value is above the limit. THE row Reward after costs SHALL say "at least", because it fires when the value is below the limit (`warnings.ts`).
+3. EACH check SHALL have one plain sentence under it, with the money values written with the currency symbol:
+   - Position size: "This trade uses {position} of your {account} account." (Bengali "এই ট্রেডে আপনার {account} অ্যাকাউন্টের {position} লাগছে।"). `{position}` is `position.positionValue` and `{account}` is `trade.account`.
+   - Loss at stop: "At the stop you lose {loss} before costs, from an account of {account}." (Bengali "স্টপে বিক্রি করলে {account} অ্যাকাউন্টে খরচের আগে {loss} ক্ষতি হয়।"). `{loss}` is `position.priceRisk`.
+   - Reward: "Profit after costs at the target is {reward} times your 1R." (Bengali "টার্গেটে খরচের পরে লাভ আপনার 1R-এর {reward} গুণ।"). `{reward}` is `position.rMultiple`.
+   - Costs vs 1R: "Costs at the stop are {cost}. Your 1R is {risk}." (Bengali "স্টপে বিক্রি করলে খরচ {cost}। আপনার 1R হলো {risk}।"). `{cost}` is `position.atStop.roundTripTotal` and `{risk}` is `position.priceRisk`.
+   - Costs vs target profit: "Costs take {cost} of your {profit} price profit." (Bengali "{profit} দামের লাভ থেকে {cost} খরচে চলে যায়।"). `{cost}` is `position.atTarget.roundTripTotal` and `{profit}` is `position.grossTargetProfit`.
+   Each draft was checked against `warnings.ts`: the five observed values are `priceRisk ÷ account`, `atTarget.roundTripTotal ÷ grossTargetProfit`, `rMultiple`, `positionValue ÷ account` and `atStop.roundTripTotal ÷ priceRisk`. No Bengali sentence needed a change.
+4. EVERY number in a sentence SHALL go through `fmt`. WHEN any number of a check sentence is hidden (a Hidden_Spot), THE Checks panel SHALL leave out the whole sentence, because the "Yours" column of that row already shows the hidden label, and no money value SHALL show a number that equals an unanswered step. WHILE the stop is too tight, THE rows and sentences that use 1R (Reward and Costs vs 1R) SHALL not show (Requirement 33).
+5. THE table below the rows (the charge summary) SHALL be headed "Charges (fees and taxes)" (Bengali "চার্জ (ফি ও কর)"), through a new key `trade.checks.charges-title`, in place of the label `trade.app.section.charges` used as its accessible name today. THE link to the Charges section SHALL stay.
+6. THE value and limit of a row SHALL stay on one line each (Requirement 76), and the sentence SHALL wrap at 360px.
+7. THE `textContent` pins of Requirement 74 criterion 6 (the row text "Position size 30.00% / 50.00% Pass" and the class string) SHALL change: THE tests `ui-checks-list.test.tsx`, `ui-checks-list-glyph.test.tsx`, `ui-checks-narrow-css.test.ts` and `ui-footer-no-push-css.test.ts` MAY change where they read the old combined value text, the three tracks or the narrow block, each reported before and after. THE row class string `trade-check trade-check-<id>`, the Pass and Fail words (visually hidden) and the glyph SHALL stay.
+8. THE keys `trade.checks.value-percent`, `trade.checks.value-r`, `trade.checks.value-percent-hidden` and `trade.checks.value-r-hidden` SHALL stay until no file uses them. THE new keys SHALL be listed in the task.
+9. THE test suite SHALL check each sentence with the example numbers (for the position of Requirement 190: position 1200.00 of account 2000.00; loss 48.00; reward 0.62; cost 17.96 and risk 48.00; cost 18.06 of price profit 48.00), the hidden case, the too-tight case and both languages.
+
+### Requirement 193: Simulate tombstones (item O)
+
+**User Story:** As a trade checker user, I want larger, clearer tombstones on the Simulate tab, so that I can count the losses at a glance.
+
+#### Acceptance Criteria
+
+1. EACH Simulate tombstone SHALL be about twice the current size (1.875rem by 2.375rem, so about 3.75rem by 4.75rem), upright (no tilt), with a clear outline and a number on it (1, 2, 3 ... up to the number of stones shown).
+2. THE number SHALL be written by the stone's own element (not inside an image), through the shared number formatter, and SHALL be readable at the stone size.
+3. THE caption "Each tombstone = one loss" (Bengali "প্রতিটি সমাধিফলক = একটি ক্ষতি") SHALL show with the stones, through a new key `trade.sim.stones-caption`.
+4. THE number of stones SHALL stay at most 20, with "+N more" above 20 (`trade.sim.stones-more`), no stone while the streak is hidden, and no stone for a streak of 0 (Requirement 29 criterion 2).
+5. THE stones SHALL wrap at 360px with no sideways scrolling, and the stone row SHALL not clip a stone at the edge.
+6. THE stone list SHALL stay hidden from screen readers (the verdict states the number), so the number on a stone is decorative and SHALL NOT be read twice.
+7. THE rules SHALL be in `apps/trade-checker/ui/trade-checker.css` and `simulator-panel.tsx` only, with no `order` or `-reverse`.
+8. THE tests that pin the old stone size, the tilt and the empty `li` (`ui-tombstone-fit.test.ts`, `ui-sim-stones-art-css.test.ts`, `ui-sim-verdict.test.tsx`, `ui-simulator.test.tsx`, `ui-sim-stage.test.tsx`) MAY change in those assertions only, each reported before and after.
+9. THE test suite SHALL check the size, the upright rule, the number on each stone (1 to 20), the caption, the "+N more" case and both languages, with a hand-worked size in a comment (2 × 1.875rem = 3.75rem = 60px, 2 × 2.375rem = 4.75rem = 76px).
+
+### Requirement 194: Charges display for the target and the stop (item P)
+
+**User Story:** As a trade checker user, I want the charges of a sale at the target and at the stop shown as a total, a bar and two cards, so that I see which charge costs the most.
+
+#### Acceptance Criteria
+
+1. FOR each of the two exits (target and stop), THE Charge_Card SHALL show, in this order: the round-trip total on top, a stacked bar as inline SVG, a buy card and a sell card.
+2. THE stacked bar SHALL show the share of three parts: the buy-side charges (`buySideTotal`), the DP charge (the line with charge id `dp-charge`) and the other sell-side charges (the sell lines except the DP charge). WHERE the market has no DP charge (the US profile), THE bar SHALL have no DP segment.
+3. EACH segment SHALL have a text label with its name and amount, so that colour is not the only signal. A segment of zero SHALL not be drawn and SHALL be named in the zero row (criterion 6).
+4. THE buy card SHALL list the buy-side charge lines and the buy-side total. THE sell card SHALL list the sell-side charge lines and the sell-side total. THE lines SHALL be the existing `side.lines` of the cost result, with no new sum and no new fee maths.
+5. THE largest single charge SHALL be highlighted, chosen by comparing the amounts of the lines of both cards, never hard-coded, with a text label ("Largest charge", Bengali "সবচেয়ে বড় চার্জ") and a shape or weight change as well as colour. WHERE two lines tie, every tied line SHALL be highlighted. WHERE every line is zero, no line SHALL be highlighted.
+6. ZERO charges SHALL be muted and MAY share one row, written "Zero charges: {names}" (Bengali "শূন্য চার্জ: {names}"), with the charge names from `chargeKey`.
+7. THE note "Amounts are rounded, so a total can differ by {amount}." (Bengali "প্রতিটি অঙ্ক আসন্ন মান, তাই যোগফলে {amount} তফাত হতে পারে।") SHALL show where the displayed total differs from the sum of the displayed lines. THE Bengali words "আসন্ন মান" are used as the user wrote them, as the existing Catalogue also uses them for "rounded".
+8. THE amount SHALL be computed without rounding in UI code: THE first task that needs the difference (Requirement 190 or this requirement, whichever runs first) SHALL build one thin pure function in `apps/trade-checker/src` that reuses existing functions, returns the difference as a number (from the unrounded values and the displayed decimals) and adds no new formula, with a hand-worked test. THE later task SHALL reuse that function. IF a new formula would be needed, THEN THE task SHALL stop and report it as a question (Requirement 178 criterion 7).
+9. EVERY amount SHALL go through `fmt` and `chargeMoney` (the hidden-answer rule and the currency symbol of Requirement 34), and a hidden amount SHALL show the short label (Requirement 179). THE bar segments SHALL be drawn from the numbers, with no value text of a hidden amount.
+10. THE bar SHALL be inline SVG with `role="img"`, an accessible name from a key, and a text summary of the same data, and SHALL use no inline `style`, no inline colour and no animation. THE colours SHALL come from classes that read `--hh-*` tokens.
+11. THE Charge_Card SHALL replace the two `ChargesTable` tables in the Charges section (`trade-charges-section`). THE section heading `trade.app.section.charges` and its `id` (the target of the summary link) SHALL stay.
+12. THE cards SHALL wrap at 360px with each amount on one line (Requirement 76).
+13. THE tests that read `ChargesTable` (`ui-charges*.test.tsx`, `ui-hidden-no-currency.test.tsx`, `ui-charge-summary.test.tsx` where it reads the table) MAY change where they read the old table, each reported before and after. The fee maths tests SHALL stay unchanged.
+14. THE test suite SHALL check both exits for the three profiles, the segment shares with a hand-worked example in a comment (India stock at 104: buy 1.4248872 shown 1.42, DP 15.34, other sell 1.2946827 shown 1.29, total 18.059569888 shown 18.06; the shown parts add to 18.05, so the rounding note shows a difference of 0.01), the largest charge (DP 15.34), the zero row, the no-DP case (US), the rounding note and the hidden case.
+
+### Requirement 195: Task list and hand check for group 17
+
+**User Story:** As a maintainer, I want group 17 split into small tasks that end with a checkpoint, so that each step can be reviewed on its own.
+
+#### Acceptance Criteria
+
+1. THE task list SHALL add group 17 after group 15 and the Requirement 176 and 177 tasks, and before task 8. IT SHALL split the work into small tasks, each with one concern, and each starting with a failing test where Requirement 181 or another requirement asks for it.
+2. THE tasks SHALL run in the order of the items A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P, with the task numbers unchanged, and last the checkpoint, task 17.36. THE items are: A the hidden label (Requirement 179), B the bats (Requirement 180), C the Learn finish screen (Requirement 181), D the separate win rates (Requirement 182), E the Learn givens (Requirement 183), F the Learn money input (Requirement 184), G the word profit (Requirement 185), H the name of 1R (Requirement 186), I the share tile (Requirement 187), J the verdict lines (Requirement 188), M the common-mistake box (Requirement 191), K the assumptions lines (Requirement 189), N the Checks panel (Requirement 192), O the Simulate tombstones (Requirement 193), L the Price_List (Requirement 190) and P the Charge_Card (Requirement 194). THE run SHALL NOT stop between tasks 17.5 and 17.7, between 17.18 and 17.19, between 17.23 and 17.25, between 17.27 and 17.29, or between 17.32 and 17.35. IF the user stops the run early, THEN task 17.36 SHALL run after the last finished item.
+3. EACH task SHALL end with the full suite passing and the typecheck clean, stated in the task text, and SHALL list each existing file and test that changes and the reason.
+4. THE hand check of task 8 SHALL gain the group 17 items for the user, at 360px, 768px and a laptop width, in English and in Bengali: no Hidden_Spot overlaps; the bats show only over empty background; the Finish_Box and its button; the two win rate boxes; the new givens; the unit box; the Bengali words; the verdict lines; the assumptions lines; the Price_List; the common-mistake box; the Checks panel; the tombstones; and the Charge_Card.
