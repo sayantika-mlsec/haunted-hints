@@ -5,6 +5,7 @@ import { fillTemplate } from "../src/learn/templates";
 import { LEARN_HIDDEN_KEY } from "../src/learn/keys";
 import { summarise } from "../src/simulator/figures";
 import type { Formatter } from "./display";
+import { HIDDEN_CLASS } from "./hidden-answer";
 import { isHistogramHidden } from "./histogram-hidden";
 
 /** The most bars drawn. A wider spread of streak lengths is grouped into at most this many bars. */
@@ -96,7 +97,7 @@ export function StreakHistogram({ list, fmt, t }: StreakHistogramProps): ReactNo
     return (
       <section className="trade-histogram">
         {title}
-        <p className="trade-histogram-hidden">{t(LEARN_HIDDEN_KEY)}</p>
+        <p className={"trade-histogram-hidden " + HIDDEN_CLASS}>{t(LEARN_HIDDEN_KEY)}</p>
       </section>
     );
   }

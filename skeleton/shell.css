@@ -296,12 +296,13 @@
 }
 
 /* Bats: four separate decorative elements in a fixed box over the whole window.
-   The box sets the stacking order. It sits above the Header, the Body and the Scene_Strip.
+   The box sets the stacking order. It shares the Scene_Strip's order (0) and comes after it in the document,
+   so the bats pass in front of the strip. The Header and the Body are at 1, so the bats stay behind them.
    It ignores the pointer, so no click is blocked. No single bat rule sets a z-index. */
 .hh-bats {
   position: fixed;
   inset: 0;
-  z-index: 2;
+  z-index: 0;
   pointer-events: none;
 }
 .hh-bat {
@@ -475,12 +476,8 @@
   }
 }
 
-/* Reduced motion: the bats stand still at a fixed place and the box drops below the Body, so the bats sit behind the content. */
+/* Reduced motion: the bats stand still at a fixed place, in the same layer as when they move. */
 @media (prefers-reduced-motion: reduce) {
-  .hh-bats {
-    z-index: 0;
-  }
-
   .hh-bat::before,
   .hh-bat::after {
     animation: none;

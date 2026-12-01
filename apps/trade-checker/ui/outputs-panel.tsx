@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { PositionResult } from "../src/position";
 import { splitSign } from "./display";
 import type { Formatter } from "./display";
-import { symbolFor } from "./hidden-answer";
+import { symbolFor, valueClass } from "./hidden-answer";
 
 export interface OutputsPanelProps {
   readonly position: PositionResult;
@@ -49,7 +49,7 @@ export function OutputsPanel({ position, currencySymbol, fmt, stopTooTight = fal
               <dd>
                 {shown.sign !== "" ? <span className="trade-sign">{shown.sign}</span> : null}
                 {row.money && symbolFor(text, currencySymbol, t) !== "" ? <span className="trade-currency">{currencySymbol}</span> : null}
-                <span className="trade-number">{shown.digits}</span>
+                <span className={valueClass("trade-number", text, t)}>{shown.digits}</span>
               </dd>
             </div>
           );

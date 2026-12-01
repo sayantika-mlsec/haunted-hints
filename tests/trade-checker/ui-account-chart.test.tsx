@@ -130,7 +130,7 @@ describe("Account_Chart markup (Requirement 154)", () => {
 
 describe("Account_Chart in learning mode (Requirement 157)", () => {
   // The win size is 200 and the loss size is 100, so the money texts are "200.00" and "100.00".
-  const HIDDEN_PANEL = `Account over 10 tradesHidden until you answer this step.`;
+  const HIDDEN_PANEL = `Account over 10 tradesHidden`;
 
   it("shows the title and the hidden label alone while only the win size is hidden", () => {
     draw({ hidden: [displayNumber(WIN, 2)] });
@@ -148,7 +148,7 @@ describe("Account_Chart in learning mode (Requirement 157)", () => {
   it("shows the title and the hidden label alone while both sizes are hidden", () => {
     draw({ hidden: [displayNumber(WIN, 2), displayNumber(LOSS, 2)] });
     expect(document.body.textContent).toBe(HIDDEN_PANEL);
-    expect(HIDDEN).toBe("Hidden until you answer this step.");
+    expect(HIDDEN).toBe("Hidden");
   });
 
   it("keeps the figures when neither size is hidden", () => {

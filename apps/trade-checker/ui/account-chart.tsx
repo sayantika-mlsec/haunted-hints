@@ -5,7 +5,7 @@ import { fillTemplate } from "../src/learn/templates";
 import type { AccountBandPoint } from "../src/simulator/accounts";
 import { LABEL_GAP, SIDE, TRADE_LABEL_Y, VIEW_BOX, WIDTH, bandPath, layoutAccount, middlePoints } from "./account-chart-layout";
 import type { Formatter } from "./display";
-import { isHiddenAnswer, symbolFor } from "./hidden-answer";
+import { HIDDEN_CLASS, isHiddenAnswer, symbolFor } from "./hidden-answer";
 import { MONEY_DECIMALS } from "./money-decimals";
 
 export interface AccountChartProps {
@@ -56,7 +56,7 @@ export function AccountChart({
     return (
       <section className="trade-account-panel">
         {title}
-        <p className="trade-account-hidden">{t(LEARN_HIDDEN_KEY)}</p>
+        <p className={"trade-account-hidden " + HIDDEN_CLASS}>{t(LEARN_HIDDEN_KEY)}</p>
       </section>
     );
   }

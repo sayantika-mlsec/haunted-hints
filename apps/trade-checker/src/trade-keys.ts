@@ -140,6 +140,18 @@ export const SLIDER_KEYS: readonly string[] = [
   "trade.slider.disabled-reason",
 ];
 
+/** The one-line note above the tiles of a tab that shows a hidden-answer label. */
+export const HIDDEN_NOTE_KEY = "trade.learn.hidden-note";
+
+export const HIDDEN_NOTE_KEYS: readonly string[] = [HIDDEN_NOTE_KEY];
+
+/** The texts of the box that replaces the Completed screen of learning mode. */
+export const FINISH_BOX_KEYS: readonly string[] = [
+  "trade.learn.finished-title",
+  "trade.learn.practise-again",
+  "trade.learn.final-answers",
+];
+
 export const TRADE_UI_KEYS: readonly string[] = [
   ...APP_KEYS,
   ...MARKET_KEYS,
@@ -156,6 +168,8 @@ export const TRADE_UI_KEYS: readonly string[] = [
   ...ASSUMPTION_LABEL_KEYS,
   ...EXAMPLE_KEYS,
   ...SLIDER_KEYS,
+  ...HIDDEN_NOTE_KEYS,
+  ...FINISH_BOX_KEYS,
   ...Object.values(MINIMAL_KEYS),
   ...LEARN_STATIC_KEYS,
 ];

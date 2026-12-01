@@ -4,7 +4,7 @@ import { fillTemplate } from "../src/learn/templates";
 import { WARNING_IDS, type WarningId } from "../src/trade-types";
 import type { WarningResult } from "../src/warnings";
 import type { Formatter } from "./display";
-import { isHiddenAnswer } from "./hidden-answer";
+import { isHiddenAnswer, valueClass } from "./hidden-answer";
 
 export interface ChecksListProps {
   readonly warnings: readonly WarningResult[];
@@ -42,7 +42,7 @@ export function ChecksList({ warnings, fmt, stopTooTight = false, t, action }: C
         {shown.map((warning) => (
           <li key={warning.id} className={`trade-check trade-check-${warning.id}`}>
             <span className="trade-check-name">{t(`trade.verdict.name.${warning.id}`)}</span>{" "}
-            <span className="trade-check-value">
+            <span className={valueClass("trade-check-value", fmt(warning.observed, 2), t)}>
               {fillTemplate(t(valueKey(warning.id, isHiddenAnswer(fmt(warning.observed, 2), t))), {
                 value: fmt(warning.observed, 2),
                 limit: displayNumber(warning.threshold, 2),

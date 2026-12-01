@@ -147,15 +147,15 @@ describe("StreakHistogram in learning mode", () => {
     expect(document.querySelector("svg")).toBeNull();
     expect(bars()).toHaveLength(0);
     expect(document.querySelector(".trade-histogram-summary")).toBeNull();
-    expect(document.body.textContent).toBe("Longest losing streak per runHidden until you answer this step.");
+    expect(document.body.textContent).toBe("Longest losing streak per runHidden");
   });
 
   it("sends every number through the formatter when the median is not hidden", () => {
     // "2" is hidden but the median 3 is not: the bars show, and every "2" is replaced by the hidden label.
     draw(SHORT, ["2"]);
     expect(bars()).toHaveLength(4);
-    expect(ticks()[0]).toBe("Hidden until you answer this step.");
-    expect(summary()).toContain("between Hidden until you answer this step. and 5");
+    expect(ticks()[0]).toBe("Hidden");
+    expect(summary()).toContain("between Hidden and 5");
   });
 });
 

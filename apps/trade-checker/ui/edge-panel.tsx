@@ -3,7 +3,7 @@ import type { EdgeState } from "../src/edge";
 import { WinRateField } from "./win-rate-field";
 import { splitSign } from "./display";
 import type { Formatter } from "./display";
-import { symbolFor } from "./hidden-answer";
+import { symbolFor, valueClass } from "./hidden-answer";
 import type { FormAction } from "./form-state";
 
 export interface EdgePanelProps {
@@ -15,15 +15,15 @@ export interface EdgePanelProps {
   readonly dispatch: Dispatch<FormAction>;
   /** true while a learning problem has started */
   readonly disabled?: boolean;
-  /** false when the win-rate box is shown elsewhere (the Simulate Stage). Default true. */
+  /** Default true, and the app never sets it to false: the Edge box shows on every tab. */
   readonly showWinRate?: boolean;
   readonly fmt: Formatter;
   readonly t: (key: string) => string;
 }
 
 /**
- * Shows the edge once a valid win rate is typed. The win-rate box is rendered here unless
- * showWinRate is false, which the app sets on the Simulate tab, where the one box is in the Stage.
+ * Shows the edge once a valid win rate is typed. The Edge win-rate box is rendered here. The
+ * Simulate tab has its own box in the Stage.
  */
 export function EdgePanel({
   winRateText,
@@ -52,7 +52,7 @@ export function EdgePanel({
           <span className="trade-value">
             {shown.sign === "" ? null : <span className="trade-sign">{shown.sign}</span>}
             {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
-            <span className="trade-number">{shown.digits}</span>
+            <span className={valueClass("trade-number", edgeText, t)}>{shown.digits}</span>
           </span>
         </p>
       )}

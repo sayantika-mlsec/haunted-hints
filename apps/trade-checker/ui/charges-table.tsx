@@ -4,7 +4,7 @@ import { chargeKey, TOTAL_KEYS } from "../src/keys";
 import type { CostSide } from "../src/position";
 import { splitSign } from "./display";
 import type { Formatter } from "./display";
-import { symbolFor } from "./hidden-answer";
+import { symbolFor, valueClass } from "./hidden-answer";
 
 export interface ChargesTableProps {
   readonly captionKey: string;
@@ -33,7 +33,7 @@ export function chargeMoney(
     <span className="trade-value">
       {shown.sign === "" ? null : <span className="trade-sign">{shown.sign}</span>}
       {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
-      <span className="trade-number">{shown.digits}</span>
+      <span className={valueClass("trade-number", text, t)}>{shown.digits}</span>
     </span>
   );
 }

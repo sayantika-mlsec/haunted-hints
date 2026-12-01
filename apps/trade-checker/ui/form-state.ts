@@ -17,6 +17,8 @@ export interface FormState {
   readonly thresholds: Readonly<Record<WarningId, string>>;
   readonly settings: Readonly<Record<keyof Settings, string>>;
   readonly winRate: string;
+  /** the win rate of the Simulate tab, kept apart from the Edge win rate */
+  readonly simWinRate: string;
   readonly simTrades: string;
   readonly simStreak: string;
   /** number of Run again presses; feeds the seed */
@@ -34,6 +36,7 @@ export type TextField =
   | "sharesOverride"
   | "riskPercent"
   | "winRate"
+  | "simWinRate"
   | "simTrades"
   | "simStreak";
 
@@ -62,6 +65,7 @@ export function initialForm(): FormState {
     thresholds,
     settings,
     winRate: "",
+    simWinRate: "",
     simTrades: String(DEFAULT_TRADES_PER_RUN),
     simStreak: String(DEFAULT_CHECK_LENGTH),
     seedCounter: 0,

@@ -4,7 +4,7 @@ import { fillTemplate } from "../src/learn/templates";
 import type { StreakSummary } from "../src/simulator/figures";
 import { HIGH_PERCENT, MEDIAN_PERCENT, valueAtPercent } from "../src/simulator/percentile";
 import type { Formatter } from "./display";
-import { isHiddenAnswer } from "./hidden-answer";
+import { isHiddenAnswer, valueClass } from "./hidden-answer";
 import { MONEY_DECIMALS } from "./money-decimals";
 
 export interface StreakFiguresProps {
@@ -48,28 +48,28 @@ export function StreakTiles({ summary, drops, netTargetProfit, netStopLoss, fmt,
       <li className="trade-sim-tile trade-sim-tile-median">
         <h3 className="trade-sim-tile-title">{t("trade.sim.tile.median.title")}</h3>
         <p className="trade-sim-tile-value">
-          <span className="trade-number">{medianText}</span>
+          <span className={valueClass("trade-number", medianText, t)}>{medianText}</span>
         </p>
         <p className="trade-sim-tile-note">{t("trade.sim.tile.median.note")}</p>
       </li>
       <li className="trade-sim-tile trade-sim-tile-high">
         <h3 className="trade-sim-tile-title">{t("trade.sim.tile.high.title")}</h3>
         <p className="trade-sim-tile-value">
-          <span className="trade-number">{highText}</span>
+          <span className={valueClass("trade-number", highText, t)}>{highText}</span>
         </p>
         <p className="trade-sim-tile-note">{t("trade.sim.tile.high.note")}</p>
       </li>
       <li className="trade-sim-tile trade-sim-tile-drop-typical">
         <h3 className="trade-sim-tile-title">{t("trade.sim.tile.drop-typical.title")}</h3>
         <p className="trade-sim-tile-value">
-          <span className="trade-number">{dropText(MEDIAN_PERCENT)}</span>
+          <span className={valueClass("trade-number", dropText(MEDIAN_PERCENT), t)}>{dropText(MEDIAN_PERCENT)}</span>
         </p>
         <p className="trade-sim-tile-note">{t("trade.sim.tile.drop-typical.note")}</p>
       </li>
       <li className="trade-sim-tile trade-sim-tile-drop-bad">
         <h3 className="trade-sim-tile-title">{t("trade.sim.tile.drop-bad.title")}</h3>
         <p className="trade-sim-tile-value">
-          <span className="trade-number">{dropText(HIGH_PERCENT)}</span>
+          <span className={valueClass("trade-number", dropText(HIGH_PERCENT), t)}>{dropText(HIGH_PERCENT)}</span>
         </p>
         <p className="trade-sim-tile-note">{t("trade.sim.tile.drop-bad.note")}</p>
       </li>

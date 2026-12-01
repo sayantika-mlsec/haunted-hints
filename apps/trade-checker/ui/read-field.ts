@@ -37,3 +37,8 @@ export function toRaw(form: FormState): RawTradeInput {
     winRate: optional(form.winRate),
   };
 }
+
+/** The same input with the Simulate tab win rate in place of the Edge win rate, so the one existing check judges it. */
+export function toSimRaw(form: FormState): RawTradeInput {
+  return { ...toRaw(form), winRate: optional(form.simWinRate) };
+}

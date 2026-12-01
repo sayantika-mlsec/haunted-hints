@@ -10,7 +10,7 @@ import { splitSign } from "./display";
 import type { Formatter } from "./display";
 import { NumberField } from "./fields";
 import type { FormAction } from "./form-state";
-import { isHiddenAnswer, symbolFor } from "./hidden-answer";
+import { isHiddenAnswer, symbolFor, valueClass } from "./hidden-answer";
 import { MONEY_DECIMALS } from "./money-decimals";
 import { readCount } from "./sim-inputs";
 import { errorText, readyWinRate } from "./simulator-panel";
@@ -53,7 +53,7 @@ function MoneyFact({ className, label, value, currencySymbol, fmt, t }: MoneyFac
       <span className="trade-sim-fact-value">
         {shown.sign === "" ? null : <span className="trade-sign">{shown.sign}</span>}
         {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
-        <span className="trade-number">{shown.digits}</span>
+        <span className={valueClass("trade-number", text, t)}>{shown.digits}</span>
       </span>
     </p>
   );
@@ -75,13 +75,13 @@ function RiskFact({ lossSize, account, fmt, t }: RiskFactProps): ReactNode {
   return (
     <p className="trade-sim-fact trade-sim-risk-fact">
       <span className="trade-sim-fact-label">{t("trade.sim.stage.risk-per-trade")}</span>{" "}
-      <span className="trade-sim-risk-value">{value}</span>
+      <span className={valueClass("trade-sim-risk-value", value, t)}>{value}</span>
     </p>
   );
 }
 
 /**
- * The Stage of the Simulate tab. It holds the inputs: the win-rate box (this tab only), Win size,
+ * The Stage of the Simulate tab. It holds the inputs: the win-rate box (its own value), Win size,
  * Loss size, Trades per run, Check length, Runs and Run again. It only validates the two counts.
  * The Card runs the simulation. The seed counter lives in the form state, so Run again is one
  * action and the Card reads the same counter.
@@ -110,6 +110,8 @@ export function SimStage({
           winRateError={winRateError}
           dispatch={dispatch}
           disabled={disabled}
+          field="simWinRate"
+          labelKey="trade.sim.field.win-rate"
           t={t}
         />
       ) : null}

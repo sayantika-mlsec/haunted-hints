@@ -71,8 +71,10 @@ function query(selector: string): Element {
   return found;
 }
 
-const WIN_RATE_LABEL = "trade.edge.win-rate";
+const WIN_RATE_LABEL = "trade.sim.field.win-rate";
+const EDGE_LABEL = "trade.edge.win-rate";
 const winRateBoxes = (): HTMLInputElement[] => controls(text(WIN_RATE_LABEL));
+const edgeBoxes = (): HTMLInputElement[] => controls(text(EDGE_LABEL));
 const resultsText = (): string => document.querySelector(".trade-sim-results")?.textContent ?? "";
 const runAgain = (): HTMLButtonElement => mustButton(text("trade.sim.run-again"));
 
@@ -163,46 +165,65 @@ const allFiguresShown = (f: CardFigures): boolean =>
   tileValue("drop-typical") === f.typicalDrop &&
   tileValue("drop-bad") === f.badDrop;
 
-describe("Simulate Stage: one win-rate box", () => {
-  it("renders exactly one box on each tab, in the Stage only on Simulate", () => {
+describe("Simulate Stage: its own win-rate box", () => {
+  it("renders the Edge box once on each tab, and the Simulate box once, on the Simulate tab only", () => {
     renderApp();
     for (const tab of ["check", "learn", "simulate"] as const) {
       openTab(tab);
-      const boxes = winRateBoxes();
-      expect(boxes).toHaveLength(1);
-      const box = boxes[0];
+      expect(edgeBoxes()).toHaveLength(1);
+      expect(edgeBoxes()[0].closest(".trade-edge-section")).not.toBeNull();
+      expect(edgeBoxes()[0].closest("fieldset")).toBeNull();
       if (tab === "simulate") {
+        expect(winRateBoxes()).toHaveLength(1);
+        const box = winRateBoxes()[0];
         expect(box.closest(".trade-sim-stage")).not.toBeNull();
         expect(box.closest("fieldset")).toBeNull();
         expect(box.closest(".trade-sim-section")).toBeNull();
         expect(box.closest(".trade-edge-section")).toBeNull();
       } else {
-        expect(box.closest(".trade-edge-section")).not.toBeNull();
-        expect(box.closest(".trade-sim-stage")).toBeNull();
+        expect(winRateBoxes()).toHaveLength(0);
       }
     }
   });
 
-  it("keeps the typed value and the Edge and Card figures across tab changes", () => {
+  it("keeps each typed value apart across tab changes, with the Card figures from the Simulate box", () => {
+    // Edge box 30, Simulate box 50. The Card figures use 50 only. The Edge box keeps 30 and the Simulate box keeps 50.
     renderApp();
+    edit(EDGE_LABEL, "30");
+    openTab("simulate");
+    expect(winRateBoxes()[0].value).toBe("");
     edit(WIN_RATE_LABEL, "50");
-    for (const tab of ["simulate", "check", "learn", "simulate", "check"] as const) {
+    for (const tab of ["check", "learn", "simulate", "check"] as const) {
       openTab(tab);
-      expect(winRateBoxes()).toHaveLength(1);
-      expect(winRateBoxes()[0].value).toBe("50");
+      expect(edgeBoxes()[0].value).toBe("30");
       expect(allFiguresShown(cardFigures("50", 0, 100, 5))).toBe(true);
-      expect(query(".trade-edge-value").textContent).toContain(text("trade.edge.value"));
     }
+    openTab("simulate");
+    expect(winRateBoxes()[0].value).toBe("50");
   });
 
-  it("accepts typing in the Stage box on the Simulate tab", () => {
+  it("changing one box leaves the other unchanged, in both directions", () => {
+    // Edge 40, then Simulate 55: the Edge box still reads 40. Then Edge 10: the Simulate box still reads 55
+    // and the Card figures are those of 55 (5500 basis points), not of 10.
     renderApp();
+    edit(EDGE_LABEL, "40");
     openTab("simulate");
-    edit(WIN_RATE_LABEL, "50");
-    expect(query(".trade-sim-stage").textContent).toContain(text("trade.sim.field.trades"));
-    expect(allFiguresShown(cardFigures("50", 0, 100, 5))).toBe(true);
-    openTab("check");
-    expect(winRateBoxes()[0].value).toBe("50");
+    edit(WIN_RATE_LABEL, "55");
+    expect(edgeBoxes()[0].value).toBe("40");
+    edit(EDGE_LABEL, "10");
+    expect(winRateBoxes()[0].value).toBe("55");
+    expect(allFiguresShown(cardFigures("55", 0, 100, 5))).toBe(true);
+    fireEvent.click(runAgain());
+    expect(winRateBoxes()[0].value).toBe("55");
+    expect(edgeBoxes()[0].value).toBe("10");
+  });
+
+  it("shows the prompt while the Simulate box is empty, whatever the Edge box holds", () => {
+    renderApp();
+    edit(EDGE_LABEL, "40");
+    openTab("simulate");
+    expect(query(".trade-sim-section").textContent).toContain(text("trade.sim.prompt"));
+    expect(controls(text("trade.sim.field.trades"))).toHaveLength(0);
   });
 
   it("shows the note and the box, but no count input and no Run again, while the win rate is empty", () => {
@@ -247,19 +268,20 @@ describe("Simulate Stage: Run again", () => {
 describe("Simulate Stage: learning lock", () => {
   it("disables the Stage controls during a lesson and enables them after Leave", () => {
     renderApp();
-    edit(WIN_RATE_LABEL, "50");
     openTab("simulate");
+    edit(WIN_RATE_LABEL, "50");
     const locked = (): boolean[] => [
       winRateBoxes()[0].disabled,
+      edgeBoxes()[0].disabled,
       control(text("trade.sim.field.trades")).disabled,
       control(text("trade.sim.field.streak")).disabled,
       runAgain().disabled,
     ];
-    expect(locked()).toEqual([false, false, false, false]);
+    expect(locked()).toEqual([false, false, false, false, false]);
     fireEvent.click(mustButton(text("trade.learn.start")));
-    expect(locked()).toEqual([true, true, true, true]);
+    expect(locked()).toEqual([true, true, true, true, true]);
     fireEvent.click(mustButton(text("trade.learn.leave")));
-    expect(locked()).toEqual([false, false, false, false]);
+    expect(locked()).toEqual([false, false, false, false, false]);
   });
 });
 
@@ -272,8 +294,8 @@ describe("Simulate Stage: money figures", () => {
     expect(analysis.position.netTargetProfit).toBeGreaterThan(0);
     expect(analysis.position.netStopLoss).toBeGreaterThan(0);
     renderApp();
-    edit(WIN_RATE_LABEL, "50");
     openTab("simulate");
+    edit(WIN_RATE_LABEL, "50");
     expect(query(".trade-sim-win-size .trade-sim-fact-value").textContent).toBe(
       symbol + displayNumber(analysis.position.netTargetProfit, MONEY_DECIMALS),
     );
@@ -286,9 +308,9 @@ describe("Simulate Stage: money figures", () => {
     const analysis = readyAnalysis("50");
     const symbol = text(CURRENCY_KEY[analysis.trade.profile]);
     renderApp();
+    openTab("simulate");
     edit(WIN_RATE_LABEL, "50");
     fireEvent.click(mustButton(text("trade.learn.start")));
-    openTab("simulate");
     const value = query(".trade-sim-win-size .trade-sim-fact-value");
     expect(value.textContent).toBe(text("trade.learn.hidden"));
     expect(value.textContent).not.toContain(symbol);
@@ -298,8 +320,8 @@ describe("Simulate Stage: money figures", () => {
   it("shows Runs as plain text 2000 with no input", () => {
     // RUN_COUNT is 2000, written with displayNumber(2000, 0).
     renderApp();
-    edit(WIN_RATE_LABEL, "50");
     openTab("simulate");
+    edit(WIN_RATE_LABEL, "50");
     const runs = query(".trade-sim-runs");
     expect(runs.textContent).toBe(text("trade.sim.stage.runs") + " " + displayNumber(RUN_COUNT, 0));
     expect(runs.querySelector("input, select, button, textarea")).toBeNull();

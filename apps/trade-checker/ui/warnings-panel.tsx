@@ -3,6 +3,7 @@ import { displayNumber } from "skeleton";
 import { fillTemplate } from "../src/learn/templates";
 import type { WarningResult } from "../src/warnings";
 import type { Formatter } from "./display";
+import { isHiddenAnswer, sentenceFor } from "./hidden-answer";
 import { shownWarnings } from "./verdict-card";
 
 export interface WarningsPanelProps {
@@ -35,7 +36,7 @@ export function WarningsPanel({ warnings, fmt, stopTooTight = false, tabOff = fa
             <li key={warning.id} className="trade-tombstone">
               <span className="trade-tombstone-mark" aria-hidden="true" />
               <span className="trade-stone-rip" aria-hidden="true" />
-              {fillTemplate(t("trade.warning." + warning.id), {
+              {fillTemplate(sentenceFor(t("trade.warning." + warning.id), "observed", isHiddenAnswer(fmt(warning.observed, 2), t)), {
                 observed: fmt(warning.observed, 2),
                 threshold: displayNumber(warning.threshold, 2),
               })}

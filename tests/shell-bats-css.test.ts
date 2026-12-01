@@ -102,11 +102,11 @@ describe("bats in shell.css", () => {
     }
   });
 
-  test("the bats container sits above the Body and no bat rule sets a z-index", () => {
+  test("the bats container sits below the Body and no bat rule sets a z-index", () => {
     const box = blocks.find((b) => b.selector === ".hh-bats" && b.media === null);
     expect(box).toBeDefined();
     expect(value(box!.body, "position")).toBe("fixed");
-    expect(parseInt(value(box!.body, "z-index") ?? "", 10)).toBeGreaterThan(BODY_Z);
+    expect(parseInt(value(box!.body, "z-index") ?? "", 10)).toBeLessThan(BODY_Z);
     for (const b of blocks.filter((x) => /^\.hh-bat(--\d+)?$/.test(x.selector))) {
       expect(declarationsOf(b.body).map(([p]) => p), b.selector).not.toContain("z-index");
     }
@@ -150,11 +150,23 @@ describe("bats in shell.css", () => {
     expect(value(off!.body, "animation")).toBe("none");
   });
 
-  test("under reduced motion the container drops below the Body and every bat animation is off", () => {
+  // Hand-worked: the container z-index is 0, below the Header (1) and the Body (1), and equal to the Scene_Strip (0).
+  // The container comes after the Scene_Strip in the document, so at equal order it paints in front of the strip.
+  test("the container z-index is below the Header and the Body and equal to the Scene_Strip", () => {
+    const z = (selector: string): number => {
+      const rule = blocks.find((b) => b.selector === selector && b.media === null);
+      expect(rule, selector).toBeDefined();
+      return parseInt(value(rule!.body, "z-index") ?? "", 10);
+    };
+    const bats = z(".hh-bats");
+    expect(bats).toBeLessThan(z(".hh-shell__header"));
+    expect(bats).toBeLessThan(z(".hh-shell__body"));
+    expect(bats).toBe(z(".hh-scene"));
+  });
+
+  test("under reduced motion the container stays in the same layer and every bat animation is off", () => {
     const reduced = blocks.filter((b) => b.media !== null && /prefers-reduced-motion/i.test(b.media));
-    const box = reduced.find((b) => b.selector === ".hh-bats");
-    expect(box).toBeDefined();
-    expect(parseInt(value(box!.body, "z-index") ?? "", 10)).toBeLessThan(BODY_Z);
+    expect(reduced.some((b) => b.selector === ".hh-bats")).toBe(false);
     for (const r of batRules) {
       const off = reduced.find((b) => b.selector === r.selector);
       expect(off, r.selector).toBeDefined();

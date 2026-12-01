@@ -25,7 +25,7 @@ function expectNothingRevealed(): void {
   expect(document.querySelector("svg")).toBeNull();
   expect(document.querySelectorAll("rect")).toHaveLength(0);
   expect(document.querySelector(".trade-histogram-summary")).toBeNull();
-  expect(document.body.textContent).toBe("Longest losing streak per runHidden until you answer this step.");
+  expect(document.body.textContent).toBe("Longest losing streak per runHidden");
 }
 
 describe("isHistogramHidden", () => {

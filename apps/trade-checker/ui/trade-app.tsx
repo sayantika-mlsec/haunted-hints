@@ -21,7 +21,7 @@ import { errorMap } from "./field-errors";
 import { createFormatter } from "./display";
 import { formReducer, initialForm } from "./form-state";
 import { MoreInputs, PositionInputs } from "./position-inputs";
-import { toRaw } from "./read-field";
+import { toRaw, toSimRaw } from "./read-field";
 import { LearnPanel } from "./learn-panel";
 import { analysisKey, createSession, isEnded } from "./session";
 import type { Session } from "./session";
@@ -41,6 +41,8 @@ import { useLearningSounds } from "./use-learning-sounds";
 import { useWarningBell } from "./use-warning-bell";
 import { TradeFooter } from "./trade-footer";
 import { Tiles } from "./tiles";
+import { hiddenSpotOnTab } from "./hidden-note";
+import { HIDDEN_NOTE_KEY } from "../src/trade-keys";
 import { PriceChart } from "./price-chart";
 import { ChecksList } from "./checks-list";
 import { Tabs } from "./tabs";
@@ -60,6 +62,8 @@ export interface TradeAppProps {
 export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
   const [form, dispatchForm] = useReducer(formReducer, undefined, initialForm);
   const analysis = useMemo(() => analyseTrade(toRaw(form)), [form]);
+  // The same position with the Simulate tab win rate. Everything else in it equals `analysis`.
+  const simAnalysis = useMemo(() => analyseTrade(toSimRaw(form)), [form]);
   // Every input goes through this dispatch, which decides the warning bell in the input path.
   const dispatch = useWarningBell(form, analysis, dispatchForm);
   const errors = useMemo(() => errorMap(analysis.kind === "invalid" ? analysis.errors : []), [analysis]);
@@ -102,6 +106,10 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
 
   const winRateError =
     analysis.kind === "ready" && analysis.winRateError !== null ? t(ruleKey(analysis.winRateError.code)) : null;
+  const simWinRateError =
+    simAnalysis.kind === "ready" && simAnalysis.winRateError !== null
+      ? t(ruleKey(simAnalysis.winRateError.code))
+      : null;
   const check = tab === "check";
   const footerProfile = PROFILES.find((id) => id === form.profile) ?? US_PROFILE;
   const cardOff = (own: boolean, base: string): string => (own ? base : base + " trade-tab-off");
@@ -196,16 +204,16 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 </DetailsBlock>
               </div>
             </div>
-            {analysis.kind === "ready" ? (
+            {simAnalysis.kind === "ready" ? (
               <SimStage
-                analysis={analysis}
-                winRateText={form.winRate}
-                winRateError={winRateError}
+                analysis={simAnalysis}
+                winRateText={form.simWinRate}
+                winRateError={simWinRateError}
                 tradesText={form.simTrades}
                 streakText={form.simStreak}
                 dispatch={dispatch}
                 disabled={started}
-                currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                currencySymbol={t(CURRENCY_KEY[simAnalysis.trade.profile])}
                 fmt={fmt}
                 t={t}
                 shown={tab === "simulate"}
@@ -231,6 +239,9 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
             {/* Card column order (Requirement 137): Verdict_Card, tiles, price ladder and checks, then the other stones. */}
             {analysis.kind === "ready" ? (
               <div className={cardOff(check, "trade-overview")}>
+                {check && hiddenSpotOnTab(tab, analysis, fmt, stopTooTight, t) ? (
+                  <p className="trade-hidden-note">{t(HIDDEN_NOTE_KEY)}</p>
+                ) : null}
                 <Tiles
                   position={analysis.position}
                   breakEven={analysis.breakEven}
@@ -276,21 +287,22 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
             {analysis.kind === "ready" ? (
               <StoneArea warnings={analysis.warnings} fmt={fmt} stopTooTight={stopTooTight} tabOff={!check} t={t} />
             ) : null}
-            {analysis.kind === "ready" ? (
+            {simAnalysis.kind === "ready" ? (
               <section
                 className={cardOff(tab === "simulate", "trade-sim-section")}
                 aria-labelledby="trade-sim-title"
               >
                 <h2 id="trade-sim-title">{t("trade.app.section.simulator")}</h2>
                 <SimulatorPanel
-                  analysis={analysis}
+                  analysis={simAnalysis}
                   tradesText={form.simTrades}
                   streakText={form.simStreak}
                   seedCounter={form.seedCounter}
                   dispatch={dispatch}
                   disabled={started}
-                  currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
+                  currencySymbol={t(CURRENCY_KEY[simAnalysis.trade.profile])}
                   fmt={fmt}
+                  hiddenNote={tab === "simulate" && hiddenSpotOnTab(tab, simAnalysis, fmt, stopTooTight, t)}
                   t={t}
                 />
               </section>
@@ -300,6 +312,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 session={session}
                 learning={learning}
                 started={started}
+                completed={engineState.phase === "completed"}
                 onStart={() => {
                   restart(true);
                 }}
@@ -367,7 +380,6 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                   currencySymbol={t(CURRENCY_KEY[analysis.trade.profile])}
                   dispatch={dispatch}
                   disabled={started}
-                  showWinRate={tab !== "simulate"}
                   fmt={fmt}
                   t={t}
                 />

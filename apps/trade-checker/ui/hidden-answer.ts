@@ -11,3 +11,19 @@ export function isHiddenAnswer(formatted: string, t: (key: string) => string): b
 export function symbolFor(formatted: string, currencySymbol: string, t: (key: string) => string): string {
   return isHiddenAnswer(formatted, t) ? "" : currencySymbol;
 }
+
+/** The class on the element that holds the hidden-answer label. The stylesheet makes it small and lets it wrap. */
+export const HIDDEN_CLASS = "trade-hidden";
+
+/** The class list of an element that holds a formatted value: the base class, plus the hidden class while the value is hidden. */
+export function valueClass(base: string, formatted: string, t: (key: string) => string): string {
+  return isHiddenAnswer(formatted, t) ? base + " " + HIDDEN_CLASS : base;
+}
+
+/**
+ * A sentence template for a placeholder that may be hidden. While the value is hidden, the percent sign or the R
+ * that follows the placeholder is left out, so the label stands alone in the sentence.
+ */
+export function sentenceFor(template: string, name: string, hidden: boolean): string {
+  return hidden ? template.replace(new RegExp("\\{" + name + "\\}[%R]", "g"), "{" + name + "}") : template;
+}

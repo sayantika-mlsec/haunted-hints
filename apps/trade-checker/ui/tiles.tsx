@@ -3,7 +3,7 @@ import type { BreakEvenResult } from "../src/break-even";
 import type { PositionResult } from "../src/position";
 import { fillTemplate } from "../src/learn/templates";
 import type { Formatter } from "./display";
-import { isHiddenAnswer, symbolFor } from "./hidden-answer";
+import { isHiddenAnswer, symbolFor, valueClass } from "./hidden-answer";
 
 export interface TilesProps {
   readonly position: PositionResult;
@@ -37,7 +37,7 @@ export function Money({ text, currencySymbol, t, grouped = true }: MoneyProps): 
   const parts = (
     <>
       {symbolFor(text, currencySymbol, t) !== "" ? <span className="trade-currency">{currencySymbol}</span> : null}
-      <span className="trade-number">{text}</span>
+      <span className={valueClass("trade-number", text, t)}>{text}</span>
     </>
   );
   return grouped ? <span className="trade-value">{parts}</span> : parts;
@@ -66,7 +66,7 @@ export function Tiles({ position, breakEven, buyPrice, currencySymbol, fmt, stop
       <li className="trade-tile trade-tile-shares">
         <h3 className="trade-tile-title">{t("trade.tile.shares")}</h3>
         <p className="trade-tile-value">
-          <span className="trade-number">{sharesText}</span>
+          <span className={valueClass("trade-number", sharesText, t)}>{sharesText}</span>
         </p>
         <p className="trade-tile-note">
           {t("trade.tile.position-value")} <Money text={valueText} currencySymbol={currencySymbol} t={t} />
@@ -86,7 +86,7 @@ export function Tiles({ position, breakEven, buyPrice, currencySymbol, fmt, stop
         </p>
         <p className="trade-tile-note">{t("trade.tile.at-stop")}</p>
         {stopTooTight ? null : (
-          <p className="trade-tile-note trade-tile-percent">
+          <p className={valueClass("trade-tile-note trade-tile-percent", percentText, t)}>
             {isHiddenAnswer(percentText, t) ? percentText : fillTemplate(t("trade.tile.percent-of-r"), { percent: percentText })}
           </p>
         )}

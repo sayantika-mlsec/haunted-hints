@@ -1802,7 +1802,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - H10: Changed in group 17: the design questions are answered (see the group 17 order note above and each task's "Answered" line). A task keeps a stop only for its stop condition (a protected test fails, `GivenValue` or `StepConfig` would change, a new formula would be needed). Tasks that add a catalogue key check, before editing, `apps/trade-checker/src/trade-keys.ts` and `apps/trade-checker/src/learn/keys.ts`; new keys are accepted in those lists where the lists hold keys of their group, after reading `trade-keys.test.ts`, `catalogues.test.ts` and `sim-keys.test.ts` first (`sim-keys.ts` is not changed).
   - _Requirements: 178.1-178.11, 195.1-195.3_
 
-  - [ ] 17.1 Item A: hidden label becomes one short word (catalogue)
+  - [x] 17.1 Item A: hidden label becomes one short word (catalogue)
     - House rules H1 to H10 apply. Specifics: catalogue text and the tests that spell the old text only.
     - Change `apps/trade-checker/i18n/en.json` and `bn.json`: `trade.learn.hidden` becomes "Hidden" (English) and "লুকানো" (Bengali, Needs_Review_Entry). Old English: "Hidden until you answer this step." Old Bengali: "এই ধাপের উত্তর না দেওয়া পর্যন্ত লুকানো।"
     - Add the key `trade.learn.hidden-note` with the old sentences: English "Hidden until you answer this step." and Bengali "এই ধাপের উত্তর না দেওয়া পর্যন্ত লুকানো।" (Needs_Review_Entry). The key is listed in a key list only after the H10 check.
@@ -1810,7 +1810,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 179.1, 179.8, 178.3, 178.4_
 
-  - [ ] 17.2 Item A: one shared Hidden_Spot class that wraps, applied to every hidden place
+  - [x] 17.2 Item A: one shared Hidden_Spot class that wraps, applied to every hidden place
     - House rules H1 to H10 apply. Specifics: Trade_UI and `trade-checker.css` only.
     - First step: list every place that writes `fmt` output by searching `apps/trade-checker/ui` for `fmt(`, `isHiddenAnswer` and `symbolFor`, and record the list in the task report. It must cover: Check tiles, Simulate tiles, Simulate Stage money rows and Risk per trade row, Checks list values, Verdict_Card headline and stone text (hidden `{observed}` inside a sentence), Price_Chart hidden line, Price ladder, Outputs, Charges, Break-even and Edge sections, charge summary, Streak_Loss_Line, histogram and Account_Panel.
     - Add one class (for example `trade-hidden`) set on the element that holds the hidden label, using the existing `isHiddenAnswer` guard of `hidden-answer.ts`. CSS in `trade-checker.css`: font size at most 0.875rem, `white-space: normal`, `overflow-wrap: anywhere`. A visible number keeps its nowrap and 1.875rem rules (Requirements 76 and 111). A hidden label inside a sentence shows as the one word, with no currency symbol, percent sign or unit.
@@ -1819,7 +1819,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 179.2-179.4, 179.6, 179.7, 179.9_
 
-  - [ ] 17.3 Item A: Hidden_Note shows once per tab
+  - [x] 17.3 Item A: Hidden_Note shows once per tab
     - House rules H1 to H10 apply. Specifics: Trade_UI only; shows `trade.learn.hidden-note` once, above the tiles of a tab, only while at least one Hidden_Spot is on the active tab.
     - Add the note element in `apps/trade-checker/ui/trade-app.tsx` (and the Simulate Card where its tiles sit), with a pure helper that reports whether any hidden label is shown on a tab. Show nowhere else. While no Hidden_Spot is on the tab, no note shows.
     - Existing tests that change: `ui-learn-hiding.test.tsx` only if `hiddenLabelCount` counts the note text; before and after reported.
@@ -1827,7 +1827,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 179.5, 179.9_
 
-  - [ ] 17.4 Item B: bats behind every panel
+  - [x] 17.4 Item B: bats behind every panel
     - House rules H1 to H10 apply. Specifics: `skeleton/shell.css` only, plus tests. This is the one Physics change allowed (Requirement 180): the bats show in both apps.
     - Answered (was a stop-and-ask): the bats pass in front of the Scene_Strip and behind everything else (Header, Body, panels, footer). The bats container stays after the Scene_Strip in the DOM and shares its stacking order.
     - Change the bats container `z-index` so it is below the Header and the Body. Under Reduced_Motion the bats stay in the same layer and do not move. Keep every other bat rule: at least three bats, flat fills, opacity at most 0.4, each at most 4rem wide, own path and duration 15 to 30 seconds, `pointer-events: none`, `aria-hidden`, no `z-index` on a single bat rule, DOM position after the Scene_Strip.
@@ -1836,21 +1836,21 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean. Hand check goes to task 8.
     - _Requirements: 180.1-180.9_
 
-  - [ ] 17.5 Item C: failing reproduction test for the Learn finish
+  - [x] 17.5 Item C: failing reproduction test for the Learn finish
     - House rules H1 to H10 apply. Specifics: a test file only, no code change.
     - Answered (was a stop-and-ask, Requirement 181): while `learning` is true there is no Start button and no other start button, also when every step is resolved but the phase is not completed. The existing Continue button (`ui.practise.advance`) stays on the last step with its feedback or revealed solution, there is no Leave button once every step is resolved, and the inputs still unlock as `isEnded` does today. The Finish_Box replaces only the Completed screen, when the phase is completed. It holds the heading, the final answers for every step (revealed steps included) and one "Practise again" button.
     - Add a failing test (new file) that runs the learning problem until every step is resolved and checks: no Start button, no Leave button, Continue present, Finish_Box absent; then presses Continue (the phase is completed) and checks: Finish_Box present with the final answers (revealed steps included), exactly one button "Practise again", no Start button, no Leave button. Note: the `runToEnd` helper in `ui-learn.test.tsx` stops before the last Continue press, so the new test presses it itself. Cause read from the code: in `trade-app.tsx` `started` is `learning && !isEnded(engineState)`, and `isEnded` is true as soon as no practise step is unresolved, so at that point `LearnPanel` shows the Start button again and a press runs a new round with no message. The test fails while the bug exists and is reported as failing on purpose.
     - Close: full suite green apart from this one reproducing test, reported as failing on purpose; typecheck clean.
     - _Requirements: 181.1, 181.11_
 
-  - [ ] 17.6 Item C: Finish_Box catalogue keys
+  - [x] 17.6 Item C: Finish_Box catalogue keys
     - House rules H1 to H10 apply. Specifics: catalogue only.
     - Add `trade.learn.finished-title` ("You have finished all the lessons!" / "আপনি সব পাঠ শেষ করেছেন!"), `trade.learn.practise-again` ("Practise again" / "আবার অনুশীলন করুন") and `trade.learn.final-answers` ("Final answers" / "চূড়ান্ত উত্তর"). Check key lists first (H10).
     - Existing tests that change: none expected; the key tests must stay green.
     - Close: full suite green apart from the 17.5 reproducing test, typecheck clean.
     - _Requirements: 181.8, 178.3, 178.4_
 
-  - [ ] 17.7 Item C: Finish_Box component and wiring
+  - [x] 17.7 Item C: Finish_Box component and wiring
     - House rules H1 to H10 apply. Specifics: new `apps/trade-checker/ui/finish-box.tsx`; changes `trade-app.tsx` and `learn-panel.tsx`; no change under `skeleton`.
     - While `learning` is true, show no Start button and no Leave button once every step is resolved (change the `started` / button logic in `trade-app.tsx` and `learn-panel.tsx`), keep the Practise panel and its Continue button on the last step, and unlock the inputs as `isEnded` does today. When the phase is completed, show the Finish_Box in place of the Completed screen only: an `h2` heading that takes focus when it appears, the final answers from `plan.steps` (prompt, `answerText`, `unit`, no rounding in UI code, revealed steps included) and exactly one button, "Practise again", which calls `restart(true)`. No Start, no Leave and no "All done" message while it shows.
     - Existing tests that change, each reported before and after, all in `tests/trade-checker/ui-learn.test.tsx`:
@@ -1862,7 +1862,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite and typecheck passing.
     - _Requirements: 181.1-181.11_
 
-  - [ ] 17.8 Item D: separate Simulate win rate in the form state
+  - [x] 17.8 Item D: separate Simulate win rate in the form state
     - House rules H1 to H10 apply. Specifics: form state and reading only; the existing validation functions are reused.
     - Add a new text field (for example `simWinRate`) to `apps/trade-checker/ui/form-state.ts`, empty at start, cleared by `reset`, locked while a learning problem has started. Read and validate it in `read-field.ts` and the analysis call with the same rules as the Edge win rate (a number from 0 to 100, error key `trade.rule.win-rate-invalid`), by an existing function (for example `analyseTrade` with it as `winRate`). No new validation rule.
     - Existing tests that change, each reported before and after: `ui-form-state.test.tsx` (the initial form gains the new empty field).
@@ -1870,7 +1870,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 182.2, 182.5, 182.6_
 
-  - [ ] 17.9 Item D: Simulate tab uses its own win-rate box
+  - [x] 17.9 Item D: Simulate tab uses its own win-rate box
     - House rules H1 to H10 apply. Specifics: `sim-stage.tsx`, `simulator-panel.tsx`, `edge-panel.tsx`, `trade-app.tsx`, `win-rate-field.tsx`, the catalogue.
     - The Check tab keeps exactly one win-rate box (Edge only, key `trade.edge.win-rate`). The Simulate tab gets exactly one box of its own with a new label key `trade.sim.field.win-rate` (English "Win rate" style label; Bengali Needs_Review_Entry), reading the new field. `EdgePanel.showWinRate` is always true. Account, Win_Size and Loss_Size still come from the Check tab. While the Simulate win rate is empty, the Simulate tab shows "Enter a win rate to run the simulator." whatever the Check tab value is. Changing one box never changes the other, including after a tab change, a language change and "Run again".
     - Existing tests that change, each reported before and after (win rate typed into the shared box becomes typed into the Simulate box): `ui-simulator.test.tsx`, `ui-sim-stage.test.tsx` (including the case that edits the win rate before a lesson), `ui-sim-verdict.test.tsx`, `ui-sim-streak-figures.test.tsx`. `ui-edge.test.tsx` and `ui-inputs.test.tsx` stay unchanged. The `simulateStreaks` and `simulateAccounts` call-count cases stay.

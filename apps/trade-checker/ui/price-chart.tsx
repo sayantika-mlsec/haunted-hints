@@ -7,7 +7,7 @@ import { fillTemplate } from "../src/learn/templates";
 import { DetailsBlock, DetailsButton } from "./details-button";
 import { splitSign } from "./display";
 import type { Formatter } from "./display";
-import { isHiddenAnswer } from "./hidden-answer";
+import { HIDDEN_CLASS, isHiddenAnswer } from "./hidden-answer";
 import { PriceLadder } from "./price-ladder";
 import { CHART_BOTTOM, CHART_SPAN, CHART_TOP, VIEW_HEIGHT, layoutChart, splitLabel } from "./price-chart-layout";
 import type { ChartKind } from "./price-chart-layout";
@@ -103,7 +103,7 @@ export function PriceChart({
 
   let drawing: ReactNode = null;
   if (hidden) {
-    drawing = <p className="trade-chart-hidden">{t(LEARN_HIDDEN_KEY)}</p>;
+    drawing = <p className={"trade-chart-hidden " + HIDDEN_CLASS}>{t(LEARN_HIDDEN_KEY)}</p>;
   } else {
     const labels: Record<ChartKind, string> = {
       target: fillTemplate(t(stopTooTight ? "trade.chart.target-no-r" : LABEL_KEY.target), {

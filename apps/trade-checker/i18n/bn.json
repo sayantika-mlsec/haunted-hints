@@ -856,7 +856,23 @@
     "review": "needs-review"
   },
   "trade.learn.hidden": {
+    "text": "লুকানো",
+    "review": "needs-review"
+  },
+  "trade.learn.hidden-note": {
     "text": "এই ধাপের উত্তর না দেওয়া পর্যন্ত লুকানো।",
+    "review": "needs-review"
+  },
+  "trade.learn.finished-title": {
+    "text": "আপনি সব পাঠ শেষ করেছেন!",
+    "review": "needs-review"
+  },
+  "trade.learn.practise-again": {
+    "text": "আবার অনুশীলন করুন",
+    "review": "needs-review"
+  },
+  "trade.learn.final-answers": {
+    "text": "চূড়ান্ত উত্তর",
     "review": "needs-review"
   },
   "trade.learn.unavailable": {
@@ -1045,6 +1061,10 @@
   },
   "trade.sim.intro": {
     "text": "আপনার সংখ্যা দিয়ে কাল্পনিক ট্রেডের অনেকগুলো ক্রম চালানো হয়, যাতে দেখা যায় টানা ক্ষতি কত লম্বা হতে পারে।",
+    "review": "needs-review"
+  },
+  "trade.sim.field.win-rate": {
+    "text": "সিমুলেটরের জন্য জেতার হার (%)",
     "review": "needs-review"
   },
   "trade.sim.field.trades": {

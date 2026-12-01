@@ -24,6 +24,7 @@ describe("starting values", () => {
     expect(form.sharesOverride).toBe(String(STARTING_SHARES_OVERRIDE));
     expect(form.riskPercent).toBe(String(DEFAULT_RISK_PERCENT));
     expect(form.winRate).toBe("");
+    expect(form.simWinRate).toBe("");
     expect(form.thresholds["risk-of-account"]).toBe(String(DEFAULT_THRESHOLDS["risk-of-account"]));
     expect(form.settings.indiaBrokerage).toBe(String(DEFAULT_SETTINGS.indiaBrokerage));
   });
@@ -94,6 +95,7 @@ describe("reset", () => {
     form = formReducer(form, { type: "edit", field: "sharesOverride", text: "" });
     form = formReducer(form, { type: "edit", field: "riskPercent", text: "5" });
     form = formReducer(form, { type: "edit", field: "winRate", text: "40" });
+    form = formReducer(form, { type: "edit", field: "simWinRate", text: "55" });
     form = formReducer(form, { type: "edit-threshold", id: "cost-of-risk", text: "99" });
     form = formReducer(form, { type: "edit-setting", field: "indiaDpCharge", text: "0" });
     form = formReducer(form, { type: "move-slider", field: "target", text: "120" });

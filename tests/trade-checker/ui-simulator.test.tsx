@@ -66,6 +66,15 @@ function edit(labelKey: string, value: string, language: Language = "en"): void 
   fireEvent.change(control(text(labelKey, language)), { target: { value } });
 }
 
+/** Types into the Simulate win-rate box, which only shows on the Simulate tab. */
+function typeRate(value: string): void {
+  const name = text("trade.tabs.simulate");
+  const tab = Array.from(document.querySelectorAll('[role="tab"]')).filter((el) => el.textContent === name);
+  expect(tab).toHaveLength(1);
+  fireEvent.click(tab[0]);
+  edit("trade.sim.field.win-rate", value);
+}
+
 function languageButton(language: Language): HTMLElement {
   const button = document.querySelector<HTMLElement>(`.hh-language button[lang="${language}"]`);
   if (button === null) throw new Error("no language button");
@@ -208,7 +217,7 @@ describe("Simulator section: presence and order", () => {
 
   it("shows the panel after a win rate is typed", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     expect(section().textContent).not.toContain(text("trade.sim.prompt"));
     expect(section().textContent).toContain(text("trade.sim.intro"));
     expect(control(text("trade.sim.field.trades")).value).toBe("100");
@@ -219,7 +228,7 @@ describe("Simulator section: presence and order", () => {
 
   it("puts the simulator section, the learn section and the edge section in that order", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     const pick = (selector: string): Element => {
       const found = document.querySelector(selector);
       if (found === null) throw new Error("missing " + selector);
@@ -234,7 +243,7 @@ describe("Simulator section: presence and order", () => {
 
   it("has no fieldset in the simulator section and none around its inputs", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     expect(section().querySelector("fieldset")).toBeNull();
     for (const input of simInputs()) expect(input.closest("fieldset")).toBeNull();
     expect(runAgain().closest("fieldset")).toBeNull();
@@ -242,7 +251,7 @@ describe("Simulator section: presence and order", () => {
 
   it("shows the four assumption texts", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     for (const key of [
       "trade.sim.assumption-independent",
       "trade.sim.assumption-fixed-size",
@@ -257,7 +266,7 @@ describe("Simulator section: presence and order", () => {
 describe("Simulator inputs", () => {
   it("reads Bengali digits typed into the two inputs as 0-9", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     // U+09EB U+09E6 is 50 and U+09E9 is 3.
     edit("trade.sim.field.trades", "\u09EB\u09E6");
     edit("trade.sim.field.streak", "\u09E9");
@@ -267,7 +276,7 @@ describe("Simulator inputs", () => {
 
   it("shows the trades error next to its input and no result", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     edit("trade.sim.field.trades", "0");
     const message = fillTemplate(text("trade.sim.rule.trades-invalid"), { max: displayNumber(MAX_TRADES_PER_RUN, 0) });
     const input = control(text("trade.sim.field.trades"));
@@ -281,7 +290,7 @@ describe("Simulator inputs", () => {
 
   it("shows the streak error next to its input and no result", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     edit("trade.sim.field.streak", "101");
     const frame = control(text("trade.sim.field.streak")).closest(".trade-field") as Element;
     expect(frame.querySelector(".trade-field-error")?.textContent).toBe(text("trade.sim.rule.streak-invalid"));
@@ -291,7 +300,7 @@ describe("Simulator inputs", () => {
 
   it("shows both errors when both inputs are invalid, then the result when they are fixed", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     edit("trade.sim.field.trades", "2.5");
     edit("trade.sim.field.streak", "0");
     expect(stage().querySelectorAll(".trade-field-error")).toHaveLength(2);
@@ -310,7 +319,7 @@ describe("Simulator figures", () => {
     // value is the entry at rank 1900. The page values are the net stop loss N and the account A.
     //   loss = high x N,  percent = loss / A x 100,  share = hits x 100 / 2000.
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     const expected = expectedFigures("50", 0, 100, 5);
     expect(figuresShown(expected)).toEqual([true, true, true, true, true, true]);
   });
@@ -320,7 +329,7 @@ describe("Simulator figures", () => {
     // Median 0, high 0, max 0, share = 0 x 100 / 2000 = 0.
     // Every trade wins, so no balance falls below an earlier one: every run drops 0, so both drop percentiles are 0.
     renderApp();
-    edit("trade.edge.win-rate", "100");
+    typeRate("100");
     expect(tileValue("median")).toBe(displayNumber(0, 0));
     expect(tileValue("high")).toBe(displayNumber(0, 0));
     expect(resultsText()).toContain(fillTemplate(text("trade.sim.result.longest"), { streak: displayNumber(0, 0) }));
@@ -338,7 +347,7 @@ describe("Simulator figures", () => {
     // from the page analysis. The drop is 100 x N / A x 100 percent, and 100 percent once A - 100 x N is zero or less.
     // All runs drop the same, so the typical drop and the bad-luck drop are equal.
     renderApp();
-    edit("trade.edge.win-rate", "0");
+    typeRate("0");
     const analysis = readyAnalysis("0");
     const loss = 100 * analysis.position.netStopLoss;
     const drop = loss >= analysis.trade.account ? 100 : (loss / analysis.trade.account) * 100;
@@ -354,7 +363,7 @@ describe("Simulator figures", () => {
 
   it("follows a Check_Length change at once", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     edit("trade.sim.field.streak", "8");
     expect(figuresShown(expectedFigures("50", 0, 100, 8)).every(Boolean)).toBe(true);
   });
@@ -366,7 +375,7 @@ describe("Simulator figures", () => {
     expect(second.sentences).not.toEqual(first.sentences);
 
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     const before = resultsText();
     expect(figuresShown(first).every(Boolean)).toBe(true);
     fireEvent.click(runAgain());
@@ -376,14 +385,14 @@ describe("Simulator figures", () => {
 
     fireEvent.click(mustButton(text("trade.example.reset")));
     expect(section().textContent).toContain(text("trade.sim.prompt"));
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     expect(figuresShown(first).every(Boolean)).toBe(true);
     expect(resultsText()).toBe(before);
   });
 
   it("keeps the figures, both inputs and the counter across a language change", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     edit("trade.sim.field.trades", "60");
     edit("trade.sim.field.streak", "4");
     fireEvent.click(runAgain());
@@ -422,7 +431,7 @@ describe("Simulator learn lock", () => {
 
   it("disables the two inputs and the button after Start and enables them after Leave", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     expect(locked()).toEqual([false, false, false]);
     start();
     expect(locked()).toEqual([true, true, true]);
@@ -432,7 +441,7 @@ describe("Simulator learn lock", () => {
 
   it("enables them again after the problem ends", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     start();
     fireEvent.click(mustButton(text("ui.phase.next")));
     fireEvent.click(mustButton(text("ui.phase.next")));
@@ -540,13 +549,13 @@ describe("Simulator call count", () => {
 
   it("calls once for the first ready render", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     expect(calls()).toBe(1);
   });
 
   it("makes no new call after a change of account size, stop, target or Check_Length", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     expect(calls()).toBe(1);
     edit("trade.field.account", "3000");
     expect(calls()).toBe(1);
@@ -560,7 +569,7 @@ describe("Simulator call count", () => {
 
   it("makes no new call after a language change", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     fireEvent.click(languageButton("bn"));
     expect(calls()).toBe(1);
     fireEvent.click(languageButton("en"));
@@ -569,9 +578,9 @@ describe("Simulator call count", () => {
 
   it("makes one more call after a change of win rate, of Trades_Per_Run, and on Run again", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     expect(calls()).toBe(1);
-    edit("trade.edge.win-rate", "60");
+    typeRate("60");
     expect(calls()).toBe(2);
     edit("trade.sim.field.trades", "60");
     expect(calls()).toBe(3);
@@ -581,7 +590,7 @@ describe("Simulator call count", () => {
 
   it("makes no call while a simulator input error exists", () => {
     renderApp();
-    edit("trade.edge.win-rate", "50");
+    typeRate("50");
     expect(calls()).toBe(1);
     edit("trade.sim.field.trades", "0");
     expect(calls()).toBe(1);

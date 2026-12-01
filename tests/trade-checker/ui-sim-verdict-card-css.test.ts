@@ -62,7 +62,8 @@ describe("Simulate verdict card markup (Requirement 115.5, 115.6)", () => {
   it("adds no eyebrow and no half-the-runs line to the card", () => {
     const card = tsx.slice(tsx.indexOf('<div className="trade-sim-verdict-box">'), tsx.indexOf("<StreakTiles"));
     expect(card).not.toMatch(/eyebrow|half/i);
-    expect(card.match(/<p\b/g)?.length).toBe(2);
+    expect(card.match(/<p\b/g)?.length).toBe(3);
+    expect(card).toContain('<p className="trade-hidden-note">');
     expect(card).toContain("<OneInTwentyLine");
   });
 });

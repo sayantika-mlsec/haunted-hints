@@ -4,6 +4,7 @@ import { fillTemplate } from "../src/learn/templates";
 import { WARNING_IDS, type WarningId } from "../src/trade-types";
 import type { WarningResult } from "../src/warnings";
 import type { Formatter } from "./display";
+import { isHiddenAnswer, sentenceFor } from "./hidden-answer";
 
 export interface VerdictCardProps {
   readonly warnings: readonly WarningResult[];
@@ -57,7 +58,7 @@ export function VerdictCard({ warnings, fmt, stopTooTight = false, tabOff = fals
         {main !== undefined ? (
           <>
             <p className="trade-verdict-headline">
-              {fillTemplate(t("trade.warning." + main.id), {
+              {fillTemplate(sentenceFor(t("trade.warning." + main.id), "observed", isHiddenAnswer(fmt(main.observed, 2), t)), {
                 observed: fmt(main.observed, 2),
                 threshold: displayNumber(main.threshold, 2),
               })}

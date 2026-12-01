@@ -62,7 +62,9 @@ function submit(answer: string, unit: string | null): void {
   fireEvent.submit(box.closest("form") as HTMLFormElement);
 }
 
-const hiddenLabelCount = (): number => document.body.textContent.split(text("trade.learn.hidden")).length - 1;
+// The note sentence holds the word too, so it is taken out first and only the labels are counted.
+const hiddenLabelCount = (): number =>
+  document.body.textContent.split(text("trade.learn.hidden-note")).join("").split(text("trade.learn.hidden")).length - 1;
 
 describe("Learning mode hides unresolved answers", () => {
   for (const profile of PROFILES) {

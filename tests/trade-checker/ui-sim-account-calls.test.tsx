@@ -61,7 +61,8 @@ function runAgain(): void {
 
 function ready(): void {
   render(<TradeApp applyTitle={vi.fn()} />);
-  edit("trade.edge.win-rate", "50");
+  openTab("simulate");
+  edit("trade.sim.field.win-rate", "50");
 }
 
 describe("Account simulation call count (Requirement 159)", () => {
@@ -90,7 +91,8 @@ describe("Account simulation call count (Requirement 159)", () => {
     // Each change below changes one argument of the account simulation, so each adds exactly one call.
     ready();
     expect(accountCalls()).toBe(1);
-    edit("trade.edge.win-rate", "60");
+    openTab("simulate");
+    edit("trade.sim.field.win-rate", "60");
     expect(accountCalls()).toBe(2);
     edit("trade.sim.field.trades", "60");
     expect(accountCalls()).toBe(3);

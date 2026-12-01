@@ -4,6 +4,7 @@ import { displayNumber } from "skeleton";
 import type { ReadyAnalysis } from "../src/learn/run-entries";
 import { fillTemplate } from "../src/learn/templates";
 import { simRuleKey } from "../src/sim-keys";
+import { HIDDEN_NOTE_KEY } from "../src/trade-keys";
 import { simulateAccounts } from "../src/simulator/accounts";
 import { MAX_TRADES_PER_RUN, RUN_COUNT } from "../src/simulator/constants";
 import { hitShare, streakLoss, streakLossPercent, summarise } from "../src/simulator/figures";
@@ -16,7 +17,7 @@ import { AccountChart } from "./account-chart";
 import type { Formatter } from "./display";
 import type { FormAction } from "./form-state";
 import { readCount } from "./sim-inputs";
-import { isHiddenAnswer } from "./hidden-answer";
+import { isHiddenAnswer, sentenceFor } from "./hidden-answer";
 import { OneInTwentyLine, StreakTiles } from "./streak-figures";
 import { showStreakLossLine } from "./streak-loss-line";
 import { StreakHistogram } from "./streak-histogram";
@@ -34,6 +35,8 @@ export interface SimulatorPanelProps {
   readonly disabled: boolean;
   readonly currencySymbol: string;
   readonly fmt: Formatter;
+  /** true when the Simulate tab shows a hidden-answer label: the note shows above the tiles. Default false. */
+  readonly hiddenNote?: boolean;
   readonly t: (key: string) => string;
 }
 
@@ -78,6 +81,7 @@ export function SimulatorResults({
   seedCounter,
   currencySymbol,
   fmt,
+  hiddenNote = false,
   t,
   winRate,
 }: SimulatorResultsProps): ReactNode {
@@ -131,6 +135,7 @@ export function SimulatorResults({
           ) : null}
           <OneInTwentyLine summary={summary} fmt={fmt} t={t} />
         </div>
+        {hiddenNote ? <p className="trade-hidden-note">{t(HIDDEN_NOTE_KEY)}</p> : null}
         <StreakTiles
           summary={summary}
           drops={accounts.drops}
@@ -165,7 +170,7 @@ export function SimulatorResults({
             {fillTemplate(t("trade.sim.result.longest"), { streak: fmt(summary.max, 0) })}
           </p>
           <p className="trade-sim-result">
-            {fillTemplate(t("trade.sim.result.chance"), {
+            {fillTemplate(sentenceFor(t("trade.sim.result.chance"), "share", isHiddenAnswer(fmt(share, 1), t)), {
               share: fmt(share, 1),
               length: fmt(checkLength, 0),
             })}

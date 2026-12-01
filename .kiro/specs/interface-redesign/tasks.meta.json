@@ -2736,6 +2736,144 @@
         "chatSessionId": "sess_2370c0e2-34dd-40d1-98b4-7621056632a7",
         "timestamp": 1796047186797
       }
+    ],
+    "17.1 Item A: hidden label becomes one short word (catalogue)": [
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796124433202
+      },
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796124559953
+      },
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125153035
+      },
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125208813
+      }
+    ],
+    "17.2 Item A: one shared Hidden_Spot class that wraps, applied to every hidden place": [
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796124566379
+      },
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125210580
+      }
+    ],
+    "17.3 Item A: Hidden_Note shows once per tab": [
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125216471
+      },
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125472934
+      },
+      {
+        "executionId": "ab621e77-14ef-4ecc-9ff0-9546c84e0175",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796127064326
+      },
+      {
+        "executionId": "23ca44d6-80c1-4634-bc0b-b19420e5833d",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796127796234
+      }
+    ],
+    "17.4 Item B: bats behind every panel": [
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125475195
+      },
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125594159
+      }
+    ],
+    "17.5 Item C: failing reproduction test for the Learn finish": [
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125594739
+      },
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125722005
+      }
+    ],
+    "17.6 Item C: Finish_Box catalogue keys": [
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125723522
+      },
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125819129
+      }
+    ],
+    "17.7 Item C: Finish_Box component and wiring": [
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125821038
+      },
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125978857
+      },
+      {
+        "executionId": "1eee51fe-73cb-49f9-afea-a08f719cf390",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796126645787
+      },
+      {
+        "executionId": "1eee51fe-73cb-49f9-afea-a08f719cf390",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796126720575
+      }
+    ],
+    "17.8 Item D: separate Simulate win rate in the form state": [
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796125980818
+      },
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796126099434
+      }
+    ],
+    "17.9 Item D: Simulate tab uses its own win-rate box": [
+      {
+        "executionId": "c6fb0c38-91a7-4764-8890-e7b8bbf78933",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796126105626
+      },
+      {
+        "executionId": "1eee51fe-73cb-49f9-afea-a08f719cf390",
+        "chatSessionId": "sess_a4c04736-6b2c-43f7-ac23-140e758b9cfe",
+        "timestamp": 1796126644022
+      }
     ]
   }
 }

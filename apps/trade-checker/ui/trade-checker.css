@@ -1080,6 +1080,14 @@
   font-size: 0.875rem;
 }
 
+/* The one-line note above the tiles of a tab that shows a hidden label. */
+.trade-hidden-note {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  color: var(--hh-color-muted-text);
+  overflow-wrap: anywhere;
+}
+
 /* Four tiles of the Check tab. The four Simulate tiles share these rules by class (Requirement 116.1). */
 .trade-tiles,
 .trade-sim-tiles {
@@ -1814,3 +1822,80 @@
 }
 
 .hh-shell__body > .hh-shell__stage { align-self: flex-start; }
+/*
+ * Hidden label: the one word that stands in for a number the learner has not answered yet. It is a word, not a value,
+ * so it is small and wraps inside its place. A visible number keeps its one-line rule and its figure size.
+ * The longer selectors win over the one-line rules of the ladder and the Checks list.
+ */
+.trade-hidden,
+.trade-number.trade-hidden,
+.trade-ladder-rung .trade-number.trade-hidden,
+.trade-check > .trade-check-value.trade-hidden {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Finish box of learning mode: one bordered panel, the same box as the Simulate results. */
+.trade-finish {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  margin-block: calc(var(--hh-space-unit) * 2);
+  border: var(--hh-border-width) solid var(--hh-color-border);
+  border-radius: var(--hh-radius);
+  padding: calc(var(--hh-space-unit) * 2);
+  background: var(--hh-color-surface);
+  color: var(--hh-color-text);
+  overflow-wrap: anywhere;
+}
+
+/* The title is the heading of the panel, in the heading face. It takes focus when the box opens. */
+.trade-finish h2 {
+  margin: 0 0 var(--hh-space-unit);
+  color: var(--hh-color-primary);
+  font-family: var(--hh-font-family-heading);
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.trade-finish h2:focus-visible {
+  outline: 3px solid var(--hh-color-focus-ring);
+  outline-offset: 3px;
+}
+
+.trade-finish h3 {
+  margin: var(--hh-space-unit) 0;
+  color: var(--hh-color-muted-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* One final answer per line: each item is its own block, so a long prompt wraps inside the item. */
+.trade-finish-answers {
+  list-style: none;
+  margin: 0 0 calc(var(--hh-space-unit) * 2);
+  padding: 0;
+}
+
+.trade-finish-answers li {
+  display: block;
+  margin-block: var(--hh-space-unit);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.trade-finish-prompt {
+  color: var(--hh-color-muted-text);
+}
+
+.trade-finish-answer {
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-finish-unit {
+  color: var(--hh-color-muted-text);
+}

@@ -181,14 +181,20 @@ describe("Learning mode: start, leave, locking", () => {
     // The same engine: the practise panel with the worked steps is still on screen.
     expect(document.querySelector(".hh-practise")).not.toBeNull();
     expect(document.querySelector(".hh-worked")).not.toBeNull();
-    expect(mustButton(text("trade.learn.start")).disabled).toBe(false);
+    expect(buttonWith(text("trade.learn.start"))).toBeNull();
+    expect(buttonWith(text("ui.practise.advance"))).not.toBeNull();
+    expect(headingShown("trade.learn.finished-title")).toBe(false);
   });
 
   it("rebuilds the engine on Start after the problem ended", () => {
     renderApp();
     goToPractise();
     runToEnd();
-    start();
+    fireEvent.click(mustButton(text("ui.practise.advance")));
+    expect(headingShown("trade.learn.finished-title")).toBe(true);
+    expect(document.querySelector(".trade-finish")?.textContent).toContain(text("trade.learn.final-answers"));
+    expect(buttonWith(text("trade.learn.start"))).toBeNull();
+    fireEvent.click(mustButton(text("trade.learn.practise-again")));
     expect(headingShown("ui.phase.predict.title")).toBe(true);
     expect(document.querySelector(".hh-practise")).toBeNull();
     expect(fieldset().disabled).toBe(true);
