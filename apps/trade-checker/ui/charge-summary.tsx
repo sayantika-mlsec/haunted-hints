@@ -30,7 +30,8 @@ export function ChargeSummary({ atTarget, atStop, currencySymbol, fmt, headingId
   ];
   return (
     <div className="trade-charge-summary">
-      <table className="trade-charge-summary-table" aria-label={t("trade.app.section.charges")}>
+      <table className="trade-charge-summary-table">
+        <caption className="trade-charge-summary-caption">{t("trade.checks.charges-title")}</caption>
         <thead>
           <tr>
             <td />

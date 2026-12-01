@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { displayNumber } from "skeleton";
 import { RATE_ENTRIES } from "../fees/rates";
+import { RELATED_LINK_RATE_IDS } from "../fees/related-links";
 import { ASSUMPTIONS } from "../src/assumptions";
 import type { AssumptionItem } from "../src/assumptions";
 import { decimalPlaces } from "../src/rounding";
@@ -15,23 +16,44 @@ function RateDetails({ id, t }: { readonly id: string; readonly t: (key: string)
   const entry = RATE_ENTRIES.find((candidate) => candidate.id === id);
   if (entry === undefined) return null;
   const urls: readonly string[] | null = entry.sourceUrl;
+  const related = RELATED_LINK_RATE_IDS.includes(entry.id);
+  const pageLabel = related ? t("trade.assumption.related-page") : t("trade.assumption.label.page");
   return (
-    <p className="trade-assumption-rate">
-      <span className="trade-number">{displayNumber(entry.value, decimalPlaces(entry.value))}</span>{" "}
-      <span className="trade-assumption-unit">{t("trade.unit." + entry.unit)}</span>{" "}
-      <span className="trade-assumption-status">{t("trade.rate-status." + entry.status)}</span>{" "}
-      <span className="trade-assumption-source">{entry.source}</span>{" "}
-      <span className="trade-assumption-date">{entry.verifiedOn}</span>{" "}
-      {urls === null ? (
-        <span className="trade-assumption-no-source">{t(NO_SOURCE_KEY)}</span>
-      ) : (
-        urls.map((url) => (
-          <a key={url} className="trade-assumption-link" href={url} target="_blank" rel="noreferrer">
-            {url}
-          </a>
-        ))
-      )}
-    </p>
+    <dl className="trade-assumption-rate">
+      <div className="trade-assumption-line">
+        <dt>{t("trade.assumption.label.rate")}</dt>
+        <dd>
+          <span className="trade-number">{displayNumber(entry.value, decimalPlaces(entry.value))}</span>{" "}
+          <span className="trade-assumption-unit">{t("trade.unit." + entry.unit)}</span>
+        </dd>
+      </div>
+      <div className="trade-assumption-line">
+        <dt>{t("trade.assumption.label.status")}</dt>
+        <dd className="trade-assumption-status">{t("trade.rate-status." + entry.status)}</dd>
+      </div>
+      <div className="trade-assumption-line">
+        <dt>{t("trade.assumption.label.source")}</dt>
+        <dd className="trade-assumption-source">{entry.source}</dd>
+      </div>
+      <div className="trade-assumption-line">
+        <dt>{t("trade.assumption.label.date")}</dt>
+        <dd className="trade-assumption-date">{entry.verifiedOn}</dd>
+      </div>
+      <div className="trade-assumption-line trade-assumption-page" data-link-kind={related ? "related" : "source"}>
+        <dt>{pageLabel}</dt>
+        <dd>
+          {urls === null ? (
+            <span className="trade-assumption-no-source">{t(NO_SOURCE_KEY)}</span>
+          ) : (
+            urls.map((url) => (
+              <a key={url} className="trade-assumption-link" href={url} target="_blank" rel="noreferrer">
+                {url}
+              </a>
+            ))
+          )}
+        </dd>
+      </div>
+    </dl>
   );
 }
 

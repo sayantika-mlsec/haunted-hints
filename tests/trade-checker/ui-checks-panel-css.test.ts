@@ -39,11 +39,11 @@ describe("Trade Check checks panel values (Requirement 112)", () => {
     expect(decls(".trade-check > .trade-check-value").get("font-variant-numeric")).toBe("tabular-nums");
   });
 
-  it("the mark colours and the three tracks stay (112.3, 112.5)", () => {
-    // Requirement 139.5 and 139 grid: fail uses the primary colour, and the tracks are glyph, name, value.
+  it("the mark colours and the four tracks stay (112.3, 112.5)", () => {
+    // Requirement 139.5 and 192 grid: fail uses the primary colour, and the tracks are glyph, name, value, limit.
     expect(decls(".trade-check-mark.trade-check-fail").get("color")).toBe("var(--hh-color-primary)");
     expect(decls(".trade-check-mark.trade-check-pass").get("color")).toBe("var(--hh-color-correct)");
-    expect(decls(".trade-checks-list").get("--hh-checks-columns")).toBe("auto minmax(0, 1fr) max-content");
+    expect(decls(".trade-checks-list").get("--hh-checks-columns")).toBe("auto minmax(0, 1fr) max-content max-content");
   });
 
   // The Show every charge button is gone from the panel. This checks the shared Details button rule.

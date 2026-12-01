@@ -10,7 +10,7 @@ describe("tombstone fits its text", () => {
     expect(rule?.[1]).not.toMatch(/min-height\s*:\s*16rem/);
     expect(rule?.[1]).not.toMatch(/4\.5rem/);
     const sim = /\.trade-sim-stones\s+\.trade-tombstone\s*\{([^}]*)\}/.exec(css);
-    expect(sim?.[1]).toMatch(/width\s*:\s*1\.875rem/);
-    expect(sim?.[1]).toMatch(/height\s*:\s*2\.375rem/);
+    expect(sim?.[1]).toMatch(/width\s*:\s*3\.75rem/);
+    expect(sim?.[1]).toMatch(/height\s*:\s*4\.75rem/);
   });
 });

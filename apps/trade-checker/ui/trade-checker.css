@@ -580,6 +580,30 @@
   font-weight: bold;
 }
 
+.trade-assumption-rate {
+  margin: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.trade-assumption-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  overflow-wrap: anywhere;
+}
+.trade-assumption-line dt {
+  font-weight: bold;
+}
+.trade-assumption-line dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 40rem) {
+  .trade-assumption-line {
+    grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}
 .trade-assumption-link {
   display: block;
   overflow-wrap: anywhere;
@@ -974,6 +998,14 @@
 .trade-learn-section .hh-feedback__hint {
   display: flow-root;
   overflow-wrap: anywhere;
+  /* The shared hint box is italic; the Learn hint text is upright. */
+  font-style: normal;
+}
+/* The lantern stays in its own column: the level, the heading and the hint text each form their own block formatting
+   context, so no line of them wraps under the floated lantern, at any width (360px included). The hidden word
+   "Hint" keeps its display: none from the shared sheet. */
+.trade-learn-section .hh-feedback__hint > :is(.hh-feedback__heading, .hh-feedback__level, .hh-feedback__text) {
+  display: flow-root;
 }
 
 /* Learn tab common-mistake box: the Physics values. 1px border in the wrong-box border token, wrong-box background,
@@ -1196,7 +1228,8 @@
 }
 
 .trade-ladder-list,
-.trade-checks-list {
+.trade-checks-list,
+.trade-checks-rows {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1295,6 +1328,15 @@
   border-collapse: collapse;
   font-size: 0.875rem;
 }
+/* The summary heading (Requirement 192.5): "Charges (fees and taxes)", also the accessible name of the table. */
+.trade-charge-summary-caption {
+  padding-bottom: 0.25rem;
+  text-align: start;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--hh-color-muted-text);
+  overflow-wrap: anywhere;
+}
 .trade-charge-summary-table th,
 .trade-charge-summary-table td {
   padding: 0.25rem 0 0.25rem 0.5rem;
@@ -1319,13 +1361,39 @@
   color: var(--hh-color-primary);
   font-size: 0.875rem;
 }
+/* The Checks list block (Requirement 192) is one shared grid: glyph, name, "Yours", "Limit".
+   The label line and the list of rows (.trade-checks-rows) are subgrids over these tracks, so the labels sit over their columns. */
 .trade-checks-list {
-  --hh-checks-columns: auto minmax(0, 1fr) max-content;
+  --hh-checks-columns: auto minmax(0, 1fr) max-content max-content;
   display: grid;
   grid-template-columns: var(--hh-checks-columns);
   /* 0.5rem and 0.625rem, written as the space unit (0.5rem) and 1.25 x the space unit. */
   column-gap: var(--hh-space-unit);
   row-gap: calc(var(--hh-space-unit) * 1.25);
+  min-width: 0;
+}
+.trade-checks-rows {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: calc(var(--hh-space-unit) * 1.25);
+}
+.trade-checks-head {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  font-size: 0.8125rem;
+  color: var(--hh-color-muted-text);
+}
+.trade-checks-head > .trade-checks-head-yours {
+  grid-column: 3;
+  grid-row: 1;
+  text-align: right;
+}
+.trade-checks-head > .trade-checks-head-limit {
+  grid-column: 4;
+  grid-row: 1;
+  text-align: right;
 }
 /* The word Pass or Fail is read by screen readers and found by search, and is not drawn. A clip rule, not display: none. */
 .trade-visually-hidden {
@@ -1376,7 +1444,28 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-/* The mark span adds no box. Its glyph is a grid item of the row, and its word is visually hidden. */
+/* Two labelled columns (Requirement 192): the value in track 3 ("Yours"), the limit in track 4. Each stays on one line. */
+.trade-check > .trade-check-limit {
+  grid-column: 4;
+  grid-row: 1;
+  /* The word (at most, at least) sits over the number, so the track is only as wide as the number and the name keeps room. */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* One plain sentence under the row. It wraps at every width, including 360px. */
+.trade-check > .trade-check-sentence {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  margin: 0;
+  min-width: 0;
+  font-size: 0.8125rem;
+  color: var(--hh-color-muted-text);
+  overflow-wrap: anywhere;
+}/* The mark span adds no box. Its glyph is a grid item of the row, and its word is visually hidden. */
 .trade-check > .trade-check-mark {
   display: contents;
 }
@@ -1446,35 +1535,51 @@
   align-items: flex-end;
   gap: 0.375rem;
 }
-/* Each stone is 1.875rem by 2.375rem (30 by 38 units). Its ::before draws the Simulate sprite (old grey stone with the
-   RIP shapes engraved, no text) over the whole stone, so the RIP tilts with the stone (Requirement 140.8). */
+/* Each stone is 3.75rem by 4.75rem (60 by 76 px), twice the old 1.875rem by 2.375rem, and stands upright. Its ::before draws
+   the Simulate sprite (old grey stone with the RIP shapes engraved, no text) over the whole stone, behind the number. The
+   number is the stone's own text, set below the RIP shapes (they end at 15 of 38 units, so 30 of 76 px).
+   A four-way drop shadow in the text colour draws a clear outline on the dark card. */
 .trade-sim-stones .trade-tombstone {
-  width: 1.875rem;
-  height: 2.375rem;
+  box-sizing: border-box;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 4.75rem;
   margin: 0;
-  padding: 0;
+  padding: 2.25rem 0.25rem 0.5rem;
   border: 0;
   border-radius: 0;
   background: none;
+  color: var(--hh-color-text);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+  filter: drop-shadow(0.0625rem 0 0 var(--hh-color-text)) drop-shadow(-0.0625rem 0 0 var(--hh-color-text))
+    drop-shadow(0 0.0625rem 0 var(--hh-color-text)) drop-shadow(0 -0.0625rem 0 var(--hh-color-text));
 }
 .trade-sim-stones .trade-tombstone::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
   pointer-events: none;
   background: var(--trade-stone-sprite-sim) no-repeat center / 100% 100%;
-}
-/* Alternate stones lean +3 and -3 degrees, within the 4 degree limit of Requirement 140.2. Static, no animation. */
-.trade-sim-stones .trade-tombstone:nth-child(odd) {
-  transform: rotate(3deg);
-}
-.trade-sim-stones .trade-tombstone:nth-child(even) {
-  transform: rotate(-3deg);
 }
 .trade-sim-stones .trade-tombstone::after {
   display: none;
 }
-/* Streak histogram. Bars are told apart by height and by their labels, never by colour alone. No motion. */
+/* The caption is a span shown as a block, on its own line under the stones (the card keeps its three paragraphs). */
+.trade-sim-stones-caption {
+  display: block;
+  margin: var(--hh-space-unit) 0 0;
+  font-size: 0.9rem;
+  color: var(--hh-color-muted-text);
+  overflow-wrap: anywhere;
+}/* Streak histogram. Bars are told apart by height and by their labels, never by colour alone. No motion. */
 .trade-histogram {
   margin-block: calc(var(--hh-space-unit) * 2);
   padding: 1.125rem;

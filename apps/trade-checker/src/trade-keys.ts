@@ -131,6 +131,12 @@ export const ASSUMPTION_LABEL_KEYS: readonly string[] = [
   ...RATE_STATUS_IDS.map((id) => "trade.rate-status." + id),
   ...ASSUMPTION_KIND_IDS.map((id) => "trade.assumption-kind." + id),
   "trade.assumption.no-source",
+  "trade.assumption.label.rate",
+  "trade.assumption.label.status",
+  "trade.assumption.label.source",
+  "trade.assumption.label.date",
+  "trade.assumption.label.page",
+  "trade.assumption.related-page",
   ...UNIT_IDS.map((id) => "trade.unit." + id),
 ];
 

@@ -109,8 +109,8 @@ describe("Warning stone row", () => {
   });
 
   it("leaves the verdict card and the Simulate stones alone", () => {
-    expect(decls(".trade-sim-stones .trade-tombstone").get("width")).toBe("1.875rem");
-    expect(decls(".trade-sim-stones .trade-tombstone").get("height")).toBe("2.375rem");
+    expect(decls(".trade-sim-stones .trade-tombstone").get("width")).toBe("3.75rem");
+    expect(decls(".trade-sim-stones .trade-tombstone").get("height")).toBe("4.75rem");
     expect(decls(".trade-verdict-card > .trade-tombstone-mark").get("height")).toBe("4.75rem");
     expect(decls(".trade-verdict-card > .trade-tombstone-mark::after").get("display")).toBe("none");
   });

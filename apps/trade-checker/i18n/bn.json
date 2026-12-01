@@ -691,6 +691,46 @@
     "text": "যাচাইয়ের তালিকা",
     "review": "needs-review"
   },
+  "trade.checks.yours": {
+    "text": "আপনার",
+    "review": "needs-review"
+  },
+  "trade.checks.limit": {
+    "text": "সীমা",
+    "review": "needs-review"
+  },
+  "trade.checks.at-most": {
+    "text": "সর্বোচ্চ",
+    "review": "needs-review"
+  },
+  "trade.checks.at-least": {
+    "text": "কমপক্ষে",
+    "review": "needs-review"
+  },
+  "trade.checks.sentence.size-of-account": {
+    "text": "এই ট্রেডে আপনার {account} অ্যাকাউন্টের {position} লাগছে।",
+    "review": "needs-review"
+  },
+  "trade.checks.sentence.risk-of-account": {
+    "text": "স্টপে বিক্রি করলে {account} অ্যাকাউন্টে খরচের আগে {loss} ক্ষতি হয়।",
+    "review": "needs-review"
+  },
+  "trade.checks.sentence.reward-multiple": {
+    "text": "টার্গেটে খরচের পরে লাভ আপনার 1R-এর {reward} গুণ।",
+    "review": "needs-review"
+  },
+  "trade.checks.sentence.cost-of-risk": {
+    "text": "স্টপে বিক্রি করলে খরচ {cost}। আপনার 1R হলো {risk}।",
+    "review": "needs-review"
+  },
+  "trade.checks.sentence.cost-of-target-profit": {
+    "text": "{profit} দামের লাভ থেকে {cost} খরচে চলে যায়।",
+    "review": "needs-review"
+  },
+  "trade.checks.charges-title": {
+    "text": "চার্জ (ফি ও কর)",
+    "review": "needs-review"
+  },
   "trade.checks.value-percent": {
     "text": "{value}% / {limit}%",
     "review": "needs-review"
@@ -769,6 +809,30 @@
   },
   "trade.assumption.no-source": {
     "text": "কোনো উৎস-পাতা নেই। এটি একটি অনুমান।",
+    "review": "needs-review"
+  },
+  "trade.assumption.label.rate": {
+    "text": "ব্যবহৃত হার",
+    "review": "needs-review"
+  },
+  "trade.assumption.label.status": {
+    "text": "অবস্থা",
+    "review": "needs-review"
+  },
+  "trade.assumption.label.source": {
+    "text": "উৎস",
+    "review": "needs-review"
+  },
+  "trade.assumption.label.date": {
+    "text": "যাচাইয়ের তারিখ",
+    "review": "needs-review"
+  },
+  "trade.assumption.label.page": {
+    "text": "ওয়েব পেজ",
+    "review": "needs-review"
+  },
+  "trade.assumption.related-page": {
+    "text": "সম্পর্কিত পেজ, এই মানের উৎস নয়",
     "review": "needs-review"
   },
   "trade.unit.percent-of-value": {
@@ -1181,6 +1245,10 @@
   },
   "trade.sim.stones-more": {
     "text": "আরও +{more}",
+    "review": "needs-review"
+  },
+  "trade.sim.stones-caption": {
+    "text": "প্রতিটি সমাধিফলক = একটি ক্ষতি",
     "review": "needs-review"
   },
   "trade.histogram.title": {

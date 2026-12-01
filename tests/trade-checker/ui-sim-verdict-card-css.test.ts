@@ -3,7 +3,7 @@ import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
 // Requirement 115.7: the Simulate verdict card and the small stones, read from the CSS text and the markup source,
 // because jsdom has no layout.
-// Hand-worked: 1.875rem x 16 = 30 units wide, 2.375rem x 16 = 38 units high, gap 0.375rem x 16 = 6 units.
+// Hand-worked (Requirement 193, twice the old size): 3.75rem x 16 = 60px wide, 4.75rem x 16 = 76px high, gap 0.375rem x 16 = 6 units.
 // Headline 1.625rem x 16 = 26px. Card radius 1.25rem x 16 = 20px, padding 1.5rem x 16 = 24px, gap 0.875rem x 16 = 14px.
 const blocks = cssBlocks(readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url));
 const tsx = readTextFile("../../apps/trade-checker/ui/simulator-panel.tsx", import.meta.url);
@@ -38,8 +38,8 @@ describe("Simulate verdict card CSS (Requirement 115)", () => {
 
   it("sets the stone size, the data image colours, the gap, the base alignment and wrapping (115.4)", () => {
     const stone = decls(".trade-sim-stones .trade-tombstone");
-    expect(stone.get("width")).toBe("1.875rem");
-    expect(stone.get("height")).toBe("2.375rem");
+    expect(stone.get("width")).toBe("3.75rem");
+    expect(stone.get("height")).toBe("4.75rem");
     // Requirement 140.5, 140.12: the stone art is the Simulate sprite on ::before.
     expect(stone.get("background")).toBe("none");
     expect(decls(".trade-sim-stones .trade-tombstone::before").get("background")).toContain("var(--trade-stone-sprite-sim)");

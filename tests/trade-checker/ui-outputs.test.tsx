@@ -99,6 +99,7 @@ describe("Trade_UI outputs", () => {
       ]);
     }
     expect(Array.from(document.querySelectorAll("caption")).map((c) => c.textContent)).toEqual([
+      text("trade.checks.charges-title"),
       text("trade.output.charges-at-target"),
       text("trade.output.charges-at-stop"),
     ]);

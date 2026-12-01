@@ -271,6 +271,11 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                   fmt={fmt}
                   stopTooTight={stopTooTight}
                   t={t}
+                  sentences={{
+                    position: analysis.position,
+                    account: analysis.trade.account,
+                    currencySymbol: t(CURRENCY_KEY[analysis.trade.profile]),
+                  }}
                   action={
                     <ChargeSummary
                       atTarget={analysis.position.atTarget}

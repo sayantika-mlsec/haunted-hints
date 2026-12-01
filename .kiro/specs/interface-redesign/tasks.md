@@ -1987,24 +1987,24 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 188.1-188.6_
 
-  - [ ] 17.20 Item K: rates data flag for related pages
-    - House rules H1 to H10 apply. Specifics: `apps/trade-checker/fees/types.ts` and `apps/trade-checker/fees/rates.ts` (the real path is `apps/trade-checker/fees/`, not under `src`).
-    - Answered (was a stop-and-ask): the new optional field on `RateEntry` is accepted. Read `rate-literals.test.ts` (Protected_File) and the fee data tests first. Stop condition kept: if a protected test fails, or the field cannot be added without changing a Protected_File, stop and report.
-    - Add an optional field (for example `linkKind: "source" | "related"`, absent means "source") to `types.ts`. In `rates.ts` set `"related"` on exactly these three rates and no others: `us-stock-etf.sell.sec-fee-min`, `india-etf-delivery.buy.stamp-duty` and `us-stock-etf.sell.finra-taf-min`. The other non-confirmed rates (`finra-taf`, `finra-taf-max`, the two commission rates) stay without it. No rate value, unit, status, source, link or date changes.
+  - [x] 17.20 Item K: related-page rate ids in their own data file
+    - House rules H1 to H10 apply. Specifics: a new file `apps/trade-checker/fees/related-links.ts` (the real path is `apps/trade-checker/fees/`, not under `src`). `fees/types.ts`, `fees/rates.ts` and `rate-file.test.ts` stay unchanged.
+    - Answered: no new field on `RateEntry` (it would break the nine-field check of `rate-file.test.ts`). The relation of a link to its rate is stored as a separate list of ids. Read `rate-literals.test.ts` (Protected_File) and the fee data tests first. Stop condition kept: if a protected test fails, stop and report.
+    - Add `related-links.ts` exporting only the three related-page rate ids: `us-stock-etf.sell.sec-fee-min`, `india-etf-delivery.buy.stamp-duty` and `us-stock-etf.sell.finra-taf-min`. Any rate not in the list is a source page. No rate value, unit, status, source, link or date changes.
     - Existing tests that change: none expected; fee data tests must stay green.
-    - New test: the flag is on exactly the three rates.
+    - New test: the list holds exactly these three ids and each id exists in `RATE_ENTRIES`.
     - Close: full suite green, typecheck clean.
     - _Requirements: 189.2-189.4_
 
-  - [ ] 17.21 Item K: assumptions list label keys
+  - [x] 17.21 Item K: assumptions list label keys
     - House rules H1 to H10 apply. Specifics: catalogue only.
     - Add keys: "Rate used" / "ব্যবহৃত হার", "Status" / "অবস্থা", "Source" / "উৎস", "Date checked" / "যাচাইয়ের তারিখ", "Web page" / "ওয়েব পেজ", and `trade.assumption.related-page` "Related page, not the source of this value" / "সম্পর্কিত পেজ, এই মানের উৎস নয়". Check key lists first (H10).
     - Close: full suite green, typecheck clean.
     - _Requirements: 189.1, 189.2_
 
-  - [ ] 17.22 Item K: assumptions list as labelled lines
+  - [x] 17.22 Item K: assumptions list as labelled lines
     - House rules H1 to H10 apply. Specifics: `assumptions-list.tsx` (`RateDetails`) and `trade-checker.css`.
-    - Each rate shows five separate labelled elements: rate used, status (existing status text), source (`entry.source`), date (`entry.verifiedOn`), web page (links of `entry.sourceUrl`, or the existing `trade.assumption.no-source` text). Where the entry's flag is `"related"`, the page label is the related-page label. Long links wrap (`overflow-wrap: anywhere`). Order, item count and rule items stay.
+    - Each rate shows five separate labelled elements: rate used, status (existing status text), source (`entry.source`), date (`entry.verifiedOn`), web page (links of `entry.sourceUrl`, or the existing `trade.assumption.no-source` text). Where the entry id is in the related-links list of task 17.20, the page label is the related-page label. Long links wrap (`overflow-wrap: anywhere`). Order, item count and rule items stay.
     - Existing tests that change, each reported before and after: `ui-assumptions.test.tsx` and the details and scroll tests only where they read the old single paragraph.
     - New test: the three related-page rates, a source-page rate (`finra-taf`), a rate with no link, both languages.
     - Close: full suite green, typecheck clean.
@@ -2042,38 +2042,38 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 191.1-191.6_
 
-  - [ ] 17.27 Item N: Checks panel catalogue keys
+  - [x] 17.27 Item N: Checks panel catalogue keys
     - House rules H1 to H10 apply. Specifics: catalogue only; old value keys stay until unused.
     - Changed in group 17: a check sentence is left out entirely if any number in it is hidden (Requirement 192.4); the verdict headline and the stone text keep the one word "Hidden" in place of the number (Requirement 179.4).
     - Add: "Yours" / "আপনার", "Limit" / "সীমা", "at most" / "সর্বোচ্চ", "at least" / "কমপক্ষে", the five check sentences (position size, loss at stop, reward, costs vs 1R, costs vs target profit) with the English and Bengali drafts of Requirement 192 criterion 3, and `trade.checks.charges-title` "Charges (fees and taxes)" / "চার্জ (ফি ও কর)". Check key lists first (H10). The keys `trade.checks.value-percent`, `value-r`, `value-percent-hidden` and `value-r-hidden` stay until no file uses them.
     - Close: full suite green, typecheck clean.
     - _Requirements: 192.1-192.3, 192.5, 192.8_
 
-  - [ ] 17.28 Item N: Checks panel with two labelled columns and a sentence per check
+  - [x] 17.28 Item N: Checks panel with two labelled columns and a sentence per check
     - House rules H1 to H10 apply. Specifics: `checks-list.tsx` and `trade-checker.css`.
     - Two columns "Yours" and "Limit" with labels above the rows; each limit says "at most" (position size, loss at stop, costs vs 1R, costs vs target profit) or "at least" (reward after costs). Each check has one sentence from existing analysis values through `fmt` (position value and account; price risk and account; reward multiple; at-stop cost and price risk; at-target cost and gross target profit). In the "Yours" column a Hidden_Spot shows the short label (H8); a check sentence is left out entirely if any number in it is hidden (the verdict headline and stone text are not changed by this and keep the one word "Hidden"). While the stop is too tight, rows and sentences that use 1R (reward, costs vs 1R) do not show (Requirement 33). Value and limit stay on one line, the sentence wraps at 360px. Class string `trade-check trade-check-<id>`, the visually hidden Pass and Fail words and the glyph stay.
-    - Existing tests that change, each reported before and after (they read the old combined "value / limit" text, the three tracks or the narrow block): `ui-checks-list.test.tsx`, `ui-checks-list-glyph.test.tsx`, `ui-checks-narrow-css.test.ts`, `ui-footer-no-push-css.test.ts`. Before: row text "Position size 30.00% / 50.00% Pass" and the three-track template; after: two labelled columns and the sentence.
+    - Existing tests that change, each reported before and after (they read the old combined "value / limit" text, the three tracks or the narrow block): `ui-checks-list.test.tsx`, `ui-checks-list-glyph.test.tsx`, `ui-checks-narrow-css.test.ts`, `ui-footer-no-push-css.test.ts`, `ui-checks-panel-css.test.ts`, `ui-checks-panel-row-css.test.tsx`. Change only what the new layout needs: the column template value (and where it is read from if the grid moves to a wrapper), the grid-column checks (one added for the Limit column), the row text line and the comments that describe these. Every other assertion stays. Before: row text "Position size 30.00% / 50.00% Pass" and the three-track template; after: two labelled columns and the sentence. The column labels are not an `li`: they sit outside the `ul`, on one shared grid with the rows (subgrid) so they line up over their columns; at 360px, in English and Bengali, nothing scrolls sideways.
     - New tests: each sentence with the example numbers (position 1200.00 of account 2000.00; loss 48.00; reward 0.62; cost 17.96 and risk 48.00; cost 18.06 of price profit 48.00), the hidden case (one hidden number leaves out the whole sentence, the "Yours" label shows "Hidden"), the too-tight case, both languages.
     - Close: full suite green, typecheck clean.
     - _Requirements: 192.1-192.9_
 
-  - [ ] 17.29 Item N: charge summary heading
+  - [x] 17.29 Item N: charge summary heading
     - House rules H1 to H10 apply. Specifics: the charge summary component (the one that replaced "Show every charge") and its accessible name.
     - Head the summary with `trade.checks.charges-title` in place of `trade.app.section.charges` as its label. The link to the Charges section stays.
-    - Existing tests that change: `ui-charge-summary.test.tsx` only where it reads the old heading text; before and after reported.
+    - Existing tests that change: `ui-charge-summary.test.tsx` only where it reads the old heading text, and `ui-outputs.test.tsx` only in its caption list, which gains "Charges (fees and taxes)" as its first item; before and after reported.
     - Close: full suite green, typecheck clean.
     - _Requirements: 192.5_
 
-  - [ ] 17.30 Item O: Simulate tombstone caption key
+  - [x] 17.30 Item O: Simulate tombstone caption key
     - House rules H1 to H10 apply. Specifics: catalogue only.
     - Add `trade.sim.stones-caption`: "Each tombstone = one loss" / "প্রতিটি সমাধিফলক = একটি ক্ষতি". Check key lists first (H10).
     - Close: full suite green, typecheck clean.
     - _Requirements: 193.3_
 
-  - [ ] 17.31 Item O: larger numbered Simulate tombstones
+  - [x] 17.31 Item O: larger numbered Simulate tombstones
     - House rules H1 to H10 apply. Specifics: `simulator-panel.tsx` and `trade-checker.css`.
     - Each stone is about twice the size (2 x 1.875rem = 3.75rem = 60px by 2 x 2.375rem = 4.75rem = 76px), upright (no tilt), with a clear outline and its number (1 to the number shown) written by the stone's own element through `fmt`. Caption shown with the stones. At most 20 stones, "+N more" above 20, none while the streak is hidden or 0. List stays `aria-hidden` and the number is decorative. Wraps at 360px, no clipping.
-    - Existing tests that change, each reported before and after (old size, tilt and empty `li`): `ui-tombstone-fit.test.ts`, `ui-sim-stones-art-css.test.ts`, `ui-sim-verdict.test.tsx`, `ui-simulator.test.tsx`, `ui-sim-stage.test.tsx`.
+    - Existing tests that change, each reported before and after (old size, tilt and empty `li`): `ui-tombstone-fit.test.ts`, `ui-sim-stones-art-css.test.ts`, `ui-sim-verdict.test.tsx`, `ui-simulator.test.tsx`, `ui-sim-stage.test.tsx`, `ui-sim-verdict-card-css.test.ts` (only its stone size assertion of 115.4 and its title or comments about size) and `ui-warning-stones-css.test.ts` (only the Simulate stone width and height; every verdict card assertion stays). The caption is a `<span>` shown as a block on its own line under the stones, so the card keeps its three `<p>` elements; every other assertion of that file stays.
     - New test: size, upright rule, numbers 1 to 20, caption, "+N more" case, both languages.
     - Close: full suite green, typecheck clean.
     - _Requirements: 193.1-193.9_

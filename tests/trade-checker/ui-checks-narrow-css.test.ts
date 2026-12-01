@@ -21,7 +21,7 @@ describe("Checks list rows at narrow width (Requirement 139.9)", () => {
     expect((text.match(/@media \(max-width: 40rem\)/g) ?? []).length).toBe(1);
   });
 
-  it("keeps one layout at every width: glyph 1, name 2, value 3, one template", () => {
+  it("keeps one layout at every width: glyph 1, name 2, value 3, limit 4, one template", () => {
     expect((text.match(/--hh-checks-columns\s*:/g) ?? []).length).toBe(1);
     const get = (s: string, p: string) => decl(s).find(([k]) => k === p)?.[1];
     expect(get(".trade-check", "grid-template-columns")).toBe("subgrid");
@@ -30,6 +30,8 @@ describe("Checks list rows at narrow width (Requirement 139.9)", () => {
     expect(get(".trade-check > .trade-check-name", "min-width")).toBe("0");
     expect(get(".trade-check > .trade-check-value", "grid-column")).toBe("3");
     expect(get(".trade-check > .trade-check-value", "white-space")).toBe("nowrap");
+    expect(get(".trade-check > .trade-check-limit", "grid-column")).toBe("4");
+    expect(get(".trade-check > .trade-check-limit", "white-space")).toBe("nowrap");
   });
 
   it("uses no order property and no reverse direction in the checks rules", () => {

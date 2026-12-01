@@ -55,7 +55,7 @@ describe("Checks_Panel rows (Requirement 139.3 to 139.6)", () => {
     render(<ChecksList warnings={warnings} fmt={fmt} t={t} />);
     const classes = Array.from(document.querySelectorAll("li")).map((el) => el.className);
     expect(classes).toEqual(WARNING_IDS.map((id) => `trade-check trade-check-${id}`));
-    expect(document.querySelector(".trade-check-size-of-account")?.textContent).toBe("Position size 30.00% / 50.00% Pass");
+    expect(document.querySelector(".trade-check-size-of-account")?.textContent).toBe("Position size 30.00% at most 50.00% Pass");
     expect(document.querySelector(".trade-check-risk-of-account")?.textContent).toMatch(/ Fail$/);
   });
 
@@ -92,11 +92,12 @@ describe("Checks_Panel rows (Requirement 139.3 to 139.6)", () => {
     expect(panel.get("display")).toBe("flex");
     expect(panel.get("flex-direction")).toBe("column");
     expect(declared(".trade-checks-title").get("font-size")).toBe("0.8125rem");
-    expect(declared(".trade-checks-list").get("--hh-checks-columns")).toBe("auto minmax(0, 1fr) max-content");
+    expect(declared(".trade-checks-list").get("--hh-checks-columns")).toBe("auto minmax(0, 1fr) max-content max-content");
     expect(declared(".trade-check > .trade-check-mark").get("display")).toBe("contents");
     expect(declared(".trade-check > .trade-check-mark > .trade-check-glyph").get("grid-column")).toBe("1");
     expect(declared(".trade-check > .trade-check-name").get("grid-column")).toBe("2");
     expect(declared(".trade-check > .trade-check-value").get("grid-column")).toBe("3");
+    expect(declared(".trade-check > .trade-check-limit").get("grid-column")).toBe("4");
     expect(declared(".trade-check > .trade-check-value").get("white-space")).toBe("nowrap");
   });
 

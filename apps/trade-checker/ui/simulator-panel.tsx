@@ -126,10 +126,13 @@ export function SimulatorResults({
           {stones > 0 ? (
             <ul className="trade-sim-stones" aria-hidden="true">
               {Array.from({ length: stones }, (_, index) => (
-                <li key={index} className="trade-tombstone" />
+                <li key={index} className="trade-tombstone">
+                  {fmt(index + 1, 0)}
+                </li>
               ))}
             </ul>
           ) : null}
+          {stones > 0 ? <span className="trade-sim-stones-caption">{t("trade.sim.stones-caption")}</span> : null}
           {more > 0 ? (
             <p className="trade-sim-stones-more">{fillTemplate(t("trade.sim.stones-more"), { more: fmt(more, 0) })}</p>
           ) : null}

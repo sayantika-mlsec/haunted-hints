@@ -34,20 +34,20 @@ function row(id: string): string {
 }
 
 describe("ChecksList", () => {
-  it("shows five named rows, each as value / limit with a pass or fail mark in text", () => {
+  it("shows five named rows, each with its value, its limit and a pass or fail mark in text", () => {
     render(<ChecksList warnings={warnings} fmt={fmt} t={t} />);
     expect(document.querySelectorAll(".trade-check-name")).toHaveLength(5);
-    expect(row("size-of-account")).toBe("Position size 30.00% / 50.00% Pass");
-    expect(row("risk-of-account")).toBe("Loss at stop, before costs 3.00% / 2.00% Fail"); // label = "Loss at stop" + ", before costs"
-    expect(row("reward-multiple")).toBe("Reward after costs 1.50R / 2.00R Fail");
-    expect(row("cost-of-risk")).toBe("Costs vs 1R 12.00% / 25.00% Pass");
-    expect(row("cost-of-target-profit")).toBe("Costs vs target profit 30.00% / 20.00% Fail");
+    expect(row("size-of-account")).toBe("Position size 30.00% at most 50.00% Pass");
+    expect(row("risk-of-account")).toBe("Loss at stop, before costs 3.00% at most 2.00% Fail"); // label = "Loss at stop" + ", before costs"
+    expect(row("reward-multiple")).toBe("Reward after costs 1.50R at least 2.00R Fail");
+    expect(row("cost-of-risk")).toBe("Costs vs 1R 12.00% at most 25.00% Pass");
+    expect(row("cost-of-target-profit")).toBe("Costs vs target profit 30.00% at most 20.00% Fail");
   });
 
   it("uses the user's own threshold as the reward limit", () => {
     const custom = warnings.map((w) => (w.id === "reward-multiple" ? { ...w, threshold: 3 } : w));
     render(<ChecksList warnings={custom} fmt={fmt} t={t} />);
-    expect(row("reward-multiple")).toContain("1.50R / 3.00R");
+    expect(row("reward-multiple")).toContain("1.50R at least 3.00R");
   });
 
   it("hides the R rows when the stop is too tight", () => {
@@ -69,13 +69,13 @@ describe("ChecksList", () => {
     const hiddenFmt = createFormatter(new Set([displayNumber(30, 2)]), t("trade.learn.hidden"));
     render(<ChecksList warnings={warnings} fmt={hiddenFmt} t={t} />);
     // The hidden value is the placeholder, then the user's limit 50.00% (the Pass mark is unchanged).
-    expect(row("size-of-account")).toBe(`Position size ${t("trade.learn.hidden")} / 50.00% Pass`);
+    expect(row("size-of-account")).toBe(`Position size ${t("trade.learn.hidden")} at most 50.00% Pass`);
   });
 
   it("shows a hidden reward value alone, with no R after it, and keeps the limit's unit", () => {
     const hiddenFmt = createFormatter(new Set([displayNumber(1.5, 2)]), t("trade.learn.hidden"));
     render(<ChecksList warnings={warnings} fmt={hiddenFmt} t={t} />);
-    expect(row("reward-multiple")).toBe(`Reward after costs ${t("trade.learn.hidden")} / 2.00R Fail`);
+    expect(row("reward-multiple")).toBe(`Reward after costs ${t("trade.learn.hidden")} at least 2.00R Fail`);
   });
 
   it("keeps the verdict's behaviour: the mark is not hidden when the value is hidden", () => {

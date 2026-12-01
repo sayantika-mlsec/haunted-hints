@@ -49,7 +49,7 @@ describe("Checks list glyph", () => {
   it("keeps the visible mark text, the row text and the class string", () => {
     render(<ChecksList warnings={warnings} fmt={fmt} t={t} />);
     const size = document.querySelector(".trade-check-size-of-account");
-    expect(size?.textContent).toBe("Position size 30.00% / 50.00% Pass");
+    expect(size?.textContent).toBe("Position size 30.00% at most 50.00% Pass");
     expect(size?.querySelector(".trade-check-mark")?.textContent).toBe("Pass");
     expect(document.querySelector(".trade-check-risk-of-account .trade-check-mark")?.textContent).toBe("Fail");
     const classes = Array.from(document.querySelectorAll("li")).map((el) => el.className);
@@ -65,21 +65,22 @@ describe("Checks list glyph", () => {
 });
 
 describe("Checks list CSS", () => {
-  // Hand-worked: the list has three tracks, name (free width), "value / limit" and mark (content-sized).
-  // "Position size 30.00% / 50.00% Pass" lands in tracks 1, 2 and 3 on every row, because each row is a subgrid.
+  // Hand-worked: the list has four tracks, glyph, name (free width), "Yours" value and "Limit" (content-sized).
+  // "Position size 30.00% at most 50.00% Pass" lands in tracks 2, 3 and 4 (glyph in 1) on every row, because each row is a subgrid.
   it("uses one column template for every row, with only the name track flexible", () => {
     const list = rule(".trade-checks-list");
-    // Requirement 139: the template is glyph, name, value.
-    expect(list).toMatch(/--hh-checks-columns:\s*auto minmax\(0,\s*1fr\) max-content\s*;/);
+    // Requirement 139 and 192: the template is glyph, name, value ("Yours"), limit.
+    expect(list).toMatch(/--hh-checks-columns:\s*auto minmax\(0,\s*1fr\) max-content max-content\s*;/);
     expect(list).toMatch(/grid-template-columns:\s*var\(--hh-checks-columns\)/);
     expect(list).not.toMatch(/\d(rem|px|em|%)/);
     const row = rule(".trade-check");
     expect(row).toMatch(/grid-template-columns:\s*subgrid/);
     expect(row).toMatch(/grid-column:\s*1 \/ -1/);
-    // Requirement 139: glyph 1, name 2, value 3. The mark span is display: contents, so it has no track.
+    // Requirement 139 and 192: glyph 1, name 2, value 3, limit 4. The mark span is display: contents, so it has no track.
     expect(rule(".trade-check > .trade-check-mark > .trade-check-glyph")).toMatch(/grid-column:\s*1\b/);
     expect(rule(".trade-check > .trade-check-name")).toMatch(/grid-column:\s*2\b/);
     expect(rule(".trade-check > .trade-check-value")).toMatch(/grid-column:\s*3\b/);
+    expect(rule(".trade-check > .trade-check-limit")).toMatch(/grid-column:\s*4\b/);
     expect(rule(".trade-check > .trade-check-mark")).toMatch(/display:\s*contents/);
   });
 
@@ -113,9 +114,9 @@ describe("Checks list CSS", () => {
     expect(mark).not.toMatch(/grid-row:\s*2|grid-column:\s*1 \/ -1|justify-self/);
   });
 
-  it("has exactly three tracks: an auto glyph track, a 1fr name track and a max-content value track", () => {
+  it("has exactly four tracks: an auto glyph track, a 1fr name track and two max-content tracks (Yours, Limit)", () => {
     const template = /--hh-checks-columns:\s*([^;]*);/.exec(rule(".trade-checks-list"))?.[1]?.trim();
-    expect(template).toBe("auto minmax(0, 1fr) max-content");
+    expect(template).toBe("auto minmax(0, 1fr) max-content max-content");
   });
 
   it("colours the mark with the primary variable for fail and the correct variable for pass", () => {
