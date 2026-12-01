@@ -39,12 +39,29 @@ export interface ChartLayout {
 export const LABEL_HALF_BLOCK = 9;
 export const LABEL_LINE_HEIGHT = 2 * LABEL_HALF_BLOCK;
 export const LABEL_TWO_LINE_HEIGHT = 34;
-/** Room above the target line for a two-line label (34) and 2 units of margin. */
-export const CHART_TOP = 36;
+/** The least clear space, in viewBox units, between a line and the nearest edge of label text. */
+export const TEXT_CLEARANCE = 7;
+/** Baseline of the first text line below the label block top: labels above their line (target, break-even) and below it. */
+export const ABOVE_BASELINE_OFFSET = 11;
+export const BELOW_BASELINE_OFFSET = 14;
+/** The second text line sits 16 units below the first. */
+export const SECOND_LINE_DY = 16;
+/** The text edge: this share of the font size above the baseline (letter tops) and below it (descenders). */
+export const TEXT_ASCENT_RATIO = 0.75;
+export const TEXT_DESCENT_RATIO = 0.25;
+/**
+ * Room above the target line for a two-line target label. Its text runs from 0.5 to 30.5 under the block top
+ * (11 - 10.5 to 11 + 16 + 3.5), and 7 units must stay clear above the line: block top at most CHART_TOP - 37.5.
+ * 40 leaves the block top at 2.5.
+ */
+export const CHART_TOP = 40;
 export const CHART_SPAN = 166;
 export const CHART_BOTTOM = CHART_TOP + CHART_SPAN;
-/** The viewBox height: the bar, then room under the stop line for a two-line label (34) and 2 units of margin. */
-export const VIEW_HEIGHT = CHART_BOTTOM + 36;
+/**
+ * The viewBox height. A two-line stop label starts its text 7 under the line: block top at CHART_BOTTOM + 3.5
+ * (text top is 3.5 under the block top), block bottom 34 lower at CHART_BOTTOM + 37.5. 40 leaves 2.5 of margin.
+ */
+export const VIEW_HEIGHT = CHART_BOTTOM + 40;
 export const CHAR_WIDTH = 7.5;
 export const MAX_LABEL_WIDTH = 248;
 
@@ -53,6 +70,8 @@ const EPSILON = 1e-9;
 const GAP_STEP_COST = 1000;
 
 const abs = (x: number): number => (x < 0 ? -x : x);
+const max = (a: number, b: number): number => (a > b ? a : b);
+const min = (a: number, b: number): number => (a < b ? a : b);
 
 /** True for a finite number. x - x is 0 for finite x, and NaN for NaN or an infinity. */
 function isFiniteNumber(x: number): boolean {
@@ -62,6 +81,33 @@ function isFiniteNumber(x: number): boolean {
 /** y(price) = 36 + (target - price) / (target - stop) * 166. */
 export function priceToY(price: number, target: number, stop: number): number {
   return CHART_TOP + ((target - price) / (target - stop)) * CHART_SPAN;
+}
+
+/** The least distance, in viewBox units, between the buy line and the break-even line. Drawing only. */
+export const MIN_BREAK_EVEN_GAP = 10;
+
+export interface PlacedBreakEven {
+  /** The price at which the break-even line is drawn. Not the real break-even price. */
+  readonly price: number;
+  /** True when the line was moved away from its own position to keep it apart from the buy line. */
+  readonly shifted: boolean;
+}
+
+/**
+ * Where the break-even line is drawn. First it is kept inside the bar (target at most, stop at least).
+ * Then, if it is less than 10 units above the buy line, it is drawn 10 units above: the price for 10 units is
+ * 10 / 166 x (target - stop). It never goes above the target line, so a closer target gives the largest gap that fits.
+ * The buy, stop and target lines do not move. Returns null when the range is not usable.
+ */
+export function placeBreakEven(buy: number, breakEven: number, target: number, stop: number): PlacedBreakEven {
+  const inside = breakEven > target ? target : breakEven < stop ? stop : breakEven;
+  const range = target - stop;
+  if (!(range > 0)) return { price: inside, shifted: false };
+  const gap = priceToY(buy, target, stop) - priceToY(inside, target, stop);
+  if (gap >= MIN_BREAK_EVEN_GAP) return { price: inside, shifted: false };
+  const wanted = buy + (MIN_BREAK_EVEN_GAP / CHART_SPAN) * range;
+  const price = wanted > target ? target : wanted;
+  return { price, shifted: price !== inside };
 }
 
 const ORDER: readonly ChartKind[] = ["target", "breakEven", "buy", "stop"];
@@ -74,32 +120,48 @@ interface Slot {
   readonly height: number;
   /** The gap the label would sit in next to its own line. */
   readonly home: number;
+  /** Where the text starts and ends under the block top. */
+  readonly inkTop: number;
+  readonly inkBottom: number;
 }
 
-/** Tops for the labels put in one gap, or null when they do not fit. Stacked in order of preferred top. */
-function packGap(gapTop: number, gapBottom: number, slots: readonly Slot[]): number[] | null {
+/**
+ * Tops for the labels put in one gap, or null when they do not fit. Stacked in order of preferred top.
+ * Where the gap edge is a line, the text keeps TEXT_CLEARANCE from it. The edge of the drawing needs no clearance.
+ * Every block also stays inside the gap, so no line crosses a block.
+ */
+function packGap(gapTop: number, gapBottom: number, lineAbove: boolean, lineBelow: boolean, slots: readonly Slot[]): number[] | null {
   const order = slots.map((_, i) => i).sort((a, b) => slots[a]!.ideal - slots[b]!.ideal || a - b);
-  let total = 0;
-  for (const s of slots) total += s.height;
-  if (total > gapBottom - gapTop + EPSILON) return null;
+  const minTop = (s: Slot): number => gapTop + (lineAbove ? max(0, TEXT_CLEARANCE - s.inkTop) : 0);
+  const maxTop = (s: Slot): number =>
+    gapBottom - s.height - (lineBelow ? max(0, TEXT_CLEARANCE + s.inkBottom - s.height) : 0);
+  // The lowest tops that keep the blocks apart. If one is past its highest top, the labels do not fit.
+  let low = gapTop;
+  for (const i of order) {
+    const s = slots[i]!;
+    const top = max(minTop(s), low);
+    if (top > maxTop(s) + EPSILON) return null;
+    low = top + s.height;
+  }
   const tops = new Array<number>(slots.length).fill(0);
   let edge = gapTop;
   for (const i of order) {
-    const top = slots[i]!.ideal > edge ? slots[i]!.ideal : edge;
+    const s = slots[i]!;
+    const top = max(max(s.ideal, edge), minTop(s));
     tops[i] = top;
-    edge = top + slots[i]!.height;
+    edge = top + s.height;
   }
   // Push the stack up where it ran past the bottom of the gap.
-  let limit = gapBottom;
+  let limit = Infinity;
   for (let k = order.length - 1; k >= 0; k--) {
     const i = order[k]!;
-    const maxTop = limit - slots[i]!.height;
-    if (tops[i]! > maxTop) tops[i] = maxTop;
+    const s = slots[i]!;
+    const highest = min(maxTop(s), limit - s.height);
+    if (tops[i]! > highest) tops[i] = highest;
     limit = tops[i]!;
   }
   return tops;
 }
-
 export function layoutChart(input: ChartInput): ChartLayout | null {
   const { target, stop, buy, breakEven, hasBreakEven, lines } = input;
   if (!isFiniteNumber(target) || !isFiniteNumber(stop) || !isFiniteNumber(buy)) return null;
@@ -125,9 +187,13 @@ export function layoutChart(input: ChartInput): ChartLayout | null {
   const slots: Slot[] = sorted.map((kind, i) => {
     const y = ys[i]!;
     const line = bounds.indexOf(y);
-    return ABOVE.has(kind)
-      ? { ideal: y - heights[i]!, height: heights[i]!, home: line - 1 }
-      : { ideal: y, height: heights[i]!, home: line };
+    const above = ABOVE.has(kind);
+    const first = above ? ABOVE_BASELINE_OFFSET : BELOW_BASELINE_OFFSET;
+    const inkTop = first - TEXT_ASCENT_RATIO * LABEL_TEXT_SIZE;
+    const inkBottom = first + (lines[kind] - 1) * SECOND_LINE_DY + TEXT_DESCENT_RATIO * LABEL_TEXT_SIZE;
+    return above
+      ? { ideal: y - TEXT_CLEARANCE - inkBottom, height: heights[i]!, home: line - 1, inkTop, inkBottom }
+      : { ideal: y + TEXT_CLEARANCE - inkTop, height: heights[i]!, home: line, inkTop, inkBottom };
   });
 
   // Try every way of putting the labels into gaps (at most 5 gaps and 4 labels: 625 ways). Keep the cheapest that fits.
@@ -139,7 +205,7 @@ export function layoutChart(input: ChartInput): ChartLayout | null {
     for (let g = 0; g < gapCount; g++) {
       const members = slots.map((_, i) => i).filter((i) => choice[i] === g);
       if (members.length === 0) continue;
-      const packed = packGap(bounds[g]!, bounds[g + 1]!, members.map((i) => slots[i]!));
+      const packed = packGap(bounds[g]!, bounds[g + 1]!, g > 0, g < gapCount - 1, members.map((i) => slots[i]!));
       if (packed === null) return;
       members.forEach((i, k) => {
         tops[i] = packed[k]!;

@@ -185,10 +185,10 @@ describe("icons", () => {
     const view = render(<App engine={ui.engine} catalogues={ui.catalogues} lesson={ui.lesson} />);
     act(() => {
       toPractise(ui.engine);
-      // Budget 1: one wrong try reveals the current Step.
+      // Budget 1: one wrong try reveals the current Step. Budget 0, so it is the first box of the worked list.
       ui.engine.submit("8777.25", "kg");
     });
-    const revealed = view.container.querySelector(".hh-result .hh-revealed") as Element;
+    const revealed = view.container.querySelector(".hh-worked .hh-revealed") as Element;
     expect(revealed).not.toBeNull();
     const icon = revealed.querySelector(".hh-icon") as Element;
     expect(icon.getAttribute("aria-hidden")).toBe("true");

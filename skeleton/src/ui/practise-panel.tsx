@@ -154,13 +154,20 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
     }
   }, [locked, stepKey]);
 
-  const workedSteps = problem.steps.filter(
-    (_, i) => i !== s.stepIndex && s.stepStatus[i] === "revealed",
-  );
+  const workedSteps = problem.steps
+    .map((st, i) => ({ st, i }))
+    .filter(({ i }) => i !== s.stepIndex && s.stepStatus[i] === "revealed");
 
   const stepLabel = t("ui.practise.step-label");
   const stepOf = t("ui.practise.step-of");
-  const position = `${stepLabel} ${displayNumber(s.stepIndex + 1, 0)} ${stepOf} ${displayNumber(s.stepStatus.length, 0)}`;
+  const labelOf = (index: number): string =>
+    `${stepLabel} ${displayNumber(index + 1, 0)} ${stepOf} ${displayNumber(s.stepStatus.length, 0)}`;
+  const position = labelOf(s.stepIndex);
+  // With no tries left, every revealed step shows in one list in step order, with no separate box for the current step.
+  const exhausted = s.budgetRemaining === 0 && s.answerState === "revealed";
+  const allRevealed = problem.steps
+    .map((st, i) => ({ st, i }))
+    .filter(({ i }) => s.stepStatus[i] === "revealed");
 
   return (
     <section aria-labelledby={titleId} className="hh-practise">
@@ -212,6 +219,41 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
           </li>
         ))}
       </ul>
+      {exhausted ? (
+        <>
+          {/* The current step keeps its feedback (the hints reached). The live region announces the notice. */}
+          <FeedbackPanel
+            t={t}
+            feedback={binding.state.feedback}
+            hintLevel={s.hintLevel}
+            messageId={messageId}
+            step={step}
+            revealed={true}
+            hintHeading={hintHeading}
+          />
+          <div className="hh-result" aria-live="polite" aria-atomic="true">
+            <p className="hh-notice">{t("ui.practise.no-tries-notice")}</p>
+          </div>
+          <div className="hh-worked">
+            <h3 className="hh-subheading">{t("ui.practise.worked-steps")}</h3>
+            <ul>
+              {allRevealed.map(({ st, i }) => (
+                <li key={st.id}>
+                  <RevealedStepDisplay
+                    t={t}
+                    step={st}
+                    decimals={decimalsFor(st.id)}
+                    showPrompt={true}
+                    currencySymbol={currencyFirst?.symbol}
+                    label={labelOf(i)}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
+      ) : (
+        <>
       <p className="hh-step-position">{position}</p>
       <h3 ref={promptRef} tabIndex={-1} className="hh-prompt">
         {t(step.promptKey)}
@@ -250,6 +292,7 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
             decimals={decimalsFor(step.id)}
             showPrompt={false}
             currencySymbol={currencyFirst?.symbol}
+            label={position}
           />
         ) : null}
       </div>
@@ -257,7 +300,7 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
         <div className="hh-worked">
           <h3 className="hh-subheading">{t("ui.practise.worked-steps")}</h3>
           <ul>
-            {workedSteps.map((w) => (
+            {workedSteps.map(({ st: w, i }) => (
               <li key={w.id}>
                 <RevealedStepDisplay
                   t={t}
@@ -265,12 +308,15 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
                   decimals={decimalsFor(w.id)}
                   showPrompt={true}
                   currencySymbol={currencyFirst?.symbol}
+                  label={labelOf(i)}
                 />
               </li>
             ))}
           </ul>
         </div>
       ) : null}
+        </>
+      )}
       {locked ? (
         <Button
           ref={advanceRef}

@@ -60,11 +60,13 @@ describe("LEARN_STATIC_KEYS", () => {
     //   per-step prompt, hint1, hint2: 4 steps x 3 = 12
     //   misconception names: 8
     //   templates: 4 hint3 + 4 solution + 8 reason = 16
-    //   total: 7 + 10 + 12 + 8 + 16 = 53
+    //   break-even text pieces: hint3-rate, solution-sale-rate, solution-sale-plain, buy-side = 4
+    //   total: 7 + 10 + 12 + 8 + 16 + 4 = 57
     const keys = LEARN_STATIC_KEYS;
     expect(keys.filter((k) => k.startsWith("trade.learn.template.")).length).toBe(16);
     expect(keys.filter((k) => k.startsWith("trade.learn.given.")).length).toBe(10);
-    expect(keys.length).toBe(53);
+    expect(keys.filter((k) => k.startsWith("trade.learn.part.")).length).toBe(4);
+    expect(keys.length).toBe(57);
     expect(keys).toContain("trade.learn.template.break-even.misc.costed-on-buy-price.reason");
     expect(keys).toContain("trade.learn.shares.hint2");
   });

@@ -106,11 +106,14 @@ export function RevealedStepDisplay({
   decimals,
   showPrompt,
   currencySymbol,
+  label,
 }: {
   t: Translate;
   step: StepConfig;
   decimals: number;
   showPrompt: boolean;
+  // Optional. The step position text, for example "Step 3 / 3". Shown first in the box. Off when absent.
+  label?: string;
   // Optional. Off when absent, and the markup is then the same as without this prop.
   // When it equals the answer unit, the symbol shows first, after any minus sign, and no unit follows.
   currencySymbol?: string;
@@ -120,6 +123,7 @@ export function RevealedStepDisplay({
   const shown = displayNumber(step.answer.value, decimals);
   return (
     <div className="hh-revealed">
+      {label === undefined ? null : <p className="hh-revealed__step">{label}</p>}
       {showPrompt ? <p className="hh-revealed__prompt">{t(step.promptKey)}</p> : null}
       <p className="hh-revealed__marker">
         <Icon glyph={ICON_CHECK} />

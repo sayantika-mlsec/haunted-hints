@@ -2082,6 +2082,10 @@
   margin: 0;
   color: var(--hh-color-muted-text);
 }
+.trade-chart-note {
+  margin: 0;
+  color: var(--hh-color-muted-text);
+}
 .trade-chart-list {
   margin-block-start: var(--hh-space-unit);
 }

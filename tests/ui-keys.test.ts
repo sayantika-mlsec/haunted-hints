@@ -37,6 +37,7 @@ const R56_KEYS = [
   "ui.practise.step-revealed",
   "ui.practise.answer-is",
   "ui.practise.worked-steps",
+  "ui.practise.no-tries-notice",
   "ui.budget.label",
   "ui.budget.of",
   "ui.feedback.hint-label",
@@ -51,11 +52,11 @@ const textOf = (entry: Catalogue[string] | undefined): string =>
   entry === undefined ? "" : typeof entry === "string" ? entry : entry.text;
 
 describe("UI_KEYS (R5.6)", () => {
-  test("holds exactly the thirty keys, no duplicates", () => {
-    // Count of the R5.6 list: 3 language + 8 phase + 13 practise + 2 budget + 4 feedback = 30.
-    expect(R56_KEYS).toHaveLength(30);
+  test("holds exactly the thirty-one keys, no duplicates", () => {
+    // Count of the R5.6 list: 3 language + 8 phase + 14 practise + 2 budget + 4 feedback = 31.
+    expect(R56_KEYS).toHaveLength(31);
     expect(new Set(UI_KEYS).size).toBe(UI_KEYS.length);
-    expect(UI_KEYS).toHaveLength(30);
+    expect(UI_KEYS).toHaveLength(31);
   });
 
   test("the R5.6 list is a subset of UI_KEYS", () => {
@@ -100,10 +101,10 @@ describe("UI catalogue entries (R5.2 to R5.5)", () => {
     expect(checkParity(sharedCatalogues).errors).toEqual([]);
   });
 
-  test("needsReviewKeys lists the five engine keys and thirty ui keys, sorted", () => {
-    // 5 engine + 30 ui = 35 keys, sorted by UTF-16 code unit (default sort).
+  test("needsReviewKeys lists the five engine keys and thirty-one ui keys, sorted", () => {
+    // 5 engine + 31 ui = 36 keys, sorted by UTF-16 code unit (default sort).
     const expected = [...ENGINE_MESSAGE_KEYS, ...UI_KEYS].sort();
-    expect(expected).toHaveLength(35);
+    expect(expected).toHaveLength(36);
     expect(needsReviewKeys(sharedCatalogues, "bn")).toEqual(expected);
   });
 

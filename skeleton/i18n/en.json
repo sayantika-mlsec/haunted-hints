@@ -28,6 +28,7 @@
   "ui.practise.step-revealed": "Here is the worked step.",
   "ui.practise.answer-is": "The answer is",
   "ui.practise.worked-steps": "Worked steps",
+  "ui.practise.no-tries-notice": "No tries left. The remaining steps are shown below.",
   "ui.budget.label": "Wrong tries left",
   "ui.budget.of": "/",
   "ui.feedback.hint-label": "Hint",

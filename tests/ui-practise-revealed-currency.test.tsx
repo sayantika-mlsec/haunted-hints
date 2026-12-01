@@ -9,7 +9,7 @@ afterEach(cleanup);
 
 // Fixture: step s1 answers 7777.25 kg, s2 answers 12 with no unit, s3 answers 40 kg.
 // The unit "kg" plays the part of the currency symbol.
-// Budget 1: one wrong try shows s1 at once, then s2 and s3 as worked steps.
+// Budget 1: one wrong try uses up the budget, so s1, s2 and s3 all show in the one worked list.
 const OPTION: CurrencyFirst = { symbol: "kg" };
 
 function revealed(currencyFirst?: CurrencyFirst): HTMLElement {
@@ -41,18 +41,19 @@ function answers(container: HTMLElement, scope: string): string[] {
 describe("step-solved box with the currency-first option", () => {
   test("the current step shows the symbol first, with no gap and no unit after", () => {
     const container = revealed(OPTION);
-    expect(answers(container, ".hh-result")).toEqual(["The answer is kg7777.25"]);
+    // s1, the step that was current, is the first box of the worked list.
+    expect(answers(container, ".hh-worked")[0]).toBe("The answer is kg7777.25");
   });
   test("worked steps show the symbol first, and a step with no unit shows none", () => {
     const container = revealed(OPTION);
     const worked = answers(container, ".hh-worked");
-    expect(worked).toHaveLength(2);
-    expect(worked[0]!.endsWith(" 12")).toBe(true);
-    expect(worked[1]!.endsWith(" kg40")).toBe(true);
+    expect(worked).toHaveLength(3);
+    expect(worked[1]!.endsWith(" 12")).toBe(true);
+    expect(worked[2]!.endsWith(" kg40")).toBe(true);
   });
   test("without the option the markup keeps the number, then the unit", () => {
     const container = revealed();
-    expect(answers(container, ".hh-result")[0]!.endsWith(" 7777.25 kg")).toBe(true);
+    expect(answers(container, ".hh-worked")[0]!.endsWith(" 7777.25 kg")).toBe(true);
     expect(container.querySelector(".hh-revealed__answer-unit")).not.toBeNull();
   });
 });

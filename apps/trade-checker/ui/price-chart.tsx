@@ -10,7 +10,20 @@ import type { Formatter } from "./display";
 import { HIDDEN_CLASS, isHiddenAnswer } from "./hidden-answer";
 import { PriceLadder } from "./price-ladder";
 import type { LadderWorking } from "./price-ladder";
-import { CHART_BOTTOM, CHART_SPAN, CHART_TOP, MAX_LABEL_WIDTH, VIEW_HEIGHT, fitFor, layoutChart, splitLabel } from "./price-chart-layout";
+import {
+  ABOVE_BASELINE_OFFSET,
+  BELOW_BASELINE_OFFSET,
+  CHART_BOTTOM,
+  CHART_SPAN,
+  CHART_TOP,
+  MAX_LABEL_WIDTH,
+  SECOND_LINE_DY,
+  VIEW_HEIGHT,
+  fitFor,
+  layoutChart,
+  placeBreakEven,
+  splitLabel,
+} from "./price-chart-layout";
 import type { ChartKind } from "./price-chart-layout";
 
 export interface PriceChartProps {
@@ -28,7 +41,7 @@ export interface PriceChartProps {
   readonly working?: LadderWorking;
 }
 
-// Drawing numbers of the viewBox "0 0 360 238" (Requirement 138: room above the target line and
+// Drawing numbers of the viewBox "0 0 360 VIEW_HEIGHT" (Requirement 138: room above the target line and
 // under the stop line for the two-line labels). The bar and the label column.
 const VIEW_BOX = `0 0 360 ${String(VIEW_HEIGHT)}`;
 const BAR_X = 60;
@@ -37,12 +50,6 @@ const BAR_RADIUS = 6;
 const LINE_X1 = 50;
 const LINE_X2 = 350;
 const LABEL_X = 112;
-/** The second line of a label sits 16 units below the first. */
-const SECOND_LINE_DY = 16;
-/** First baseline below the label block top: the block is 2 x 9 high, and the text is centred on its middle. */
-const BASELINE_OFFSET = 14;
-/** Labels that sit above their line (target and break-even) start lower, so the line clears the second text line. */
-const ABOVE_BASELINE_OFFSET = 11;
 const STROKE_WIDTH = 2;
 const BREAK_EVEN_STROKE_WIDTH = 1.5;
 const BREAK_EVEN_DASH = "5 4";
@@ -115,6 +122,7 @@ export function PriceChart({
   };
 
   let drawing: ReactNode = null;
+  let apartNote = false;
   if (hidden) {
     drawing = <p className={"trade-chart-hidden " + HIDDEN_CLASS}>{t(LEARN_HIDDEN_KEY)}</p>;
   } else {
@@ -132,9 +140,12 @@ export function PriceChart({
       ],
     };
     // The break-even line is placed inside the bar for drawing only. Its label keeps the real price.
+    // It is also drawn at least 10 units above the buy line, so a break-even a few cents above buy is still a visible line.
     let placedBreakEven = buyPrice;
     if (breakEvenPrice !== null) {
-      placedBreakEven = breakEvenPrice > target ? target : breakEvenPrice < stop ? stop : breakEvenPrice;
+      const placed = placeBreakEven(buyPrice, breakEvenPrice, target, stop);
+      placedBreakEven = placed.price;
+      apartNote = placed.shifted;
     }
     const layout = layoutChart({
       target,
@@ -197,7 +208,7 @@ export function PriceChart({
               key={level.kind}
               className={`trade-chart-label trade-chart-label-${CLASS_NAME[level.kind]}`}
               x={LABEL_X}
-              y={level.labelTop + (level.kind === "target" || level.kind === "breakEven" ? ABOVE_BASELINE_OFFSET : BASELINE_OFFSET)}
+              y={level.labelTop + (level.kind === "target" || level.kind === "breakEven" ? ABOVE_BASELINE_OFFSET : BELOW_BASELINE_OFFSET)}
             >
               {split[level.kind].map((line, index) => {
                 const fit = fitFor(line.text);
@@ -230,6 +241,7 @@ export function PriceChart({
         {t("trade.ladder.title")}
       </h2>
       {drawing}
+      {apartNote && drawing !== null && !hidden ? <p className="trade-chart-note">{t("trade.chart.apart-note")}</p> : null}
       <div className="trade-details trade-chart-list">
         <DetailsButton
           label={t("trade.chart.list-button")}

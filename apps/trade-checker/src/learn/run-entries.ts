@@ -4,7 +4,7 @@ import type { Analysis } from "../analyse";
 import { calculateCosts } from "../costs";
 import { CURRENCY_SYMBOL } from "../currency";
 import { computeShares } from "../shares";
-import { MISC_IDS, STEP_IDS, runKey, templateKey, type StepId } from "./keys";
+import { MISC_IDS, STEP_IDS, partKey, runKey, templateKey, type StepId } from "./keys";
 import { fillTemplate, placeholders } from "./templates";
 
 export type ReadyAnalysis = Extract<Analysis, { readonly kind: "ready" }>;
@@ -28,8 +28,8 @@ export const ALLOWED_PLACEHOLDERS: Readonly<Record<string, readonly string[]>> =
   "net-target-profit.solution": ["gross", "cost-at-target", "net"],
   "net-target-profit.misc.forgot-costs.reason": ["cost-at-target"],
   "net-target-profit.misc.forgot-sell-side.reason": ["sell-side-cost"],
-  "break-even.hint3": ["shares", "buy", "buy-side-cost", "sell-rate", "sell-flat-cost"],
-  "break-even.solution": ["break-even", "buy", "shares", "buy-side-cost", "sell-rate", "sell-flat-cost"],
+  "break-even.hint3": ["shares", "buy", "sell-flat-cost", "rate-part", "buy-part"],
+  "break-even.solution": ["break-even", "buy", "shares", "sell-flat-cost", "sale-part", "buy-part"],
   "break-even.misc.forgot-sell-side.reason": ["sell-side-cost"],
   "break-even.misc.costed-on-buy-price.reason": ["buy-price-cost"],
 };
@@ -121,7 +121,27 @@ function plainRunValues(analysis: ReadyAnalysis): Readonly<Record<string, string
   return values;
 }
 
+/** True when a displayed number has no digit from 1 to 9, so it shows as zero. */
+function showsZero(text: string | undefined): boolean {
+  return text === undefined || !/[1-9]/.test(text);
+}
+/**
+ * The pieces of the break-even working, in one language. The "(1 - rate%)" factor is left out when
+ * the rate shows as zero. The buy-side cost is left out when it shows as zero. A piece that joins
+ * onto a phrase starts with one space.
+ */
+function breakEvenParts(templates: Catalogues, lang: "en" | "bn", values: Readonly<Record<string, string>>): Record<string, string> {
+  const piece = (id: string): string => fillTemplate(requireText(templates, lang, partKey(id)), values);
+  const rateZero = showsZero(values["sell-rate"]);
+  const buyZero = showsZero(values["buy-side-cost"]);
+  return {
+    "rate-part": rateZero ? "" : " " + piece("hint3-rate"),
+    "sale-part": piece(rateZero ? "solution-sale-plain" : "solution-sale-rate"),
+    "buy-part": buyZero ? "" : " " + piece("buy-side"),
+  };
+}
 /** The only names whose value may be genuinely unavailable. A part that uses one is skipped. */
+const BREAK_EVEN_NAMES: ReadonlySet<string> = new Set(["rate-part", "sale-part", "buy-part"]);
 const OPTIONAL_VALUES: ReadonlySet<string> = new Set(["risk-shares", "afford-shares", "break-even", "buy-price-cost"]);
 
 function textOf(entry: CatalogueEntry | undefined): string | null {
@@ -172,7 +192,7 @@ export function buildRunEntries(analysis: ReadyAnalysis, templates: Catalogues):
 
       let unavailable = false;
       for (const name of new Set([...placeholders(enTemplate), ...placeholders(bnTemplate)])) {
-        if (values[name] !== undefined) continue;
+        if (values[name] !== undefined || (step === "break-even" && BREAK_EVEN_NAMES.has(name))) continue;
         if (!OPTIONAL_VALUES.has(name)) throw new Error(`no-value:${key}:${name}`);
         unavailable = true;
       }
@@ -180,8 +200,10 @@ export function buildRunEntries(analysis: ReadyAnalysis, templates: Catalogues):
 
       // Hint 3, the solution and the mistake explanations show money with the symbol first
       // and end without a mark after a number.
-      const enText = dropMarkAfterNumber(fillTemplate(enTemplate, symbolValues));
-      const bnText = dropMarkAfterNumber(fillTemplate(bnTemplate, symbolValues));
+      const enValues = step === "break-even" ? { ...symbolValues, ...breakEvenParts(templates, "en", symbolValues) } : symbolValues;
+      const bnValues = step === "break-even" ? { ...symbolValues, ...breakEvenParts(templates, "bn", symbolValues) } : symbolValues;
+      const enText = dropMarkAfterNumber(fillTemplate(enTemplate, enValues));
+      const bnText = dropMarkAfterNumber(fillTemplate(bnTemplate, bnValues));
       en[runKey(step, part)] = enText;
       bn[runKey(step, part)] = { text: bnText, review: "needs-review" };
     }

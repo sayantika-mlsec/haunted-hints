@@ -77,8 +77,8 @@ describe("PriceChart drawing", () => {
   it("sets the svg attributes of Requirement 138.2", () => {
     renderChart();
     const el = svg()!;
-    // The drawing is 238 high (36 above the target line, 36 under the stop line).
-    expect(el.getAttribute("viewBox")).toBe("0 0 360 238");
+    // The drawing is 246 high (40 above the target line, 40 under the stop line). It was 238 with 36 and 36.
+    expect(el.getAttribute("viewBox")).toBe("0 0 360 246");
     expect(el.getAttribute("role")).toBe("img");
     expect(el.getAttribute("aria-label")).toBe(
       "Price levels: target ₹276.76, break-even ₹268.76, buy ₹268.15, stop ₹265.28",
@@ -95,13 +95,13 @@ describe("PriceChart drawing", () => {
       expect(r?.getAttribute("width")).toBe("40");
       expect(r?.getAttribute("rx")).toBe("6");
     }
-    // The bar starts at y 36. Buy y = 36 + (276.76 - 268.15) / 11.48 x 166 = 36 + 124.5 = 160.5.
-    // The parts meet at the buy line: good 160.5 - 36 = 124.5 high, bad 202 - 160.5 = 41.5 high.
-    expect(bar?.getAttribute("y")).toBe("36");
+    // The bar starts at y 40. Buy y = 40 + (276.76 - 268.15) / 11.48 x 166 = 40 + 124.5 = 164.5.
+    // The parts meet at the buy line: good 164.5 - 40 = 124.5 high, bad 206 - 164.5 = 41.5 high.
+    expect(bar?.getAttribute("y")).toBe("40");
     expect(bar?.getAttribute("height")).toBe("166");
-    expect(Number(good?.getAttribute("y"))).toBe(36);
+    expect(Number(good?.getAttribute("y"))).toBe(40);
     expect(Number(good?.getAttribute("height"))).toBeCloseTo(124.5, 6);
-    expect(Number(bad?.getAttribute("y"))).toBeCloseTo(160.5, 6);
+    expect(Number(bad?.getAttribute("y"))).toBeCloseTo(164.5, 6);
     expect(Number(bad?.getAttribute("height"))).toBeCloseTo(41.5, 6);
   });
 
@@ -115,14 +115,14 @@ describe("PriceChart drawing", () => {
     }
     const by = (name: string): Element => document.querySelector(`.trade-chart-line-${name}`)!;
     expect(by("target").getAttribute("stroke-width")).toBe("2");
-    expect(by("target").getAttribute("y1")).toBe("36");
+    expect(by("target").getAttribute("y1")).toBe("40");
     expect(by("target").hasAttribute("stroke-dasharray")).toBe(false);
     expect(by("breakeven").getAttribute("stroke-width")).toBe("1.5");
     expect(by("breakeven").getAttribute("stroke-dasharray")).toBe("5 4");
     expect(by("buy").getAttribute("stroke-width")).toBe("2");
     expect(by("buy").hasAttribute("stroke-dasharray")).toBe(false);
     expect(by("stop").getAttribute("stroke-width")).toBe("2");
-    expect(by("stop").getAttribute("y1")).toBe("202");
+    expect(by("stop").getAttribute("y1")).toBe("206");
   });
 
   it("puts the four labels at x 112", () => {

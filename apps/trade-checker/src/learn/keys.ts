@@ -46,6 +46,11 @@ export function templateKey(step: StepId, part: string): string {
   return `trade.learn.template.${step}.${part}`;
 }
 
+/** The text pieces that the break-even templates join in. The code leaves a piece out when its amount shows as zero. */
+export const BREAK_EVEN_PART_IDS = ["hint3-rate", "solution-sale-rate", "solution-sale-plain", "buy-side"] as const;
+export function partKey(id: string): string {
+  return `trade.learn.part.break-even.${id}`;
+}
 export function runKey(step: StepId, part: string): string {
   return `trade.run.${step}.${part}`;
 }
@@ -63,6 +68,7 @@ export const LEARN_STATIC_KEYS: readonly string[] = [
   ...Object.values(LEARN_PHASE_KEYS),
   ...GIVEN_IDS.map(givenKey),
   ...STEP_GIVEN_IDS.map(givenKey),
+  ...BREAK_EVEN_PART_IDS.map(partKey),
   ...STEP_IDS.flatMap((step) => [
     promptKey(step),
     hintKey(step, 1),

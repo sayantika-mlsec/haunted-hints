@@ -126,6 +126,11 @@
   margin: var(--hh-space-unit) 0;
   color: var(--hh-color-muted-text);
 }
+.hh-notice,
+.hh-revealed__step {
+  margin: var(--hh-space-unit) 0;
+  color: var(--hh-color-muted-text);
+}
 .hh-prompt {
   margin: var(--hh-space-unit) 0;
   color: var(--hh-color-text);

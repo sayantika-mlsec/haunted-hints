@@ -1,4 +1,4 @@
-// The thirty UI catalogue keys (shared-ui R5.6). No others.
+// The thirty-one UI catalogue keys (shared-ui R5.6). No others.
 export const UI_KEYS = [
   "ui.language.group",
   "ui.language.en",
@@ -24,6 +24,7 @@ export const UI_KEYS = [
   "ui.practise.step-revealed",
   "ui.practise.answer-is",
   "ui.practise.worked-steps",
+  "ui.practise.no-tries-notice",
   "ui.budget.label",
   "ui.budget.of",
   "ui.feedback.hint-label",

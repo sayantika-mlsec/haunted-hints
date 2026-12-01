@@ -28,6 +28,7 @@
   "ui.practise.step-revealed": { "text": "ধাপটি সমাধান করে দেখানো হলো।", "review": "needs-review" },
   "ui.practise.answer-is": { "text": "উত্তর হলো", "review": "needs-review" },
   "ui.practise.worked-steps": { "text": "সমাধান করা ধাপ", "review": "needs-review" },
+  "ui.practise.no-tries-notice": { "text": "চেষ্টা শেষ। বাকি ধাপগুলো নিচে দেখানো হলো।", "review": "needs-review" },
   "ui.budget.label": { "text": "বাকি ভুল চেষ্টা", "review": "needs-review" },
   "ui.budget.of": { "text": "/", "review": "needs-review" },
   "ui.feedback.hint-label": { "text": "ইঙ্গিত", "review": "needs-review" },

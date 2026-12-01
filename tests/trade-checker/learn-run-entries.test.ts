@@ -3,7 +3,7 @@ import type { Catalogue, Catalogues } from "skeleton";
 import { analyseTrade } from "../../apps/trade-checker/src/analyse";
 import { DEFAULT_RISK_PERCENT, DEFAULT_THRESHOLDS } from "../../apps/trade-checker/src/defaults";
 import { ALLOWED_PLACEHOLDERS, buildRunEntries, runValues } from "../../apps/trade-checker/src/learn/run-entries";
-import { runKey, templateKey, MISC_IDS, STEP_IDS } from "../../apps/trade-checker/src/learn/keys";
+import { partKey, runKey, templateKey, MISC_IDS, STEP_IDS } from "../../apps/trade-checker/src/learn/keys";
 import { DEFAULT_SETTINGS, type Settings } from "../../apps/trade-checker/src/settings";
 
 const ZERO_SETTINGS: Settings = { indiaBrokerage: 0, indiaDpCharge: 0, usCommission: 0 };
@@ -39,7 +39,19 @@ function fakeCatalogue(prefix: string): Catalogue {
   return out;
 }
 
-const templates: Catalogues = { en: fakeCatalogue("en"), bn: fakeCatalogue("bn") };
+/** The break-even text pieces. Each shows the amount it holds, so a test can see which pieces were used. */
+function fakeParts(prefix: string): Catalogue {
+  return {
+    [partKey("hint3-rate")]: `${prefix}-R{sell-rate}`,
+    [partKey("solution-sale-rate")]: `${prefix}-SR{sell-rate}`,
+    [partKey("solution-sale-plain")]: `${prefix}-SP`,
+    [partKey("buy-side")]: `${prefix}-B{buy-side-cost}`,
+  };
+}
+const templates: Catalogues = {
+  en: { ...fakeCatalogue("en"), ...fakeParts("en") },
+  bn: { ...fakeCatalogue("bn"), ...fakeParts("bn") },
+};
 
 
 // Second case: the same trade with a DP charge of 15 on the sale.
@@ -119,7 +131,10 @@ describe("run values, the Fixture", () => {
   });
 
   it("holds exactly the names of the placeholder contract", () => {
-    const names = new Set(Object.values(DESIGN_TABLE).flat());
+    // rate-part, sale-part and buy-part are break-even text pieces built in buildRunEntries, not run values.
+    // The pieces fill sell-rate and buy-side-cost, so those two are run values.
+    const PIECES = ["rate-part", "sale-part", "buy-part"];
+    const names = new Set([...Object.values(DESIGN_TABLE).flat().filter((n) => !PIECES.includes(n)), "sell-rate", "buy-side-cost"]);
     expect(Object.keys(runValues(analysis)).sort()).toEqual([...names].sort());
   });
 
@@ -149,8 +164,8 @@ const DESIGN_TABLE: Record<string, string[]> = {
   "net-target-profit.solution": ["gross", "cost-at-target", "net"],
   "net-target-profit.misc.forgot-costs.reason": ["cost-at-target"],
   "net-target-profit.misc.forgot-sell-side.reason": ["sell-side-cost"],
-  "break-even.hint3": ["shares", "buy", "buy-side-cost", "sell-rate", "sell-flat-cost"],
-  "break-even.solution": ["break-even", "buy", "shares", "buy-side-cost", "sell-rate", "sell-flat-cost"],
+  "break-even.hint3": ["shares", "buy", "sell-flat-cost", "rate-part", "buy-part"],
+  "break-even.solution": ["break-even", "buy", "shares", "sell-flat-cost", "sale-part", "buy-part"],
   "break-even.misc.forgot-sell-side.reason": ["sell-side-cost"],
   "break-even.misc.costed-on-buy-price.reason": ["buy-price-cost"],
 };
@@ -185,7 +200,7 @@ describe("buildRunEntries, the Fixture", () => {
   });
 
   it("fills the break-even solution with the Fixture values", () => {
-    expect(built.en[runKey("break-even", "solution")]).toBe("en \u20B91002.23 \u20B91000.00 100 \u20B9118.74 0.103741 \u20B90.00");
+    expect(built.en[runKey("break-even", "solution")]).toBe("en \u20B91002.23 \u20B91000.00 100 \u20B90.00 en-SR0.103741  en-B\u20B9118.74");
   });
 
   it("marks every Bengali entry needs-review and keeps English plain", () => {
@@ -201,7 +216,7 @@ describe("buildRunEntries, the Fixture", () => {
     // Same trade with DP 15. Break-even working:
     // 99.8962594 x P = 100,000 + 118.7406 + 15 = 100,133.7406
     // P = 100,133.7406 / 99.8962594 = 1002.3773, so the grid price is 1002.38.
-    expect(out.en[runKey("break-even", "solution")]).toBe("en \u20B91002.38 \u20B91000.00 100 \u20B9118.74 0.103741 \u20B915.00");
+    expect(out.en[runKey("break-even", "solution")]).toBe("en \u20B91002.38 \u20B91000.00 100 \u20B915.00 en-SR0.103741  en-B\u20B9118.74");
     expect(runValues(dpAnalysis)["break-even"]).toBe("1002.38");
   });
 
@@ -222,6 +237,23 @@ describe("buildRunEntries, the Fixture", () => {
   }
 });
 
+describe("buildRunEntries, break-even working with zero amounts", () => {
+  // Same trade with the price-linked rate set to 0 (shown 0.000000) and the buy-side cost set to 0 (shown 0.00).
+  const zero = {
+    ...analysis,
+    position: { ...analysis.position, sellRate: 0, atTarget: { ...analysis.position.atTarget, buySideTotal: 0 } },
+  };
+  it("leaves out the (1 - rate%) factor and the buy-side cost when each shows as zero", () => {
+    const out = buildRunEntries(zero, templates);
+    expect(out.en[runKey("break-even", "solution")]).toBe("en \u20B91002.23 \u20B91000.00 100 \u20B90.00 en-SP ");
+    expect(out.en[runKey("break-even", "hint3")]).toBe("en 100 \u20B91000.00 \u20B90.00  ");
+  });
+  it("keeps each piece that shows a non-zero amount", () => {
+    const rateOnly = { ...zero, position: { ...zero.position, sellRate: 0.001037406 } };
+    expect(buildRunEntries(rateOnly, templates).en[runKey("break-even", "hint3")]).toBe("en 100 \u20B91000.00 \u20B90.00  en-R0.103741 ");
+    expect(partKey("buy-side")).toBe("trade.learn.part.break-even.buy-side");
+  });
+});
 describe("buildRunEntries, break-even not found", () => {
   it("leaves out break-even.solution in both languages and builds every other run key", () => {
     expect(notFoundAnalysis.kind === "ready" && notFoundAnalysis.breakEven.status).toBe("not-found");

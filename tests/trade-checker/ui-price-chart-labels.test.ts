@@ -147,12 +147,14 @@ describe("price chart labels", () => {
   });
 
   it("puts the drawing numbers where the labels need them", () => {
-    // Hand-worked: a two-line label is 34 high, so the bar starts at 34 + 2 = 36. The bar is 166 high and ends at
-    // 36 + 166 = 202. A two-line label under the stop line ends at 202 + 34 = 236, so the drawing is 238 high.
-    expect(CHART_TOP).toBe(34 + 2);
+    // Hand-worked: the text of a two-line target label ends 30.5 under its block top and must stay 7 above the line,
+    // so the block top is at most the line - 37.5. The bar starts at 40, which leaves the block top at 2.5. The bar is
+    // 166 high and ends at 40 + 166 = 206. A two-line stop label has its block top 3.5 under the line and ends 34 lower,
+    // at 206 + 37.5 = 243.5, so the drawing is 246 high. Before: 36 (34 + 2), 202 and 238.
+    expect(CHART_TOP).toBe(40);
     expect(CHART_BOTTOM).toBe(CHART_TOP + 166);
-    expect(VIEW_HEIGHT).toBe(CHART_BOTTOM + 34 + 2);
-    expect(VIEW_HEIGHT).toBe(238);
+    expect(VIEW_HEIGHT).toBe(CHART_BOTTOM + 40);
+    expect(VIEW_HEIGHT).toBe(246);
   });
 
   it("keeps the label text inside the width: the label column starts at 112 and a line is at most 248 wide", () => {

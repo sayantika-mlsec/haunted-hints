@@ -5,7 +5,7 @@ import { translate } from "skeleton";
 import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { createFormatter } from "../../apps/trade-checker/ui/display";
 import { PriceChart } from "../../apps/trade-checker/ui/price-chart";
-import { layoutChart } from "../../apps/trade-checker/ui/price-chart-layout";
+import { layoutChart, placeBreakEven } from "../../apps/trade-checker/ui/price-chart-layout";
 import type { PositionResult } from "../../apps/trade-checker/src/position";
 
 // Labels above their line (target, break-even) start 11 below the label top. Labels below it (buy, stop) keep 14.
@@ -35,7 +35,8 @@ describe("PriceChart label baselines", () => {
       target: 276.76,
       stop: 265.28,
       buy: 268.15,
-      breakEven: 268.76,
+      // The drawn break-even is 10 units above buy (the real 268.76 is 8.82 units above): 268.15 + 10 / 166 * 11.48.
+      breakEven: placeBreakEven(268.15, 268.76, 276.76, 265.28).price,
       hasBreakEven: true,
       lines: { target: 2, breakEven: 1, buy: 1, stop: 2 },
     });

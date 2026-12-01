@@ -735,6 +735,10 @@
     "text": "দামের স্তর তালিকা আকারে",
     "review": "needs-review"
   },
+  "trade.chart.apart-note": {
+    "text": "স্পষ্টতার জন্য ব্রেক-ইভেন রেখাটি কেনার রেখা থেকে আলাদা করে আঁকা হয়েছে। এটি স্কেল অনুযায়ী নয়।",
+    "review": "needs-review"
+  },
   "trade.checks.title": {
     "text": "যাচাইয়ের তালিকা",
     "review": "needs-review"
@@ -1160,7 +1164,7 @@
     "review": "needs-review"
   },
   "trade.learn.break-even.prompt": {
-    "text": "কোন বিক্রয়মূল্যে খরচের পরে কোনো লাভ বা ক্ষতি হয় না?",
+    "text": "খরচের পর ট্রেডে অন্তত শূন্য লাভ হয়, এমন সবচেয়ে কম বিক্রির দাম কত?",
     "review": "needs-review"
   },
   "trade.learn.break-even.hint1": {
@@ -1180,11 +1184,27 @@
     "review": "needs-review"
   },
   "trade.learn.template.break-even.hint3": {
-    "text": "বিক্রির মূল্য − বিক্রির মূল্যের {sell-rate}% − {sell-flat-cost} = {shares} × {buy} + {buy-side-cost}। বিক্রির মূল্য বের করুন, তারপর শেয়ার দিয়ে ভাগ করুন।",
+    "text": "বিক্রির মূল্য{rate-part} − {sell-flat-cost} = {shares} × {buy}{buy-part}। বিক্রির মূল্য বের করুন, তারপর শেয়ার দিয়ে ভাগ করুন।",
     "review": "needs-review"
   },
   "trade.learn.template.break-even.solution": {
-    "text": "বিক্রির মূল্য × (1 − {sell-rate}%) − {sell-flat-cost} = {shares} × {buy} + {buy-side-cost}। বিক্রির মূল্যকে {shares} দিয়ে ভাগ করলে ব্রেক-ইভেন মূল্য পাওয়া যায়: {break-even}।",
+    "text": "{sale-part} − {sell-flat-cost} = {shares} × {buy}{buy-part}। বিক্রির মূল্যকে শেয়ারের সংখ্যা দিয়ে ভাগ করুন এবং পরের সেন্টে (বা পয়সায়) পূর্ণ করুন, তাহলে ব্রেক-ইভেন মূল্য পাওয়া যাবে: {break-even}।",
+    "review": "needs-review"
+  },
+  "trade.learn.part.break-even.hint3-rate": {
+    "text": "− বিক্রির মূল্যের {sell-rate}%",
+    "review": "needs-review"
+  },
+  "trade.learn.part.break-even.solution-sale-rate": {
+    "text": "বিক্রির মূল্য × (1 − {sell-rate}%)",
+    "review": "needs-review"
+  },
+  "trade.learn.part.break-even.solution-sale-plain": {
+    "text": "বিক্রির মূল্য",
+    "review": "needs-review"
+  },
+  "trade.learn.part.break-even.buy-side": {
+    "text": "+ {buy-side-cost}",
     "review": "needs-review"
   },
   "trade.learn.template.break-even.misc.forgot-sell-side.reason": {

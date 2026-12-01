@@ -355,11 +355,14 @@ describe("AnswerForm", () => {
   });
 
   test("inputs and button are disabled when revealed", () => {
-    // Budget 1: one wrong try reveals the Step.
-    const f = formSetup({ budget: 1 });
-    f.type("8777.25");
-    f.pick("kg");
-    fireEvent.submit(f.form());
+    // Budget 5: four wrong tries reveal the Step by the hint ladder with 1 try left, so the form stays on screen.
+    // (At budget 0 the form is not shown at all.)
+    const f = formSetup({ budget: 5 });
+    for (let i = 0; i < 4; i++) {
+      f.type("8777.25");
+      f.pick("kg");
+      fireEvent.submit(f.form());
+    }
     expect(f.engine.getState().answerState).toBe("revealed");
     for (const el of [f.input(), f.select(), f.button()]) expect(el.disabled).toBe(true);
   });
@@ -536,17 +539,58 @@ describe("Revealed steps, result and Advance", () => {
     expect(p.advanceButton()).toBeNull();
     p.wrong();
     expect(screen.getByText(p.budgetText(0, 3))).toBeTruthy();
-    expect(p.result().textContent).toContain(p.t("fx.s1.solution"));
     expect(p.advanceButton()).not.toBeNull();
+    // Budget 0: s1, s2 and s3 all sit in the one worked list, each prompt before its solution, each solution once.
     const list = document.querySelector(".hh-worked") as HTMLElement;
-    for (const id of ["s2", "s3"]) {
+    for (const id of ["s1", "s2", "s3"]) {
       const prompt = within(list).getByText(p.t(`fx.${id}.prompt`));
       const solution = within(list).getByText(p.t(`fx.${id}.solution`));
       expect(prompt.compareDocumentPosition(solution) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(screen.getAllByText(p.t(`fx.${id}.solution`))).toHaveLength(1);
     }
-    expect(within(list).queryByText(p.t("fx.s1.solution"))).toBeNull();
   });
 
+  test("budget 0 shows one notice above one list of every revealed step, in step order", () => {
+    // Budget 3, three wrong tries on s1: budget 0. Notice once, then s1, s2, s3 in one list.
+    // No separate current-step box: no prompt heading, no result box, no step position line.
+    const p = panel(3);
+    p.wrong();
+    expect(screen.queryByText(p.t("ui.practise.no-tries-notice"))).toBeNull();
+    p.wrong();
+    p.wrong();
+    const notice = screen.getByText(p.t("ui.practise.no-tries-notice"));
+    expect(notice.textContent).toBe("No tries left. The remaining steps are shown below.");
+    const list = document.querySelector(".hh-worked") as HTMLElement;
+    expect(notice.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const items = Array.from(list.querySelectorAll("li"));
+    expect(items).toHaveLength(3);
+    ["s1", "s2", "s3"].forEach((id, i) => {
+      expect(items[i]!.textContent).toContain(p.t(`fx.${id}.solution`));
+    });
+    // The notice is the only content of the live region: no separate box for the current step.
+    expect(p.result().textContent).toBe(p.t("ui.practise.no-tries-notice"));
+    expect(p.result().querySelector(".hh-revealed")).toBeNull();
+    expect(document.querySelector(".hh-prompt")).toBeNull();
+    expect(document.querySelector(".hh-step-position")).toBeNull();
+    expect(p.advanceButton()).not.toBeNull();
+  });
+  test("every revealed step box carries a Step n / total label", () => {
+    // Budget 3 exhausted: three boxes in one list, labelled "Step 1 / 3", "Step 2 / 3", "Step 3 / 3".
+    const p = panel(3);
+    for (let i = 0; i < 3; i++) p.wrong();
+    const label = (n: number) => `${p.t("ui.practise.step-label")} ${n} ${p.t("ui.practise.step-of")} 3`;
+    const labels = Array.from(document.querySelectorAll(".hh-worked .hh-revealed__step")).map((n) => n.textContent);
+    expect(labels).toEqual([label(1), label(2), label(3)]);
+    cleanup();
+    // Budget 5: four wrong tries reveal only s1 by the hint ladder. The current box keeps its layout and gets the label.
+    const q = panel(5);
+    for (let i = 0; i < 4; i++) q.wrong();
+    expect(document.querySelector(".hh-step-position")).not.toBeNull();
+    expect(document.querySelector(".hh-result .hh-revealed__step")?.textContent).toBe(
+      `${q.t("ui.practise.step-label")} 1 ${q.t("ui.practise.step-of")} 3`,
+    );
+    expect(document.querySelector(".hh-worked")).toBeNull();
+  });
   test("Budget 5: s2 revealed after advance leaves s1 and s3 in the worked list", () => {
     // Four wrong tries on s1: hints 1, 2, 3, then reveal; 5 - 4 = 1 left -> "1 / 5".
     // advance: s2 shows "1 / 5" and no hint. One more wrong: 0 left -> "0 / 5".
@@ -563,12 +607,15 @@ describe("Revealed steps, result and Advance", () => {
       p.engine.submit("99", null);
     });
     expect(screen.getByText(p.budgetText(0, 5))).toBeTruthy();
-    expect(p.result().textContent).toContain(p.t("fx.s2.solution"));
+    // Budget 0: the one worked list holds s1, s2 and s3 in step order, each solution once.
     const list = document.querySelector(".hh-worked") as HTMLElement;
-    expect(within(list).getByText(p.t("fx.s1.prompt"))).toBeTruthy();
-    expect(within(list).getByText(p.t("fx.s3.prompt"))).toBeTruthy();
-    expect(within(list).queryByText(p.t("fx.s2.prompt"))).toBeNull();
-    expect(within(list).queryByText(p.t("fx.s2.solution"))).toBeNull();
+    const items = Array.from(list.querySelectorAll("li"));
+    expect(items).toHaveLength(3);
+    ["s1", "s2", "s3"].forEach((id, i) => {
+      expect(within(items[i]!).getByText(p.t(`fx.${id}.prompt`))).toBeTruthy();
+      expect(within(items[i]!).getByText(p.t(`fx.${id}.solution`))).toBeTruthy();
+    });
+    expect(screen.getAllByText(p.t("fx.s2.solution"))).toHaveLength(1);
   });
 
   test("correct shows the check icon and text in the Live_Region and no revealed content", () => {
@@ -597,18 +644,20 @@ describe("Revealed steps, result and Advance", () => {
 
   test("revealed shows solution, answer label and the number with decimalsFor decimals", () => {
     // Budget 1: one wrong try reveals s1; decimalsFor("s1") = 2 -> "7777.25 kg".
+    // Budget 0, so s1 is the first box of the worked list.
     const p = panel(1);
     p.wrong();
-    expect(within(p.result()).getByText(p.t("fx.s1.solution"))).toBeTruthy();
-    expect(within(p.result()).getByText(p.t("ui.practise.answer-is"))).toBeTruthy();
-    expect(p.result().textContent).toContain("7777.25");
-    expect(p.result().textContent).toContain("kg");
+    const first = document.querySelector(".hh-worked li") as HTMLElement;
+    expect(within(first).getByText(p.t("fx.s1.solution"))).toBeTruthy();
+    expect(within(first).getByText(p.t("ui.practise.answer-is"))).toBeTruthy();
+    expect(first.textContent).toContain("7777.25");
+    expect(first.textContent).toContain("kg");
   });
 
   test("worked list heading is absent when only the current Step is revealed", () => {
     // Budget 5, s3 reached by advancing: s1 and s2 answered correctly (solved, not revealed).
-    // Budget 1 on the last Step is simpler: reveal s3 only after two correct Steps.
-    const made = makeUiEngine({ budget: 1 });
+    // Four wrong tries on s3 reveal it by the hint ladder with 5 - 4 = 1 try left, so the budget-0 list is not used.
+    const made = makeUiEngine({ budget: 5 });
     toPractise(made.engine);
     render(
       <PractisePanel
@@ -629,10 +678,13 @@ describe("Revealed steps, result and Advance", () => {
         made.engine.advance();
       });
     }
-    act(() => {
-      made.engine.submit("1", "kg");
-    });
+    for (let i = 0; i < 4; i++) {
+      act(() => {
+        made.engine.submit("1", "kg");
+      });
+    }
     expect(made.engine.getState().answerState).toBe("revealed");
+    expect(made.engine.getState().budgetRemaining).toBe(1);
     expect(screen.queryByText(text(made.catalogues, "ui.practise.worked-steps"))).toBeNull();
     // The current Step is shown once, in the result, not repeated in a list.
     expect(screen.getAllByText(text(made.catalogues, "fx.s3.solution"))).toHaveLength(1);
