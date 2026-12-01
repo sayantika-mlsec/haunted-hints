@@ -10,7 +10,7 @@ All decisions are settled in the design (Resolved Decisions 1 to 17) and in the 
 
 Changed in group 10: group 10 (task 10, visual match to the mockups) runs after group 9 and before the optional checks 1.5 and 3.5, group 7 and group 8, so the execution order is groups 1 to 4, then 5, 6, 9, 10, then 1.5 and 3.5, then 7, 8. Group 10 goes in this order: shared look (10.1 to 10.12), shared scenery (10.13 to 10.19), Physics Practise (10.20 to 10.31), Trade Check (10.32 to 10.41), Trade Simulate (10.42 to 10.47), and last the closed price-level tasks and the final checkpoint (10.48 to 10.50). All ten open questions are answered (design section "Group 10: decisions"), so no task is blocked. A task that an answer closes is marked done with "Closed with no change".
 
-Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `design-ref/trade-check.html` and `design-ref/trade-check.png`, Requirements 132 to 145) runs after group 10 (after its last task, 10.63) and before the optional checks 1.5 and 3.5 and groups 7 and 8, so the execution order is groups 1 to 4, then 5, 6, 9, 10, 11, then 1.5 and 3.5, then 7, 8. Group 11 goes in this order: header tabs (11.1), input panel (11.2 to 11.4), shared stone art (11.5), Verdict_Card (11.6), tiles and page rhythm (11.7), price chart helper and component (11.8, 11.9), checks panel beside the chart (11.10), warning stones (11.11), Simulate small stones (11.12), footer and moved content (11.13), Bengali, 400px, keyboard and tap-size checks (11.14), the difference-table test (11.15) and the final checkpoint (11.16). Group 11 overrides the group 10 decision that skipped the price level chart (tasks 10.48 and 10.49 stay closed; 11.8 and 11.9 build the chart).
+Changed in group 11: group 11 (task 11, Trade checker Check tab matched to `design-ref/trade-check.html` and `design-ref/trade-check.png`, Requirements 132 to 145) runs after group 10 (after its last task, 10.63) and before the optional checks 1.5 and 3.5 and groups 7 and 8, so the execution order is groups 1 to 4, then 5, 6, 9, 10, 11, then 1.5 and 3.5, then 7, 8. Group 11 goes in this order: header tabs (11.1), input panel (11.2 to 11.4), shared stone art (11.5), Verdict_Card (11.6), tiles and page rhythm (11.7), price chart helper and component (11.8, 11.9), checks panel beside the chart (11.10), warning stones (11.11), Simulate small stones (11.12), footer and moved content (11.13), Bengali, 400px, keyboard and tap-size checks (11.14), the difference-table test (11.15, deferred) and the final checkpoint (11.16). Group 11 overrides the group 10 decision that skipped the price level chart (tasks 10.48 and 10.49 stay closed; 11.8 and 11.9 build the chart).
 
 Changed in group 13: group 13 (task 13, Simulate account figures, Requirements 147 to 161) runs after group 12 (after 12.2) and before task 8, so the execution order ends: groups 1 to 4, then 5, 6, 9, 10, 11, then 1.5 and 3.5, then 7, 12, then 13, then 8. It goes in this order: the calculation and its tests (13.1), the Drop_Tiles, Risk_Row, zero-account sentence and learning-mode hiding (13.2), the faster account band (13.5), the Account_Chart, placement and Bad_Luck_Label (13.3), and the checkpoint (13.4). Group 13 overrides the earlier "no deepest-drop tile, no account chart" rules of groups 6, 9 and 10 and the "no file under `apps/trade-checker/src`" rules of groups 9 to 11; each is annotated where it stands.
 
@@ -79,7 +79,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 1.6, 4.3, 4.4, 40.1_
 
-  - [ ]* 1.5 Check tap size and the wrapping layout in CSS text
+  - [x]* 1.5 Check tap size and the wrapping layout in CSS text
     - New test reads `skeleton/shell.css`. Each control class has a minimum size of 44px, spacing of at least 8px, and no `order` or `-reverse`. Changed in group 9: runs after group 9 so it checks the final CSS.
     - Changed in group 10: this task also depends on 10.50, so it runs after group 10 and checks the final CSS.
     - Depends on 1.3, 9.56 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added. Changed in group 9: this was 9.51 before task 9.53 was added. Changed in group 9: this was 9.53 before task 9.55 was added. Changed in group 9: this was 9.55 before task 9.56 was added.
@@ -146,7 +146,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 15.1-15.5, 40.5_
 
-  - [ ]* 3.5 Check scenery rules in CSS text
+  - [x]* 3.5 Check scenery rules in CSS text
     - New test over `skeleton/shell.css`: every scenery class sets `pointer-events: none` and a lower stacking value than the Body, and every `@keyframes` name (the fog drift, the lantern flicker and each bat) is switched off inside a reduced-motion block. Changed in group 9: the bats are the one exception to the lower stacking value, because they sit above the Body while they move and below it under reduced motion (Requirement 48); this test checks the Scene_Strip classes for the lower value and the bat classes for pointer events off and the reduced-motion off rule. Changed in group 9: the stacking order of the bats sits on the fixed bats container only (above the Body normally, below the Body inside the reduced-motion block), and no single bat rule sets a `z-index`; task 9.29 holds the container checks.
     - Changed in group 10: this task also depends on 10.50, so it runs after group 10 and checks the final CSS.
     - Depends on 3.3, 4.6, 9.56 (the last group 9 task that changes CSS) and 9.34. Changed in group 9: this was 9.32 before tasks 9.43 to 9.48 were added, and 9.48 before tasks 9.49 to 9.51 were added. Changed in group 9: this was 9.51 before task 9.53 was added. Changed in group 9: this was 9.53 before task 9.55 was added. Changed in group 9: this was 9.55 before task 9.56 was added. Changed in group 9: runs after group 9 so it checks the final CSS.
@@ -889,7 +889,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Changed in group 9: group 9 proves no text contrast under a moving bat. Text may fall below 4.5 to 1 only while a moving bat passes over it; the palette and every static contrast rule stay green.
     - Depends on 9.51, 9.52, 9.53, 9.54, 9.55 and 9.56. Changed in group 9: this was 9.32 and 9.33 before tasks 9.43 to 9.48 were added, 9.48 before tasks 9.49 to 9.51 were added, and 9.52 before task 9.53 was added. Changed in group 9: this was 9.53 before task 9.54 was added. Changed in group 9: this was 9.54 before task 9.55 was added. Changed in group 9: this was 9.55 before task 9.56 was added.
 
-- [ ] 10. Visual match to the mockups
+- [x] 10. Visual match to the mockups
   - Group 10 (Requirements 83 to 121, design section "Group 10: visual match") runs after group 9 and before the optional checks 1.5 and 3.5, group 7 and group 8. It changes layout and look only: no feature, number, sentence or logic, no file under `apps/trade-checker/src`, no Physics formula module, no catalogue entry, no dependency (Requirement 83). Changed in group 13: this limit held for groups 9 to 12 only. Task 13.1 adds one new file, `apps/trade-checker/src/simulator/accounts.ts`, and one export line in `apps/trade-checker/src/simulator/index.ts` (Requirement 150), and changes no other file under `apps/trade-checker/src`.
   - Evidence limit: the running apps were not compared with the mockups. Every look criterion has a CSS-text or markup test, and the visual comparison is a hand check for the user (task 8).
   - Rules for group 10 (they add to "Rules for every task"):
@@ -1174,7 +1174,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 107.1-107.7, 119.4_
 
-  - [ ] 10.31 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 10.31 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Part 3 (Physics Practise) ends here.
 
   - [x] 10.32 Trade Check input rows
@@ -1242,7 +1242,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 113.1-113.4, 81.1_
 
-  - [ ] 10.41 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 10.41 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Part 4 (Trade Check) ends here.
 
   - [x] 10.42 Simulate input panel
@@ -1281,7 +1281,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 117.1-117.9, 65.1-65.3, 30.1-30.6_
 
-  - [ ] 10.47 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 10.47 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Part 5 (Trade Simulate) ends here.
 
   - [x] 10.48 Closed with no change: price-level layout helper
@@ -1290,7 +1290,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
   - [x] 10.49 Closed with no change: price levels as a level chart
     - Q8: the level chart is not built. The price ladder, Requirement 73 and `tests/trade-checker/ui-price-ladder*.test.*` stay unchanged.
 
-  - [ ] 10.50 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 10.50 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Group 10 ends here. Hand checks of the look against the mockups at 360px, 768px, a laptop width and 1440px, in English and in Bengali, stay with the user (task 8). List the tasks closed with no change (10.24, 10.35, 10.39, 10.44, 10.48, 10.49) in the report. None is blocked.
 
   - [x] 10.51 Mockup scenery from the exact SVG files (group 10 correction)
@@ -1429,7 +1429,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Hand check for the user (jsdom has no layout, and the new test reads CSS text only): at 1440px and at 400px, in English and in Bengali, the drawing sits left of the headline, warning name and main marker at 1440px, and the card is unchanged at 400px. This cannot be verified without running the app.
     - Close: run the full suite (`npm test`, single run) and the root typecheck, both in PowerShell. Report the files changed and any conflicts, and stop.
     - _Requirements: 131.1-131.8_
-- [ ] 11. Trade Check tab matched to the mockup
+- [x] 11. Trade Check tab matched to the mockup
   - Group 11 (Requirements 132 to 145, design section "Group 11: Trade Check mockup match") runs after group 10 and before the optional checks 1.5 and 3.5 and groups 7 and 8. It changes layout, look and markup of the Trade checker Check tab only, and builds the price level chart and every control the mockup shows from numbers the app already calculates.
   - Source of truth: `design-ref/trade-check.html` and `design-ref/trade-check.png` (1440 by 1080). Whoever carries out a group 11 task must be given both paths and must read the matching rows of the difference table in `requirements.md` (group 11 introduction note) and the design section first.
   - Evidence limit: the running app was not compared with the mockup. Every look criterion has a CSS-text or markup test, and the visual comparison at 1440px and 400px, in English and in Bengali, stays a hand check for the user (task 8).
@@ -1560,13 +1560,6 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean, report each changed test assertion before and after.
     - _Requirements: 143.1-143.8, 144.1-144.7_
 
-  - [ ] 11.15 Difference-table test
-    - Requirement 133 and 145 criterion 6. New file `tests/trade-checker/ui-group11-difference-table.test.ts` only: one case for each `keep` row of the difference table (rows 1 to 8, 10 to 12, 16, 19, 32 to 34, 40, 41, 50, 51 where CSS-checkable) naming the row number and mockup element, asserting the mockup value from the CSS text or markup, with the mockup value in a comment; and one case for each `change`, `build`, `move` and `below` row (9, 13 to 15, 17, 18, 20 to 31, 35 to 39, 42 to 49) asserting the new state. Where a value conflicts with Requirement 5 (the `#706390` control border instead of the mockup's `#3a2f52`), the case asserts the kept value and says why in a comment. Read the mockup values from `design-ref/trade-check.html` while writing the comments; the test itself reads only the app files.
-    - Tests that may change: none. Must stay green: every existing test.
-    - Binding rules: do not commit, push, check out, restore, reset, clean or stash; edit files with the editor tool only, never Set-Content, Out-File or redirection; change nothing under `apps/trade-checker/src`, no calculation, no logic test, no key-coverage test, no accessible-name test, no protected file (scan.ts, app-scan.ts, keys.test.ts, rate-literals.test.ts, rounding-scan.test.ts, planning-words.test.ts, any tsconfig, the Vitest config); no CSS order, no -reverse; new text in English and Bengali (Bengali needs-review); if the task needs something not allowed, skip it and say why. Give whoever does the task `design-ref/trade-check.html` and `design-ref/trade-check.png`.
-    - Close: full suite green, typecheck clean, report each changed test assertion before and after.
-    - _Requirements: 133.1-133.4, 145.6_
-
   - [x] 11.16 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Group 11 ends here. Run the full suite and the typecheck, and build both apps. List every test changed in group 11 with its assertion before and after, every part skipped and why, and every old rule that nothing uses any more (report only; delete nothing). The comparison of the running Check tab with `design-ref/trade-check.png` at 1440px and 400px, in English and in Bengali (Requirements 133.5, 143.8, 145.7), stays with the user.
     - Binding rules: do not commit, push, check out, restore, reset, clean or stash; edit files with the editor tool only, never Set-Content, Out-File or redirection; change nothing under `apps/trade-checker/src`, no calculation, no logic test, no key-coverage test, no accessible-name test, no protected file (scan.ts, app-scan.ts, keys.test.ts, rate-literals.test.ts, rounding-scan.test.ts, planning-words.test.ts, any tsconfig, the Vitest config); no CSS order, no -reverse; if the task needs something not allowed, skip it and say why.
@@ -1581,7 +1574,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - 6. Footer first line: sources, date checked, and product and broker grouped at the left; "Not investment advice" at the right; wraps on narrow screens.
     - Rules (Changed in group 13: the "no change to apps/trade-checker/src" limit here held for group 11 only; see the group 13 note under the group 11 rules): both languages, new Bengali marked needs-review. No change to calculations, apps/trade-checker/src or protected files (scan.ts, app-scan.ts, keys.test.ts, rate-literals.test.ts, rounding-scan.test.ts, planning-words.test.ts, any tsconfig, the Vitest config). You may change existing tests only where they check the removed button or closed block, count tables, or check stone, chart, heading or footer layout. Every expected number, shown value and hidden-answer result stays. Report each changed assertion before and after. No CSS order or -reverse. Do not commit, push, check out, restore, reset, clean or stash. Edit files with the editor tool only, never Set-Content or redirection. Run npm test, npm run typecheck and the trade-checker build, then report and stop.
     - Mockup sources to pass to the sub-agent: design-ref/trade-check.html and design-ref/trade-check.png; the note 'Changed in group 11 (follow-up)' at the end of requirements.md and design.md.
-    - Changed in group 17: the two full charge tables are replaced by the Charge_Card, and the summary table is headed "Charges (fees and taxes)" (tasks 17.29 to 17.35, Requirements 192 and 194).
+    - Changed in group 17: the summary table is headed "Charges (fees and taxes)" (tasks 17.29 to 17.31, Requirement 192). The Charge_Card of Requirement 194 is deferred, so the two full charge tables stay.
     - Close: npm test, npm run typecheck and the trade-checker build all pass; report each changed assertion before and after; stop.
     - _Requirements: 132-145_
 
@@ -1787,8 +1780,8 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Report the contrast ratios and each changed assertion before and after. Run `npm test`.
     - _Requirements: 177.1-177.10_
 
-- [ ] 17. Trade Learn, Check and Simulate display fixes (Requirements 178 to 195)
-  - Group 17 runs after group 16 and before task 8. Changed in group 17: the run order is A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P (Requirement 195 criterion 2), with the task numbers unchanged: 17.1-17.3, 17.4, 17.5-17.7, 17.8-17.9, 17.10-17.12, 17.13-17.14, 17.15, 17.16, 17.17, 17.18-17.19, 17.26, 17.20-17.22, 17.27-17.29, 17.30-17.31, 17.23-17.25, 17.32-17.35, then the checkpoint 17.36. Task numbers in the list below follow the item letters and are not in run order; the Task Dependency Graph holds the run order. The run does not stop between 17.5 and 17.7, 17.18 and 17.19, 17.23 and 17.25, 17.27 and 17.29, or 17.32 and 17.35. If the user stops the run early, task 17.36 runs after the last finished item. Settled answers: the bats pass in front of the Scene_Strip and behind everything else; the Finish_Box replaces only the Completed screen; the shared `PractisePanel` option is accepted and is off for Physics; the optional rates flag is accepted; thin `src` functions are accepted only if they reuse existing functions with no new formula; new keys may be listed in `trade-keys.ts` and `learn/keys.ts` after the key tests are read. Tasks that still carry a stop condition (a protected test fails, `GivenValue` or `StepConfig` would change, a new formula would be needed) keep it.
+- [x] 17. Trade Learn, Check and Simulate display fixes (Requirements 178 to 195)
+  - Group 17 runs after group 16 and before task 8. Changed in group 17: the run order is A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P (Requirement 195 criterion 2), with the task numbers unchanged: 17.1-17.3, 17.4, 17.5-17.7, 17.8-17.9, 17.10-17.12, 17.13-17.14, 17.15, 17.16, 17.17, 17.18-17.19, 17.26, 17.20-17.22, 17.27-17.29, 17.30-17.31, 17.23-17.25, then the checkpoint 17.36 (17.32-17.35 are deferred). Task numbers in the list below follow the item letters and are not in run order; the Task Dependency Graph holds the run order. The run does not stop between 17.5 and 17.7, 17.18 and 17.19, 17.23 and 17.25, 17.27 and 17.29, or 17.32 and 17.35. If the user stops the run early, task 17.36 runs after the last finished item. Settled answers: the bats pass in front of the Scene_Strip and behind everything else; the Finish_Box replaces only the Completed screen; the shared `PractisePanel` option is accepted and is off for Physics; the optional rates flag is accepted; thin `src` functions are accepted only if they reuse existing functions with no new formula; new keys may be listed in `trade-keys.ts` and `learn/keys.ts` after the key tests are read. Tasks that still carry a stop condition (a protected test fails, `GivenValue` or `StepConfig` would change, a new formula would be needed) keep it.
   - House rules for every group 17 task (H1 to H10). Each task below still states its own specifics and refers to these by number.
     - H1: No change to engine logic, the hint ladder, the budget rules or fee maths. If an item cannot be done without that, stop and ask.
     - H2: Physics looks and behaves exactly as before, except the bats in item B. A change in `skeleton/src/ui` is allowed only for presentation, as an option that is off for Physics, and the task names the file and the reason. Option names, type names and comments avoid the substrings that the `skeleton/src/ui` scan bans (`bulb`, `light`, `dim`, `sound`, `audio`, `voltage`, `resistance`, `lamp`, `flicker`, `glow`, `color`, `colour`, `volume`, `ohm`).
@@ -2011,10 +2004,10 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - _Requirements: 189.1-189.8_
 
   - [x] 17.23 Item L: break-even sale charges and rounding difference (thin functions)
-    - House rules H1 to H10 apply. Specifics: thin pure functions in `apps/trade-checker/src` that return numbers only; Engine_Core rules. This is the first task that needs the rounding difference (the rounding note of Requirement 190.7), so it builds it; task 17.32 reuses it.
+    - House rules H1 to H10 apply. Specifics: thin pure functions in `apps/trade-checker/src` that return numbers only; Engine_Core rules. This is the first task that needs the rounding difference (the rounding note of Requirement 190.7), so it builds it; task 17.32 (deferred) was to reuse it.
     - Answered (was a stop-and-ask): thin `src` functions are accepted as "no engine change" only if they reuse existing functions and add no new formula. Still stop and report if a new formula would be needed.
     - Function 1: the sale charges at the break-even price, calling the existing `calculateCosts` at `breakEven.price` and returning numbers only (sale money, sale charges, money left, buy value plus buy charges).
-    - Function 2 (reused by 17.32): the rounding difference, taking the unrounded total, the unrounded signed parts and the decimals (`decimalsFor`) and returning the difference between the displayed total and the sum of the displayed parts, as a number, with no `Math.` call and no rounding in UI code.
+    - Function 2 (was to be reused by 17.32, which is deferred): the rounding difference, taking the unrounded total, the unrounded signed parts and the decimals (`decimalsFor`) and returning the difference between the displayed total and the sum of the displayed parts, as a number, with no `Math.` call and no rounding in UI code.
     - Tests with hand-worked comments. Break-even is confirmed (not unverified), by running the existing functions for 12 shares, buy 100, stop 96, target 104, India stock: the break-even price is 101.51; at that price the sale money is 1218.12 and the sale charges are 16.60, which leaves 1201.52; the cost to cover (buy value plus buy charges) is 1201.42, so 101.51 covers all costs; at 101.50 it does not. The break-even test uses these figures. Rounding difference example: India stock at 104, buy 1.4248872 shown 1.42, DP 15.34, other sell 1.2946827 shown 1.29, total 18.059569888 shown 18.06; shown parts add to 18.05; difference 0.01. No sentence-like string.
     - Existing tests that change: none; `source-scan.test.ts`, `rounding-scan.test.ts` and `analyse.test.ts` stay green.
     - Close: full suite green, typecheck clean.
@@ -2078,36 +2071,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 193.1-193.9_
 
-  - [-] 17.32 Item P: reuse the rounding difference function (dropped, not done: the Charge_Card was removed)
-    - House rules H1 to H10 apply. Specifics: depends on 17.23, which builds the rounding-difference function. This task builds no new function; it reuses it for the Charge_Card total and its lines.
-    - Answered: thin `src` functions are accepted only if they reuse existing functions with no new formula, and the function is built in the first task that needs it (17.23). Check that the function accepts the buy-side total, the DP charge and the other sell-side lines as signed parts. If it cannot without a new formula, stop and report.
-    - Add a test for the Charge_Card use with the hand-worked comment: India stock at 104, buy 1.4248872 shown 1.42, DP 15.34, other sell 1.2946827 shown 1.29, total 18.059569888 shown 18.06; shown parts 18.05; difference 0.01.
-    - Existing tests that change: none.
-    - Close: full suite green, typecheck clean.
-    - _Requirements: 194.7, 194.8, 178.7_
-
-  - [-] 17.33 Item P: Charge_Card catalogue keys (dropped, not done: the Charge_Card was removed)
-    - House rules H1 to H10 apply. Specifics: catalogue only.
-    - Add: "Largest charge" / "সবচেয়ে বড় চার্জ"; "Zero charges: {names}" / "শূন্য চার্জ: {names}"; "Amounts are rounded, so a total can differ by {amount}." / "প্রতিটি অঙ্ক আসন্ন মান, তাই যোগফলে {amount} তফাত হতে পারে।"; the stacked bar accessible name and its text summary (no hidden figure in the name). Check key lists first (H10).
-    - Close: full suite green, typecheck clean.
-    - _Requirements: 194.5-194.7, 194.10_
-
-  - [-] 17.34 Item P: Charge_Card component (dropped, not done: the Charge_Card was removed)
-    - House rules H1 to H10 apply. Specifics: new `apps/trade-checker/ui/charge-card.tsx` and `trade-checker.css`; reads the existing `side.lines` and totals, no new fee maths.
-    - For each exit (target, stop): round-trip total on top, a stacked inline SVG bar (`role="img"`, accessible name, text summary, no inline style or colour, no animation) for buy-side charges, the DP charge (line id `dp-charge`) and the other sell-side charges, then a buy card and a sell card. No DP segment where the market has none (US). Every segment has a text label; a zero segment is not drawn and is named in the zero row. The largest line (by comparing amounts across both cards, ties all highlighted, none when all zero) shows with a text label and a shape or weight change. Zero charges muted, one row by `chargeKey`. Rounding note where totals differ, using the rounding-difference function built in 17.23 and checked in 17.32 (this task depends on 17.32). Amounts through `fmt` and `chargeMoney`; hidden amounts show the Hidden_Spot label. Cards wrap at 360px, each amount on one line.
-    - Existing tests that change: none in this task (the wiring task changes them).
-    - New tests: both exits for the three profiles; segment shares with a worked example in a comment (India stock at 104: buy 1.42, DP 15.34, other sell 1.29, total 18.06, difference 0.01); largest charge (DP 15.34); zero row; no-DP case; rounding note; hidden case.
-    - Close: full suite green, typecheck clean.
-    - _Requirements: 194.1-194.10, 194.12, 194.14_
-
-  - [-] 17.35 Item P: replace the two charge tables with the Charge_Card (dropped, not done: the Charge_Card was removed)
-    - House rules H1 to H10 apply. Specifics: `trade-app.tsx` and `charges-table.tsx` (kept if the summary still uses it).
-    - Show the Charge_Card in the Charges section in place of the two `ChargesTable` tables. The section heading `trade.app.section.charges` and its `id` (target of the summary link) stay.
-    - Existing tests that change, each reported before and after (they read the old table): `ui-charges*.test.tsx`, `ui-hidden-no-currency.test.tsx`, `ui-charge-summary.test.tsx` where it reads the table. Fee maths tests stay unchanged.
-    - Close: full suite green, typecheck clean.
-    - _Requirements: 194.11, 194.13_
-
-  - [ ] 17.36 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+  - [x] 17.36 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Group 17 ends here. Run the full suite, the typecheck and both app builds. List every existing test changed in group 17 with its assertion before and after, every task skipped and why, every question asked and its answer, and every old task line annotated. The group 17 hand checks are for the user in task 8.
     - _Requirements: 195.1-195.4_
 
@@ -2279,8 +2243,8 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
   - [x] 20.9 Checkpoint - Ensure all tests pass, ask the user if questions arise.
     - Run the full suite (`npm test`, single run, PowerShell) and the typecheck once. List every existing test changed in group 20 with its assertion before and after, and report the file and test counts against the start of the group (316 files, 3160 tests).
     - _Requirements: none added_
-- [ ] 21. Trade checker fixes: end label placement and Learn mistake money
-  - Group 21 runs after group 20 and before task 8. Trade checker only. Both tasks run first, before tasks 17.23 to 17.25, 17.32 to 17.35 and 17.36, and the run does not stop between them. Task 8 is left alone.
+- [x] 21. Trade checker fixes: end label placement and Learn mistake money
+  - Group 21 runs after group 20 and before task 8. Trade checker only. Both tasks run first, before tasks 17.23 to 17.25 and 17.36, and the run does not stop between them. Task 8 is left alone.
   - House rules for every group 21 task (L1 to L5). Pass them, in full, to every sub-agent.
     - L1: No change to the engine, the hint ladder, the simulation or fee maths. Never edit a Protected_File: `scan.ts`, `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` file or the Vitest config.
     - L2: Older tests may change only where the task replaces what they pin. Each change is reported with the assertion before and after. If any other older test fails, stop and report the test and the assertion.
@@ -2302,7 +2266,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
   - Changed in group 14 (Requirement 165.5): on Physics Predict, at 360px, in English and in Bengali, check that the radios look small, dark and orange when chosen, that tapping empty space beside a label selects it, and that no formula breaks in the middle or scrolls sideways.
   - Changed in group 15 (Requirement 172.5): on the Physics Practise screen, in English and in Bengali, check that at a laptop width the circuit is larger and centred in the Stage with the caption at the top and the status chip below and no faint inner rectangle; that at 360px the page does not scroll sideways; that the earlier hints show as small quiet boxes below the current hint; that the progress steps look like joined pills; that a wrong try gives the answer box a red border which is gone when the step is right or the next step starts; and that the ideal-battery note is one small muted line with no bullet and no orange bar.
   - Changed in group 15, task 15.2 (Requirement 175.5): at 1536x730, after one wrong answer on Physics Practise, check that the circuit and the status chip stay on the screen and do not move when the hint appears; and at 360px, in English and in Bengali, check that every circuit label is readable and that no two labels overlap.
-  - Changed in group 17 (Requirement 195.4; the finish box flow and the omitted check sentences below follow Requirements 181 and 192): at 360px, 768px and a laptop width, in English and in Bengali, check: no hidden value overlaps another (A) and the "Hidden" note shows once per tab; a bat never covers text or a control and shows only over empty background, in both apps (B); on the last Learn step, with every step resolved, no Start or Leave button shows and the Continue button stays; after Continue the finish box replaces the Completed screen with the final answers (revealed steps included) and one "Practise again" button (C); the Check win rate and the Simulate win rate change independently (D); the profit and break-even questions show their givens, money shows the symbol first and the unit box starts on it, and the shares question has no unit box (E, F); the Bengali words for profit, the 1R name and the share tile read right (G, H, I); the verdict shows two lines (J); the assumptions list shows labelled lines and the related-page label on the three rates (K); the price list shows prices and the working of each result (L); the common-mistake box has the red look (M); the Checks panel has two columns and a sentence for each check, and in Learn mode a check sentence is left out when any number in it is hidden while the verdict headline and stones show the word "Hidden" (N); the Simulate tombstones are larger, upright and numbered with the caption (O); the Charge_Card shows the bar, both cards, the largest charge and the rounding note (P).
+  - Changed in group 17 (Requirement 195.4; the finish box flow and the omitted check sentences below follow Requirements 181 and 192): at 360px, 768px and a laptop width, in English and in Bengali, check: no hidden value overlaps another (A) and the "Hidden" note shows once per tab; a bat never covers text or a control and shows only over empty background, in both apps (B); on the last Learn step, with every step resolved, no Start or Leave button shows and the Continue button stays; after Continue the finish box replaces the Completed screen with the final answers (revealed steps included) and one "Practise again" button (C); the Check win rate and the Simulate win rate change independently (D); the profit and break-even questions show their givens, money shows the symbol first and the unit box starts on it, and the shares question has no unit box (E, F); the Bengali words for profit, the 1R name and the share tile read right (G, H, I); the verdict shows two lines (J); the assumptions list shows labelled lines and the related-page label on the three rates (K); the price list shows prices and the working of each result (L); the common-mistake box has the red look (M); the Checks panel has two columns and a sentence for each check, and in Learn mode a check sentence is left out when any number in it is hidden while the verdict headline and stones show the word "Hidden" (N); the Simulate tombstones are larger, upright and numbered with the caption (O).
   - Changed in group 18 (Requirement 200.7): on the Trade checker at 360px, in English and in Bengali, check: each rate in the assumptions list is a two-column table with a border and a line between rows, and a long link wraps inside the right column (Q); the price ladder target and stop labels are two lines with no "·", a loss line is red and a profit line is green, and no label overlaps or is cut off with a large account size or in Bengali (R); the two verdict lines end on the number with no full stop (S); with a share count typed in, no "Entered by you." line shows under the outputs, and with the formula the "Calculated from your risk limit" line shows (T).
   - Changed in group 19 (Requirement 204.7): on the Trade Simulate tab at 360px and a laptop width, in English and in Bengali, check: the headline is two lines with no final full stop, line 2 smaller and not bold (U); the numbered stones are plain grey with no side cracks, moss, glow or RIP, and each number sits at the middle of its stone (V); nothing is clipped and the page does not scroll sideways (Requirement 203).
   - _Requirements: 14.7, 155.7, 161.5, 165.5, 172.5, 175.5, 195.4_
@@ -2333,7 +2297,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
 - Changed in group 15: task 15.1 (Physics Practise look fixes, Requirements 166 to 172) runs after 14.1 and before task 8, as wave 163. Task 8 moved to wave 164 and stays last. It changes only `apps/physics/src/physics.css`, plus new tests and appearance-only edits to the existing tests that pin an appearance style the fixes must change. It changes no `skeleton` file, no catalogue text, no logic, and leaves the bats untouched.
 - Changed in group 15 (task 15.2): task 15.2 (Requirements 173 to 175) runs after 15.1 and before task 8, as wave 164 (15.2 depends on 15.1). Task 8 moved to wave 165 and stays last. It changes only `apps/physics/src/physics.css`, `tests/physics/label-fit.test.ts`, new tests, and existing tests only in a layout or label-size assertion that Fix A or Fix B makes wrong. It changes no `skeleton` file, no catalogue text, no logic, and leaves the bats untouched.
 - Changed in group 16: tasks 16.1 and 16.2 (Requirements 176 and 177, Practise feedback display) run after 15.2 and before task 8, as waves 165 and 166. They were not described in this list before.
-- Changed in group 17: group 17 (task 17, sub-tasks 17.1 to 17.36, Requirements 178 to 195) runs after group 16 and before task 8, one task at a time, in the order of the items A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P, as waves 167 to 202. Task 8 moved to wave 203 and stays last. The execution order ends: groups 1 to 4, then 5, 6, 9, 10, 11, then 1.5 and 3.5, then 7, 12, then 13, then 14, then 15, then 16, then 17, then 8. The house rules H1 to H10 in the group 17 introduction apply to every group 17 task. Changed in group 17: the run order is A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P, so the waves in the graph run 17.1 to 17.19, then 17.26, 17.20 to 17.22, 17.27 to 17.29, 17.30, 17.31, 17.23 to 17.25, 17.32 to 17.35, 17.36, with the task numbers unchanged, and task 8 stays last. The questions that tasks 17.4, 17.5, 17.10, 17.11, 17.20, 17.23 and 17.32 asked are answered (see each task); only their stop conditions remain. 17.23 builds the rounding-difference function and 17.32, 17.25 and 17.34 reuse it (17.25 depends on 17.23 and 17.24; 17.34 on 17.32). The run does not stop between 17.5 and 17.7, 17.18 and 17.19, 17.23 and 17.25, 17.27 and 17.29, or 17.32 and 17.35; if the user stops early, task 17.36 runs after the last finished item.
+- Changed in group 17: group 17 (task 17, sub-tasks 17.1 to 17.36, Requirements 178 to 195) runs after group 16 and before task 8, one task at a time, in the order of the items A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P, as waves 167 to 202. Task 8 moved to wave 203 and stays last. The execution order ends: groups 1 to 4, then 5, 6, 9, 10, 11, then 1.5 and 3.5, then 7, 12, then 13, then 14, then 15, then 16, then 17, then 8. The house rules H1 to H10 in the group 17 introduction apply to every group 17 task. Changed in group 17: the run order is A, B, C, D, E, F, G, H, I, J, M, K, N, O, L, P, so the waves in the graph run 17.1 to 17.19, then 17.26, 17.20 to 17.22, 17.27 to 17.29, 17.30, 17.31, 17.23 to 17.25, 17.36 (17.32 to 17.35 are deferred), with the task numbers unchanged, and task 8 stays last. The questions that tasks 17.4, 17.5, 17.10, 17.11, 17.20, 17.23 and 17.32 (deferred) asked are answered (see each task); only their stop conditions remain. 17.23 builds the rounding-difference function and 17.25 reuses it (17.25 depends on 17.23 and 17.24). 17.32 and 17.34 were to reuse it and are deferred. The run does not stop between 17.5 and 17.7, 17.18 and 17.19, 17.23 and 17.25, or 17.27 and 17.29; if the user stops early, task 17.36 runs after the last finished item.
 
 ## Task Dependency Graph
 
@@ -2488,7 +2452,6 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     { "id": 145, "tasks": ["11.12"] },
     { "id": 146, "tasks": ["11.13"] },
     { "id": 147, "tasks": ["11.14"] },
-    { "id": 148, "tasks": ["11.15"] },
     { "id": 149, "tasks": ["11.16"] },
     { "id": 150, "tasks": ["11.17"] },
     { "id": 151, "tasks": ["1.5", "3.5"] },
@@ -2538,10 +2501,6 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     { "id": 195, "tasks": ["17.23"] },
     { "id": 196, "tasks": ["17.24"] },
     { "id": 197, "tasks": ["17.25"] },
-    { "id": 198, "tasks": ["17.32"] },
-    { "id": 199, "tasks": ["17.33"] },
-    { "id": 200, "tasks": ["17.34"] },
-    { "id": 201, "tasks": ["17.35"] },
     { "id": 202, "tasks": ["17.36"] },
     { "id": 203, "tasks": ["18.1"] },
     { "id": 204, "tasks": ["18.2"] },
@@ -2559,3 +2518,13 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
   ]
 }
 ```
+
+## Deferred
+
+These tasks are not built and are not part of this spec's checkpoints. They have no checkboxes. Nothing depends on them.
+
+- 11.15 Difference-table test: not built. It would pin the group 11 difference table, and group 17 later changed parts of the Check tab (the verdict lines and the Checks panel), so some rows it would assert are outdated.
+- 17.32 Item P, reuse the rounding difference function: the Charge_Card (Requirement 194) was removed, so there is nothing to reuse the function for. Requirement 194 is deferred.
+- 17.33 Item P, Charge_Card catalogue keys: the Charge_Card was removed, so its keys are not needed. Requirement 194 is deferred.
+- 17.34 Item P, Charge_Card component: the Charge_Card was removed and the component was never built. Requirement 194 is deferred.
+- 17.35 Item P, replace the two charge tables with the Charge_Card: the Charge_Card was removed, so the two charge tables stay. Requirement 194 is deferred.

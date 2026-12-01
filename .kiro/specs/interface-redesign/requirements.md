@@ -3233,7 +3233,9 @@ Group 17 (Requirements 178 to 195) fixes display and wording problems found in t
 8. THE tests that pin the old stone size, the tilt and the empty `li` (`ui-tombstone-fit.test.ts`, `ui-sim-stones-art-css.test.ts`, `ui-sim-verdict.test.tsx`, `ui-simulator.test.tsx`, `ui-sim-stage.test.tsx`) `ui-sim-verdict-card-css.test.ts` (the stone size assertion of 115.4 and its title or comments about size only) and `ui-warning-stones-css.test.ts` (the Simulate stone width and height only; every verdict card assertion stays) MAY change in those assertions only, each reported before and after. THE caption is a `<span>` shown as a block on its own line under the stones, so the card keeps its three `<p>` elements.
 9. THE test suite SHALL check the size, the upright rule, the number on each stone (1 to 20), the caption, the "+N more" case and both languages, with a hand-worked size in a comment (2 × 1.875rem = 3.75rem = 60px, 2 × 2.375rem = 4.75rem = 76px).
 
-### Requirement 194: Charges display for the target and the stop (item P)
+### Requirement 194: Charges display for the target and the stop (item P) (deferred)
+**Status: Deferred.** The Charge_Card was removed, so tasks 17.32 to 17.35 are not built. The two charge tables stay. The criteria below are kept for the record and are not tested.
+
 
 **User Story:** As a trade checker user, I want the charges of a sale at the target and at the stop shown as a total, a bar and two cards, so that I see which charge costs the most.
 
