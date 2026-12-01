@@ -1766,6 +1766,11 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Files that change: `skeleton/src/ui/practise-parts.tsx` (part order), `skeleton/src/ui/ui.css` (hide "Hint" in hint boxes, bold level, Note box style), `apps/physics/src/physics.css` (earlier hint text on its own line, Note bar over the Physics full border), the three existing tests named in Requirement 176.10, and the new tests `tests/practise-feedback-order.test.tsx` and `tests/practise-feedback-css.test.ts`.
     - Report each changed assertion before and after, and the contrast ratio of the orange on the note background in each app. Run `npm test` (typecheck, then the full suite). Both must pass.
     - _Requirements: 176.1-176.10_
+  - [x] 16.2 The current answer stands out
+    - Carries out Requirement 177. CSS only: no markup, words, i18n, key or engine logic. No Protected_File changes. Do not commit.
+    - Files that change: `skeleton/src/ui/ui.css`, `apps/physics/src/physics.css` (conflicting rules only), `tests/ui-practise-empty-boxes.test.tsx` (one assertion) and the new `tests/practise-answer-css.test.ts`.
+    - Report the contrast ratios and each changed assertion before and after. Run `npm test`.
+    - _Requirements: 177.1-177.10_
 - [ ] 8. Final hand check of the running apps (for the user)
   - This is for the user, not a coding agent, and it stays last. The user runs both apps and checks, at 360px, 768px and a laptop width, in English and Bengali: no scenery covers text or a control, bats do not block clicks, circuit labels stay readable, the lantern shows three levels, tabs and the language toggle keep keyboard focus, reduced motion stops the bats, fog and flames, and no empty box shows on the Practise screen. Also check that the mute button works.
   - Changed in group 13 (Requirement 155.7, 161.5): on the Trade Simulate tab, at 1440px, 400px and 360px, in English and in Bengali, check that the histogram and the account chart sit side by side where the Card is at least 49rem wide and stack below that, that chart and histogram text looks between 9.6px and 14px, that no label is clipped or overlaps, that the Drop tiles, the Risk per trade row and the zero-account sentence read correctly, and that learning mode hides every account figure.
@@ -1971,7 +1976,8 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     { "id": 163, "tasks": ["15.1"] },
     { "id": 164, "tasks": ["15.2"] },
     { "id": 165, "tasks": ["16.1"] },
-    { "id": 166, "tasks": ["8"] }
+    { "id": 166, "tasks": ["16.2"] },
+    { "id": 167, "tasks": ["8"] }
   ]
 }
 ```

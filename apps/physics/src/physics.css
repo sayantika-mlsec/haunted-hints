@@ -983,19 +983,15 @@
 }
 .hh-result__correct {
   font-weight: bold;
-  color: var(--hh-color-text);
 }
 .hh-revealed {
   color: var(--hh-color-text);
 }
 .hh-revealed__marker {
   font-weight: bold;
-  margin-right: var(--hh-space-unit);
-  color: var(--hh-color-muted-text);
 }
 .hh-revealed__label {
   font-weight: bold;
-  color: var(--hh-color-text);
 }
 .hh-revealed__prompt {
   margin: var(--hh-space-unit) 0;
@@ -1003,8 +999,6 @@
 }
 .hh-revealed__solution {
   margin: var(--hh-space-unit) 0;
-  padding-left: var(--hh-space-unit);
-  border-left: var(--hh-border-width) solid var(--hh-color-border);
   color: var(--hh-color-text);
 }
 .hh-revealed__answer {
@@ -1017,18 +1011,11 @@
 }
 .hh-revealed__answer-value {
   font-weight: bold;
-  color: var(--hh-color-text);
 }
 .hh-revealed__answer-unit {
   margin-left: 0.25em;
-  color: var(--hh-color-muted-text);
 }
 .hh-worked {
-  margin: var(--hh-space-unit) 0;
-  padding: var(--hh-space-unit);
-  border: var(--hh-border-width) dashed var(--hh-color-border);
-  border-radius: var(--hh-radius);
-  background: var(--hh-color-surface);
   color: var(--hh-color-text);
 }
 /* Answer row alignment.

@@ -40,14 +40,17 @@ describe("Practise screen empty boxes (Requirement 20)", () => {
     }
   });
 
-  test("ui.css gives both boxes a border, padding and background (the cause)", () => {
-    for (const cls of [".hh-feedback", ".hh-result"]) {
-      const rule = new RegExp(`${cls.replace(".", "\\.")}\\s*\\{([^}]*)\\}`).exec(uiCss);
-      expect(rule, cls).not.toBeNull();
-      expect(rule?.[1]).toMatch(/border:/);
-      expect(rule?.[1]).toMatch(/padding:/);
-      expect(rule?.[1]).toMatch(/background:/);
-    }
+  test("ui.css gives the feedback box a border, padding and background, and the result wrapper none", () => {
+    const feedback = new RegExp("\\.hh-feedback\\s*\\{([^}]*)\\}").exec(uiCss);
+    expect(feedback).not.toBeNull();
+    expect(feedback?.[1]).toMatch(/border:/);
+    expect(feedback?.[1]).toMatch(/padding:/);
+    expect(feedback?.[1]).toMatch(/background:/);
+    const result = new RegExp("\\.hh-result\\s*\\{([^}]*)\\}").exec(uiCss);
+    expect(result).not.toBeNull();
+    expect(result?.[1]).toMatch(/border:\s*0/);
+    expect(result?.[1]).toMatch(/padding:\s*0/);
+    expect(result?.[1]).toMatch(/background:\s*none/);
   });
 
   test("shell.css hides border, background and padding of each box while :empty", () => {

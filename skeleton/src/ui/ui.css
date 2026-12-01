@@ -254,34 +254,183 @@
 }
 
 /* Result and revealed steps */
+/* The result wrapper only holds the live region. It draws no border, background or padding; the box belongs to the
+   child (the "Correct." line or the worked step). */
 .hh-result {
   margin: var(--hh-space-unit) 0;
-  padding: var(--hh-space-unit);
-  border: var(--hh-border-width) solid var(--hh-color-border);
-  border-radius: var(--hh-radius);
-  background: var(--hh-color-surface);
+  padding: 0;
+  border: 0;
+  background: none;
 }
 .hh-result__status {
   font-weight: bold;
   color: var(--hh-color-text);
 }
+/* The current answer: one box with a thin solid border, a thick bar on the start side (as wide as the Note bar) and a
+   faint tint of the correct colour. "Correct." and the worked step share it. They differ by words and layout: the
+   "Correct." box is one compact row with a filled mark; the worked step has a heading row with an outlined mark, the
+   solution line and the final answer row. */
+.hh-result__correct,
+.hh-result .hh-revealed,
+.hh-worked .hh-revealed {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--hh-space-unit) calc(var(--hh-space-unit) * 1.5);
+  border: var(--hh-border-thin, 1px) solid var(--hh-color-correct);
+  border-inline-start: calc(var(--hh-border-width) * 4) solid var(--hh-color-correct);
+  border-radius: var(--hh-radius-box, var(--hh-radius));
+  background: color-mix(in srgb, var(--hh-color-correct) 12%, var(--hh-color-surface));
+  color: var(--hh-color-text);
+  overflow-wrap: anywhere;
+}
+.hh-result__correct {
+  display: flex;
+  align-items: center;
+  gap: var(--hh-space-unit);
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--hh-color-correct);
+}
+.hh-result .hh-revealed__marker,
+.hh-worked .hh-revealed__marker {
+  display: flex;
+  align-items: center;
+  gap: var(--hh-space-unit);
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--hh-color-correct);
+}
+.hh-result .hh-revealed__label,
+.hh-worked .hh-revealed__label {
+  min-inline-size: 0;
+  color: var(--hh-color-correct);
+  font-weight: bold;
+}
+/* The round tick mark. Correct: filled. Worked step: outlined. */
+.hh-result__correct .hh-icon,
+.hh-result .hh-revealed__marker .hh-icon,
+.hh-worked .hh-revealed__marker .hh-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  margin: 0;
+  border: var(--hh-border-width) solid var(--hh-color-correct);
+  border-radius: 50%;
+  font-size: 0.875em;
+  line-height: 1;
+}
+.hh-result__correct .hh-icon {
+  background: var(--hh-color-correct);
+  color: var(--hh-color-background);
+}
 .hh-revealed {
-  margin: var(--hh-space-unit) 0;
-  padding: var(--hh-space-unit);
-  border: var(--hh-border-width) dashed var(--hh-color-border);
-  border-radius: var(--hh-radius);
-  background: var(--hh-color-surface);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow-wrap: anywhere;
 }
 .hh-revealed__prompt {
   color: var(--hh-color-text);
 }
 .hh-revealed__solution {
   margin: var(--hh-space-unit) 0;
+  font-weight: normal;
   color: var(--hh-color-text);
 }
 .hh-revealed__answer {
   font-weight: bold;
   color: var(--hh-color-text);
+}
+/* The final answer row of the current worked step: a small label, then the value and unit in one filled chip. The
+   chip is plain text: no shadow, no pointer cursor. */
+.hh-result .hh-revealed__answer,
+.hh-worked .hh-revealed__answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: var(--hh-space-unit) 0 0;
+  font-weight: normal;
+}
+.hh-result .hh-revealed__answer-label,
+.hh-worked .hh-revealed__answer-label {
+  margin: 0 var(--hh-space-unit) 0 0;
+  font-size: 0.875rem;
+  font-weight: normal;
+  color: var(--hh-color-muted-text);
+}
+.hh-result .hh-revealed__answer-value,
+.hh-result .hh-revealed__answer-unit,
+.hh-worked .hh-revealed__answer-value,
+.hh-worked .hh-revealed__answer-unit {
+  min-inline-size: 0;
+  margin: 0;
+  padding-block: calc(var(--hh-space-unit) / 2);
+  background: var(--hh-color-correct);
+  color: var(--hh-color-background);
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 1.25;
+  box-shadow: none;
+  cursor: default;
+}
+.hh-result .hh-revealed__answer-value,
+.hh-worked .hh-revealed__answer-value {
+  padding-inline: var(--hh-space-unit) calc(var(--hh-space-unit) / 2);
+  border-start-start-radius: var(--hh-radius);
+  border-end-start-radius: var(--hh-radius);
+}
+.hh-result .hh-revealed__answer-unit,
+.hh-worked .hh-revealed__answer-unit {
+  padding-inline: calc(var(--hh-space-unit) / 2) var(--hh-space-unit);
+  border-start-end-radius: var(--hh-radius);
+  border-end-end-radius: var(--hh-radius);
+}
+.hh-result .hh-revealed__answer-value:last-child,
+.hh-worked .hh-revealed__answer-value:last-child {
+  padding-inline-end: var(--hh-space-unit);
+  border-start-end-radius: var(--hh-radius);
+  border-end-end-radius: var(--hh-radius);
+}
+/* Worked steps list: the wrapper draws no box, only its heading. Each earlier step is its own box in the style of the
+   current worked step (rules above), a little smaller, with clear space between boxes and no separator line. The
+   question text stays inside the step box in the normal text colour. */
+.hh-worked {
+  margin: var(--hh-space-unit) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hh-color-text);
+  overflow-wrap: anywhere;
+}
+.hh-worked ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hh-worked li {
+  min-inline-size: 0;
+}
+.hh-worked li + li {
+  margin-top: calc(var(--hh-space-unit) * 2);
+}
+.hh-worked .hh-revealed__prompt {
+  margin: 0 0 var(--hh-space-unit);
+  color: var(--hh-color-text);
+}
+.hh-worked .hh-revealed__marker {
+  font-size: 1.125rem;
+}
+.hh-worked .hh-revealed__answer-value,
+.hh-worked .hh-revealed__answer-unit {
+  font-size: 1.25rem;
 }
 
 /* Icons are decorative. */
