@@ -11,7 +11,7 @@ import { collectLessonKeys, markerT, physicsKeyCatalogue } from "../fixtures/phy
 afterEach(cleanup);
 const FOLD_ID = "fold-block";
 const PHYSICS_CSS = readTextFile("../../apps/physics/src/physics.css", import.meta.url);
-// The exact selectors of task 9.37 that move the givens above the question.
+// The exact selectors that move the givens above the question.
 const GIVENS_HEADING = ".hh-practise > h3.hh-subheading:nth-of-type(2)";
 const GIVENS_LIST = ".hh-practise > ul:nth-of-type(2)";
 function lessonOf(problem: ProblemConfig): LessonConfig {

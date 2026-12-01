@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Requirement 125 / task 10.57 put the check name on its own line at 40rem or less.
-// Changed in group 11 (Requirement 139.9, task 11.10): that block is deleted. The value stays on one line,
+// Requirement 125 put the check name on its own line at 40rem or less.
+// Changed under Requirement 139.9: that block is deleted. The value stays on one line,
 // and the name wraps inside its own track.
 // Hand-worked: 400px wide page, Card row about 330px, panel padding 2 x 18 = 36px, so the row is about 294px.
 // Glyph 14px + gap 8px + value "30.00% / 50.00%" about 120px + gap 8px = 150px, leaving about 144px for the name.

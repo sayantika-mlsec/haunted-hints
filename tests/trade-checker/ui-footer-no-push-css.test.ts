@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Requirement 81 / task 9.55: the footer lines follow each other with the flex gap, with no right push.
+// Requirement 81: the footer lines follow each other with the flex gap, with no right push.
 const text = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const blocks = cssBlocks(text);
 
@@ -27,7 +27,7 @@ describe("Trade footer line without right push (Requirement 81)", () => {
   it("has no max-width 40rem block that touches the footer lines", () => {
     const narrow = blocks.filter((b) => b.media === "(max-width: 40rem)");
     // The tab bar block stays: .trade-tabs (gap) and .trade-tab (padding).
-    // Task 11.10 (Requirement 139.9) deleted the four checks rows rules that task 10.57 added.
+    // Requirement 139.9 deleted the four checks rows rules.
     expect(narrow.map((b) => b.selector).sort()).toEqual([
       ".trade-tab",
       ".trade-tabs",

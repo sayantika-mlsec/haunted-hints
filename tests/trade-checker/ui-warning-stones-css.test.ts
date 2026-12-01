@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 11.17, change 2: the warning stones below the chart are thin and tall, about 10rem wide, in a centred wrapping
+// The warning stones below the chart are thin and tall, about 10rem wide, in a centred wrapping
 // row with equal height per row, two per row at 400px. Read from the CSS text: jsdom has no layout.
 const css = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const blocks = cssBlocks(css);
@@ -24,7 +24,7 @@ const rem = (value: string | undefined): number => {
 const list = ".trade-tombstones";
 const stone = ".trade-tombstones > .trade-tombstone";
 
-describe("Warning stone row (task 11.17)", () => {
+describe("Warning stone row", () => {
   it("is a centred, wrapping flex row where every stone in a row has the same height", () => {
     const d = decls(list);
     expect(d.get("display")).toBe("flex");

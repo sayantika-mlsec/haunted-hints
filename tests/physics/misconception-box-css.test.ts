@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 10.29 (Requirement 106): the Physics misconception box. jsdom has no layout, so the CSS text is read.
+// Requirement 106: the Physics misconception box. jsdom has no layout, so the CSS text is read.
 // Contrast, WCAG 2.x. Channel c in 0..1 becomes linear: c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ^ 2.4.
 // L = 0.2126 R + 0.7152 G + 0.0722 B. Ratio = (L_light + 0.05) / (L_dark + 0.05).
 // Box #2a1414: R 42/255 = 0.1647 -> 0.0232, G and B 20/255 = 0.0784 -> 0.0070.

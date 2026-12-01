@@ -26,7 +26,7 @@ const containerBlocks = (): string[] => {
 };
 
 describe("tombstone grid", () => {
-  // Changed in task 11.17: the list is a centred wrapping flex row (was a grid with one column as the base).
+  // The list is a centred wrapping flex row (was a grid with one column as the base).
   it("lays the list out as a centred wrapping flex row", () => {
     const list = rule(".trade-tombstones");
     expect(list).toMatch(/display\s*:\s*flex/);
@@ -46,7 +46,7 @@ describe("tombstone grid", () => {
     expect(rule(".hh-shell__card")).toMatch(/container-type\s*:\s*inline-size/);
   });
 
-  // Changed in task 11.17: the two and three column container queries and the lone last stone rules are gone.
+  // The two and three column container queries and the lone last stone rules are gone.
   // The stones wrap in a flex row, and each stone is at most half the row less half the gap, so two always fit.
   it("keeps only the narrow inset container query and has no lone last stone rule", () => {
     const blocks = containerBlocks().filter((b) => b.includes(".trade-tombstones"));

@@ -6,7 +6,7 @@ import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 11.17: change 4 (the exits sentence), change 5 (the hidden "Trade figures" heading) and change 6 (the footer line).
+// The exits sentence, the hidden "Trade figures" heading and the footer line.
 afterEach(() => {
   cleanup();
 });
@@ -29,7 +29,7 @@ function clickButton(label: string): void {
   fireEvent.click(button);
 }
 
-describe("The which-exit sentence (change 4)", () => {
+describe("The which-exit sentence", () => {
   it("is 0.8125rem and muted", () => {
     // Hand-worked: 0.8125rem x 16 = 13px.
     const d = decls(".trade-warning-exits");
@@ -46,7 +46,7 @@ describe("The which-exit sentence (change 4)", () => {
   });
 });
 
-describe("The Trade figures heading (change 5)", () => {
+describe("The Trade figures heading", () => {
   it("stays in the document as an h2 with the existing text, in both languages", () => {
     render(<TradeApp applyTitle={vi.fn()} />);
     const heading = (): Element | undefined =>
@@ -83,7 +83,7 @@ describe("The Trade figures heading (change 5)", () => {
   });
 });
 
-describe("The first footer line (change 6)", () => {
+describe("The first footer line", () => {
   const line = (): Element => {
     const found = document.querySelector("footer.trade-footer .trade-footer-line");
     if (found === null) throw new Error("no footer line");

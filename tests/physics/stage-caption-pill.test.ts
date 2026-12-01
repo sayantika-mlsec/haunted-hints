@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, contrastRatio, declarationsOf, readTextFile } from "../helpers/css";
-// Task 10.20, Requirement 98: the Stage caption, the Assumptions pill, and the circuit without its own box.
+// Requirement 98: the Stage caption, the Assumptions pill, and the circuit without its own box.
 //
 // Contrast working (WCAG 2.x: channel c = byte / 255, linear = c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055)^2.4,
 // L = 0.2126 R + 0.7152 G + 0.0722 B, ratio = (L1 + 0.05) / (L2 + 0.05)).

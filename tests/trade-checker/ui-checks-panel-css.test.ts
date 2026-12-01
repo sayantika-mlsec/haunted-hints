@@ -7,7 +7,7 @@ import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 //   gap 0.625rem x 16 = 10px
 //   title 0.8125rem x 16 = 13px
 //   row 0.875rem x 16 = 14px
-//   Show every charge button min-height 44px (task 10.33, Requirement 109.3)
+//   Show every charge button min-height 44px (Requirement 109.3)
 
 const css = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const blocks = cssBlocks(css);
@@ -46,7 +46,7 @@ describe("Trade Check checks panel values (Requirement 112)", () => {
     expect(decls(".trade-checks-list").get("--hh-checks-columns")).toBe("auto minmax(0, 1fr) max-content");
   });
 
-  // Changed in task 11.17: the Show every charge button is gone from the panel. This checks the shared Details button rule.
+  // The Show every charge button is gone from the panel. This checks the shared Details button rule.
   it("the Details button is 44px tall (112.4)", () => {
     expect(decls(".trade-details-button").get("min-height")).toBe("44px");
   });

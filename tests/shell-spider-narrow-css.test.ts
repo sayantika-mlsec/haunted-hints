@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
 
-// Task 10.53 (Requirement 121): at 40rem or less the caption starts below the Assumptions button and the spider is hidden.
+// Requirement 121: at 40rem or less the caption starts below the Assumptions button and the spider is hidden.
 // The CSS text is read, because jsdom has no layout. The 400px (English and Bengali) and wide check is a hand check for the user.
 //
 // Hand-worked, at 16px per rem, with --hh-panel-padding 1.5rem and --hh-space-unit 0.5rem:

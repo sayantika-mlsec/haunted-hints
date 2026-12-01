@@ -198,7 +198,7 @@ describe("purity", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Practise flow (task 4.2). Fixture answers: s1 = 7777.25 kg, s2 = 12 (no unit),
+// Practise flow. Fixture answers: s1 = 7777.25 kg, s2 = 12 (no unit),
 // s3 = 40 kg. Budget 5.
 // ---------------------------------------------------------------------------
 
@@ -447,7 +447,7 @@ describe("multi-Problem flow", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Wrong_Try ladder and budget exhaustion (task 4.3). Budget 5 fixture.
+// Wrong_Try ladder and budget exhaustion. Budget 5 fixture.
 // ---------------------------------------------------------------------------
 
 function wrongTry(state: State, cfg = lesson) {

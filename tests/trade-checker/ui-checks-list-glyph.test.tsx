@@ -69,7 +69,7 @@ describe("Checks list CSS", () => {
   // "Position size 30.00% / 50.00% Pass" lands in tracks 1, 2 and 3 on every row, because each row is a subgrid.
   it("uses one column template for every row, with only the name track flexible", () => {
     const list = rule(".trade-checks-list");
-    // Requirement 139 (group 11): the template is glyph, name, value.
+    // Requirement 139: the template is glyph, name, value.
     expect(list).toMatch(/--hh-checks-columns:\s*auto minmax\(0,\s*1fr\) max-content\s*;/);
     expect(list).toMatch(/grid-template-columns:\s*var\(--hh-checks-columns\)/);
     expect(list).not.toMatch(/\d(rem|px|em|%)/);
@@ -106,7 +106,7 @@ describe("Checks list CSS", () => {
   // on one line at every width, because no rule changes the template or moves the mark to row 2.
   it("has no narrow-width rule or container query that moves the mark", () => {
     const block = css.slice(css.indexOf("--hh-checks-columns"), css.indexOf(".trade-sim-verdict"));
-    // Requirement 139.9 (group 11): the task 10.57 narrow block is deleted, so no @media or @container remains here.
+    // Requirement 139.9: the narrow block is deleted, so no @media or @container remains here.
     expect(block).not.toMatch(/@container|@media/);
     expect((css.match(/--hh-checks-columns\s*:/g) ?? []).length).toBe(1);
     const mark = rule(".trade-check > .trade-check-mark");

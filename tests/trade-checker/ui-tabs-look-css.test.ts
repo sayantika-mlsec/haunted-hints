@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Requirement 90 / task 10.10: the Trade tab bar of the mockups. CSS-text checks only.
+// Requirement 90: the Trade tab bar of the mockups. CSS-text checks only.
 const text = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const blocks = cssBlocks(text);
 

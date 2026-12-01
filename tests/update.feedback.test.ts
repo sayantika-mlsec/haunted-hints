@@ -141,7 +141,7 @@ describe("feedback reset", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Wrong_Try feedback (task 4.3)
+// Wrong_Try feedback
 // ---------------------------------------------------------------------------
 
 describe("Wrong_Try feedback hintKey per level", () => {
@@ -194,7 +194,7 @@ describe("unit-mismatch feedback", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Misconception feedback (task 4.4)
+// Misconception feedback
 // ---------------------------------------------------------------------------
 
 describe("misconception feedback", () => {

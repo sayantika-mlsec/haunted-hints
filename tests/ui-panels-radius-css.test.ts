@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
-// Task 10.8, Requirement 88.1 to 88.6 and 88.8: radius, border width and padding, read from the CSS text.
+// Requirement 88.1 to 88.6 and 88.8: radius, border width and padding, read from the CSS text.
 //
 // Hand-worked: 1.25rem x 16px = 20px (panel), 1rem = 16px (tile), 0.875rem = 14px (box), 0.75rem = 12px, 0.625rem = 10px.
 // Padding 1.5rem = 24px for the Stage and Card, 1.75rem = 28px for the Physics Card. Gap 1.125rem = 18px (allowed 18px to 20px).
@@ -70,7 +70,7 @@ describe("Physics panels (Requirement 88.1, 88.3 to 88.6)", () => {
     ]) {
       expect(declarations(physics, s).get("border-radius"), s).toBe("var(--hh-radius-box)");
     }
-    // Task 10.21, Requirement 99.2: the status chip leaves the box-radius group and has the control radius, 0.625rem.
+    // Requirement 99.2: the status chip leaves the box-radius group and has the control radius, 0.625rem.
     expect(declarations(physics, ".hh-physics-stage__status").get("border-radius")).toBe("var(--hh-radius-control)");
   });
   test("answer fields use 0.75rem and buttons 0.625rem", () => {

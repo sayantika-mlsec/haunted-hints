@@ -192,7 +192,7 @@
   border-radius: var(--hh-radius-panel);
 }
 
-/* Repair under task 10.8: the Card is the only panel. The phase screens and the Practise panel inside it
+/* The Card is the only panel. The phase screens and the Practise panel inside it
    draw no box of their own (no border, no padding, no background). Inner parts keep their own borders. */
 .hh-shell__card .hh-screen,
 .hh-shell__card .hh-practise {

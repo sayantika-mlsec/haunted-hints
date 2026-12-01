@@ -6,7 +6,7 @@ import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { riskSliderValue } from "../../apps/trade-checker/ui/sliders";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
 
-// Task 11.4, Requirement 135.1 and 135.7 to 135.12: the Risk slider, the More inputs block, the two bottom buttons.
+// Requirement 135.1 and 135.7 to 135.12: the Risk slider, the More inputs block, the two bottom buttons.
 
 afterEach(() => {
   cleanup();

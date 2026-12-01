@@ -40,7 +40,7 @@ describe("Simulate verdict card CSS (Requirement 115)", () => {
     const stone = decls(".trade-sim-stones .trade-tombstone");
     expect(stone.get("width")).toBe("1.875rem");
     expect(stone.get("height")).toBe("2.375rem");
-    // Requirement 140.5, 140.12: the stone art is the Simulate sprite on ::before, drawn by task 11.12.
+    // Requirement 140.5, 140.12: the stone art is the Simulate sprite on ::before.
     expect(stone.get("background")).toBe("none");
     expect(decls(".trade-sim-stones .trade-tombstone::before").get("background")).toContain("var(--trade-stone-sprite-sim)");
     const row = decls(".trade-sim-stones");

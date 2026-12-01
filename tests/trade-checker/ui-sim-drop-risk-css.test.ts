@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 13.2: the CSS of the two drop tiles and the Risk per trade row, read from the CSS text because jsdom has no layout.
+// The CSS of the two drop tiles and the Risk per trade row, read from the CSS text because jsdom has no layout.
 // Hand-worked at 400px: the Card is about 320px wide and the Stage panel about 300px. The Risk row holds a label of about 100px
 // and a value of about 260px, which is more than 300px together, so the row must wrap. flex-wrap: wrap puts the value on its
 // own line. The percent figure holds no space, so a line break can fall only before or after it, never inside it.

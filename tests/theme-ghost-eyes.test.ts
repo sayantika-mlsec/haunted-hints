@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
-// Task 9.41, updated by task 10.30 (Requirement 107): in each lantern image both eyes lie inside the flame.
+// Requirement 107: in each lantern image both eyes lie inside the flame.
 // Hand-worked, flame path: M28 25 Q39 36 36 44 Q34 50 28 50 Q22 50 20 44 Q17 36 28 25 Z.
 // On the right curve at u = 0.9: x = 0.01*28 + 0.18*39 + 0.81*36 = 36.46, y = 0.01*25 + 0.18*36 + 0.81*44 = 42.37.
 // So at y = 42 the flame spans about x = 19.5 to 36.5. The eyes sit at x = 25.5 and 30.5 with r = 1.6,

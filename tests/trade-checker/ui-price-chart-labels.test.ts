@@ -10,7 +10,7 @@ import {
   type ChartLayout,
 } from "../../apps/trade-checker/ui/price-chart-layout";
 
-// Task 11.17, change 3: the price chart labels. Target and break-even sit above their lines, buy and stop below.
+// The price chart labels. Target and break-even sit above their lines, buy and stop below.
 // No line passes through any label (two-line labels included), no two labels overlap, and every label stays inside
 // the 360 by 238 drawing, also when prices are very close. The cases come from a seeded generator, so a run is repeatable.
 
@@ -97,7 +97,7 @@ function generated(count: number): ChartInput[] {
   return out;
 }
 
-describe("price chart labels (task 11.17)", () => {
+describe("price chart labels", () => {
   it("keeps every line out of every label, labels apart and inside the drawing, for 3000 generated charts", () => {
     for (const input of generated(3000)) checkLayout(input);
   });

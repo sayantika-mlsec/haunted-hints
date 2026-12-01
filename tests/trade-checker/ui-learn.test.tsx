@@ -120,7 +120,7 @@ describe("Learning mode: start, leave, locking", () => {
 
   it("disables the reset button (found by its accessible name) while started, enables it after Leave and after the problem ends", () => {
     const resetByName = (): HTMLElement => screen.getByRole("button", { name: text("trade.example.reset") });
-    // Changed in task 11.4: the reset button sits in the More inputs block, closed by default. Open it first.
+    // The reset button sits in the More inputs block, closed by default. Open it first.
     const openMore = (): void => {
       fireEvent.click(screen.getByRole("button", { name: text("trade.inputs.more") }));
     };

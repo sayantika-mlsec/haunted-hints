@@ -5,7 +5,7 @@ import { cleanup, render } from "@testing-library/react";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Requirement 137 (task 11.7): tiles and page rhythm, read from the CSS text and the DOM order.
+// Requirement 137: tiles and page rhythm, read from the CSS text and the DOM order.
 // Hand-worked sizes at the 16px root:
 //   Card gap: mockup `gap:20px` on the verdict column = 20 / 16 = 1.25rem.
 //   Tile grid (row 32): mockup minmax(170px,1fr), gap 12px -> 170 / 16 = 10.625rem, 12 / 16 = 0.75rem.
@@ -68,9 +68,9 @@ describe("Trade Check page rhythm (Requirement 137)", () => {
     const order = [
       at(".trade-verdict-card"),
       at(".trade-tiles"),
-      // Changed in task 11.10 (Requirement 139.1): the wrapper is div.trade-chart-row.
+      // Changed under Requirement 139.1: the wrapper is div.trade-chart-row.
       at(".trade-chart-row"),
-      // Changed in task 11.11 (Requirement 141.1, 141.9): the other stones sit in section.trade-stone-area.
+      // Changed under Requirement 141.1, 141.9: the other stones sit in section.trade-stone-area.
       at(".trade-stone-area"),
     ];
     expect(order).toEqual([...order].sort((a, b) => a - b));

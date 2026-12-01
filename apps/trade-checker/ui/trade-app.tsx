@@ -331,7 +331,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 <h2 id="trade-charges-title" tabIndex={-1}>
                   {t("trade.app.section.charges")}
                 </h2>
-                {/* Task 11.17: both full tables are always shown. The summary link in the Checks panel goes here. */}
+                {/* Both full tables are always shown. The summary link in the Checks panel goes here. */}
                 <ChargesTable
                   captionKey="trade.output.charges-at-target"
                   side={analysis.position.atTarget}

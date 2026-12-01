@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 11.11, Requirements 140 and 141: the Stone_Area rules, read from the CSS text.
+// Requirements 140 and 141: the Stone_Area rules, read from the CSS text.
 const css = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const tsx = readTextFile("../../apps/trade-checker/ui/warnings-panel.tsx", import.meta.url);
 const blocks = cssBlocks(css);
@@ -33,7 +33,7 @@ function containerRules(condition: string): Rule[] {
   return out;
 }
 
-describe("Stone box (Requirement 141, task 11.11)", () => {
+describe("Stone box (Requirement 141)", () => {
   const stone = ".trade-tombstones > .trade-tombstone";
 
   it("is a centred column with the art behind the text and room for the text", () => {
@@ -44,7 +44,7 @@ describe("Stone box (Requirement 141, task 11.11)", () => {
     expect(d.get("flex-direction")).toBe("column");
     expect(d.get("align-items")).toBe("center");
     expect(d.get("text-align")).toBe("center");
-    // Changed in task 11.17: a thin, tall stone (12rem minimum) with a fixed 2rem base and 0.5rem of clear space under the text.
+    // A thin, tall stone (12rem minimum) with a fixed 2rem base and 0.5rem of clear space under the text.
     expect(d.get("min-height")).toBe("12rem");
     expect(d.get("padding")).toBe("0.75rem 1rem 2.5rem");
     expect(d.get("overflow")).toBe("visible");
@@ -76,7 +76,7 @@ describe("Stone box (Requirement 141, task 11.11)", () => {
   });
 
   it("keeps 0.5rem at each side of the list below 30rem", () => {
-    // Hand-worked (changed in task 11.17): a stone 1.5deg off vertical, 12rem = 192px tall, grows each side by
+    // Hand-worked: a stone 1.5deg off vertical, 12rem = 192px tall, grows each side by
     // (192 / 2) x sin(1.5deg) = 96 x 0.0262 = 2.5px, which is under 0.5rem = 8px.
     expect(96 * Math.sin((1.5 * Math.PI) / 180)).toBeLessThan(8);
     const rules = containerRules("width < 30rem");
@@ -96,7 +96,7 @@ describe("Stone box (Requirement 141, task 11.11)", () => {
     expect(decls(".trade-tombstone-mark::before").get("content")).toBe('""');
   });
 
-  it("removed the first-child card rules of group 10", () => {
+  it("removed the first-child card rules", () => {
     expect(css).not.toMatch(/:first-child/);
     expect(css).not.toMatch(/:not\(:first-child\)/);
   });
@@ -114,6 +114,6 @@ describe("Stone box (Requirement 141, task 11.11)", () => {
   });
 });
 
-// Changed in task 11.17: the 1 to 4 stone grid layout tests (grid columns at 30rem and 48rem, lone last stone
+// The 1 to 4 stone grid layout tests (grid columns at 30rem and 48rem, lone last stone
 // centring) are removed, because the grid rules are gone. The stones are a centred wrapping flex row now. The new
 // checks of the row are in ui-warning-stones-css.test.ts.

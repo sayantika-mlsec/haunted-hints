@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
 
-// Task 9.29: each bat has its own looping path and its own duration, all in skeleton/shell.css.
+// Each bat has its own looping path and its own duration, all in skeleton/shell.css.
 // Hand-worked: durations 16, 19, 23 and 28 seconds are all different and all inside 15 to 30.
 // A path of five steps has four moves. Step 1 to 2 of bat 1 goes from (-15vw, 6vh) to (22vw, 20vh), which differs, so it moves.
 const css = readTextFile("../skeleton/shell.css", import.meta.url);
@@ -112,7 +112,7 @@ describe("bats in shell.css", () => {
     }
   });
 
-  // Task 9.36: wings flap. Hand-worked: 0.25s up plus 0.25s back down (alternate) = 0.5s, inside 0.3 to 0.6s.
+  // Wings flap. Hand-worked: 0.25s up plus 0.25s back down (alternate) = 0.5s, inside 0.3 to 0.6s.
   test("the wings flap with a 0.3 to 0.6 second beat while the bat body keeps its size", () => {
     const wingBase = blocks.find((b) => b.media === null && /\.hh-bat::before/.test(b.selector) && /\.hh-bat::after/.test(b.selector));
     expect(wingBase).toBeDefined();

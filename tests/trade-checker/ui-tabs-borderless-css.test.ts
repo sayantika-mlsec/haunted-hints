@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 11.1, Requirement 134 and 133.2: header tabs without a border on the unselected tab.
+// Requirements 134 and 133.2: header tabs without a border on the unselected tab.
 // CSS-text checks only: jsdom has no layout.
 const text = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const blocks = cssBlocks(text);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Requirement 127 (task 10.59): the Run again button sits at the bottom of the left panel when the panels are side by side.
+// Requirement 127: the Run again button sits at the bottom of the left panel when the panels are side by side.
 // The CSS text is read, because jsdom has no layout. The 400px and 1440px, English and Bengali look is a hand check.
 //
 // Cause of the unmet Requirement 114.5: margin-top: auto on the button only moves it when its parent flex column is taller

@@ -1,4 +1,4 @@
-// Pure layout geometry for the Price_Chart (Requirement 138, changed in task 11.17). No React, no DOM.
+// Pure layout geometry for the Price_Chart (Requirement 138). No React, no DOM.
 // Nothing here is rounded: positions are exact results of the formulas.
 //
 // Label rule: the target and break-even labels sit above their lines, the buy and stop labels sit below theirs.

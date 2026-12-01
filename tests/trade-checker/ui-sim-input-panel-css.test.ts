@@ -39,7 +39,7 @@ describe("Simulate input panel CSS (Requirement 114)", () => {
 
   it("styles Run again 48px tall, radius 0.75rem, orange fill, button text token, 600, 1rem, at the bottom (114.5)", () => {
     const button = decls(".trade-sim-stage button");
-    // Task 10.58 (Requirement 126): the button grows to hold a label of two lines, so 48px is a minimum, not a fixed height.
+    // Requirement 126: the button grows to hold a label of two lines, so 48px is a minimum, not a fixed height.
     expect(button.get("min-height")).toBe("48px");
     expect(button.has("height")).toBe(false);
     expect(button.get("border-radius")).toBe("0.75rem");

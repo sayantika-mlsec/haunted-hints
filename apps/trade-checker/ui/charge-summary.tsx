@@ -17,7 +17,7 @@ export interface ChargeSummaryProps {
 }
 
 /**
- * The compact charge summary at the bottom of the Checks panel (task 11.17): the buy-side total, the sell-side total
+ * The compact charge summary at the bottom of the Checks panel: the buy-side total, the sell-side total
  * and the round-trip total, at the target and at the stop. Every figure is a value ChargesTable shows too (atTarget
  * and atStop, no new sum), written by the same chargeMoney, so the currency symbol and the hidden-answer placeholder
  * behave the same. The link under it goes to the Charges heading, where both full tables are always shown.

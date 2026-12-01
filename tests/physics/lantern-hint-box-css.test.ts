@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 10.30 (Requirement 107.7): the lantern hint box. jsdom has no layout, so the CSS text is read.
+// Requirement 107.7: the lantern hint box. jsdom has no layout, so the CSS text is read.
 //
 // Hand-worked figures:
 // - Lantern size: 56 by 76 units / 16 = 3.5rem by 4.75rem.

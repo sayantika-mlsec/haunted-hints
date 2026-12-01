@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, readTextFile } from "./helpers/css";
 
-// Mockup role tokens (Requirements 85.1, 85.4, 85.6, 88.2 to 88.4), group 10 task 10.2.
+// Mockup role tokens (Requirements 85.1, 85.4, 85.6, 88.2 to 88.4).
 // Each text pair that the new colour tokens form against the panel #1c1530 and the page #120e1c
 // is computed with the WCAG 2.x formula from the six-digit values and must be 4.5 to 1 or more.
 //

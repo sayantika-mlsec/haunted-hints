@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 import { cssBlocks, readTextFile } from "./helpers/css";
 
-// Task 10.51, Requirement 92 criteria 8 to 15: the scenery is the mockup's own SVG, stored as two asset files.
+// Requirement 92 criteria 8 to 15: the scenery is the mockup's own SVG, stored as two asset files.
 // This file replaces the six scene-*.test.ts files and carries over the "Backdrop cobwebs" cases of scene-base.test.ts.
 // The CSS text and the files are read, because jsdom has no layout.
 const shell = readTextFile("../skeleton/shell.css", import.meta.url);

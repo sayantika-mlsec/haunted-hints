@@ -15,7 +15,7 @@ import {
   xOf,
 } from "../../apps/trade-checker/ui/account-chart-layout";
 
-// Task 13.3, Requirements 154.4, 154.5, 154.15 and Property 15: the geometry of the Account_Chart.
+// Requirements 154.4, 154.5, 154.15 and Property 15: the geometry of the Account_Chart.
 // Drawing box: WIDTH 320, SIDE 16, so the plot runs from x = 16 to x = 320 - 16 = 304 and is 288 wide.
 // Plot box: TOP 24 to BOTTOM 150, so it is 126 high and its vertical middle is (24 + 150) / 2 = 87.
 // x(trade) = 16 + trade / tradesPerRun x 288. y(value) = 150 - (value - min) / (max - min) x 126.

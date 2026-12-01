@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
-// Task 10.8 repair, Requirement 88.6, changed for Requirement 167: the Stage inner shadow is drawn by the panel.
+// Requirement 88.6, changed for Requirement 167: the Stage inner shadow is drawn by the panel.
 //
 // Hand-worked: the panel is .hh-shell__stage (radius 1.25rem = 20px, border 1px). An inset box-shadow is drawn inside the
 // panel's own padding box, so it reaches the top, right, bottom and left edges and follows the radius, whatever the Stage
@@ -33,7 +33,7 @@ describe("Stage shadow covers the whole panel (Requirement 88.6, 167)", () => {
     expect(shade.get("pointer-events")).toBe("none");
   });
   test("no inner box: the circuit drawing declares no border and no background, inside the Stage or anywhere", () => {
-    // Task 10.20 removed the circuit's own box, so the Stage-only override rule is gone too.
+    // The circuit no longer has its own box, so the Stage-only override rule is gone too.
     const circuit = declarations(".hh-circuit");
     for (const p of circuit.keys()) {
       expect(p === "border" || p.startsWith("border-") || p.startsWith("background"), p).toBe(false);

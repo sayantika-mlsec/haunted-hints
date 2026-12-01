@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Requirement 122 / task 10.54: the Trade Learn tab hint lantern is larger. CSS text checks only, jsdom has no layout.
+// Requirement 122: the Trade Learn tab hint lantern is larger. CSS text checks only, jsdom has no layout.
 // Hand-worked at a 400px page: the Card is about 320px wide. The lantern is 3.5rem x 16 = 56px wide (4.75rem x 16 = 76px tall)
 // and has an 8px margin, so the text has 320 - 56 - 8 = 256px beside it.
 const text = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);

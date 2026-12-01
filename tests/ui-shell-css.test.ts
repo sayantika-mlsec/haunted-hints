@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
 
-// Task 9.6: header controls wrap, set no fixed size, never clip.
+// Header controls wrap, set no fixed size, never clip.
 // Hand-worked: at 360px a Bengali label of 30 characters at 16px is far wider than the 328px row (360 - 2 x 16).
 // white-space: normal lets it break at spaces and overflow-wrap: anywhere breaks a long word, so no label is cut.
 const NARROW_FILES: Array<[string, string[]]> = [
@@ -35,7 +35,7 @@ describe("narrow-window and Bengali wrapping", () => {
         expect(value("overflow-wrap")).toBe("anywhere");
         if (FLEX_CONTAINERS.has(selector)) expect(value("flex-wrap")).toBe("wrap");
         for (const p of ["width", "height", "max-width", "max-height", "overflow", "overflow-x", "overflow-y"]) {
-          // Task 9.56: only .trade-tabs may size itself, to fit-content capped at 100%.
+          // Only .trade-tabs may size itself, to fit-content capped at 100%.
           if (selector === ".trade-tabs" && p === "width") expect(value(p)).toBe("fit-content");
           else if (selector === ".trade-tabs" && p === "max-width") expect(value(p)).toBe("100%");
           else expect(value(p)).toBeUndefined();
@@ -103,7 +103,7 @@ describe("shell.css", () => {
     expect(decl(".hh-shell__body", "margin-block-end")).toBe("1rem");
   });
 
-  // Task 10.51: the strip shows one asset image at every width (Requirement 92 criterion 11), so the narrow-window image list is gone.
+  // The strip shows one asset image at every width (Requirement 92 criterion 11), so the narrow-window image list is gone.
   test("no narrow-window rule changes the strip image: one asset image at every width", () => {
     expect(blocks.some((b) => b.selector === ".hh-scene" && b.media !== null)).toBe(false);
     const base = blocks.find((b) => b.selector === ".hh-scene" && b.media === null);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 11.6, Requirement 136: the Verdict_Card values, read from the CSS text (jsdom has no layout).
+// Requirement 136: the Verdict_Card values, read from the CSS text (jsdom has no layout).
 const css = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const theme = readTextFile("../../skeleton/theme.css", import.meta.url);
 const blocks = cssBlocks(css);

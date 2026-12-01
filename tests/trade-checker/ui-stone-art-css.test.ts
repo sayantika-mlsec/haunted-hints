@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// Task 11.5, Requirement 140: the shared Haunted_Stone art, read from the CSS text.
+// Requirement 140: the shared Haunted_Stone art, read from the CSS text.
 const css = readFileSync("apps/trade-checker/ui/trade-checker.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
 /** The stone art block: from the stone custom properties to the first shape mark rule (the dagger rules sit earlier). */
@@ -143,7 +143,7 @@ describe("stone art layers", () => {
     expect(mark).toMatch(/inset 0 0 0 2px #2a2c30/);
     expect(mark).toMatch(/0 0 0\.75rem rgba\(126, 224, 181, 0\.35\)/);
   });
-  it("keeps the moss, mist and soil in a fixed 2rem base at the bottom (changed in task 11.17, was the bottom 14%)", () => {
+  it("keeps the moss, mist and soil in a fixed 2rem base at the bottom (was the bottom 14%)", () => {
     const after = rule(".trade-tombstone-mark::after");
     expect(after).toMatch(/height\s*:\s*2rem/);
     expect(after).toMatch(/bottom\s*:\s*0/);

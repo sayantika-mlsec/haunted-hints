@@ -173,7 +173,7 @@ describe("Simulate card layout", () => {
     const verdictBox = document.querySelector(".trade-sim-verdict-box");
     const tilesList = document.querySelector(".trade-sim-tiles");
     const histogram = document.querySelector(".trade-histogram");
-    // Task 13.3: the histogram and the account panel share one wrapper, histogram first, so the Card's child is the wrapper.
+    // The histogram and the account panel share one wrapper, histogram first, so the Card's child is the wrapper.
     const charts = document.querySelector(".trade-sim-charts");
     const oneInTwenty = document.querySelector(".trade-sim-one-in-20");
     expect(card).not.toBeNull();

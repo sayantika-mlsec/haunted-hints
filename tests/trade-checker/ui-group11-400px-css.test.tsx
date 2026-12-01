@@ -4,7 +4,7 @@ import { cleanup, render } from "@testing-library/react";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
 import { contrastRatio, cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 11.14, Requirement 143 (criteria 1, 2, 7) and 140.6 to 140.8: 400px and tap-size checks read from the CSS text.
+// Requirement 143 (criteria 1, 2, 7) and 140.6 to 140.8: 400px and tap-size checks read from the CSS text.
 // jsdom has no layout, so each check reads the rules. The hand check at 400px stays with the user.
 afterEach(cleanup);
 
@@ -136,7 +136,7 @@ describe("Tap targets on the Check tab (Requirement 143.2)", () => {
     expect(failures).toEqual([]);
   });
 
-  it("covers each kind of control the task names", () => {
+  it("covers each kind of control the requirement names", () => {
     render(<TradeApp applyTitle={vi.fn()} />);
     const has = (selector: string): boolean => document.querySelector(selector) !== null;
     expect(has("[role='tab']")).toBe(true);
@@ -179,7 +179,7 @@ describe("Narrow containers (Requirement 143.1)", () => {
     expect(declsOf(".trade-field").get("grid-template-columns")).toContain("minmax(0, 1fr)");
   });
 
-  it("sets no fixed width above 320px (the Card at 400px) on a group 11 container", () => {
+  it("sets no fixed width above 320px (the Card at 400px) on a Trade checker layout container", () => {
     // Hand-worked: a 400px window less the page padding is a Card of about 320px. 18.75rem = 300px and 16.25rem = 260px.
     const names = /trade-(chart|checks|verdict|stone|chip|pill|footer|field-box|more|stage-actions|overview|tiles)/;
     const widthProps = new Set(["width", "min-width", "min-inline-size", "flex-basis", "inline-size"]);
@@ -203,7 +203,7 @@ describe("Narrow containers (Requirement 143.1)", () => {
     expect(d.get("max-width")).toBe("100%");
   });
 
-  it("uses no overflow: hidden on a group 11 rule, except the visually hidden clip rules", () => {
+  it("uses no overflow: hidden on a Trade checker layout rule, except the visually hidden clip rules", () => {
     const names = /trade-(chart|checks|verdict|stone|tombstone|chip|pill|footer|field|more|stage-actions|overview|tiles|details)/;
     const failures: string[] = [];
     for (const block of tradeBlocks) {
@@ -320,7 +320,7 @@ describe("Haunted_Stone text and RIP (Requirements 140.6 to 140.8, 141.6)", () =
   it("centres the RIP of a large stone and keeps its bottom above 45% of the minimum stone height", () => {
     // Hand-worked: view box 48 by 24, letters x 8 to 40 (centre 24) and y 3 to 21. The block is 3rem by 1.5rem,
     // margin 1rem auto 0.5rem, under a top padding of 0.75rem. Letters bottom = 0.75 + 1 + 21 / 24 x 1.5 = 3.0625rem.
-    // Changed in task 11.17: the minimum height is 12rem. 3.0625 / 12rem = 25.5%, under 45%.
+    // The minimum height is 12rem. 3.0625 / 12rem = 25.5%, under 45%.
     const rip = declsOf(".trade-stone-rip");
     const box = ripBox(dataImageOf(rip.get("background") ?? ""));
     expect(Math.abs((box.x0 + box.x1) / 2 - box.w / 2)).toBeLessThanOrEqual(0.5);

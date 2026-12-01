@@ -6,7 +6,7 @@ import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 11.13 (Requirement 142): the first footer line, then the four sections, then the statements.
+// Requirement 142: the first footer line, then the four sections, then the statements.
 afterEach(() => {
   cleanup();
 });
@@ -29,7 +29,7 @@ describe("Footer line and moved content (Requirement 142)", () => {
   it("holds sources and date, then Not investment advice, in the first footer line", () => {
     render(<TradeApp applyTitle={vi.fn()} />);
     const line = pick("footer.trade-footer .trade-footer-line");
-    // Changed in task 11.17: the sources, the date and the product sit in one group (div.trade-footer-facts), so the
+    // The sources, the date and the product sit in one group (div.trade-footer-facts), so the
     // items are read from that group. The last child of the line is still "Not investment advice".
     const facts = line.querySelector(".trade-footer-facts");
     const texts = Array.from(facts?.children ?? []).map((p) => p.textContent ?? "");
@@ -98,7 +98,7 @@ describe("Footer line and moved content (Requirement 142)", () => {
     expect(document.querySelector("footer.trade-sim-footer")).not.toBeNull();
   });
 
-  // Changed in task 11.17: the Show every charge button is replaced by the charge summary at the bottom of the Checks
+  // The Show every charge button is replaced by the charge summary at the bottom of the Checks
   // panel. The two full tables in the Charges section are always visible (new tests: ui-charge-summary.test.tsx).
   it("puts the charge summary at the bottom of the Checks panel and shows the two full tables in the Charges section", () => {
     render(<TradeApp applyTitle={vi.fn()} />);

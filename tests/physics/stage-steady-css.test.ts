@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
 // Fix A (Requirement 173): the Stage panel does not follow the height of the Card on Practise.
-// jsdom has no layout, so the CSS text is read. The hand check at 1536x730 is for the user (task 8).
+// jsdom has no layout, so the CSS text is read. The hand check at 1536x730 is for the user.
 //
 // Hand-worked:
 //   min-height 36.875rem x 16 = 590px.

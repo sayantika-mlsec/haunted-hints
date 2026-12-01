@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { contrastRatio, cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 import type { CssBlock } from "../helpers/css";
 
-// Task 13.3, Requirements 154.10 to 154.14, 155 and 156: the CSS text of the Account_Chart, its placement beside the
+// Requirements 154.10 to 154.14, 155 and 156: the CSS text of the Account_Chart, its placement beside the
 // histogram and the text size of both charts. jsdom has no layout, so the CSS text and the sources are read.
-// The look at 1440px, 400px and 360px, in English and Bengali, is a hand check for the user (task 8).
+// The look at 1440px, 400px and 360px, in English and Bengali, is a hand check for the user.
 //
 // Placement: two panels of at least 24rem and a gap of 1rem need 24 x 2 + 1 = 49rem = 784px of Card content.
 // Text size on screen = font size x SVG width / viewBox width (320).

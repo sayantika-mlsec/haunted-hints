@@ -11,7 +11,7 @@ import { WARNING_IDS } from "../../apps/trade-checker/src/trade-types";
 import type { WarningResult } from "../../apps/trade-checker/src/warnings";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Requirement 139 (task 11.10): the Checks_Panel beside the chart.
+// Requirement 139: the Checks_Panel beside the chart.
 const css = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const t = (key: string): string => translate(STATIC_CATALOGUES, key, "en");
 const fmt = createFormatter(new Set(), "");
@@ -82,7 +82,7 @@ describe("Checks_Panel rows (Requirement 139.3 to 139.6)", () => {
     expect(css).not.toMatch(/\.trade-visually-hidden[^{]*\{[^}]*display:\s*none/);
   });
 
-  it("makes the panel, the row grid and the mark as the task states", () => {
+  it("makes the panel, the row grid and the mark as the requirement states", () => {
     const panel = declared(".trade-checks-panel");
     expect(panel.get("border-radius")).toBe("1rem");
     expect(panel.get("background")).toBe("var(--hh-color-surface)");

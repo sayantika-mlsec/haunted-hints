@@ -45,14 +45,14 @@ describe("Trade_UI inputs", () => {
   it("gives every input a visible label linked by htmlFor and id, all inside one fieldset", () => {
     renderApp();
     const controls = Array.from(document.querySelectorAll("input, select"));
-    // Changed in task 6.6: the win-rate input (edge panel) sits outside the fieldset, so it adds one control.
+    // The win-rate input (edge panel) sits outside the fieldset, so it adds one control.
     const WIN_RATE_INPUTS = 1;
-    // Changed in task 9.1: the stop slider and the target slider add two controls inside the fieldset.
-    // Changed in task 11.4: the Risk slider adds a third range input.
+    // The stop slider and the target slider add two controls inside the fieldset.
+    // The Risk slider adds a third range input.
     const SLIDER_INPUTS = 3;
     // Changed in 5.4 step B: the market select is gone (toggle and chips are buttons), so the leading 1 + is removed. 17 in total.
     expect(controls.length).toBe(6 + SETTING_FIELDS.length + 5 + WIN_RATE_INPUTS + SLIDER_INPUTS);
-    // Changed in task 11.4: the Risk slider is named by aria-labelledby (its label text belongs to the Risk number box).
+    // The Risk slider is named by aria-labelledby (its label text belongs to the Risk number box).
     let namedByIds = 0;
     for (const element of controls) {
       const labelledBy = element.getAttribute("aria-labelledby");
@@ -72,7 +72,7 @@ describe("Trade_UI inputs", () => {
       expect((label?.textContent ?? "").trim()).not.toBe("");
     }
     expect(namedByIds).toBe(1);
-    // Changed in task 11.4: three fieldsets (main, More inputs, Warning limits); every input but the win rate is in one of them.
+    // Three fieldsets (main, More inputs, Warning limits); every input but the win rate is in one of them.
     expect(document.querySelectorAll("fieldset")).toHaveLength(3);
     expect(document.querySelectorAll("fieldset input, fieldset select")).toHaveLength(controls.length - WIN_RATE_INPUTS);
   });

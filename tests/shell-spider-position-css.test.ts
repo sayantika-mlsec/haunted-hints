@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
 
-// Task 10.52 (Requirement 120): the spider hangs just below the Assumptions button.
+// Requirement 120: the spider hangs just below the Assumptions button.
 // The CSS text is read, because jsdom has no layout. The wide and 400px, English and Bengali check is a hand check for the user.
 //
 // Hand-worked, at 16px per rem, with --hh-panel-padding 1.5rem (shell.css) and --hh-space-unit 0.5rem (ui.css):

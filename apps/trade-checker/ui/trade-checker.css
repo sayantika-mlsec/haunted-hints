@@ -228,7 +228,7 @@
 }
 
 /* Tombstone: a gravestone outline and a cross marker, so the cue is not colour alone. */
-/* The warning stones (task 11.17) are thin and tall, about 10rem wide each, in a centred wrapping row. Every stone in a
+/* The warning stones are thin and tall, about 10rem wide each, in a centred wrapping row. Every stone in a
    row has the same height (align-items: stretch). A stone is never wider than half the row less half the gap, so two
    stones always fit side by side, also at 400px. */
 .trade-tombstones {
@@ -430,7 +430,7 @@
   border-radius: inherit;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%232a2c30' stroke-width='2'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 22L5 28L2 36L8 44L5 52L11 60M5 28L11 26'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M100 14L95 21L98 30L91 38L94 47L89 55M95 21L89 19'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / 100% 100%;
 }
-/* The base, a fixed 2rem high (task 11.17), so it does not grow with a tall stone: moss on top (70%), a low static mist,
+/* The base, a fixed 2rem high, so it does not grow with a tall stone: moss on top (70%), a low static mist,
    and the flat dark soil strip at the foot (30%). The stone's bottom padding keeps all text clear of it. */
 .trade-tombstone-mark::after {
   content: "";
@@ -482,7 +482,7 @@
 .trade-tombstones > .trade-tombstone:nth-child(even) {
   transform: rotate(1.5deg);
 }
-/* The warning stone box (Requirement 141, task 11.11). The stone is the art layer behind its text, so the old outline
+/* The warning stone box (Requirement 141). The stone is the art layer behind its text, so the old outline
    (surface, border, arch radius, ground line) is switched off here. Only list stones match, so the Verdict_Card and the
    Simulate stones keep their own rules. The stone grows with its text and the glow is not clipped. */
 .trade-tombstones > .trade-tombstone {
@@ -492,7 +492,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  /* About 10rem wide, at most half the row less half the gap, never growing (task 11.17). */
+  /* About 10rem wide, at most half the row less half the gap, never growing. */
   flex: 0 1 10rem;
   max-width: calc((100% - var(--trade-stone-gap)) / 2);
   min-width: 0;
@@ -879,7 +879,7 @@
   font-weight: 500;
 }
 
-/* Mute button (task 7.2): looks like an unselected language button. Same values as the language buttons in
+/* Mute button: looks like an unselected language button. Same values as the language buttons in
    shell.css: padding 0 1rem (0 16px), radius 0.625rem (10px), 1px control border, transparent background,
    control text token, weight 500, size 0.875rem (14px), 44px minimum height and width. Two classes beat the
    one-class .hh-button--secondary rule of ui.css. The label may wrap and has no fixed size. */
@@ -971,7 +971,7 @@
 .hh-root .trade-tab-off {
   display: none;
 }
-/* Repair under task 10.8: a Stage whose children are all hidden (the Learn tab, or Simulate with no ready
+/* A Stage whose children are all hidden (the Learn tab, or Simulate with no ready
    trade) draws no panel, so the Card takes the full width. */
 .hh-shell__stage:not(:has(> :not(.trade-tab-off))) {
   display: none;
@@ -1031,7 +1031,7 @@
   color: var(--hh-color-faint);
 }
 
-/* The left group of the first footer line (task 11.17): sources, date checked, product and broker. It wraps inside
+/* The left group of the first footer line: sources, date checked, product and broker. It wraps inside
    itself, and the group and "Not investment advice" wrap onto two rows on a narrow screen. */
 .trade-footer-facts {
   display: flex;
@@ -1132,7 +1132,7 @@
   gap: 1.25rem;
 }
 
-/* Old wrapper rule (groups 10 and 11 task 11.10): no markup uses it now, and it is kept until the cleanup step. */
+/* Old wrapper rule: no markup uses it now. */
 /* The price ladder sits above the checks list, and each uses the full Card width. */
 .trade-ladder-checks {
   display: grid;
@@ -1232,7 +1232,7 @@
   border: var(--hh-border-thin) solid var(--hh-color-panel-border);
   border-radius: 1rem;
 }
-/* The charge summary sits at the bottom of the panel (task 11.17): a compact table, then the link to the Charges section.
+/* The charge summary sits at the bottom of the panel: a compact table, then the link to the Charges section.
    It has its own class and does not use the trade-charges table rules. */
 .trade-charge-summary {
   margin-block: auto 0;
@@ -1291,7 +1291,7 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* The "which exit" sentence under the stones (task 11.17): 0.8125rem, muted. */
+/* The "which exit" sentence under the stones: 0.8125rem, muted. */
 .trade-warning-exits {
   font-size: 0.8125rem;
   color: var(--hh-color-muted-text);
@@ -1779,7 +1779,7 @@
 .trade-chart-line-stop {
   stroke: var(--hh-color-wrong);
 }
-/* The target and break-even labels sit above their lines, the buy and stop labels below (task 11.17). The halo in the
+/* The target and break-even labels sit above their lines, the buy and stop labels below. The halo in the
    stage colour keeps the bar from crossing the letters. */
 .trade-chart-label {
   font-family: inherit;

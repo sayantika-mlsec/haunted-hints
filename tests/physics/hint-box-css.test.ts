@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 9.40: a larger lantern, and the box on the current hint only. jsdom has no layout, so the CSS text is read.
+// A larger lantern, and the box on the current hint only. jsdom has no layout, so the CSS text is read.
 //
-// Hand-worked (task 10.30, Requirement 107): the lantern artwork is 56 by 76 units, and 16 units make 1rem,
-// so 56 / 16 = 3.5rem wide and 76 / 16 = 4.75rem high. (Task 9.40 had 4.5rem by 4.5rem.)
+// Hand-worked (Requirement 107): the lantern artwork is 56 by 76 units, and 16 units make 1rem,
+// so 56 / 16 = 3.5rem wide and 76 / 16 = 4.75rem high. (The earlier size was 4.5rem by 4.5rem.)
 // The earlier-hint lanterns come from theme.css and are not matched by the selector below, so they keep their size.
 
 const blocks = cssBlocks(readTextFile("../../apps/physics/src/physics.css", import.meta.url));

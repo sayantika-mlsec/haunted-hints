@@ -14,7 +14,7 @@ afterEach(() => {
 const text = (key: string): string => translate(STATIC_CATALOGUES, key, "en");
 
 describe("Trade_UI charges button and footer", () => {
-  // Changed in task 11.17: the "Show every charge" button and its closed block are gone. Both full charge tables are
+  // The "Show every charge" button and its closed block are gone. Both full charge tables are
   // always in the Charges section, with no button and no hidden block around them.
   it("shows both full charge tables at all times, with no button to open them", () => {
     render(<TradeApp applyTitle={vi.fn()} />);

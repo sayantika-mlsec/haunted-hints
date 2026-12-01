@@ -23,7 +23,7 @@ const base: ChartInput = {
 };
 
 describe("layoutChart worked example", () => {
-  // Changed in task 11.17: the bar starts at y 36 (room for a two-line label above the target line) and the
+  // The bar starts at y 36 (room for a two-line label above the target line) and the
   // target and break-even labels sit above their lines, the buy and stop labels below.
   // Range = 276.76 - 265.28 = 11.48.
   // Buy: (276.76 - 268.15) / 11.48 = 8.61 / 11.48 = 0.75, y = 36 + 0.75 * 166 = 160.5.

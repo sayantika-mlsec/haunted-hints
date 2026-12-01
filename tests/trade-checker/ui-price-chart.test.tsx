@@ -77,7 +77,7 @@ describe("PriceChart drawing", () => {
   it("sets the svg attributes of Requirement 138.2", () => {
     renderChart();
     const el = svg()!;
-    // Changed in task 11.17: the drawing is 238 high (36 above the target line, 36 under the stop line).
+    // The drawing is 238 high (36 above the target line, 36 under the stop line).
     expect(el.getAttribute("viewBox")).toBe("0 0 360 238");
     expect(el.getAttribute("role")).toBe("img");
     expect(el.getAttribute("aria-label")).toBe(
@@ -95,7 +95,7 @@ describe("PriceChart drawing", () => {
       expect(r?.getAttribute("width")).toBe("40");
       expect(r?.getAttribute("rx")).toBe("6");
     }
-    // Changed in task 11.17: the bar starts at y 36. Buy y = 36 + (276.76 - 268.15) / 11.48 x 166 = 36 + 124.5 = 160.5.
+    // The bar starts at y 36. Buy y = 36 + (276.76 - 268.15) / 11.48 x 166 = 36 + 124.5 = 160.5.
     // The parts meet at the buy line: good 160.5 - 36 = 124.5 high, bad 202 - 160.5 = 41.5 high.
     expect(bar?.getAttribute("y")).toBe("36");
     expect(bar?.getAttribute("height")).toBe("166");

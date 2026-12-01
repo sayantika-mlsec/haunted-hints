@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { SIM_KEYS } from "../../apps/trade-checker/src/sim-keys";
 import { TRADE_UI_KEYS } from "../../apps/trade-checker/src/trade-keys";
 
-// Task 13.3, Requirement 158: the catalogue keys of the Account_Panel and of the histogram bad-luck label.
+// Requirement 158: the catalogue keys of the Account_Panel and of the histogram bad-luck label.
 // Each English entry is a plain string. Each Bengali entry is a needs-review entry with the same {name} placeholders, in
 // Western digits. The keys sit in the two catalogues only: the key lists SIM_KEYS and TRADE_UI_KEYS are not changed.
 const EXPECTED: Readonly<Record<string, { readonly en: string; readonly names: readonly string[] }>> = {

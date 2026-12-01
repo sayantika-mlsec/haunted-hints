@@ -6,7 +6,7 @@ const css = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import
 const tsx = readTextFile("../../apps/trade-checker/ui/warnings-panel.tsx", import.meta.url);
 const blocks = cssBlocks(css);
 
-// Group 11 (task 11.6): the card is its own element, and its mark shows the task 11.5 stone sprite.
+// The card is its own element, and its mark shows the stone sprite.
 const MARK = ".trade-verdict-card > .trade-tombstone-mark";
 
 function decls(selector: string): Map<string, string> {
@@ -58,7 +58,7 @@ describe("Trade verdict drawing (Requirement 110.2, 46.7, 4.8)", () => {
 
   it("the dagger is removed for the card's mark only", () => {
     expect(decls(MARK + "::before").get("content")).toBe("none");
-    // Before: '"\\2020"' (the dagger). After: '""' (the crack layer; Requirement 140.5 removes the dagger, task 11.11).
+    // Before: '"\\2020"' (the dagger). After: '""' (the crack layer; Requirement 140.5 removes the dagger).
     expect(decls(".trade-tombstone-mark::before").get("content")).toBe('""');
     const none = blocks.filter((b) => new Map(declarationsOf(b.body)).get("content") === "none");
     expect(none.map((b) => b.selector)).toEqual([MARK + "::before"]);

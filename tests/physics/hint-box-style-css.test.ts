@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 9.41: the current hint box matches the reference image. jsdom has no layout, so the CSS text is read.
+// The current hint box matches the reference image. jsdom has no layout, so the CSS text is read.
 // Contrast, hand-worked: text #f5f0e8 on #1a1423 is far above 4.5 to 1, and the faint teal rgba(126, 224, 181, 0.07)
 // lifts the background by 7% of the gap to teal, so it stays dark. Heading teal #7ee0b5 on it is also far above 4.5 to 1.
-// Task 10.30 (Requirement 107): the border is 1px dashed rgba(126, 224, 181, 0.4) on the token --hh-hint-border.
+// Requirement 107: the border is 1px dashed rgba(126, 224, 181, 0.4) on the token --hh-hint-border.
 
 const blocks = cssBlocks(readTextFile("../../apps/physics/src/physics.css", import.meta.url));
 

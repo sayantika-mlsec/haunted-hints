@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Requirement 80 / task 9.54: the Trade tab bar on one line at 360px, tabs that look like buttons.
+// Requirement 80: the Trade tab bar on one line at 360px, tabs that look like buttons.
 // CSS-text checks only: jsdom has no layout, so the width maths below is the evidence for one line.
 const text = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const blocks = cssBlocks(text);
@@ -48,7 +48,7 @@ describe("Trade tab bar at 360px (Requirement 80)", () => {
 
 describe("Trade tabs look like buttons (Requirement 80)", () => {
   it("gives the unselected tab no border, a transparent background and a text colour from a --hh token", () => {
-    // Changed under Requirement 134.2 (task 11.1): the tab is no longer outlined or filled.
+    // Changed under Requirement 134.2: the tab is no longer outlined or filled.
     const base = decls(".trade-tab", false);
     expect(get(base, "border")).toBe("0");
     expect(get(base, "background")).toBe("transparent");

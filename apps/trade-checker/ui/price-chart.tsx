@@ -25,7 +25,7 @@ export interface PriceChartProps {
   readonly t: (key: string) => string;
 }
 
-// Drawing numbers of the viewBox "0 0 360 238" (Requirement 138, changed in task 11.17: room above the target line and
+// Drawing numbers of the viewBox "0 0 360 238" (Requirement 138: room above the target line and
 // under the stop line for the two-line labels). The bar and the label column.
 const VIEW_BOX = `0 0 360 ${String(VIEW_HEIGHT)}`;
 const BAR_X = 60;

@@ -20,7 +20,7 @@ import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 const css = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const blocks = cssBlocks(css);
 
-// Group 11 (task 11.6): the card is its own element, no longer the first list item.
+// The card is its own element, no longer the first list item.
 const CARD = ".trade-verdict-card";
 const MARK = CARD + " > .trade-tombstone-mark";
 const TEXT = CARD + " > .trade-verdict-text";
@@ -101,7 +101,7 @@ describe("Check tombstone beside the headline (Requirement 131)", () => {
     expect(mark.get("width")).toBe("4rem");
     expect(mark.get("height")).toBe("4.75rem");
     expect(mark.get("position")).toBe("static");
-    // Changed in task 11.17: the list is a centred wrapping flex row (was a grid), and the Card is the size container.
+    // The list is a centred wrapping flex row (was a grid), and the Card is the size container.
     expect(rule(".trade-tombstones", null).get("display")).toBe("flex");
     expect(rule(".hh-shell__card", null).get("container-type")).toBe("inline-size");
     // The Card box counts padding and border inside its width.

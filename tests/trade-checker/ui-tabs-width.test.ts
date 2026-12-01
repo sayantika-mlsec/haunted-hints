@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Requirement 82 / task 9.56: the Trade tab bar is only as wide as its tabs.
+// Requirement 82: the Trade tab bar is only as wide as its tabs.
 const text = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
 const shell = readTextFile("../../skeleton/shell.css", import.meta.url);
 const blocks = cssBlocks(text);

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
-// Repair under task 10.8: the Card is the only panel, and an empty Stage draws no panel.
+// The Card is the only panel, and an empty Stage draws no panel.
 // Read from the CSS text. Hand-worked: padding 0 and border 0 leave no box, so 1.5rem (Card padding) is the only inset.
 const shell = cssBlocks(readTextFile("../skeleton/shell.css", import.meta.url));
 const trade = cssBlocks(readTextFile("../apps/trade-checker/ui/trade-checker.css", import.meta.url));

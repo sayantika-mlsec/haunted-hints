@@ -7,7 +7,7 @@ import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
 import { readTextFile } from "../helpers/css";
 
-// Task 11.14, Requirement 143 (criteria 3, 4, 5) and 141.1, 141.9: heading order, DOM order, aria-hidden,
+// Requirement 143 (criteria 3, 4, 5) and 141.1, 141.9: heading order, DOM order, aria-hidden,
 // the chart name and list, and tabindex, in English and in Bengali. Stones are found as
 // `.trade-verdict-card.trade-tombstone` followed by `ul.trade-tombstones > li`, never by a bare `.trade-tombstone`.
 afterEach(cleanup);

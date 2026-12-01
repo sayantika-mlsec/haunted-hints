@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-// Task 11.14, Requirement 144: the keys that group 11 added to the Trade checker catalogues.
+// Requirement 144: the keys added to the Trade checker catalogues.
 // Each new English entry is a plain string. Each new Bengali entry is a needs-review entry with the same
 // {name} placeholders, written in Western digits, and no `ui.` key was added.
 const NEW_KEYS: readonly string[] = [
@@ -38,7 +38,7 @@ function placeholders(text: string): string[] {
   return Array.from(new Set(text.match(/\{[^{}]+\}/g) ?? [])).sort();
 }
 
-describe("Group 11 catalogue keys (Requirement 144)", () => {
+describe("Trade checker layout catalogue keys (Requirement 144)", () => {
   it("has every new key in en.json as a plain string", () => {
     for (const key of NEW_KEYS) {
       expect(typeof en[key], key).toBe("string");

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createSoundModule, GAIN_CEILING, type AudioContextLike } from "skeleton/tones";
 
-// Task 12.1 (Requirement 146): the wavering voices, the opening, the drone, and mute and hidden.
+// Requirement 146: the wavering voices, the opening, the drone, and mute and hidden.
 // A fake audio context records what the module asks for. currentTime is 0, so a time is a length.
 interface FakeParam {
   value: number;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createSoundModule, type AudioContextLike } from "skeleton/tones";
 
-// Task 12.2 (Requirement 146): the hold. A voice with a hold keeps its peak until `hold` seconds after it
+// Requirement 146: the hold. A voice with a hold keeps its peak until `hold` seconds after it
 // starts, and then fades. A fake audio context records every call on each level. currentTime is 0.
 type Call = ["set" | "linear" | "expo", number, number];
 interface FakeParam {

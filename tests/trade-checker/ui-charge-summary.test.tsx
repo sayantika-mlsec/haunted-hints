@@ -12,7 +12,7 @@ import { createFormatter } from "../../apps/trade-checker/ui/display";
 import { TradeApp } from "../../apps/trade-checker/ui/trade-app";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 11.17, change 1: the charge summary at the bottom of the Checks panel.
+// The charge summary at the bottom of the Checks panel.
 afterEach(() => {
   cleanup();
 });

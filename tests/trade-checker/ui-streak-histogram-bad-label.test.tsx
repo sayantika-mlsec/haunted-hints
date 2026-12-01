@@ -18,7 +18,7 @@ function draw(list: readonly number[], hidden: readonly string[] = [], t = en): 
 const label = (): Element | null => document.querySelector("svg text.trade-histogram-bad-label");
 const attr = (selector: string, name: string): string | null => document.querySelector(selector)?.getAttribute(name) ?? null;
 
-// Task 13.3, Requirement 156. Six runs with longest streaks 2, 2, 3, 3, 3, 5.
+// Requirement 156. Six runs with longest streaks 2, 2, 3, 3, 3, 5.
 // Bad-luck streak = 95th percentile, nearest rank ceil(95 x 6 / 100) = ceil(5.7) = 6, the 6th sorted value, 5.
 // Four bars (lengths 2 to 5, one each). Slot = (320 - 2 x 16) / 4 = 72, bar width = min(72 x 0.7 = 50.4, 40) = 40.
 // First bar at or above 5 is the 4th, centred at 16 + 3 x 72 + 36 = 268. 268 is more than 3/4 of 320 = 240, so the anchor

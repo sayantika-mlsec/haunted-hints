@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 10.26 (Requirement 103.1 to 103.4, 103.6, 103.7): the candle artwork and the counter line.
+// Requirements 103.1 to 103.4, 103.6 and 103.7: the candle artwork and the counter line.
 // jsdom has no layout, so the CSS text is read.
 //
 // Hand-worked, candle size values that remain (theme.css, 5:9 shape, 0.125rem step in width):

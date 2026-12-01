@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// Task 12.1 (Requirement 146): startAmbience in jsdom. The module is loaded fresh for each test, so its
+// Requirement 146: startAmbience in jsdom. The module is loaded fresh for each test, so its
 // shared state starts clean, and a fake AudioContext is put on globalThis so the sounds can be counted.
 interface Counts {
   oscs: number;

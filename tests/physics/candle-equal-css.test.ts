@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 10.27 (Requirement 103.5, overrides 18.2 and 40.4 for the Physics Practise Card only).
+// Requirement 103.5 (overrides 18.2 and 40.4 for the Physics Practise Card only).
 // jsdom has no layout, so the CSS text is read.
 //
 // Hand-worked: 1.375rem x 2.75rem is 22px x 44px at 16px per rem (1.375 x 16 = 22; 2.75 x 16 = 44),

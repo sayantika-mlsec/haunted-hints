@@ -11,7 +11,7 @@ function decls(selector: string): Map<string, string> {
   return new Map(declarationsOf(block!.body));
 }
 
-// Changed in task 11.17: the "lone last tombstone" tests (container rules at 30rem and 48rem that centred a lone last
+// The "lone last tombstone" tests (container rules at 30rem and 48rem that centred a lone last
 // stone in a grid) are removed, because the grid and those rules are gone. The stones are a centred wrapping flex row
 // now, so the last stone of a row is centred with its row. The new checks are in ui-warning-stones-css.test.ts.
 describe("Trade verdict card: no first-child card rules (Requirement 141.4)", () => {
@@ -21,7 +21,7 @@ describe("Trade verdict card: no first-child card rules (Requirement 141.4)", ()
 });
 
 describe("Trade verdict card: values (Requirement 110.1, 110.3, 110.6)", () => {
-  // Group 11 (task 11.6): the card is its own element, no longer the first list item.
+  // The card is its own element, no longer the first list item.
   const card = ".trade-verdict-card";
 
   it("the card is a full-width card with a gradient, without span, order or min-height", () => {
@@ -31,7 +31,7 @@ describe("Trade verdict card: values (Requirement 110.1, 110.3, 110.6)", () => {
     expect(d.get("justify-self")).toBe("stretch");
     expect(d.get("border-radius")).toBe("1.25rem");
     expect(d.get("padding")).toBe("1.5rem");
-    // Before: "1px solid #6b3a14". The thin-border token is 1px (Requirement 136.2, task 11.6).
+    // Before: "1px solid #6b3a14". The thin-border token is 1px (Requirement 136.2).
     expect(d.get("border")).toBe("var(--hh-border-thin) solid #6b3a14");
     expect(d.get("gap")).toBe("1.25rem");
     // Before: "#2b1a10" flat. Requirement 136.2 sets the gradient.

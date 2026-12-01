@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
 
-// Task 10.25 (Requirement 102): the spider data image lives in the `.hh-physics-spider` rule of skeleton/shell.css.
+// Requirement 102: the spider data image lives in the `.hh-physics-spider` rule of skeleton/shell.css.
 const css = readTextFile("../skeleton/shell.css", import.meta.url);
 const rule = cssBlocks(css).find((b) => b.selector === ".hh-physics-spider" && b.media === null);
 const value = (property: string): string | undefined =>

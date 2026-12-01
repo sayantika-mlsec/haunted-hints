@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
 
-// Task 9.39: the Header title wraps and the Card boxes stay inside the panel. jsdom has no layout, so the CSS text is read.
+// The Header title wraps and the Card boxes stay inside the panel. jsdom has no layout, so the CSS text is read.
 //
 // Hand-worked, title at 360px: the row is 360 - 2 x 16 = 328px wide. A Bengali title of 30 characters at about 12px each is 360px,
 // wider than the row. white-space: normal breaks it at spaces and overflow-wrap: anywhere breaks a long word, so no line is cut.
@@ -49,7 +49,7 @@ describe("Header fit (shell.css)", () => {
   });
 });
 
-// Task 9.11 (Requirement 50): at 1440px the nav keeps its content width and does not wrap, and the brand cell shrinks.
+// Requirement 50: at 1440px the nav keeps its content width and does not wrap, and the brand cell shrinks.
 // Hand-worked: the nav is flex 1 1 auto with min-width: auto, so it cannot shrink below its content (four buttons on one line);
 // the brand is flex 0 1 auto with min-width 0, so the row's shortfall comes out of the brand.
 describe("Nav stays on one line from 90rem (shell.css)", () => {

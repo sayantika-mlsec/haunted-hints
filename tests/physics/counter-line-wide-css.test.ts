@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 
-// Task 10.62 (Requirement 130): at wide width the counter and step position sit at the left, and the tries text and
+// Requirement 130: at wide width the counter and step position sit at the left, and the tries text and
 // candles at the right, of one line. jsdom has no layout, so the CSS text is read and the arithmetic is checked here.
 //
 // Hand-worked, Card content width (the container query tests the content box of .hh-shell__card):

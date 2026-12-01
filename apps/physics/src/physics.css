@@ -445,7 +445,7 @@
   border: var(--hh-border-thin) solid currentColor;
   border-radius: 50%;
 }
-/* Mute button (task 7.2): looks like an unselected language button. Same values as the language buttons in
+/* Mute button: looks like an unselected language button. Same values as the language buttons in
    shell.css: padding 0 1rem, radius 0.625rem, 1px control border, transparent background, control text token,
    weight 500, size 0.875rem. 2.75rem is 44px at a 16px rem, so the tap target is 44px by 44px at least.
    Two classes beat the one-class .hh-button--secondary rule of ui.css. The label may wrap and has no fixed size. */

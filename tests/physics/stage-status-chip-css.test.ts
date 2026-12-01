@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { cssBlocks, contrastRatio, declarationsOf, readTextFile } from "../helpers/css";
-// Task 10.21, Requirement 99: the Stage status chip, read from the CSS text.
+// Requirement 99: the Stage status chip, read from the CSS text.
 //
 // Hand-worked contrast (WCAG: linear = ((c/255 + 0.055) / 1.055) ^ 2.4, L = 0.2126 R + 0.7152 G + 0.0722 B):
 //   Chip text #ece6f5 (236, 230, 245): linear 0.8389, 0.7913, 0.9131

@@ -9,7 +9,7 @@ import { fillTemplate } from "../../apps/trade-checker/src/learn/templates";
 import { WARNING_IDS, type WarningId } from "../../apps/trade-checker/src/trade-types";
 import type { WarningResult } from "../../apps/trade-checker/src/warnings";
 
-// Task 11.6, Requirement 136: the Verdict_Card, read from the markup.
+// Requirement 136: the Verdict_Card, read from the markup.
 afterEach(() => {
   cleanup();
 });
