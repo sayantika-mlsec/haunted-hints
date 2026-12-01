@@ -73,7 +73,7 @@ describe("hint ghost", () => {
         expect(hint.firstChild).toBe(ghost);
       });
 
-      test("hint paragraph text is label, hint text and level text", () => {
+      test("hint paragraph text is level text, label, then hint text", () => {
         const { hint, engine, catalogues } = setup();
         const state = engine.getState();
         expect(state.hintLevel).toBe(wrong);
@@ -81,9 +81,9 @@ describe("hint ghost", () => {
         if (hintKey === null || hintKey === undefined) throw new Error("no hint key");
         const label = text(catalogues.en["ui.feedback.hint-label"]);
         const levelLabel = text(catalogues.en["ui.feedback.hint-level-label"]);
-        // Hand-worked: "<label> <hint text> <level label> <N>" with N = the wrong count.
+        // Hand-worked: "<level label> <N> <label> <hint text>" with N = the wrong count.
         expect(hint.textContent).toBe(
-          `${label} ${text(catalogues.en[hintKey])} ${levelLabel} ${wrong}`,
+          `${levelLabel} ${wrong} ${label} ${text(catalogues.en[hintKey])}`,
         );
       });
     });

@@ -456,10 +456,12 @@ describe("FeedbackPanel", () => {
     for (const n of [1, 2, 3]) {
       sendWrong(f);
       const hint = screen.getByText(text(f.catalogues, `fx.s1.hint${n}`));
-      expect(hint.previousElementSibling?.textContent).toBe(text(f.catalogues, "ui.feedback.hint-label"));
-      expect(hint.nextElementSibling?.textContent).toBe(
+      const label = hint.previousElementSibling;
+      expect(label?.textContent).toBe(text(f.catalogues, "ui.feedback.hint-label"));
+      expect(label?.previousElementSibling?.textContent).toBe(
         `${text(f.catalogues, "ui.feedback.hint-level-label")} ${n}`,
       );
+      expect(hint.nextElementSibling).toBeNull();
       if (n > 1) {
         // Hints 1..n are all shown, in order.
         const shown = [1, 2, 3].slice(0, n).map((k) => screen.getByText(text(f.catalogues, `fx.s1.hint${k}`)));

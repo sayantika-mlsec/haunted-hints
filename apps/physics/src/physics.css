@@ -308,7 +308,7 @@
   order: 3;
 }
 /* Each earlier hint is a small quiet box below the current hint: muted text, a 1px panel border and the box
-   radius. It is one wrapping row: the small lantern first, then the label, the hint text and the level. The
+   radius. It is one wrapping row: the small lantern, the bold level beside it, then the hint text on its own line below. The
    text takes the spare room and may wrap, and long words break, so nothing is hidden or clipped. */
 .hh-physics-practise .hh-feedback__earlier-hint {
   display: flex;
@@ -325,7 +325,7 @@
   overflow-wrap: anywhere;
 }
 .hh-physics-practise .hh-feedback__earlier-hint .hh-feedback__earlier-text {
-  flex: 1 1 auto;
+  flex: 1 1 100%;
   min-width: 0;
 }
 /* The hint paragraph is a two-column grid: the lantern, then the heading over the hint text.
@@ -381,6 +381,8 @@
 }
 .hh-physics-practise .hh-feedback__message {
   order: 4;
+  border-inline-start: calc(var(--hh-border-width) * 4) solid var(--hh-color-primary);
+  padding-inline-start: calc(var(--hh-space-unit) * 1.5);
 }
 /* Misconception box (Requirement 106): wrong box colours, 1px border, gap 0.375rem, padding 1rem 1.125rem.
    Radius 0.875rem comes from --hh-radius-box in the radius group rule. The box exists only when a

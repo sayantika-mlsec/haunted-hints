@@ -178,8 +178,41 @@
   padding-left: var(--hh-space-unit);
   border-left: calc(var(--hh-border-width) * 2) solid var(--hh-color-border);
 }
+/* The Note box: a thick orange bar on the start side, the label "Note" on its own line with a round "!" mark made in
+   CSS, then the message in normal weight and text colour. The bar is solid, so the box differs from the dashed hint and
+   Common mistake boxes by line style and by the mark, not by colour alone. It is plain text, not a button. */
 .hh-feedback__message {
+  font-weight: normal;
+  border-left: 0;
+  border-inline-start: calc(var(--hh-border-width) * 4) solid var(--hh-color-primary);
+  padding-left: 0;
+  padding-inline-start: calc(var(--hh-space-unit) * 1.5);
+}
+.hh-feedback__message .hh-feedback__label {
+  display: block;
+  margin: 0;
+  color: var(--hh-color-primary);
+  font-size: 1.125rem;
   font-weight: bold;
+}
+.hh-feedback__message .hh-feedback__label::before {
+  content: "!";
+  content: "!" / "";
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-inline-end: var(--hh-space-unit);
+  border: var(--hh-border-width) solid var(--hh-color-primary);
+  border-radius: 50%;
+  font-size: 0.75em;
+  line-height: 1;
+  text-align: center;
+}
+.hh-feedback__message .hh-feedback__text {
+  display: block;
+  color: var(--hh-color-text);
+  font-weight: normal;
 }
 .hh-feedback__hint {
   font-style: italic;
@@ -196,6 +229,22 @@
 }
 .hh-feedback__level {
   color: var(--hh-color-muted-text);
+}
+/* In a hint box the level opens the box in bold, beside the lantern, and the hint text starts on the line below.
+   The word "Hint" is hidden there because "Hint level n" already says it. It stays in the markup. */
+.hh-feedback__hint .hh-feedback__level,
+.hh-feedback__earlier-hint .hh-feedback__earlier-level {
+  display: inline;
+  color: var(--hh-color-text);
+  font-weight: bold;
+}
+.hh-feedback__hint .hh-feedback__text,
+.hh-feedback__earlier-hint .hh-feedback__earlier-text {
+  display: block;
+}
+.hh-feedback__hint .hh-feedback__label,
+.hh-feedback__earlier-hint .hh-feedback__earlier-label {
+  display: none;
 }
 .hh-feedback__name {
   font-weight: bold;

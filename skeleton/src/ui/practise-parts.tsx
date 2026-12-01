@@ -64,9 +64,9 @@ export function FeedbackPanel({
           {earlierKeys.map((key, i) => (
             <p key={key} className="hh-feedback__earlier-hint">
               <HintGhost hintLevel={i + 1} />
+              <span className="hh-feedback__earlier-level">{`${levelLabel} ${displayNumber(i + 1, 0)}`}</span>{" "}
               <span className="hh-feedback__earlier-label">{t("ui.feedback.hint-label")}</span>{" "}
-              <span className="hh-feedback__earlier-text">{t(key)}</span>{" "}
-              <span className="hh-feedback__earlier-level">{`${levelLabel} ${displayNumber(i + 1, 0)}`}</span>
+              <span className="hh-feedback__earlier-text">{t(key)}</span>
             </p>
           ))}
         </div>
@@ -75,9 +75,9 @@ export function FeedbackPanel({
         <p className="hh-feedback__part hh-feedback__hint">
           <HintGhost hintLevel={hintLevel} />
           {hintHeading ? <span className="hh-feedback__heading">{hintHeading}</span> : null}
+          <span className="hh-feedback__level">{`${levelLabel} ${displayNumber(hintLevel, 0)}`}</span>{" "}
           <span className="hh-feedback__label">{t("ui.feedback.hint-label")}</span>{" "}
-          <span className="hh-feedback__text">{t(feedback.hintKey)}</span>{" "}
-          <span className="hh-feedback__level">{`${levelLabel} ${displayNumber(hintLevel, 0)}`}</span>
+          <span className="hh-feedback__text">{t(feedback.hintKey)}</span>
         </p>
       ) : null}
       {feedback?.misconception ? (

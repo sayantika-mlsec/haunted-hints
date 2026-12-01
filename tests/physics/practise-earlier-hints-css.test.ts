@@ -5,8 +5,8 @@ import { cssBlocks, declarationsOf, readTextFile } from "../helpers/css";
 //
 // Hand-worked: padding is calc(var(--hh-space-unit) / 2) var(--hh-space-unit) = 0.25rem 0.5rem = 4px 8px at a 16px root.
 // Text size 0.875rem = 14px. Border 1px (--hh-border-thin). Radius 0.875rem = 14px (--hh-radius-box).
-// The row is flex with wrap: the lantern is the first child (HintGhost), then label, text and level, so on a narrow Card
-// the text wraps under the lantern instead of being cut off.
+// The row is flex with wrap: the lantern is the first child (HintGhost), then level, label and text. The text takes
+// 100% of the row, so it starts on the line below the lantern and level, and on a narrow Card it wraps instead of being cut off.
 const css = readTextFile("../../apps/physics/src/physics.css", import.meta.url);
 const blocks = cssBlocks(css);
 const parts = readTextFile("../../skeleton/src/ui/practise-parts.tsx", import.meta.url);
@@ -32,7 +32,7 @@ describe("earlier hints (Requirement 168)", () => {
     expect(box.get("display")).toBe("flex");
     expect(box.get("flex-wrap")).toBe("wrap");
     expect(box.get("overflow-wrap")).toBe("anywhere");
-    expect(declarations(".hh-physics-practise .hh-feedback__earlier-hint .hh-feedback__earlier-text").get("flex")).toBe("1 1 auto");
+    expect(declarations(".hh-physics-practise .hh-feedback__earlier-hint .hh-feedback__earlier-text").get("flex")).toBe("1 1 100%");
   });
   test("nothing is hidden, clipped or clamped, and there is no order, transition or -reverse", () => {
     for (const b of blocks.filter((x) => x.selector.includes("hh-feedback__earlier"))) {
@@ -51,15 +51,15 @@ describe("earlier hints (Requirement 168)", () => {
     expect(declarations(".hh-physics-practise .hh-feedback__earlier").get("order")).toBe("3");
     expect(declarations(".hh-physics-practise .hh-feedback__hint").get("order")).toBe("2");
   });
-  test("the markup order and class names are unchanged: lantern, label, text, level", () => {
+  test("the class names are unchanged and the order is lantern, level, label, text", () => {
     const row = parts.slice(parts.indexOf('className="hh-feedback__earlier-hint"'));
     const lantern = row.indexOf("<HintGhost");
     const label = row.indexOf("hh-feedback__earlier-label");
     const text = row.indexOf("hh-feedback__earlier-text");
     const level = row.indexOf("hh-feedback__earlier-level");
     expect(lantern).toBeGreaterThan(-1);
-    expect(label).toBeGreaterThan(lantern);
+    expect(level).toBeGreaterThan(lantern);
+    expect(label).toBeGreaterThan(level);
     expect(text).toBeGreaterThan(label);
-    expect(level).toBeGreaterThan(text);
   });
 });
