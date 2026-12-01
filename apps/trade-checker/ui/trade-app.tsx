@@ -319,6 +319,7 @@ export function TradeApp({ applyTitle }: TradeAppProps): ReactNode {
                 onLeave={() => {
                   restart(false);
                 }}
+                fmt={fmt}
                 t={t}
               />
             </div>

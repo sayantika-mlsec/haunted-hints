@@ -49,12 +49,12 @@ export function VerdictCard({ warnings, fmt, stopTooTight = false, tabOff = fals
     <div className={classes.join(" ")} role="status">
       {main !== undefined ? <span className="trade-tombstone-mark" aria-hidden="true" /> : null}
       <div className="trade-verdict-text">
-        <p className="trade-verdict">
-          {fillTemplate(t("trade.verdict.line"), {
-            fired: String(fired.length),
-            passed: String(shownCount - fired.length),
-          })}
-        </p>
+        <div className="trade-verdict">
+          <p className="trade-verdict-line">{fillTemplate(t("trade.verdict.fired"), { fired: String(fired.length) })}</p>{" "}
+          <p className="trade-verdict-line">
+            {fillTemplate(t("trade.verdict.passed"), { passed: String(shownCount - fired.length) })}
+          </p>
+        </div>
         {main !== undefined ? (
           <>
             <p className="trade-verdict-headline">

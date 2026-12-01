@@ -56,15 +56,15 @@ describe("LEARN_STATIC_KEYS", () => {
   it("holds the expected number of keys", () => {
     // Hand count:
     //   single keys: start, leave, hidden, unavailable, predict, observe, explain = 7
-    //   givens: 5
+    //   givens: 5 base + 5 per-step = 10
     //   per-step prompt, hint1, hint2: 4 steps x 3 = 12
     //   misconception names: 8
     //   templates: 4 hint3 + 4 solution + 8 reason = 16
-    //   total: 7 + 5 + 12 + 8 + 16 = 48
+    //   total: 7 + 10 + 12 + 8 + 16 = 53
     const keys = LEARN_STATIC_KEYS;
     expect(keys.filter((k) => k.startsWith("trade.learn.template.")).length).toBe(16);
-    expect(keys.filter((k) => k.startsWith("trade.learn.given.")).length).toBe(5);
-    expect(keys.length).toBe(48);
+    expect(keys.filter((k) => k.startsWith("trade.learn.given.")).length).toBe(10);
+    expect(keys.length).toBe(53);
     expect(keys).toContain("trade.learn.template.break-even.misc.costed-on-buy-price.reason");
     expect(keys).toContain("trade.learn.shares.hint2");
   });

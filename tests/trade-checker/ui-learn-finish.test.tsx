@@ -124,7 +124,8 @@ describe("Learn finish: Finish_Box instead of a new Start", () => {
       steps.forEach((step, i) => {
         expect(content).toContain(prompts[i]);
         expect(content).toContain(step.answerText);
-        if (step.unit !== null) expect(content).toContain(step.unit);
+        // A money answer shows its currency symbol right before the number, for example "\u20b948.00".
+        if (step.unit !== null) expect(content).toContain(step.unit + step.answerText);
       });
       expect(box?.querySelectorAll("button")).toHaveLength(1);
       expect(buttonsWith(PRACTISE_AGAIN[language])).toHaveLength(1);

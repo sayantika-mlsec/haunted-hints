@@ -64,7 +64,7 @@
     "review": "needs-review"
   },
   "trade.scope-note": {
-    "text": "এই টুল শুধু একটি ট্রেডের অঙ্ক যাচাই করে। এটি কোনো ট্রেড করার পরামর্শ বা বিনিয়োগের পরামর্শ দেয় না। এখানে আছে মার্কিন স্টক ও ETF, এবং ডেলিভারির জন্য কেনা ভারতীয় স্টক ও ETF। ফিউচার ও অপশন নেই। হিসাবে ধরা হয়েছে আইনি ফি ও এখানে তালিকাভুক্ত ব্রোকারের চার্জ। স্প্রেড, স্লিপেজ, মুনাফার উপর কর এবং মুদ্রা রূপান্তরের খরচ ধরা হয়নি।",
+    "text": "এই টুল শুধু একটি ট্রেডের অঙ্ক যাচাই করে। এটি কোনো ট্রেড করার পরামর্শ বা বিনিয়োগের পরামর্শ দেয় না। এখানে আছে মার্কিন স্টক ও ETF, এবং ডেলিভারির জন্য কেনা ভারতীয় স্টক ও ETF। ফিউচার ও অপশন নেই। হিসাবে ধরা হয়েছে আইনি ফি ও এখানে তালিকাভুক্ত ব্রোকারের চার্জ। স্প্রেড, স্লিপেজ, লাভের উপর কর এবং মুদ্রা রূপান্তরের খরচ ধরা হয়নি।",
     "review": "needs-review"
   },
   "trade.assumption.india-etf-delivery.buy.stamp-duty": {
@@ -412,15 +412,15 @@
     "review": "needs-review"
   },
   "trade.output.price-risk": {
-    "text": "দামের ঝুঁকি (1R)",
+    "text": "খরচের আগে স্টপে ক্ষতি (1R)",
     "review": "needs-review"
   },
   "trade.output.gross-target-profit": {
-    "text": "টার্গেটে মুনাফা, খরচের আগে",
+    "text": "টার্গেটে লাভ, খরচের আগে",
     "review": "needs-review"
   },
   "trade.output.net-target-profit": {
-    "text": "টার্গেটে মুনাফা, খরচের পরে",
+    "text": "টার্গেটে লাভ, খরচের পরে",
     "review": "needs-review"
   },
   "trade.output.net-stop-loss": {
@@ -464,7 +464,7 @@
     "review": "needs-review"
   },
   "trade.note.one-r": {
-    "text": "1R হলো শুধু দামের ঝুঁকি: শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)। 1R-এর মধ্যে খরচ ধরা হয় না।",
+    "text": "1R হলো খরচের আগে স্টপে ক্ষতি: শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)। 1R-এর মধ্যে খরচ ধরা হয় না।",
     "review": "needs-review"
   },
   "trade.note.two-exits": {
@@ -496,7 +496,7 @@
     "review": "needs-review"
   },
   "trade.break-even-win-rate.unreachable": {
-    "text": "খরচের পরে টার্গেটে মুনাফা শূন্য বা তার কম, তাই কোনো জেতার হারেই ব্রেক-ইভেন হয় না।",
+    "text": "খরচের পরে টার্গেটে লাভ শূন্য বা তার কম, তাই কোনো জেতার হারেই ব্রেক-ইভেন হয় না।",
     "review": "needs-review"
   },
   "trade.break-even-win-rate.assumption": {
@@ -508,7 +508,7 @@
     "review": "needs-review"
   },
   "trade.warning.cost-of-target-profit": {
-    "text": "টার্গেটে খরচের আগের মুনাফার {observed}% খরচে চলে যায়। সতর্কতার সীমা: {threshold}%।",
+    "text": "টার্গেটে খরচের আগের লাভের {observed}% খরচে চলে যায়। সতর্কতার সীমা: {threshold}%।",
     "review": "needs-review"
   },
   "trade.warning.reward-multiple": {
@@ -520,7 +520,7 @@
     "review": "needs-review"
   },
   "trade.warning.cost-of-risk": {
-    "text": "স্টপে বিক্রি করলে খরচ দামের ঝুঁকির (1R) {observed}%। সতর্কতার সীমা: {threshold}%।",
+    "text": "স্টপে বিক্রি করলে যে খরচ হয়, তা 1R-এর {observed}%। সতর্কতার সীমা: {threshold}%।",
     "review": "needs-review"
   },
   "trade.threshold.risk-of-account": {
@@ -528,7 +528,7 @@
     "review": "needs-review"
   },
   "trade.threshold.cost-of-target-profit": {
-    "text": "খরচ টার্গেটে খরচের আগের মুনাফার এই %-এর বেশি হলে সতর্ক করুন",
+    "text": "খরচ টার্গেটে খরচের আগের লাভের এই %-এর বেশি হলে সতর্ক করুন",
     "review": "needs-review"
   },
   "trade.threshold.reward-multiple": {
@@ -540,15 +540,23 @@
     "review": "needs-review"
   },
   "trade.threshold.cost-of-risk": {
-    "text": "খরচ ঝুঁকির (1R) এই %-এর বেশি হলে সতর্ক করুন",
+    "text": "খরচ 1R-এর এই %-এর বেশি হলে সতর্ক করুন",
     "review": "needs-review"
   },
   "trade.warning.which-exit": {
-    "text": "খরচের সতর্কতা দুটি আলাদা বিক্রির দাম ধরে। মুনাফার সতর্কতা টার্গেটের দাম ধরে, ঝুঁকির সতর্কতা স্টপের দাম ধরে।",
+    "text": "খরচের সতর্কতা দুটি আলাদা বিক্রির দাম ধরে। লাভের সতর্কতা টার্গেটের দাম ধরে, ঝুঁকির সতর্কতা স্টপের দাম ধরে।",
     "review": "needs-review"
   },
   "trade.verdict.line": {
     "text": "সতর্কতা এসেছে: {fired}। পরীক্ষা পাস করেছে: {passed}।",
+    "review": "needs-review"
+  },
+  "trade.verdict.fired": {
+    "text": "সতর্কতা এসেছে: {fired}।",
+    "review": "needs-review"
+  },
+  "trade.verdict.passed": {
+    "text": "পরীক্ষা পাস করেছে: {passed}।",
     "review": "needs-review"
   },
   "trade.verdict.main": {
@@ -560,7 +568,7 @@
     "review": "needs-review"
   },
   "trade.verdict.name.cost-of-target-profit": {
-    "text": "খরচ বনাম টার্গেটের মুনাফা",
+    "text": "খরচ বনাম টার্গেটের লাভ",
     "review": "needs-review"
   },
   "trade.verdict.name.reward-multiple": {
@@ -580,7 +588,7 @@
     "review": "needs-review"
   },
   "trade.tile.shares": {
-    "text": "কেনার শেয়ার",
+    "text": "শেয়ারের সংখ্যা",
     "review": "needs-review"
   },
   "trade.tile.position-value": {
@@ -588,7 +596,7 @@
     "review": "needs-review"
   },
   "trade.tile.risk": {
-    "text": "ঝুঁকি (1R)",
+    "text": "খরচের আগে স্টপে ক্ষতি (1R)",
     "review": "needs-review"
   },
   "trade.tile.before-costs": {
@@ -880,7 +888,7 @@
     "review": "needs-review"
   },
   "trade.learn.predict": {
-    "text": "আপনার ট্রেডটি দেখুন। কিছু হিসাব করার আগে ভাবুন, টার্গেটের মুনাফার কতটা খরচে চলে যাবে। একটি অনুমান করুন, তারপর এগোন।",
+    "text": "আপনার ট্রেডটি দেখুন। কিছু হিসাব করার আগে ভাবুন, টার্গেটের লাভের কতটা খরচে চলে যাবে। একটি অনুমান করুন, তারপর এগোন।",
     "review": "needs-review"
   },
   "trade.learn.observe": {
@@ -909,6 +917,26 @@
   },
   "trade.learn.given.shares": {
     "text": "শেয়ারের সংখ্যা",
+    "review": "needs-review"
+  },
+  "trade.learn.given.cost-at-target": {
+    "text": "টার্গেটে বিক্রি করলে খরচ",
+    "review": "needs-review"
+  },
+  "trade.learn.given.sell-rate": {
+    "text": "বিক্রয়ের হার",
+    "review": "needs-review"
+  },
+  "trade.learn.given.sell-flat-cost": {
+    "text": "বিক্রয়ে নির্দিষ্ট খরচ",
+    "review": "needs-review"
+  },
+  "trade.learn.given.buy-side-cost": {
+    "text": "ক্রয়ের দিকের খরচ",
+    "review": "needs-review"
+  },
+  "trade.learn.given.risk-per-trade": {
+    "text": "প্রতি ট্রেডে ঝুঁকি",
     "review": "needs-review"
   },
   "trade.learn.shares.prompt": {
@@ -948,7 +976,7 @@
     "review": "needs-review"
   },
   "trade.learn.price-risk.prompt": {
-    "text": "এই পজিশনের দামের ঝুঁকি কত?",
+    "text": "এই পজিশনে খরচের আগে স্টপে ক্ষতি (1R) কত?",
     "review": "needs-review"
   },
   "trade.learn.price-risk.hint1": {
@@ -956,7 +984,7 @@
     "review": "needs-review"
   },
   "trade.learn.price-risk.hint2": {
-    "text": "দামের ঝুঁকি = শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)।",
+    "text": "খরচের আগে স্টপে ক্ষতি = শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)।",
     "review": "needs-review"
   },
   "trade.learn.price-risk.misc.one-share-only.name": {
@@ -964,15 +992,15 @@
     "review": "needs-review"
   },
   "trade.learn.price-risk.misc.costs-in-1r.name": {
-    "text": "আপনি দামের ঝুঁকির সঙ্গে খরচ যোগ করেছেন।",
+    "text": "আপনি খরচের আগে স্টপে ক্ষতির (1R) সঙ্গে খরচ যোগ করেছেন।",
     "review": "needs-review"
   },
   "trade.learn.template.price-risk.hint3": {
-    "text": "দামের ঝুঁকি = {shares} × ({buy} − {stop})। আগে এক শেয়ারের ক্ষতি বের করুন, তারপর গুণ করুন।",
+    "text": "খরচের আগে স্টপে ক্ষতি (1R) = {shares} × ({buy} − {stop})। আগে এক শেয়ারের ক্ষতি বের করুন, তারপর গুণ করুন।",
     "review": "needs-review"
   },
   "trade.learn.template.price-risk.solution": {
-    "text": "দামের ঝুঁকি = {shares} × ({buy} − {stop}) = {price-risk}।",
+    "text": "খরচের আগে স্টপে ক্ষতি (1R) = {shares} × ({buy} − {stop}) = {price-risk}।",
     "review": "needs-review"
   },
   "trade.learn.template.price-risk.misc.one-share-only.reason": {
@@ -980,23 +1008,23 @@
     "review": "needs-review"
   },
   "trade.learn.template.price-risk.misc.costs-in-1r.reason": {
-    "text": "আপনি স্টপের খরচ {cost-at-stop} যোগ করেছেন। 1R হলো শুধু দামের ঝুঁকি। খরচ আলাদা করে দেখানো হয়।",
+    "text": "আপনি স্টপের খরচ {cost-at-stop} যোগ করেছেন। 1R হলো শুধু খরচের আগে স্টপে ক্ষতি। খরচ আলাদা করে দেখানো হয়।",
     "review": "needs-review"
   },
   "trade.learn.net-target-profit.prompt": {
-    "text": "খরচের পরে টার্গেটে মুনাফা কত?",
+    "text": "খরচের পরে টার্গেটে লাভ কত?",
     "review": "needs-review"
   },
   "trade.learn.net-target-profit.hint1": {
-    "text": "দামের পরিবর্তন খরচের আগে একটি মুনাফা দেয়। খরচ সেখান থেকে যায়। হাতে কত থাকে?",
+    "text": "দামের পরিবর্তন খরচের আগে একটি লাভ দেয়। খরচ সেখান থেকে যায়। হাতে কত থাকে?",
     "review": "needs-review"
   },
   "trade.learn.net-target-profit.hint2": {
-    "text": "খরচের পরে মুনাফা = শেয়ার × (টার্গেট মূল্য − ক্রয়মূল্য) − টার্গেটে মোট খরচ।",
+    "text": "খরচের পরে লাভ = শেয়ার × (টার্গেট মূল্য − ক্রয়মূল্য) − টার্গেটে মোট খরচ।",
     "review": "needs-review"
   },
   "trade.learn.net-target-profit.misc.forgot-costs.name": {
-    "text": "আপনি খরচের আগের মুনাফা দিয়েছেন।",
+    "text": "আপনি খরচের আগের লাভ দিয়েছেন।",
     "review": "needs-review"
   },
   "trade.learn.net-target-profit.misc.forgot-sell-side.name": {
@@ -1004,15 +1032,15 @@
     "review": "needs-review"
   },
   "trade.learn.template.net-target-profit.hint3": {
-    "text": "খরচের আগে মুনাফা: {shares} × ({target} − {buy})। তারপর টার্গেটে মোট খরচ {cost-at-target} বাদ দিন।",
+    "text": "খরচের আগে লাভ: {shares} × ({target} − {buy})। তারপর টার্গেটে মোট খরচ {cost-at-target} বাদ দিন।",
     "review": "needs-review"
   },
   "trade.learn.template.net-target-profit.solution": {
-    "text": "খরচের পরে মুনাফা = {gross} − {cost-at-target} = {net}।",
+    "text": "খরচের পরে লাভ = {gross} − {cost-at-target} = {net}।",
     "review": "needs-review"
   },
   "trade.learn.template.net-target-profit.misc.forgot-costs.reason": {
-    "text": "এটি খরচের আগের মুনাফা। টার্গেটে মোট খরচ {cost-at-target} এখনও বাদ দিতে হবে।",
+    "text": "এটি খরচের আগের লাভ। টার্গেটে মোট খরচ {cost-at-target} এখনও বাদ দিতে হবে।",
     "review": "needs-review"
   },
   "trade.learn.template.net-target-profit.misc.forgot-sell-side.reason": {
@@ -1020,7 +1048,7 @@
     "review": "needs-review"
   },
   "trade.learn.break-even.prompt": {
-    "text": "কোন বিক্রয়মূল্যে খরচের পরে কোনো মুনাফা বা ক্ষতি হয় না?",
+    "text": "কোন বিক্রয়মূল্যে খরচের পরে কোনো লাভ বা ক্ষতি হয় না?",
     "review": "needs-review"
   },
   "trade.learn.break-even.hint1": {

@@ -26,13 +26,8 @@ export function FinishBox({ steps, onPractiseAgain, t }: FinishBoxProps): ReactN
         {steps.map((step) => (
           <li key={step.id}>
             <span className="trade-finish-prompt">{t(promptKey(step.id))}</span>{" "}
+            {step.unit === null ? null : <span className="trade-finish-unit">{step.unit}</span>}
             <span className="trade-finish-answer">{step.answerText}</span>
-            {step.unit === null ? null : (
-              <>
-                {"\u00a0"}
-                <span className="trade-finish-unit">{step.unit}</span>
-              </>
-            )}
           </li>
         ))}
       </ul>

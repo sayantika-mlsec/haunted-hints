@@ -23,6 +23,10 @@ const MONEY_DECIMALS = 2;
 // Half a cent. A learner who types the two-decimal value of an unrounded answer stays inside it.
 const MONEY_TOLERANCE = 0.005;
 const SHARES_TOLERANCE = 0;
+// The sell rate is stored as a fraction. It is shown as a percent with the same decimals as the run text.
+const RATE_DECIMALS = 6;
+const PERCENT_SCALE = 100;
+const PERCENT_UNIT = "%";
 // The longest answer text the engine takes. It mirrors MAX_LENGTH in skeleton/src/parse.ts, which
 // limits the trimmed text of a typed answer. That constant is not exported, so the value is repeated here.
 const MAX_ANSWER_TEXT_LENGTH = 64;
@@ -39,11 +43,21 @@ export interface PlannedStep {
   readonly answerText: string; // displayNumber(answer, decimals)
 }
 
+// A given that belongs to one step only. The decimals are the ones the formatter takes.
+export interface PlannedGiven {
+  readonly id: string;
+  readonly labelKey: string;
+  readonly value: number;
+  readonly unit: string | null;
+  readonly decimals: number;
+}
 export interface LearnPlan {
   readonly lesson: LessonConfig; // one problem, budget DEMO_BUDGET
   readonly runEntries: Catalogues; // filled run-time entries, en and bn
   readonly steps: readonly PlannedStep[];
   readonly decimalsFor: (id: string) => number;
+  readonly currency: string; // the symbol of the market, shown before money numbers
+  readonly stepGivens: Readonly<Partial<Record<StepId, readonly PlannedGiven[]>>>; // the extra givens of one step
 }
 
 interface Candidate {
@@ -173,6 +187,20 @@ export function buildLearnPlan(analysis: ReadyAnalysis, templates: Catalogues): 
     givens.push({ id: "shares", labelKey: givenKey("shares"), value: shares, unit: null });
   }
 
+  const stepGivens: Partial<Record<StepId, readonly PlannedGiven[]>> = {};
+  if (trade.sharesOverride === null) {
+    stepGivens.shares = [
+      { id: "risk-per-trade", labelKey: givenKey("risk-per-trade"), value: trade.riskPercent, unit: PERCENT_UNIT, decimals: MONEY_DECIMALS },
+    ];
+  }
+  stepGivens["net-target-profit"] = [
+    { id: "cost-at-target", labelKey: givenKey("cost-at-target"), value: position.atTarget.roundTripTotal, unit: currency, decimals: MONEY_DECIMALS },
+  ];
+  stepGivens["break-even"] = [
+    { id: "sell-rate", labelKey: givenKey("sell-rate"), value: position.sellRate * PERCENT_SCALE, unit: PERCENT_UNIT, decimals: RATE_DECIMALS },
+    { id: "sell-flat-cost", labelKey: givenKey("sell-flat-cost"), value: position.sellFlat, unit: currency, decimals: MONEY_DECIMALS },
+    { id: "buy-side-cost", labelKey: givenKey("buy-side-cost"), value: position.atTarget.buySideTotal, unit: currency, decimals: MONEY_DECIMALS },
+  ];
   const lesson: LessonConfig = {
     id: LESSON_ID,
     predict: { keys: [LEARN_PHASE_KEYS.predict] },
@@ -190,5 +218,5 @@ export function buildLearnPlan(analysis: ReadyAnalysis, templates: Catalogues): 
     ],
   };
 
-  return { lesson, runEntries: buildRunEntries(analysis, templates), steps: planned, decimalsFor };
+  return { lesson, runEntries: buildRunEntries(analysis, templates), steps: planned, decimalsFor, currency, stepGivens };
 }

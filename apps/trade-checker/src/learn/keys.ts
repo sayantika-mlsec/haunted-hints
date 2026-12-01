@@ -5,6 +5,8 @@ export const STEP_IDS: readonly StepId[] = ["shares", "price-risk", "net-target-
 
 export const GIVEN_IDS = ["account", "buy-price", "stop", "target", "shares"] as const;
 
+/** The givens that belong to one step only. */
+export const STEP_GIVEN_IDS = ["cost-at-target", "sell-rate", "sell-flat-cost", "buy-side-cost", "risk-per-trade"] as const;
 export const LEARN_START_KEY = "trade.learn.start";
 export const LEARN_LEAVE_KEY = "trade.learn.leave";
 export const LEARN_HIDDEN_KEY = "trade.learn.hidden";
@@ -60,6 +62,7 @@ export const LEARN_STATIC_KEYS: readonly string[] = [
   LEARN_UNAVAILABLE_KEY,
   ...Object.values(LEARN_PHASE_KEYS),
   ...GIVEN_IDS.map(givenKey),
+  ...STEP_GIVEN_IDS.map(givenKey),
   ...STEP_IDS.flatMap((step) => [
     promptKey(step),
     hintKey(step, 1),

@@ -113,6 +113,8 @@ export const WARNING_EXTRA_KEYS: readonly string[] = ["trade.warning.which-exit"
 
 export const VERDICT_KEYS: readonly string[] = [
   "trade.verdict.line",
+  "trade.verdict.fired",
+  "trade.verdict.passed",
   "trade.verdict.main",
   ...WARNING_IDS.map((id) => "trade.verdict.name." + id),
 ];

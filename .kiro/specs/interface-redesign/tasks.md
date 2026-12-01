@@ -1,4 +1,4 @@
-﻿# Implementation Plan: Interface Redesign
+# Implementation Plan: Interface Redesign
 
 ## Overview
 
@@ -1878,7 +1878,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 182.1-182.10_
 
-  - [ ] 17.10 Item E: per-step givens data and catalogue keys
+  - [x] 17.10 Item E: per-step givens data and catalogue keys
     - House rules H1 to H10 apply. Specifics: `apps/trade-checker/src/learn/plan.ts`, `learn/keys.ts` and the catalogues; no engine logic change (givens are data).
     - Answered (was a stop-and-ask): the shared `PractisePanel` option is accepted and is off for Physics; adding the new keys to `LEARN_STATIC_KEYS` is accepted. Still stop and report if the shared `GivenValue` or `StepConfig` type must change.
     - Build per-step givens as data (id, label key, value, unit): step `net-target-profit` gives "Cost if sold at target" from `position.atTarget.roundTripTotal`; step `break-even` gives the sell rate (`position.sellRate`, same decimals as `runValues`, 6), the flat sell cost (`position.sellFlat`) and the buy-side cost (`position.atTarget.buySideTotal`); step `shares` gives "Risk per trade" (Requirement 183.9), the same risk value that hint 3 uses as `{risk-percent}`, shown with the percent sign after the number, and no loss-per-share given (`{loss-per-share}` stays in hint 3 only). Other steps keep their givens. Money decimals follow `decimalsFor`. No rounding in UI code.
@@ -1888,7 +1888,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 183.1-183.9_
 
-  - [ ] 17.11 Item E: presentation option on `PractisePanel` for per-step givens
+  - [x] 17.11 Item E: presentation option on `PractisePanel` for per-step givens
     - House rules H1 to H10 apply. Specifics: shared UI, presentation only, option off for Physics.
     - Answered (was a stop-and-ask): the shared optional `PractisePanel` option for per-step givens, currency-first numbers and a starting unit is accepted, and is off for Physics. Still stop and report if `GivenValue` or `StepConfig` must change.
     - Files: `skeleton/src/ui/practise-panel.tsx` (and `practise-parts.tsx` if the render needs it). Reason: the panel renders the givens, so the per-step display has to happen there. One optional prop (an object, default absent) carries the givens of the current step. With the prop absent the markup is identical to today. Names and comments avoid the banned substrings (H2).
@@ -1897,7 +1897,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 183.4, 178.2_
 
-  - [ ] 17.12 Item E: Learn panel shows the per-step givens
+  - [x] 17.12 Item E: Learn panel shows the per-step givens
     - House rules H1 to H10 apply. Specifics: `apps/trade-checker/ui/learn-panel.tsx` (and `trade-app.tsx` if the plan is passed there).
     - Pass the givens of the current step to the panel option. A given whose text equals the answer text of an unanswered step shows the Hidden_Spot label (H8). Other steps show their givens as today. The shares step shows "Risk per trade" with the percent sign after the number and no loss-per-share given (Requirement 183.9).
     - Existing tests that change: `ui-learn.test.tsx` only where it counts the givens list; before and after reported.
@@ -1905,7 +1905,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 183.1-183.3, 183.6_
 
-  - [ ] 17.13 Item F: presentation option for currency-first numbers and a starting unit
+  - [x] 17.13 Item F: presentation option for currency-first numbers and a starting unit
     - House rules H1 to H10 apply. Specifics: shared UI, presentation only, off for Physics, and the same shared-option question as 17.11 (answered there).
     - Files: `skeleton/src/ui/practise-panel.tsx` and `practise-parts.tsx` (`AnswerForm`). Reason: the panel renders the givens and the unit box. One optional option: the currency symbol shows before a given number (currency values only; the percent sign of the shares-step risk given stays after its number, Requirement 183.9), and the unit box starts on the currency symbol on every step and every try for money answers. On the share-count step (answer unit `null`) the unit box does not show and the submitted unit is `null`. No new `ui.` key. Unit options still come from the problem config.
     - Existing tests that change: none; absent option keeps the markup (number, no-break space, unit).
@@ -1913,7 +1913,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 184.1-184.5_
 
-  - [ ] 17.14 Item F: Learn wiring for money input (Trade only)
+  - [x] 17.14 Item F: Learn wiring for money input (Trade only)
     - House rules H1 to H10 apply. Specifics: `learn-panel.tsx` passes the option; the typed answer reaches the engine unchanged.
     - Pass the option so the money steps (`price-risk`, `net-target-profit`, `break-even`) start on the symbol (₹ or $ by profile) on every try, and the shares step shows no unit box.
     - Existing tests that change: Trade learning tests that look for the unit placeholder, each reported before and after.
@@ -1921,7 +1921,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 184.1-184.7_
 
-  - [ ] 17.15 Item G: the word "profit" in the Trade Bengali text
+  - [x] 17.15 Item G: the word "profit" in the Trade Bengali text
     - House rules H1 to H10 apply. Specifics: `apps/trade-checker/i18n/bn.json` only, editor tool only. English text, keys, `{name}` placeholders and review flags stay.
     - First verify that 17 entries contain "মুনাফা". Then change each (old to new; where an entry is long, the changed sentence is shown and the rest of the entry stays):
       1. `trade.scope-note`: "… স্প্রেড, স্লিপেজ, মুনাফার উপর কর এবং মুদ্রা রূপান্তরের খরচ ধরা হয়নি।" to "… স্প্রেড, স্লিপেজ, লাভের উপর কর এবং মুদ্রা রূপান্তরের খরচ ধরা হয়নি।"
@@ -1947,7 +1947,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 185.1-185.4_
 
-  - [ ] 17.16 Item H: the name of 1R in the Trade Bengali text (and its tile wrap)
+  - [x] 17.16 Item H: the name of 1R in the Trade Bengali text (and its tile wrap)
     - House rules H1 to H10 apply. Specifics: `bn.json` (editor tool only) and one CSS rule in `trade-checker.css`. English text, keys and placeholders stay.
     - First search the whole of `bn.json` for "দামের ঝুঁকি", "ঝুঁকি (1R)" and "ঝুঁকির (1R)" and list any key not named here. Other uses of "ঝুঁকি" (risk limit, risk per trade, "ঝুঁকির সীমা", `trade.field.risk-percent`, `trade.warning.risk-of-account`, `trade.sim.stage.risk-per-trade`, the subtitles) are a different concept and stay. Changes (old to new):
       1. `trade.output.price-risk`: "দামের ঝুঁকি (1R)" to "খরচের আগে স্টপে ক্ষতি (1R)"
@@ -1956,7 +1956,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
       4. `trade.threshold.cost-of-risk` (Requirement 186.1 exact text): "খরচ ঝুঁকির (1R) এই %-এর বেশি হলে সতর্ক করুন" to "খরচ 1R-এর এই %-এর বেশি হলে সতর্ক করুন"
       5. `trade.tile.risk`: "ঝুঁকি (1R)" to "খরচের আগে স্টপে ক্ষতি (1R)"
       6. `trade.learn.price-risk.prompt`: "এই পজিশনের দামের ঝুঁকি কত?" to "এই পজিশনে খরচের আগে স্টপে ক্ষতি (1R) কত?"
-      7. `trade.learn.price-risk.hint2`: "দামের ঝুঁকি = শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)।" to "খরচের আগে স্টপে ক্ষতি (1R) = শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)।"
+      7. `trade.learn.price-risk.hint2`: "দামের ঝুঁকি = শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)।" to "খরচের আগে স্টপে ক্ষতি = শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)।" (no "(1R)": hints 1 and 2 hold no digit)
       8. `trade.learn.price-risk.misc.costs-in-1r.name`: "আপনি দামের ঝুঁকির সঙ্গে খরচ যোগ করেছেন।" to "আপনি খরচের আগে স্টপে ক্ষতির (1R) সঙ্গে খরচ যোগ করেছেন।"
       9. `trade.learn.template.price-risk.hint3`: "দামের ঝুঁকি = {shares} × ({buy} − {stop})। আগে এক শেয়ারের ক্ষতি বের করুন, তারপর গুণ করুন।" to "খরচের আগে স্টপে ক্ষতি (1R) = {shares} × ({buy} − {stop})। আগে এক শেয়ারের ক্ষতি বের করুন, তারপর গুণ করুন।"
       10. `trade.learn.template.price-risk.solution`: "দামের ঝুঁকি = {shares} × ({buy} − {stop}) = {price-risk}।" to "খরচের আগে স্টপে ক্ষতি (1R) = {shares} × ({buy} − {stop}) = {price-risk}।"
@@ -1967,20 +1967,20 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 186.1-186.6_
 
-  - [ ] 17.17 Item I: the share tile name
+  - [x] 17.17 Item I: the share tile name
     - House rules H1 to H10 apply. Specifics: one `bn.json` entry, editor tool only.
     - `trade.tile.shares`: "কেনার শেয়ার" to "শেয়ারের সংখ্যা" (stays a Needs_Review_Entry). English "Shares to buy" stays.
     - Existing tests that change: none expected; any test spelling the old text stops the task.
     - Close: full suite green, typecheck clean.
     - _Requirements: 187.1-187.3_
 
-  - [ ] 17.18 Item J: verdict line catalogue keys
+  - [x] 17.18 Item J: verdict line catalogue keys
     - House rules H1 to H10 apply. Specifics: catalogue only; the old key stays.
     - Add `trade.verdict.fired` ("Warnings fired: {fired}." / "সতর্কতা এসেছে: {fired}।") and `trade.verdict.passed` ("Checks passed: {passed}." / "পরীক্ষা পাস করেছে: {passed}।"). Keep `trade.verdict.line` until no file uses it, and report where it is used.
     - Close: full suite green, typecheck clean.
     - _Requirements: 188.2_
 
-  - [ ] 17.19 Item J: verdict line on two lines
+  - [x] 17.19 Item J: verdict line on two lines
     - House rules H1 to H10 apply. Specifics: `verdict-card.tsx` and `trade-checker.css`.
     - Render two block elements (not one text with a line break) from the two keys, in the eyebrow style (0.8125rem, uppercase, letter-spacing 0.4px, warm colour), no overflow at 360px. Counts stay as the code gives them (`shownWarnings`); while the stop is too tight the passed count stays the count of the three shown checks.
     - Existing tests that change, each reported before and after (text assertion only): `ui-verdict.test.tsx`, `ui-warnings.test.tsx`, `ui-group11-a11y-order.test.tsx`; before one line "Warnings fired: N. Checks passed: M.", after two lines.
@@ -2034,7 +2034,7 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Close: full suite green, typecheck clean.
     - _Requirements: 190.1-190.12_
 
-  - [ ] 17.26 Item M: common-mistake box in Trade Learn
+  - [x] 17.26 Item M: common-mistake box in Trade Learn
     - House rules H1 to H10 apply. Specifics: CSS in `trade-checker.css` only, scoped to `.trade-learn-section`; no markup, no `skeleton`, no Physics rule.
     - Give `.hh-feedback__misconception` in `.trade-learn-section` the Physics values: `--hh-border-thin` border in `--hh-color-wrong-box-border`, background `--hh-color-wrong-box`, `--hh-radius-box`, padding `1rem 1.125rem`, gap 0.375rem, heading in `--hh-color-wrong-box-text` at weight 600, explanation 0.9375rem. No border, background or padding while empty. Wraps at 360px; contrast of Requirement 5.
     - Existing tests that change: none.

@@ -23,6 +23,33 @@ export interface PractisePanelProps {
   hintHeading?: string | null;
   // Optional. Off when absent. The markup is then the same as without this prop.
   assumptionFold?: AssumptionFold;
+  // Optional. Off when absent. The markup is then the same as without this prop.
+  stepGivens?: StepGivens;
+  // Optional. Off when absent. The markup is then the same as without this prop.
+  currencyFirst?: CurrencyFirst;
+}
+
+// With this option on, a given whose unit is `symbol` shows the symbol before its number with no gap,
+// and a step whose answer unit is `symbol` starts its unit box on the symbol on every try.
+// A step whose answer has no unit shows no unit box.
+export interface CurrencyFirst {
+  symbol: string;
+}
+
+// One extra given of a step, already formatted by the App. `hidden` is true when the text is the placeholder.
+export interface StepGivenView {
+  id: string;
+  labelKey: string;
+  text: string;
+  unit: string | null;
+  hidden: boolean;
+}
+
+// The extra givens of each step, by step id. They show after the base givens while that step is current.
+// `hiddenClass` is added to the value span of a given whose text is the placeholder.
+export interface StepGivens {
+  byStep: Readonly<Record<string, readonly StepGivenView[]>>;
+  hiddenClass?: string;
 }
 
 // Folds the assumption texts. `keepKey` is the one text that stays on screen. Every other
@@ -40,6 +67,8 @@ interface ActivePanelProps {
   decimalsFor: DecimalsFor;
   hintHeading?: string | null;
   assumptionFold?: AssumptionFold;
+  stepGivens?: StepGivens;
+  currencyFirst?: CurrencyFirst;
 }
 
 // With the fold on, the top level keeps one heading and one list, so the order of the
@@ -79,7 +108,7 @@ function FoldedAssumptions({ t, keys, fold }: { t: Translate; keys: readonly str
   );
 }
 
-function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionFold }: ActivePanelProps) {
+function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionFold, stepGivens, currencyFirst }: ActivePanelProps) {
   // The step-count check runs here and is never skipped (R9.3).
   const problem = findProblem(lesson, readPractise(binding.state).problemId);
   const s = readPractise(binding.state, problem.steps.length);
@@ -155,8 +184,26 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
         {problem.givens.map((g) => (
           <li key={g.id}>
             <span className="hh-given__label">{t(g.labelKey)}</span>{" "}
+            {currencyFirst !== undefined && g.unit === currencyFirst.symbol ? (
+              <span className="hh-given__unit">{g.unit}</span>
+            ) : null}
             <span className="hh-given__value">{displayNumber(g.value, decimalsFor(g.id))}</span>
-            {g.unit === null ? null : (
+            {g.unit === null || (currencyFirst !== undefined && g.unit === currencyFirst.symbol) ? null : (
+              <>
+                {"\u00a0"}
+                <span className="hh-given__unit">{g.unit}</span>
+              </>
+            )}
+          </li>
+        ))}
+        {(stepGivens?.byStep[step.id] ?? []).map((g) => (
+          <li key={g.id}>
+            <span className="hh-given__label">{t(g.labelKey)}</span>{" "}
+            {currencyFirst !== undefined && !g.hidden && g.unit === currencyFirst.symbol ? (
+              <span className="hh-given__unit">{g.unit}</span>
+            ) : null}
+            <span className={g.hidden ? `hh-given__value ${stepGivens?.hiddenClass ?? ""}`.trim() : "hh-given__value"}>{g.text}</span>
+            {g.unit === null || g.hidden || (currencyFirst !== undefined && g.unit === currencyFirst.symbol) ? null : (
               <>
                 {"\u00a0"}
                 <span className="hh-given__unit">{g.unit}</span>
@@ -175,6 +222,8 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
         units={unitOptions(problem)}
         locked={locked}
         describedBy={messageShown ? messageId : undefined}
+        startUnit={currencyFirst !== undefined && step.answer.unit === currencyFirst.symbol ? currencyFirst.symbol : undefined}
+        noUnitBox={currencyFirst !== undefined && step.answer.unit === null}
         onSubmit={(text, unit) => {
           binding.submit(text, unit);
         }}
@@ -242,6 +291,8 @@ export function PractisePanel({
   decimalsFor,
   hintHeading,
   assumptionFold,
+  stepGivens,
+  currencyFirst,
 }: PractisePanelProps) {
   const binding = useLessonEngine(engine);
   const t = useTranslate(engine, catalogues);
@@ -254,6 +305,8 @@ export function PractisePanel({
       decimalsFor={decimalsFor}
       hintHeading={hintHeading}
       assumptionFold={assumptionFold}
+      stepGivens={stepGivens}
+      currencyFirst={currencyFirst}
     />
   );
 }

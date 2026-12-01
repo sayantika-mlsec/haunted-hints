@@ -137,15 +137,21 @@ export function AnswerForm({
   locked,
   describedBy,
   onSubmit,
+  startUnit,
+  noUnitBox,
 }: {
   t: Translate;
   units: string[];
   locked: boolean;
   describedBy?: string;
   onSubmit: (text: string, unit: string | null) => void;
+  // Optional. The unit the box starts on, on every try. Absent: the box starts empty.
+  startUnit?: string;
+  // Optional. When true the unit box is not shown and the submitted unit is null.
+  noUnitBox?: boolean;
 }) {
   const [text, setText] = useState("");
-  const [unit, setUnit] = useState("");
+  const [unit, setUnit] = useState(startUnit ?? "");
   const inputId = useId();
   const unitId = useId();
   return (
@@ -153,7 +159,8 @@ export function AnswerForm({
       className="hh-form"
       onSubmit={(e) => {
         e.preventDefault();
-        onSubmit(text, unit === "" ? null : unit);
+        onSubmit(text, noUnitBox === true || unit === "" ? null : unit);
+        if (startUnit !== undefined) setUnit(startUnit);
       }}
     >
       <div className="hh-field">
@@ -171,23 +178,25 @@ export function AnswerForm({
           onChange={(e) => setText(e.target.value)}
         />
       </div>
-      <div className="hh-field">
-        <label htmlFor={unitId}>{t("ui.practise.unit-label")}</label>
-        <select
-          id={unitId}
-          className="hh-select"
-          value={unit}
-          disabled={locked}
-          onChange={(e) => setUnit(e.target.value)}
-        >
-          <option value="">{t("ui.practise.unit-placeholder")}</option>
-          {units.map((u) => (
-            <option key={u} value={u}>
-              {u}
-            </option>
-          ))}
-        </select>
-      </div>
+      {noUnitBox === true ? null : (
+        <div className="hh-field">
+          <label htmlFor={unitId}>{t("ui.practise.unit-label")}</label>
+          <select
+            id={unitId}
+            className="hh-select"
+            value={unit}
+            disabled={locked}
+            onChange={(e) => setUnit(e.target.value)}
+          >
+            <option value="">{t("ui.practise.unit-placeholder")}</option>
+            {units.map((u) => (
+              <option key={u} value={u}>
+                {u}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       <Button type="submit" variant="primary" disabled={locked}>
         {t("ui.practise.submit")}
       </Button>

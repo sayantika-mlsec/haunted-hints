@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
 import { Button, CompletedScreen, ExplainScreen, ObserveScreen, PractisePanel, PredictScreen } from "skeleton/react";
+import type { StepGivens } from "skeleton/react";
 import { LEARN_LEAVE_KEY, LEARN_START_KEY, LEARN_UNAVAILABLE_KEY } from "../src/learn/keys";
+import type { PlannedGiven } from "../src/learn/plan";
+import type { Formatter } from "./display";
 import { FinishBox } from "./finish-box";
+import { HIDDEN_CLASS, isHiddenAnswer } from "./hidden-answer";
 import type { Session } from "./session";
 
 export interface LearnPanelProps {
@@ -14,11 +18,28 @@ export interface LearnPanelProps {
   readonly completed: boolean;
   readonly onStart: () => void;
   readonly onLeave: () => void;
+  readonly fmt: Formatter;
   readonly t: (key: string) => string;
 }
 
+/** The extra givens of every step, formatted. A given equal to an unanswered answer shows the hidden label. */
+export function stepGivensOf(
+  stepGivens: Readonly<Record<string, readonly PlannedGiven[] | undefined>>,
+  fmt: Formatter,
+  t: (key: string) => string,
+): StepGivens {
+  const byStep: Record<string, StepGivens["byStep"][string]> = {};
+  for (const [step, list] of Object.entries(stepGivens)) {
+    byStep[step] = (list ?? []).map((g) => {
+      const text = fmt(g.value, g.decimals);
+      return { id: g.id, labelKey: g.labelKey, text, unit: g.unit, hidden: isHiddenAnswer(text, t) };
+    });
+  }
+  return { byStep, hiddenClass: HIDDEN_CLASS };
+}
+
 /** Start or Leave, then the shared phase screens. The screens show only after Start. */
-export function LearnPanel({ session, learning, started, completed, onStart, onLeave, t }: LearnPanelProps): ReactNode {
+export function LearnPanel({ session, learning, started, completed, onStart, onLeave, fmt, t }: LearnPanelProps): ReactNode {
   const { plan, engine, catalogues, lesson } = session;
   return (
     <section className="trade-learn-section" aria-labelledby="trade-learn-title">
@@ -38,7 +59,14 @@ export function LearnPanel({ session, learning, started, completed, onStart, onL
           <PredictScreen engine={engine} catalogues={catalogues} />
           <ObserveScreen engine={engine} catalogues={catalogues} />
           <ExplainScreen engine={engine} catalogues={catalogues} />
-          <PractisePanel engine={engine} catalogues={catalogues} lesson={lesson} decimalsFor={plan.decimalsFor} />
+          <PractisePanel
+            engine={engine}
+            catalogues={catalogues}
+            lesson={lesson}
+            decimalsFor={plan.decimalsFor}
+            stepGivens={stepGivensOf(plan.stepGivens, fmt, t)}
+            currencyFirst={{ symbol: plan.currency }}
+          />
           {completed ? (
             <FinishBox steps={plan.steps} onPractiseAgain={onStart} t={t} />
           ) : (
