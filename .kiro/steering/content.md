@@ -1,5 +1,6 @@
 ---
-inclusion: always
+inclusion: fileMatch
+fileMatchPattern: ["apps/physics/problems/**", "**/i18n/**", "apps/trade-checker/src/learn/**", "problem-ideas/**"]
 ---
 
 # Content
