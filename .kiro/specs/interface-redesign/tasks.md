@@ -2224,6 +2224,61 @@ Changed in group 15: group 15 (task 15, Physics Practise look fixes, Requirement
     - Run the full suite (`npm test`, single run, PowerShell) and the typecheck once. List every existing test changed in group 19 with its assertion before and after, and report the file and test counts against the start of the group (314 files, 3149 tests).
     - _Requirements: 204.2, 204.4_
 
+- [x] 20. Trade checker display fixes: Learn money, streak histogram, checks panel, account chart
+  - Group 20 runs after group 19 and before task 8. Trade checker only. Items A, B, C, D run in that order without a stop between them, then the checkpoint 20.9.
+  - House rules for every group 20 task (K1 to K7). Pass them, in full, to every sub-agent.
+    - K1: No change to logic, the simulation or the maths: not the engine, the hint ladder, the budget rules, fee maths, the Monte Carlo code or any number it produces. No change under `apps/physics` or `apps/trade-checker/fees`. The only file under `skeleton` that may change is the shared practise UI (`skeleton/src/ui/practise-parts.tsx` and `practise-panel.tsx`), and only through an optional prop, so that without the prop the markup is the same and Physics does not change. If an item cannot be done within this, stop and report.
+    - K2: Never edit a Protected_File: `scan.ts`, `app-scan.ts`, `keys.test.ts`, `rate-literals.test.ts`, `rounding-scan.test.ts`, `planning-words.test.ts`, any `tsconfig` file or the Vitest config.
+    - K3: All user text goes through the i18n catalogues. English entries are plain strings. New and changed Bengali entries are `{ text, review: "needs-review" }` with the same `{name}` set as the English entry and Western digits. `apps/trade-checker/i18n/bn.json` is edited with the editor tool only, in UTF-8 with no byte-order mark, never with a scripted or regular-expression rewrite. No hard-coded JSX text, no inline `style`, no inline colour, no rounding call in UI code. Amounts use the existing formatter.
+    - K4: Older tests may change only where an item replaces what they pin. Each change is reported with the assertion before and after. Before editing, read every existing test that reads a changed file, including the generic scans. If any other older test fails, stop and report the test and the assertion; do not change it.
+    - K5: After each task, run the tests of the files that task changed and the typecheck (`npm run typecheck`), and state both results. The full suite runs once, in task 20.9. Commands are PowerShell.
+    - K6: Do not commit, push, check out, reset, clean or stash. Edit files with the editor tool only. No planning or workflow wording in any repository file, comments included, and do not save the text of the request that started this group in any file.
+    - K7: Hidden behaviour stays. Text contrast is at least 4.5 to 1. Nothing overlaps, clips or scrolls sideways at 360px or at a laptop width, in English and in Bengali.
+  - [x] 20.1 Item A: money in the Learn run text
+    - House rules K1 to K7 apply. Specifics: `apps/trade-checker/src/learn/run-entries.ts` and its tests.
+    - In the filled `hint3` and `solution` entries (both languages), every money value shows the profile currency symbol first (₹48.00, $48.00), also inside calculations. A negative value puts the minus before the symbol. Share counts, risk-shares, afford-shares and percentages get no symbol. The misconception reasons are unchanged.
+    - When a filled `hint3` or `solution` line ends in a number followed by "." or "।", remove that final mark. A line that ends in a word keeps its mark.
+    - Existing tests that change: those that pin the plain money text or the final mark in `learn-run-entries.test.ts`, `learn-real-text.test.ts` and `learn-plan.test.ts`.
+    - New test: both profiles' symbols, a negative value, shares and percentages without a symbol, the final mark removed after a number and kept after a word, in English and Bengali.
+    - _Requirements: none added_
+  - [x] 20.2 Item A: money in the step-solved box
+    - House rules K1 to K7 apply. Specifics: the shared `RevealedStepDisplay` and `PractisePanel`, and `apps/trade-checker/ui/trade-checker.css` only if needed.
+    - Use the existing optional `currencyFirst` prop. When set and the answer unit is its symbol, the answer line of the step-solved box (current step and worked steps) shows the symbol first with no gap and no unit after the number. A negative value puts the minus before the symbol. A step with no unit shows no symbol. Without the prop the markup is unchanged.
+    - New test: the symbol first in the current and worked boxes, shares with no symbol, and the same markup as before without the prop (Physics).
+    - _Requirements: none added_
+  - [x] 20.3 Item B: streak histogram keys
+    - House rules K1 to K7 apply. Specifics: catalogue only.
+    - Add the two legend lines and the two summary lines in both languages. "Most common: {label} trades, in {count} runs" / "সবচেয়ে বেশি: {label} ট্রেড, {count}টি রানে". "Red: {streak} or more, in at least 1 run in 20" / "লাল: {streak} বা তার বেশি, প্রতি 20টি রানের অন্তত 1টিতে". "Runs: {runs}" / "রান: {runs}". "From {low} to {high} trades" / "সবচেয়ে কম {low}, সবচেয়ে বেশি {high} ট্রেড". "Every run: {value} trades" / "প্রতিটি রানে: {value} ট্রেড". Report which old keys stop being used.
+    - _Requirements: none added_
+  - [x] 20.4 Item B: streak histogram markup
+    - House rules K1 to K7 apply. Specifics: `streak-histogram.tsx`, `trade-checker.css` and tests.
+    - Remove the two floating text labels from the SVG. Above the chart show two lines, each with a small square in its bar colour (most common bar colour, loss colour). Replace the summary paragraph with two short lines (runs; range, or "Every run" when all runs are equal), still linked by `aria-describedby`. The hidden behaviour stays.
+    - Existing tests that change: those that pin the two SVG labels or the old summary paragraph. Read the generic scans first.
+    - New test: no `text` label in the SVG, two legend lines with swatch colours, two summary lines and the equal-runs case in both languages, `aria-describedby` target.
+    - _Requirements: none added_
+  - [x] 20.5 Item C: checks panel colours and charges box
+    - House rules K1 to K7 apply. Specifics: `checks-list.tsx`, `trade-checker.css` and tests.
+    - A failing check shows its mark, name and "Yours" value in `--hh-chart-loss`; a passing check shows all three in `--hh-color-correct`. A hidden label keeps its style. Put the "Charges (fees and taxes)" heading, table and details link in their own bordered box with the `--hh-color-stage` background and clear space above. Style its heading like the "Checks" title.
+    - New test: colours by state, hidden label unchanged, the box, its border, background and spacing, the heading style.
+    - _Requirements: none added_
+  - [x] 20.6 Item D: account chart keys
+    - House rules K1 to K7 apply. Specifics: catalogue only.
+    - Add "Start {amount}" / "শুরু {amount}", "Typical {amount}" / "সাধারণ {amount}", "Line: the typical run (middle value)" / "রেখা: সাধারণ রান (মাঝের মান)", "Shaded: at least 90 in every 100 runs, at each trade" / "ছায়া: প্রতি ট্রেডে 100টি রানের অন্তত 90টি", "Start: {start}" / "শুরু: {start}", "Typical after {trades} trades: {middle}" / "{trades}টি ট্রেডের পরে সাধারণত: {middle}", "At least 90 in 100 runs: {low} to {high}" / "100টির অন্তত 90টি রানে: {low} থেকে {high}". Report which old keys stop being used.
+    - _Requirements: none added_
+  - [x] 20.7 Item D: account chart labels
+    - House rules K1 to K7 apply. Specifics: `account-chart.tsx`, `account-chart-layout.ts`, `trade-checker.css` and tests.
+    - Label the dashed line "Start {amount}" and the end of the middle line "Typical {amount}", clear of the lines. Label the lowest value at the bottom of the plot. When it is zero, draw a thin line labelled with the zero amount in the profile currency (₹0.00 or $0.00).
+    - New test: the labels, their positions clear of the lines, the zero line and its label, both profiles.
+    - _Requirements: none added_
+  - [x] 20.8 Item D: account chart legend and summary
+    - House rules K1 to K7 apply. Specifics: `account-chart.tsx`, `trade-checker.css` and tests.
+    - Replace the caption with a two-line legend with swatches. Replace the summary paragraph with three lines, still linked by `aria-describedby`.
+    - Existing tests that change: those that pin the old caption or summary paragraph.
+    - New test: the legend lines and swatches, the three summary lines, `aria-describedby`, both languages, the hidden behaviour.
+    - _Requirements: none added_
+  - [x] 20.9 Checkpoint - Ensure all tests pass, ask the user if questions arise.
+    - Run the full suite (`npm test`, single run, PowerShell) and the typecheck once. List every existing test changed in group 20 with its assertion before and after, and report the file and test counts against the start of the group (316 files, 3160 tests).
+    - _Requirements: none added_
 - [ ] 8. Final hand check of the running apps (for the user)
   - This is for the user, not a coding agent, and it stays last. The user runs both apps and checks, at 360px, 768px and a laptop width, in English and Bengali: no scenery covers text or a control, bats do not block clicks, circuit labels stay readable, the lantern shows three levels, tabs and the language toggle keep keyboard focus, reduced motion stops the bats, fog and flames, and no empty box shows on the Practise screen. Also check that the mute button works.
   - Changed in group 13 (Requirement 155.7, 161.5): on the Trade Simulate tab, at 1440px, 400px and 360px, in English and in Bengali, check that the histogram and the account chart sit side by side where the Card is at least 49rem wide and stack below that, that chart and histogram text looks between 9.6px and 14px, that no label is clipped or overlaps, that the Drop tiles, the Risk per trade row and the zero-account sentence read correctly, and that learning mode hides every account figure.

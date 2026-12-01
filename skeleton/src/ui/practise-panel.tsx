@@ -249,6 +249,7 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
             step={step}
             decimals={decimalsFor(step.id)}
             showPrompt={false}
+            currencySymbol={currencyFirst?.symbol}
           />
         ) : null}
       </div>
@@ -263,6 +264,7 @@ function ActivePanel({ binding, t, lesson, decimalsFor, hintHeading, assumptionF
                   step={w}
                   decimals={decimalsFor(w.id)}
                   showPrompt={true}
+                  currencySymbol={currencyFirst?.symbol}
                 />
               </li>
             ))}

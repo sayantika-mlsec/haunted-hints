@@ -17,8 +17,11 @@ function draw(list: readonly number[], hidden: readonly string[] = [], t = en): 
 
 const bars = (): Element[] => Array.from(document.querySelectorAll("svg rect.trade-histogram-bar"));
 const ticks = (): string[] => Array.from(document.querySelectorAll("svg text.trade-histogram-tick")).map((n) => n.textContent ?? "");
-const summary = (): string => document.querySelector(".trade-histogram-summary")?.textContent ?? "";
-const note = (): string => document.querySelector("svg text.trade-histogram-note")?.textContent ?? "";
+const summaryLines = (): string[] =>
+  Array.from(document.querySelectorAll(".trade-histogram-summary .trade-histogram-summary-line")).map((n) => n.textContent ?? "");
+const summary = (): string => summaryLines().join("|");
+// The "most common" legend line sits above the chart, not inside the SVG.
+const note = (): string => document.querySelectorAll(".trade-histogram-legend-line")[0]?.textContent ?? "";
 const heights = (): number[] => bars().map((bar) => Number(bar.getAttribute("height")));
 
 // Short list: 6 runs. Lengths 2..5, one value per bar (4 <= 20).
@@ -76,7 +79,7 @@ describe("StreakHistogram with a short list", () => {
     expect(svg?.getAttribute("aria-label")).toBe(
       "Bar chart of the longest losing streak in each of 6 simulated runs. Bar height is the number of runs. The text below summarises the data.",
     );
-    expect(document.getElementById(svg?.getAttribute("aria-describedby") ?? "")?.textContent).toBe(summary());
+    expect(document.getElementById(svg?.getAttribute("aria-describedby") ?? "")?.textContent).toBe(summaryLines().join(""));
   });
 
   it("draws four bars, tallest for length 3, and labels each length", () => {
@@ -90,20 +93,18 @@ describe("StreakHistogram with a short list", () => {
     expect(ticks()).toEqual(["2", "3", "4", "5"]);
     // The most common bar is marked by a text label as well as by its colour class.
     expect(bars()[1].getAttribute("class")).toContain("trade-histogram-bar-top");
-    expect(note()).toBe("3 is the most common: 3 runs");
+    expect(note()).toBe("Most common: 3 trades, in 3 runs");
   });
 
-  it("states the same data in text", () => {
+  it("states the number of runs and the range in two short lines", () => {
     draw(SHORT);
-    expect(summary()).toBe(
-      "6 simulated runs. The longest losing streak was between 2 and 5 trades. The most common length is 3 trades, in 3 runs.",
-    );
+    expect(summaryLines()).toEqual(["Runs: 6", "From 2 to 5 trades"]);
   });
 
   it("writes Western digits only, in Bengali too", () => {
     draw(SHORT, [], bn);
     expect(document.body.textContent).not.toMatch(/[\u09E6-\u09EF]/);
-    expect(summary()).toContain("6টি সিমুলেশন রান");
+    expect(summaryLines()).toEqual(["রান: 6", "সবচেয়ে কম 2, সবচেয়ে বেশি 5 ট্রেড"]);
   });
 });
 
@@ -112,10 +113,8 @@ describe("StreakHistogram with a wide list", () => {
     draw(WIDE);
     expect(bars()).toHaveLength(17);
     expect(ticks()).toEqual(["5-9", "20-24", "35-39", "50-54", "65-69", "80-84"]);
-    expect(note()).toBe("5-9 is the most common: 3 runs");
-    expect(summary()).toBe(
-      "5 simulated runs. The longest losing streak was between 5 and 89 trades. The most common length is 5-9 trades, in 3 runs.",
-    );
+    expect(note()).toBe("Most common: 5-9 trades, in 3 runs");
+    expect(summaryLines()).toEqual(["Runs: 5", "From 5 to 89 trades"]);
   });
 
   it("stays within the drawing box", () => {
@@ -136,7 +135,7 @@ describe("StreakHistogram with one value", () => {
     expect(heights()).toEqual([100]);
     expect(Number(bars()[0].getAttribute("width"))).toBe(40);
     expect(ticks()).toEqual(["4"]);
-    expect(summary()).toBe("3 simulated runs. Every run had a longest losing streak of 4 trades.");
+    expect(summaryLines()).toEqual(["Runs: 3", "Every run: 4 trades"]);
   });
 });
 
@@ -155,7 +154,7 @@ describe("StreakHistogram in learning mode", () => {
     draw(SHORT, ["2"]);
     expect(bars()).toHaveLength(4);
     expect(ticks()[0]).toBe("Hidden");
-    expect(summary()).toContain("between Hidden and 5");
+    expect(summaryLines()[1]).toBe("From Hidden to 5 trades");
   });
 });
 

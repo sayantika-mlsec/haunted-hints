@@ -37,7 +37,7 @@ const tradeBlocks = cssBlocks(css);
 const shellBlocks = cssBlocks(shellCss);
 const themeBlocks = cssBlocks(themeCss);
 const PX = 16;
-const TEXT = [".trade-histogram-tick", ".trade-histogram-axis", ".trade-histogram-note"];
+const TEXT = [".trade-histogram-tick", ".trade-histogram-axis"];
 
 const selectorsOf = (b: CssBlock): string[] => b.selector.split(",").map((s) => s.trim());
 

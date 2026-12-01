@@ -93,6 +93,11 @@ export function FeedbackPanel({
   );
 }
 
+// The symbol before the digits, after the minus sign when the text has one.
+function withSymbolFirst(symbol: string, text: string): string {
+  const first = text.charAt(0);
+  return first === "-" || first === "\u2212" ? first + symbol + text.slice(1) : symbol + text;
+}
 // A revealed Step: optional prompt, then marker, solution and answer, each in
 // its own element. It takes the Step only, never the reveal reason.
 export function RevealedStepDisplay({
@@ -100,13 +105,19 @@ export function RevealedStepDisplay({
   step,
   decimals,
   showPrompt,
+  currencySymbol,
 }: {
   t: Translate;
   step: StepConfig;
   decimals: number;
   showPrompt: boolean;
+  // Optional. Off when absent, and the markup is then the same as without this prop.
+  // When it equals the answer unit, the symbol shows first, after any minus sign, and no unit follows.
+  currencySymbol?: string;
 }) {
   const unit = step.answer.unit;
+  const symbolFirst = currencySymbol !== undefined && unit === currencySymbol;
+  const shown = displayNumber(step.answer.value, decimals);
   return (
     <div className="hh-revealed">
       {showPrompt ? <p className="hh-revealed__prompt">{t(step.promptKey)}</p> : null}
@@ -117,8 +128,8 @@ export function RevealedStepDisplay({
       <p className="hh-revealed__solution">{t(step.solutionKey)}</p>
       <p className="hh-revealed__answer">
         <span className="hh-revealed__answer-label">{t("ui.practise.answer-is")}</span>{" "}
-        <span className="hh-revealed__answer-value">{displayNumber(step.answer.value, decimals)}</span>
-        {unit === null ? null : (
+        <span className="hh-revealed__answer-value">{symbolFirst ? withSymbolFirst(unit, shown) : shown}</span>
+        {unit === null || symbolFirst ? null : (
           <>
             {" "}
             <span className="hh-revealed__answer-unit">{unit}</span>

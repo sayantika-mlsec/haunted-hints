@@ -43,6 +43,8 @@ function draw(options: { hidden?: readonly string[]; band?: readonly AccountBand
 const svg = (): Element | null => document.querySelector("svg.trade-account-svg");
 const labels = (): string[] => Array.from(document.querySelectorAll("svg text")).map((n) => n.textContent ?? "");
 const money = (value: number): string => `$${displayNumber(value, 2)}`;
+const summaryLines = (): string[] =>
+  Array.from(document.querySelectorAll(".trade-account-summary > .trade-account-summary-line")).map((n) => n.textContent ?? "");
 
 describe("Account_Chart markup (Requirement 154)", () => {
   it("shows the title with the trades per run", () => {
@@ -64,27 +66,37 @@ describe("Account_Chart markup (Requirement 154)", () => {
 
   it("writes the summary from the last sampled trade, money with the symbol and 2 decimals", () => {
     draw();
-    expect(document.querySelector(".trade-account-summary")?.textContent).toBe(
-      `After 10 trades, the middle account value is ${money(1000)}. At least 90 in every 100 runs are between ${money(800)} and ${money(1200)}.`,
-    );
+    expect(summaryLines()).toEqual([
+      `Start: ${money(1000)}`,
+      `Typical after 10 trades: ${money(1000)}`,
+      `At least 90 in 100 runs: ${money(800)} to ${money(1200)}`,
+    ]);
   });
 
-  it("writes the caption exactly", () => {
+  it("writes the two legend lines, each with a swatch", () => {
     draw();
-    expect(document.querySelector(".trade-account-caption")?.textContent).toBe(
-      "Shaded band: at each trade, at least 90 in every 100 runs are inside it. Line: the middle value at each trade.",
-    );
+    const lines = Array.from(document.querySelectorAll(".trade-account-legend > .trade-account-legend-line"));
+    expect(lines.map((n) => n.textContent)).toEqual([
+      "Line: the typical run (middle value)",
+      "Shaded: at least 90 in every 100 runs, at each trade",
+    ]);
+    expect(lines.map((n) => n.firstElementChild?.getAttribute("class"))).toEqual([
+      "trade-account-swatch trade-account-swatch-line",
+      "trade-account-swatch trade-account-swatch-band",
+    ]);
+    expect(document.querySelector(".trade-account-caption")).toBeNull();
   });
 
-  it("writes the four labels and no other text inside the SVG", () => {
+  it("writes the labels and no other text inside the SVG", () => {
     draw();
-    expect(labels().sort()).toEqual(["middle value", "start", "trade 0", "trade 10"]);
+    // The start label, the typical label, the lowest value (800 is the lowest plotted value) and the two trade labels.
+    expect(labels().sort()).toEqual([money(800), "Start $1000.00", "Typical $1000.00", "trade 0", "trade 10"]);
   });
 
   it("draws the band, a solid middle line and a dashed start line, in this order, all hidden from assistive technology", () => {
     draw();
     const parts = Array.from(svg()?.children ?? []);
-    expect(parts.map((part) => part.tagName.toLowerCase())).toEqual(["path", "polyline", "line", "text", "text", "text", "text"]);
+    expect(parts.map((part) => part.tagName.toLowerCase())).toEqual(["path", "polyline", "line", "text", "text", "text", "text", "text"]);
     expect(parts.slice(0, 3).map((part) => part.getAttribute("class"))).toEqual([
       "trade-account-band",
       "trade-account-middle",
@@ -116,7 +128,13 @@ describe("Account_Chart markup (Requirement 154)", () => {
     expect(document.querySelector(".trade-account-title")?.textContent).toBe(
       text("trade.account.title", "bn").replace("{trades}", "10"),
     );
-    expect(labels()).toContain(text("trade.account.label.start", "bn"));
+    expect(labels()).toContain(text("trade.account.label.start", "bn").replace("{amount}", money(1000)));
+    expect(labels()).toContain(text("trade.account.label.middle", "bn").replace("{amount}", money(1000)));
+    expect(summaryLines()).toEqual([
+      `শুরু: ${money(1000)}`,
+      `10টি ট্রেডের পরে সাধারণত: ${money(1000)}`,
+      `100টির অন্তত 90টি রানে: ${money(800)} থেকে ${money(1200)}`,
+    ]);
   });
 
   it("shows nothing for no sampled trade or a trades per run that is not above 0", () => {
@@ -136,7 +154,7 @@ describe("Account_Chart in learning mode (Requirement 157)", () => {
     draw({ hidden: [displayNumber(WIN, 2)] });
     expect(document.body.textContent).toBe(HIDDEN_PANEL);
     expect(svg()).toBeNull();
-    expect(document.querySelector(".trade-account-caption")).toBeNull();
+    expect(document.querySelector(".trade-account-legend")).toBeNull();
     expect(document.querySelector(".trade-account-summary")).toBeNull();
   });
 
@@ -160,7 +178,7 @@ describe("Account_Chart in learning mode (Requirement 157)", () => {
   it("writes no currency symbol before a value that the formatter hides", () => {
     // 800.00 is hidden: the summary shows the label alone where the low value is, with no symbol before it.
     draw({ hidden: [displayNumber(800, 2)] });
-    expect(document.querySelector(".trade-account-summary")?.textContent).toContain(`between ${HIDDEN} and ${money(1200)}`);
+    expect(summaryLines()[2]).toBe(`At least 90 in 100 runs: ${HIDDEN} to ${money(1200)}`);
     expect(document.querySelector(".trade-account-summary")?.textContent).not.toContain(`$${HIDDEN}`);
   });
 });

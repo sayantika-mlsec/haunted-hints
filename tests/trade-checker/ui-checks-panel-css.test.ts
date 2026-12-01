@@ -40,8 +40,8 @@ describe("Trade Check checks panel values (Requirement 112)", () => {
   });
 
   it("the mark colours and the four tracks stay (112.3, 112.5)", () => {
-    // Requirement 139.5 and 192 grid: fail uses the primary colour, and the tracks are glyph, name, value, limit.
-    expect(decls(".trade-check-mark.trade-check-fail").get("color")).toBe("var(--hh-color-primary)");
+    // Fail uses the chart loss red (it was the primary colour), and the tracks are glyph, name, value, limit.
+    expect(decls(".trade-check-mark.trade-check-fail").get("color")).toBe("var(--hh-chart-loss)");
     expect(decls(".trade-check-mark.trade-check-pass").get("color")).toBe("var(--hh-color-correct)");
     expect(decls(".trade-checks-list").get("--hh-checks-columns")).toBe("auto minmax(0, 1fr) max-content max-content");
   });

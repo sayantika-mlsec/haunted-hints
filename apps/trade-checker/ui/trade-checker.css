@@ -1304,6 +1304,7 @@
  * so its glyph is a grid item of the row. The Pass or Fail word is visually hidden and takes no track.
  */
 .trade-checks-panel {
+  --hh-chart-loss: #ff4d4d;
   flex: 1 1 16.25rem;
   min-width: 0;
   display: flex;
@@ -1323,6 +1324,15 @@
   flex-direction: column;
   gap: 0.25rem;
   min-width: 0;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  background: var(--hh-color-stage);
+  border: var(--hh-border-thin) solid var(--hh-color-stage-border);
+  border-radius: var(--hh-radius-tile);
+}
+/* The checks list keeps clear space above the charge box, also when the panel is only as tall as its content. */
+.trade-checks-panel > .trade-checks-list {
+  margin-block-end: 1rem;
 }
 .trade-charge-summary-table {
   width: 100%;
@@ -1333,8 +1343,9 @@
 .trade-charge-summary-caption {
   padding-bottom: 0.25rem;
   text-align: start;
+  /* The same look as the "Checks" title: 0.8125rem, bold, muted. */
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: bold;
   color: var(--hh-color-muted-text);
   overflow-wrap: anywhere;
 }
@@ -1476,13 +1487,20 @@
   color: var(--hh-color-correct);
 }
 .trade-check-mark.trade-check-fail {
-  color: var(--hh-color-primary);
+  color: var(--hh-chart-loss);
 }
 .trade-check:has(> .trade-check-mark.trade-check-pass) > .trade-check-name {
   color: var(--hh-color-correct);
 }
 .trade-check:has(> .trade-check-mark.trade-check-fail) > .trade-check-name {
-  color: var(--hh-color-primary);
+  color: var(--hh-chart-loss);
+}
+/* The "Yours" value takes the same colour. A hidden label keeps its own style. */
+.trade-check:has(> .trade-check-mark.trade-check-pass) > .trade-check-value:not(.trade-hidden) {
+  color: var(--hh-color-correct);
+}
+.trade-check:has(> .trade-check-mark.trade-check-fail) > .trade-check-value:not(.trade-hidden) {
+  color: var(--hh-chart-loss);
 }
 /* The glyph is an empty aria-hidden span, 1em wide for both shapes so every name starts at the same place.
    Pass is a tick (two borders, turned). Fail is a cross (two gradient bars). */
@@ -1626,39 +1644,36 @@
   fill: var(--hh-color-wrong);
 }
 .trade-histogram-tick,
-.trade-histogram-axis,
-.trade-histogram-note {
+.trade-histogram-axis {
   font-size: 11px;
   fill: var(--hh-color-muted-text);
-}
-.trade-histogram-tick,
-.trade-histogram-axis,
-.trade-histogram-note-middle {
   text-anchor: middle;
 }
-.trade-histogram-note-start {
-  text-anchor: start;
+/* Two lines above the chart. Each has a small square in the colour of its bar, and its words name the bar, so colour is
+   not the only signal. */
+.trade-histogram-legend {
+  margin: 0 0 var(--hh-space-unit);
 }
-.trade-histogram-note-end {
-  text-anchor: end;
+.trade-histogram-legend-line {
+  display: flex;
+  align-items: center;
+  gap: var(--hh-space-unit);
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--hh-color-muted-text);
+  overflow-wrap: anywhere;
 }
-.trade-histogram-note {
-  fill: var(--hh-color-primary);
+.trade-histogram-swatch {
+  flex: none;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 2px;
 }
-/* The bad-luck label sits in the band above the note, in the wrong text token. Its words name the state, so colour is not
-   the only signal. It follows the same size bands as the note. */
-.trade-histogram-bad-label {
-  font-size: 11px;
-  fill: var(--hh-color-wrong-text);
+.trade-histogram-swatch-top {
+  background: var(--hh-color-primary);
 }
-.trade-histogram-bad-label-middle {
-  text-anchor: middle;
-}
-.trade-histogram-bad-label-start {
-  text-anchor: start;
-}
-.trade-histogram-bad-label-end {
-  text-anchor: end;
+.trade-histogram-swatch-bad {
+  background: var(--hh-color-wrong);
 }
 /* Chart text size follows the Card width. The drawing is 320 units wide and scales to its box, so the size on screen is
    font size x SVG width / 320. Below 49rem the histogram has the whole Card row, so its SVG is Card content width - 38
@@ -1667,25 +1682,19 @@
    (Card content width - 16) / 2 wide, so the SVG is (Card content width - 92) / 2 and the size is 10. */
 @container (min-width: 28rem) {
   .trade-histogram-tick,
-  .trade-histogram-axis,
-  .trade-histogram-note,
-  .trade-histogram-bad-label {
+  .trade-histogram-axis {
     font-size: 7.4px;
   }
 }
 @container (min-width: 40rem) {
   .trade-histogram-tick,
-  .trade-histogram-axis,
-  .trade-histogram-note,
-  .trade-histogram-bad-label {
+  .trade-histogram-axis {
     font-size: 5.8px;
   }
 }
 @container (min-width: 49rem) {
   .trade-histogram-tick,
-  .trade-histogram-axis,
-  .trade-histogram-note,
-  .trade-histogram-bad-label {
+  .trade-histogram-axis {
     font-size: 10px;
   }
 }
@@ -1694,6 +1703,10 @@
   margin: var(--hh-space-unit) 0 0;
   font-size: 0.9rem;
   color: var(--hh-color-muted-text);
+}
+.trade-histogram-summary-line {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 .trade-sim-stones-more {
   margin: var(--hh-space-unit) 0 0;
@@ -1791,12 +1804,47 @@
     font-size: 10px;
   }
 }
-.trade-account-caption,
+.trade-account-legend,
 .trade-account-summary,
 .trade-account-hidden {
   margin: var(--hh-space-unit) 0 0;
   font-size: 0.9rem;
   color: var(--hh-color-muted-text);
+}
+/* A thin line at the bottom of the plot when the lowest value is zero. It is a line, so it does not depend on colour alone. */
+.trade-account-zero-line {
+  stroke: var(--hh-color-muted-text);
+  stroke-width: 1;
+}
+.trade-account-label-lowest {
+  text-anchor: start;
+}
+/* The legend has two lines, each with a swatch that looks like its mark in the chart: a short solid line for the middle
+   value, a filled square for the band. */
+.trade-account-legend-line {
+  display: flex;
+  align-items: center;
+  gap: var(--hh-space-unit);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.trade-account-swatch {
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+}
+.trade-account-swatch-line {
+  block-size: 0;
+  border-block-start: 2px solid var(--hh-color-primary);
+}
+.trade-account-swatch-band {
+  background: var(--hh-color-control-border);
+  border-radius: 2px;
+}
+.trade-account-summary-line {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Simulate card: the "1 in 20" line and the four tiles (two streak tiles, two deepest-drop tiles). The tile look is the

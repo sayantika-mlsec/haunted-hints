@@ -83,8 +83,11 @@ describe("Account_Panel in the Simulate Card (Requirements 154, 155.4, 157, 159)
   it("draws the band of the one account simulation and writes its last point in the summary", () => {
     page([]);
     expect(document.querySelector(".trade-account-title")?.textContent).toBe("Account over 100 trades");
+    const start = `${symbol}${displayNumber(analysis.trade.account, 2)}`;
     expect(summary()).toBe(
-      fillTemplate(text("trade.account.summary"), { trades: "100", middle: MIDDLE, low: LOW, high: HIGH }),
+      fillTemplate(text("trade.account.summary-start"), { start }) +
+        fillTemplate(text("trade.account.summary-typical"), { trades: "100", middle: MIDDLE }) +
+        fillTemplate(text("trade.account.summary-range"), { low: LOW, high: HIGH }),
     );
     // One point for each sampled trade: 100 trades per run, so 101 points. The outline holds each point twice, plus the close.
     const path = document.querySelector(".trade-account-band")?.getAttribute("d") ?? "";
@@ -116,8 +119,8 @@ describe("Account_Panel in the Simulate Card (Requirements 154, 155.4, 157, 159)
     expect(panel?.textContent).toBe(`Account over 100 trades${HIDDEN}`);
     expect(document.querySelector(".trade-account-svg")).toBeNull();
     for (const figure of [MIDDLE, LOW, HIGH]) expect(whole()).not.toContain(figure);
-    expect(whole()).not.toContain(text("trade.account.caption"));
-    expect(whole()).not.toContain(text("trade.account.label.middle"));
+    expect(whole()).not.toContain(text("trade.account.legend-line"));
+    expect(whole()).not.toContain(text("trade.account.legend-band"));
     // The histogram is not touched by a hidden size.
     expect(document.querySelector(".trade-histogram-svg")).not.toBeNull();
   });
@@ -125,6 +128,7 @@ describe("Account_Panel in the Simulate Card (Requirements 154, 155.4, 157, 159)
   it("shows the figures again when neither size is hidden", () => {
     page(["7"]);
     expect(document.querySelector(".trade-account-svg")).not.toBeNull();
-    expect(whole()).toContain(text("trade.account.caption"));
+    expect(whole()).toContain(text("trade.account.legend-line"));
+    expect(whole()).toContain(text("trade.account.legend-band"));
   });
 });

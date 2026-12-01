@@ -196,7 +196,7 @@ describe("Simulate card layout", () => {
     expect((stone?.compareDocumentPosition(oneInTwenty as Node) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     // The histogram is drawn from the same list: 2000 runs, all with streak 5.
     expect(document.querySelector(".trade-histogram-summary")?.textContent).toBe(
-      `${displayNumber(RUN_COUNT, 0)} simulated runs. Every run had a longest losing streak of 5 trades.`,
+      `Runs: ${displayNumber(RUN_COUNT, 0)}Every run: 5 trades`,
     );
     expect(document.querySelector(".trade-sim-one-in-20")?.textContent).toBe(
       "At least 1 run in 20 had a losing streak of 5 or more.",

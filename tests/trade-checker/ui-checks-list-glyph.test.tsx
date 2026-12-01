@@ -120,8 +120,8 @@ describe("Checks list CSS", () => {
   });
 
   it("colours the mark with the primary variable for fail and the correct variable for pass", () => {
-    // Requirement 139.5: a failed row uses the primary orange (was the wrong colour).
-    expect(rule(".trade-check-mark.trade-check-fail")).toMatch(/(^|[;\s])color:\s*var\(--hh-color-primary\)/);
+    // A failed row uses the chart loss red (it was the primary orange).
+    expect(rule(".trade-check-mark.trade-check-fail")).toMatch(/(^|[;\s])color:\s*var\(--hh-chart-loss\)/);
     expect(rule(".trade-check-mark.trade-check-pass")).toMatch(/(^|[;\s])color:\s*var\(--hh-color-correct\)/);
     // The glyph draws with currentColor, so it takes the same variable.
     expect(rule(".trade-check-mark.trade-check-pass > .trade-check-glyph")).toMatch(/currentColor/);

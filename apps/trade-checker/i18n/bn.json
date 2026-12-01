@@ -1271,16 +1271,20 @@
     "text": "{runs}টি সিমুলেশন রানের প্রতিটিতে সবচেয়ে লম্বা টানা ক্ষতির বার চার্ট। বারের উচ্চতা রানের সংখ্যা। নিচের লেখায় তথ্যের সারাংশ আছে।",
     "review": "needs-review"
   },
-  "trade.histogram.summary": {
-    "text": "{runs}টি সিমুলেশন রান। সবচেয়ে লম্বা টানা ক্ষতি ছিল {low} থেকে {high} ট্রেডের মধ্যে। সবচেয়ে বেশি দেখা গেছে {label} ট্রেড, {count}টি রানে।",
+  "trade.histogram.summary-runs": {
+    "text": "রান: {runs}",
+    "review": "needs-review"
+  },
+  "trade.histogram.summary-range": {
+    "text": "সবচেয়ে কম {low}, সবচেয়ে বেশি {high} ট্রেড",
     "review": "needs-review"
   },
   "trade.histogram.summary-single": {
-    "text": "{runs}টি সিমুলেশন রান। প্রতিটি রানে সবচেয়ে লম্বা টানা ক্ষতি ছিল {value} ট্রেড।",
+    "text": "প্রতিটি রানে: {value} ট্রেড",
     "review": "needs-review"
   },
   "trade.histogram.most-common": {
-    "text": "{label} সবচেয়ে বেশি: {count}টি রান",
+    "text": "সবচেয়ে বেশি: {label} ট্রেড, {count}টি রানে",
     "review": "needs-review"
   },
   "trade.histogram.range": {
@@ -1292,7 +1296,7 @@
     "review": "needs-review"
   },
   "trade.histogram.bad-luck": {
-    "text": "{streak}+: প্রতি 20টি রানের অন্তত 1টি",
+    "text": "লাল: {streak} বা তার বেশি, প্রতি 20টি রানের অন্তত 1টিতে",
     "review": "needs-review"
   },
   "trade.account.title": {
@@ -1304,7 +1308,7 @@
     "review": "needs-review"
   },
   "trade.account.label.start": {
-    "text": "শুরু",
+    "text": "শুরু {amount}",
     "review": "needs-review"
   },
   "trade.account.label.trade": {
@@ -1312,15 +1316,27 @@
     "review": "needs-review"
   },
   "trade.account.label.middle": {
-    "text": "মধ্যম মান",
+    "text": "সাধারণ {amount}",
     "review": "needs-review"
   },
-  "trade.account.caption": {
-    "text": "ছায়াঘেরা অংশ: প্রতিটি ট্রেডে প্রতি 100টি রানের অন্তত 90টি এর ভেতরে থাকে। রেখা: প্রতিটি ট্রেডে মধ্যম মান।",
+  "trade.account.legend-line": {
+    "text": "রেখা: সাধারণ রান (মাঝের মান)",
     "review": "needs-review"
   },
-  "trade.account.summary": {
-    "text": "{trades}টি ট্রেডের পর অ্যাকাউন্টের মধ্যম মান {middle}। প্রতি 100টি রানের অন্তত 90টি {low} থেকে {high}-এর মধ্যে থাকে।",
+  "trade.account.legend-band": {
+    "text": "ছায়া: প্রতি ট্রেডে 100টি রানের অন্তত 90টি",
+    "review": "needs-review"
+  },
+  "trade.account.summary-start": {
+    "text": "শুরু: {start}",
+    "review": "needs-review"
+  },
+  "trade.account.summary-typical": {
+    "text": "{trades}টি ট্রেডের পরে সাধারণত: {middle}",
+    "review": "needs-review"
+  },
+  "trade.account.summary-range": {
+    "text": "100টির অন্তত 90টি রানে: {low} থেকে {high}",
     "review": "needs-review"
   },
   "trade.sim.one-in-20": {

@@ -70,8 +70,6 @@ const onScreen = (selector: string, content: number): number => (fontSizeOf(sele
 const TEXT_CLASSES = [
   ".trade-histogram-tick",
   ".trade-histogram-axis",
-  ".trade-histogram-note",
-  ".trade-histogram-bad-label",
   ".trade-account-label",
 ];
 // Card content width at each place the text must be 9.6px to 14px.
@@ -137,7 +135,7 @@ describe("text size (Requirement 155.6)", () => {
   it("works the figures of the 1440px example", () => {
     expect(svgWidth(804.67)).toBeCloseTo(356.33, 2);
     expect(onScreen(".trade-account-label", 804.67)).toBeCloseTo(11.1, 1);
-    expect(onScreen(".trade-histogram-bad-label", 318)).toBeCloseTo(9.625, 3);
+    expect(onScreen(".trade-histogram-tick", 318)).toBeCloseTo(9.625, 3);
     expect(onScreen(".trade-account-label", 784)).toBeCloseTo(10.81, 2);
   });
 });
@@ -175,7 +173,6 @@ describe("look of the chart (Requirements 154.10 to 154.14)", () => {
       expect(contrastRatio(token(name), panel), name).toBeGreaterThanOrEqual(4.5);
     }
     expect(declared(".trade-account-label").get("fill")).toBe("var(--hh-color-muted-text)");
-    expect(declared(".trade-histogram-bad-label").get("fill")).toBe("var(--hh-color-wrong-text)");
   });
 
   it("holds no animation, transition or keyframes in the account rules", () => {

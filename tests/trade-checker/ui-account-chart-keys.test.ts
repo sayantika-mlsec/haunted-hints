@@ -8,23 +8,20 @@ import { TRADE_UI_KEYS } from "../../apps/trade-checker/src/trade-keys";
 // Each English entry is a plain string. Each Bengali entry is a needs-review entry with the same {name} placeholders, in
 // Western digits. The keys sit in the two catalogues only: the key lists SIM_KEYS and TRADE_UI_KEYS are not changed.
 const EXPECTED: Readonly<Record<string, { readonly en: string; readonly names: readonly string[] }>> = {
-  "trade.histogram.bad-luck": { en: "{streak}+: at least 1 run in 20", names: ["streak"] },
+  "trade.histogram.bad-luck": { en: "Red: {streak} or more, in at least 1 run in 20", names: ["streak"] },
   "trade.account.title": { en: "Account over {trades} trades", names: ["trades"] },
   "trade.account.name": {
     en: "Line chart of the account value over {trades} trades, from {runs} simulated runs. The text below summarises the data.",
     names: ["runs", "trades"],
   },
-  "trade.account.label.start": { en: "start", names: [] },
+  "trade.account.label.start": { en: "Start {amount}", names: ["amount"] },
   "trade.account.label.trade": { en: "trade {trade}", names: ["trade"] },
-  "trade.account.label.middle": { en: "middle value", names: [] },
-  "trade.account.caption": {
-    en: "Shaded band: at each trade, at least 90 in every 100 runs are inside it. Line: the middle value at each trade.",
-    names: [],
-  },
-  "trade.account.summary": {
-    en: "After {trades} trades, the middle account value is {middle}. At least 90 in every 100 runs are between {low} and {high}.",
-    names: ["high", "low", "middle", "trades"],
-  },
+  "trade.account.label.middle": { en: "Typical {amount}", names: ["amount"] },
+  "trade.account.legend-line": { en: "Line: the typical run (middle value)", names: [] },
+  "trade.account.legend-band": { en: "Shaded: at least 90 in every 100 runs, at each trade", names: [] },
+  "trade.account.summary-start": { en: "Start: {start}", names: ["start"] },
+  "trade.account.summary-typical": { en: "Typical after {trades} trades: {middle}", names: ["middle", "trades"] },
+  "trade.account.summary-range": { en: "At least 90 in 100 runs: {low} to {high}", names: ["high", "low"] },
 };
 const KEYS = Object.keys(EXPECTED);
 

@@ -97,6 +97,95 @@ export function bandPath(points: readonly PlotPoint[]): string {
   return [...forward, ...back, "Z"].join(" ");
 }
 
+/** Estimated width of one label character and height of a label line, in drawing units. Sized for the largest text (11px). */
+export const LABEL_CHAR_WIDTH = 6;
+export const LABEL_HEIGHT = 11;
+/** Baseline of the label of the lowest value: just under the bottom of the plot box, above the trade labels. */
+export const LOWEST_LABEL_Y = BOTTOM + 10;
+
+/** One placed label: its baseline and the box the text covers. */
+export interface LabelSpot {
+  readonly y: number;
+  readonly left: number;
+  readonly right: number;
+  readonly top: number;
+  readonly bottom: number;
+}
+
+export interface LabelSpots {
+  readonly start: LabelSpot;
+  readonly middle: LabelSpot;
+}
+
+interface Box {
+  readonly left: number;
+  readonly right: number;
+  readonly top: number;
+  readonly bottom: number;
+}
+
+/** True when the segment from (x1, y1) to (x2, y2) passes through the box. */
+function segmentHitsBox(x1: number, y1: number, x2: number, y2: number, box: Box): boolean {
+  const lo = x1 < x2 ? x1 : x2;
+  const hi = x1 < x2 ? x2 : x1;
+  if (hi < box.left || lo > box.right) return false;
+  const yAt = (x: number): number => (x2 === x1 ? y1 : y1 + ((y2 - y1) * (x - x1)) / (x2 - x1));
+  const from = lo > box.left ? lo : box.left;
+  const to = hi < box.right ? hi : box.right;
+  const ya = yAt(from);
+  const yb = yAt(to);
+  const yLow = ya < yb ? ya : yb;
+  const yHigh = ya < yb ? yb : ya;
+  return yHigh >= box.top && yLow <= box.bottom;
+}
+
+function overlaps(a: Box, b: Box): boolean {
+  return a.left <= b.right && b.left <= a.right && a.top <= b.bottom && b.top <= a.bottom;
+}
+
+function boxOf(left: number, right: number, baseline: number): Box {
+  return { left, right, top: baseline - LABEL_HEIGHT, bottom: baseline };
+}
+
+/**
+ * Places the start label and the middle label clear of the dashed line and the middle line.
+ * Each label tries the side away from the line it names first (above for the start label when the middle line ends
+ * above it, and the other way round), then the other side. A side is used when its box stays inside the drawing
+ * from the top edge to the bottom of the plot, and crosses neither line nor the label placed before it.
+ * With no side free, the first choice is used.
+ * startChars and middleChars are the lengths of the two label texts. The start label starts at the left edge and
+ * the middle label ends at the right edge.
+ */
+export function placeLabels(layout: AccountLayout, startChars: number, middleChars: number): LabelSpots {
+  const points = layout.points;
+  const lastMiddle = points[points.length - 1].middle;
+  const hitsMiddleLine = (box: Box): boolean => {
+    for (let i = 1; i < points.length; i += 1) {
+      if (segmentHitsBox(points[i - 1].x, points[i - 1].middle, points[i].x, points[i].middle, box)) return true;
+    }
+    return points.length === 1 && segmentHitsBox(SIDE, points[0].middle, WIDTH - SIDE, points[0].middle, box);
+  };
+  const hitsStartLine = (box: Box): boolean => layout.startY >= box.top && layout.startY <= box.bottom;
+  const inside = (box: Box): boolean => box.top >= 0 && box.bottom <= BOTTOM;
+  const choose = (left: number, right: number, anchorY: number, aboveFirst: boolean, avoid: readonly Box[]): LabelSpot => {
+    const above = anchorY - LABEL_GAP;
+    const below = anchorY + LABEL_GAP + LABEL_HEIGHT;
+    const order = aboveFirst ? [above, below] : [below, above];
+    for (const baseline of order) {
+      const box = boxOf(left, right, baseline);
+      if (inside(box) && !hitsMiddleLine(box) && !hitsStartLine(box) && !avoid.some((other) => overlaps(box, other))) {
+        return { y: baseline, ...box };
+      }
+    }
+    return { y: order[0], ...boxOf(left, right, order[0]) };
+  };
+  // The start label goes on the side the middle line does not end on.
+  const start = choose(SIDE, SIDE + startChars * LABEL_CHAR_WIDTH, layout.startY, lastMiddle >= layout.startY, []);
+  // The middle label goes on the side of its line end that faces away from the dashed line.
+  const middle = choose(WIDTH - SIDE - middleChars * LABEL_CHAR_WIDTH, WIDTH - SIDE, lastMiddle, lastMiddle <= layout.startY, [start]);
+  return { start, middle };
+}
+
 /** The points attribute of the middle line. */
 export function middlePoints(points: readonly PlotPoint[]): string {
   return points.map((point) => `${String(point.x)},${String(point.middle)}`).join(" ");

@@ -101,11 +101,11 @@ describe("Checks_Panel rows (Requirement 139.3 to 139.6)", () => {
     expect(declared(".trade-check > .trade-check-value").get("white-space")).toBe("nowrap");
   });
 
-  it("colours a Fail row with the primary token and a Pass row with the correct token", () => {
-    expect(declared(".trade-check-mark.trade-check-fail").get("color")).toBe("var(--hh-color-primary)");
+  it("colours a Fail row with the chart loss red and a Pass row with the correct token", () => {
+    expect(declared(".trade-check-mark.trade-check-fail").get("color")).toBe("var(--hh-chart-loss)");
     expect(declared(".trade-check-mark.trade-check-pass").get("color")).toBe("var(--hh-color-correct)");
     expect(css).toMatch(
-      /\.trade-check:has\(> \.trade-check-mark\.trade-check-fail\) > \.trade-check-name\s*\{\s*color:\s*var\(--hh-color-primary\)/,
+      /\.trade-check:has\(> \.trade-check-mark\.trade-check-fail\) > \.trade-check-name\s*\{\s*color:\s*var\(--hh-chart-loss\)/,
     );
     expect(css).toMatch(
       /\.trade-check:has\(> \.trade-check-mark\.trade-check-pass\) > \.trade-check-name\s*\{\s*color:\s*var\(--hh-color-correct\)/,

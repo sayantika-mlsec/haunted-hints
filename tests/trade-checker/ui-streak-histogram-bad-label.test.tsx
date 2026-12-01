@@ -11,107 +11,86 @@ afterEach(cleanup);
 
 const en = (key: string): string => translate(STATIC_CATALOGUES, key, "en");
 const bn = (key: string): string => translate(STATIC_CATALOGUES, key, "bn");
-
 function draw(list: readonly number[], hidden: readonly string[] = [], t = en): void {
   render(<StreakHistogram list={list} fmt={createFormatter(new Set(hidden), t("trade.learn.hidden"))} t={t} />);
 }
-const label = (): Element | null => document.querySelector("svg text.trade-histogram-bad-label");
-const attr = (selector: string, name: string): string | null => document.querySelector(selector)?.getAttribute(name) ?? null;
+const legend = (): string[] =>
+  Array.from(document.querySelectorAll(".trade-histogram-legend .trade-histogram-legend-line")).map((n) => n.textContent ?? "");
+const css = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
+const rule = (selector: string): string => new RegExp(`\\n${selector.replace(/\./g, "\\.")} \\{([^}]*)\\}`).exec(css)?.[1] ?? "";
 
-// Requirement 156. Six runs with longest streaks 2, 2, 3, 3, 3, 5.
+// Six runs with longest streaks 2, 2, 3, 3, 3, 5.
 // Bad-luck streak = 95th percentile, nearest rank ceil(95 x 6 / 100) = ceil(5.7) = 6, the 6th sorted value, 5.
-// Four bars (lengths 2 to 5, one each). Slot = (320 - 2 x 16) / 4 = 72, bar width = min(72 x 0.7 = 50.4, 40) = 40.
-// First bar at or above 5 is the 4th, centred at 16 + 3 x 72 + 36 = 268. 268 is more than 3/4 of 320 = 240, so the anchor
-// is "end" and x = 268 + 40 / 2 = 288. The label baseline is y = -6, in the band above the note line (y 16).
+// The most common length is 3, in 3 runs.
 const SHORT = [2, 2, 3, 3, 3, 5];
 
-describe("histogram bad-luck label (Requirement 156)", () => {
-  it("writes '{streak}+: at least 1 run in 20' with the 95th-percentile streak", () => {
+describe("histogram legend lines above the chart", () => {
+  it("writes the two lines with the label, the count and the 95th-percentile streak", () => {
     draw(SHORT);
-    expect(label()?.textContent).toBe("5+: at least 1 run in 20");
+    expect(legend()).toEqual(["Most common: 3 trades, in 3 runs", "Red: 5 or more, in at least 1 run in 20"]);
   });
-
-  it("is an SVG text with its own class, not the note, tick or axis class, and the wrong text token", () => {
-    draw(SHORT);
-    const classes = label()?.getAttribute("class") ?? "";
-    expect(classes).toBe("trade-histogram-bad-label trade-histogram-bad-label-end");
-    expect(classes).not.toMatch(/trade-histogram-(note|tick|axis)/);
-    const css = readTextFile("../../apps/trade-checker/ui/trade-checker.css", import.meta.url);
-    const rule = /\n\.trade-histogram-bad-label \{([^}]*)\}/.exec(css);
-    expect(rule?.[1]).toMatch(/fill:\s*var\(--hh-color-wrong-text\);/);
-  });
-
-  it("extends the viewBox upward: minimum y -24, width 320, height 200", () => {
-    draw(SHORT);
-    expect(attr("svg", "viewBox")).toBe("0 -24 320 200");
-    // The bottom is still -24 + 200 = 176, the old height.
-    expect(-24 + 200).toBe(176);
-  });
-
-  it("keeps every existing coordinate of the bars, the base line, the note, the ticks and the axis", () => {
-    draw(SHORT);
-    // Base line y 130 from x 16 to 304. Bar heights (130 - 30) x count / 3 = 66.67, 100, 0, 33.33, bar x = centre - 20.
-    expect(attr("svg line.trade-histogram-base", "y1")).toBe("130");
-    expect(attr("svg line.trade-histogram-base", "x1")).toBe("16");
-    expect(attr("svg line.trade-histogram-base", "x2")).toBe("304");
-    const bars = Array.from(document.querySelectorAll("svg rect.trade-histogram-bar"));
-    expect(bars.map((bar) => Number(bar.getAttribute("x")))).toEqual([16 + 36 - 20, 16 + 108 - 20, 16 + 180 - 20, 16 + 252 - 20]);
-    expect(bars.map((bar) => Number(bar.getAttribute("width")))).toEqual([40, 40, 40, 40]);
-    // Every bar stands on the base line: y + height = 130 (the sum may differ from 130 in the last binary digit).
-    bars.forEach((bar) => {
-      expect(Number(bar.getAttribute("y")) + Number(bar.getAttribute("height"))).toBeCloseTo(130, 9);
-    });
-    // The most common bar is the 2nd (3 runs), centred at 16 + 72 + 36 = 124, so the note is in the middle band.
-    expect(attr("svg text.trade-histogram-note", "y")).toBe("16");
-    expect(attr("svg text.trade-histogram-note", "x")).toBe("124");
-    const ticks = Array.from(document.querySelectorAll("svg text.trade-histogram-tick"));
-    expect(ticks.map((tick) => tick.getAttribute("y"))).toEqual(["146", "146", "146", "146"]);
-    expect(attr("svg text.trade-histogram-axis", "y")).toBe("168");
-    expect(attr("svg text.trade-histogram-axis", "x")).toBe("160");
-  });
-
-  it("sits in the new band above the note line and above every bar", () => {
-    draw(SHORT);
-    // The note baseline is y 16 and the tallest bar starts at y 30. The label baseline -6 is inside -24 to 0, above both.
-    expect(Number(label()?.getAttribute("y"))).toBe(-6);
-    expect(Number(label()?.getAttribute("y"))).toBeLessThan(0);
-    expect(-6).toBeLessThan(Number(attr("svg text.trade-histogram-note", "y")));
-  });
-
-  it("anchors at the first bar at or above the bad-luck streak, at the end of the width", () => {
-    draw(SHORT);
-    expect(label()?.getAttribute("x")).toBe("288");
-    expect(label()?.getAttribute("class")).toContain("trade-histogram-bad-label-end");
-  });
-
-  it("anchors at the start for a bar in the first quarter of the width", () => {
-    // 19 runs of 1 and one run of 10: sorted, the 19th is 1, so the bad-luck streak is 1. Ten bars (lengths 1 to 10),
-    // slot 28.8, bar width min(20.16, 40) = 20.16. The first bar reaching 1 is the 1st, centred at 16 + 14.4 = 30.4,
-    // which is under 80, so the anchor is "start" and x = 30.4 - 20.16 / 2 = 20.32.
-    draw([...Array.from({ length: 19 }, () => 1), 10]);
-    expect(label()?.getAttribute("class")).toContain("trade-histogram-bad-label-start");
-    expect(Number(label()?.getAttribute("x"))).toBeCloseTo(20.32, 5);
-    expect(label()?.textContent).toBe("1+: at least 1 run in 20");
-  });
-
-  it("anchors at the middle for a bar in the middle half of the width", () => {
-    // Three runs of 4: one bar centred at 16 + 288 / 2 = 160, between 80 and 240, so the anchor is "middle" and x = 160.
-    draw([4, 4, 4]);
-    expect(label()?.getAttribute("class")).toContain("trade-histogram-bad-label-middle");
-    expect(label()?.getAttribute("x")).toBe("160");
-  });
-
-  it("writes the Bengali text in Bengali, with Western digits", () => {
+  it("writes the Bengali lines with Western digits", () => {
     draw(SHORT, [], bn);
-    expect(label()?.textContent).toBe(bn("trade.histogram.bad-luck").replace("{streak}", "5"));
-    expect(label()?.textContent).not.toMatch(/[\u09E6-\u09EF]/);
+    expect(legend()).toEqual(["সবচেয়ে বেশি: 3 ট্রেড, 3টি রানে", "লাল: 5 বা তার বেশি, প্রতি 20টি রানের অন্তত 1টিতে"]);
+    expect(document.body.textContent).not.toMatch(/[\u09E6-\u09EF]/);
   });
-
+  it("puts the legend before the chart and leaves no floating text label in the SVG", () => {
+    draw(SHORT);
+    const legendBox = document.querySelector(".trade-histogram-legend");
+    const svg = document.querySelector("svg");
+    expect((legendBox?.compareDocumentPosition(svg as Node) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(svg?.querySelector("text.trade-histogram-note")).toBeNull();
+    expect(svg?.querySelector("text.trade-histogram-bad-label")).toBeNull();
+    const classes = Array.from(svg?.querySelectorAll("text") ?? []).map((n) => n.getAttribute("class"));
+    expect(classes.every((c) => c === "trade-histogram-tick" || c === "trade-histogram-axis")).toBe(true);
+  });
+  it("gives each line a small square in the colour of its bar", () => {
+    draw(SHORT);
+    const swatches = Array.from(document.querySelectorAll(".trade-histogram-legend-line > .trade-histogram-swatch"));
+    expect(swatches.map((s) => s.getAttribute("class"))).toEqual([
+      "trade-histogram-swatch trade-histogram-swatch-top",
+      "trade-histogram-swatch trade-histogram-swatch-bad",
+    ]);
+    // The squares use the same fills as the bars they stand for.
+    expect(rule(".trade-histogram-swatch-top")).toContain("background: var(--hh-color-primary);");
+    expect(rule(".trade-histogram-bar-top")).toContain("fill: var(--hh-color-primary);");
+    expect(rule(".trade-histogram-swatch-bad")).toContain("background: var(--hh-color-wrong);");
+    expect(rule(".trade-histogram-bar-bad")).toContain("fill: var(--hh-color-wrong);");
+    expect(rule(".trade-histogram-swatch")).toMatch(/inline-size: 0\.75rem;/);
+  });
+  it("wraps long text and stays inside the box", () => {
+    expect(rule(".trade-histogram-legend-line")).toContain("overflow-wrap: anywhere;");
+    expect(rule(".trade-histogram-summary-line")).toContain("overflow-wrap: anywhere;");
+  });
   it("is hidden together with the bars in learning mode", () => {
-    // 20 runs with streaks 1 to 20: median 10, so hiding "10" hides the whole histogram, label included.
+    // 20 runs with streaks 1 to 20: median 10, so hiding "10" hides the whole histogram, legend included.
     draw(Array.from({ length: 20 }, (_, i) => i + 1), ["10"]);
-    expect(label()).toBeNull();
+    expect(legend()).toEqual([]);
     expect(document.querySelector("svg")).toBeNull();
     expect(document.body.textContent).toBe(`${en("trade.histogram.title")}${en("trade.learn.hidden")}`);
+  });
+});
+
+describe("histogram summary lines", () => {
+  const lines = (): string[] =>
+    Array.from(document.querySelectorAll(".trade-histogram-summary .trade-histogram-summary-line")).map((n) => n.textContent ?? "");
+  it("is two lines, linked to the SVG by aria-describedby", () => {
+    draw(SHORT);
+    const svg = document.querySelector("svg");
+    const target = document.getElementById(svg?.getAttribute("aria-describedby") ?? "");
+    expect(target?.classList.contains("trade-histogram-summary")).toBe(true);
+    expect(lines()).toEqual(["Runs: 6", "From 2 to 5 trades"]);
+  });
+  it("says 'Every run' when all runs are equal", () => {
+    draw([4, 4, 4]);
+    expect(lines()).toEqual(["Runs: 3", "Every run: 4 trades"]);
+  });
+  it("writes both lines in Bengali, with Western digits", () => {
+    draw(SHORT, [], bn);
+    expect(lines()).toEqual(["রান: 6", "সবচেয়ে কম 2, সবচেয়ে বেশি 5 ট্রেড"]);
+  });
+  it("writes the equal-runs line in Bengali", () => {
+    draw([4, 4, 4], [], bn);
+    expect(lines()[1]).toBe("প্রতিটি রানে: 4 ট্রেড");
   });
 });

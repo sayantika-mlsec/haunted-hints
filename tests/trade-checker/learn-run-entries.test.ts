@@ -185,7 +185,7 @@ describe("buildRunEntries, the Fixture", () => {
   });
 
   it("fills the break-even solution with the Fixture values", () => {
-    expect(built.en[runKey("break-even", "solution")]).toBe("en 1002.23 1000.00 100 118.74 0.103741 0.00");
+    expect(built.en[runKey("break-even", "solution")]).toBe("en \u20B91002.23 \u20B91000.00 100 \u20B9118.74 0.103741 \u20B90.00");
   });
 
   it("marks every Bengali entry needs-review and keeps English plain", () => {
@@ -201,7 +201,7 @@ describe("buildRunEntries, the Fixture", () => {
     // Same trade with DP 15. Break-even working:
     // 99.8962594 x P = 100,000 + 118.7406 + 15 = 100,133.7406
     // P = 100,133.7406 / 99.8962594 = 1002.3773, so the grid price is 1002.38.
-    expect(out.en[runKey("break-even", "solution")]).toBe("en 1002.38 1000.00 100 118.74 0.103741 15.00");
+    expect(out.en[runKey("break-even", "solution")]).toBe("en \u20B91002.38 \u20B91000.00 100 \u20B9118.74 0.103741 \u20B915.00");
     expect(runValues(dpAnalysis)["break-even"]).toBe("1002.38");
   });
 

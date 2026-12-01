@@ -15,14 +15,12 @@ export const MAX_TICK_LABELS = 6;
 
 // Drawing space in SVG units. The SVG scales to the width of its box.
 const WIDTH = 320;
-// The viewBox starts above y = 0 (MIN_Y) to make room for the bad-luck label. The bottom stays at MIN_Y + HEIGHT = 176.
-const MIN_Y = -24;
-const HEIGHT = 200;
-const BAD_LABEL_Y = -6;
+// The viewBox starts 10 units above the tallest bar (TOP) and ends at MIN_Y + HEIGHT = 176, below the axis label.
+const MIN_Y = 20;
+const HEIGHT = 156;
 const SIDE = 16;
 const TOP = 30;
 const BASE = 130;
-const NOTE_Y = 16;
 const TICK_Y = 146;
 const AXIS_Y = 168;
 /** The widest a bar gets, so a list with one value does not draw a slab. */
@@ -114,16 +112,11 @@ export function StreakHistogram({ list, fmt, t }: StreakHistogramProps): ReactNo
   const first = bins[0];
   const last = bins[bins.length - 1];
   const runs = fmt(list.length, 0);
-  const summary =
+  // One bar with one length means every run had the same longest streak.
+  const rangeLine =
     bins.length === 1 && first.from === first.to
-      ? fillTemplate(t("trade.histogram.summary-single"), { runs, value: fmt(first.from, 0) })
-      : fillTemplate(t("trade.histogram.summary"), {
-          runs,
-          low: fmt(first.from, 0),
-          high: fmt(last.to, 0),
-          label: label(bins[top]),
-          count: fmt(bins[top].count, 0),
-        });
+      ? fillTemplate(t("trade.histogram.summary-single"), { value: fmt(first.from, 0) })
+      : fillTemplate(t("trade.histogram.summary-range"), { low: fmt(first.from, 0), high: fmt(last.to, 0) });
 
   const slot = (WIDTH - 2 * SIDE) / bins.length;
   const gap = slot * BAR_SHARE;
@@ -133,18 +126,19 @@ export function StreakHistogram({ list, fmt, t }: StreakHistogramProps): ReactNo
   while (bins.length > every * MAX_TICK_LABELS) every += 1;
   const centre = (index: number): number => SIDE + index * slot + slot / 2;
   const topCount = bins[top].count;
-  const noteX = centre(top);
-  const noteSide = noteX < WIDTH / 4 ? "start" : noteX > (WIDTH * 3) / 4 ? "end" : "middle";
-  const noteAt = noteSide === "start" ? noteX - barWidth / 2 : noteSide === "end" ? noteX + barWidth / 2 : noteX;
-  // The bad-luck label sits at the first bar that reaches the bad-luck streak, with the same anchor rule as the note.
-  const badIndex = bins.findIndex((bin) => bin.to >= figures.high);
-  const badX = centre(badIndex < 0 ? bins.length - 1 : badIndex);
-  const badSide = badX < WIDTH / 4 ? "start" : badX > (WIDTH * 3) / 4 ? "end" : "middle";
-  const badAt = badSide === "start" ? badX - barWidth / 2 : badSide === "end" ? badX + barWidth / 2 : badX;
-
   return (
     <section className="trade-histogram">
       {title}
+      <div className="trade-histogram-legend">
+        <p className="trade-histogram-legend-line">
+          <span className="trade-histogram-swatch trade-histogram-swatch-top" aria-hidden="true" />
+          {fillTemplate(t("trade.histogram.most-common"), { label: label(bins[top]), count: fmt(topCount, 0) })}
+        </p>
+        <p className="trade-histogram-legend-line">
+          <span className="trade-histogram-swatch trade-histogram-swatch-bad" aria-hidden="true" />
+          {fillTemplate(t("trade.histogram.bad-luck"), { streak: fmt(figures.high, 0) })}
+        </p>
+      </div>
       <svg
         className="trade-histogram-svg"
         viewBox={`0 ${MIN_Y} ${WIDTH} ${HEIGHT}`}
@@ -168,12 +162,6 @@ export function StreakHistogram({ list, fmt, t }: StreakHistogramProps): ReactNo
             />
           );
         })}
-        <text className={`trade-histogram-bad-label trade-histogram-bad-label-${badSide}`} x={badAt} y={BAD_LABEL_Y}>
-          {fillTemplate(t("trade.histogram.bad-luck"), { streak: fmt(figures.high, 0) })}
-        </text>
-        <text className={`trade-histogram-note trade-histogram-note-${noteSide}`} x={noteAt} y={NOTE_Y}>
-          {fillTemplate(t("trade.histogram.most-common"), { label: label(bins[top]), count: fmt(topCount, 0) })}
-        </text>
         {bins.map((bin, index) =>
           index % every === 0 ? (
             <text key={bin.from} className="trade-histogram-tick" x={centre(index)} y={TICK_Y}>
@@ -185,9 +173,10 @@ export function StreakHistogram({ list, fmt, t }: StreakHistogramProps): ReactNo
           {t("trade.histogram.axis")}
         </text>
       </svg>
-      <p id={summaryId} className="trade-histogram-summary">
-        {summary}
-      </p>
+      <div id={summaryId} className="trade-histogram-summary">
+        <p className="trade-histogram-summary-line">{fillTemplate(t("trade.histogram.summary-runs"), { runs })}</p>
+        <p className="trade-histogram-summary-line">{rangeLine}</p>
+      </div>
     </section>
   );
 }
