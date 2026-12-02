@@ -47,6 +47,13 @@ describe("circuit wires (Requirement 100.2)", () => {
     expect(new Map(declarationsOf(root[0].body)).get("--hh-physics-wire")).toBe("#8d80a8");
   });
 
+  test("wires use round caps and round joins, so two separate paths meet cleanly at a corner", () => {
+    // Each wire is its own "M x y L x y" path. With butt caps, two wires meeting at a right angle leave a
+    // square notch of 1.5 x 1.5 units (half the 3-unit width) at the outer corner. A round cap of radius 1.5 fills it.
+    const wire = declarations(".hh-circuit__wire");
+    expect(wire.get("stroke-linecap")).toBe("round");
+    expect(wire.get("stroke-linejoin")).toBe("round");
+  });
   test("the circuit view box is 640 by 420 and the wires form a closed rectangle", () => {
     const { container } = render(<Circuit model={model} t={markerT} />);
     expect(container.querySelector("svg")?.getAttribute("viewBox")).toBe("0 0 640 420");

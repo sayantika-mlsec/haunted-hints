@@ -706,6 +706,12 @@
   stroke: var(--hh-physics-wire);
   stroke-width: 0.1875rem;
 }
+/* Each wire is its own path, so the corner is two caps meeting. Round caps and joins fill the notch at the outer corner.
+   The 1.5-unit cap at a battery or ammeter end lands inside the 3-unit plate or ring, so it does not poke out. */
+.hh-circuit__wire {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .hh-circuit__battery,
 .hh-circuit__ammeter {
   fill: none;
