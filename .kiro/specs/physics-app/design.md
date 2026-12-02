@@ -149,7 +149,7 @@ flowchart TD
   R --> P4["CompletedScreen: slot holds the Lesson_2 Button in Lesson_1 only"]
 ```
 
-Lesson switch: `goToLesson2` calls `createSession(content, "l2", engine.getState().language)`, then `setSession`, `setPrediction(null)`, `setPressed(false)` in one event handler. React batches the three updates into one render. The next render passes the new engine to every mounted component. `AppRoot`, the screens, and the panel keep their DOM nodes.
+Lesson switch (Changed in group 22: the handler is now `startLesson(next)`, called by the Completed screen button with `"l2"` and by the header `LessonSwitch` with either lesson; it also calls `setAssumptionsOpen(false)`): `goToLesson2` calls `createSession(content, "l2", engine.getState().language)`, then `setSession`, `setPrediction(null)`, `setPressed(false)` in one event handler. React batches the three updates into one render. The next render passes the new engine to every mounted component. `AppRoot`, the screens, and the panel keep their DOM nodes.
 
 Source zones inside `apps/physics/src/`:
 

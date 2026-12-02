@@ -36,7 +36,7 @@ These come from reading the repository, not from the web.
 
 | Id | Decision |
 |---|---|
-| D19 learning steps | The Learning_Problem has up to four steps, in this order: `shares` (only when the shares override is empty), `price-risk` (1R), `net-target-profit`, and `break-even` (prompt "Where is your break-even?"). The `break-even` step is left out when the search returns `break-even-not-found`, or when the hand formula of "Learning problem content" does not land within the step tolerance of the true break-even price (for example because the US SEC fee rounds up to the cent). Each step has the misconception checks listed under "Learning problem content". |
+| D19 learning steps | The Learning_Problem has up to four steps, in this order: `shares` (only when the shares override is empty), `price-risk` (1R), `net-target-profit`, and `break-even` (prompt "Where is your break-even?"; Changed in group 22: the English prompt is now "What is the lowest sale price at which the trade does not lose money after costs?"). The `break-even` step is left out when the search returns `break-even-not-found`, or when the hand formula of "Learning problem content" does not land within the step tolerance of the true break-even price (for example because the US SEC fee rounds up to the cent). Each step has the misconception checks listed under "Learning problem content". |
 | D19 hiding scope | While a Learning_Problem has started, every number that the Trade_UI renders outside input controls goes through one formatter. This covers the outputs panel, the charge lines and totals, the break-even panel, the Tombstone observed values, and the edge value. The formatter returns the `trade.learn.hidden` text for any number whose display text equals the display text of a step that is not yet resolved. Input boxes, slider readouts, and threshold values are not masked, because they are the learner's own settings. |
 | D31 rebuild on completion | The engine is not rebuilt when the problem completes. The controls turn on again at once, and the completed screen stays visible. The engine is rebuilt on the next Start press, the next Leave press, or the next change of a learning input (position, Cost_Settings, risk percentage, or shares override). Rebuilding on completion would remove the worked steps the learner is reading. |
 | D32 sell-rate display | `sell-rate` is `displayNumber(sellRate × 100, 6)`, a percent with 6 decimals ("0.103741" in the Fixture). Rounding to 4 decimals moves the hand answer by about price × 5e-7, which uses the whole 0.005 tolerance at a price of 10,000. With 6 decimals the move is about price × 5e-9. |
@@ -487,8 +487,8 @@ Placeholder contract for the Content_Pack. Each template may use only the names 
 | `net-target-profit.solution` | `gross`, `cost-at-target`, `net` |
 | `net-target-profit.misc.forgot-costs.reason` | `cost-at-target` |
 | `net-target-profit.misc.forgot-sell-side.reason` | `sell-side-cost` |
-| `break-even.hint3` | `shares`, `buy`, `buy-side-cost`, `sell-rate`, `sell-flat-cost` |
-| `break-even.solution` | `break-even`, `buy`, `shares`, `buy-side-cost`, `sell-rate`, `sell-flat-cost` |
+| `break-even.hint3` | `shares`, `buy`, `buy-side-cost`, `sell-rate`, `sell-flat-cost`. Changed in group 22: the template now uses `rate-part` and `buy-part` (filled from the `trade.learn.part.break-even.*` keys, left out when the amount shows as zero) in place of the fixed rate and buy-side text. |
+| `break-even.solution` | `break-even`, `buy`, `shares`, `buy-side-cost`, `sell-rate`, `sell-flat-cost`. Changed in group 22: the template now uses `sale-part` and `buy-part` (from the `trade.learn.part.break-even.*` keys) in place of the fixed sale-value and buy-side text. |
 | `break-even.misc.forgot-sell-side.reason` | `sell-side-cost` |
 | `break-even.misc.costed-on-buy-price.reason` | `buy-price-cost` |
 
