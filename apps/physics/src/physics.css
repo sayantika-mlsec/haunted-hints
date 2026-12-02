@@ -393,15 +393,28 @@
   gap: 0.375rem;
   padding: 1rem 1.125rem;
   border: var(--hh-border-thin) solid var(--hh-color-wrong-box-border);
+  border-inline-start: calc(var(--hh-border-width) * 4) solid var(--hh-color-wrong);
+  padding-inline-start: 1.25rem;
   background: var(--hh-color-wrong-box);
 }
 .hh-physics-practise .hh-feedback__misconception > p {
   margin: 0;
 }
-.hh-physics-practise .hh-feedback__misconception .hh-feedback__label,
-.hh-physics-practise .hh-feedback__misconception .hh-feedback__name {
-  color: var(--hh-color-wrong-box-text);
+/* The label and the name each take their own line, so the box reads label, then mistake, then reason.
+   No letter-spacing on the uppercase label: it would break joined Bengali letters. Text wraps freely. */
+.hh-physics-practise .hh-feedback__misconception .hh-feedback__label {
+  display: block;
+  color: var(--hh-color-wrong-text);
+  font-size: 0.75rem;
   font-weight: 600;
+  text-transform: uppercase;
+}
+.hh-physics-practise .hh-feedback__misconception .hh-feedback__name {
+  display: block;
+  color: var(--hh-color-text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 .hh-physics-practise .hh-feedback__misconception .hh-feedback__reason {
   color: var(--hh-physics-misconception-body);

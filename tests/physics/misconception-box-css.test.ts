@@ -53,12 +53,13 @@ describe("Physics misconception box", () => {
   });
 
   test("title and body", () => {
-    // The title rule groups the label and the name selectors.
-    const title = blocks.find((b) => b.media === null && b.selector.includes(`${box} .hh-feedback__label`));
-    expect(title?.selector).toContain(`${box} .hh-feedback__name`);
-    const d = new Map(declarationsOf(title?.body ?? ""));
-    expect(d.get("font-weight")).toBe("600");
-    expect(d.get("color")).toBe("var(--hh-color-wrong-box-text)");
+    // The label and the name have separate rules (see misconception-stand-out-css.test.ts for their values).
+    const label = declarations(`${box} .hh-feedback__label`);
+    expect(label.get("font-weight")).toBe("600");
+    expect(label.get("color")).toBe("var(--hh-color-wrong-text)");
+    const name = declarations(`${box} .hh-feedback__name`);
+    expect(name.get("font-weight")).toBe("700");
+    expect(name.get("color")).toBe("var(--hh-color-text)");
     const body = declarations(`${box} .hh-feedback__reason`);
     expect(body.get("font-size")).toBe("0.9375rem");
     expect(body.get("line-height")).toBe("1.5");
