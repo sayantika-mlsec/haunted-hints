@@ -66,12 +66,15 @@ describe("Verdict_Card markup (Requirement 136)", () => {
   it("puts the existing explanation text in the headline and the name and main marker in the body", () => {
     renderBoth(make(["risk-of-account", "size-of-account"]));
     const headline = document.querySelector(".trade-verdict-headline");
-    expect(headline?.textContent).toBe(fillTemplate(t("trade.warning.risk-of-account"), { observed: "2.40", threshold: "2.00" }));
+    // Before: the full sentence with both full stops. After: two lines, each without its final full stop.
+    expect(headline?.textContent).toBe(
+      fillTemplate(t("trade.warning.risk-of-account"), { observed: "2.40", threshold: "2.00" }).replace(". Warning limit: 2.00%.", " Warning limit: 2.00%").replace(/\.$/, ""),
+    );
     const body = document.querySelector(".trade-verdict-body");
     expect(body?.querySelector(".trade-tombstone-name")?.textContent).toBe(t("trade.verdict.name.risk-of-account"));
     expect(body?.querySelector(".trade-tombstone-main")?.textContent).toBe(t("trade.verdict.main"));
-    // The old list item text was the explanation, a space, the name, a space and the main marker.
-    expect(body?.textContent).toBe(t("trade.verdict.name.risk-of-account") + " " + t("trade.verdict.main"));
+    // Before: name then marker. After: the marker first, then the name.
+    expect(body?.textContent).toBe(t("trade.verdict.main") + " " + t("trade.verdict.name.risk-of-account"));
   });
 
   it("shows only the eyebrow, with no stone class, no mark, no headline and no list, when nothing fired", () => {
@@ -82,7 +85,7 @@ describe("Verdict_Card markup (Requirement 136)", () => {
     expect(el.querySelector(".trade-tombstone-mark")).toBeNull();
     expect(el.querySelector(".trade-verdict-headline")).toBeNull();
     expect(el.querySelector(".trade-verdict-body")).toBeNull();
-    expect(el.querySelector(".trade-verdict")?.textContent).toBe("Warnings fired: 0 Checks passed: 5");
+    expect(el.querySelector(".trade-verdict")?.textContent).toBe("Warnings: 0 Checks passed: 5");
     expect(document.querySelector("ul.trade-tombstones")).toBeNull();
     expect(stoneCount()).toBe(0);
   });
@@ -92,13 +95,13 @@ describe("Verdict_Card markup (Requirement 136)", () => {
     expect(card().classList.contains("trade-tombstone")).toBe(true);
     expect(document.querySelector("ul.trade-tombstones")).toBeNull();
     expect(stoneCount()).toBe(1);
-    expect(document.querySelector(".trade-verdict")?.textContent).toBe("Warnings fired: 1 Checks passed: 4");
+    expect(document.querySelector(".trade-verdict")?.textContent).toBe("Warnings: 1 Checks passed: 4");
   });
 
   it("keeps the existing verdict and shows no R figure while the stop is too tight", () => {
     // Reward and costs-vs-risk are R figures, so they are not shown. Three warnings stay: fired 1 (size), passed 3 - 1 = 2.
     renderBoth(make(["reward-multiple", "cost-of-risk", "size-of-account"]), true);
-    expect(document.querySelector(".trade-verdict")?.textContent).toBe("Warnings fired: 1 Checks passed: 2");
+    expect(document.querySelector(".trade-verdict")?.textContent).toBe("Warnings: 1 Checks passed: 2");
     expect(document.querySelector(".trade-verdict-headline")?.textContent).toContain("60.00");
     expect(card().textContent).not.toContain("0.62");
     expect(card().textContent).not.toContain("37.42");

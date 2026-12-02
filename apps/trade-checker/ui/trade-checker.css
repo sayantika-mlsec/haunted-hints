@@ -416,7 +416,23 @@
   font-weight: 600;
   line-height: 1.25;
 }
+/* Line 1 keeps the headline style. Line 2 is smaller and muted. */
+.trade-verdict-headline-first,
+.trade-verdict-headline-rest {
+  display: block;
+}
+.trade-verdict-headline-rest {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--hh-color-muted-text);
+}
 .trade-verdict-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.5rem;
   font-size: 0.9375rem;
   line-height: 1.5;
   color: #d8cde6;
@@ -437,6 +453,20 @@
 }
 .trade-tombstone-main {
   color: var(--hh-color-primary);
+}
+/* "Main warning" label first, in the eyebrow style (its colon is part of the text), then the name with its shape. */
+.trade-verdict-body > .trade-tombstone-main {
+  font-size: 0.8125rem;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--hh-color-warm);
+}
+/* Below the card's side-by-side breakpoint (40rem) the label stacks above the name. */
+@media (width < 40rem) {
+  .trade-verdict-body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* Verdict tombstone drawing (Requirements 110.2, 136.3, 140): the card's mark span is a 4rem by 4.75rem stone sprite

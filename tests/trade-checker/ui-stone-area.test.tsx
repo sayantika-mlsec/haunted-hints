@@ -4,7 +4,7 @@ import { cleanup, render } from "@testing-library/react";
 import { translate } from "skeleton";
 import { STATIC_CATALOGUES } from "../../apps/trade-checker/ui/catalogues";
 import { StoneArea } from "../../apps/trade-checker/ui/stone-area";
-import { VerdictCard } from "../../apps/trade-checker/ui/verdict-card";
+import { VerdictCard, splitHeadline } from "../../apps/trade-checker/ui/verdict-card";
 import { fillTemplate } from "../../apps/trade-checker/src/learn/templates";
 import { WARNING_IDS, type WarningId } from "../../apps/trade-checker/src/trade-types";
 import type { WarningResult } from "../../apps/trade-checker/src/warnings";
@@ -45,6 +45,11 @@ const explanation = (id: WarningId): string =>
     threshold: VALUES[id].threshold.toFixed(2),
   });
 
+// Before: the card headline was the full sentence. After: its two lines without the final full stops.
+const cardHeadline = (id: WarningId): string => {
+  const { first, rest } = splitHeadline(explanation(id));
+  return rest === null ? first : first + " " + rest;
+};
 const stoneElements = (): Element[] =>
   Array.from(document.querySelectorAll(".trade-verdict-card.trade-tombstone, ul.trade-tombstones > li"));
 const stoneText = (el: Element): string => {
@@ -66,7 +71,7 @@ describe("Stone_Area (Requirement 141)", () => {
       renderBoth(make(fired));
       const ordered = WARNING_IDS.filter((id) => fired.includes(id));
       expect(stoneElements().map(stoneText)).toEqual(
-        ordered.map((id, i) => (i === 0 ? explanation(id) + " " + t("trade.verdict.name." + id) + " " + t("trade.verdict.main") : explanation(id) + " " + t("trade.verdict.name." + id))),
+        ordered.map((id, i) => (i === 0 ? cardHeadline(id) + " " + t("trade.verdict.main") + " " + t("trade.verdict.name." + id) : explanation(id) + " " + t("trade.verdict.name." + id))),
       );
       // The stone count equals the fired count minus the card.
       expect(document.querySelectorAll("ul.trade-tombstones > li.trade-tombstone")).toHaveLength(fired.length - 1);

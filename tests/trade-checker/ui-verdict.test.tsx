@@ -47,7 +47,7 @@ describe("WarningsPanel verdict line and Tombstone order", () => {
     ];
     renderBoth(warnings);
     const verdict = document.querySelector(".trade-verdict")?.textContent;
-    expect(verdict).toBe("Warnings fired: 2 Checks passed: 3");
+    expect(verdict).toBe("Warnings: 2 Checks passed: 3");
     const list = stones();
     expect(list).toHaveLength(2);
     expect(list[0]).toContain("2.40");
@@ -70,7 +70,7 @@ describe("WarningsPanel verdict line and Tombstone order", () => {
       { id: "cost-of-risk", fired: false, observed: 10, threshold: 25 },
     ];
     renderBoth(warnings);
-    expect(document.querySelector(".trade-verdict")?.textContent).toBe("Warnings fired: 0 Checks passed: 5");
+    expect(document.querySelector(".trade-verdict")?.textContent).toBe("Warnings: 0 Checks passed: 5");
     expect(document.querySelector("ul.trade-tombstones")).toBeNull();
   });
 });

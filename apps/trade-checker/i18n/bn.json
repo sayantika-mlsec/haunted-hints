@@ -552,15 +552,15 @@
     "review": "needs-review"
   },
   "trade.verdict.fired": {
-    "text": "সতর্কতা এসেছে: {fired}",
+    "text": "সতর্কতা: {fired}",
     "review": "needs-review"
   },
   "trade.verdict.passed": {
-    "text": "পরীক্ষা পাস করেছে: {passed}",
+    "text": "পরীক্ষা পাস: {passed}",
     "review": "needs-review"
   },
   "trade.verdict.main": {
-    "text": "প্রধান সতর্কতা।",
+    "text": "প্রধান সতর্কতা:",
     "review": "needs-review"
   },
   "trade.verdict.name.risk-of-account": {

@@ -27,13 +27,13 @@ function lines(language: Language, fired: number, tooTight = false): string[] {
 
 describe("the verdict line on two lines", () => {
   it("shows the fired count and the passed count as two separate paragraphs", () => {
-    // Two fired of five: "Warnings fired: 2" and "Checks passed: 3".
-    expect(lines("en", 2)).toEqual(["Warnings fired: 2", "Checks passed: 3"]);
+    // Two fired of five: "Warnings: 2" and "Checks passed: 3".
+    expect(lines("en", 2)).toEqual(["Warnings: 2", "Checks passed: 3"]);
   });
 
   it("counts only the three shown checks while the stop is too tight", () => {
     // Reward and cost-of-risk are not shown: three shown, one fired, two passed.
-    expect(lines("en", 1, true)).toEqual(["Warnings fired: 1", "Checks passed: 2"]);
+    expect(lines("en", 1, true)).toEqual(["Warnings: 1", "Checks passed: 2"]);
   });
 
   it("shows the Bengali lines with Western digits", () => {
@@ -43,7 +43,7 @@ describe("the verdict line on two lines", () => {
     // Hand-worked: two fired of five gives "2" and "3", so each line ends on its digit.
     expect(lines("en", 2).every((line) => /\d$/.test(line))).toBe(true);
     cleanup();
-    expect(lines("bn", 2)).toEqual(["সতর্কতা এসেছে: 2", "পরীক্ষা পাস করেছে: 3"]);
+    expect(lines("bn", 2)).toEqual(["সতর্কতা: 2", "পরীক্ষা পাস: 3"]);
   });
 });
 

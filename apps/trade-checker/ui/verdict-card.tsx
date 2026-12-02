@@ -35,6 +35,22 @@ export function shownWarnings(warnings: readonly WarningResult[], stopTooTight: 
   return { fired, shownCount: shown.length };
 }
 
+/** The headline as two lines. `rest` is null when the sentence has no break. */
+export interface HeadlineLines {
+  readonly first: string;
+  readonly rest: string | null;
+}
+/**
+ * Splits a filled sentence after its first sentence end: a full stop or "।" followed by a space. A full stop inside a
+ * number (2.40) has no space after it, so it never splits. The final full stop or "।" is dropped from both lines.
+ */
+export function splitHeadline(sentence: string): HeadlineLines {
+  const trimmed = sentence.trim();
+  const match = /^(.*?[.।])\s+(.+)$/su.exec(trimmed);
+  const strip = (text: string): string => text.replace(/[.।]+$/u, "").trim();
+  if (match === null) return { first: strip(trimmed), rest: null };
+  return { first: strip(match[1] ?? ""), rest: strip(match[2] ?? "") };
+}
 /**
  * The verdict first: the eyebrow with the counts, then the main warning (the first fired warning in WARNING_IDS order)
  * as the headline, with its name and the "main" marker as the body. It is a stone only when a warning fired.
@@ -42,6 +58,15 @@ export function shownWarnings(warnings: readonly WarningResult[], stopTooTight: 
 export function VerdictCard({ warnings, fmt, stopTooTight = false, tabOff = false, t }: VerdictCardProps): ReactNode {
   const { fired, shownCount } = shownWarnings(warnings, stopTooTight);
   const main = fired[0];
+  const headline =
+    main === undefined
+      ? { first: "", rest: null }
+      : splitHeadline(
+          fillTemplate(sentenceFor(t("trade.warning." + main.id), "observed", isHiddenAnswer(fmt(main.observed, 2), t)), {
+            observed: fmt(main.observed, 2),
+            threshold: displayNumber(main.threshold, 2),
+          }),
+        );
   const classes = ["trade-verdict-card"];
   if (main !== undefined) classes.push("trade-tombstone");
   if (tabOff) classes.push("trade-tab-off");
@@ -58,18 +83,21 @@ export function VerdictCard({ warnings, fmt, stopTooTight = false, tabOff = fals
         {main !== undefined ? (
           <>
             <p className="trade-verdict-headline">
-              {fillTemplate(sentenceFor(t("trade.warning." + main.id), "observed", isHiddenAnswer(fmt(main.observed, 2), t)), {
-                observed: fmt(main.observed, 2),
-                threshold: displayNumber(main.threshold, 2),
-              })}
+              <span className="trade-verdict-headline-first">{headline.first}</span>
+              {headline.rest !== null ? (
+                <>
+                  {" "}
+                  <span className="trade-verdict-headline-rest">{headline.rest}</span>
+                </>
+              ) : null}
             </p>
             <p className="trade-verdict-body">
+              <strong className="trade-tombstone-main">{t("trade.verdict.main")}</strong>
+              {" "}
               <span className="trade-tombstone-name">
                 <span className={"trade-shape trade-shape-" + main.id} aria-hidden="true" />
                 {t("trade.verdict.name." + main.id)}
               </span>
-              {" "}
-              <strong className="trade-tombstone-main">{t("trade.verdict.main")}</strong>
             </p>
           </>
         ) : null}
