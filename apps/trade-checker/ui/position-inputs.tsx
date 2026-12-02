@@ -42,6 +42,7 @@ const MORE_ROWS: readonly NumberRow[] = [
   { field: "sharesOverride", path: "$.sharesOverride", labelKey: "trade.field.shares-override" },
 ];
 
+const SHARES_NOTE_KEY = "trade.risk.shares-box-note";
 /** The money rows. They show the currency symbol inside the box; shares and risk do not. */
 const PRICE_FIELDS: ReadonlySet<TextField> = new Set<TextField>(["account", "buyPrice", "stop", "target"]);
 
@@ -86,6 +87,7 @@ export function PositionInputs({
   const hints = priceHints(form, stopTooTight, t);
   const profile = PROFILES.find((id) => id === form.profile) ?? US_PROFILE;
   const symbol = t(CURRENCY_KEY[profile]);
+  const note = form.sharesOverride.trim() === "" ? null : t(SHARES_NOTE_KEY);
   return (
     <div className="trade-group">
       <InstrumentRow
@@ -113,6 +115,7 @@ export function PositionInputs({
         label={t("trade.field.risk-percent")}
         text={form.riskPercent}
         disabled={started}
+        note={note}
         onMove={(text) => {
           dispatch({ type: "edit", field: "riskPercent", text });
         }}
@@ -130,6 +133,7 @@ export interface MoreInputsProps {
 
 /** The Risk number box and the Shares override row. They sit in the More inputs block. */
 export function MoreInputs({ form, dispatch, errors, t }: MoreInputsProps): ReactNode {
+  const note = form.sharesOverride.trim() === "" ? null : t(SHARES_NOTE_KEY);
   return (
     <div className="trade-group">
       {MORE_ROWS.map((row) => (
@@ -138,6 +142,8 @@ export function MoreInputs({ form, dispatch, errors, t }: MoreInputsProps): Reac
           label={t(row.labelKey)}
           value={form[row.field]}
           error={errorText(errors, row.path, t)}
+          reserveError={row.field === "riskPercent"}
+          note={row.field === "riskPercent" ? note : null}
           onChange={(text) => {
             dispatch({ type: "edit", field: row.field, text });
           }}

@@ -234,6 +234,7 @@
   "trade.slider.stop": "Stop price (slider)",
   "trade.slider.target": "Target price (slider)",
   "trade.slider.disabled-reason": "Enter valid trade numbers first to use the sliders.",
+  "trade.risk.shares-box-note": "The Shares box is filled, so it is used instead of this risk setting. Clear the Shares box to use the risk.",
   "trade.minimal.predict": "Learning mode needs a valid trade with at least one share. Until then, here is a small practice question.",
   "trade.minimal.observe": "This question has one step. Use the hints if you need them.",
   "trade.minimal.explain": "Enter a valid trade above, then start learning mode again to practise with your own numbers.",

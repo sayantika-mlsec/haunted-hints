@@ -2303,3 +2303,19 @@
   color: var(--hh-color-text);
   overflow-wrap: anywhere;
 }
+
+/* A calm note under a Risk input: small, faint, not a warning. */
+.trade-field-note {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--hh-color-faint);
+}
+/* One line kept free for the Risk box error, so the rows below do not move. */
+.trade-field-error-space {
+  grid-column: 1 / -1;
+  margin: 0;
+  min-height: 1lh;
+}

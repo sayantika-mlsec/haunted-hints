@@ -128,6 +128,8 @@ export interface RiskSliderProps {
   /** The typed Risk text of the form. */
   readonly text: string;
   readonly disabled: boolean;
+  /** A calm note line under the slider, or null for none. */
+  readonly note?: string | null;
   /** Called with the new text, which the caller writes to the same field as the Risk number box. */
   readonly onMove: (text: string) => void;
 }
@@ -136,10 +138,13 @@ export interface RiskSliderProps {
  * The Risk per trade row of the Stage: label, the current value with a percent sign, and a range from 0.25 to 3.
  * The label is a span named by aria-labelledby, so the Risk number box keeps the only label element with that text.
  */
-export function RiskSlider({ label, text, disabled, onMove }: RiskSliderProps): ReactNode {
+export function RiskSlider({ label, text, disabled, note = null, onMove }: RiskSliderProps): ReactNode {
   const id = useId();
   const labelId = id + "-label";
   const value = riskSliderValue(text);
+  // The label shows a valid typed number as typed; the handle stays held to the slider range.
+  const typed = parseAnswer(text);
+  const shown = typed.ok && Number.isFinite(typed.value) ? typed.value : value;
   return (
     <div className="trade-field trade-slider trade-risk-slider">
       <span id={labelId} className="trade-slider-label">
@@ -159,8 +164,9 @@ export function RiskSlider({ label, text, disabled, onMove }: RiskSliderProps): 
         }}
       />
       <output htmlFor={id} className="trade-slider-value">
-        {displayNumber(value, 2) + "%"}
+        {displayNumber(shown, 2) + "%"}
       </output>
+      {note === null ? null : <p className="trade-field-note">{note}</p>}
     </div>
   );
 }
