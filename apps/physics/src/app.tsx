@@ -22,6 +22,7 @@ import { ObserveSlot } from "./explore/observe-slot";
 import { PredictSlot } from "./explore/predict-slot";
 import { KEYS } from "./keys";
 import { MuteButton } from "./mute-button";
+import { LessonSwitch } from "./header/lesson-switch";
 import { PhysicsHeader, physicsSubtitle } from "./header/physics-header";
 import { AssumptionsButton } from "./stage/assumptions-button";
 import { ExploreCircuit } from "./stage/explore-circuit";
@@ -66,10 +67,11 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
   useLayoutEffect(() => {
     applyTitle(title);
   }, [applyTitle, title]);
-  const startLesson2 = (): void => {
-    setSession(createSession(content, "l2", engine.getState().language));
+  const startLesson = (next: LessonId): void => {
+    setSession(createSession(content, next, engine.getState().language));
     setPrediction(null);
     setPressed(false);
+    setAssumptionsOpen(false);
   };
   return (
     <AppRoot engine={engine}>
@@ -82,6 +84,7 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
         navLabel={t(KEYS.shell.headerLabel)}
         toggles={
           <>
+            <LessonSwitch t={t} slot={slot} onSelect={startLesson} />
             <LanguageToggle engine={engine} catalogues={content.catalogues} />
             <MuteButton t={t} />
           </>
@@ -163,7 +166,7 @@ export function PhysicsApp({ content, readStartHash, applyTitle }: PhysicsAppPro
         </div>
       ) : null}
       <CompletedScreen engine={engine} catalogues={content.catalogues}>
-        {slot === "l1" ? <Button onClick={startLesson2}>{t(KEYS.completed.startLesson2)}</Button> : null}
+        {slot === "l1" ? <Button onClick={() => startLesson("l2")}>{t(KEYS.completed.startLesson2)}</Button> : null}
       </CompletedScreen>
           </>
         }

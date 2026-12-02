@@ -12,6 +12,7 @@
   "physics.header.step-done": { "text": "সম্পন্ন", "review": "needs-review" },
   "physics.header.problem": { "text": "অঙ্ক", "review": "needs-review" },
   "physics.header.problem-of": { "text": "/", "review": "needs-review" },
+  "physics.header.lesson-switch-label": { "text": "পাঠ বেছে নাও", "review": "needs-review" },
   "physics.shell.header-label": { "text": "পাঠের শিরোনাম", "review": "needs-review" },
   "physics.shell.stage-label": { "text": "বর্তনী", "review": "needs-review" },
   "physics.shell.card-label": { "text": "পাঠের ধাপ", "review": "needs-review" },

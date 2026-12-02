@@ -60,6 +60,7 @@ export const KEYS = {
     stepDone: "physics.header.step-done",
     problem: "physics.header.problem",
     problemOf: "physics.header.problem-of",
+    lessonSwitchLabel: "physics.header.lesson-switch-label",
   },
   shell: {
     headerLabel: "physics.shell.header-label",

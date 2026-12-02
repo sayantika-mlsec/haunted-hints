@@ -12,6 +12,7 @@
   "physics.header.step-done": "Done",
   "physics.header.problem": "Problem",
   "physics.header.problem-of": "of",
+  "physics.header.lesson-switch-label": "Choose a lesson",
   "physics.shell.header-label": "Lesson header",
   "physics.shell.stage-label": "Circuit",
   "physics.shell.card-label": "Lesson steps",

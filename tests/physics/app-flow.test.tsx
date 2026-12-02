@@ -23,6 +23,8 @@ afterEach(() => {
   window.location.hash = "";
 });
 
+// The lesson switch reuses the hh-language classes, so the language buttons are picked out by their lang attribute.
+const LANGUAGE_BUTTONS = ".hh-language button[lang]";
 function shared(key: string, language: Language): string {
   return translate(sharedCatalogues, key, language);
 }
@@ -72,7 +74,7 @@ describe("PhysicsApp route [fixture]", () => {
       clickNamed(startLesson2Name(content, language));
       expect(document.querySelector(".hh-root")?.getAttribute("lang")).toBe(language);
       driveLesson(content, "l2");
-      expect(screen.getAllByRole("button")).toHaveLength(3);
+      expect(screen.getAllByRole("button")).toHaveLength(5);
       expect(errorSpy).not.toHaveBeenCalled();
     });
   }
@@ -109,7 +111,7 @@ describe("PhysicsApp route [fixture]", () => {
     render(content, "", false);
     const name = startLesson2Name(content, "en");
     expect(screen.queryByRole("button", { name })).toBeNull();
-    expect(screen.getAllByRole("button")).toHaveLength(4);
+    expect(screen.getAllByRole("button")).toHaveLength(6);
     expect(document.querySelector("a, [href]")).toBeNull();
     driveLesson(content, "l1");
     expect(screen.getByRole("button", { name })).toBeTruthy();
@@ -133,10 +135,10 @@ describe("PhysicsApp route [fixture]", () => {
       }
     }
     const root = document.querySelector(".hh-root");
-    const buttons = Array.from(document.querySelectorAll(".hh-language button"));
+    const buttons = Array.from(document.querySelectorAll(LANGUAGE_BUTTONS));
     fireEvent.click(screen.getByRole("button", { name: startLesson2Name(content, "bn") }));
     expect(document.querySelector(".hh-root")).toBe(root);
-    const after = Array.from(document.querySelectorAll(".hh-language button"));
+    const after = Array.from(document.querySelectorAll(LANGUAGE_BUTTONS));
     expect(after).toHaveLength(2);
     after.forEach((node, i) => expect(node).toBe(buttons[i]));
     expect(root?.getAttribute("lang")).toBe("bn");
@@ -157,7 +159,7 @@ describe("PhysicsApp route [fixture]", () => {
     const content = makeFixtureContent();
     render(content, "#lesson-2", false);
     driveLesson(content, "l2");
-    expect(screen.getAllByRole("button")).toHaveLength(3);
+    expect(screen.getAllByRole("button")).toHaveLength(5);
     expect(screen.queryByRole("button", { name: startLesson2Name(content, "en") })).toBeNull();
   });
 });
@@ -223,8 +225,8 @@ describe("hash start [fixture]", () => {
     const content = makeFixtureContent();
     render(content, "", false);
     const names = screen.getAllByRole("button").map((b) => b.textContent);
-    expect(names).toHaveLength(4);
-    expect(document.querySelectorAll(".hh-language button")).toHaveLength(2);
+    expect(names).toHaveLength(6);
+    expect(document.querySelectorAll(LANGUAGE_BUTTONS)).toHaveLength(2);
     expect(document.querySelector("a")).toBeNull();
     expect(document.querySelector("[href]")).toBeNull();
   });
@@ -245,10 +247,10 @@ describe("Language [fixture]", () => {
     const content = makeFixtureContent();
     render(content, "", false);
     const root = document.querySelector(".hh-root");
-    const buttons = Array.from(document.querySelectorAll(".hh-language button"));
+    const buttons = Array.from(document.querySelectorAll(LANGUAGE_BUTTONS));
     switchTo("bn");
     expect(document.querySelector(".hh-root")).toBe(root);
-    Array.from(document.querySelectorAll(".hh-language button")).forEach((node, i) =>
+    Array.from(document.querySelectorAll(LANGUAGE_BUTTONS)).forEach((node, i) =>
       expect(node).toBe(buttons[i]),
     );
     expect(root?.getAttribute("lang")).toBe("bn");
@@ -304,7 +306,7 @@ describe("Language [fixture]", () => {
     driveLesson(content, "l1");
     clickNamed(startLesson2Name(content, "bn"));
     expect(document.querySelector(".hh-root")?.getAttribute("lang")).toBe("bn");
-    const active = document.querySelector('.hh-language button[aria-pressed="true"]');
+    const active = document.querySelector(`${LANGUAGE_BUTTONS}[aria-pressed="true"]`);
     expect(active?.getAttribute("lang")).toBe("bn");
     expect(document.title).toBe(translate(content.catalogues, KEYS.app.title, "bn"));
   });
@@ -340,7 +342,7 @@ describe("PhysicsApp route [content]", () => {
       clickNamed(startLesson2Name(PHYSICS_CONTENT, language));
       expect(document.querySelector(".hh-root")?.getAttribute("lang")).toBe(language);
       driveLesson(PHYSICS_CONTENT, "l2");
-      expect(screen.getAllByRole("button")).toHaveLength(3);
+      expect(screen.getAllByRole("button")).toHaveLength(5);
       expect(errorSpy).not.toHaveBeenCalled();
     });
   }
