@@ -33,7 +33,7 @@ function draw(language: Language, winRate: string, trades: number, hidden: reado
     />,
   );
 }
-const numbers = (): string[] => Array.from(document.querySelectorAll("ul.trade-sim-stones > li.trade-tombstone")).map((li) => li.textContent ?? "");
+const numbers = (): string[] => Array.from(document.querySelectorAll("ul.trade-sim-stones > li.trade-tombstone")).map((li) => Array.from(li.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent ?? "").join(""));
 const caption = (): Element | null => document.querySelector(".trade-sim-stones-caption");
 function block(selector: string): Map<string, string> {
   const found = cssBlocks(css).filter((b) => b.media === null && b.selector === selector);
@@ -82,6 +82,27 @@ describe("Simulate numbered tombstones (Requirement 193)", () => {
     expect(block(".trade-sim-stones .trade-tombstone::before").get("z-index")).toBe("-1");
     expect(css).not.toMatch(/\.trade-sim-stones \.trade-tombstone:nth-child/);
     expect(block(".trade-sim-stones").get("flex-wrap")).toBe("wrap");
+  });
+  it("letters each stone with an aria-hidden RIP above the number, and draws no crack rule", () => {
+    draw("en", "0", 3);
+    const stones = Array.from(document.querySelectorAll("ul.trade-sim-stones > li.trade-tombstone"));
+    expect(stones).toHaveLength(3);
+    for (const li of stones) {
+      const rip = li.querySelectorAll("span.trade-sim-stone-rip");
+      expect(rip).toHaveLength(1);
+      expect(rip[0].textContent).toBe("RIP");
+      expect(rip[0].getAttribute("aria-hidden")).toBe("true");
+      expect(li.hasAttribute("aria-label")).toBe(false);
+    }
+    const rule = block(".trade-sim-stones .trade-sim-stone-rip");
+    expect(rule.get("position")).toBe("absolute");
+    expect(rule.get("color")).toBe("#b4b7bd");
+    // Hand-worked: the number is centred at 4.75rem / 2 = 2.375rem. The lettering runs from 1.125rem to 1.125 + 0.625 = 1.75rem, above it.
+    expect(rule.get("top")).toBe("1.125rem");
+    expect(rule.get("font-size")).toBe("0.625rem");
+    const simRules = cssBlocks(css).filter((b) => b.selector.includes("trade-sim-stones"));
+    for (const b of simRules) expect(b.selector + b.body).not.toMatch(/crack/i);
+    expect(simRules.some((b) => /clip-path|polygon/.test(b.body))).toBe(false);
   });
   it("shows the caption as a block on its own line, wrapping at any width", () => {
     const rule = block(".trade-sim-stones-caption");

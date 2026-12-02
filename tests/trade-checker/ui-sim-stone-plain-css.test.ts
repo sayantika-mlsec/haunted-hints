@@ -31,11 +31,20 @@ describe("Simulate stone image (Requirement 202)", () => {
   });
   it("keeps the stone path, the outline, the mist line, the soil base and the viewBox", () => {
     expect(sim).toContain("viewBox='0 0 30 38'");
-    expect(sim).toContain("<path d='M3 35V16C3 8 9 3 15 3L20 3.5L22 7L27 8V35Z' fill='url(#g)' stroke='#2a2c30' stroke-width='2.5'/>");
+    expect(sim).toContain("<path d='M3 35V16C3 8.7 8.4 3 15 3C21.6 3 27 8.7 27 16V35Z' fill='url(#g)' stroke='#2a2c30' stroke-width='2.5'/>");
     expect(sim).toContain("stop-color='#6e7176'");
     expect(sim).toContain("stop-color='#43464b'");
     expect(sim).toContain("<ellipse cx='15' cy='33' rx='11' ry='2'");
     expect(sim).toContain("<rect x='0' y='35' width='30' height='3' fill='#1a1612'/>");
+  });
+  it("outlines a clean arch: straight sides, two mirrored curves, no notch, chip or step", () => {
+    // Hand-worked: the left side is x 3 and the right side x 27, so the axis is (3 + 27) / 2 = 15. The curves run from (3, 16) to the
+    // top (15, 3) and on to (27, 16): the control points 8.7 and 21.6 mirror about 15 (15 - 8.4 = 6.6 = 21.6 - 15).
+    const outline = /<path d=.([^']*). fill=.url\(#g\)/.exec(sim)?.[1] ?? "";
+    expect(outline).toBe("M3 35V16C3 8.7 8.4 3 15 3C21.6 3 27 8.7 27 16V35Z");
+    expect(outline).not.toContain("L");
+    expect(outline).not.toContain("L20 3.5");
+    expect(outline.match(/[MLHVCZ]/g)).toEqual(["M", "V", "C", "C", "V", "Z"]);
   });
   it("is shapes only: no text, link, external URL, script or animation", () => {
     expect(sim).not.toMatch(/<text|<tspan|<script|<animate|<set\b|<image|<use|<style|font|href/i);

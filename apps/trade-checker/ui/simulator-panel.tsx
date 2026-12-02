@@ -130,6 +130,9 @@ export function SimulatorResults({
             <ul className="trade-sim-stones" aria-hidden="true">
               {Array.from({ length: stones }, (_, index) => (
                 <li key={index} className="trade-tombstone">
+                  <span className="trade-sim-stone-rip" aria-hidden="true">
+                    RIP
+                  </span>
                   {fmt(index + 1, 0)}
                 </li>
               ))}
