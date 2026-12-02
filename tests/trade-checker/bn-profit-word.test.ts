@@ -47,7 +47,7 @@ describe("the Bengali word for profit", () => {
       const entry = bn[key];
       expect(entry, key).toBeDefined();
       expect(textOf(entry!), key).toContain("\u09b2\u09be\u09ad");
-      expect((entry as { review?: string }).review, key).toBe("needs-review");
+      expect((entry as { review?: string }).review, key).toBe("reviewed");
     }
   });
 

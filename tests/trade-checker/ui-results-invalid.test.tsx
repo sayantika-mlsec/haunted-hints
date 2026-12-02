@@ -24,12 +24,12 @@ function renderInvalid(): void {
 }
 
 describe("trade.results.invalid", () => {
-  it("is a catalogue key with English text and a Bengali text marked for review", () => {
+  it("is a catalogue key with English text and a reviewed Bengali text", () => {
     expect(TRADE_UI_KEYS).toContain(KEY);
     expect((enJson as Record<string, unknown>)[KEY]).toBe(MESSAGE);
     expect((bnJson as Record<string, unknown>)[KEY]).toEqual({
       text: "এখনও কোনো ফল নেই। যে ইনপুটে ভুল দেখাচ্ছে সেটি ঠিক করুন।",
-      review: "needs-review",
+      review: "reviewed",
     });
     expect(translate(STATIC_CATALOGUES, KEY, "en")).toBe(MESSAGE);
   });

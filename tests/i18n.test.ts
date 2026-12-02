@@ -148,14 +148,8 @@ describe("needsReviewKeys", () => {
     expect(needsReviewKeys({ en: {}, bn: {} }, "bn")).toEqual([]);
   });
 
-  test("shared bn keys are all needs-review; shared en has none", () => {
-    // Expected = the five engine keys + every "ui." key in sharedCatalogues.en, default sort.
-    // Engine keys: engine.message.empty-input, engine.message.not-a-number,
-    // engine.message.out-of-range, engine.message.unit-missing, engine.message.unit-mismatch.
-    // Expected: the five engine keys plus every ui. key in the shared en catalogue, sorted.
-    const uiKeys = Object.keys(sharedCatalogues.en).filter((k) => k.startsWith("ui."));
-    const expected = [...ENGINE_MESSAGE_KEYS, ...uiKeys].sort();
-    expect(needsReviewKeys(sharedCatalogues, "bn")).toEqual(expected);
+  test("no shared Bengali key needs review; shared en has none", () => {
+    expect(needsReviewKeys(sharedCatalogues, "bn")).toEqual([]);
     expect(needsReviewKeys(sharedCatalogues, "en")).toEqual([]);
   });
 });

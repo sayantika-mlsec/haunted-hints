@@ -273,9 +273,9 @@ describe("new chart keys", () => {
     }
   });
 
-  it("are Bengali needs-review entries with Western digits only", () => {
+  it("are Bengali reviewed entries with Western digits only", () => {
     for (const key of KEYS) {
-      expect(bn[key]!.review, key).toBe("needs-review");
+      expect(bn[key]!.review, key).toBe("reviewed");
       expect(bn[key]!.text, key).not.toMatch(/[\u09E6-\u09EF]/);
     }
   });

@@ -76,17 +76,17 @@ describe("UI catalogue entries (R5.2 to R5.5)", () => {
     }
   });
 
-  test("English entries are plain strings and Bengali ui. entries are needs-review objects", () => {
+  test("English entries are plain strings and Bengali ui. entries are reviewed objects", () => {
     for (const key of UI_KEYS) {
       expect(typeof sharedCatalogues.en[key]).toBe("string");
       const bn = sharedCatalogues.bn[key];
       expect(typeof bn).toBe("object");
-      expect(typeof bn === "string" ? null : bn?.review).toBe("needs-review");
+      expect(typeof bn === "string" ? null : bn?.review).toBe("reviewed");
     }
     const bn = sharedCatalogues.bn;
     for (const key of Object.keys(bn).filter((k) => k.startsWith("ui."))) {
       const entry = bn[key];
-      expect(typeof entry === "string" ? null : entry?.review, key).toBe("needs-review");
+      expect(typeof entry === "string" ? null : entry?.review, key).toBe("reviewed");
     }
   });
 
@@ -101,11 +101,11 @@ describe("UI catalogue entries (R5.2 to R5.5)", () => {
     expect(checkParity(sharedCatalogues).errors).toEqual([]);
   });
 
-  test("needsReviewKeys lists the five engine keys and thirty-one ui keys, sorted", () => {
+  test("no Bengali key needs review in the shared catalogue", () => {
     // 5 engine + 31 ui = 36 keys, sorted by UTF-16 code unit (default sort).
     const expected = [...ENGINE_MESSAGE_KEYS, ...UI_KEYS].sort();
     expect(expected).toHaveLength(36);
-    expect(needsReviewKeys(sharedCatalogues, "bn")).toEqual(expected);
+    expect(needsReviewKeys(sharedCatalogues, "bn")).toEqual([]);
   });
 
   test("merging with the lesson fixture catalogues has no key-collision (R18.19)", () => {
@@ -151,7 +151,7 @@ describe("Property 1", () => {
           expect(/(?![0-9])\p{Nd}/u.test(text), `${language}:${key}`).toBe(false);
         }
         const bn = sharedCatalogues.bn[key];
-        expect(typeof bn === "string" ? null : bn?.review, key).toBe("needs-review");
+        expect(typeof bn === "string" ? null : bn?.review, key).toBe("reviewed");
       }
 
       // Reverse direction: every ui. key in either shared catalogue is in UI_KEYS.
@@ -162,7 +162,7 @@ describe("Property 1", () => {
       }
       for (const key of Object.keys(sharedCatalogues.bn).filter((k) => k.startsWith("ui."))) {
         const entry = sharedCatalogues.bn[key];
-        expect(typeof entry === "string" ? null : entry?.review, key).toBe("needs-review");
+        expect(typeof entry === "string" ? null : entry?.review, key).toBe("reviewed");
       }
 
       // Parity, collision-free merge, and Forbidden_Terms.

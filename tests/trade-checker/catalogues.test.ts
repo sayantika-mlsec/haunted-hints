@@ -68,10 +68,9 @@ describe("trade checker catalogues", () => {
     if (!merged.ok) expect(merged.errors).toEqual([]);
   });
 
-  it("lists every Bengali entry in needsReviewKeys", () => {
+  it("no Bengali key needs review", () => {
     const listed = needsReviewKeys(TRADE, "bn");
-    expect(listed).toEqual(Object.keys(TRADE.bn).sort());
-    expect(listed.length).toBeGreaterThan(0);
+    expect(listed).toEqual([]);
     expect(needsReviewKeys(TRADE, "en")).toEqual([]);
   });
 

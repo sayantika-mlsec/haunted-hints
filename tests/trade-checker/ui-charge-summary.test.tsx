@@ -147,12 +147,12 @@ describe("Check tab with the charge summary", () => {
 });
 
 describe("ChargeSummary text in both languages", () => {
-  it("has English and Bengali text for each new key, and the Bengali entries are marked needs-review", () => {
+  it("has English and Bengali text for each new key, and the Bengali entries are marked reviewed", () => {
     for (const key of ["trade.checks.summary-at-target", "trade.checks.summary-at-stop", "trade.checks.summary-link"]) {
       expect(t(key), key).not.toBe("");
       expect(tBn(key), key).not.toBe("");
       expect(tBn(key), key).not.toBe(t(key));
-      expect((bnJson as Record<string, { review: string }>)[key]?.review, key).toBe("needs-review");
+      expect((bnJson as Record<string, { review: string }>)[key]?.review, key).toBe("reviewed");
       expect(typeof (enJson as Record<string, unknown>)[key], key).toBe("string");
     }
     expect(t("trade.checks.summary-link")).toBe("See below for more details");

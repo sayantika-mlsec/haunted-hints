@@ -1,12 +1,12 @@
 {
-  "ui.phase.predict.title": { "text": "অনুমান করুন", "review": "needs-review" },
-  "ui.phase.observe.title": { "text": "পর্যবেক্ষণ করুন", "review": "needs-review" },
-  "ui.phase.completed.message": { "text": "আপনি এই পাঠ শেষ করেছেন।", "review": "needs-review" },
-  "ui.phase.start-practise": { "text": "অনুশীলন শুরু করুন", "review": "needs-review" },
-  "ui.practise.answer-label": { "text": "আপনার উত্তর", "review": "needs-review" },
-  "ui.practise.submit": { "text": "উত্তর যাচাই করুন", "review": "needs-review" },
-  "ui.practise.advance": { "text": "এগিয়ে যান", "review": "needs-review" },
-  "engine.message.empty-input": { "text": "প্রথমে একটি সংখ্যা লিখুন।", "review": "needs-review" },
-  "engine.message.not-a-number": { "text": "এটি সংখ্যা নয়। এভাবে লিখুন: 2.5", "review": "needs-review" },
-  "engine.message.unit-missing": { "text": "একটি একক বেছে নিন।", "review": "needs-review" }
+  "ui.phase.predict.title": { "text": "অনুমান করুন", "review": "reviewed" },
+  "ui.phase.observe.title": { "text": "পর্যবেক্ষণ করুন", "review": "reviewed" },
+  "ui.phase.completed.message": { "text": "আপনি এই পাঠ শেষ করেছেন।", "review": "reviewed" },
+  "ui.phase.start-practise": { "text": "অনুশীলন শুরু করুন", "review": "reviewed" },
+  "ui.practise.answer-label": { "text": "আপনার উত্তর", "review": "reviewed" },
+  "ui.practise.submit": { "text": "উত্তর যাচাই করুন", "review": "reviewed" },
+  "ui.practise.advance": { "text": "এগিয়ে যান", "review": "reviewed" },
+  "engine.message.empty-input": { "text": "প্রথমে একটি সংখ্যা লিখুন।", "review": "reviewed" },
+  "engine.message.not-a-number": { "text": "এটি সংখ্যা নয়। এভাবে লিখুন: 2.5", "review": "reviewed" },
+  "engine.message.unit-missing": { "text": "একটি একক বেছে নিন।", "review": "reviewed" }
 }

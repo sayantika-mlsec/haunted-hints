@@ -5,7 +5,7 @@ import { SIM_KEYS } from "../../apps/trade-checker/src/sim-keys";
 import { TRADE_UI_KEYS } from "../../apps/trade-checker/src/trade-keys";
 
 // Requirement 158: the catalogue keys of the drop tiles, the Risk per trade row and the zero-account sentence.
-// Each English entry is a plain string. Each Bengali entry is a needs-review entry with the same {name} placeholders, in
+// Each English entry is a plain string. Each Bengali entry is a reviewed entry with the same {name} placeholders, in
 // Western digits. The keys sit in the two catalogues only: the key lists SIM_KEYS and TRADE_UI_KEYS are not changed.
 const EXPECTED: Readonly<Record<string, { readonly en: string; readonly names: readonly string[] }>> = {
   "trade.sim.stage.risk-per-trade": { en: "Risk per trade", names: [] },
@@ -36,12 +36,12 @@ describe("account figure keys (Requirement 158)", () => {
     for (const key of KEYS) expect(en[key], key).toBe(EXPECTED[key].en);
   });
 
-  it("holds each key in Bengali as a needs-review entry with text", () => {
+  it("holds each key in Bengali as a reviewed entry with text", () => {
     for (const key of KEYS) {
       const entry = bn[key];
       expect(typeof entry?.text, key).toBe("string");
       expect((entry?.text as string).length, key).toBeGreaterThan(0);
-      expect(entry?.review, key).toBe("needs-review");
+      expect(entry?.review, key).toBe("reviewed");
     }
   });
 

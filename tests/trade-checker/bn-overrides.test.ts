@@ -24,8 +24,8 @@ describe("trade checker Bengali overrides", () => {
   it("has exactly ten keys", () => {
     expect(KEYS).toHaveLength(10);
   });
-  it("every override has needs-review status", () => {
-    for (const key of KEYS) expect(OVERRIDES[key]).toMatchObject({ review: "needs-review" });
+  it("every override has reviewed status", () => {
+    for (const key of KEYS) expect(OVERRIDES[key]).toMatchObject({ review: "reviewed" });
   });
   it("every override key exists in the shared Bengali catalogue", () => {
     for (const key of KEYS) expect(sharedCatalogues.bn[key], key).toBeDefined();

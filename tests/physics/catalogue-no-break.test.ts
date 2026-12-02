@@ -161,7 +161,8 @@ describe("catalogue files: only spaces changed", () => {
       expect([...NOW[lang].keys()].filter((k) => !added.includes(k)), lang).toEqual([...OLD[lang].keys()]);
       for (const [key, before] of OLD[lang]) {
         const after = entryOf(lang, key);
-        expect(after.review, `${lang} ${key} review`).toBe(before.review);
+        // The snapshot has Bengali as "needs-review"; the intended current mark is "reviewed" (English stays plain, null).
+        expect(after.review, `${lang} ${key} review`).toBe(lang === "bn" ? "reviewed" : before.review);
         expect(after.shape, `${lang} ${key} shape`).toEqual(before.shape);
       }
     }

@@ -1,1482 +1,1482 @@
 {
   "trade.charge.brokerage": {
     "text": "ব্রোকারেজ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.charge.commission": {
     "text": "কমিশন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.charge.stt": {
     "text": "সিকিউরিটিজ ট্রানজ্যাকশন ট্যাক্স (STT)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.charge.exchange-txn": {
     "text": "এক্সচেঞ্জ লেনদেন চার্জ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.charge.sebi-fee": {
     "text": "SEBI টার্নওভার ফি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.charge.gst": {
     "text": "GST",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.charge.stamp-duty": {
     "text": "স্ট্যাম্প ডিউটি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.charge.dp-charge": {
     "text": "ডিপজিটরি (DP) চার্জ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.charge.sec-fee": {
     "text": "SEC ধারা 31 ফি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.charge.finra-taf": {
     "text": "FINRA ট্রেডিং অ্যাক্টিভিটি ফি (TAF)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.setting.india-brokerage": {
     "text": "ভারতে ব্রোকারেজ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.setting.india-dp-charge": {
     "text": "ভারতে DP চার্জ, প্রতিটি বিক্রয়ে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.setting.us-commission": {
     "text": "মার্কিন বাজারে কমিশন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.total.buy-side": {
     "text": "ক্রয়ের দিকের মোট",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.total.sell-side": {
     "text": "বিক্রয়ের দিকের মোট",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.total.round-trip": {
     "text": "কেনা-বেচা মিলিয়ে মোট",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.scope-note": {
     "text": "এই টুল শুধু একটি ট্রেডের অঙ্ক যাচাই করে। এটি কোনো ট্রেড করার পরামর্শ বা বিনিয়োগের পরামর্শ দেয় না। এখানে আছে মার্কিন স্টক ও ETF, এবং ডেলিভারির জন্য কেনা ভারতীয় স্টক ও ETF। ফিউচার ও অপশন নেই। হিসাবে ধরা হয়েছে আইনি ফি ও এখানে তালিকাভুক্ত ব্রোকারের চার্জ। স্প্রেড, স্লিপেজ, লাভের উপর কর এবং মুদ্রা রূপান্তরের খরচ ধরা হয়নি।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.india-etf-delivery.buy.stamp-duty": {
     "text": "এক্সচেঞ্জে কেনা ETF-এর স্ট্যাম্প ডিউটি স্টকের সমান ধরা হয়েছে। কোনো উৎস-পাতায় ETF-এর হার পাওয়া যায়নি।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.us-stock-etf.sell.sec-fee-min": {
     "text": "বিক্রয়ে SEC ফি-র সর্বনিম্ন পরিমাণ এক সেন্ট। এটি একটি ব্রোকারের সহায়তা-পাতা থেকে নেওয়া, SEC থেকে নয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.us-stock-etf.sell.finra-taf": {
     "text": "বিক্রি করা প্রতি শেয়ারে FINRA ফি ধরা হয়েছে সাময়িক বিরতির পরে যে হার চালু হওয়ার কথা, সেই হারে। বিরতি ও পরের হার এমন নথি থেকে নেওয়া, যা আংশিক যাচাই করা হয়েছে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.us-stock-etf.sell.finra-taf-max": {
     "text": "প্রতি বিক্রয়ে FINRA ফি-র সর্বোচ্চ সীমা এখনকার সীমাই ধরা হয়েছে। FINRA এটি অপরিবর্তিত রাখতে নথি জমা দিয়েছে, কিন্তু সেই নথি আংশিক যাচাই করা হয়েছে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.us-stock-etf.sell.finra-taf-min": {
     "text": "প্রতি বিক্রয়ে FINRA ফি-র সর্বনিম্ন পরিমাণ এক সেন্ট। শুধু তৃতীয় পক্ষের পাতা দেখা হয়েছে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.us-stock-etf.buy.commission": {
     "text": "কেনার সময় ব্রোকারের কমিশন ডিফল্টভাবে শূন্য। আপনার ব্রোকার অনুযায়ী খরচের সেটিংসে বদলে নিন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.us-stock-etf.sell.commission": {
     "text": "বিক্রির সময় ব্রোকারের কমিশন ডিফল্টভাবে শূন্য। আপনার ব্রোকার অনুযায়ী খরচের সেটিংসে বদলে নিন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.us-sec-fee-rounding": {
     "text": "SEC ফি-র আসন্ন মান বাড়িয়ে পরের সেন্ট পর্যন্ত নেওয়া হয়। এটি একটি ব্রোকারের সহায়তা-পাতা থেকে নেওয়া, SEC থেকে নয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.us-finra-fee-rounding": {
     "text": "FINRA ফি-র আসন্ন মানও SEC ফি-র মতোই বাড়িয়ে পরের সেন্ট পর্যন্ত নেওয়া হয়। এটি একটি অনুমান।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.india-etf-dp-no-discount": {
     "text": "মিউচুয়াল ফান্ড ও বন্ডের কিছু বিক্রয়ে Zerodha যে বাড়তি DP ছাড় দেয়, ETF-এর ক্ষেত্রে তা প্রযোজ্য নয় বলে ধরা হয়েছে। পুরো DP চার্জ নেওয়া হয়েছে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.title": {
     "text": "Haunted Hints: ট্রেড চেকার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.position": {
     "text": "আপনার ট্রেড",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.settings": {
     "text": "খরচের সেটিংস",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.thresholds": {
     "text": "সতর্কতার সীমা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.outputs": {
     "text": "ফলাফল",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.charges": {
     "text": "চার্জ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.break-even": {
     "text": "ব্রেক-ইভেন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.warnings": {
     "text": "সতর্কতা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.edge": {
     "text": "এজ চেক",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.learn": {
     "text": "শেখার মোড",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.subtitle.check": {
     "text": "একটি ট্রেডের খরচ ও ঝুঁকি যাচাই করুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.subtitle.learn": {
     "text": "খরচ ও ঝুঁকি কীভাবে জমে, ধাপে ধাপে শিখুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.subtitle.simulate": {
     "text": "টানা লোকসান কত লম্বা হতে পারে, দেখুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tabs.label": {
     "text": "দেখার বিভাগ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tabs.check": {
     "text": "যাচাই",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tabs.learn": {
     "text": "শেখা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tabs.simulate": {
     "text": "টানা লোকসান",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.shell.stage-label": {
     "text": "আপনার ট্রেডের ইনপুট",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.shell.card-label": {
     "text": "ফলাফল ও সরঞ্জাম",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.results.invalid": {
     "text": "এখনও কোনো ফল নেই। যে ইনপুটে ভুল দেখাচ্ছে সেটি ঠিক করুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.details.warning-limits": {
     "text": "সতর্কতার সীমা ({count})",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.details.assumptions": {
     "text": "ধরে নেওয়া বিষয় ({count})",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.inputs.more": {
     "text": "আরও ইনপুট",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.footer.sources": {
     "text": "চার্জের উৎস: {sources}।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.footer.model-note": {
     "text": "অনুমানভিত্তিক মডেল, কোনো উৎস-লিংক নেই: {notes}।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.footer.checked": {
     "text": "হার যাচাই করা হয়েছে {date} তারিখে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.footer.india-product": {
     "text": "পণ্য: Delivery (CNC)। ব্রোকার: Zerodha।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.footer.not-advice": {
     "text": "এটি বিনিয়োগের পরামর্শ নয়",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.hint.stop": {
     "text": "ক্রয়মূল্যের চেয়ে {percent}% নিচে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.hint.target": {
     "text": "ক্রয়মূল্যের চেয়ে {reward}R উপরে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.market-toggle.label": {
     "text": "বাজারের দেশ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.mute.label": {
     "text": "শব্দ বন্ধ করুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.market-toggle.us": {
     "text": "মার্কিন $",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.market-toggle.india": {
     "text": "ভারত ₹",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.market-toggle.instrument-label": {
     "text": "ইনস্ট্রুমেন্টের ধরন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.market-toggle.stock": {
     "text": "স্টক",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.market-toggle.etf": {
     "text": "ইটিএফ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.market-toggle.delivery": {
     "text": "Delivery (CNC)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.market-toggle.broker": {
     "text": "Zerodha",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.notes": {
     "text": "টীকা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.assumptions": {
     "text": "ধরে নেওয়া বিষয়",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.field.market": {
     "text": "বাজার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.field.account": {
     "text": "অ্যাকাউন্টের আকার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.field.buy-price": {
     "text": "ক্রয়মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.field.stop": {
     "text": "স্টপ মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.field.target": {
     "text": "টার্গেট মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.field.shares-override": {
     "text": "শেয়ারের সংখ্যা (ঐচ্ছিক, হিসাব করা সংখ্যার বদলে বসবে)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.field.risk-percent": {
     "text": "প্রতি ট্রেডে ঝুঁকি (অ্যাকাউন্টের %)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.field.win-rate": {
     "text": "জেতার হার (%)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.market.us-stock-etf": {
     "text": "মার্কিন স্টক বা ETF",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.market.india-stock-delivery": {
     "text": "ভারতীয় স্টক, ডেলিভারি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.market.india-etf-delivery": {
     "text": "ভারতীয় ETF, ডেলিভারি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.currency.inr": {
     "text": "₹",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.currency.usd": {
     "text": "$",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.market-unknown": {
     "text": "তালিকা থেকে একটি বাজার বেছে নিন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.account-invalid": {
     "text": "অ্যাকাউন্টের আকার 0-এর চেয়ে বড় একটি সংখ্যা হতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.buy-price-invalid": {
     "text": "ক্রয়মূল্য 0-এর চেয়ে বড় একটি সংখ্যা হতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.stop-invalid": {
     "text": "স্টপ মূল্য 0-এর চেয়ে বড় একটি সংখ্যা হতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.target-invalid": {
     "text": "টার্গেট মূল্য 0-এর চেয়ে বড় একটি সংখ্যা হতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.stop-not-below-buy": {
     "text": "স্টপ মূল্য ক্রয়মূল্যের চেয়ে কম হতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.target-not-above-buy": {
     "text": "টার্গেট মূল্য ক্রয়মূল্যের চেয়ে বেশি হতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.settings-invalid": {
     "text": "খরচের এক বা একাধিক সেটিং বৈধ নয়। খরচের সেটিংস দেখুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.setting-invalid": {
     "text": "এই সেটিংটি 0 বা তার বেশি একটি সংখ্যা হতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.risk-percent-invalid": {
     "text": "প্রতি ট্রেডে ঝুঁকি একটি বৈধ শতাংশ হতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.threshold-invalid": {
     "text": "সতর্কতার সীমা একটি বৈধ সংখ্যা হতে হবে। শতাংশের সীমা 100-এর বেশি হতে পারে না।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.shares-override-invalid": {
     "text": "শেয়ারের সংখ্যা একটি পূর্ণসংখ্যা হতে হবে, অথবা ঘরটি খালি রাখুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.shares-override-exceeds-account": {
     "text": "এত শেয়ার কিনতে অ্যাকাউন্টের আকারের চেয়ে বেশি টাকা লাগবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.win-rate-invalid": {
     "text": "জেতার হার 0 থেকে 100-এর মধ্যে হতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.value-not-finite": {
     "text": "এটি ব্যবহারযোগ্য সংখ্যা নয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rule.value-too-large": {
     "text": "সংখ্যাটি ব্যবহার করার পক্ষে অনেক বড়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.shares.source-formula": {
     "text": "আপনার ঝুঁকির সীমা ও অ্যাকাউন্ট থেকে হিসাব করা।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.shares.source-override": {
     "text": "আপনি নিজে দিয়েছেন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.shares-zero.risk": {
     "text": "এই স্টপ দূরত্বে ঝুঁকির সীমা অনুযায়ী একটি শেয়ারও কেনা যায় না।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.shares-zero.afford": {
     "text": "এই ক্রয়মূল্যে অ্যাকাউন্টের টাকায় একটি শেয়ারও কেনা যায় না।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.shares": {
     "text": "শেয়ারের সংখ্যা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.position-value": {
     "text": "পজিশনের মূল্য (শেয়ার × ক্রয়মূল্য)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.price-risk": {
     "text": "খরচের আগে স্টপে ক্ষতি (1R)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.gross-target-profit": {
     "text": "টার্গেটে লাভ, খরচের আগে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.net-target-profit": {
     "text": "টার্গেটে লাভ, খরচের পরে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.net-stop-loss": {
     "text": "স্টপে ক্ষতি, খরচের পরে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.stop-too-tight": {
     "text": "স্টপ খুব কাছে: খরচ পুরো ঝুঁকিটাই খেয়ে ফেলে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.r-multiple": {
     "text": "R-এর গুণিতকে প্রাপ্তি, খরচের পরে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.cost-at-target": {
     "text": "টার্গেটে বিক্রি করলে মোট খরচ (কেনা ও বেচা মিলিয়ে)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.cost-at-stop": {
     "text": "স্টপে বিক্রি করলে মোট খরচ (কেনা ও বেচা মিলিয়ে)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.charges-at-target": {
     "text": "টার্গেটে বিক্রি করলে চার্জের তালিকা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.output.charges-at-stop": {
     "text": "স্টপে বিক্রি করলে চার্জের তালিকা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rounding.down": {
     "text": "শেয়ারের সংখ্যায় দশমিক অংশ থাকলে তা বাদ দিয়ে পূর্ণসংখ্যায় ধরা হয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rounding.up": {
     "text": "যেসব চার্জের আসন্ন মান নিতে হয়, সেখানে সংখ্যাটি বাড়িয়ে পরের ধাপে ধরা হয়, কমিয়ে নয়। ব্রেক-ইভেন মূল্য হলো সেন্ট বা পয়সার পূর্ণ ধাপে সবচেয়ে কম সেই দাম, যা সব খরচ মেটায়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rounding.display-only": {
     "text": "অঙ্কগুলো শুধু দেখানোর জন্য আসন্ন মানে লেখা হয়েছে। হিসাব হয়েছে সম্পূর্ণ সংখ্যা দিয়ে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.note.one-r": {
     "text": "1R হলো খরচের আগে স্টপে ক্ষতি: শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)। 1R-এর মধ্যে খরচ ধরা হয় না।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.note.two-exits": {
     "text": "চার্জ নির্ভর করে বিক্রির মূল্যের উপর, তাই টার্গেটে ও স্টপে বিক্রির খরচ আলাদা করে হিসাব করা হয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.note.india-rounding": {
     "text": "ভারতীয় চার্জ এখানে প্রতিটি লাইনে আসন্ন মান না নিয়ে দেখানো হয়। ব্রোকারের মোট অঙ্কে কয়েক পয়সার তফাত হতে পারে, কারণ ব্রোকার নিজের হিসাবে আসন্ন মান নেয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.break-even.price": {
     "text": "ব্রেক-ইভেন বিক্রয়মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.break-even.grid-note": {
     "text": "ব্রেক-ইভেন মূল্য মুদ্রার সবচেয়ে ছোট ধাপে (সেন্ট বা পয়সা) খোঁজা হয়েছে। এটি সেই গ্রিডের সবচেয়ে কম দাম, যেখানে খরচের পরে ক্ষতি হয় না।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.break-even.tick-note": {
     "text": "ভারতীয় স্টকের লেনদেন শুধু এক্সচেঞ্জের দামের ধাপে (টিক) হয়, তাই বাস্তবে ব্যবহারযোগ্য ব্রেক-ইভেন মূল্য একটু বেশি হতে পারে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.break-even.not-found": {
     "text": "ক্রয়মূল্যের দ্বিগুণ পর্যন্ত কোনো ব্রেক-ইভেন মূল্য পাওয়া যায়নি।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.break-even-win-rate.label": {
     "text": "ব্রেক-ইভেন জেতার হার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.break-even-win-rate.unreachable": {
     "text": "খরচের পরে টার্গেটে লাভ শূন্য বা তার কম, তাই কোনো জেতার হারেই ব্রেক-ইভেন হয় না।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.break-even-win-rate.assumption": {
     "text": "ধরা হয়েছে প্রতিটি ট্রেড টার্গেটে বা স্টপে শেষ হয়, এর মাঝখানে নয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.warning.risk-of-account": {
     "text": "এই ট্রেডে অ্যাকাউন্টের {observed}% ঝুঁকি আছে। সতর্কতার সীমা: {threshold}%।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.warning.cost-of-target-profit": {
     "text": "টার্গেটে খরচের আগের লাভের {observed}% খরচে চলে যায়। সতর্কতার সীমা: {threshold}%।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.warning.reward-multiple": {
     "text": "খরচের পরে টার্গেটে প্রাপ্তি {observed}R। {threshold}R-এর কম হলে এই সতর্কতা আসে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.warning.size-of-account": {
     "text": "এই একটি ট্রেড অ্যাকাউন্টের {observed}%। সতর্কতার সীমা: {threshold}%।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.warning.cost-of-risk": {
     "text": "স্টপে বিক্রি করলে যে খরচ হয়, তা 1R-এর {observed}%। সতর্কতার সীমা: {threshold}%।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.threshold.risk-of-account": {
     "text": "ঝুঁকি অ্যাকাউন্টের এই %-এর বেশি হলে সতর্ক করুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.threshold.cost-of-target-profit": {
     "text": "খরচ টার্গেটে খরচের আগের লাভের এই %-এর বেশি হলে সতর্ক করুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.threshold.reward-multiple": {
     "text": "প্রাপ্তি এই R-এর কম হলে সতর্ক করুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.threshold.size-of-account": {
     "text": "একটি ট্রেড অ্যাকাউন্টের এই %-এর বেশি হলে সতর্ক করুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.threshold.cost-of-risk": {
     "text": "খরচ 1R-এর এই %-এর বেশি হলে সতর্ক করুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.warning.which-exit": {
     "text": "খরচের সতর্কতা দুটি আলাদা বিক্রির দাম ধরে। লাভের সতর্কতা টার্গেটের দাম ধরে, ঝুঁকির সতর্কতা স্টপের দাম ধরে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.verdict.line": {
     "text": "সতর্কতা এসেছে: {fired}। পরীক্ষা পাস করেছে: {passed}।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.verdict.fired": {
     "text": "সতর্কতা: {fired}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.verdict.passed": {
     "text": "পরীক্ষা পাস: {passed}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.verdict.main": {
     "text": "প্রধান সতর্কতা:",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.verdict.name.risk-of-account": {
     "text": "স্টপে ক্ষতি (খরচের আগে)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.verdict.name.cost-of-target-profit": {
     "text": "খরচ বনাম টার্গেটের লাভ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.verdict.name.reward-multiple": {
     "text": "খরচের পরে প্রাপ্তি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.verdict.name.size-of-account": {
     "text": "পজিশনের আকার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.verdict.name.cost-of-risk": {
     "text": "খরচ বনাম 1R",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tiles.title": {
     "text": "আপনার ট্রেডের হিসাব",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tile.shares": {
     "text": "শেয়ারের সংখ্যা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tile.position-value": {
     "text": "পজিশনের মূল্য:",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tile.risk": {
     "text": "খরচের আগে স্টপে ক্ষতি (1R)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tile.before-costs": {
     "text": "খরচের আগে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tile.cost": {
     "text": "কেনা-বেচার মোট খরচ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tile.at-stop": {
     "text": "স্টপে বিক্রি হলে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tile.percent-of-r": {
     "text": "1R-এর {percent}%",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tile.break-even": {
     "text": "ব্রেক-ইভেন দাম",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tile.over-buy": {
     "text": "ক্রয়মূল্যের উপরে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.tile.break-even-none": {
     "text": "ক্রয়মূল্যের দ্বিগুণ পর্যন্ত কোনো ব্রেক-ইভেন দাম পাওয়া যায়নি।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.title": {
     "text": "দামের সিঁড়ি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.prices-title": {
     "text": "দাম (প্রতি শেয়ার)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.target": {
     "text": "টার্গেট মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.break-even": {
     "text": "ব্রেক-ইভেন মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.buy": {
     "text": "ক্রয়মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.stop": {
     "text": "স্টপ মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.profit-at-target": {
     "text": "টার্গেটে বিক্রি করলে, খরচের পরে লাভ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.loss-at-target": {
     "text": "টার্গেটে বিক্রি করলে, খরচের পরে ক্ষতি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.loss-at-stop": {
     "text": "স্টপে বিক্রি করলে, খরচের পরে ক্ষতি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.break-even-working": {
     "text": "ব্রেক-ইভেন হিসাব",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.working-profit": {
     "text": "দামের লাভ ({target}−{buy})×{shares} = {gross}; খরচ বাদ {gross}−{costs} = {net}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.working-loss": {
     "text": "দামের ক্ষতি ({buy}−{stop})×{shares} = {gross}; খরচ যোগ {gross}+{costs} = {net}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.working-break-even.sale": {
     "text": "বিক্রি করে পাবেন: {working}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.working-break-even.left": {
     "text": "বিক্রির চার্জ কাটার পরে হাতে থাকবে: {working}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.working-break-even.spent": {
     "text": "কিনতে মোট খরচ (দাম + চার্জ): {working}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.working-break-even.closing": {
     "text": "{price} হলো সবচেয়ে কম বিক্রির দাম, যাতে খরচ করা পুরো টাকা ফেরত আসে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.ladder.rounding-note": {
     "text": "প্রতিটি অঙ্ক আসন্ন মান, তাই অংশগুলো ও ফলের মধ্যে {amount} তফাত হতে পারে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.chart.aria": {
     "text": "দামের স্তর: টার্গেট {target}, ব্রেক-ইভেন {break-even}, ক্রয়মূল্য {buy}, স্টপ {stop}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.chart.aria-no-break-even": {
     "text": "দামের স্তর: টার্গেট {target}, ক্রয়মূল্য {buy}, স্টপ {stop}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.chart.breakeven": {
     "text": "ব্রেক-ইভেন {price}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.chart.buy": {
     "text": "ক্রয়মূল্য {price}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.chart.sell-target": {
     "text": "টার্গেটে বিক্রির দাম {price}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.chart.sell-stop": {
     "text": "স্টপে বিক্রির দাম {price}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.chart.profit": {
     "text": "খরচের পরে লাভ {amount}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.chart.loss": {
     "text": "খরচের পরে ক্ষতি {amount}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.chart.with-r": {
     "text": "{result} ({r}R)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.chart.list-button": {
     "text": "দামের স্তর তালিকা আকারে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.chart.apart-note": {
     "text": "স্পষ্টতার জন্য ব্রেক-ইভেন রেখাটি কেনার রেখা থেকে আলাদা করে আঁকা হয়েছে। এটি স্কেল অনুযায়ী নয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.title": {
     "text": "যাচাইয়ের তালিকা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.yours": {
     "text": "আপনার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.limit": {
     "text": "সীমা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.at-most": {
     "text": "সর্বোচ্চ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.at-least": {
     "text": "কমপক্ষে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.sentence.size-of-account": {
     "text": "এই ট্রেডে আপনার {account} অ্যাকাউন্টের {position} লাগছে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.sentence.risk-of-account": {
     "text": "স্টপে বিক্রি করলে {account} অ্যাকাউন্টে খরচের আগে {loss} ক্ষতি হয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.sentence.reward-multiple": {
     "text": "টার্গেটে খরচের পরে লাভ আপনার 1R-এর {reward} গুণ।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.sentence.cost-of-risk": {
     "text": "স্টপে বিক্রি করলে খরচ {cost}। আপনার 1R হলো {risk}।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.sentence.cost-of-target-profit": {
     "text": "{profit} দামের লাভ থেকে {cost} খরচে চলে যায়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.charges-title": {
     "text": "চার্জ (ফি ও কর)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.value-percent": {
     "text": "{value}% / {limit}%",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.value-r": {
     "text": "{value}R / {limit}R",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.value-percent-hidden": {
     "text": "{value} / {limit}%",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.value-r-hidden": {
     "text": "{value} / {limit}R",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.pass": {
     "text": "পাস",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.fail": {
     "text": "ফেল",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.summary-at-target": {
     "text": "টার্গেটে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.summary-at-stop": {
     "text": "স্টপে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.checks.summary-link": {
     "text": "আরও বিস্তারিত নিচে দেখুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.edge.win-rate": {
     "text": "জেতার হার (%)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.edge.prompt": {
     "text": "খরচের পরে প্রতি ট্রেডে গড় ফল দেখতে একটি জেতার হার দিন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.edge.value": {
     "text": "খরচের পরে প্রতি ট্রেডে গড় ফল",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.edge.assumption-identical": {
     "text": "ধরা হয়েছে প্রতিটি ট্রেডের আকার, টার্গেট ও স্টপ এই ট্রেডের মতোই।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.edge.assumption-typed": {
     "text": "জেতার হার আপনি নিজে লিখেছেন। এটি আসল ট্রেড থেকে মাপা নয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rate-status.confirmed": {
     "text": "নিশ্চিত",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rate-status.partly-confirmed": {
     "text": "আংশিক নিশ্চিত",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.rate-status.assumed": {
     "text": "অনুমান করা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption-kind.rate": {
     "text": "হার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption-kind.rule": {
     "text": "নিয়ম",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.no-source": {
     "text": "কোনো উৎস-পাতা নেই। এটি একটি অনুমান।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.label.rate": {
     "text": "ব্যবহৃত হার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.label.status": {
     "text": "অবস্থা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.label.source": {
     "text": "উৎস",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.label.date": {
     "text": "যাচাইয়ের তারিখ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.label.page": {
     "text": "ওয়েব পেজ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.assumption.related-page": {
     "text": "সম্পর্কিত পেজ, এই মানের উৎস নয়",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.unit.percent-of-value": {
     "text": "মূল্যের %",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.unit.percent-of-charges": {
     "text": "চার্জের %",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.unit.inr-per-order": {
     "text": "প্রতি অর্ডারে ₹",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.unit.inr-per-sale": {
     "text": "প্রতি বিক্রয়ে ₹",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.unit.usd-per-order": {
     "text": "প্রতি অর্ডারে $",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.unit.usd-per-million-value": {
     "text": "প্রতি দশ লক্ষ মূল্যে $",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.unit.usd-per-share": {
     "text": "প্রতি শেয়ারে $",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.unit.usd-per-trade": {
     "text": "প্রতি ট্রেডে $",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.example.label": {
     "text": "এটি একটি শুরুর উদাহরণ। নিজের ট্রেড দেখতে যেকোনো সংখ্যা বদলান।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.example.reset": {
     "text": "শুরুর উদাহরণে ফিরে যান",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.slider.stop": {
     "text": "স্টপ মূল্য (স্লাইডার)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.slider.target": {
     "text": "টার্গেট মূল্য (স্লাইডার)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.slider.disabled-reason": {
     "text": "স্লাইডার ব্যবহার করতে আগে বৈধ ট্রেডের সংখ্যা দিন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.risk.shares-box-note": {
     "text": "শেয়ারের ঘরে সংখ্যা দেওয়া আছে, তাই ঝুঁকির এই মান ব্যবহার হচ্ছে না। ঝুঁকির মান ব্যবহার করতে শেয়ারের ঘরটি খালি করুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.minimal.predict": {
     "text": "শেখার মোডের জন্য অন্তত একটি শেয়ারসহ একটি বৈধ ট্রেড দরকার। তার আগে একটি ছোট অনুশীলনের প্রশ্ন দেওয়া হলো।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.minimal.observe": {
     "text": "এই প্রশ্নে একটিই ধাপ আছে। দরকার হলে ইঙ্গিত ব্যবহার করুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.minimal.explain": {
     "text": "ওপরে একটি বৈধ ট্রেড দিন, তারপর নিজের সংখ্যা নিয়ে অনুশীলন করতে শেখার মোড আবার শুরু করুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.minimal.prompt": {
     "text": "আপনি একটি শেয়ার কিনলেন। আপনার কাছে কয়টি শেয়ার আছে?",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.minimal.hint1": {
     "text": "প্রশ্নটি আবার পড়ুন। আপনি কী কিনেছেন?",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.minimal.hint2": {
     "text": "আপনার কাছে থাকা শেয়ার = কেনা শেয়ার।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.minimal.hint3": {
     "text": "আপনি একটি শেয়ার কিনেছেন। সেই সংখ্যাটি লিখুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.minimal.solution": {
     "text": "আপনার কাছে থাকা শেয়ার = কেনা শেয়ার = 1।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.start": {
     "text": "শেখার মোড শুরু করুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.leave": {
     "text": "শেখার মোড ছেড়ে বেরিয়ে যান",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.hidden": {
     "text": "লুকানো",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.hidden-note": {
     "text": "এই ধাপের উত্তর না দেওয়া পর্যন্ত লুকানো।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.finished-title": {
     "text": "আপনি সব পাঠ শেষ করেছেন!",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.practise-again": {
     "text": "আবার অনুশীলন করুন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.final-answers": {
     "text": "চূড়ান্ত উত্তর",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.unavailable": {
     "text": "এই সংখ্যাগুলোর জন্য শেখার মোড পাওয়া যাচ্ছে না।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.predict": {
     "text": "আপনার ট্রেডটি দেখুন। কিছু হিসাব করার আগে ভাবুন, টার্গেটের লাভের কতটা খরচে চলে যাবে। একটি অনুমান করুন, তারপর এগোন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.observe": {
     "text": "এই পাতার কিছু সংখ্যা এখন লুকানো আছে। অনুশীলনের ধাপে আপনি প্রতিটি নিজে বের করবেন, উত্তর দেওয়ার পর সংখ্যাটি আবার দেখা যাবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.explain": {
     "text": "একটি ট্রেডের দুটি অংশ: দামের ওঠানামা ও খরচ। কেনার সময় ও বিক্রির সময় চার্জ দিতে হয়, দাম না বদলালেও। এবার ধাপগুলো নিজে করুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.given.account": {
     "text": "অ্যাকাউন্টের আকার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.given.buy-price": {
     "text": "ক্রয়মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.given.stop": {
     "text": "স্টপ মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.given.target": {
     "text": "টার্গেট মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.given.shares": {
     "text": "শেয়ারের সংখ্যা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.given.cost-at-target": {
     "text": "টার্গেটে বিক্রি করলে খরচ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.given.sell-rate": {
     "text": "বিক্রয়ের হার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.given.sell-flat-cost": {
     "text": "বিক্রয়ে নির্দিষ্ট খরচ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.given.buy-side-cost": {
     "text": "ক্রয়ের দিকের খরচ",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.given.risk-per-trade": {
     "text": "প্রতি ট্রেডে ঝুঁকি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.shares.prompt": {
     "text": "আপনি কয়টি শেয়ার কিনতে পারেন? ঝুঁকির সীমা এবং অ্যাকাউন্টের টাকায় যতটা কেনা যায়, দুটোই দেখুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.shares.hint1": {
     "text": "দুটি সীমা আছে: কতটা ক্ষতি মেনে নিতে চান, আর অ্যাকাউন্টের টাকায় কতটা কেনা যায়। কোন সীমাটি ছোট?",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.shares.hint2": {
     "text": "ঝুঁকির সীমা = অ্যাকাউন্টের আকার × প্রতি ট্রেডে ঝুঁকি (ভগ্নাংশে) ÷ প্রতি শেয়ারের ক্ষতি, যেখানে প্রতি শেয়ারের ক্ষতি = ক্রয়মূল্য − স্টপ মূল্য। কেনা যায় = অ্যাকাউন্টের আকার ÷ ক্রয়মূল্য। ছোটটি নিন, দশমিক অংশ বাদ দিয়ে পূর্ণ শেয়ারে ধরুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.shares.misc.forgot-afford-limit.name": {
     "text": "আপনি শুধু ঝুঁকির সীমা ধরেছেন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.shares.misc.forgot-risk-limit.name": {
     "text": "আপনি শুধু অ্যাকাউন্টের টাকায় যতটা কেনা যায়, সেটুকু ধরেছেন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.shares.hint3": {
     "text": "ঝুঁকির সীমা: {account} × {risk-percent}% ÷ {loss-per-share}। কেনা যায়: {account} ÷ {buy}। দুটোই হিসাব করুন, প্রতিটির দশমিক অংশ বাদ দিয়ে পূর্ণ শেয়ারে ধরুন, তারপর ছোটটি নিন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.shares.solution": {
     "text": "ঝুঁকির সীমা অনুযায়ী: {risk-shares}টি শেয়ার। কেনা যায়: {afford-shares}টি শেয়ার। ছোটটি নিন: {shares}টি শেয়ার।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.shares.misc.forgot-afford-limit.reason": {
     "text": "ঝুঁকির সীমায় {risk-shares}টি শেয়ার কেনা যায়, কিন্তু অ্যাকাউন্টের টাকায় কেনা যায় মাত্র {afford-shares}টি। অ্যাকাউন্টের টাকার বেশি শেয়ার কেনা যায় না।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.shares.misc.forgot-risk-limit.reason": {
     "text": "অ্যাকাউন্টের টাকায় {afford-shares}টি শেয়ার কেনা যায়, কিন্তু এতগুলো কিনলে স্টপে ক্ষতি আপনার ঝুঁকির সীমা ছাড়িয়ে যাবে। ঝুঁকির সীমায় কেনা যায় {risk-shares}টি।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.price-risk.prompt": {
     "text": "এই পজিশনে খরচের আগে স্টপে ক্ষতি (1R) কত?",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.price-risk.hint1": {
     "text": "স্টপে পৌঁছালে এক শেয়ারে কত ক্ষতি হয়, তা ভাবুন। তারপর সব শেয়ারের কথা ভাবুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.price-risk.hint2": {
     "text": "খরচের আগে স্টপে ক্ষতি = শেয়ার × (ক্রয়মূল্য − স্টপ মূল্য)।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.price-risk.misc.one-share-only.name": {
     "text": "আপনি এক শেয়ারের ক্ষতি দিয়েছেন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.price-risk.misc.costs-in-1r.name": {
     "text": "আপনি খরচের আগে স্টপে ক্ষতির (1R) সঙ্গে খরচ যোগ করেছেন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.price-risk.hint3": {
     "text": "খরচের আগে স্টপে ক্ষতি (1R) = {shares} × ({buy} − {stop})। আগে এক শেয়ারের ক্ষতি বের করুন, তারপর গুণ করুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.price-risk.solution": {
     "text": "খরচের আগে স্টপে ক্ষতি (1R) = {shares} × ({buy} − {stop}) = {price-risk}।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.price-risk.misc.one-share-only.reason": {
     "text": "{loss-per-share} হলো এক শেয়ারের ক্ষতি। পজিশনে {shares}টি শেয়ার আছে, তাই {shares} দিয়ে গুণ করুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.price-risk.misc.costs-in-1r.reason": {
     "text": "আপনি স্টপের খরচ {cost-at-stop} যোগ করেছেন। 1R হলো শুধু খরচের আগে স্টপে ক্ষতি। খরচ আলাদা করে দেখানো হয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.net-target-profit.prompt": {
     "text": "খরচের পরে টার্গেটে লাভ কত?",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.net-target-profit.hint1": {
     "text": "দামের পরিবর্তন খরচের আগে একটি লাভ দেয়। খরচ সেখান থেকে যায়। হাতে কত থাকে?",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.net-target-profit.hint2": {
     "text": "খরচের পরে লাভ = শেয়ার × (টার্গেট মূল্য − ক্রয়মূল্য) − টার্গেটে মোট খরচ।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.net-target-profit.misc.forgot-costs.name": {
     "text": "আপনি খরচের আগের লাভ দিয়েছেন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.net-target-profit.misc.forgot-sell-side.name": {
     "text": "আপনি বিক্রির দিকের চার্জ বাদ দিয়েছেন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.net-target-profit.hint3": {
     "text": "খরচের আগে লাভ: {shares} × ({target} − {buy})। তারপর টার্গেটে মোট খরচ {cost-at-target} বাদ দিন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.net-target-profit.solution": {
     "text": "খরচের পরে লাভ = {gross} − {cost-at-target} = {net}।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.net-target-profit.misc.forgot-costs.reason": {
     "text": "এটি খরচের আগের লাভ। টার্গেটে মোট খরচ {cost-at-target} এখনও বাদ দিতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.net-target-profit.misc.forgot-sell-side.reason": {
     "text": "বিক্রির দিকের চার্জ {sell-side-cost} বাদ পড়েছে। কেনার সময়ের মতো বিক্রির সময়ও চার্জ দিতে হয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.break-even.prompt": {
     "text": "খরচের পর ট্রেডে অন্তত শূন্য লাভ হয়, এমন সবচেয়ে কম বিক্রির দাম কত?",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.break-even.hint1": {
     "text": "বিক্রির টাকা দিয়ে কেনার টাকা ও দুই দিকের সব চার্জ ফেরত পেতে হবে। তাই ব্রেক-ইভেন মূল্য ক্রয়মূল্যের উপরে। বিক্রির টাকাকে ঠিক কী কী মেটাতে হবে?",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.break-even.hint2": {
     "text": "বিক্রির মূল্য − বিক্রির দিকের চার্জ = শেয়ার × ক্রয়মূল্য + ক্রয়ের দিকের চার্জ। বিক্রির দিকের চার্জ নির্ভর করে বিক্রির মূল্যের উপর। বিক্রির মূল্যকে শেয়ার দিয়ে ভাগ করলে দাম পাওয়া যায়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.break-even.misc.forgot-sell-side.name": {
     "text": "আপনি শুধু ক্রয়ের দিকের চার্জ মিটিয়েছেন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.break-even.misc.costed-on-buy-price.name": {
     "text": "আপনি চার্জ এমনভাবে হিসাব করেছেন, যেন ক্রয়মূল্যেই বিক্রি হচ্ছে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.break-even.hint3": {
     "text": "বিক্রির মূল্য{rate-part} − {sell-flat-cost} = {shares} × {buy}{buy-part}। বিক্রির মূল্য বের করুন, তারপর শেয়ার দিয়ে ভাগ করুন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.break-even.solution": {
     "text": "{sale-part} − {sell-flat-cost} = {shares} × {buy}{buy-part}। বিক্রির মূল্যকে শেয়ারের সংখ্যা দিয়ে ভাগ করুন এবং পরের সেন্টে (বা পয়সায়) পূর্ণ করুন, তাহলে ব্রেক-ইভেন মূল্য পাওয়া যাবে: {break-even}।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.part.break-even.hint3-rate": {
     "text": "− বিক্রির মূল্যের {sell-rate}%",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.part.break-even.solution-sale-rate": {
     "text": "বিক্রির মূল্য × (1 − {sell-rate}%)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.part.break-even.solution-sale-plain": {
     "text": "বিক্রির মূল্য",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.part.break-even.buy-side": {
     "text": "+ {buy-side-cost}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.break-even.misc.forgot-sell-side.reason": {
     "text": "আপনি শুধু ক্রয়ের দিকের চার্জ মিটিয়েছেন। বিক্রির সময়ও চার্জ লাগে, যেমন টার্গেটে বিক্রি করলে {sell-side-cost}।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.learn.template.break-even.misc.costed-on-buy-price.reason": {
     "text": "আপনি ক্রয়মূল্যে বিক্রি ধরে মোট চার্জ ({buy-price-cost}) নিয়েছেন। ব্রেক-ইভেনে বিক্রির মূল্য বেশি, তাই বিক্রির উপর শতাংশের চার্জও বেশি।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.app.section.simulator": {
     "text": "টানা লোকসানের সিমুলেশন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.intro": {
     "text": "আপনার সংখ্যা দিয়ে কাল্পনিক ট্রেডের অনেকগুলো ক্রম চালানো হয়, যাতে দেখা যায় টানা ক্ষতি কত লম্বা হতে পারে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.field.win-rate": {
     "text": "সিমুলেটরের জন্য জেতার হার (%)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.field.trades": {
     "text": "প্রতিটি সিমুলেশনে ট্রেডের সংখ্যা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.field.streak": {
     "text": "যাচাই করার টানা ক্ষতির দৈর্ঘ্য (পরপর কয়টি ট্রেড)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.run-again": {
     "text": "নতুন এলোমেলো সংখ্যা দিয়ে আবার চালান",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.prompt": {
     "text": "সিমুলেটর চালাতে একটি জেতার হার দিন।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.rule.trades-invalid": {
     "text": "প্রতিটি সিমুলেশনে ট্রেডের সংখ্যা 1 থেকে {max}-এর মধ্যে একটি পূর্ণসংখ্যা হতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.rule.streak-invalid": {
     "text": "টানা ক্ষতির দৈর্ঘ্য 1 থেকে প্রতিটি সিমুলেশনের ট্রেড সংখ্যা পর্যন্ত একটি পূর্ণসংখ্যা হতে হবে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.result.median": {
     "text": "অন্তত অর্ধেক সিমুলেশনে সবচেয়ে বড় টানা ক্ষতি ছিল {streak}টি ট্রেড বা তার কম।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.result.high": {
     "text": "প্রতি 100টি সিমুলেশনের অন্তত 95টিতে সবচেয়ে বড় টানা ক্ষতি ছিল {streak}টি ট্রেড বা তার কম।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.result.longest": {
     "text": "কোনো সিমুলেশনে সবচেয়ে বড় টানা ক্ষতি ছিল {streak}টি ট্রেড।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.result.chance": {
     "text": "{share}% সিমুলেশনে অন্তত একবার টানা {length}টি বা তার বেশি ট্রেডে ক্ষতি হয়েছে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.result.loss": {
     "text": "খরচের পরে স্টপে টানা {streak}টি ক্ষতিতে অ্যাকাউন্ট থেকে {amount} যায়। এটি অ্যাকাউন্টের {percent}%।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.runs-note": {
     "text": "ফলাফল {runs}টি সিমুলেশন থেকে এসেছে। একই সংখ্যায় একই ফল আসে, যতক্ষণ না আবার চালান। এটি একটি আনুমানিক ফল, ভবিষ্যদ্বাণী নয়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.assumption-independent": {
     "text": "প্রতিটি ট্রেডকে স্বাধীন ধরা হয়েছে। একটি ক্ষতি পরের ট্রেড জেতার সম্ভাবনা বদলায় না। আসল ট্রেড এভাবে নাও চলতে পারে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.assumption-fixed-size": {
     "text": "প্রতিটি ট্রেড টার্গেটে বা স্টপে শেষ হয়, আর প্রতিটির আকার একই। ক্ষতি মানে খরচের পরে স্টপে ক্ষতি। জেতা বা হারার পর আকার বদলায় না।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.assumption-win-rate-step": {
     "text": "জেতার হার 0.01%-এর ধাপে ধরা হয়। এর পরের অঙ্কগুলো ধরা হয় না।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.stage.note": {
     "text": "জেতার আকার ও ক্ষতির আকার যাচাই ট্যাব থেকে আসে। দুটিতেই খরচ ধরা আছে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.stage.win-size": {
     "text": "জেতার আকার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.stage.loss-size": {
     "text": "ক্ষতির আকার",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.stage.risk-per-trade": {
     "text": "প্রতি ট্রেডে ঝুঁকি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.stage.runs": {
     "text": "সিমুলেশনের সংখ্যা",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.verdict": {
     "text": "সাধারণ রানে সবচেয়ে লম্বা টানা ক্ষতি: {streak}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.verdict-trades": {
     "text": "প্রতি রানে ট্রেড: {trades}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.stones-more": {
     "text": "আরও +{more}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.stones-caption": {
     "text": "প্রতিটি সমাধিফলক = একটি ক্ষতি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.stone-rip": {
     "text": "RIP",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.histogram.title": {
     "text": "প্রতি রানে সবচেয়ে লম্বা টানা ক্ষতি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.histogram.name": {
     "text": "{runs}টি সিমুলেশন রানের প্রতিটিতে সবচেয়ে লম্বা টানা ক্ষতির বার চার্ট। বারের উচ্চতা রানের সংখ্যা। নিচের লেখায় তথ্যের সারাংশ আছে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.histogram.summary-runs": {
     "text": "রান: {runs}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.histogram.summary-range": {
     "text": "সবচেয়ে কম {low}, সবচেয়ে বেশি {high} ট্রেড",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.histogram.summary-single": {
     "text": "প্রতিটি রানে: {value} ট্রেড",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.histogram.most-common": {
     "text": "সবচেয়ে বেশি: {label} ট্রেড, {count}টি রানে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.histogram.range": {
     "text": "{from}-{to}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.histogram.axis": {
     "text": "সবচেয়ে লম্বা টানা ক্ষতি (ট্রেডে)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.histogram.bad-luck": {
     "text": "লাল: {streak} বা তার বেশি, প্রতি 20টি রানের অন্তত 1টিতে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.account.title": {
     "text": "{trades}টি ট্রেড জুড়ে অ্যাকাউন্ট",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.account.name": {
     "text": "{runs}টি সিমুলেশন রানে {trades}টি ট্রেড জুড়ে অ্যাকাউন্টের মানের লাইন চার্ট। নিচের লেখায় তথ্যের সারাংশ আছে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.account.label.start": {
     "text": "শুরু {amount}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.account.label.trade": {
     "text": "ট্রেড {trade}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.account.label.middle": {
     "text": "সাধারণ {amount}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.account.legend-line": {
     "text": "রেখা: সাধারণ রান (মাঝের মান)",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.account.legend-band": {
     "text": "ছায়া: প্রতি ট্রেডে 100টি রানের অন্তত 90টি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.account.summary-start": {
     "text": "শুরু: {start}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.account.summary-typical": {
     "text": "{trades}টি ট্রেডের পরে সাধারণত: {middle}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.account.summary-range": {
     "text": "100টির অন্তত 90টি রানে: {low} থেকে {high}",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.one-in-20": {
     "text": "প্রতি 20টি রানের অন্তত 1টিতে টানা ক্ষতি ছিল {streak} বা তার বেশি।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.median.title": {
     "text": "সাধারণ টানা ক্ষতি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.median.note": {
     "text": "টানা ক্ষতির সংখ্যা। অন্তত অর্ধেক রানে এর সমান বা কম ছিল।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.high.title": {
     "text": "দুর্ভাগ্যের টানা ক্ষতি",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.high.note": {
     "text": "টানা ক্ষতির সংখ্যা। প্রতি 100টি রানের অন্তত 95টিতে এর সমান বা কম ছিল।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.loss.title": {
     "text": "দুর্ভাগ্যের টানা ক্ষতিতে মোট লোকসান",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.loss.note": {
     "text": "টানা {streak}টি ক্ষতি, প্রতিটি স্টপে, খরচ ধরে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.percent.title": {
     "text": "একই লোকসান অ্যাকাউন্টের শতাংশ হিসেবে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.percent.value": {
     "text": "{percent}%",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.percent.note": {
     "text": "লোকসানকে আপনার অ্যাকাউন্টের আকার দিয়ে ভাগ করা হয়েছে।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.drop-typical.title": {
     "text": "সাধারণ সবচেয়ে বড় পতন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.drop-typical.note": {
     "text": "অন্তত অর্ধেক রানে অ্যাকাউন্ট কোনো সর্বোচ্চ বিন্দু থেকে এর বেশি নামেনি।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.drop-bad.title": {
     "text": "দুর্ভাগ্যের পতন",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.tile.drop-bad.note": {
     "text": "প্রতি 100টি রানের অন্তত 95টিতে পতন এর বেশি হয়নি।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.risk-per-trade": {
     "text": "অ্যাকাউন্টের {percent}%, খরচ ধরে",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.zero-account": {
     "text": "এই সিমুলেশনে অ্যাকাউন্ট শূন্যে পৌঁছালে সেখানেই থেমে যায়।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.streak-loss-line": {
     "text": "খারাপ ভাগ্যের টানা লোকসানে ক্ষতি আপনার অ্যাকাউন্টের {percent}%। এটি পুরো অ্যাকাউন্টের চেয়ে বেশি।",
-    "review": "needs-review"
+    "review": "reviewed"
   },
   "trade.sim.footer.assumption": {
     "text": "ধরা হয়েছে প্রতিটি ট্রেড স্বাধীন এবং জেতার হার কখনো বদলায় না। আসল ক্ষতি কাছাকাছি সময়ে বারবার আসতে পারে, তাই আসল টানা ক্ষতি আরও লম্বা হতে পারে।",
-    "review": "needs-review"
+    "review": "reviewed"
   }
 }

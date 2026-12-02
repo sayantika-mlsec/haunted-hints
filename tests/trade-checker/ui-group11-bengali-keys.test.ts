@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 // Requirement 144: the keys added to the Trade checker catalogues.
-// Each new English entry is a plain string. Each new Bengali entry is a needs-review entry with the same
+// Each new English entry is a plain string. Each new Bengali entry is a reviewed entry with the same
 // {name} placeholders, written in Western digits, and no `ui.` key was added.
 const NEW_KEYS: readonly string[] = [
   "trade.inputs.more",
@@ -48,12 +48,12 @@ describe("Trade checker layout catalogue keys (Requirement 144)", () => {
     }
   });
 
-  it("has every new key in bn.json as a needs-review entry", () => {
+  it("has every new key in bn.json as a reviewed entry", () => {
     for (const key of NEW_KEYS) {
       const entry = bn[key] as { text?: unknown; review?: unknown } | undefined;
       expect(typeof entry, key).toBe("object");
       expect(typeof entry?.text, key).toBe("string");
-      expect(entry?.review, key).toBe("needs-review");
+      expect(entry?.review, key).toBe("reviewed");
     }
   });
 

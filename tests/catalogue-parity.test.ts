@@ -20,13 +20,13 @@ describe("checkParity on the shared catalogues (R14.4, R18.8)", () => {
     expect(result.onlyInBn).toEqual([]);
   });
 
-  test("has the five engine keys, Bengali entries are needs-review", () => {
+  test("has the five engine keys, Bengali entries are reviewed", () => {
     expect(ENGINE_MESSAGE_KEYS).toHaveLength(5);
     for (const key of ENGINE_MESSAGE_KEYS) {
       expect(typeof sharedCatalogues.en[key]).toBe("string");
       const bn = sharedCatalogues.bn[key];
       expect(typeof bn).toBe("object");
-      expect(typeof bn === "string" ? null : bn.review).toBe("needs-review");
+      expect(typeof bn === "string" ? null : bn.review).toBe("reviewed");
     }
   });
 });

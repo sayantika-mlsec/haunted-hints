@@ -74,10 +74,10 @@ describe("SIM_KEYS", () => {
     expect(problems).toEqual([]);
   });
 
-  it("marks every Bengali entry needs-review and every English entry plain", () => {
+  it("marks every Bengali entry reviewed and every English entry plain", () => {
     for (const key of SIM_KEYS) {
       const bn = TRADE.bn[key];
-      expect(typeof bn === "object" && bn !== null ? bn.review : undefined).toBe("needs-review");
+      expect(typeof bn === "object" && bn !== null ? bn.review : undefined).toBe("reviewed");
       expect(typeof TRADE.en[key]).toBe("string");
     }
   });
