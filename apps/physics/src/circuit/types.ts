@@ -12,6 +12,8 @@ export interface BulbModel {
   state: BulbState;
   brightness: Brightness;
   label: BulbLabel;
+  /** Key of the visible name drawn above the label ('First bulb'), or absent for no name. */
+  nameKey?: string;
 }
 
 export interface CircuitModel {

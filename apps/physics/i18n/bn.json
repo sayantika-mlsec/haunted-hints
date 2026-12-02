@@ -37,6 +37,8 @@
   "physics.circuit.bulb-first": { "text": "প্রথম বাল্ব।", "review": "needs-review" },
   "physics.circuit.bulb-second": { "text": "দ্বিতীয় বাল্ব।", "review": "needs-review" },
   "physics.circuit.bulb-third": { "text": "তৃতীয় বাল্ব।", "review": "needs-review" },
+  "physics.circuit.bulb-name.first": { "text": "প্রথম বাল্ব", "review": "needs-review" },
+  "physics.circuit.bulb-name.second": { "text": "দ্বিতীয় বাল্ব", "review": "needs-review" },
   "physics.circuit.unknown-marker": { "text": "?", "review": "needs-review" },
   "physics.circuit.unknown-value": { "text": "রোধ অজানা।", "review": "needs-review" },
   "physics.circuit.state.dark": { "text": "নিভে আছে।", "review": "needs-review" },

@@ -152,7 +152,9 @@ describe("catalogue files: only spaces changed", () => {
 
   it("keeps the same keys in the same order, the same review marks and the same entry shape", () => {
     for (const lang of LANGUAGES) {
-      expect([...NOW[lang].keys()], lang).toEqual([...OLD[lang].keys()]);
+      // The two visible bulb-name keys were added after the snapshot; every other key keeps its place.
+      const added = ["physics.circuit.bulb-name.first", "physics.circuit.bulb-name.second"];
+      expect([...NOW[lang].keys()].filter((k) => !added.includes(k)), lang).toEqual([...OLD[lang].keys()]);
       for (const [key, before] of OLD[lang]) {
         const after = entryOf(lang, key);
         expect(after.review, `${lang} ${key} review`).toBe(before.review);

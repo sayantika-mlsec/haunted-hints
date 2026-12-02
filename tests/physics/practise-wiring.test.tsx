@@ -486,7 +486,10 @@ describe("explore steps show no answer [content]", () => {
         click(text(data.actionKey, language));
         for (const sentence of both) expect(document.body.textContent, "observe after").toContain(sentence);
         inspect("observe after");
-        expect(pairsIn(document.body.textContent ?? "", units).length).toBeGreaterThan(0);
+        // The visible bulb names are left out: text content joins "15 Ω" and "Second bulb" with no space.
+        const body = document.body.cloneNode(true) as HTMLElement;
+        body.querySelectorAll(".hh-bulb__name").forEach((n) => n.remove());
+        expect(pairsIn(body.textContent ?? "", units).length).toBeGreaterThan(0);
       });
     }
   }

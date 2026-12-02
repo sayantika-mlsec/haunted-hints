@@ -14,6 +14,7 @@ export function Circuit(props: { model: CircuitModel; t: (key: string) => string
   const layout = layoutFor(model.arrangement, model.bulbs.length, {
     idealLines: idealLines.length,
     ammeter: model.ammeterText !== null,
+    named: model.bulbs.some((bulb) => bulb.nameKey !== undefined),
   });
   const viewBox = "0 0 " + String(layout.width) + " " + String(layout.height);
   return (

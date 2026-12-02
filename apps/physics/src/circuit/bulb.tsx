@@ -51,6 +51,12 @@ export function Bulb(props: {
       <path className="hh-bulb__tip" d={g.tip} />
     </>
   );
+  const name =
+    g.name !== null && model.nameKey !== undefined ? (
+      <text className={"hh-bulb__name " + anchorClass(g.name)} x={g.name.x} y={g.name.y}>
+        {t(model.nameKey)}
+      </text>
+    ) : null;
   const label = (
     <text className={"hh-bulb__label " + anchorClass(g.label)} x={g.label.x} y={g.label.y}>
       {labelText}
@@ -108,6 +114,7 @@ export function Bulb(props: {
       {supports}
       {middle}
       {base}
+      {name}
       {label}
     </g>
   );

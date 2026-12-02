@@ -77,6 +77,7 @@ function checkCircuit(
     }
     if (!isStr(bulb.quantityId) || !quantityIds.includes(bulb.quantityId)) errors.push(`${at}.quantityId`);
     if (bulb.brightness !== "normal" && bulb.brightness !== "bright") errors.push(`${at}.brightness`);
+    if (bulb.nameKey !== undefined && !isStr(bulb.nameKey)) errors.push(`${at}.nameKey`);
   });
   return bulbs.length;
 }

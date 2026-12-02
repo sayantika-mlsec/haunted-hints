@@ -38,6 +38,8 @@ export interface BulbGeometry {
   rays: RayGeometry[];
   outerRays: RayGeometry[];
   label: LabelSpot;
+  /** Where the visible bulb name goes, one line above `label`, or `null` for a bulb with no name. */
+  name: LabelSpot | null;
 }
 
 export interface Segment {
@@ -61,6 +63,8 @@ export function anchorClass(spot: LabelSpot): string {
 export interface LayoutOptions {
   idealLines: number;
   ammeter: boolean;
+  /** True when the bulbs carry a visible name above the resistance label. Leaves a circuit without names unchanged. */
+  named?: boolean;
 }
 
 export interface Layout {
@@ -95,7 +99,6 @@ const RIGHT = 580;
 const BOTTOM = 250;
 const SERIES_TOP = 80;
 const PARALLEL_TOP = 64;
-const PARALLEL_BULB_Y = (PARALLEL_TOP + BOTTOM) / 2;
 const GLASS_R = 30;
 /** Lit glow radius (Requirement 101.3). */
 const GLOW_R = 46;
@@ -127,6 +130,23 @@ const PARALLEL_BATTERY_X = 170;
 const PARALLEL_AMMETER_X = 270;
 const PARALLEL_FIRST_X = 350;
 const PARALLEL_STEP = 105;
+/** Named circuits: every drawing unit below is for the widest text (32-unit label, Bengali "দ্বিতীয় বাল্ব" about 206 wide). */
+/** Baseline gap between the name line and the resistance line: 24 above the baseline + 7 below + 5 spare. */
+const NAME_LINE = 36;
+/**
+ * Named circuit: the bottom wire (battery, ammeter) moves down by this much. In a parallel circuit the top
+ * wire moves too, so the name line fits above it. In a series or single circuit the two label lines then
+ * end above the battery body instead of touching it.
+ */
+const NAMED_DROP = 44;
+/** Named series or single circuit: the name baseline clears the lit halo (80 + 62 = 142) with a 24-unit ascent. */
+const NAMED_SERIES_NAME_Y = SERIES_TOP + 88;
+/** Named series circuit with two bulbs: far enough apart that two 206-wide names leave a gap, and clear of the side wires. */
+const NAMED_SERIES_XS = [190, 450];
+/** Named parallel circuit: first branch just right of the ammeter, second far enough for two 206-wide names inside 640. */
+const NAMED_PARALLEL_XS = [305, 520];
+const NAMED_PARALLEL_BATTERY_X = 145;
+const NAMED_PARALLEL_AMMETER_X = 245;
 /** Baseline of the reading below the ammeter circle: 24 + 34. */
 const READING_DROP = AMMETER_R + 34;
 /** The letter A sits 10.5 below the circle centre, so a 32-unit capital looks centred. */
@@ -141,7 +161,7 @@ function diagonalRays(cx: number, cy: number, near: number, far: number): RayGeo
   ];
 }
 
-function bulbAt(cx: number, cy: number, label: LabelSpot): BulbGeometry {
+function bulbAt(cx: number, cy: number, label: LabelSpot, name: LabelSpot | null): BulbGeometry {
   const left = cx - 12;
   const right = cx + 12;
   const low = cy + 4;
@@ -186,6 +206,7 @@ function bulbAt(cx: number, cy: number, label: LabelSpot): BulbGeometry {
     rays: diagonalRays(cx, cy, 22, 30),
     outerRays: diagonalRays(cx, cy, 36, 42),
     label,
+    name,
   };
 }
 
@@ -216,14 +237,22 @@ export function layoutFor(
     throw new RangeError("layoutFor: idealLines must be an integer of at least 1, got " + String(options.idealLines));
   }
   const parallel = arrangement === "parallel";
-  const top = parallel ? PARALLEL_TOP : SERIES_TOP;
+  const named = options.named === true;
+  const drop = named ? NAMED_DROP : 0;
+  const top = (parallel ? PARALLEL_TOP + drop : SERIES_TOP);
   const xs: number[] = [];
   for (let i = 0; i < bulbCount; i += 1) {
-    xs.push(parallel ? PARALLEL_FIRST_X + PARALLEL_STEP * i : LEFT + ((i + 1) * (RIGHT - LEFT)) / (bulbCount + 1));
+    let x = parallel ? PARALLEL_FIRST_X + PARALLEL_STEP * i : LEFT + ((i + 1) * (RIGHT - LEFT)) / (bulbCount + 1);
+    if (named && bulbCount === 2) {
+      const fixed = (parallel ? NAMED_PARALLEL_XS : NAMED_SERIES_XS)[i];
+      if (fixed !== undefined) x = fixed;
+    }
+    xs.push(x);
   }
   const lastX = xs[xs.length - 1] as number;
-  const bx = parallel ? PARALLEL_BATTERY_X : SERIES_BATTERY_X;
-  const by = BOTTOM;
+  const useNamedPositions = named && parallel && bulbCount === 2;
+  const bx = parallel ? (useNamedPositions ? NAMED_PARALLEL_BATTERY_X : PARALLEL_BATTERY_X) : SERIES_BATTERY_X;
+  const by = BOTTOM + drop;
 
   const idealLines: LabelSpot[] = [];
   for (let i = 0; i < options.idealLines; i += 1) {
@@ -245,7 +274,7 @@ export function layoutFor(
   };
 
   // The ammeter sits on the bottom wire, so its reading can go straight below it.
-  const acx = parallel ? PARALLEL_AMMETER_X : SERIES_AMMETER_X;
+  const acx = parallel ? (useNamedPositions ? NAMED_PARALLEL_AMMETER_X : PARALLEL_AMMETER_X) : SERIES_AMMETER_X;
   const ammeter = {
     cx: acx,
     cy: by,
@@ -281,14 +310,29 @@ export function layoutFor(
     }
   }
 
-  const bulbs = xs.map((x) =>
-    parallel
-      ? bulbAt(x, PARALLEL_BULB_Y, { x, y: PARALLEL_TOP - 20, anchor: "middle" })
-      : bulbAt(x, SERIES_TOP, { x, y: SERIES_TOP + 80, anchor: "middle" }),
-  );
+  const bulbs = xs.map((x) => {
+    if (parallel) {
+      const labelY = top - 20;
+      return bulbAt(
+        x,
+        (top + by) / 2,
+        { x, y: labelY, anchor: "middle" },
+        named ? { x, y: labelY - NAME_LINE, anchor: "middle" } : null,
+      );
+    }
+    if (named) {
+      return bulbAt(
+        x,
+        SERIES_TOP,
+        { x, y: NAMED_SERIES_NAME_Y + NAME_LINE, anchor: "middle" },
+        { x, y: NAMED_SERIES_NAME_Y, anchor: "middle" },
+      );
+    }
+    return bulbAt(x, SERIES_TOP, { x, y: SERIES_TOP + 80, anchor: "middle" }, null);
+  });
   return {
     width: WIDTH,
-    height: BASE_HEIGHT + LINE_STEP * (options.idealLines - 1),
+    height: BASE_HEIGHT + drop + LINE_STEP * (options.idealLines - 1),
     wireSegments,
     wires: wireSegments.map(toPath),
     battery,

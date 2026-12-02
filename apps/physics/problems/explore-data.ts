@@ -59,15 +59,15 @@ export const EXPLORE_L2: ExploreData = {
   circuits: {
     before: {
       arrangement: "single",
-      bulbs: [{ quantityId: "l2-q-bulb-1", brightness: "normal" }],
+      bulbs: [{ quantityId: "l2-q-bulb-1", brightness: "normal", nameKey: "physics.circuit.bulb-name.first" }],
       ammeterOutputId: null,
       batteryOutputId: "l2-out-bulb-voltage",
     },
     after: {
       arrangement: "parallel",
       bulbs: [
-        { quantityId: "l2-q-bulb-1", brightness: "normal" },
-        { quantityId: "l2-q-bulb-2", brightness: "normal" },
+        { quantityId: "l2-q-bulb-1", brightness: "normal", nameKey: "physics.circuit.bulb-name.first" },
+        { quantityId: "l2-q-bulb-2", brightness: "normal", nameKey: "physics.circuit.bulb-name.second" },
       ],
       ammeterOutputId: null,
       batteryOutputId: "l2-out-bulb-voltage",

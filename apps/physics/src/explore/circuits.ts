@@ -27,12 +27,14 @@ export function exploreCircuitModel(input: {
     if (quantity === undefined) {
       throw new Error(`exploreCircuitModel: quantity ${bulb.quantityId} is missing`);
     }
-    return {
+    const model: BulbModel = {
       id: quantity.id,
       state: "lit",
       brightness: bulb.brightness,
       label: { kind: "text", text: `${displayNumber(quantity.value, decimalsFor(quantity.id))} ${quantity.unit}` },
     };
+    if (bulb.nameKey !== undefined) model.nameKey = bulb.nameKey;
+    return model;
   });
 
   let ammeterText: string | null = null;

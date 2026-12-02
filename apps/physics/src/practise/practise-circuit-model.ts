@@ -6,7 +6,7 @@ import type { Arrangement, BulbLabel, BulbModel, CircuitModel } from "../circuit
 
 export interface CircuitTableEntry {
   arrangement: Arrangement;
-  bulbs: ({ kind: "given"; givenId: string } | { kind: "unknown" })[];
+  bulbs: ({ kind: "given"; givenId: string; nameKey?: string } | { kind: "unknown"; nameKey?: string })[];
   /** Step id to the Given_Value id shown as the battery voltage, or `null` for no label. */
   batteryGivenByStep: Readonly<Record<string, string | null>>;
 }
@@ -78,7 +78,9 @@ export function buildPractiseCircuitModel(input: {
       const number = displayNumber(given.value, decimalsFor(given.id));
       label = { kind: "text", text: given.unit === null ? number : `${number} ${given.unit}` };
     }
-    return { id: `${problemId}-b${index + 1}`, state: look, brightness: "normal", label };
+    const model: BulbModel = { id: `${problemId}-b${index + 1}`, state: look, brightness: "normal", label };
+    if (bulb.nameKey !== undefined) model.nameKey = bulb.nameKey;
+    return model;
   });
 
   return {

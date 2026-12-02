@@ -25,6 +25,8 @@ export interface ExploreOutput {
 export interface ExploreBulb {
   quantityId: string;
   brightness: "normal" | "bright";
+  /** Key of the visible bulb name drawn above the resistance, when the lesson text names the bulb. */
+  nameKey?: string;
 }
 
 export interface ExploreCircuit {

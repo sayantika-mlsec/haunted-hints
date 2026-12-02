@@ -771,6 +771,7 @@
    container queries keeps the base size.
    This assumes a 16px root font size. */
 .hh-bulb__label,
+.hh-bulb__name,
 .hh-circuit__battery-label,
 .hh-circuit__battery-voltage,
 .hh-circuit__ammeter-text,
@@ -779,6 +780,7 @@
 }
 @container (width > 30rem) {
   .hh-bulb__label,
+  .hh-bulb__name,
   .hh-circuit__battery-label,
   .hh-circuit__battery-voltage,
   .hh-circuit__ammeter-text,
@@ -788,6 +790,7 @@
 }
 @container (width > 43.625rem) {
   .hh-bulb__label,
+  .hh-bulb__name,
   .hh-circuit__battery-label,
   .hh-circuit__battery-voltage,
   .hh-circuit__ammeter-text,
@@ -945,7 +948,8 @@
   fill: var(--hh-physics-bulb-tip);
   stroke: none;
 }
-.hh-bulb__label {
+.hh-bulb__label,
+.hh-bulb__name {
   fill: var(--hh-physics-bulb-outline);
   stroke: none;
 }

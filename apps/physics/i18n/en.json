@@ -37,6 +37,8 @@
   "physics.circuit.bulb-first": "First bulb.",
   "physics.circuit.bulb-second": "Second bulb.",
   "physics.circuit.bulb-third": "Third bulb.",
+  "physics.circuit.bulb-name.first": "First bulb",
+  "physics.circuit.bulb-name.second": "Second bulb",
   "physics.circuit.unknown-marker": "?",
   "physics.circuit.unknown-value": "Resistance unknown.",
   "physics.circuit.state.dark": "Dark.",

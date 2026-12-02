@@ -27,6 +27,10 @@ export const KEYS = {
       "physics.circuit.bulb-second",
       "physics.circuit.bulb-third",
     ],
+    bulbName: {
+      first: "physics.circuit.bulb-name.first",
+      second: "physics.circuit.bulb-name.second",
+    },
     state: {
       dark: "physics.circuit.state.dark",
       flicker: "physics.circuit.state.flicker",

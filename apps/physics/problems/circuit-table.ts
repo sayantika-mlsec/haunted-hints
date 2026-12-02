@@ -16,16 +16,16 @@ export const CIRCUIT_TABLE: CircuitTable = {
   "series-1": {
     arrangement: "series",
     bulbs: [
-      { kind: "given", givenId: "series-1-g2" },
-      { kind: "given", givenId: "series-1-g3" },
+      { kind: "given", givenId: "series-1-g2", nameKey: "physics.circuit.bulb-name.first" },
+      { kind: "given", givenId: "series-1-g3", nameKey: "physics.circuit.bulb-name.second" },
     ],
     batteryGivenByStep: batterySlice("series-1"),
   },
   "parallel-1": {
     arrangement: "parallel",
     bulbs: [
-      { kind: "given", givenId: "parallel-1-g2" },
-      { kind: "given", givenId: "parallel-1-g3" },
+      { kind: "given", givenId: "parallel-1-g2", nameKey: "physics.circuit.bulb-name.first" },
+      { kind: "given", givenId: "parallel-1-g3", nameKey: "physics.circuit.bulb-name.second" },
     ],
     batteryGivenByStep: batterySlice("parallel-1"),
   },
