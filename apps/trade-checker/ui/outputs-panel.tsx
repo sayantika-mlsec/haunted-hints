@@ -16,6 +16,13 @@ export interface OutputsPanelProps {
 const R_MULTIPLE_KEY = "trade.output.r-multiple";
 const STOP_TOO_TIGHT_KEY = "trade.output.stop-too-tight";
 const SHARES_FORMULA_KEY = "trade.shares.source-formula";
+/** Row classes by stable key, so English and Bengali both get them. Rows not listed here are the softer secondary rows. */
+const ROW_CLASS: Readonly<Record<string, string>> = {
+  "trade.output.net-target-profit": "trade-output-key trade-output-profit",
+  "trade.output.net-stop-loss": "trade-output-key trade-output-loss",
+  [R_MULTIPLE_KEY]: "trade-output-key trade-output-r",
+};
+const SECONDARY_ROW_CLASS = "trade-output-secondary";
 interface Row {
   readonly key: string;
   readonly value: number;
@@ -44,7 +51,7 @@ export function OutputsPanel({ position, currencySymbol, fmt, stopTooTight = fal
           const text = fmt(row.value, row.decimals);
           const shown = row.money ? splitSign(text) : { sign: "", digits: text };
           return (
-            <div key={row.key} className="trade-output-row">
+            <div key={row.key} className={"trade-output-row " + (ROW_CLASS[row.key] ?? SECONDARY_ROW_CLASS)}>
               <dt>{t(row.key)}</dt>
               <dd>
                 {shown.sign !== "" ? <span className="trade-sign">{shown.sign}</span> : null}

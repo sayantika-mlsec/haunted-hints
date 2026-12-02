@@ -226,6 +226,76 @@
 .trade-charge-total td {
   font-weight: bold;
 }
+/* Charges tables. Amounts sit at the end of the row with tabular figures, so the digits line up in every language. */
+.trade-charges td,
+.trade-charges .trade-value {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+/* A charge that shows as zero at the displayed decimals is secondary text. The row stays visible. */
+.trade-charge-zero th,
+.trade-charge-zero td {
+  color: var(--hh-color-muted-text);
+}
+/* The sell-side group starts with clear space above its first row, so the two groups read as separate blocks. */
+.trade-charge-group-sell > .trade-charge-line-first > th,
+.trade-charge-group-sell > .trade-charge-line-first > td {
+  padding-top: calc(var(--hh-space-unit) * 2);
+}
+/* Group tints: a faint violet-blue (the border colour) on buy-side lines, a faint orange (the accent) on sell-side lines.
+   Never the green, red or amber of profit, loss and break-even. The total bands below are much stronger. */
+.trade-charge-group-buy > .trade-charge-line {
+  background: color-mix(in srgb, var(--hh-color-border) 10%, transparent);
+}
+.trade-charge-group-sell > .trade-charge-line {
+  background: color-mix(in srgb, var(--hh-color-primary) 10%, transparent);
+}
+/* Side totals: a light band in the stage colour, bold label and value. */
+.trade-charge-total-side {
+  background: color-mix(in srgb, var(--hh-color-stage) 55%, transparent);
+}
+/* Round-trip total: a stronger band (the full stage colour), bold, and a larger value. */
+.trade-charge-total-round {
+  background: var(--hh-color-stage);
+}
+.trade-charge-total-round td {
+  font-size: 1.25rem;
+}
+/* The Round-trip total row closes each table, so its top border is stronger than the 1px row lines. */
+.trade-charges tfoot .trade-charge-total {
+  border-top: var(--hh-border-width) solid var(--hh-color-border);
+}
+/* Results table emphasis. Colour is never alone: the key rows are also bold. Colours match the price ladder and checks panel:
+   profit green, loss red, break-even amber. */
+.trade-output-list {
+  --trade-output-loss: #ff4d4d;
+  --trade-output-breakeven: #ffc861;
+}
+.trade-output-key dt,
+.trade-output-key dd {
+  font-weight: bold;
+}
+.trade-output-profit dt,
+.trade-output-profit dd {
+  color: var(--hh-color-correct);
+}
+.trade-output-loss dt,
+.trade-output-loss dd {
+  color: var(--trade-output-loss);
+}
+.trade-output-r dd {
+  font-size: 1.25rem;
+}
+.trade-output-secondary dt,
+.trade-output-secondary dd {
+  color: var(--hh-color-muted-text);
+}
+/* Break-even sell price: the price is amber, bold and larger. */
+.trade-break-even-value {
+  color: #ffc861;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
 
 /* Tombstone: a gravestone outline and a cross marker, so the cue is not colour alone. */
 /* The warning stones are thin and tall, about 10rem wide each, in a centred wrapping row. Every stone in a

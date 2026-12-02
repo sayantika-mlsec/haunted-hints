@@ -29,7 +29,7 @@ export function BreakEvenPanel({ profile, breakEven, winRate, currencySymbol, fm
         <>
           <p className="trade-break-even-price">
             <span>{t("trade.break-even.price")}</span>{" "}
-            <span className="trade-value">
+            <span className="trade-value trade-break-even-value">
               {price.sign === "" ? null : <span className="trade-sign">{price.sign}</span>}
               {symbol === "" ? null : <span className="trade-currency">{symbol}</span>}
               <span className={valueClass("trade-number", priceText, t)}>{price.digits}</span>
