@@ -1323,6 +1323,10 @@
     "text": "প্রতিটি সমাধিফলক = একটি ক্ষতি",
     "review": "needs-review"
   },
+  "trade.sim.stone-rip": {
+    "text": "RIP",
+    "review": "needs-review"
+  },
   "trade.histogram.title": {
     "text": "প্রতি রানে সবচেয়ে লম্বা টানা ক্ষতি",
     "review": "needs-review"

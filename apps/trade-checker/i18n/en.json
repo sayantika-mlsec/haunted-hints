@@ -330,6 +330,7 @@
   "trade.sim.verdict-trades": "Trades in each run: {trades}",
   "trade.sim.stones-more": "+{more} more",
   "trade.sim.stones-caption": "Each tombstone = one loss",
+  "trade.sim.stone-rip": "RIP",
   "trade.histogram.title": "Longest losing streak per run",
   "trade.histogram.name": "Bar chart of the longest losing streak in each of {runs} simulated runs. Bar height is the number of runs. The text below summarises the data.",
   "trade.histogram.summary-runs": "Runs: {runs}",

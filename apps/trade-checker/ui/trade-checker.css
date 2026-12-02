@@ -2295,3 +2295,11 @@
 .trade-ladder-steps > .trade-ladder-working {
   margin-block-start: calc(var(--hh-space-unit) / 2);
 }
+
+/* The filled numbers of the first two result lines: bold, larger, in the normal text colour. */
+.trade-sim-figure {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--hh-color-text);
+  overflow-wrap: anywhere;
+}

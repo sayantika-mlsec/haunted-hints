@@ -18,6 +18,7 @@ import type { Formatter } from "./display";
 import type { FormAction } from "./form-state";
 import { readCount } from "./sim-inputs";
 import { isHiddenAnswer, sentenceFor } from "./hidden-answer";
+import { SimResultLine } from "./sim-result-line";
 import { OneInTwentyLine, StreakTiles } from "./streak-figures";
 import { showStreakLossLine } from "./streak-loss-line";
 import { StreakHistogram } from "./streak-histogram";
@@ -131,7 +132,7 @@ export function SimulatorResults({
               {Array.from({ length: stones }, (_, index) => (
                 <li key={index} className="trade-tombstone">
                   <span className="trade-sim-stone-rip" aria-hidden="true">
-                    RIP
+                    {t("trade.sim.stone-rip")}
                   </span>
                   {fmt(index + 1, 0)}
                 </li>
@@ -176,13 +177,14 @@ export function SimulatorResults({
         </div>
         <div className="trade-sim-results">
           <p className="trade-sim-result">
-            {fillTemplate(t("trade.sim.result.longest"), { streak: fmt(summary.max, 0) })}
+            <SimResultLine template={t("trade.sim.result.longest")} figures={{ streak: fmt(summary.max, 0) }} t={t} />
           </p>
           <p className="trade-sim-result">
-            {fillTemplate(sentenceFor(t("trade.sim.result.chance"), "share", isHiddenAnswer(fmt(share, 1), t)), {
-              share: fmt(share, 1),
-              length: fmt(checkLength, 0),
-            })}
+            <SimResultLine
+              template={sentenceFor(t("trade.sim.result.chance"), "share", isHiddenAnswer(fmt(share, 1), t))}
+              figures={{ share: fmt(share, 1), length: fmt(checkLength, 0) }}
+              t={t}
+            />
           </p>
           <p className="trade-sim-note">
             {fillTemplate(t("trade.sim.runs-note"), { runs: fmt(RUN_COUNT, 0) })}
