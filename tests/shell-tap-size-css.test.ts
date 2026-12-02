@@ -1,11 +1,10 @@
 ﻿import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
 
-// Task 1.5: tap size and wrapping layout, read from the CSS text of skeleton/shell.css (jsdom has no layout).
+// Tap size and wrapping layout, read from the CSS text of skeleton/shell.css (jsdom has no layout).
 // Hand-worked: --hh-space-unit is 0.5rem in ui.css, and 1rem is 16px, so the unit is 0.5 x 16 = 8px.
 // 2.75rem is 2.75 x 16 = 44px, so a rule with min-width and min-height 2.75rem gives a 44px x 44px Tap_Target.
-// Outdated wording, current approved behaviour tested here: the task asks for 8px between all controls, but
-// Requirement 91 (group 10) fixes the language buttons gap at 0.375rem (6px), so that one gap is pinned at 6px.
+// The gap between the language buttons is 0.375rem (6px). This test pins that one gap at 6px.
 const css = readTextFile("../skeleton/shell.css", import.meta.url);
 const uiCss = readTextFile("../skeleton/src/ui/ui.css", import.meta.url);
 const blocks = cssBlocks(css);

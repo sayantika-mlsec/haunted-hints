@@ -1,11 +1,10 @@
 ﻿import { describe, expect, test } from "vitest";
 import { cssBlocks, declarationsOf, readTextFile } from "./helpers/css";
 
-// Task 3.5: scenery rules, read from the CSS text of skeleton/shell.css and the two scene SVG files.
+// Scenery rules, read from the CSS text of skeleton/shell.css and the two scene SVG files.
 // Hand-worked: the Body sits at z-index 1. The scenery (strip, bats container, spider) sits at 0, and 0 < 1, so it is behind.
-// Outdated wording, current approved behaviour tested here: the task says the bats sit above the Body while they move.
-// The group 9/10 change put the bats container at z-index 0, behind the Body, in both modes, with no z-index in the
-// reduced-motion block. This test checks that current rule. The fog drift keyframes live in the scene SVG
+// The bats container is at z-index 0, behind the Body, in both modes, with no z-index in the
+// reduced-motion block. This test checks that rule. The fog drift keyframes live in the scene SVG
 // files (not in shell.css), so the fog check reads those files. The lantern flicker is in shell.css.
 const css = readTextFile("../skeleton/shell.css", import.meta.url);
 const blocks = cssBlocks(css);
