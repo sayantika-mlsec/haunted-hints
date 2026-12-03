@@ -4,7 +4,7 @@ A Kiroween 2026 entry in the Skeleton Crew category.
 
 A skeleton for learning apps where hints replace answers. Two very different apps are built on it: a school physics chapter (Predict, Observe, Explain, Practise) and a trade-cost checker with a learning mode.
 
-**Live apps:** [Physics](https://haunted-hints-physics.vercel.app) · [Trade checker](https://haunted-hints-trade.vercel.app) · [Watch the demo (under 3 min)](https://youtu.be/ww8XujET6T4)
+**Live apps:** [Physics](https://haunted-hints-physics.vercel.app) · [Trade checker](https://haunted-hints-trade.vercel.app) · [Watch the demo (under 3 min)](https://youtu.be/c5oP2drSff4)
 
 Both apps work in **English and Bengali**, in the browser, with no login and no server.
 
@@ -40,7 +40,7 @@ This is the core idea. Here is one real step from the Physics app. A bulb runs o
 
 | Try | You type | The app shows |
 | --- | --- | --- |
-| 1 | `24` (12 ÷ 0.5) | **Common mistake:** "You divided the voltage by the current. That gives the resistance, not the power. Power is the voltage multiplied by the current." and **Hint 1:** "Power tells how fast the bulb uses electrical energy. Which two given quantities does it depend on?" |
+| 1 | `24` (12 ÷ 0.5) | **Common mistake:** "You divided the voltage by the current. That quantity is resistance, not power. Think about what power measures." and **Hint 1:** "Power tells how fast the bulb uses electrical energy. Which two given quantities does it depend on?" |
 | 2 | another wrong answer | **Hint 2:** "Use P = V × I." |
 | 3 | another wrong answer | **Hint 3:** "P = V × I = 12 × 0.5. Work out the product." |
 | 4 | another wrong answer | The step is shown: "P = V × I = 12 V × 0.5 A = 6 W." |
