@@ -68,20 +68,19 @@ const SYMBOL: Record<string, string[]> = {
   "physics.series-1-s1.hint3": ["R = 4 + 8"],
   "physics.series-1-s1.solution": ["R = R1 + R2 = 4 Ω + 8 Ω = 12 Ω"],
   "physics.series-1-s2.hint2": ["V = I × R"],
-  "physics.series-1-s2.hint3": ["I = V ÷ R = 12 ÷ 12"],
+  "physics.series-1-s2.hint3": ["I = V ÷ R"],
   "physics.series-1-s2.solution": ["I = V ÷ R = 12 V ÷ 12 Ω = 1 A"],
   "physics.series-1-s3.hint2": ["V = I × R"],
-  "physics.series-1-s3.hint3": ["V = I × R = 1 × 8"],
+  "physics.series-1-s3.hint3": ["V = I × R"],
   "physics.series-1-s3.solution": ["V = I × R = 1 A × 8 Ω = 8 V"],
   "physics.parallel-1-s1.hint2": ["1 ÷ R = 1 ÷ R1 + 1 ÷ R2"],
   "physics.parallel-1-s1.hint3": ["1 ÷ R = 1 ÷ 6 + 1 ÷ 12"],
   "physics.parallel-1-s1.solution": ["1 ÷ R = 1 ÷ 6 + 1 ÷ 12 = 2 ÷ 12 + 1 ÷ 12 = 3 ÷ 12 = 1 ÷ 4", "R = 4 Ω"],
-  "physics.parallel-1-s1-m2.reason": ["1 ÷ R1 + 1 ÷ R2", "1 ÷ R"],
   "physics.parallel-1-s2.hint2": ["V = I × R"],
   "physics.parallel-1-s2.hint3": ["I = V ÷ R = 12 ÷ 4"],
   "physics.parallel-1-s2.solution": ["I = V ÷ R = 12 V ÷ 4 Ω = 3 A"],
   "physics.parallel-1-s3.hint2": ["V = I × R"],
-  "physics.parallel-1-s3.hint3": ["I = V ÷ R = 12 ÷ 12"],
+  "physics.parallel-1-s3.hint3": ["I = V ÷ R"],
   "physics.parallel-1-s3.solution": ["I = V ÷ R = 12 V ÷ 12 Ω = 1 A"],
   "physics.power-1-s1.hint2": ["P = V × I"],
   "physics.power-1-s1.hint3": ["P = V × I = 12 × 0.5"],
@@ -92,7 +91,6 @@ const SYMBOL: Record<string, string[]> = {
   "physics.power-1-s3.hint2": ["P = V² ÷ R"],
   "physics.power-1-s3.hint3": ["P = V² ÷ R = 6² ÷ 24 = 36 ÷ 24"],
   "physics.power-1-s3.solution": ["P = V² ÷ R = 6² ÷ 24 = 36 ÷ 24 = 1.5 W"],
-  "physics.power-1-s3-m1.reason": ["P = V² ÷ R"],
   "physics.energy-1-s1.hint2": ["1 kW = 1000 W"],
   "physics.energy-1-s1.hint3": ["E = 100 ÷ 1000 × 5 = 0.1 × 5"],
   "physics.energy-1-s1.solution": ["E = P × t = (100 ÷ 1000) kW × 5 h = 0.5 kWh"],
@@ -118,7 +116,6 @@ const WORD: Record<Lang, Record<string, string[]>> = {
     "physics.energy-1-s3.hint2": ["Cost = energy in kWh × price per kWh"],
   },
   bn: {
-    "physics.ohm-1-s1-m2.reason": ["বিভবপ্রভেদ ÷ প্রবাহমাত্রা"],
     "physics.energy-1-s1.hint2": ["শক্তি = ক্ষমতা × সময়"],
     "physics.energy-1-s2.hint2": ["মোট শক্তি = একদিনের শক্তি × দিনের সংখ্যা"],
     "physics.energy-1-s3.hint2": ["খরচ = kWh-এ শক্তি × প্রতি kWh-এর দাম"],
@@ -141,6 +138,32 @@ function entryOf(lang: Lang, key: string): Entry {
   return entry;
 }
 
+// These 20 texts (17 misconception reasons and 3 hint 3 texts) were rewritten on purpose, so they
+// no longer match the snapshot. They are skipped by the "gets the old text back" test only.
+const REWRITTEN_ON_PURPOSE: readonly string[] = [
+  ...[
+    "ohm-1-s1-m1",
+    "ohm-1-s1-m2",
+    "ohm-1-s2-m1",
+    "series-1-s1-m1",
+    "series-1-s2-m1",
+    "series-1-s3-m2",
+    "parallel-1-s1-m2",
+    "parallel-1-s2-m1",
+    "power-1-s1-m1",
+    "power-1-s2-m1",
+    "power-1-s3-m1",
+    "power-1-s3-m2",
+    "energy-1-s1-m1",
+    "energy-1-s1-m2",
+    "energy-1-s2-m1",
+    "energy-1-s3-m1",
+    "energy-1-s3-m2",
+  ].map((id) => `physics.${id}.reason`),
+  "physics.series-1-s2.hint3",
+  "physics.series-1-s3.hint3",
+  "physics.parallel-1-s3.hint3",
+];
 describe("catalogue files: only spaces changed", () => {
   it("writes U+00A0 as the escape and never as the raw character, with no byte-order mark", () => {
     for (const lang of LANGUAGES) {
@@ -175,14 +198,16 @@ describe("catalogue files: only spaces changed", () => {
     let changed = 0;
     for (const lang of LANGUAGES) {
       for (const [key, before] of OLD[lang]) {
+        if (REWRITTEN_ON_PURPOSE.includes(key)) continue;
         const after = entryOf(lang, key);
         expect(after.text.replace(/\u00a0/g, " "), `${lang} ${key}`).toBe(before.text);
         if (after.text !== before.text) changed += 1;
       }
     }
     // 41 keys hold a formula in both languages and 2 more hold one with a language-specific word,
-    // so 2 × (41 + 2) = 86 texts changed.
-    expect(changed).toBe(86);
+    // so 2 × (41 + 2) = 86 texts changed. Five of those keys are rewritten on purpose and skipped
+    // (parallel-1-s1-m2 and power-1-s3-m1 reasons, and 3 hint 3 texts, each in 2 languages): 86 - 10 = 76.
+    expect(changed).toBe(76);
   });
 });
 
@@ -225,7 +250,7 @@ describe("catalogue files: where U+00A0 stands", () => {
         }
       }
     }
-    expect(checked).toBe(7);
+    expect(checked).toBe(6);
   });
 
   it("holds no other U+00A0, no other formula operator and no other normal-space number and unit pair", () => {

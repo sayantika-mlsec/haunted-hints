@@ -154,8 +154,8 @@ describe("run values, the Fixture", () => {
 const DESIGN_TABLE: Record<string, string[]> = {
   "shares.hint3": ["account", "risk-percent", "loss-per-share", "buy"],
   "shares.solution": ["risk-shares", "afford-shares", "shares"],
-  "shares.misc.forgot-afford-limit.reason": ["risk-shares", "afford-shares"],
-  "shares.misc.forgot-risk-limit.reason": ["risk-shares", "afford-shares"],
+  "shares.misc.forgot-afford-limit.reason": ["risk-shares"],
+  "shares.misc.forgot-risk-limit.reason": ["afford-shares"],
   "price-risk.hint3": ["shares", "buy", "stop"],
   "price-risk.solution": ["shares", "buy", "stop", "price-risk"],
   "price-risk.misc.one-share-only.reason": ["loss-per-share", "shares"],

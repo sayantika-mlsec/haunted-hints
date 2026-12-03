@@ -18,8 +18,8 @@ const PERCENT_SCALE = 100;
 export const ALLOWED_PLACEHOLDERS: Readonly<Record<string, readonly string[]>> = {
   "shares.hint3": ["account", "risk-percent", "loss-per-share", "buy"],
   "shares.solution": ["risk-shares", "afford-shares", "shares"],
-  "shares.misc.forgot-afford-limit.reason": ["risk-shares", "afford-shares"],
-  "shares.misc.forgot-risk-limit.reason": ["risk-shares", "afford-shares"],
+  "shares.misc.forgot-afford-limit.reason": ["risk-shares"],
+  "shares.misc.forgot-risk-limit.reason": ["afford-shares"],
   "price-risk.hint3": ["shares", "buy", "stop"],
   "price-risk.solution": ["shares", "buy", "stop", "price-risk"],
   "price-risk.misc.one-share-only.reason": ["loss-per-share", "shares"],

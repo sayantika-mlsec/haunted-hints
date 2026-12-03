@@ -1088,11 +1088,11 @@
     "review": "reviewed"
   },
   "trade.learn.template.shares.misc.forgot-afford-limit.reason": {
-    "text": "ঝুঁকির সীমায় {risk-shares}টি শেয়ার কেনা যায়, কিন্তু অ্যাকাউন্টের টাকায় কেনা যায় মাত্র {afford-shares}টি। অ্যাকাউন্টের টাকার বেশি শেয়ার কেনা যায় না।",
+    "text": "আপনি শুধু ঝুঁকির সীমা ধরেছেন, যাতে {risk-shares}টি শেয়ার আসে। ভাবুন, শেয়ার কেনার সংখ্যাকে আর কী সীমিত করে।",
     "review": "reviewed"
   },
   "trade.learn.template.shares.misc.forgot-risk-limit.reason": {
-    "text": "অ্যাকাউন্টের টাকায় {afford-shares}টি শেয়ার কেনা যায়, কিন্তু এতগুলো কিনলে স্টপে ক্ষতি আপনার ঝুঁকির সীমা ছাড়িয়ে যাবে। ঝুঁকির সীমায় কেনা যায় {risk-shares}টি।",
+    "text": "আপনি শুধু অ্যাকাউন্টের টাকায় যতটা কেনা যায়, সেটুকু ধরেছেন, যাতে {afford-shares}টি শেয়ার আসে। এতগুলো কিনলে স্টপে ক্ষতি আপনার ঝুঁকির সীমা ছাড়িয়ে যাবে। দ্বিতীয় সীমাটি দেখুন।",
     "review": "reviewed"
   },
   "trade.learn.price-risk.prompt": {
@@ -1124,7 +1124,7 @@
     "review": "reviewed"
   },
   "trade.learn.template.price-risk.misc.one-share-only.reason": {
-    "text": "{loss-per-share} হলো এক শেয়ারের ক্ষতি। পজিশনে {shares}টি শেয়ার আছে, তাই {shares} দিয়ে গুণ করুন।",
+    "text": "{loss-per-share} হলো এক শেয়ারের ক্ষতি। পজিশনে {shares}টি শেয়ার আছে। আপনার উত্তর কি সবগুলোকে ধরে?",
     "review": "reviewed"
   },
   "trade.learn.template.price-risk.misc.costs-in-1r.reason": {
@@ -1160,11 +1160,11 @@
     "review": "reviewed"
   },
   "trade.learn.template.net-target-profit.misc.forgot-costs.reason": {
-    "text": "এটি খরচের আগের লাভ। টার্গেটে মোট খরচ {cost-at-target} এখনও বাদ দিতে হবে।",
+    "text": "এটি খরচের আগের লাভ। দেখুন, আপনার সংখ্যায় খরচ ({cost-at-target}) ধরা আছে কিনা।",
     "review": "reviewed"
   },
   "trade.learn.template.net-target-profit.misc.forgot-sell-side.reason": {
-    "text": "বিক্রির দিকের চার্জ {sell-side-cost} বাদ পড়েছে। কেনার সময়ের মতো বিক্রির সময়ও চার্জ দিতে হয়।",
+    "text": "বিক্রির দিকটি দেখুন। কেনার সময়ের মতো বিক্রির সময়ও চার্জ দিতে হয়। আপনার সংখ্যায় {sell-side-cost} ধরা আছে কি?",
     "review": "reviewed"
   },
   "trade.learn.break-even.prompt": {
