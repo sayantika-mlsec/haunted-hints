@@ -2,23 +2,25 @@
 
 A Kiroween 2026 entry in the Skeleton Crew category.
 
-A skeleton for learning apps where hints replace answers. Two very different apps are built on it: a school physics lesson and a trade-cost calculator.
+A skeleton for learning apps where hints replace answers. Two very different apps are built on it: a school physics chapter (Predict, Observe, Explain, Practise) and a trade-cost checker with a learning mode.
 
 **Live apps:** [Physics](https://haunted-hints-physics.vercel.app) · [Trade checker](https://haunted-hints-trade.vercel.app) · [Watch the demo (under 3 min)](VIDEO_URL)
 
-**Hints, not answers.** When you get a step wrong, the apps don't hand you the answer. They give a stronger hint each time: a nudge, then the concept, then almost the answer. The full step appears only when your tries run out.
+Both apps work in **English and Bengali**, in the browser, with no login and no server.
+
+**Hints, not answers.** AI can now do hard tasks. A good exam score, or a quick answer from a tool, is not enough on its own. The belief behind these apps is that people need strong fundamentals to work with AI, check it and reach their own goals. In Physics practice and in the trade checker's Learn mode, the app makes the person think first. A physics student works a problem step by step. A new trader works out the costs and risk of a trade. When a step is wrong, the app gives a stronger hint each time: a nudge, then the concept, then almost the answer. The full step appears only after the hints are used up. In the trade checker, the Check and Simulate streaks tabs are plain calculators. They show their results without hints.
 
 **Kiro at a glance:** 8 specs with more than 500 checked-off tasks · 4 steering files · 4 hooks · 1 custom agent · 2 MCP servers (Context7, Playwright). [Details below](#built-with-kiro).
 
 | App | What it does | Try it |
 | --- | --- | --- |
-| **Physics** | High-school current electricity (Class 10 in the West Bengal, India, school board, roughly US 10th grade). Predict, watch a live circuit, then solve step by step. Wrong answers bring hints, and a known mistake is named. | [haunted-hints-physics.vercel.app](https://haunted-hints-physics.vercel.app) |
-| **Trade checker** | What a stock or ETF trade really costs after fees, and five warnings when the numbers look bad. Its Learn mode uses the same hints. | [haunted-hints-trade.vercel.app](https://haunted-hints-trade.vercel.app) |
+| **Physics** | High-school current electricity (Class 10 in the West Bengal, India, school board, roughly US 10th grade). Predict what happens, observe the circuit change, read the explanation, then practise step by step. Wrong answers bring hints, and a known mistake is named. | [haunted-hints-physics.vercel.app](https://haunted-hints-physics.vercel.app) |
+| **Trade checker** | What a stock or ETF trade really costs after fees, in the **US and Indian markets** (US stocks and ETFs, Indian stocks and ETFs for delivery), and five warnings when the numbers look bad. Its Learn mode gives a nudge, then the concept, then almost the answer. | [haunted-hints-trade.vercel.app](https://haunted-hints-trade.vercel.app) |
 
 ## Who it's for
 
-- **Physics:** a Bengali-medium Class 10 student practising alone, with no tutor to say why an answer is wrong. The app names the mistake and gives hints, in their language.
-- **Trade checker:** a small trader who doesn't see costs before placing a trade. On the opening screen, ₹18.06 of costs takes about 38% of a ₹48.00 profit at the target.
+- **Physics:** a Class 10 student practising alone, in English or Bengali, with no tutor to say why an answer is wrong. The app makes them think before it shows a step, so they build the fundamentals instead of copying answers. It also names the mistake and gives hints, in their language.
+- **Trade checker:** a small trader who doesn't see costs before placing a trade. Learn mode makes them work the numbers out step by step. A wrong answer brings a nudge, then the concept, then almost the answer, and only then the step. Example: 12 Indian shares bought at ₹100 with a target of ₹104 look like a ₹48.00 gain. Buying and selling charges take ₹18.06 of it, about 38%.
 
 | Physics: a wrong answer brings a named mistake and a hint | Trade checker: drag the stop, and the risk and warnings change |
 | --- | --- |
@@ -30,7 +32,7 @@ Both run in the browser, in English and Bengali, with no login and no server. Fu
 
 **Physics.** Open [Lesson 2](https://haunted-hints-physics.vercel.app/#lesson-2) and click through Predict, Observe and Explain. In Practise, problem 1 has two bulbs of 6 Ω and 12 Ω in parallel. Add them and type `18`. The app says you added the resistances as if they were in series, and gives a hint instead of the answer.
 
-**Trade checker.** Open the [trade checker](https://haunted-hints-trade.vercel.app). The starting trade already sets off all five warnings. Drag the Stop slider and watch the risk and the warnings change. Then open Learn to work a trade step by step on the same hints.
+**Trade checker.** Open the [trade checker](https://haunted-hints-trade.vercel.app). The starting trade already sets off all five warnings. Drag the Stop slider and watch the risk and the warnings change. Then open Learn to work a trade step by step. A wrong answer brings a hint, not the answer.
 
 ## The hint ladder
 
@@ -44,6 +46,21 @@ This is the core idea. Here is one real step from the Physics app. A bulb runs o
 | 4 | another wrong answer | The step is shown: "P = V × I = 12 V × 0.5 A = 6 W." |
 
 Each problem has one budget of wrong tries, shared by all its steps. It is a config value, and the apps use 5. When it runs out, the remaining steps are shown worked out. A hint never gives the final answer.
+
+## How this differs from a chatbot
+
+A general AI chatbot is far broader. These apps are narrow on purpose.
+
+| | Haunted Hints | A general chatbot |
+| --- | --- | --- |
+| Hints | Built in. There is no show-answer button. The step appears only after wrong tries. | Can give hints first if it is set up that way, for example with saved instructions. The setup is only as firm as its wording, and the user can change it. |
+| Checking answers | Computed from the formula. The same input always gives the same verdict. | Written by a model. Usually right, but it can be wrong and can differ between runs. |
+| Named mistakes | Known mistakes come from a reviewed list. | Explains in its own words, and may miss the real mistake. |
+| Trade costs | Fee rates come from one table, each with a source, a date and a status. | Rates come from the model's memory or a web search. Hard to check. |
+| Running it | In the browser. No login, no server, no model. | Needs a connection. |
+| Scope | Physics: one chapter (current electricity), two lessons. Trade checker: the costs and risk of stock and ETF trades. Both apps can take more content. | Almost any topic. |
+
+A chatbot can be set up to give hints first, with saved instructions. The difference is that here the rule is part of the app. It does not depend on a setup, and nobody has to remember to keep it. When a student is tired and wants the answer, the app still asks them to think first. Knowing the fundamentals is what lets a person check an AI's answer and work with it. These apps are built for that.
 
 ## One skeleton, two apps
 
@@ -117,14 +134,14 @@ Create `apps/<name>/` with its own `package.json` and Vite config, and depend on
 # Class 10 Biology: Life Processes (example, not built)
 
 ## Goal
-A lesson app on `skeleton/` for Bengali-medium Class 10 students.
+A lesson app on `skeleton/` for Class 10 students, in English or Bengali.
 It follows Predict → Observe → Explain → Practise.
 
 ## Requirements
 1. Predict: the student guesses what happens to the breathing rate
    during exercise, then sees the result.
-2. Observe: a small live diagram shows the rate changing as the
-   student moves a slider.
+2. Observe: the student presses a button, and a small diagram shows
+   the rate before and after.
 3. Explain: a short text says why, in plain words.
 4. Practise: step-by-step problems use the hint ladder. A wrong
    answer gets hint 1, then 2, then 3, then the step is shown.
@@ -156,7 +173,7 @@ Rates change. Check them against your broker before relying on any figure.
 
 - Lesson 1: Ohm's law and series circuits. Lesson 2: parallel circuits, power and energy. Switch with the Lesson 1 | Lesson 2 buttons in the header, or add `#lesson-2` to the address.
 - Five numerical problems: Ohm's law, series resistance, parallel resistance, power, and energy cost.
-- Predict, then watch: make a prediction, change the circuit, and compare the numbers.
+- Predict, then Observe: pick a prediction, press one button (for example, "Add the second bulb"), and compare the circuit and the numbers before and after. Then Explain, then Practise.
 - Lights out: in practice, the bulb is dark while you work, flickers on a wrong answer and lights up on a correct one.
 
 **Trade checker.** Opening screen: buy 12 Indian shares at ₹100 with a stop at ₹96 and a target at ₹104. Of the ₹48.00 profit before costs, costs take ₹18.06. The break-even sell price is ₹101.51.
