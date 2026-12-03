@@ -4,7 +4,7 @@ A Kiroween 2026 entry in the Skeleton Crew category.
 
 A skeleton for learning apps where hints replace answers. Two very different apps are built on it: a school physics chapter (Predict, Observe, Explain, Practise) and a trade-cost checker with a learning mode.
 
-**Live apps:** [Physics](https://haunted-hints-physics.vercel.app) · [Trade checker](https://haunted-hints-trade.vercel.app) · [Watch the demo (under 3 min)](VIDEO_URL)
+**Live apps:** [Physics](https://haunted-hints-physics.vercel.app) · [Trade checker](https://haunted-hints-trade.vercel.app) · [Watch the demo (under 3 min)](https://youtu.be/ww8XujET6T4)
 
 Both apps work in **English and Bengali**, in the browser, with no login and no server.
 
