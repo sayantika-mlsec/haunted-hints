@@ -113,7 +113,7 @@ The two apps have nothing in common except the skeleton. One teaches a school le
 
 **The honest story:** both apps were built from specs. Problems found in the browser afterwards were fixed in plain Kiro chat. A closing group in the interface spec records those late changes after the fact, so a few spec lines describe slightly older screens.
 
-I used Claude to review specs and draft problem content. All code was written by Kiro.
+I used Claude throughout for planning, prompts, review and drafting. All code was written by Kiro.
 
 ## Build your own app on the skeleton
 
