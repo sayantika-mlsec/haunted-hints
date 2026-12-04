@@ -98,7 +98,7 @@ The two apps have nothing in common except the skeleton. One teaches a school le
 | --- | --- |
 | [Specs](.kiro/specs/) | 8 specs (engine, shared UI, shared theme, physics app, trade checker, trade simulator, cost profiles, interface redesign) with more than 500 checked-off tasks. The core of both apps was built from them. |
 | [Steering](.kiro/steering/) | 4 files that set the product rules, the tech rules, the folder structure and the content rules. `content.md` loads only when Kiro touches problems, translations, learning-mode text or problem ideas. |
-| [Hooks](.kiro/hooks/) | 4 hooks that run on save or create, listed below. |
+| [Hooks](.kiro/hooks/) | 4 hooks that run when Kiro's agent saves or creates a file, listed below. |
 | [MCP](.kiro/settings/mcp.json) | Context7 for up-to-date library docs. Playwright for driving a real browser at 360, 768 and 1536 px in English and Bengali, to look for overflow, overlap and console errors. |
 | [Custom agent](.kiro/agents/release-check.md) | `release-check`, a read-only checker for README claims, leftover notes, Bengali review status and repository hygiene. |
 
@@ -119,10 +119,10 @@ I used Claude throughout for planning, prompts, review and drafting. All code wa
 
 **Add a new problem to the Physics app**
 
-1. Create `problem-ideas/<name>.md` with the problem type, the formula and the given values in plain words.
+1. Ask Kiro to create `problem-ideas/<name>.md` with the problem type, the formula and the given values in plain words.
 2. The `new-problem-draft` hook writes a draft to `problem-drafts/<name>/` and a test to `tests/drafts/`.
 3. Review the draft. Move the problem config into `apps/physics/problems/`, add it to a lesson, and add its English and Bengali text.
-4. Save. The `answer-check` and `bilingual-check` hooks run the tests.
+4. Run `npm test`.
 
 **Add a new app**
 
